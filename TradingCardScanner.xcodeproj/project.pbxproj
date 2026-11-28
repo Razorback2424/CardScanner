@@ -372,6 +372,10 @@
 		F40A00000000000000000007 /* YuGiOhBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000007; };
 		F40A00000000000000000008 /* YuGiOhCatalogSeed in Resources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000008; };
 		F40A00000000000000000009 /* YuGiOhIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000009; };
+		F36A00000000000000000001 /* CatalogChannelWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000001 /* CatalogChannelWire.swift */; };
+		F36A00000000000000000002 /* BoundedCatalogDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000002 /* BoundedCatalogDownloader.swift */; };
+		F36A00000000000000000003 /* CatalogShardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000003 /* CatalogShardStore.swift */; };
+		F36A00000000000000000004 /* CatalogChannelV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000004 /* CatalogChannelV2Tests.swift */; };
 /* End PBXBuildFile section */
         F22A00000000000000000001 = {isa = PBXBuildFile; fileRef = F22B00000000000000000001; };
         F21A00000000000000000001 = {isa = PBXBuildFile; fileRef = F21B00000000000000000001; };
@@ -782,6 +786,10 @@
 		F40B00000000000000000007 /* YuGiOhBrowseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhBrowseAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000008 /* YuGiOhCatalogSeed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ../YuGiOhCatalogSeed; sourceTree = "<group>"; };
 		F40B00000000000000000009 /* YuGiOhIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOhIntegrationTests.swift; sourceTree = "<group>"; };
+		F36B00000000000000000001 /* CatalogChannelWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogChannelWire.swift; sourceTree = "<group>"; };
+		F36B00000000000000000002 /* BoundedCatalogDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoundedCatalogDownloader.swift; sourceTree = "<group>"; };
+		F36B00000000000000000003 /* CatalogShardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogShardStore.swift; sourceTree = "<group>"; };
+		F36B00000000000000000004 /* CatalogChannelV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogChannelV2Tests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
         F22B00000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceCatalogBootstrap.swift; sourceTree = "<group>"; };
         F22B00000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/OnePieceCatalogProduction.xcconfig; sourceTree = "<group>"; };
@@ -1028,6 +1036,9 @@
 				F18B00000000000000000003,
                 F22B00000000000000000001,
                 F21B00000000000000000001,
+				F36B00000000000000000001 /* CatalogChannelWire.swift */,
+				F36B00000000000000000002 /* BoundedCatalogDownloader.swift */,
+				F36B00000000000000000003 /* CatalogShardStore.swift */,
                 F21B00000000000000000002,
                 F21B00000000000000000003,
 				F17B00000000000000000001,
@@ -1204,6 +1215,7 @@
 				E7A0F00D00000000000000B2 /* UnverifiedReportTests.swift */,
 				F10B00000000000000000003 /* CardGameForwardCompatibilityTests.swift */,
 				F18B00000000000000000004,
+				F36B00000000000000000004 /* CatalogChannelV2Tests.swift */,
 				F17B00000000000000000006,
 				F40B00000000000000000009,
 				F30B00000000000000000004,
@@ -1606,6 +1618,9 @@
 				F18A00000000000000000003,
                 F22A00000000000000000001,
                 F21A00000000000000000001,
+				F36A00000000000000000001 /* CatalogChannelWire.swift in Sources */,
+				F36A00000000000000000002 /* BoundedCatalogDownloader.swift in Sources */,
+				F36A00000000000000000003 /* CatalogShardStore.swift in Sources */,
                 F21A00000000000000000002,
                 F21A00000000000000000003,
 				F17A00000000000000000001,
@@ -1753,6 +1768,7 @@
 				E7A0F00D00000000000000A2 /* UnverifiedReportTests.swift in Sources */,
 				F10A00000000000000000003 /* CardGameForwardCompatibilityTests.swift in Sources */,
 				F18A00000000000000000004,
+				F36A00000000000000000004 /* CatalogChannelV2Tests.swift in Sources */,
 				F17A00000000000000000006,
 				F40A00000000000000000009,
 				F30A00000000000000000004,

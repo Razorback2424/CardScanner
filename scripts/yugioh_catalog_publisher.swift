@@ -126,11 +126,139 @@ enum YuGiOhCatalogPublisher {
             }
             try bytes.write(to: pointer, options: .atomic)
             print(manifest.revision)
+        case "sign-v2":
+            let game = options["--expected-game"] ?? "yugioh"
+            let expectedState = try publicationState(options["--status"] ?? CatalogChannelPublicationState.approved.rawValue)
+            let requireProductionKey = (options["--require-production-key"] ?? "false") == "true"
+            let limits = CatalogV2Limits.forGame(game)
+            let manifestRaw = try read(file("manifest"), limit: limits.maximumManifestBytes)
+            let unsignedManifest = try CatalogChannelWire.verifyUnsignedManifest(
+                manifestRaw,
+                expectedGame: game,
+                expectedState: expectedState,
+                limits: limits
+            )
+            let keyID = try required("key-id")
+            let keyBytes = try read(file("private-key-file"), limit: 128)
+            let privateKey = try Curve25519.Signing.PrivateKey(rawRepresentation: keyBytes)
+            guard keys[keyID]?.rawRepresentation == privateKey.publicKey.rawRepresentation else { throw Failure.keys }
+            let manifestCanonical = try CatalogChannelWire.canonicalJSONData(unsignedManifest.payload)
+            let signedManifestBytes = try CatalogChannelWire.signEnvelope(
+                payload: manifestCanonical,
+                keyID: keyID,
+                privateKey: privateKey
+            )
+            let now = Date.now
+            let verifiedManifest = try CatalogChannelWire.verifyManifestEnvelope(
+                signedManifestBytes,
+                expectedGame: game,
+                keys: keys,
+                expectedState: expectedState,
+                requireProductionKey: requireProductionKey,
+                limits: limits,
+                now: now
+            )
+            let publishedAt: String
+            if let explicitPublished = options["--published-at"] {
+                publishedAt = explicitPublished
+            } else {
+                let formatter = ISO8601DateFormatter()
+                formatter.formatOptions = [.withInternetDateTime]
+                publishedAt = formatter.string(from: now)
+            }
+            let manifestDigest = verifiedManifest.manifestEnvelopeSHA256
+            let pointerPayload = CatalogPointerPayload(
+                schemaVersion: 2,
+                game: verifiedManifest.payload.game,
+                revision: verifiedManifest.payload.revision,
+                status: verifiedManifest.payload.status,
+                generation: verifiedManifest.payload.generation,
+                policyVersion: verifiedManifest.payload.policyVersion,
+                publishedAt: publishedAt,
+                manifestPath: "\(verifiedManifest.payload.game)/v2/manifests/\(manifestDigest).json",
+                manifestSHA256: manifestDigest,
+                manifestBytes: signedManifestBytes.count,
+                parentRevision: verifiedManifest.payload.parentRevision,
+                parentManifestSHA256: verifiedManifest.payload.parentManifestSHA256,
+                reviewID: verifiedManifest.payload.reviewID
+            )
+            let pointerCanonical = try CatalogChannelWire.canonicalJSONData(pointerPayload)
+            let signedPointerBytes = try CatalogChannelWire.signEnvelope(
+                payload: pointerCanonical,
+                keyID: keyID,
+                privateKey: privateKey
+            )
+            let verifiedPointer = try CatalogChannelWire.verifyPointerEnvelope(
+                signedPointerBytes,
+                expectedGame: game,
+                keys: keys,
+                expectedState: expectedState,
+                requireProductionKey: requireProductionKey,
+                limits: limits,
+                now: now
+            )
+            try CatalogChannelWire.verifyPointerManifestPair(
+                pointer: verifiedPointer.payload,
+                manifest: verifiedManifest.payload,
+                manifestEnvelopeBytes: signedManifestBytes,
+                limits: limits
+            )
+            let siteRoot = try file("site-root")
+            let manifestDestination = siteRoot.appendingPathComponent(verifiedPointer.payload.manifestPath)
+            try immutable(signedManifestBytes, at: manifestDestination, limit: limits.maximumManifestBytes)
+            let pointerDestination = siteRoot.appendingPathComponent("\(verifiedPointer.payload.game)/v2/current.json")
+            try FileManager.default.createDirectory(at: pointerDestination.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try signedPointerBytes.write(to: pointerDestination, options: .atomic)
+            print(verifiedManifest.payload.revision)
+        case "verify-v2":
+            let game = options["--expected-game"] ?? "yugioh"
+            let expectedState = try publicationState(options["--status"] ?? CatalogChannelPublicationState.approved.rawValue)
+            let requireProductionKey = (options["--require-production-key"] ?? "false") == "true"
+            let limits = CatalogV2Limits.forGame(game)
+            let siteRoot = try file("site-root")
+            let pointerURL = options["--pointer"].map { URL(fileURLWithPath: $0) }
+                ?? siteRoot.appendingPathComponent("\(game)/v2/current.json")
+            let pointerBytes = try read(pointerURL, limit: limits.maximumPointerBytes)
+            let verifiedPointer = try CatalogChannelWire.verifyPointerEnvelope(
+                pointerBytes,
+                expectedGame: game,
+                keys: keys,
+                expectedState: expectedState,
+                requireProductionKey: requireProductionKey,
+                limits: limits
+            )
+            if let expected = options["--expected-revision"], Int(expected) != verifiedPointer.payload.revision {
+                throw Failure.revision
+            }
+            let manifestURL = siteRoot.appendingPathComponent(verifiedPointer.payload.manifestPath)
+            let manifestBytes = try read(manifestURL, limit: limits.maximumManifestBytes)
+            let verifiedManifest = try CatalogChannelWire.verifyManifestEnvelope(
+                manifestBytes,
+                pointer: verifiedPointer.payload,
+                expectedGame: game,
+                keys: keys,
+                expectedState: expectedState,
+                requireProductionKey: requireProductionKey,
+                limits: limits
+            )
+            for shard in verifiedManifest.payload.shards {
+                let shardURL = siteRoot.appendingPathComponent(shard.path)
+                let shardBytes = try read(shardURL, limit: shard.bytes)
+                guard shardBytes.count == shard.bytes,
+                      CatalogChannelWire.sha256Hex(shardBytes) == shard.sha256 else {
+                    throw Failure.immutable
+                }
+            }
+            print(verifiedManifest.payload.revision)
         default: throw Failure.arguments
         }
     }
 
     enum Failure: Error { case arguments, keys, revision, parent, immutable, catalog }
+    static func publicationState(_ raw: String) throws -> CatalogChannelPublicationState {
+        guard let state = CatalogChannelPublicationState(rawValue: raw) else { throw Failure.arguments }
+        return state
+    }
     static func read(_ url: URL, limit: Int) throws -> Data {
         let handle = try FileHandle(forReadingFrom: url); defer { try? handle.close() }
         let bytes = try handle.read(upToCount: limit + 1) ?? Data()
@@ -141,9 +269,9 @@ enum YuGiOhCatalogPublisher {
         guard let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { throw Failure.catalog }
         return object
     }
-    static func immutable(_ bytes: Data, at url: URL) throws {
+    static func immutable(_ bytes: Data, at url: URL, limit: Int = YuGiOhReleaseWire.maximumEnvelopeBytes) throws {
         if FileManager.default.fileExists(atPath: url.path) {
-            guard try read(url, limit: YuGiOhReleaseWire.maximumEnvelopeBytes) == bytes else { throw Failure.immutable }
+            guard try read(url, limit: limit) == bytes else { throw Failure.immutable }
         } else {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             let temporary = url.deletingLastPathComponent().appendingPathComponent(".yugioh-upload-\(UUID())")
@@ -153,7 +281,7 @@ enum YuGiOhCatalogPublisher {
             // Foundation's unsupported atomic + withoutOverwriting combination.
             do { try FileManager.default.linkItem(at: temporary, to: url) }
             catch {
-                guard (try? read(url, limit: YuGiOhReleaseWire.maximumEnvelopeBytes)) == bytes else { throw error }
+                guard (try? read(url, limit: limit)) == bytes else { throw error }
             }
         }
     }
