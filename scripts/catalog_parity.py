@@ -255,7 +255,7 @@ def _load_yugioh_document(path: Path):
     if path.is_dir():
         from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
 
-        return load_and_reassemble_yugioh_v2(path, strict=False)
+        return load_and_reassemble_yugioh_v2(path, strict=True)
     document = read_json(path)
     if isinstance(document, dict) and (
         (document.get("schemaVersion") == 2 and "shards" in document)
@@ -263,7 +263,7 @@ def _load_yugioh_document(path: Path):
     ):
         from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
 
-        return load_and_reassemble_yugioh_v2(path, strict=False)
+        return load_and_reassemble_yugioh_v2(path, strict=True)
     return document
 
 

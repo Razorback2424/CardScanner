@@ -211,14 +211,41 @@ def _validate_header(
         _validate_hex64(parent_manifest_sha256, field_name=f"{context}.parentManifestSHA256")
 
 
-def validate_signed_envelope(
+def validate_signed_envelope_bytes(
+    raw: bytes,
+    *,
+    game: str | None = None,
+    require_production_key: bool = False,
+    max_bytes: int | None = None,
+) -> bytes:
+    """Bound raw envelope bytes BEFORE JSON parsing, then validate wire framing.
+
+    WARNING: Structural wire validation ONLY (envelope keys, byte cap, key-ID
+    prefix, canonical base64url, and 64-byte signature shape). This helper does
+    NOT verify Ed25519 cryptographic signatures; cryptographic authenticity is
+    enforced separately (PR 3.2 / Swift wire verifiers).
+    """
+    if max_bytes is not None and len(raw) > max_bytes:
+        raise ValueError(f"Signed envelope raw bytes exceed limit: {len(raw)} > {max_bytes}")
+    envelope = json.loads(raw)
+    if not isinstance(envelope, Mapping):
+        raise ValueError("signedEnvelope must decode to a JSON object")
+    return validate_signed_envelope_structure(
+        envelope,
+        game=game,
+        require_production_key=require_production_key,
+        max_bytes=max_bytes,
+    )
+
+
+def validate_signed_envelope_structure(
     envelope: Mapping[str, Any],
     *,
     game: str | None = None,
     require_production_key: bool = False,
     max_bytes: int | None = None,
 ) -> bytes:
-    """Validate envelope structure/size and decode payload bytes before JSON decoding."""
+    """Validate envelope framing ONLY (not cryptographic Ed25519 signature authenticity)."""
     require_allowed_keys(envelope, required=ENVELOPE_KEYS, allowed=ENVELOPE_KEYS, context="signedEnvelope")
     raw_envelope = canonical_bytes(dict(envelope))
     if max_bytes is not None and len(raw_envelope) > max_bytes:
@@ -605,11 +632,25 @@ def write_sharded_tree(
     return immutable_manifest
 
 
+def _read_bounded_file(path: Path, limit: int, *, label: str) -> bytes:
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing or symlink {label}: {path}")
+    stat_size = path.stat().st_size
+    if stat_size > limit:
+        raise ValueError(f"{label} exceeds byte limit: {stat_size} > {limit}")
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError(f"{label} exceeds byte limit: {len(raw)} > {limit}")
+    return raw
+
+
 def verify_sharded_tree(
     root: Path,
     *,
     manifest_path: Path | None = None,
     limits: CatalogV2Limits | None = None,
+    allow_unverified_envelope_structure: bool = False,
 ) -> tuple[dict[str, Any], dict[str, bytes]]:
     """Read and hash-verify a sharded catalog directory against its manifest."""
     root = Path(root)
@@ -623,7 +664,12 @@ def verify_sharded_tree(
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise ValueError(f"Missing v2 manifest file: {manifest_path}")
 
-    manifest_raw = manifest_path.read_bytes()
+    initial_limit = (
+        limits.maximum_manifest_bytes
+        if limits is not None
+        else max(cfg.maximum_manifest_bytes for cfg in DEFAULT_LIMITS_BY_GAME.values())
+    )
+    manifest_raw = _read_bounded_file(manifest_path, initial_limit, label="v2 manifest")
     if manifest_path.parent.name == "manifests" and manifest_path.suffix == ".json":
         expected_manifest_digest = sha256_hex(manifest_raw)
         if manifest_path.stem != expected_manifest_digest:
@@ -631,10 +677,27 @@ def verify_sharded_tree(
                 f"Immutable manifest digest mismatch: {manifest_path.stem} != {expected_manifest_digest}"
             )
     manifest_obj = json.loads(manifest_raw)
+    if not isinstance(manifest_obj, Mapping):
+        raise ValueError("v2 manifest must be a JSON object")
     if set(manifest_obj.keys()) == ENVELOPE_KEYS:
-        payload_bytes = validate_signed_envelope(manifest_obj)
+        if not allow_unverified_envelope_structure:
+            raise ValueError(
+                "Signed v2 manifest envelopes require cryptographic signature verification "
+                "(PR 3.2); unauthenticated structural loading is disabled by default"
+            )
+        payload_bytes = validate_signed_envelope_bytes(manifest_raw, max_bytes=initial_limit)
+        if len(payload_bytes) > initial_limit:
+            raise ValueError(f"Decoded manifest payload exceeds byte limit {initial_limit}")
         manifest_obj = json.loads(payload_bytes)
-    validated = validate_manifest_payload(manifest_obj, limits=limits)
+        if not isinstance(manifest_obj, Mapping):
+            raise ValueError("Decoded v2 manifest payload must be a JSON object")
+
+    game_limits = limits or limits_for_game(str(manifest_obj.get("game") or ""))
+    if len(manifest_raw) > game_limits.maximum_manifest_bytes:
+        raise ValueError(
+            f"v2 manifest exceeds game byte limit: {len(manifest_raw)} > {game_limits.maximum_manifest_bytes}"
+        )
+    validated = validate_manifest_payload(manifest_obj, limits=game_limits)
     effective_limits = limits or limits_for_game(validated["game"])
 
     shard_bytes_by_id: dict[str, bytes] = {}
@@ -642,10 +705,13 @@ def verify_sharded_tree(
         shard_file = _safe_child(root, entry["path"])
         if not shard_file.is_file():
             raise ValueError(f"Missing shard file: {entry['path']}")
-        size = shard_file.stat().st_size
-        if size > effective_limits.maximum_shard_bytes or size != entry["bytes"]:
-            raise ValueError(f"Shard size mismatch for {entry['path']}: {size} != {entry['bytes']}")
-        raw = shard_file.read_bytes()
+        if entry["bytes"] > effective_limits.maximum_shard_bytes:
+            raise ValueError(f"Manifest shard byte count exceeds limit: {entry['bytes']}")
+        raw = _read_bounded_file(
+            shard_file,
+            entry["bytes"],
+            label=f"shard {entry['path']}",
+        )
         if len(raw) != entry["bytes"] or sha256_hex(raw) != entry["sha256"]:
             raise ValueError(f"Corrupt shard hash/length at {entry['path']}")
         shard_bytes_by_id[entry["id"]] = raw

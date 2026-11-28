@@ -427,6 +427,19 @@ def validate_yugioh_v2_assembled(
     shard_entries = {entry["id"]: entry for entry in manifest["shards"]}
     if "meta" not in shard_entries or "cards" not in shard_entries:
         raise ValueError("Yu-Gi-Oh! v2 manifest missing required meta or cards shard")
+    for entry in manifest["shards"]:
+        kind = entry["kind"]
+        sid = entry["id"]
+        if kind not in {"metadata", "cards", "set"}:
+            raise ValueError(f"Unsupported shard kind {kind!r} in Yu-Gi-Oh! v2 catalog")
+        if kind == "metadata" and sid != "meta":
+            raise ValueError(f"Unexpected metadata shard id {sid!r}")
+        if kind == "cards" and sid != "cards":
+            raise ValueError(f"Unexpected cards shard id {sid!r}")
+        if kind == "metadata" and sid not in shards_by_id:
+            raise ValueError("Missing metadata shard payload")
+    if shard_entries["meta"]["kind"] != "metadata" or shard_entries["cards"]["kind"] != "cards":
+        raise ValueError("meta/cards shard entries have wrong kinds")
 
     meta_doc = json.loads(shards_by_id["meta"])
     require_allowed_keys(meta_doc, required=META_SHARD_REQUIRED, allowed=META_SHARD_ALLOWED, context="yugioh.v2.meta")
@@ -445,11 +458,20 @@ def validate_yugioh_v2_assembled(
     sets_required = SET_REQUIRED_FULL if strict else SET_REQUIRED_MINIMAL
     sets_by_g: dict[int, dict[str, Any]] = {}
     set_dates_by_g: dict[int, str] = {}
+    seen_refs: set[str] = set()
     for raw_set in meta_doc["sets"]:
         require_allowed_keys(raw_set, required=sets_required, allowed=SET_ALLOWED_FULL, context="yugioh.v2.set")
         gid = raw_set["g"]
         if type(gid) is not int or gid in sets_by_g:
             raise ValueError(f"Duplicate or invalid set groupID {gid!r} in meta shard")
+        ref = raw_set.get("ref")
+        if strict:
+            if gid < 0 and ref is None:
+                raise ValueError(f"Reference set {gid} missing ref slug in meta shard")
+            if ref is not None:
+                if gid >= 0 or not isinstance(ref, str) or not re.fullmatch(r"[a-z0-9-]{1,48}", ref) or ref in seen_refs:
+                    raise ValueError(f"Invalid reference set entry {raw_set!r} in meta shard")
+                seen_refs.add(ref)
         sets_by_g[gid] = raw_set
         set_dates_by_g[gid] = str(raw_set.get("d") or "")
 
@@ -469,6 +491,8 @@ def validate_yugioh_v2_assembled(
     for raw_card in cards_doc["cards"]:
         require_allowed_keys(raw_card, required=cards_required, allowed=CARD_ALLOWED_FULL, context="yugioh.v2.card")
         cid = str(raw_card["id"]).lower()
+        if strict and str(uuid.UUID(cid)) != raw_card["id"]:
+            raise ValueError(f"Non-canonical card UUID {raw_card['id']!r} in cards shard")
         if cid in card_index_by_id:
             raise ValueError(f"Duplicate card UUID {cid!r} in cards shard")
         card_index_by_id[cid] = len(cards_list)
@@ -476,8 +500,11 @@ def validate_yugioh_v2_assembled(
 
     partition_printing_ids: dict[str, list[str]] = {}
     seen_product_ids: set[int] = set()
+    by_code: dict[str, list[dict[str, Any]]] = {}
     reassembled_printings: list[dict[str, Any]] = []
     reassembled_refs: list[dict[str, Any]] = []
+
+    printing_required = {"id", "c", "g", "cid", "r", "pn", "e", "ec", "pe"} if strict else {"id", "c", "g", "cid", "e", "ec"}
 
     for entry in manifest["shards"]:
         if entry["kind"] != "set":
@@ -497,19 +524,41 @@ def validate_yugioh_v2_assembled(
             raise ValueError(f"Set shard {shard_id!r} references unknown set {shard_gid}")
         if entry.get("partitionKey") != str(shard_gid):
             raise ValueError(f"Set shard {shard_id!r} partitionKey mismatches g={shard_gid}")
-        if shard_doc.get("ref") != sets_by_g[shard_gid].get("ref"):
+        set_ref = sets_by_g[shard_gid].get("ref")
+        if shard_doc.get("ref") != set_ref:
             raise ValueError(f"Set shard {shard_id!r} ref mismatches meta shard")
+        expected_shard_id = f"ref:{set_ref}" if set_ref is not None else f"set:{shard_gid}"
+        if shard_id != expected_shard_id:
+            raise ValueError(f"Set shard id {shard_id!r} != expected {expected_shard_id!r}")
 
         ids_in_shard: list[str] = []
         for is_ref, key in ((False, "printings"), (True, "referencePrintings")):
             for raw_row in shard_doc.get(key, []):
                 require_allowed_keys(
                     raw_row,
-                    required={"id", "c", "g", "cid", "e", "ec"},
+                    required=printing_required,
                     allowed=V2_PRINTING_ALLOWED,
                     context=f"yugioh.v2.shard[{shard_id}].{key}",
                 )
                 pid_str = str(raw_row["id"]).lower()
+                cid = str(raw_row["cid"]).lower()
+                if strict:
+                    if str(uuid.UUID(pid_str)) != raw_row["id"]:
+                        raise ValueError(f"Non-canonical printing UUID {raw_row['id']!r} in shard {shard_id!r}")
+                    if str(uuid.UUID(cid)) != raw_row["cid"]:
+                        raise ValueError(f"Non-canonical cid UUID {raw_row['cid']!r} on printing {pid_str!r}")
+                    if not isinstance(raw_row["r"], str) or not raw_row["r"]:
+                        raise ValueError(f"Missing/empty rarity r on printing {pid_str!r}")
+                    if not isinstance(raw_row["pn"], str) or not raw_row["pn"]:
+                        raise ValueError(f"Missing/empty productName pn on printing {pid_str!r}")
+                    if (not isinstance(raw_row["e"], list) or len(raw_row["e"]) != len(set(raw_row["e"]))
+                            or not set(raw_row["e"]) <= VALID_EDITIONS):
+                        raise ValueError(f"Invalid editions e on printing {pid_str!r}")
+                    if (not isinstance(raw_row["pe"], list) or len(raw_row["pe"]) != len(set(raw_row["pe"]))
+                            or not set(raw_row["pe"]) <= VALID_EDITIONS):
+                        raise ValueError(f"Invalid pricedEditions pe on printing {pid_str!r}")
+                    if raw_row["ec"] and (not raw_row["e"] or not raw_row.get("ee")):
+                        raise ValueError(f"Certified printing {pid_str!r} missing editions or editionEvidence")
                 ids_in_shard.append(pid_str)
                 if raw_row["g"] != shard_gid:
                     raise ValueError(
@@ -517,7 +566,6 @@ def validate_yugioh_v2_assembled(
                     )
                 if not is_ref and sets_by_g[shard_gid].get("ref") is not None:
                     raise ValueError(f"Non-reference printing {pid_str!r} placed in reference set shard {shard_id!r}")
-                cid = str(raw_row["cid"]).lower()
                 if cid not in card_index_by_id:
                     raise ValueError(f"Dangling card UUID cid={cid!r} on printing {pid_str!r}")
                 product_id = raw_row.get("p")
@@ -528,6 +576,13 @@ def validate_yugioh_v2_assembled(
                     market_group = raw_row.get("pg", shard_gid)
                     if market_group not in sets_by_g or market_group <= 0:
                         raise ValueError(f"Invalid market group {market_group!r} on printing {pid_str!r}")
+                elif strict:
+                    members = raw_row.get("m") or []
+                    if (not is_ref or raw_row.get("pg") is not None or raw_row["pe"]
+                            or raw_row["ec"] or raw_row.get("pf") is not None
+                            or set(raw_row["e"]) != {item["e"] for item in members}
+                            or any(item["t"] != "independentlyReviewed" or item.get("q") is not None for item in members)):
+                        raise ValueError(f"Invalid unpriced reference printing {pid_str!r}")
                 if strict:
                     _validate_membership(
                         raw_row.get("m"),
@@ -545,6 +600,8 @@ def validate_yugioh_v2_assembled(
                         )
                         if parse_iso_utc(raw_row["pf"]["capturedAt"]) > captured_dt:
                             raise ValueError(f"Printing {pid_str!r} family evidence exceeds capturedAt")
+                    if raw_row["c"]:
+                        by_code.setdefault(raw_row["c"], []).append(raw_row)
 
                 row_v1 = dict(raw_row)
                 row_v1.pop("cid")
@@ -557,6 +614,14 @@ def validate_yugioh_v2_assembled(
         partition_printing_ids[shard_id] = ids_in_shard
 
     validate_global_partition_uniqueness(partition_printing_ids)
+
+    if strict:
+        for code in auto_codes:
+            family = by_code.get(code, [])
+            if (len(family) != 1 or family[0].get("art") is not None
+                    or family[0].get("ir") is not None
+                    or not (family[0]["ec"] or family[0].get("pf") is not None)):
+                raise ValueError(f"autoEligibleCode {code!r} violates singleton/admission invariant")
 
     reassembled_printings.sort(key=lambda row: _reassembled_row_sort_key(row, set_dates_by_g))
     reassembled_refs.sort(key=lambda row: _reassembled_row_sort_key(row, set_dates_by_g))

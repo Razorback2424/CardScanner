@@ -370,6 +370,106 @@ class Stage3ShardingTests(unittest.TestCase):
         changed_ids = [sid for sid in hashes_before if hashes_before[sid] != hashes_after[sid]]
         self.assertEqual(changed_ids, [f"set:{target_gid}"])
 
+    def test_bounded_reads_reject_oversized_and_malformed_inputs_before_parsing(self) -> None:
+        doc = _sample_v1_catalog()
+        manifest, shard_bytes = ygo_v2.build_yugioh_v2_from_v1(doc)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            sharding.write_sharded_tree(root, manifest=manifest, shard_bytes_by_path=shard_bytes)
+
+            # 1. Oversized non-JSON garbage manifest exceeds byte limit BEFORE JSON parsing.
+            oversized = root / "manifest.json"
+            oversized.write_bytes(b"{" * (sharding.limits_for_game("yugioh").maximum_manifest_bytes + 128))
+            with self.assertRaisesRegex(ValueError, "exceeds byte limit"):
+                sharding.verify_sharded_tree(root, limits=sharding.limits_for_game("yugioh"))
+            oversized.write_bytes(b"{" * (sharding.limits_for_game("magic").maximum_manifest_bytes + 128))
+            with self.assertRaisesRegex(ValueError, "exceeds byte limit"):
+                sharding.verify_sharded_tree(root)
+
+            # 2. Malformed JSON manifest fails closed cleanly.
+            oversized.write_bytes(b"{not-json")
+            with self.assertRaises(json.JSONDecodeError):
+                sharding.verify_sharded_tree(root)
+
+            # 3. Signed envelope raw bytes exceeding max_bytes rejected BEFORE JSON parsing.
+            oversized_raw = b"{\"keyID\":\"yugioh-test\",\"payload\":\"AAAA\",\"signature\":\"" + b"A" * 512 + b"\"}"
+            with self.assertRaisesRegex(ValueError, "raw bytes exceed limit"):
+                sharding.validate_signed_envelope_bytes(oversized_raw, game="yugioh", max_bytes=128)
+
+            # 4. Signed manifest envelope cannot be loaded unauthenticated by default.
+            payload_b64 = sharding.encode_url(sharding.canonical_bytes(manifest))
+            env = {
+                "keyID": "yugioh-test-01",
+                "payload": payload_b64,
+                "signature": sharding.encode_url(b"\x01" * 64),
+            }
+            oversized.write_bytes(sharding.canonical_bytes(env))
+            with self.assertRaisesRegex(ValueError, "cryptographic signature verification"):
+                sharding.verify_sharded_tree(root)
+            # Explicit structural-only mode succeeds for framing tests ONLY.
+            verified_manifest, _ = sharding.verify_sharded_tree(
+                root, allow_unverified_envelope_structure=True
+            )
+            self.assertEqual(verified_manifest["generation"], manifest["generation"])
+
+    def test_strict_assembled_validation_and_parity_reader_reject_semantic_tampering(self) -> None:
+        doc = _sample_v1_catalog()
+        manifest, shard_bytes = ygo_v2.build_yugioh_v2_from_v1(doc)
+        by_id = {e["id"]: shard_bytes[e["path"]] for e in manifest["shards"]}
+
+        # 1. Unexpected shard kind ('supplement') rejected in Yu-Gi-Oh! strict validation.
+        bad_supp_manifest = copy.deepcopy(manifest)
+        supp_raw = sharding.canonical_bytes({"note": "extra"})
+        supp_digest = sharding.sha256_hex(supp_raw)
+        bad_supp_manifest["shards"].append({
+            "id": "extra-supp",
+            "kind": "supplement",
+            "path": f"yugioh/v2/shards/{supp_digest}.json",
+            "sha256": supp_digest,
+            "bytes": len(supp_raw),
+        })
+        bad_supp_manifest["totalShardBytes"] += len(supp_raw)
+        with self.assertRaisesRegex(ValueError, "Unsupported shard kind"):
+            ygo_v2.validate_yugioh_v2_assembled(
+                bad_supp_manifest, dict(by_id, **{"extra-supp": supp_raw})
+            )
+
+        # 2. Set shard ID / groupID mismatch rejected.
+        wrong_id_manifest = copy.deepcopy(manifest)
+        for entry in wrong_id_manifest["shards"]:
+            if entry["id"] == "set:100":
+                entry["id"] = "set:999"
+        with self.assertRaisesRegex(ValueError, "Set shard id"):
+            ygo_v2.validate_yugioh_v2_assembled(
+                wrong_id_manifest, dict(by_id, **{"set:999": by_id["set:100"]})
+            )
+
+        # 3. Malformed uppercase UUID rejected under strict=True.
+        upper_obj = json.loads(by_id["set:100"])
+        upper_obj["printings"][0]["id"] = PRINT_1_UUID.upper()
+        with self.assertRaisesRegex(ValueError, "Non-canonical printing UUID"):
+            ygo_v2.validate_yugioh_v2_assembled(
+                manifest, dict(by_id, **{"set:100": sharding.canonical_bytes(upper_obj)})
+            )
+
+        # 4. Missing required printing field ('r') rejected under strict=True.
+        no_rarity = json.loads(by_id["set:100"])
+        del no_rarity["printings"][0]["r"]
+        with self.assertRaisesRegex(ValueError, "missing required keys"):
+            ygo_v2.validate_yugioh_v2_assembled(
+                manifest, dict(by_id, **{"set:100": sharding.canonical_bytes(no_rarity)})
+            )
+
+        # 5. catalog_parity reader runs strict=True (rejects future membership timestamp > capturedAt).
+        future_doc = copy.deepcopy(doc)
+        future_doc["printings"][0]["m"][0]["s"] = "2099-01-01T00:00:00Z"
+        m_rel, s_rel = ygo_v2.build_yugioh_v2_from_v1(future_doc, strict=False)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            sharding.write_sharded_tree(root, manifest=m_rel, shard_bytes_by_path=s_rel)
+            with self.assertRaisesRegex(ValueError, "exceeds capturedAt"):
+                parity.READERS["yugioh"](root)
+
 
 if __name__ == "__main__":
     unittest.main()
