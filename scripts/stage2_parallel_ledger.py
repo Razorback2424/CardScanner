@@ -186,8 +186,6 @@ class GitHubApiFetcher:
             for artifact in artifacts
             if str(artifact.get("name") or "").startswith(name_prefix)
         ]
-        if not matching:
-            return None
         unexpired = [artifact for artifact in matching if not artifact.get("expired", False)]
         if unexpired:
             artifact_id = unexpired[0]["id"]
@@ -203,8 +201,9 @@ class GitHubApiFetcher:
         return load_archived_artifact_json(
             archived_artifacts_dir=getattr(self, "archived_artifacts_dir", DEFAULT_ARCHIVED_ARTIFACTS_DIR),
             run_id=run_id,
-            artifact_id=matching[0].get("id"),
-            artifact_name=str(matching[0].get("name") or ""),
+            artifact_id=matching[0].get("id") if matching else None,
+            artifact_name=str(matching[0].get("name") or "") if matching else None,
+            name_prefix=name_prefix,
             filename=filename,
         )
 
@@ -214,10 +213,11 @@ def load_archived_artifact_json(
     archived_artifacts_dir: Path | None,
     run_id: int,
     artifact_id: int | str | None,
-    artifact_name: str,
+    artifact_name: str | None,
     filename: str,
+    name_prefix: str = "",
 ) -> dict[str, Any] | None:
-    """Load an expired baseline artifact strictly from a hash-pinned local archive."""
+    """Load an expired or purged baseline artifact strictly from a hash-pinned local archive."""
     if archived_artifacts_dir is None:
         return None
     archive_dir = Path(archived_artifacts_dir)
@@ -230,29 +230,32 @@ def load_archived_artifact_json(
         return None
     if not isinstance(manifest, dict) or manifest.get("schemaVersion") != 1:
         return None
-    for entry in manifest.get("artifacts", []):
-        if not isinstance(entry, dict):
-            continue
-        if (
-            entry.get("runId") == run_id
-            and entry.get("artifactName") == artifact_name
-            and entry.get("filename") == filename
-            and (artifact_id is None or entry.get("artifactId") == artifact_id)
-        ):
-            rel = str(entry.get("archivedFile") or "")
-            if not rel:
-                return None
-            target = archive_dir / rel
-            if target.is_symlink() or not target.is_file():
-                return None
-            resolved = target.resolve()
-            if not resolved.is_relative_to(archive_dir.resolve()):
-                return None
-            raw = target.read_bytes()
-            if len(raw) != entry.get("bytes") or hashlib.sha256(raw).hexdigest() != entry.get("sha256"):
-                return None
-            return json.loads(raw.decode("utf-8"))
-    return None
+    candidates = [
+        entry
+        for entry in manifest.get("artifacts", [])
+        if isinstance(entry, dict)
+        and entry.get("runId") == run_id
+        and entry.get("filename") == filename
+        and (not name_prefix or str(entry.get("artifactName") or "").startswith(name_prefix))
+        and (artifact_id is None or entry.get("artifactId") == artifact_id)
+        and (not artifact_name or entry.get("artifactName") == artifact_name)
+    ]
+    if len(candidates) != 1:
+        return None
+    entry = candidates[0]
+    rel = str(entry.get("archivedFile") or "")
+    if not rel:
+        return None
+    target = archive_dir / rel
+    if target.is_symlink() or not target.is_file():
+        return None
+    resolved = target.resolve()
+    if not resolved.is_relative_to(archive_dir.resolve()):
+        return None
+    raw = target.read_bytes()
+    if len(raw) != entry.get("bytes") or hashlib.sha256(raw).hexdigest() != entry.get("sha256"):
+        return None
+    return json.loads(raw.decode("utf-8"))
 
 
 def _resolve_jobs(run: dict[str, Any], fetcher: GitHubApiFetcher | None) -> list[dict[str, Any]] | None:
@@ -389,12 +392,13 @@ def _load_readiness_report(
     if current_run_id is not None and run.get("id") == current_run_id and current_readiness_report is not None:
         return current_readiness_report
     expired_meta = run.get("expiredArtifact")
-    if isinstance(expired_meta, dict) and "id" in run:
+    if (isinstance(expired_meta, dict) or run.get("artifactPurged") is True) and "id" in run:
         return load_archived_artifact_json(
             archived_artifacts_dir=archived_artifacts_dir,
             run_id=int(run["id"]),
-            artifact_id=expired_meta.get("id"),
-            artifact_name=str(expired_meta.get("name") or ""),
+            artifact_id=expired_meta.get("id") if isinstance(expired_meta, dict) else None,
+            artifact_name=str(expired_meta.get("name") or "") if isinstance(expired_meta, dict) else None,
+            name_prefix=READINESS_ARTIFACT_PREFIX,
             filename=READINESS_ARTIFACT_FILENAME,
         )
     if fetcher is None or "id" not in run:
@@ -603,12 +607,13 @@ def _evaluate_cache_run(
     expired_meta = run.get("expiredArtifact")
     if "cacheReport" in run:
         report = run["cacheReport"] if isinstance(run["cacheReport"], dict) else None
-    elif isinstance(expired_meta, dict) and "id" in run:
+    elif (isinstance(expired_meta, dict) or run.get("artifactPurged") is True) and "id" in run:
         report = load_archived_artifact_json(
             archived_artifacts_dir=archived_artifacts_dir,
             run_id=int(run["id"]),
-            artifact_id=expired_meta.get("id"),
-            artifact_name=str(expired_meta.get("name") or ""),
+            artifact_id=expired_meta.get("id") if isinstance(expired_meta, dict) else None,
+            artifact_name=str(expired_meta.get("name") or "") if isinstance(expired_meta, dict) else None,
+            name_prefix=CACHE_ARTIFACT_PREFIX,
             filename=CACHE_ARTIFACT_FILENAME,
         )
     elif fetcher is not None and "id" in run:
@@ -849,7 +854,7 @@ def evaluate_parallel_window(
         ("r2-cache-verification.yml", cache_runs),
     ):
         for entry in entries:
-            if entry["classification"] in {"failed", "missing_or_invalid_artifact"}:
+            if entry["classification"] in {"failed", "missing_or_invalid_artifact", "unverified_cache"}:
                 failed_runs.append({"workflow": wf_key, **entry})
 
     elapsed_hours = max(0.0, (observed_now - clock_anchor).total_seconds() / 3600.0)

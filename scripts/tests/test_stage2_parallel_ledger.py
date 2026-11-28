@@ -251,7 +251,19 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
         self.assertEqual(summary["gateStatus"], "BLOCKED")
         self.assertEqual(summary["missingPriceDays"], ["2026-12-04"])
         self.assertEqual(summary["verifiedPricePublishes"], 6)
+        self.assertEqual(summary["failureCount"], 1)
         self.assertTrue(any(r["classification"] == "unverified_cache" for r in summary["yugiohRuns"]))
+
+        # Even if all 7 consecutive days also have verified publishes, an extra unverified_cache run blocks acceptance.
+        runs_full_plus_unverified = _full_seven_day_runs() + [
+            _make_yugioh_run(9098, "2026-12-04T19:15:00Z", enforce_step_conclusion="success")
+        ]
+        summary_extra = ledger.evaluate_parallel_window(runs_full_plus_unverified, now_iso="2026-12-05T15:38:07Z")
+        self.assertEqual(summary_extra["gateStatus"], "BLOCKED")
+        self.assertEqual(summary_extra["verifiedPricePublishes"], 7)
+        self.assertEqual(summary_extra["missingPriceDays"], [])
+        self.assertEqual(summary_extra["failureCount"], 1)
+        self.assertEqual(summary_extra["failures"][0]["classification"], "unverified_cache")
 
     def test_failed_firebase_backup_blocks_gate(self) -> None:
         runs = _full_seven_day_runs()
@@ -459,6 +471,56 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
             self.assertEqual(summary_tampered["gateStatus"], "BLOCKED")
             self.assertEqual(summary_tampered["strictReadinessPasses"], 0)
             self.assertEqual(summary_tampered["failures"][0]["classification"], "missing_or_invalid_artifact")
+
+    def test_purged_github_artifact_listing_falls_back_to_hash_pinned_archive_and_fails_on_unarchived(self) -> None:
+        archive_dir = REPO_ROOT / "docs/plans/evidence/stage2-baseline"
+
+        class PurgedGitHubFetcher(ledger.GitHubApiFetcher):
+            def __init__(self) -> None:
+                super().__init__("Razorback2424/CardScanner", archived_artifacts_dir=archive_dir)
+
+            def _run_gh(self, args: list[str], *, text: bool):
+                endpoint = args[-1]
+                if endpoint.endswith("/artifacts?per_page=100"):
+                    return json.dumps([{"artifacts": []}])
+                raise AssertionError(f"Unexpected gh call: {args}")
+
+        fetcher = PurgedGitHubFetcher()
+        # Both Day-0 baseline runs recover cleanly when GitHub returns an empty artifacts list.
+        runs = _full_seven_day_runs()
+        runs[0].pop("cacheReport", None)
+        runs[-1].pop("readinessReport", None)
+        summary_ok = ledger.evaluate_parallel_window(
+            runs,
+            now_iso="2026-12-05T16:15:00Z",
+            fetcher=fetcher,
+            archived_artifacts_dir=archive_dir,
+        )
+        self.assertEqual(summary_ok["gateStatus"], "PASSED")
+        self.assertEqual(summary_ok["verifiedCacheBaselinePasses"], 1)
+        self.assertEqual(summary_ok["strictReadinessPasses"], 1)
+
+        # Offline representation (artifactPurged=True) recovers cleanly, and unarchived purged run fails closed.
+        purged_runs = _full_seven_day_runs()
+        purged_runs[0].pop("cacheReport", None)
+        purged_runs[0]["artifactPurged"] = True
+        purged_runs[-1].pop("readinessReport", None)
+        purged_runs[-1]["artifactPurged"] = True
+        self.assertEqual(
+            ledger.evaluate_parallel_window(purged_runs, now_iso="2026-12-05T16:15:00Z", archived_artifacts_dir=archive_dir)["gateStatus"],
+            "PASSED",
+        )
+
+        unarchived_run = _make_readiness_run(999999, "2026-11-29T16:15:00Z", omit_report=True)
+        unarchived_run["artifactPurged"] = True
+        summary_missing = ledger.evaluate_parallel_window(
+            purged_runs + [unarchived_run],
+            now_iso="2026-12-05T16:15:00Z",
+            fetcher=fetcher,
+            archived_artifacts_dir=archive_dir,
+        )
+        self.assertEqual(summary_missing["gateStatus"], "BLOCKED")
+        self.assertEqual(summary_missing["failures"][0]["classification"], "missing_or_invalid_artifact")
 
 
 if __name__ == "__main__":
