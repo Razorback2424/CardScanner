@@ -233,7 +233,8 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
             firebase_conclusion="skipped",
         )
         summary = ledger.evaluate_parallel_window(runs, now_iso="2026-12-05T15:38:07Z")
-        self.assertEqual(summary["gateStatus"], "IN_PROGRESS")
+        self.assertEqual(summary["gateStatus"], "BLOCKED")
+        self.assertEqual(summary["missingPriceDays"], ["2026-12-04"])
         self.assertEqual(summary["verifiedPricePublishes"], 6)
         self.assertEqual(len(summary["distinctPriceDays"]), 6)
         self.assertEqual(summary["failureCount"], 0)
@@ -247,7 +248,8 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
             enforce_step_conclusion="success",
         )
         summary = ledger.evaluate_parallel_window(runs, now_iso="2026-12-05T15:38:07Z")
-        self.assertEqual(summary["gateStatus"], "IN_PROGRESS")
+        self.assertEqual(summary["gateStatus"], "BLOCKED")
+        self.assertEqual(summary["missingPriceDays"], ["2026-12-04"])
         self.assertEqual(summary["verifiedPricePublishes"], 6)
         self.assertTrue(any(r["classification"] == "unverified_cache" for r in summary["yugiohRuns"]))
 
@@ -400,6 +402,7 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
             "schedule:",
             'cron: "15 16 * * *"',
             "actions: read",
+            "retention-days: 30",
             "github.event_name == 'schedule' || inputs.run_live_readiness == true",
             "parallel-validation-ledger:",
             "scripts/stage2_parallel_ledger.py",
@@ -407,6 +410,55 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
             "--current-readiness-report",
         ):
             self.assertIn(expected, wf)
+        self.assertNotIn("retention-days: 7", wf)
+
+    def test_missing_day_within_window_blocks_even_with_seven_distinct_days(self) -> None:
+        runs = _full_seven_day_runs()
+        # Drop 2026-11-30 and replace with extra 2026-12-05 run (still 7 distinct days total).
+        runs = [r for r in runs if not (r.get("path", "").endswith("yugioh-catalog.yml") and r["created_at"].startswith("2026-11-30"))]
+        runs.append(_make_yugioh_run(46158439999, "2026-12-05T15:15:00Z"))
+
+        summary_end = ledger.evaluate_parallel_window(runs, now_iso="2026-12-05T16:15:00Z")
+        self.assertEqual(summary_end["gateStatus"], "BLOCKED")
+        self.assertEqual(summary_end["missingPriceDays"], ["2026-11-30"])
+        self.assertEqual(len(summary_end["distinctPriceDays"]), 7)
+
+        summary_mid = ledger.evaluate_parallel_window(runs, now_iso="2026-12-01T16:15:00Z")
+        self.assertEqual(summary_mid["gateStatus"], "BLOCKED")
+        self.assertEqual(summary_mid["missingPriceDays"], ["2026-11-30"])
+
+    def test_expired_day0_readiness_artifact_uses_hash_pinned_archive_and_fails_on_tamper(self) -> None:
+        runs = _full_seven_day_runs()
+        # Replace inline Day-0 readiness report with expired artifact reference matching Day-0 baseline archive.
+        runs[-1] = _make_readiness_run(46160858877, "2026-11-28T15:38:07Z", omit_report=True)
+        runs[-1]["expiredArtifact"] = {
+            "id": 15270130359,
+            "name": "live-rollback-readiness-46160858877-1",
+        }
+        archive_dir = REPO_ROOT / "docs/plans/evidence/stage2-baseline"
+        summary_ok = ledger.evaluate_parallel_window(
+            runs,
+            now_iso="2026-12-05T16:15:00Z",
+            archived_artifacts_dir=archive_dir,
+        )
+        self.assertEqual(summary_ok["gateStatus"], "PASSED")
+        self.assertEqual(summary_ok["strictReadinessPasses"], 1)
+
+        # Tampered archive or missing archive fails closed.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tampered_dir = Path(tmpdir)
+            for child in archive_dir.iterdir():
+                (tampered_dir / child.name).write_bytes(child.read_bytes())
+            target = tampered_dir / "46160858877-live-rollback-readiness.json"
+            target.write_bytes(target.read_bytes() + b" ")
+            summary_tampered = ledger.evaluate_parallel_window(
+                runs,
+                now_iso="2026-12-05T16:15:00Z",
+                archived_artifacts_dir=tampered_dir,
+            )
+            self.assertEqual(summary_tampered["gateStatus"], "BLOCKED")
+            self.assertEqual(summary_tampered["strictReadinessPasses"], 0)
+            self.assertEqual(summary_tampered["failures"][0]["classification"], "missing_or_invalid_artifact")
 
 
 if __name__ == "__main__":

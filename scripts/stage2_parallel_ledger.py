@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -23,6 +24,7 @@ DEFAULT_BASELINE_START = "2026-11-28T14:30:00Z"
 DEFAULT_WINDOW_START = "2026-11-28T15:10:00Z"
 DEFAULT_CLOCK_ANCHOR = "2026-11-28T15:38:07Z"
 DEFAULT_OUTPUT_PATH = Path("docs/plans/stage2-parallel-validation-ledger.md")
+DEFAULT_ARCHIVED_ARTIFACTS_DIR = Path("docs/plans/evidence/stage2-baseline")
 REQUIRED_DURATION_HOURS = 168.0
 REQUIRED_PRICE_DAYS = 7
 FUTURE_CLOCK_SKEW = timedelta(minutes=5)
@@ -114,8 +116,9 @@ def _find_by_name(items: list[dict[str, Any]] | None, name: str) -> dict[str, An
 class GitHubApiFetcher:
     """Thin wrapper over `gh api` returning parsed JSON jobs, artifacts, and zip payloads."""
 
-    def __init__(self, repo: str) -> None:
+    def __init__(self, repo: str, *, archived_artifacts_dir: Path | None = DEFAULT_ARCHIVED_ARTIFACTS_DIR) -> None:
         self.repo = repo
+        self.archived_artifacts_dir = archived_artifacts_dir
 
     def _run_gh(self, args: list[str], *, text: bool) -> Any:
         completed = subprocess.run(
@@ -182,20 +185,74 @@ class GitHubApiFetcher:
             artifact
             for artifact in artifacts
             if str(artifact.get("name") or "").startswith(name_prefix)
-            and not artifact.get("expired", False)
         ]
         if not matching:
             return None
-        artifact_id = matching[0]["id"]
-        raw_zip = self._run_gh(
-            ["api", f"repos/{self.repo}/actions/artifacts/{artifact_id}/zip"],
-            text=False,
+        unexpired = [artifact for artifact in matching if not artifact.get("expired", False)]
+        if unexpired:
+            artifact_id = unexpired[0]["id"]
+            raw_zip = self._run_gh(
+                ["api", f"repos/{self.repo}/actions/artifacts/{artifact_id}/zip"],
+                text=False,
+            )
+            with zipfile.ZipFile(io.BytesIO(raw_zip)) as zf:
+                for member in zf.namelist():
+                    if Path(member).name == filename:
+                        return json.loads(zf.read(member).decode("utf-8"))
+            return None
+        return load_archived_artifact_json(
+            archived_artifacts_dir=getattr(self, "archived_artifacts_dir", DEFAULT_ARCHIVED_ARTIFACTS_DIR),
+            run_id=run_id,
+            artifact_id=matching[0].get("id"),
+            artifact_name=str(matching[0].get("name") or ""),
+            filename=filename,
         )
-        with zipfile.ZipFile(io.BytesIO(raw_zip)) as zf:
-            for member in zf.namelist():
-                if Path(member).name == filename:
-                    return json.loads(zf.read(member).decode("utf-8"))
+
+
+def load_archived_artifact_json(
+    *,
+    archived_artifacts_dir: Path | None,
+    run_id: int,
+    artifact_id: int | str | None,
+    artifact_name: str,
+    filename: str,
+) -> dict[str, Any] | None:
+    """Load an expired baseline artifact strictly from a hash-pinned local archive."""
+    if archived_artifacts_dir is None:
         return None
+    archive_dir = Path(archived_artifacts_dir)
+    manifest_path = archive_dir / "manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(manifest, dict) or manifest.get("schemaVersion") != 1:
+        return None
+    for entry in manifest.get("artifacts", []):
+        if not isinstance(entry, dict):
+            continue
+        if (
+            entry.get("runId") == run_id
+            and entry.get("artifactName") == artifact_name
+            and entry.get("filename") == filename
+            and (artifact_id is None or entry.get("artifactId") == artifact_id)
+        ):
+            rel = str(entry.get("archivedFile") or "")
+            if not rel:
+                return None
+            target = archive_dir / rel
+            if target.is_symlink() or not target.is_file():
+                return None
+            resolved = target.resolve()
+            if not resolved.is_relative_to(archive_dir.resolve()):
+                return None
+            raw = target.read_bytes()
+            if len(raw) != entry.get("bytes") or hashlib.sha256(raw).hexdigest() != entry.get("sha256"):
+                return None
+            return json.loads(raw.decode("utf-8"))
+    return None
 
 
 def _resolve_jobs(run: dict[str, Any], fetcher: GitHubApiFetcher | None) -> list[dict[str, Any]] | None:
@@ -324,12 +381,22 @@ def _load_readiness_report(
     fetcher: GitHubApiFetcher | None,
     current_run_id: int | None,
     current_readiness_report: dict[str, Any] | None,
+    archived_artifacts_dir: Path | None,
 ) -> dict[str, Any] | None:
     if "readinessReport" in run:
         report = run["readinessReport"]
         return report if isinstance(report, dict) else None
     if current_run_id is not None and run.get("id") == current_run_id and current_readiness_report is not None:
         return current_readiness_report
+    expired_meta = run.get("expiredArtifact")
+    if isinstance(expired_meta, dict) and "id" in run:
+        return load_archived_artifact_json(
+            archived_artifacts_dir=archived_artifacts_dir,
+            run_id=int(run["id"]),
+            artifact_id=expired_meta.get("id"),
+            artifact_name=str(expired_meta.get("name") or ""),
+            filename=READINESS_ARTIFACT_FILENAME,
+        )
     if fetcher is None or "id" not in run:
         return None
     return fetcher.get_artifact_json(
@@ -347,6 +414,7 @@ def _evaluate_readiness_run(
     max_allowed: datetime,
     current_run_id: int | None,
     current_readiness_report: dict[str, Any] | None,
+    archived_artifacts_dir: Path | None,
 ) -> dict[str, Any]:
     run_id = run.get("id")
     run_conclusion = str(run.get("conclusion") or "")
@@ -423,6 +491,7 @@ def _evaluate_readiness_run(
         fetcher=fetcher,
         current_run_id=current_run_id,
         current_readiness_report=current_readiness_report,
+        archived_artifacts_dir=archived_artifacts_dir,
     )
     if report is None:
         return {
@@ -502,6 +571,7 @@ def _evaluate_cache_run(
     fetcher: GitHubApiFetcher | None,
     baseline_start: datetime,
     max_allowed: datetime,
+    archived_artifacts_dir: Path | None,
 ) -> dict[str, Any]:
     run_id = run.get("id")
     run_conclusion = str(run.get("conclusion") or "")
@@ -530,8 +600,17 @@ def _evaluate_cache_run(
             "reason": f"Staging cache verification job/run did not conclude success ({run_conclusion!r})",
         }
 
+    expired_meta = run.get("expiredArtifact")
     if "cacheReport" in run:
         report = run["cacheReport"] if isinstance(run["cacheReport"], dict) else None
+    elif isinstance(expired_meta, dict) and "id" in run:
+        report = load_archived_artifact_json(
+            archived_artifacts_dir=archived_artifacts_dir,
+            run_id=int(run["id"]),
+            artifact_id=expired_meta.get("id"),
+            artifact_name=str(expired_meta.get("name") or ""),
+            filename=CACHE_ARTIFACT_FILENAME,
+        )
     elif fetcher is not None and "id" in run:
         report = fetcher.get_artifact_json(
             int(run["id"]),
@@ -661,6 +740,7 @@ def evaluate_parallel_window(
     fetcher: GitHubApiFetcher | None = None,
     current_run_id: int | None = None,
     current_readiness_report: dict[str, Any] | None = None,
+    archived_artifacts_dir: Path | None = DEFAULT_ARCHIVED_ARTIFACTS_DIR,
 ) -> dict[str, Any]:
     """Compute Stage 2 parallel-hosting window evidence and gate status from workflow runs."""
     baseline_start = parse_iso_utc(baseline_start_iso, field_name="baseline_start")
@@ -719,6 +799,7 @@ def evaluate_parallel_window(
                     fetcher=fetcher,
                     baseline_start=baseline_start,
                     max_allowed=max_allowed,
+                    archived_artifacts_dir=archived_artifacts_dir,
                 )
             )
             continue
@@ -737,6 +818,7 @@ def evaluate_parallel_window(
                     max_allowed=max_allowed,
                     current_run_id=current_run_id,
                     current_readiness_report=current_readiness_report,
+                    archived_artifacts_dir=archived_artifacts_dir,
                 )
             )
 
@@ -746,6 +828,19 @@ def evaluate_parallel_window(
 
     distinct_price_days = sorted({r["date"] for r in verified_price_runs})
     distinct_readiness_days = sorted({r["date"] for r in strict_readiness_runs})
+    price_day_set = set(distinct_price_days)
+
+    required_price_dates = [window_start.date() + timedelta(days=offset) for offset in range(REQUIRED_PRICE_DAYS)]
+    required_price_days_list = [day.isoformat() for day in required_price_dates]
+    missing_price_days: list[str] = []
+    # Check both the canonical 7-day window and any extra elapsed day prior to target_end.date().
+    extra_days = max(0, (min(observed_now.date(), target_end.date()) - window_start.date()).days - REQUIRED_PRICE_DAYS)
+    for offset in range(REQUIRED_PRICE_DAYS + extra_days):
+        day = window_start.date() + timedelta(days=offset)
+        day_end = datetime(day.year, day.month, day.day, tzinfo=timezone.utc) + timedelta(days=1)
+        day_iso = day.isoformat()
+        if day_end <= observed_now and day_iso not in price_day_set:
+            missing_price_days.append(day_iso)
 
     failed_runs: list[dict[str, Any]] = []
     for wf_key, entries in (
@@ -763,13 +858,19 @@ def evaluate_parallel_window(
     gaps: list[str] = []
     if not verified_cache_runs:
         gaps.append("No verified staging Cloudflare cache baseline run in [baselineStart, observedNow]")
+    if missing_price_days:
+        gaps.append(
+            f"Missing continuous UTC day(s) of verified enforced price publishing: {', '.join(missing_price_days)}"
+        )
     if not verified_price_runs:
         gaps.append("No verified live R2-first price publish under cache enforcement")
-    elif len(distinct_price_days) < REQUIRED_PRICE_DAYS:
-        gaps.append(
-            f"Need {REQUIRED_PRICE_DAYS - len(distinct_price_days)} more distinct UTC day(s) "
-            f"of verified enforced price publishing ({len(distinct_price_days)}/{REQUIRED_PRICE_DAYS})"
-        )
+    else:
+        covered_required = sum(1 for d in required_price_days_list if d in price_day_set)
+        if covered_required < REQUIRED_PRICE_DAYS:
+            gaps.append(
+                f"Need {REQUIRED_PRICE_DAYS - covered_required} more consecutive UTC day(s) "
+                f"of verified enforced price publishing ({covered_required}/{REQUIRED_PRICE_DAYS})"
+            )
     if not strict_readiness_runs:
         gaps.append("No strict rollback-readiness pass with verified live-rollback-readiness.json artifact")
     if elapsed_hours < REQUIRED_DURATION_HOURS:
@@ -779,17 +880,21 @@ def evaluate_parallel_window(
     if failed_runs:
         gaps.append(f"{len(failed_runs)} workflow run(s) failed or lacked required artifact proof")
 
+    continuous_coverage = (
+        not missing_price_days
+        and all(day_iso in price_day_set for day_iso in required_price_days_list)
+    )
     passed = (
         not active_runs
         and not failed_runs
         and bool(verified_cache_runs)
-        and len(distinct_price_days) >= REQUIRED_PRICE_DAYS
+        and continuous_coverage
         and bool(strict_readiness_runs)
         and elapsed_hours >= REQUIRED_DURATION_HOURS
     )
     if passed:
         gate_status = "PASSED"
-    elif failed_runs:
+    elif failed_runs or missing_price_days:
         gate_status = "BLOCKED"
     else:
         gate_status = "IN_PROGRESS"
@@ -805,9 +910,11 @@ def evaluate_parallel_window(
         "remainingHours": round(remaining_hours, 2),
         "requiredHours": REQUIRED_DURATION_HOURS,
         "requiredPriceDays": REQUIRED_PRICE_DAYS,
+        "requiredPriceDaysList": required_price_days_list,
         "verifiedCacheBaselinePasses": len(verified_cache_runs),
         "verifiedPricePublishes": len(verified_price_runs),
         "distinctPriceDays": distinct_price_days,
+        "missingPriceDays": missing_price_days,
         "strictReadinessPasses": len(strict_readiness_runs),
         "distinctReadinessDays": distinct_readiness_days,
         "activeRunCount": len(active_runs),
@@ -843,6 +950,8 @@ def render_markdown(summary: dict[str, Any], *, repo: str = DEFAULT_REPO) -> str
         f"- **Verified enforced price publishes:** `{summary['verifiedPricePublishes']}` across "
         f"`{len(summary['distinctPriceDays'])}/{summary['requiredPriceDays']}` distinct UTC day(s) "
         f"({', '.join(summary['distinctPriceDays']) if summary['distinctPriceDays'] else 'none'})",
+        f"- **Missing continuous UTC price days:** "
+        f"`{', '.join(summary['missingPriceDays']) if summary['missingPriceDays'] else 'none'}`",
         f"- **Verified strict rollback-readiness passes:** `{summary['strictReadinessPasses']}` across "
         f"`{len(summary['distinctReadinessDays'])}` distinct UTC day(s) "
         f"({', '.join(summary['distinctReadinessDays']) if summary['distinctReadinessDays'] else 'none'})",
@@ -928,6 +1037,8 @@ def render_markdown(summary: dict[str, Any], *, repo: str = DEFAULT_REPO) -> str
                     "verifiedCacheBaselinePasses",
                     "verifiedPricePublishes",
                     "distinctPriceDays",
+                    "requiredPriceDaysList",
+                    "missingPriceDays",
                     "strictReadinessPasses",
                     "distinctReadinessDays",
                     "activeRunCount",
@@ -962,6 +1073,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input-json", type=Path, default=None, help="Offline runs JSON array/dict")
     parser.add_argument("--current-run-id", type=int, default=None)
     parser.add_argument("--current-readiness-report", type=Path, default=None)
+    parser.add_argument("--archived-artifacts-dir", type=Path, default=DEFAULT_ARCHIVED_ARTIFACTS_DIR)
     parser.add_argument("--write", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--summary", action="store_true", help="Print JSON summary to stdout")
@@ -978,7 +1090,7 @@ def main(argv: list[str] | None = None) -> int:
         fetcher: GitHubApiFetcher | None = None
         runs = _load_runs_from_json(args.input_json)
     else:
-        fetcher = GitHubApiFetcher(args.repo)
+        fetcher = GitHubApiFetcher(args.repo, archived_artifacts_dir=args.archived_artifacts_dir)
         runs = fetcher.list_runs(since_date)
 
     summary = evaluate_parallel_window(
@@ -990,6 +1102,7 @@ def main(argv: list[str] | None = None) -> int:
         fetcher=fetcher,
         current_run_id=args.current_run_id,
         current_readiness_report=current_report,
+        archived_artifacts_dir=args.archived_artifacts_dir,
     )
 
     markdown = render_markdown(summary, repo=args.repo)
