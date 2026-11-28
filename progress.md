@@ -1,3 +1,57 @@
+# 2026-11-28 — Live Cloudflare staging cache verification and enforcement activation
+
+Completed Stage 2, Step 5 live Cloudflare staging cache verification on `main`
+(`c9343034`) after merging PR #82 and applying the four staging Cache Rules to
+`catalog-staging.scan-stash.com`.
+
+- Workflow run:
+  [`r2-cache-verification.yml` run `46155407293`](https://github.com/Razorback2424/CardScanner/actions/runs/46155407293)
+  (artifact `r2-staging-cache-verification-46155407293-1` →
+  `r2-cache-live-report.json`, checked `2026-11-28T14:35:26+00:00`).
+- Verified deployed ruleset inspection (`matchedRuleCount = 4`,
+  `totalEnabledZoneRules = 4` matching
+  [`Config/Cloudflare/catalog-cache-rules.json`](Config/Cloudflare/catalog-cache-rules.json)),
+  edge caching (`MISS` → `HIT` / `HIT`) across immutable catalog releases, v2
+  price build artifacts (including extensionless `tcgplayer/2/1110/prices`), and
+  `verified-builds/*.json`, edge bypass (`DYNAMIC`) + `304` `If-None-Match`
+  conditional revalidation across mutable pointers, scopes, and markers, edge
+  bypass with origin `public,max-age=300` headers on legacy v1 pricing paths,
+  and missing-object negative-cache prevention (`404` `BYPASS` pre-upload,
+  immediate `200` `MISS` post-upload, and `cleanedUp = true`).
+- Enabled `CLOUDFLARE_CACHE_ENFORCE = true` in GitHub Environment
+  `r2-catalog-production` and confirmed readback after all live checks passed.
+- Executed the first qualifying live R2-first price publication under
+  `CLOUDFLARE_CACHE_ENFORCE = true`
+  ([`yugioh-catalog.yml` run `46158438489`](https://github.com/Razorback2424/CardScanner/actions/runs/46158438489)
+  on `c9343034`): confirmed `origin_verified = true` (2,771 R2 objects),
+  targeted Cloudflare purge + canonical `DYNAMIC` readback (`cache_verified =
+  passed`), unchanged 4-game coverage (68,252 priced lanes across 53,664
+  products / 691 groups), Firebase backup finalization, byte-identical active
+  `v2/latest.json`, `v1/index.json`, and `v1/last-updated.txt` across R2 and
+  Firebase, and 3 preserved historical builds in `history.json`. Strict
+  live rollback readiness
+  ([`r2-rollback-readiness.yml` run `46160858877`](https://github.com/Razorback2424/CardScanner/actions/runs/46160858877))
+  subsequently reported `READY` under `quota_mode = strict` (certs 58.3 d /
+  78.37 d, storage headroom 88.12%, bandwidth headroom 98.24% 24h / 89.01% 30d).
+- Inspected the PR #82 `Catalog coverage regressions` failure on `main`-adjacent
+  docs/config branch ([`46115552364`](https://github.com/Razorback2424/CardScanner/actions/runs/46115552364)):
+  both failure lines reported
+  `CenteringNativePrecisionTests.testPrecisionEditingContextReplacementKeepsOldCallbacksOutOfNewField()`
+  after a 3.0 s macOS Intel runner UIKit stall between `view.window-detached`
+  (`1413 ms`) and `uikit.end` (`4413 ms`), which tripped the fixture's 4.4 s
+  wait timeout (`fixture.timeout` at `5654 ms`) and left a delayed
+  `commit.update-call` (`9361 ms`) during teardown (`log.lateEvents`). PR #82
+  changed zero Swift files and `iOS Release build and full-suite validation`
+  (`46115552270`) passed on the same commit; recorded as a likely runner timing
+  flake without modifying centering code or test assertions.
+- Recorded full evidence in the
+  [Cloudflare cache verification ledger](docs/plans/r2-cache-verification.md)
+  and [rollback readiness runbook](docs/plans/r2-rollback-readiness.md).
+  Qualifying live approved catalog publication under cache enforcement,
+  remaining Stage 2 recovery/roll-forward drills, client rollback rehearsal,
+  seven-day parallel publishing, production v2 client activation, and
+  production DNS cutover remain open.
+
 # 2026-11-27 — Canonical catalog hostname and production v2 release preparation
 
 Corrected Magic's production catalog origin from `scanstash-catalog-prod.web.app`
