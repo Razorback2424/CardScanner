@@ -213,7 +213,7 @@ struct PriceCheckResultView: View {
             }
 
             Button {
-                model.refreshPriceCheckQuote()
+                model.refreshPriceCheckQuote(explicit: true)
             } label: {
                 if result.isRefreshing {
                     ProgressView().controlSize(.small)

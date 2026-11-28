@@ -2074,6 +2074,99 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertEqual(markerCount(), 4, "Each explicit action checks the marker even during cache backoff")
     }
 
+    @MainActor
+    func testBrowseCatalogPriceRefreshBypassesSixHourMarkerCache() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { TCGCSVTestURLProtocol.server = nil; try? FileManager.default.removeItem(at: root) }
+        let start = date
+        let build1 = ISO8601DateFormatter().string(from: start.addingTimeInterval(-60))
+        let server = TCGCSVTestServer(routes: [
+            "/last-updated.txt": Data(build1.utf8),
+            "/tcgplayer/3/1840/products": try JSONSerialization.data(withJSONObject: [
+                "success": true, "errors": [],
+                "results": [[
+                    "productId": 732417, "categoryId": 3, "groupId": 1840,
+                    "name": "Magmortar - 021/103",
+                    "extendedData": [["name": "Number", "value": "021/103"]],
+                ]],
+            ]),
+            "/tcgplayer/3/1840/prices": try JSONSerialization.data(withJSONObject: [
+                "success": true, "errors": [],
+                "results": [["productId": 732417, "subTypeName": "Normal", "marketPrice": 1.25]],
+            ]),
+        ], now: start)
+        TCGCSVTestURLProtocol.server = server
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        let prices = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://price-fixture.example"),
+            session: session,
+            cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now },
+            spacing: 0
+        )
+        let store = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main)
+        let delta = CatalogSet(
+            catalogID: .init(game: .pokemon, providerID: "me06"),
+            name: "Delta Reign",
+            code: "DLR",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 103,
+            releaseDate: nil,
+            sortRank: 29
+        )
+        let summary = CatalogCardSummary(
+            game: .pokemon,
+            providerID: "me06-021",
+            setID: delta.catalogID,
+            setName: delta.name,
+            setCode: delta.code,
+            name: "Magmortar",
+            collectorNumber: "021",
+            thumbnailURL: nil,
+            imageURL: nil,
+            masterSetVariant: .normal
+        )
+        try await store.replace(.init(
+            manifest: .init(
+                schemaVersion: 1,
+                rulesVersion: 1,
+                generatedAt: start,
+                directoryFingerprint: "delta-reign-retry-test",
+                entries: [.init(set: delta, providerID: "me06", officialCount: 103,
+                                 standardSlotCount: 1, expandedSlotCount: 1, resource: "sets/me06.json")]
+            ),
+            checklists: [delta.id: [summary]]
+        ))
+        let browse = BrowseCatalog(
+            cache: .init(root: root.appendingPathComponent("browse")),
+            pokemonTransport: UnavailablePokemonTransport(),
+            pokemonProductPriceSource: prices,
+            checklistStore: store,
+            now: { server.now }
+        )
+        func markerCount() -> Int { server.requests.filter { $0.url?.lastPathComponent == "last-updated.txt" }.count }
+
+        let initial = try await browse.price(for: summary, variant: .normal, refreshingPrices: false)
+        XCTAssertEqual(initial.usablePrice?.unitMarketPriceUSD, 1.25)
+        XCTAssertEqual(markerCount(), 1)
+
+        server.advance(60 * 60)
+        try server.setPrice(productID: 732417, groupID: 1840, amount: 4.75)
+        server.publish(build: ISO8601DateFormatter().string(from: server.now.addingTimeInterval(-30)))
+
+        let autoCached = try await browse.price(for: summary, variant: .normal, refreshingPrices: false)
+        XCTAssertEqual(autoCached.usablePrice?.unitMarketPriceUSD, 1.25)
+        XCTAssertEqual(markerCount(), 1)
+
+        let retried = try await browse.price(for: summary, variant: .normal, refreshingPrices: true)
+        XCTAssertEqual(retried.usablePrice?.unitMarketPriceUSD, 4.75)
+        XCTAssertEqual(markerCount(), 2)
+    }
+
     func testPriceStillServesWhenTheSnapshotCannotBeSavedToDisk() async throws {
         let server = TCGCSVTestServer(routes: [
             "/last-updated.txt": Data("2026-09-29T20:05:57+0000".utf8),

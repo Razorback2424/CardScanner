@@ -1695,6 +1695,11 @@ final class ScannerViewModel: ObservableObject {
     private weak var collectionProjection: CollectionProjectionStore?
     private var priceCheckCoordinator: PriceCheckCoordinator?
     private var tradeQuoteTask: Task<Void, Never>?
+    private struct TradeRetryKey: Hashable {
+        let draftID: UUID
+        let refreshKey: PriceCheckCoordinator.TradeRefreshKey
+    }
+    private var tradeRetryChecks: [TradeRetryKey: TCGCSVMirrorBuildMarker.Recheck] = [:]
     private let priceCheckRefreshProvider: (any PriceCheckRefreshProvider)?
     private let priceQuoteService: PriceQuoteService
     private let fallbackQuoteOverride: ((IdentifiedCard, PhysicalVariant?, PokemonPrintRun?) async -> PriceFallbackQuoteResolution)?
@@ -2853,6 +2858,7 @@ final class ScannerViewModel: ObservableObject {
     func clearTrade() {
         tradeQuoteTask?.cancel()
         tradeQuoteTask = nil
+        tradeRetryChecks.removeAll()
         tradeDraft = TradeDraft()
         if purpose == .tradeAnalyzer {
             invalidatePendingScan()
@@ -6453,6 +6459,7 @@ final class ScannerViewModel: ObservableObject {
     func retryTradeQuote(_ id: TradeEntry.ID) {
         guard let index = tradeDraft.entries.firstIndex(where: { $0.id == id }),
               !tradeDraft.entries[index].result.shouldAutoRefresh else { return }
+        tradeRetryChecks[TradeRetryKey(draftID: tradeDraft.id, refreshKey: tradeDraft.entries[index].refreshKey)] = .init()
         tradeDraft.entries[index].result.shouldAutoRefresh = true
         drainTradeQuotes()
     }
@@ -6478,6 +6485,9 @@ final class ScannerViewModel: ObservableObject {
                   let entry = self?.tradeDraft.entries.last(where: { $0.result.shouldAutoRefresh }),
                   self?.tradeDraft.id == draftID {
                 let key = entry.refreshKey
+                let recheck = self?.tradeRetryChecks.removeValue(
+                    forKey: TradeRetryKey(draftID: draftID, refreshKey: key)
+                )
                 let canContinue: PriceCheckContinuationCheck = { [weak self] in
                     guard !Task.isCancelled, storageIsCurrent?() ?? true, let self,
                           self.tradeDraft.id == draftID else { return false }
@@ -6485,7 +6495,9 @@ final class ScannerViewModel: ObservableObject {
                         $0.refreshKey == key && $0.result.shouldAutoRefresh
                     }
                 }
-                let outcome = await coordinator.refresh(entry.result, shouldContinue: canContinue)
+                let outcome = await TCGCSVPriceMirror.$explicitBuildRecheck.withValue(recheck) {
+                    await coordinator.refresh(entry.result, shouldContinue: canContinue)
+                }
                 guard let self, canContinue() else { continue }
                 var draft = self.tradeDraft
                 for index in draft.entries.indices where draft.entries[index].refreshKey == key
@@ -6541,7 +6553,7 @@ final class ScannerViewModel: ObservableObject {
         }
     }
 
-    func refreshPriceCheckQuote() {
+    func refreshPriceCheckQuote(explicit: Bool = false) {
         guard isStorageGenerationCurrent,
               var result = priceCheckResult,
               !result.isRefreshing else { return }
@@ -6578,12 +6590,15 @@ final class ScannerViewModel: ObservableObject {
             let shouldContinue = self.storageGenerationContinuation
             var primaryQuote: PriceLookup?
             var successfulCheckAt: Date?
-            let outcome = await priceCheckCoordinator.refresh(
-                result,
-                shouldContinue: shouldContinue,
-                capturePrimaryQuote: { primaryQuote = $0 },
-                captureSuccessfulCheckAt: { successfulCheckAt = $0 }
-            )
+            let recheck = explicit ? TCGCSVMirrorBuildMarker.Recheck() : nil
+            let outcome = await TCGCSVPriceMirror.$explicitBuildRecheck.withValue(recheck) {
+                await priceCheckCoordinator.refresh(
+                    result,
+                    shouldContinue: shouldContinue,
+                    capturePrimaryQuote: { primaryQuote = $0 },
+                    captureSuccessfulCheckAt: { successfulCheckAt = $0 }
+                )
+            }
             switch outcome {
             case let .quote(refreshed), let .lastKnown(refreshed, _):
                 guard !Task.isCancelled,
