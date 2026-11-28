@@ -1482,6 +1482,18 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant, catalogHealthCheck: Bool,
                refreshingPrices: Bool = false) async throws -> PriceLookup {
+        if refreshingPrices, TCGCSVPriceMirror.explicitBuildRecheck == nil {
+            return try await TCGCSVPriceMirror.$explicitBuildRecheck.withValue(.init()) {
+                try await resolvePrice(for: summary, variant: variant,
+                    catalogHealthCheck: catalogHealthCheck, refreshingPrices: refreshingPrices)
+            }
+        }
+        return try await resolvePrice(for: summary, variant: variant,
+            catalogHealthCheck: catalogHealthCheck, refreshingPrices: refreshingPrices)
+    }
+
+    private func resolvePrice(for summary: CatalogCardSummary, variant: PhysicalVariant, catalogHealthCheck: Bool,
+                              refreshingPrices: Bool) async throws -> PriceLookup {
         if let product = PokemonReviewedMarketProduct.entry(for: summary, variantID: variant.id), product.variant.id == variant.id {
             await synchronizeCatalogAuthority()
             _ = try await authorizedPokemonDetailSet(for: summary)

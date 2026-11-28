@@ -266,6 +266,24 @@ private final class ScannerStubPriceCheckProvider: PriceCheckRefreshProvider {
 }
 
 @MainActor
+private final class RecheckRecordingPriceCheckProvider: PriceCheckRefreshProvider {
+    private(set) var explicitFlags: [Bool] = []
+
+    func refresh(card: IdentifiedCard, variant: PhysicalVariant?, pokemonPrintRun: PokemonPrintRun?) async -> PriceCheckRefreshOutcome {
+        let isExplicit = TCGCSVPriceMirror.explicitBuildRecheck != nil
+        explicitFlags.append(isExplicit)
+        return .quote(.price(NormalizedPrice(
+            unitMarketPriceUSD: isExplicit ? 12.50 : 9.00,
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: "tcgplayer:1:Normal",
+            sourceUpdatedAt: nil,
+            fetchedAt: .now.addingTimeInterval(-12 * 24 * 60 * 60)
+        )))
+    }
+}
+
+@MainActor
 private final class ScannerGatedPriceCheckProvider: PriceCheckRefreshProvider {
     let gate = ScannerFetchGate()
     private(set) var calls = 0
@@ -2235,6 +2253,38 @@ final class ScannerViewModelTests: XCTestCase {
         XCTAssertEqual(provider.calls, 2, "A stale result must not start an automatic refresh loop")
         let cached = try context().fetch(FetchDescriptor<ReferenceQuote>())
         XCTAssertFalse(cached.contains { $0.effectiveAmount == 999 }, "Dismissed requests must not write late cache results")
+    }
+
+    func testExplicitPriceCheckAndTradeRetryBindExplicitBuildRecheckWhileAutoStaysNil() async throws {
+        let provider = RecheckRecordingPriceCheckProvider()
+        let model = try makeModel(variants: [.normal], priceCheckProvider: provider)
+        model.setPurpose(.priceCheck)
+        confirm(model, scannerIdentifier(), encounterID: UUID())
+        let initialSettled = await waitUntil {
+            model.priceCheckResult != nil && model.priceCheckResult?.isRefreshing == false
+        }
+        XCTAssertTrue(initialSettled)
+        XCTAssertEqual(provider.explicitFlags, [false])
+
+        model.refreshPriceCheckQuote(explicit: true)
+        let explicitSettled = await waitUntil { provider.explicitFlags.count == 2 && model.priceCheckResult?.isRefreshing == false }
+        XCTAssertTrue(explicitSettled)
+        XCTAssertEqual(provider.explicitFlags, [false, true])
+
+        model.dismissPriceCheckResult()
+        model.setPurpose(.tradeAnalyzer)
+        let entryID = UUID()
+        confirm(model, scannerIdentifier(cardNumber: "002"), encounterID: entryID)
+        await assertEventually {
+            provider.explicitFlags.count == 3 && model.tradeDraft.entries.allSatisfy { !$0.result.shouldAutoRefresh }
+        }
+        XCTAssertEqual(provider.explicitFlags, [false, true, false])
+
+        model.retryTradeQuote(entryID)
+        await assertEventually {
+            provider.explicitFlags.count == 4 && model.tradeDraft.entries.allSatisfy { !$0.result.shouldAutoRefresh }
+        }
+        XCTAssertEqual(provider.explicitFlags, [false, true, false, true])
     }
 
     func testPriceCheckReconcilesAnOwnedRawCardAndSkipsConflictingOwnership() async throws {
