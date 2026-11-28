@@ -251,7 +251,23 @@ def magic(path):
             "marketplaceMappings": mappings, "pricedProducts": priced}
 
 
-READERS = {"yugioh": lambda path: yugioh(read_json(path)), "one-piece": one_piece, "lorcana": lorcana,
+def _load_yugioh_document(path: Path):
+    if path.is_dir():
+        from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
+
+        return load_and_reassemble_yugioh_v2(path, strict=False)
+    document = read_json(path)
+    if isinstance(document, dict) and (
+        (document.get("schemaVersion") == 2 and "shards" in document)
+        or set(document.keys()) == {"keyID", "payload", "signature"}
+    ):
+        from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
+
+        return load_and_reassemble_yugioh_v2(path, strict=False)
+    return document
+
+
+READERS = {"yugioh": lambda path: yugioh(_load_yugioh_document(path)), "one-piece": one_piece, "lorcana": lorcana,
            "pokemon": pokemon, "magic": magic}
 
 
