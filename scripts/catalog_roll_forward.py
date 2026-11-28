@@ -159,18 +159,21 @@ def verify_signed_envelope_with_swift(game: str, envelope_path: Path, expected_r
         ]
     elif game == "one-piece":
         keys_tmp = envelope_path.parent / ".one-piece-pinned-keys.json"
-        subprocess.run(
+        key_export = subprocess.run(
             [
                 sys.executable,
                 str(root / "scripts/one_piece_pinned_keys.py"),
-                "--xcconfig",
                 str(root / "Config/OnePieceCatalogProduction.xcconfig"),
-                "--output",
                 str(keys_tmp),
             ],
-            check=True,
             capture_output=True,
+            text=True,
+            check=False,
         )
+        if key_export.returncode != 0:
+            raise RollForwardError(
+                f"Failed to export One Piece pinned keys: {(key_export.stderr or key_export.stdout).strip()}"
+            )
         cmd = [
             "swift",
             "run",
@@ -205,11 +208,16 @@ def verify_signed_envelope_with_swift(game: str, envelope_path: Path, expected_r
         if not keys_file.is_file():
             raise RollForwardError(f"Missing Yu-Gi-Oh! pinned keys file: {keys_file}")
         publisher_bin = envelope_path.parent / ".yugioh-catalog-publisher"
-        subprocess.run(
+        build_ygo = subprocess.run(
             ["bash", str(root / "scripts/build_yugioh_publisher.sh"), str(publisher_bin)],
-            check=True,
             capture_output=True,
+            text=True,
+            check=False,
         )
+        if build_ygo.returncode != 0:
+            raise RollForwardError(
+                f"Failed to build Yu-Gi-Oh! catalog publisher: {(build_ygo.stderr or build_ygo.stdout).strip()}"
+            )
         cmd = [
             str(publisher_bin),
             "verify",
