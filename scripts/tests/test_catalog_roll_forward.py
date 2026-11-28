@@ -252,6 +252,36 @@ class RollForwardTests(unittest.TestCase):
             set(rf.GAMES),
         )
 
+    def test_one_piece_signature_verifier_exports_pinned_keys_with_positional_cli(self):
+        from unittest import mock
+
+        repo_root = Path(__file__).resolve().parents[2]
+        envelope = self.root / "op-active.json"
+        envelope.write_text("{}\n", encoding="utf-8")
+
+        swift_calls = []
+        exported_keys_snapshots = []
+        real_run = rf.subprocess.run
+
+        def intercepted_run(cmd, *args, **kwargs):
+            if cmd and cmd[0] == "swift":
+                swift_calls.append(list(cmd))
+                keys_idx = cmd.index("--trusted-keys") + 1
+                exported_keys_snapshots.append(json.loads(Path(cmd[keys_idx]).read_text(encoding="utf-8")))
+                return mock.Mock(returncode=0, stdout="7\n", stderr="")
+            return real_run(cmd, *args, **kwargs)
+
+        with mock.patch.object(rf.subprocess, "run", side_effect=intercepted_run):
+            rf.verify_signed_envelope_with_swift("one-piece", envelope, 7, repo_root)
+
+        self.assertEqual(len(swift_calls), 1)
+        cmd = swift_calls[0]
+        self.assertEqual(cmd[:5], ["swift", "run", "--package-path", str(repo_root / "OnePieceCatalogCore"), "one-piece-catalog-publisher"])
+        self.assertIn("verify-hosted-release", cmd)
+        self.assertIn("--expected-revision", cmd)
+        self.assertEqual(cmd[cmd.index("--expected-revision") + 1], "7")
+        self.assertIn("one-piece-production-2026-10-23-01", exported_keys_snapshots[0])
+
 
 if __name__ == "__main__":
     unittest.main()
