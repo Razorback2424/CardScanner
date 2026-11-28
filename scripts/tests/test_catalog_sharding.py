@@ -470,6 +470,29 @@ class Stage3ShardingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "exceeds capturedAt"):
                 parity.READERS["yugioh"](root)
 
+            # 6. Passing an oversized manifest.json or arbitrarily named v2/envelope file to
+            # parity.READERS["yugioh"] fails on byte bounds BEFORE JSON decoding.
+            manifest_limit = sharding.limits_for_game("yugioh").maximum_manifest_bytes
+            oversized_manifest = root / "manifest.json"
+            oversized_manifest.write_bytes(b"{not-json" + b"x" * (manifest_limit + 64))
+            with self.assertRaisesRegex(ValueError, "exceeds byte limit"):
+                parity.READERS["yugioh"](oversized_manifest)
+
+            custom_v2 = root / "custom-v2.json"
+            custom_v2.write_bytes(b'{"schemaVersion":2,"shards":[' + b" " * (manifest_limit + 64))
+            with self.assertRaisesRegex(ValueError, "exceeds byte limit"):
+                parity.READERS["yugioh"](custom_v2)
+
+            custom_env = root / "custom-envelope.json"
+            custom_env.write_bytes(b'{"keyID":"yugioh-test","signature":"' + b"A" * (manifest_limit + 64))
+            with self.assertRaisesRegex(ValueError, "exceeds byte limit"):
+                parity.READERS["yugioh"](custom_env)
+
+            oversized_blob = root / "huge-catalog.json"
+            oversized_blob.write_bytes(b'{"schemaVersion":1,' + b" " * (48 * 1024 * 1024 + 64))
+            with self.assertRaisesRegex(ValueError, "exceeds maximum byte limit"):
+                parity.READERS["yugioh"](oversized_blob)
+
 
 if __name__ == "__main__":
     unittest.main()

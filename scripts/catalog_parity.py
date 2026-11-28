@@ -19,6 +19,7 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 from audit_catalog_coverage import Audit, decode_json, footer_key, one_piece_registry, uid, validate_pokemon_slots
@@ -251,18 +252,48 @@ def magic(path):
             "marketplaceMappings": mappings, "pricedProducts": priced}
 
 
-def _load_yugioh_document(path: Path):
-    if path.is_dir():
-        from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
+def _looks_like_v2_or_envelope(prefix: bytes) -> bool:
+    stripped = prefix.lstrip()
+    if not stripped.startswith(b"{"):
+        return True
+    if any(token in prefix for token in (b'"shards"', b'"keyID"', b'"signature"', b'"manifestSHA256"')):
+        return True
+    return re.search(rb'"schemaVersion"\s*:\s*2\b', prefix) is not None
 
+
+def _load_yugioh_document(path: Path):
+    from catalog_sharding import limits_for_game
+    from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
+
+    if path.is_dir():
         return load_and_reassemble_yugioh_v2(path, strict=True)
-    document = read_json(path)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing or symlink Yu-Gi-Oh! catalog file: {path}")
+    # Manifest paths bypass full-file read/parse completely before v2 bounded read.
+    if path.name == "manifest.json" or path.parent.name == "manifests":
+        return load_and_reassemble_yugioh_v2(path, strict=True)
+
+    max_v1_bytes = 48 * 1024 * 1024
+    max_v2_manifest_bytes = limits_for_game("yugioh").maximum_manifest_bytes
+    stat_size = path.stat().st_size
+    if stat_size > max_v1_bytes:
+        raise ValueError(f"Yu-Gi-Oh! catalog exceeds maximum byte limit: {stat_size} > {max_v1_bytes}")
+
+    with path.open("rb") as stream:
+        prefix = stream.read(4096)
+    if stat_size > max_v2_manifest_bytes and _looks_like_v2_or_envelope(prefix):
+        return load_and_reassemble_yugioh_v2(path, strict=True)
+
+    with path.open("rb") as stream:
+        raw = stream.read(max_v1_bytes + 1)
+    if len(raw) > max_v1_bytes:
+        raise ValueError(f"Yu-Gi-Oh! catalog exceeds maximum byte limit: {len(raw)} > {max_v1_bytes}")
+
+    document = decode_json(raw, str(path))
     if isinstance(document, dict) and (
         (document.get("schemaVersion") == 2 and "shards" in document)
         or set(document.keys()) == {"keyID", "payload", "signature"}
     ):
-        from yugioh_catalog_v2 import load_and_reassemble_yugioh_v2
-
         return load_and_reassemble_yugioh_v2(path, strict=True)
     return document
 
