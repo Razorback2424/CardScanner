@@ -1,6 +1,9 @@
 name: R2 rollback readiness & recovery rehearsal
 
 on:
+  schedule:
+    # Daily 09:15 MT / 16:15 UTC automated strict readiness & 7-day parallel ledger run.
+    - cron: "15 16 * * *"
   workflow_dispatch:
     inputs:
       run_live_readiness:
@@ -21,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   offline-rehearsal:
@@ -49,7 +53,7 @@ jobs:
 
   live-rollback-readiness:
     name: Read-only live Firebase rollback readiness check
-    if: ${{ inputs.run_live_readiness == true }}
+    if: ${{ github.event_name == 'schedule' || inputs.run_live_readiness == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: pokemon-catalog-production
@@ -62,7 +66,7 @@ jobs:
           python-version: "3.12"
       - name: Validate numeric certificate headroom input
         env:
-          MIN_CERT_DAYS: ${{ inputs.min_cert_days }}
+          MIN_CERT_DAYS: ${{ inputs.min_cert_days || '14' }}
         run: |
           if [[ ! "$MIN_CERT_DAYS" =~ ^[0-9]+$ ]] || (( MIN_CERT_DAYS < 1 || MIN_CERT_DAYS > 365 )); then
             echo 'min_cert_days must be an integer between 1 and 365' >&2
@@ -78,8 +82,8 @@ jobs:
           FIREBASE_MONTHLY_BANDWIDTH_LIMIT_BYTES: ${{ vars.FIREBASE_MONTHLY_BANDWIDTH_LIMIT_BYTES }}
           FIREBASE_STAGED_SITE_LIMIT_BYTES: ${{ vars.FIREBASE_STAGED_SITE_LIMIT_BYTES }}
           FIREBASE_MIN_HEADROOM_RATIO: ${{ vars.FIREBASE_MIN_HEADROOM_RATIO }}
-          QUOTA_MODE: ${{ inputs.quota_mode }}
-          MIN_CERT_DAYS: ${{ inputs.min_cert_days }}
+          QUOTA_MODE: ${{ inputs.quota_mode || 'strict' }}
+          MIN_CERT_DAYS: ${{ inputs.min_cert_days || '14' }}
         run: |
           service_account_file="$(mktemp "$RUNNER_TEMP/firebase-readiness-sa.XXXXXX")"
           trap 'rm -f "$service_account_file"' EXIT
@@ -101,4 +105,50 @@ jobs:
           name: live-rollback-readiness-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/live-rollback-readiness.json
           if-no-files-found: ignore
+          retention-days: 7
+
+  parallel-validation-ledger:
+    name: Update 7-day parallel validation ledger
+    needs:
+      - offline-rehearsal
+      - live-rollback-readiness
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.live-rollback-readiness.result == 'success' }}
+        continue-on-error: true
+        with:
+          name: live-rollback-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/current-readiness
+      - name: Evaluate Stage 2 7-day parallel validation ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(
+            --repo "${{ github.repository }}"
+            --current-run-id "${{ github.run_id }}"
+            --write "$RUNNER_TEMP/stage2-parallel-validation-ledger.md"
+            --json-out "$RUNNER_TEMP/stage2-parallel-validation-ledger.json"
+          )
+          if [[ -f "$RUNNER_TEMP/current-readiness/live-rollback-readiness.json" ]]; then
+            args+=(--current-readiness-report "$RUNNER_TEMP/current-readiness/live-rollback-readiness.json")
+          fi
+          python3 scripts/stage2_parallel_ledger.py "${args[@]}"
+          cat "$RUNNER_TEMP/stage2-parallel-validation-ledger.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-parallel-validation-ledger-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/stage2-parallel-validation-ledger.md
+            ${{ runner.temp }}/stage2-parallel-validation-ledger.json
+          if-no-files-found: warn
           retention-days: 7

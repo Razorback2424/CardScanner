@@ -23,12 +23,14 @@ Completed all remaining non-manual Stage 2 acceptance activities on `main`
   `25m26s`), `firebase-rollback-v2` ([`46171098270`](https://github.com/Razorback2424/CardScanner/actions/runs/46171098270),
   `28m37s`), and `production-v2` ([`46174627673`](https://github.com/Razorback2424/CardScanner/actions/runs/46174627673),
   `22m18s`, zero staging/Firebase leakage). Shared `full-app-tests` (`46161724298`)
-  ran `3,702` cases (`3,691` passed, `11` failed, zero Stage 2 regressions);
-  all 11 were reproduced locally under CI's exact `-scheme TradingCardScanner -configuration Debug`
-  (**6** pre-existing `LR03` centering/research defects and **5** CI VM
-  latency/StoreKit daemon/SwiftUI layout timing issues that passed or hit
-  documented `XCTSkip` locally). Full release readiness remains held until `LR03`
-  and owner prerequisites close.
+  **FAILED** (`3,691` passed, `11` failed, zero Stage 2 regressions; remains
+  unresolved); checked all 11 individually under CI's exact
+  `-scheme TradingCardScanner -configuration Debug` (`1` shipping-path `LR03`
+  failure and `5` non-shipping `#if DEBUG` centering/research pilot failures
+  reproduced locally; `4` passed locally with `0` failures; `1` hit
+  existing `XCTSkip` in `CollectorToolsTests.swift:420`). Full release
+  readiness remains held until `full-app-tests` / `LR03` and owner
+  prerequisites close.
 - **iOS 27.0 simulator live v2 parity (R2 vs. Firebase):** Ran
   `TradingCardScanner-ProfileLocal` across all 4 live game acceptance tests
   plus `testV2ManifestMatchesPythonGeneratedParityFixture` against both
@@ -36,13 +38,17 @@ Completed all remaining non-manual Stage 2 acceptance activities on `main`
   `https://scanstash-catalog-prod.web.app/market-prices/v2` (`5/5` passed, `0`
   failed, `0` skipped on each origin, persisting identical v2 marker build
   `85cae384...59bb`, `1,386` files, identical live quotes).
-- **Automated 7-day ledger & DNS reconciliation:** Added
+- **Automated 7-day ledger, daily CI monitor & DNS reconciliation:** Hardened
   [`scripts/stage2_parallel_ledger.py`](scripts/stage2_parallel_ledger.py)
+  (requiring actual job/step proof and downloaded readiness/cache artifacts)
   and [`docs/plans/stage2-parallel-validation-ledger.md`](docs/plans/stage2-parallel-validation-ledger.md)
-  anchored at `2026-11-28T15:38:07Z` → target `2026-12-05T15:38:07Z`. Verified
-  `scan-stash.com` NS already moved to Cloudflare (`jillian.ns.cloudflare.com`,
-  `yisroel.ns.cloudflare.com`); confirmed no unapproved catalog candidate exists
-  for automatic catalog publish (`pokemon` `46160541844` `authority`, `magic`
+  anchored at `2026-11-28T15:38:07Z` → target `2026-12-05T15:38:07Z`, with a
+  daily scheduled monitor in
+  [`.github/workflows/r2-rollback-readiness.yml`](.github/workflows/r2-rollback-readiness.yml).
+  Verified `scan-stash.com` NS already moved to Cloudflare
+  (`jillian.ns.cloudflare.com`, `yisroel.ns.cloudflare.com`) and Setup API token
+  already deleted; confirmed no unapproved catalog candidate exists for
+  automatic catalog publish (`pokemon` `46160541844` `authority`, `magic`
   `46161873784` `newSet`). Updated the
   [v2 client & release checklist](docs/plans/r2-price-v2-client.md),
   [rollback readiness runbook](docs/plans/r2-rollback-readiness.md), and
