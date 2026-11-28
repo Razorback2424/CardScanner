@@ -1,0 +1,147 @@
+# Offline-first, outage-resilient catalog and price delivery
+
+**Status** · current plan, updated 2026-11-28.
+- **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory is accepted provisionally as the comparison baseline, and the `< 400 MB` populated peak memory budget is elevated to a formal **Stage 3 exit requirement** (subject to physical-device confirmation). Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
+- **Stage 2:** Cloudflare R2 hosting/caching setup, enforced live price publication, strict Firebase rollback readiness, four-endpoint build matrix, and simulator cross-host parity completed; 7-day operational observation period and physical-device / production cutover remain in progress.
+- **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
+
+**Owner decisions recorded here:**
+- Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase.
+- Magic becomes a full offline catalog, and Scryfall stays its price provider.
+- Internal price delivery is unified, not providers.
+- Legacy code is removed only after its replacement is proven.
+- Revised Stage 3 v2 architecture (per-set shards, stable canonical card UUIDs, deterministic serialization, reuse of existing activation infrastructure, and Yu-Gi-Oh as initial pilot) is **approved** across PRs **3.1–3.9**.
+- Approved performance and storage budgets: Stage 1 memory accepted provisionally as comparison baseline; **populated peak memory `< 400 MB`** is a formal **Stage 3 exit requirement** (subject to physical-device confirmation); **replaceable storage `< 300 MB`**; **bundle growth `<= 5%` per stage**; **no cold-launch regression**.
+
+## Context
+
+**Principle.** ScanStash is an app that works locally and receives updates from the internet. It is not an internet app with offline fallbacks.
+
+**Constraints:**
+- It must work at a card show with no reception.
+- It must not undo the certification work already done (printing identities, finishes, marketplace mappings, pricing coverage).
+- It must not turn into a month of regressions.
+
+**Why we're doing this.** The five games each solved delivery independently:
+
+| | Bundled in the app | Hosted updates | Prices |
+|---|---|---|---|
+| Pokémon | Signed release + plain checklists | **On** (pointer + snapshot) | TCGdex live → mirror; two separate caches |
+| One Piece | Signed 33 MB envelope | **On** (the envelope is served as `current.json`) | Mirror |
+| Lorcana | Plain JSON | **Off** (code exists, not wired) | Mirror |
+| Yu-Gi-Oh | Plain 34 MB JSON (with seed prices) | **Off** (no keys or URL) | Mirror → seed |
+| Magic | Set list only | **Off** (`legacy-live`, borrowed key, pins `*.web.app`) | Scryfall live |
+
+**Two problems we're fixing:**
+
+1. **Firebase 509.** Each deploy replaces the whole site. So `scripts/restore_catalog_hosting_site.sh` first downloads **every past revision of every game** from production, about 0.4 GB per run. `yugioh-catalog.yml` publishes prices 4× a day, and every publish triggers that restore. The publish also reads the One Piece and Yu-Gi-Oh `current.json` (up to 130 MB) just to work out the price scope.
+2. **Prices disappearing.** Several things combine:
+   - `TCGCSVPriceMirror.canServe` (`Services/TCGCSVProductPriceSource.swift`) hides quotes older than 7 days.
+   - Snapshots live in purgeable `Caches/`.
+   - Collection refresh for One Piece, Lorcana and Yu-Gi-Oh turns off the stale fallback.
+   - The price-cache key includes `catalogGeneration`, so a catalog update throws away valid prices.
+
+**Five stages.** Each one leaves `main` stable and releasable, and launch does not depend on finishing all five. Each stage is a set of small PRs, and nothing old is deleted until its replacement is proven.
+
+## Rules that apply to every stage
+
+- **Unify delivery, not providers.** One internal price system holds a store, a freshness model and an identity check. TCGdex (Pokémon) and Scryfall (Magic) stay. No game moves to TCGCSV for consistency's sake. No new bundled TCGCSV price snapshots ship while the commercial-licensing decision is open (Yu-Gi-Oh's existing seed prices stay as they are). The provider becomes a plug-in, so swapping in a licensed vendor later needs no infrastructure work.
+- **Preserve identity.** No printing ID, finish certification, marketplace mapping or collection reference changes unintentionally. This is enforced by the parity tool below, not by spot checks.
+- **Remove historical releases only with evidence.** First take an inventory of which revisions existing clients, Yu-Gi-Oh parent chains (up to 32), rollback and audit evidence need. Until then, keep everything.
+- **Reuse what exists.**
+  - `Services/SignedCatalogReleaseStore.swift`
+  - `Services/SignedCatalogUpdateClient.swift`
+  - `GameCatalogActivationSource` / `GameCatalogSnapshot` (`Games/Core/GameCatalogAdapter.swift`)
+  - `scripts/catalog_release_preflight.py`
+  - `scripts/catalog_exceptions.py`
+
+  Game-specific logic that works stays game-specific.
+
+## Gate for every PR: full-catalog parity and budgets
+
+- **New `scripts/catalog_parity.py <game> --before A --after B`.** It compares whole catalogs, never samples, and fails on any unexplained difference in:
+  - sets and printings, with no losses;
+  - printing IDs, with no changes;
+  - finish coverage;
+  - marketplace mappings;
+  - priced-product coverage.
+
+  An allowlist of reviewed, expected differences is checked into the PR.
+
+  | Comparison | State |
+  | --- | --- |
+  | Pokémon, Lorcana, One Piece (including the owner catalog), Yu-Gi-Oh catalogs (including Stage 3 `v2` sharded Yu-Gi-Oh layout) | Runs automatically on every PR against its base (`catalog-coverage-tests.yml`) |
+  | Magic catalog | Reader exists and is fixture-tested; **required in CI before Magic's Stage 4 migration** |
+  | Priced-product coverage from captured price feeds | Comparator active for feed contract verification |
+- **Collection safety, in two layers:**
+  - **Implemented:** `CollectionPrintingBaselineTests` pins every printing a collection can hold today (Yu-Gi-Oh 47,917, One Piece 4,153, Lorcana 3,576) and fails if any stops resolving. Pokémon and Magic store provider IDs that resolve live, so this layer doesn't cover them.
+  - **Required before each catalog-format migration (Stages 3 and 4):** an upgrade test that opens a saved collection store built with the previous app version, with rows for every game, migrates it, and checks that no row is lost or orphaned. A representative store is enough. It does not need tens of thousands of rows, because the baseline layer already covers every ID.
+- **Budgets, measured first in Stage 1 and then held.** Each is recorded per game and in total, and any regression must be approved explicitly:
+  - app download and install size;
+  - on-device catalog and price storage;
+  - peak storage during an update;
+  - cold-launch time;
+  - peak memory.
+
+  Measurements are taken on the simulator and labelled as such. Physical-device confirmation is required before exit/cutover.
+
+  **Approved budget limits:**
+  - app bundle growth `<= 5%` per stage (deferred bundled-seed replacement lands in PR 3.6);
+  - replaceable catalog and price data `< 300 MB` (user-owned data is never evicted to meet an infrastructure budget);
+  - no cold-launch regression from the Stage 1 baseline;
+  - populated session peak memory `< 400 MB`, enforced as a formal **Stage 3 exit requirement** (subject to physical-device confirmation).
+- **Failure drills (automated where possible):**
+  - fresh offline install;
+  - upgrade of an existing install;
+  - corrupted download;
+  - interrupted activation;
+  - not enough disk space;
+  - each price provider unavailable (HTTP 509 or timeout).
+
+  Browse and scan must keep working, and the previous verified catalog stays active.
+
+## Stage 1 status
+
+Implemented in [#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), and [#64](https://github.com/Razorback2424/CardScanner/pull/64), with follow-up marker-recheck fixes in PR #80 and PR #87. Stage 1 simulator memory is recorded as the provisional comparison baseline (546 MB first-launch / 629.5 MB populated session / 491.9 MB later cold launch) with `< 400 MB` populated peak memory moved to a formal Stage 3 exit gate pending physical-device confirmation. See [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md).
+
+## Stage 2: move static hosting to R2 (same files, same URLs)
+
+The host changes; the formats don't. Every path, file and header the app sees stays byte-identical, so a hosting problem can't be confused with a format problem. Live R2 price publication, strict Firebase rollback readiness, four-endpoint build verification, and cross-host parity have passed on simulator/staging; the 7-day operational validation period and physical-device / production cutover remain in progress. See the active Stage 2 plans and validation ledger in `docs/plans/`.
+
+## Stage 3: shared catalog channel (`v2` sharded format), piloted with Yu-Gi-Oh
+
+**Approved architecture & PR sequence (PR 3.1–3.9):**
+- **Format (`scripts/catalog_sharding.py`, `scripts/yugioh_catalog_v2.py` — PR 3.1 merged in [#86](https://github.com/Razorback2424/CardScanner/pull/86)):**
+  - Small Ed25519-signed **pointer** (`current.json`) naming `revision`, `generation`, `policyVersion`, and the digest/byte-size of a separate Ed25519-signed immutable **manifest** (`manifests/<sha256>.json`).
+  - The manifest lists content-addressed **shards** (`shards/<sha256>.json`) partitioned by `meta`, `cards`, `set:<g>`, and `ref:<ref>`, using **stable canonical card UUIDs** (`cid`) rather than positional array indexes.
+  - Deterministic canonical JSON serialization: sorted keys, **no build timestamps or synthetic build IDs inside shards** while preserving domain **pricing capture dates**, **membership timestamps**, and **certification evidence**. Unchanged data produces byte-identical shards across rebuilds.
+  - Global invariants and strict `catalog_parity.py` checks enforce zero duplicate/dropped printings and round-trip preservation of finish certifications and market mappings.
+- **Bounded ancestry & checkpoints:** Manifests carry bounded ancestry (`maximumAncestors = 2,048`) and checkpoint base digest metadata (accounting for base64url envelope overhead) so stale offline clients catching up across months can verify ancestry directly without fetching every intermediate catalog or letting pointers grow unbounded.
+- **Channel, downloader, & shard store (PR 3.2+):**
+  - Shared `CatalogChannelWire` + `CatalogShardStore` (backup-excluded `Application Support`, pre-staging free disk-space checks, resumable staging, active/reader/staging pin-safe GC) and `BoundedCatalogDownloader` extracted from `SignedCatalogUpdateClient` (with dedicated legacy transport regression tests).
+  - **Corrupt local shard/manifest repair:** Integrity verification detects locally corrupted immutable manifests or shards and repairs them via verified redownload and atomic replacement instead of stranding updates.
+  - **Activation acknowledgement & same-revision retry:** `CollectionAuthorizedActivationSource` installation must be explicitly acknowledged **before** advancing the conditional ETag; a same-revision retry reconciles pending collection authority activation rather than short-circuiting as a 304 no-op.
+  - **Lazy/demand loading:** Preserves full ancestry, anti-rollback, and transition verification while eliminating whole-envelope decode residency to satisfy the **`< 400 MB` populated peak memory** Stage 3 exit requirement.
+- **PR sequence (PR 3.1–3.9):**
+  1. **PR 3.1 (merged, #86):** Shared v2 sharding contract (`catalog_sharding.py`), Yu-Gi-Oh v2 builder/assembler (`yugioh_catalog_v2.py`), strict v2 parity reader (`catalog_parity.py`).
+  2. **PR 3.2:** Swift shared wire (`CatalogChannelWire`), extracted `BoundedCatalogDownloader` + legacy transport regression tests, `CatalogShardStore` with corrupt-shard repair & reader-safe GC, local publisher v2 sign/verify, preflight budget wiring.
+  3. **PR 3.3:** Shared `CatalogReleaseChannel` + activation acknowledgement / same-revision reconciliation + ETag-after-ack ordering.
+  4. **PR 3.4:** Yu-Gi-Oh v2 lazy catalog reader / adapter preserving full ancestry & transition checks + memory optimizations toward `< 400 MB`.
+  5. **PR 3.5:** Yu-Gi-Oh channel shadow/parallel validation wiring and interruption/corruption failure drills.
+  6. **PR 3.6:** Switch Yu-Gi-Oh bundled seed to v2 sharded format (`YuGiOhCatalogSeed`) within `<= 5%` bundle growth budget.
+  7. **PR 3.7:** Yu-Gi-Oh offline → authority cutover & collection migration upgrade test.
+  8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot holds in parity, drills, and `< 400 MB` / `< 300 MB` budgets).
+  9. **PR 3.9:** Channel rollout to Pokémon (including `finish-coverage.json`), Stage 3 budget & device sign-off.
+- **Isolation:** While Stage 2's 7-day observation and cutover remain open, Stage 3 PRs do not alter production DNS, active hosting workflows, `Config/Cloudflare/`, or `.xcconfig` production defaults.
+
+## Stage 4: offline Magic catalog (Scryfall prices stay)
+
+- New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.
+- Browse and scan read the local signed catalog. Scryfall stays the **price** provider (and the image source) through the shared price store and freshness model.
+- **Gate.** Parity against Scryfall's live sets and printings for the same day, plus existing Magic recognition and pricing tests. The `legacy-live` path stays until Magic's coverage is equal or better.
+
+## Stage 5: consolidate and remove the old code
+
+- **One publish tool.** `scripts/publish_catalog.py <game>` (with `--local`) and one reusable workflow replace the per-game publish paths, once each game has passed through Stage 3. The price publish is its own small workflow.
+- **Delete what's been replaced.** Remove the superseded coordinators, mode enums, duplicate envelope types and legacy `v1` paths, each one only after its replacement has passed the gate and, where it applies, old builds have aged out.
+- **One reference.** `docs/catalog-delivery.md` becomes the single readable reference: format, paths, cache rules, publish steps, keys, freshness tiers, budgets, rollback, and a per-game table. Archive the older per-game hosting sections under `docs/legacy/`.
