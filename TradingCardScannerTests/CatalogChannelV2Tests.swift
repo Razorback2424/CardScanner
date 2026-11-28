@@ -268,6 +268,91 @@ final class CatalogChannelWireTests: XCTestCase {
             keys: ["yugioh-production-k1": pub],
             now: referenceNow
         )
+
+        // Finding 1 regression: unanchored approved hosted release must NEVER be installed,
+        // whether the client has a bundled anchor, legacy anchor, or no anchors at all.
+        let unanchored = try ChannelV2Fixture.signedManifestAndPointer(revision: 2, shards: [meta.entry], privateKey: priv)
+        let verifiedUnanchored = try CatalogChannelWire.verifyManifestEnvelope(
+            unanchored.manifestBytes,
+            expectedGame: "yugioh",
+            keys: ["yugioh-production-k1": pub],
+            now: referenceNow
+        )
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedUnanchored,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: verifiedRev1.manifestEnvelopeSHA256
+        ))
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedUnanchored,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: nil,
+            legacyV1AnchorSHA256: String(repeating: "c", count: 64)
+        ))
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedUnanchored,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: nil,
+            legacyV1AnchorSHA256: nil
+        ))
+
+        // Valid first install from bundled checkpoint and v1 -> v2 migration with legacy anchor.
+        let bundleFirstFromBundled = try ChannelV2Fixture.signedManifestAndPointer(
+            revision: 2,
+            shards: [meta.entry],
+            privateKey: priv,
+            checkpointBaseSHA256: verifiedRev1.manifestEnvelopeSHA256
+        )
+        let verifiedFirstFromBundled = try CatalogChannelWire.verifyManifestEnvelope(
+            bundleFirstFromBundled.manifestBytes,
+            expectedGame: "yugioh",
+            keys: ["yugioh-production-k1": pub],
+            now: referenceNow
+        )
+        XCTAssertTrue(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedFirstFromBundled,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: verifiedRev1.manifestEnvelopeSHA256
+        ))
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedFirstFromBundled,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: String(repeating: "e", count: 64)
+        ))
+
+        let legacyAnchor = String(repeating: "d", count: 64)
+        let bundleV1Migration = try ChannelV2Fixture.signedManifestAndPointer(
+            revision: 2,
+            shards: [meta.entry],
+            privateKey: priv,
+            legacyV1AnchorSHA256: legacyAnchor
+        )
+        let verifiedV1Migration = try CatalogChannelWire.verifyManifestEnvelope(
+            bundleV1Migration.manifestBytes,
+            expectedGame: "yugioh",
+            keys: ["yugioh-production-k1": pub],
+            now: referenceNow
+        )
+        XCTAssertTrue(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedV1Migration,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: nil,
+            legacyV1AnchorSHA256: legacyAnchor
+        ))
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedV1Migration,
+            activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: nil,
+            legacyV1AnchorSHA256: String(repeating: "0", count: 64)
+        ))
+
         let bundleRev3 = try ChannelV2Fixture.signedManifestAndPointer(
             revision: 3,
             shards: [meta.entry],
@@ -301,6 +386,26 @@ final class CatalogChannelWireTests: XCTestCase {
         XCTAssertTrue(CatalogChannelWire.canInstallFromAncestry(
             manifest: verifiedRev3,
             activeRevision: nil,
+            activeManifestSHA256: nil,
+            bundledAnchorSHA256: verifiedRev1.manifestEnvelopeSHA256
+        ))
+        // Same-revision recovery requires matching active manifest hash.
+        XCTAssertTrue(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedRev3,
+            activeRevision: 3,
+            activeManifestSHA256: verifiedRev3.manifestEnvelopeSHA256,
+            bundledAnchorSHA256: nil
+        ))
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedRev3,
+            activeRevision: 3,
+            activeManifestSHA256: String(repeating: "9", count: 64),
+            bundledAnchorSHA256: nil
+        ))
+        // Incomplete active metadata fails closed.
+        XCTAssertFalse(CatalogChannelWire.canInstallFromAncestry(
+            manifest: verifiedRev3,
+            activeRevision: 1,
             activeManifestSHA256: nil,
             bundledAnchorSHA256: verifiedRev1.manifestEnvelopeSHA256
         ))
@@ -545,7 +650,7 @@ final class CatalogShardStoreTests: XCTestCase {
         ]
         let store = CatalogShardStore(rootURL: root, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
         for manifest in [m1, m2, m3] {
-            _ = try await store.stage(manifest: manifest) { entry, dest in
+            let staged = try await store.stage(manifest: manifest) { entry, dest in
                 let data = allData[entry.id]!
                 try data.write(to: dest, options: .atomic)
                 return DownloadedCatalogFile(
@@ -555,6 +660,7 @@ final class CatalogShardStoreTests: XCTestCase {
                     response: HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
                 )
             }
+            await store.abandonStagedRelease(staged)
         }
 
         // Pin active slot (m3) + acquire reader pin for m2; leave m1 unpinned.
@@ -594,5 +700,163 @@ final class CatalogShardStoreTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: readerPath))
         XCTAssertTrue(FileManager.default.fileExists(atPath: activePath))
         XCTAssertTrue(FileManager.default.fileExists(atPath: metaPath))
+    }
+
+    func testHandoffPinProtectsStagedReleaseFromGCUntilCommitOrAbandonment() async throws {
+        let (priv, pub) = try ChannelV2Fixture.rfc8032Keys()
+        let sharedMeta = ChannelV2Fixture.makeShard(id: "meta", kind: .metadata, body: Data("{\"shared\":1}".utf8))
+        let rev1Shard = ChannelV2Fixture.makeShard(id: "set:1", kind: .set, partitionKey: "1", body: Data("{\"r\":1}".utf8))
+        let rev2Shard = ChannelV2Fixture.makeShard(id: "set:2", kind: .set, partitionKey: "2", body: Data("{\"r\":2}".utf8))
+
+        let bundle1 = try ChannelV2Fixture.signedManifestAndPointer(revision: 1, shards: [sharedMeta.entry, rev1Shard.entry], privateKey: priv)
+        let bundle2 = try ChannelV2Fixture.signedManifestAndPointer(revision: 2, shards: [sharedMeta.entry, rev2Shard.entry], privateKey: priv)
+        let keys = ["yugioh-production-k1": pub]
+        let m1 = try CatalogChannelWire.verifyManifestEnvelope(bundle1.manifestBytes, expectedGame: "yugioh", keys: keys, now: referenceNow)
+        let m2 = try CatalogChannelWire.verifyManifestEnvelope(bundle2.manifestBytes, expectedGame: "yugioh", keys: keys, now: referenceNow)
+
+        let bytesByID: [String: Data] = ["meta": sharedMeta.bytes, "set:1": rev1Shard.bytes, "set:2": rev2Shard.bytes]
+        let store = CatalogShardStore(rootURL: root, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        let fetcher: @Sendable (CatalogShardEntry, URL) async throws -> DownloadedCatalogFile = { entry, dest in
+            let data = bytesByID[entry.id]!
+            try data.write(to: dest, options: .atomic)
+            return DownloadedCatalogFile(
+                url: dest,
+                byteCount: data.count,
+                sha256: CatalogChannelWire.sha256Hex(data),
+                response: HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            )
+        }
+
+        let staged1 = try await store.stage(manifest: m1, fetcher: fetcher)
+        await store.commitStagedRelease(staged1, activeReleases: [m1.manifestEnvelopeSHA256: Set(m1.payload.shards.map(\.sha256))])
+
+        // Stage rev 2 while rev 1 is active, then invoke GC BEFORE activation commits.
+        let staged2 = try await store.stage(manifest: m2, fetcher: fetcher)
+        let gcBeforeCommit = await store.collectGarbage()
+        XCTAssertEqual(gcBeforeCommit.removedManifestCount, 0)
+        XCTAssertEqual(gcBeforeCommit.removedShardCount, 0)
+
+        let rev2ShardPath = try await store.shardFileURL(sha256: rev2Shard.entry.sha256).path
+        let rev2ManifestPath = try await store.manifestFileURL(sha256: m2.manifestEnvelopeSHA256).path
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rev2ShardPath))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rev2ManifestPath))
+
+        // Abandoning staged2 allows GC to reclaim rev 2 while rev 1 stays protected.
+        await store.abandonStagedRelease(staged2)
+        let gcAfterAbandon = await store.collectGarbage()
+        XCTAssertEqual(gcAfterAbandon.removedManifestCount, 1)
+        XCTAssertEqual(gcAfterAbandon.removedShardCount, 1)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: rev2ShardPath))
+
+        // Failed / cancelled staging leaks no pin.
+        enum TestFailure: Error { case boom }
+        do {
+            _ = try await store.stage(manifest: m2) { _, _ in throw TestFailure.boom }
+            XCTFail("Expected failure")
+        } catch TestFailure.boom {}
+        let gcAfterFailedStage = await store.collectGarbage()
+        XCTAssertEqual(gcAfterFailedStage.removedManifestCount, 1, "Failed manifest must not stay pinned")
+
+        // Stage again and commit -> rev 2 stays protected and rev 1 is reclaimed.
+        let staged2Retry = try await store.stage(manifest: m2, fetcher: fetcher)
+        await store.commitStagedRelease(staged2Retry, activeReleases: [m2.manifestEnvelopeSHA256: Set(m2.payload.shards.map(\.sha256))])
+        let gcAfterCommit = await store.collectGarbage()
+        XCTAssertEqual(gcAfterCommit.removedManifestCount, 1)
+        XCTAssertEqual(gcAfterCommit.removedShardCount, 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rev2ShardPath))
+        let rev1ShardPath = try await store.shardFileURL(sha256: rev1Shard.entry.sha256).path
+        XCTAssertFalse(FileManager.default.fileExists(atPath: rev1ShardPath))
+    }
+
+    func testDiskSpaceSafeguardsRequireTwiceMissingBytesPlusFiftyMiBMarginAndFailClosedWhenUnknown() async throws {
+        XCTAssertEqual(CatalogShardStore.defaultSafetyMarginBytes, 50 * 1_024 * 1_024)
+        let (priv, pub) = try ChannelV2Fixture.rfc8032Keys()
+        let meta = ChannelV2Fixture.makeShard(id: "meta", kind: .metadata, body: Data(repeating: 0x61, count: 1_000))
+        let setA = ChannelV2Fixture.makeShard(id: "set:1", kind: .set, partitionKey: "1", body: Data(repeating: 0x62, count: 2_000))
+        let bundle = try ChannelV2Fixture.signedManifestAndPointer(revision: 1, shards: [meta.entry, setA.entry], privateKey: priv)
+        let m1 = try CatalogChannelWire.verifyManifestEnvelope(bundle.manifestBytes, expectedGame: "yugioh", keys: ["yugioh-production-k1": pub], now: referenceNow)
+
+        let missingTotal = Int64(bundle.manifestBytes.count + meta.bytes.count + setA.bytes.count)
+        let margin: Int64 = 1_000
+        let requiredBytes = 2 * missingTotal + margin
+
+        // 1 byte below 2 * missing + margin rejects BEFORE downloading.
+        var fetches = 0
+        let tightStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("tight"),
+            safetyMarginBytes: margin,
+            freeDiskSpaceBytes: { _ in requiredBytes - 1 }
+        )
+        do {
+            _ = try await tightStore.stage(manifest: m1) { _, _ in
+                fetches += 1
+                throw SignedCatalogUpdateError.invalidResponse
+            }
+            XCTFail("Expected insufficientDiskSpace")
+        } catch let CatalogShardStoreError.insufficientDiskSpace(required, available) {
+            XCTAssertEqual(required, requiredBytes)
+            XCTAssertEqual(available, requiredBytes - 1)
+        }
+        XCTAssertEqual(fetches, 0)
+
+        // Unknown free disk space fails closed with .diskSpaceUnavailable and leaves existing files intact.
+        let bytesByID: [String: Data] = ["meta": meta.bytes, "set:1": setA.bytes]
+        let unknownSpaceStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("unknown-space"),
+            safetyMarginBytes: margin,
+            freeDiskSpaceBytes: { _ in nil }
+        )
+        do {
+            _ = try await unknownSpaceStore.stage(manifest: m1) { _, _ in
+                fetches += 1
+                throw SignedCatalogUpdateError.invalidResponse
+            }
+            XCTFail("Expected diskSpaceUnavailable")
+        } catch let CatalogShardStoreError.diskSpaceUnavailable(required) {
+            XCTAssertEqual(required, requiredBytes)
+        }
+        XCTAssertEqual(fetches, 0)
+
+        // Exact boundary succeeds.
+        let exactStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("exact"),
+            safetyMarginBytes: margin,
+            freeDiskSpaceBytes: { _ in requiredBytes }
+        )
+        let staged = try await exactStore.stage(manifest: m1) { entry, dest in
+            let data = bytesByID[entry.id]!
+            try data.write(to: dest, options: .atomic)
+            return DownloadedCatalogFile(
+                url: dest,
+                byteCount: data.count,
+                sha256: CatalogChannelWire.sha256Hex(data),
+                response: HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            )
+        }
+        XCTAssertEqual(staged.downloadedShardCount, 2)
+
+        // Unknown free space STILL fails if one shard needs repair without disturbing intact remaining files,
+        // and succeeds when 0 bytes are missing.
+        let zeroMissingUnknown = CatalogShardStore(
+            rootURL: root.appendingPathComponent("exact"),
+            safetyMarginBytes: margin,
+            freeDiskSpaceBytes: { _ in nil }
+        )
+        let reused = try await zeroMissingUnknown.stage(manifest: m1) { _, _ in
+            XCTFail("Should not download when all files are already intact")
+            throw SignedCatalogUpdateError.invalidResponse
+        }
+        XCTAssertEqual(reused.reusedShardCount, 2)
+
+        let metaURL = try await exactStore.shardFileURL(sha256: meta.entry.sha256)
+        try Data("bad".utf8).write(to: metaURL, options: .atomic)
+        do {
+            _ = try await zeroMissingUnknown.stage(manifest: m1) { _, _ in
+                throw SignedCatalogUpdateError.invalidResponse
+            }
+            XCTFail("Expected diskSpaceUnavailable when repair download is needed")
+        } catch CatalogShardStoreError.diskSpaceUnavailable {}
+        let preservedSet = try await zeroMissingUnknown.readVerifiedShard(entry: setA.entry)
+        XCTAssertEqual(preservedSet, setA.bytes)
     }
 }

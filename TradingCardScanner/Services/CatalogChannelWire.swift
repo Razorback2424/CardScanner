@@ -470,43 +470,42 @@ enum CatalogChannelWire {
         legacyV1AnchorSHA256: String? = nil
     ) -> Bool {
         let payload = manifest.payload
-        if let activeRevision, let activeManifestSHA256 {
-            if activeRevision == payload.revision {
-                return activeManifestSHA256 == manifest.manifestEnvelopeSHA256
-            }
-            guard payload.revision > activeRevision else {
+        if activeRevision != nil || activeManifestSHA256 != nil {
+            guard let activeRev = activeRevision,
+                  let activeSHA = activeManifestSHA256 else {
                 return false
             }
-            if payload.parentRevision == activeRevision,
-               payload.parentManifestSHA256 == activeManifestSHA256 {
+            if activeRev == payload.revision {
+                return activeSHA == manifest.manifestEnvelopeSHA256
+            }
+            guard payload.revision > activeRev else {
+                return false
+            }
+            if payload.parentRevision == activeRev,
+               payload.parentManifestSHA256 == activeSHA {
                 return true
             }
-            return payload.ancestors?[String(activeRevision)] == activeManifestSHA256
+            return payload.ancestors?[String(activeRev)] == activeSHA
         }
 
-        // Fresh install or migration from bundled seed / legacy v1 catalog.
-        if payload.parentRevision == nil {
-            if let bundledAnchorSHA256, let base = payload.checkpointBaseSHA256 {
-                if base == bundledAnchorSHA256 { return true }
-            }
-            if let legacyV1AnchorSHA256, payload.legacyV1AnchorSHA256 == legacyV1AnchorSHA256 {
-                return true
-            }
-            return payload.parentManifestSHA256 == nil
-                && payload.checkpointBaseSHA256 == nil
-                && payload.legacyV1AnchorSHA256 == nil
+        // Fresh install or v1 -> v2 migration must prove ancestry against a
+        // trusted client anchor; never accept an unanchored hosted release.
+        guard bundledAnchorSHA256 != nil || legacyV1AnchorSHA256 != nil else {
+            return false
         }
 
         if let bundledAnchorSHA256 {
-            if payload.checkpointBaseSHA256 == bundledAnchorSHA256
-                || payload.parentManifestSHA256 == bundledAnchorSHA256
+            if manifest.manifestEnvelopeSHA256 == bundledAnchorSHA256
+                || payload.checkpointBaseSHA256 == bundledAnchorSHA256
+                || (payload.parentRevision == nil && payload.parentManifestSHA256 == bundledAnchorSHA256)
                 || payload.ancestors?.values.contains(bundledAnchorSHA256) == true {
                 return true
             }
         }
         if let legacyV1AnchorSHA256 {
             if payload.legacyV1AnchorSHA256 == legacyV1AnchorSHA256
-                || payload.checkpointBaseSHA256 == legacyV1AnchorSHA256 {
+                || payload.checkpointBaseSHA256 == legacyV1AnchorSHA256
+                || (payload.parentRevision == nil && payload.parentManifestSHA256 == legacyV1AnchorSHA256) {
                 return true
             }
         }

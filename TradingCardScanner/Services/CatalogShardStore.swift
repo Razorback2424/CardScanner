@@ -3,6 +3,7 @@ import Foundation
 
 enum CatalogShardStoreError: Error, Equatable, Sendable {
     case insufficientDiskSpace(required: Int64, available: Int64)
+    case diskSpaceUnavailable(required: Int64)
     case corruptArtifact(path: String, expectedSHA256: String, actualSHA256: String?)
     case missingArtifact(path: String)
     case invalidPath(String)
@@ -15,6 +16,7 @@ struct StagedCatalogRelease: Equatable, Sendable {
     let reusedShardCount: Int
     let downloadedShardCount: Int
     let repairedShardCount: Int
+    let handoffPinToken: UUID
 }
 
 struct CatalogShardGarbageCollectionReport: Equatable, Sendable {
@@ -33,12 +35,15 @@ actor CatalogShardStore {
     let shardsDirectory: URL
     let stagingDirectory: URL
 
+    static let defaultSafetyMarginBytes: Int64 = 50 * 1_024 * 1_024
+
     private let safetyMarginBytes: Int64
     private let freeDiskSpaceBytes: @Sendable (URL) -> Int64?
 
     private var pinnedActiveReleases: [String: Set<String>] = [:]
     private var activeReaderPins: [UUID: (manifest: String, shards: Set<String>)] = [:]
     private var activeStagingPins: [UUID: (directoryName: String, manifest: String, shards: Set<String>)] = [:]
+    private var handoffPins: [UUID: (manifest: String, shards: Set<String>)] = [:]
 
     static func defaultRoot(game: String, fileManager: FileManager = .default) -> URL {
         let base = (try? fileManager.url(
@@ -52,7 +57,7 @@ actor CatalogShardStore {
 
     init(
         rootURL: URL,
-        safetyMarginBytes: Int64 = 32 * 1_024 * 1_024,
+        safetyMarginBytes: Int64 = CatalogShardStore.defaultSafetyMarginBytes,
         freeDiskSpaceBytes: (@Sendable (URL) -> Int64?)? = nil
     ) {
         self.rootURL = rootURL
@@ -117,6 +122,21 @@ actor CatalogShardStore {
         return try await body()
     }
 
+    /// Atomically promotes active release pins and releases the staging handoff pin
+    /// so GC has zero unprotected window during activation.
+    func commitStagedRelease(_ staged: StagedCatalogRelease, activeReleases: [String: Set<String>]) {
+        pinnedActiveReleases = activeReleases
+        handoffPins.removeValue(forKey: staged.handoffPinToken)
+    }
+
+    func abandonStagedRelease(_ staged: StagedCatalogRelease) {
+        handoffPins.removeValue(forKey: staged.handoffPinToken)
+    }
+
+    func releaseHandoffPin(_ token: UUID) {
+        handoffPins.removeValue(forKey: token)
+    }
+
     /// Stages a verified v2 manifest and all declared shards onto disk:
     /// - Reuses intact immutable manifests/shards (resumable staging).
     /// - Repairs locally corrupted immutable manifests or shards by removing the damaged
@@ -172,11 +192,16 @@ actor CatalogShardStore {
 
         let neededManifestBytes = manifestIntact ? Int64(0) : Int64(manifest.rawBytes.count)
         let neededShardBytes = toDownload.reduce(Int64(0)) { $0 + Int64($1.bytes) }
-        let largestNewItem = toDownload.map { Int64($0.bytes) }.max() ?? 0
-        let requiredBytes = neededManifestBytes + neededShardBytes + max(neededManifestBytes, largestNewItem) + safetyMarginBytes
+        let missingDownloadBytes = neededManifestBytes + neededShardBytes
 
-        if neededManifestBytes > 0 || neededShardBytes > 0 {
-            if let available = freeDiskSpaceBytes(rootURL), available < requiredBytes {
+        if missingDownloadBytes > 0 {
+            let (doubled, doubledOverflow) = missingDownloadBytes.multipliedReportingOverflow(by: 2)
+            let (requiredTotal, sumOverflow) = doubled.addingReportingOverflow(safetyMarginBytes)
+            let requiredBytes = (doubledOverflow || sumOverflow) ? Int64.max : requiredTotal
+            guard let available = freeDiskSpaceBytes(rootURL) else {
+                throw CatalogShardStoreError.diskSpaceUnavailable(required: requiredBytes)
+            }
+            guard available >= requiredBytes else {
                 throw CatalogShardStoreError.insufficientDiskSpace(required: requiredBytes, available: available)
             }
         }
@@ -237,13 +262,18 @@ actor CatalogShardStore {
             }
         }
 
+        // Transfer continuous protection to a handoff pin before defer cleans up the staging pin.
+        let handoffToken = UUID()
+        handoffPins[handoffToken] = (manifest.manifestEnvelopeSHA256, shardDigests)
+
         return StagedCatalogRelease(
             manifest: manifest,
             manifestURL: manifestTarget,
             shardURLsByID: shardURLsByID,
             reusedShardCount: reusedShardCount,
             downloadedShardCount: downloadedShardCount,
-            repairedShardCount: repairedShardCount
+            repairedShardCount: repairedShardCount,
+            handoffPinToken: handoffToken
         )
     }
 
@@ -299,6 +329,10 @@ actor CatalogShardStore {
             protectedShards.formUnion(shards)
         }
         for pin in activeReaderPins.values {
+            protectedManifests.insert(pin.manifest)
+            protectedShards.formUnion(pin.shards)
+        }
+        for pin in handoffPins.values {
             protectedManifests.insert(pin.manifest)
             protectedShards.formUnion(pin.shards)
         }
