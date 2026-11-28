@@ -201,6 +201,15 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
         return try? accept(snapshot)
     }
 
+    /// Synchronous main-actor acknowledgement seam for PR 3.3+ release channels:
+    /// returns `true` only once price authority withdrawal and adapter installation commit.
+    func installSnapshot(
+        _ snapshot: GameCatalogSnapshot,
+        timeout: CollectionWriteSerializer.Timeout = .mainThread
+    ) -> Bool {
+        (try? accept(snapshot, timeout: timeout)) != nil
+    }
+
     func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot> {
         let events = await source.activationSnapshots()
         return AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in

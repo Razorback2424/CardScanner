@@ -318,6 +318,38 @@ actor CatalogShardStore {
         )
     }
 
+    func verifyLocalArtifactsIntact(for manifest: VerifiedCatalogManifest) -> [String: URL]? {
+        guard let manifestURL = try? manifestFileURL(sha256: manifest.manifestEnvelopeSHA256),
+              isIntactImmutableFile(
+                  at: manifestURL,
+                  expectedSHA256: manifest.manifestEnvelopeSHA256,
+                  expectedBytes: manifest.rawBytes.count
+              ) else {
+            return nil
+        }
+        var urls: [String: URL] = [:]
+        urls.reserveCapacity(manifest.payload.shards.count)
+        for entry in manifest.payload.shards {
+            guard let url = try? shardFileURL(sha256: entry.sha256),
+                  isIntactImmutableFile(at: url, expectedSHA256: entry.sha256, expectedBytes: entry.bytes) else {
+                return nil
+            }
+            urls[entry.id] = url
+        }
+        return urls
+    }
+
+    static func readVerifiedManifestFile(in rootURL: URL, sha256: String, maximumBytes: Int) throws -> Data {
+        guard sha256.utf8.count == 64,
+              sha256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+            throw CatalogShardStoreError.invalidPath(sha256)
+        }
+        let url = rootURL
+            .appendingPathComponent("manifests", isDirectory: true)
+            .appendingPathComponent("\(sha256).json", isDirectory: false)
+        return try readVerifiedBytes(at: url, expectedSHA256: sha256, exactBytes: nil, maximumBytes: maximumBytes)
+    }
+
     /// Removes unreferenced manifests, unreferenced shards, and abandoned staging directories
     /// while respecting all active release slots, live reader pins, and in-flight staging pins.
     @discardableResult
