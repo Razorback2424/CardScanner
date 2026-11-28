@@ -1,6 +1,6 @@
 # Stage 2 — Production v2 price client & release preparation
 
-**Status, November 27, 2026.** The v2 price client (PR #71), canonical catalog hostname / release-gate preparation (PR #78), and pre-switch client hardening (PR #80) are complete in source. Production builds remain on **v1** (`https://catalog.scan-stash.com/market-prices/v1`) until all live Stage 2 acceptance gates below pass. Production DNS, CloudKit settings, JustTCG proxy/App Check settings, and catalog authority modes are unchanged.
+**Status, November 28, 2026.** The v2 price client (PR #71), canonical catalog hostname / release-gate preparation (PR #78), pre-switch client hardening (PR #80), live Cloudflare staging cache verification + enforced R2-first price publication + strict rollback readiness (PR #83 / PR #84), the 4-endpoint `ios-release-gate.yml` `Release` build matrix, 4-game iOS 27.0 simulator live v2 R2 vs. Firebase parity verification, non-destructive roll-forward rehearsals, and the automated [7-day dual-host parallel validation ledger](stage2-parallel-validation-ledger.md) (`IN_PROGRESS`, Day 1 of 7 from `2026-11-28T15:38:07Z`) are complete. Production builds remain on **v1** (`https://catalog.scan-stash.com/market-prices/v1`). Full release readiness is **not** yet claimed: 6 pre-existing `LR03` centering/research test failures remain open on `main`, and the owner-controlled physical-device, approved-catalog-under-enforcement, 7-day parallel window completion, v2 release activation, and CNAME cutover gates below remain open. CloudKit settings, JustTCG proxy/App Check settings, and catalog authority modes are unchanged.
 
 ## Client contract
 
@@ -64,20 +64,46 @@ And update the checked-in default assertion in `OnePieceIntegrationTests.testBui
 
 ## Production v2 activation checklist & open live gates
 
-Do **not** switch production from `v1` to `v2` until every prerequisite below has recorded evidence:
+Do **not** switch production from `v1` to `v2` or declare full release readiness until every prerequisite and open item below is resolved:
 
-1. [ ] PRs #73–78 reviewed and passing all applicable CI checks.
-2. [ ] Live R2-first pricing publication (`yugioh-catalog.yml`) verified end to end.
-3. [ ] Live R2-first catalog publication verified end to end (immutable readback before pointer flip, scope parity).
-4. [ ] Live Firebase v2 backup verified with preserved historical catalog revisions and earlier v2 price builds.
-5. [ ] Live Firebase outage and catch-up rehearsal verified (R2 stays active; Firebase recovers all missed revisions and price builds).
-6. [ ] Live Cloudflare staging cache rules verified via `r2-cache-verification.yml` (including negative-cache prevention on 404s).
-7. [ ] Live targeted Cloudflare invalidation and canonical client-visible readback verified.
-8. [ ] Strict Firebase rollback readiness reporting (`r2-rollback-readiness.yml`, `quota_mode=strict`) reporting `READY`.
-9. [ ] Firebase custom-domain HTTPS certificate (`catalog.scan-stash.com` via SNI on Firebase) valid with >=14 days headroom and >=20% storage/bandwidth headroom.
-10. [ ] **Firebase rollback client rehearsal (direct host):** Run a v2-configured build directly against `https://scanstash-catalog-prod.web.app/market-prices/v2` (fresh install and existing v2 cache) and confirm identical manifest identity, prices, finishes, capture timestamps, and cache headers compared against `https://catalog-staging.scan-stash.com/market-prices/v2`. *(Note: this verifies backup content and client compatibility only; it does not replace the custom-domain TLS and DNS rollback verification required by PR #77.)*
-11. [ ] Full manually dispatched `ios-release-gate.yml` suite and device/upgrade verification passing on the final release candidate.
-12. [ ] Seven-day dual-host parallel publication period completed with zero unexplained parity or cache failures before production DNS cutover.
+1. [x] PRs #73–84 reviewed, passing all applicable CI checks, and merged into `main` (`b713cbde`).
+2. [x] Live R2-first pricing publication under `CLOUDFLARE_CACHE_ENFORCE=true` verified end to end ([`yugioh-catalog.yml` run `46158438489`](https://github.com/Razorback2424/CardScanner/actions/runs/46158438489): `origin_verified=true`, `cache_verified=passed`, 68,252 priced lanes / 53,664 products / 691 groups).
+3. [ ] **Live approved R2-first catalog publication under `CLOUDFLARE_CACHE_ENFORCE=true`:** Remaining open pending an owner-approved catalog candidate (`pokemon-catalog.yml` run [`46160541844`](https://github.com/Razorback2424/CardScanner/actions/runs/46160541844) classified `authority` and `magic-catalog.yml` run [`46161873784`](https://github.com/Razorback2424/CardScanner/actions/runs/46161873784) classified `newSet`, both awaiting manual approval).
+4. [x] Live Firebase v2 backup verified with preserved historical catalog revisions (`v1` rev `21–26`, `one-piece/v1` rev `2–7`) and earlier v2 price builds (`3` retained builds in `history.json`).
+5. [x] Recovery & roll-forward rehearsals verified offline ([`46160858877`](https://github.com/Razorback2424/CardScanner/actions/runs/46160858877) `allPassed: true`) and live non-destructive (`pokemon` rev `26→25→27` verified; `one-piece` rev `7/6` verified after PR #84).
+6. [x] Live Cloudflare staging cache rules verified via [`r2-cache-verification.yml` run `46155407293`](https://github.com/Razorback2424/CardScanner/actions/runs/46155407293) (`matchedRuleCount=4`, `MISS`→`HIT` on immutables & extensionless pricing, `DYNAMIC` + `304` on mutables, `DYNAMIC` + `max-age=300` on legacy v1, and non-negative-cached 404 probe `BYPASS`→`MISS` + cleanup).
+7. [x] Live targeted Cloudflare invalidation and canonical client-visible readback verified under enforcement ([`46158438489`](https://github.com/Razorback2424/CardScanner/actions/runs/46158438489)).
+8. [x] Strict Firebase rollback readiness reporting ([`r2-rollback-readiness.yml` run `46160858877`](https://github.com/Razorback2424/CardScanner/actions/runs/46160858877), `quota_mode=strict`) reporting `READY`.
+9. [x] Firebase custom-domain HTTPS certificate (`catalog.scan-stash.com` via SNI on Firebase: 78.37 d headroom; `scanstash-catalog-prod.web.app`: 58.3 d headroom) and quota headroom (`88.12%` storage, `98.24%` 24h / `89.01%` 30d bandwidth) verified.
+10. [ ] **Firebase rollback client rehearsal (direct host):** Simulator parity **Done (2026-11-28)** on iOS 27.0 simulator (`TradingCardScanner-ProfileLocal`): both `https://catalog-staging.scan-stash.com/market-prices/v2` and `https://scanstash-catalog-prod.web.app/market-prices/v2` passed **5/5** live + parity tests (`0` failed, `0` skipped) with identical build `85cae384...59bb` (`1,386` files) and identical 4-game quotes. **Physical device rehearsal remains open.**
+11. [ ] **`ios-release-gate.yml` matrix & full release readiness:** All 4 `Release` build configurations + compiled `Info.plist` checks passed on `main` (`production-v1` [`46161724298`](https://github.com/Razorback2424/CardScanner/actions/runs/46161724298), `staging-v2` [`46168382414`](https://github.com/Razorback2424/CardScanner/actions/runs/46168382414), `firebase-rollback-v2` [`46171098270`](https://github.com/Razorback2424/CardScanner/actions/runs/46171098270), `production-v2` [`46174627673`](https://github.com/Razorback2424/CardScanner/actions/runs/46174627673)); equivalence established because `full-app-tests` is endpoint-invariant. Shared `full-app-tests` (`46161724298`) passed `3,691/3,702` with zero Stage 2 regressions; **6** pre-existing `LR03` centering defects remain open (see triage below) alongside physical device & release archive sign-off.
+12. [ ] **Seven-day dual-host parallel publication period:** Anchored at `2026-11-28T15:38:07Z` → target `2026-12-05T15:38:07Z` (`168 h`); tracked automatically in [the seven-day parallel validation ledger](stage2-parallel-validation-ledger.md) (`IN_PROGRESS`, `0` failures).
+
+### `ios-release-gate.yml` Endpoint Matrix & `full-app-tests` Triage (2026-11-28)
+
+| Endpoint | Workflow Run | `release-build` (`Release` + `Info.plist`) | `TCGCSV_PRICE_BASE_URL` Verified | Notes |
+| --- | --- | --- | --- | --- |
+| `production-v1` | [`46161724298`](https://github.com/Razorback2424/CardScanner/actions/runs/46161724298) (`c9343034`) | **Passed** (`30m42s`) | `https://catalog.scan-stash.com/market-prices/v1` | Also verified `production-v2` override `Info.plist`; ran shared `full-app-tests` (`3,691/3,702`). |
+| `staging-v2` | [`46168382414`](https://github.com/Razorback2424/CardScanner/actions/runs/46168382414) (`c9343034`) | **Passed** (`25m26s`) | `https://catalog-staging.scan-stash.com/market-prices/v2` | Local iOS 27.0 simulator passed **5/5** live 4-game v2 tests (`85cae384...59bb`). |
+| `firebase-rollback-v2` | [`46171098270`](https://github.com/Razorback2424/CardScanner/actions/runs/46171098270) (`b713cbde`) | **Passed** (`28m37s`) | `https://scanstash-catalog-prod.web.app/market-prices/v2` | Local iOS 27.0 simulator passed **5/5** live 4-game v2 tests (`85cae384...59bb`). |
+| `production-v2` | [`46174627673`](https://github.com/Razorback2424/CardScanner/actions/runs/46174627673) (`b713cbde`) | **Passed** (`22m18s`) | `https://catalog.scan-stash.com/market-prices/v2` | Zero staging/Firebase host leakage in `Info.plist`; `NO_CLOUDKIT` preserved. |
+
+All 11 failures in shared `full-app-tests` (`46161724298`) were individually reproduced locally under `-scheme TradingCardScanner -configuration Debug -parallel-testing-enabled NO` on iOS 27.0 simulator (`6957426B-9EAD-4E76-8CBB-9096C489233D`):
+
+- **6 Reproducible application defects (pre-existing `LR03` centering/research gates, unrelated to Stage 2):** `CardCenteringGroundTruthTests.testInitialGuidesMatchExistingDevelopmentAnnotations` (2.30–10.97 pp initial-guide error), `CenteringBoundaryResolverExperimentTests.testSuppliedLayoutRecoversReviewedBoundaryRegions` (`IMG_0780`), and 4 `CenteringPrintPilotTests` (`testFoilGengarNativeFrameTransferResearch`, `testPrismaticPrintUsesColorIdentityAndNativePhotoEdges`, `testReferenceLibraryDevelopmentCorpusSelectsFoilGengar`, `testUnrelatedPhotosFallBackAndLatencyStaysWithinBudget` at `1.636 s` local / `2.180 s` CI).
+- **5 Test infrastructure or timing defects (all passed or hit expected `XCTSkip` locally in exact Debug scheme):** `CardCenteringInvariantTests.testREQ022AnalysisPerformanceOverAllFixtures` (passed locally in `5.048 s` vs slow `macos-15-intel` CI `2.081 s`), 3 `CollectorToolsTests` local StoreKit cases (`testLocalStoreKitPendingApprovalDoesNotGrantEarlyOrPurchaseAgain` passed `0.096 s`; `testLocalStoreKitPurchaseStoreReconstructionRestoreRefundAndPhotoZIP` passed `0.572 s`; `testLocalStoreKitInterruptedPurchaseReconcilesAfterIssueResolution` hit existing Xcode 27.1 `XCTSkip` in `0.247 s`; failed 5 s daemon wait on CI VM), and `DetailDeletionRenderTests.testFinishEditorRendersRetainedLegacyValueAndLoadFailureAtAccessibleSizes` (passed locally twice `5.018 s` / `5.339 s`; async SwiftUI layout race on CI VM).
+
+## Reconciled DNS Status & Owner-Only Checklist
+
+- **DNS reconciliation (verified 2026-11-28):** `scan-stash.com` authoritative nameservers are **already migrated** from Bluehost to Cloudflare (`jillian.ns.cloudflare.com.`, `yisroel.ns.cloudflare.com.`). Do **not** repeat the Bluehost-to-Cloudflare zone transfer. `catalog-staging.scan-stash.com` already resolves through Cloudflare R2 edge IPs, while `catalog.scan-stash.com` still resolves to `scanstash-catalog-prod.web.app` until cutover.
+
+**Remaining owner-only actions (requiring credentials, physical device, release approval, DNS cutover, or calendar time):**
+
+1. **Credentials cleanup:** Revoke the temporary Cloudflare Setup API token in Cloudflare Dashboard (retain only least-privilege `CLOUDFLARE_CACHE_PURGE_TOKEN` and `CLOUDFLARE_RULES_READ_TOKEN`).
+2. **Approved catalog publication under enforcement:** Approve the next scheduled `pokemon-catalog.yml`, `magic-catalog.yml`, or reviewed `one-piece-catalog.yml` publication when ready to close the catalog half of `CLOUDFLARE_CACHE_ENFORCE=true` acceptance.
+3. **Physical-device & launch prerequisites:** Verify `staging-v2` and `firebase-rollback-v2` builds plus locked-device storage/camera behavior on a physical iPhone; resolve or explicitly waive open launch prerequisites (`LR01`–`LR06` including empty privacy/support URLs and `LR03` centering accuracy) before App Store submission.
+4. **Seven-day dual-host window:** Let scheduled runs complete through **`2026-12-05T15:38:07Z`** with zero unexplained failures (refresh via `python3 scripts/stage2_parallel_ledger.py --write docs/plans/stage2-parallel-validation-ledger.md`).
+5. **Production v2 release & cutover:** Open and ship the one-line `TCGCSV_PRICE_BASE_URL` `v1 → v2` activation PR, then activate `production_cutover_template` in [`Config/Cloudflare/catalog-cache-rules.json`](../../Config/Cloudflare/catalog-cache-rules.json) for `catalog.scan-stash.com`, point `catalog.scan-stash.com` DNS to R2, set `FIREBASE_QUOTA_MODE=strict`, and monitor the 30-day Firebase rollback window before retiring Firebase Hosting.
 
 ## Release distribution, DNS cutover, and abort sequence
 
