@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "runId": 46155407293,
+      "artifactId": 15267446986,
+      "artifactName": "r2-staging-cache-verification-46155407293-1",
+      "filename": "r2-cache-live-report.json",
+      "archivedFile": "46155407293-r2-cache-live-report.json",
+      "expiresAt": "2026-12-28T14:35:46Z",
+      "bytes": 10583,
+      "sha256": "d9d36bfa5615d25fa407137bee07ca0a0d22995d7d43651be26c97cfa83fcf37"
+    },
+    {
+      "runId": 46160858877,
+      "artifactId": 15270130359,
+      "artifactName": "live-rollback-readiness-46160858877-1",
+      "filename": "live-rollback-readiness.json",
+      "archivedFile": "46160858877-live-rollback-readiness.json",
+      "expiresAt": "2026-12-05T15:38:15Z",
+      "bytes": 8752,
+      "sha256": "51aa920f48db630372800883a7fcc6380d58a48c687437d6e16cd779b216af68"
+    }
+  ]
+}

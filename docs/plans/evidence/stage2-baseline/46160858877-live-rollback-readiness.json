@@ -1,0 +1,257 @@
+{
+  "checkedAt": "2026-11-28T15:38:07Z",
+  "checks": {
+    "bandwidthHeadroom": {
+      "dailyHeadroomRatio": 0.9824,
+      "dailyLimitBytes": 10737418240,
+      "dailyUsedRatio": 0.0176,
+      "failures": [],
+      "minHeadroomRatio": 0.2,
+      "monthlyHeadroomRatio": 0.8901,
+      "monthlyLimitBytes": 107374182400,
+      "monthlyUsedRatio": 0.1099,
+      "pointCount": 505,
+      "quotaMode": "strict",
+      "sent24hBytes": 189252655,
+      "sent30dBytes": 11801238955,
+      "status": "passed",
+      "warnings": []
+    },
+    "certificate": {
+      "endpoints": [
+        {
+          "connectHost": "scanstash-catalog-prod.web.app",
+          "daysRemaining": 58.3,
+          "failures": [],
+          "issuer": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+          "minDaysRequired": 14,
+          "notAfter": "2027-01-25T22:53:04Z",
+          "notBefore": "2026-10-27T22:53:05Z",
+          "san": [
+            "web.app",
+            "*.web.app"
+          ],
+          "serverHostname": "scanstash-catalog-prod.web.app",
+          "status": "passed",
+          "subject": "commonName=web.app",
+          "tlsVersion": "TLSv1.3"
+        },
+        {
+          "connectHost": "scanstash-catalog-prod.web.app",
+          "daysRemaining": 78.37,
+          "failures": [],
+          "issuer": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+          "minDaysRequired": 14,
+          "notAfter": "2027-02-15T00:27:58Z",
+          "notBefore": "2026-11-16T23:30:17Z",
+          "san": [
+            "www.gonzoconsult.autos",
+            "daohe.com.tw",
+            "hisapoguma.com",
+            "remanmotorparts.com",
+            "crm.pameltex.com",
+            "aresgames.net",
+            "www.tangiakhang.com",
+            "dev.juke.band",
+            "ergon.shishirexe.com",
+            "link.qa-app.marksandspencerfoodme.com",
+            "demo.snowlight.org",
+            "stein-line.com",
+            "annasplace.co.uk",
+            "drlayansilva.com.br",
+            "academy.talfor.in",
+            "aiep.klarway.com",
+            "www.igotitfam.com",
+            "buddyfit.com.br",
+            "web.smart-learn.space",
+            "kemmobaby.online",
+            "seaqing.autos",
+            "licenciasdeapertura.milanoingenieria.es",
+            "muhsinjon.uz",
+            "client.senseteq.io",
+            "tools.cutinobilance.it",
+            "corum.ventures",
+            "nanas.pro",
+            "datathreads.ai",
+            "studiomaria.cz",
+            "getzee.co.za",
+            "www.zahnarzt-kellner-laaber.de",
+            "us-nd.spotlight-staging.recidiviz.org",
+            "zzymob.mom",
+            "cra.tips",
+            "www.seaqing.autos",
+            "doctorshrimp.ai",
+            "scanmenu.com.tr",
+            "bjmxh.shop",
+            "www.power-uptalent.co.uk",
+            "stocker.sorav.it",
+            "wycxx.shop",
+            "cubclimb.ca",
+            "yobka.shop",
+            "skripsi.brilian.web.id",
+            "www.remanmotorparts.com",
+            "www.gondolaent.mom",
+            "enterxxf.shop",
+            "r.kicode.app",
+            "elvanavillas.com",
+            "wxeka.shop",
+            "www.pointnote.net",
+            "flooringappointment.com",
+            "www.academiagrupo-custos.com",
+            "www.doctorshrimp.ai",
+            "app-dev.stoick.io",
+            "incomune.innovatutti.com",
+            "gourinin.work",
+            "jerrylockard.com",
+            "www.begonvilsanatakademisi.com",
+            "flynnadamson.com",
+            "invitationto-video.greatercph.com",
+            "www.herramientasrohi.com",
+            "www.daimenergy.com",
+            "tuning.my.id",
+            "www.ecrgreyhart.com",
+            "starbillion.rest",
+            "koralkynahradbach.cz",
+            "www.estudioarsa.com",
+            "app.tuvivero.com.ar",
+            "www.projetoelcana.com.br",
+            "proje4.com",
+            "tattvaplm.com",
+            "whatsapp.equalnext.com",
+            "sanandres.barbizo.com",
+            "catalog.scan-stash.com",
+            "www.datathreads.ai",
+            "www.flooringappointment.com",
+            "runway.hotttr.com",
+            "www.afmcity.hair",
+            "curaschi.com",
+            "chef.alejandrocatalaespi.es",
+            "ncg-education-tool.es",
+            "www.regeneracionoceanos.org",
+            "soralytics.com.br",
+            "www.rxextent.com",
+            "skubiproject.com",
+            "www.dbbbiz.lol",
+            "elbly.de",
+            "www.kademiq.com",
+            "apps.virttum.com",
+            "www.maadeals.com",
+            "smmgo.site",
+            "www.cca.im",
+            "otodeger.erginas.com.tr",
+            "app.tiponapp.com",
+            "grandbazaarglobal.com",
+            "mobilsanayi.net",
+            "fahrschule777.de",
+            "www.vivewild.com",
+            "www.sonihimanshu.com"
+          ],
+          "serverHostname": "catalog.scan-stash.com",
+          "status": "passed",
+          "subject": "commonName=www.gonzoconsult.autos",
+          "tlsVersion": "TLSv1.3"
+        }
+      ],
+      "failures": [],
+      "minDaysRequired": 14,
+      "status": "passed"
+    },
+    "parity": {
+      "catalogs": {
+        "magic/v1": {
+          "status": "absent"
+        },
+        "one-piece/v1": {
+          "immutableSHA256": {
+            "catalog-release.json": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8"
+          },
+          "pointerSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+          "releaseSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+          "revision": 7,
+          "status": "passed"
+        },
+        "v1": {
+          "immutableSHA256": {
+            "catalog-release.json": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+            "pokemon-catalog-snapshot.json": "275b72b5198a19c50ab4164d10ed8bef157c63e53bc622c49030aadbf0470a09"
+          },
+          "pointerSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+          "releaseSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+          "revision": 26,
+          "status": "passed"
+        },
+        "yugioh/v1": {
+          "status": "absent"
+        }
+      },
+      "failures": [],
+      "observed": {
+        "catalogRevisions": {
+          "one-piece/v1": 7,
+          "v1": 26
+        },
+        "firebaseRetainedBuilds": 3,
+        "priceBuild": "85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb",
+        "priceSourceBuild": "2026-11-27T20:06:22+0000"
+      },
+      "pricing": {
+        "activeBuild": "85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb",
+        "firebaseRetainedBuilds": 3,
+        "pointerSHA256": "6ecc4ed8735948660094f5d6f0adb3a219031b8100df45720646469ed2bd1fac",
+        "sourceBuild": "2026-11-27T20:06:22+0000",
+        "status": "passed"
+      },
+      "scopes": {
+        "one-piece": {
+          "path": "one-piece/v1/market-price-scope.json",
+          "sha256": "66a756d5bf9a704847d4ba862afd757ccf112639b2378ad04baf20f87211599b",
+          "status": "passed"
+        },
+        "yugioh": {
+          "path": "yugioh/v1/market-price-scope.json",
+          "sha256": "5b03d7c03393fb24ea3882078778c6253bd16a130d0a12e3114b7e7c98f08fa3",
+          "status": "passed"
+        }
+      },
+      "status": "passed"
+    },
+    "storageHeadroom": {
+      "failures": [],
+      "headroomRatio": 0.8812,
+      "hosting": {
+        "latestReleaseName": "sites/scanstash-catalog-prod/releases/1795879935906000",
+        "latestReleaseTime": "2026-11-28T15:32:15.906Z",
+        "latestVersionFileCount": 5661,
+        "latestVersionName": "sites/scanstash-catalog-prod/versions/35a8139a2e875f22",
+        "latestVersionStatus": "FINALIZED"
+      },
+      "liveStorageBytes": 1276015371,
+      "minHeadroomRatio": 0.2,
+      "quotaMode": "strict",
+      "stagedSiteLimitBytes": 2147483648,
+      "status": "passed",
+      "storageLimitBytes": 10737418240,
+      "storageObservedAt": "2026-11-28T12:38:07Z",
+      "usedRatio": 0.1188,
+      "warnings": []
+    }
+  },
+  "failures": [],
+  "firebaseOrigin": "https://scanstash-catalog-prod.web.app",
+  "hardFailed": false,
+  "observed": {
+    "catalogRevisions": {
+      "one-piece/v1": 7,
+      "v1": 26
+    },
+    "firebaseRetainedBuilds": 3,
+    "priceBuild": "85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb",
+    "priceSourceBuild": "2026-11-27T20:06:22+0000"
+  },
+  "r2Origin": "https://catalog-staging.scan-stash.com",
+  "rollbackHostname": "catalog.scan-stash.com",
+  "rollbackReady": true,
+  "schemaVersion": 1,
+  "status": "ready",
+  "warnings": []
+}

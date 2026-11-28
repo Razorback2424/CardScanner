@@ -1,0 +1,281 @@
+{
+  "checkedAt": "2026-11-28T14:35:26+00:00",
+  "cloudflareRulesInspection": {
+    "hostname": "catalog-staging.scan-stash.com",
+    "matchedRuleCount": 4,
+    "totalEnabledZoneRules": 4
+  },
+  "immutable": [
+    {
+      "age": "0",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "MISS",
+        "HIT"
+      ],
+      "cfRay": "a61a196f9f5e4a5a-IAD",
+      "contentType": "application/json",
+      "etag": "\"9c3f7e66e4c6199942b6e89c31c8bf8d\"",
+      "expectedSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+      "observedSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/v1/releases/26/catalog-release.json"
+    },
+    {
+      "age": "2",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "MISS",
+        "HIT"
+      ],
+      "cfRay": "a61a1996cc9d05a6-IAD",
+      "contentType": "application/json",
+      "etag": "\"1e6fe8add16e562b2b01318ab31d9fa9\"",
+      "expectedSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+      "observedSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/one-piece/v1/releases/7/catalog-release.json"
+    },
+    {
+      "age": "0",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "MISS",
+        "HIT"
+      ],
+      "cfRay": "a61a19a8be29f749-IAD",
+      "contentType": "application/json; charset=utf-8",
+      "etag": "\"623db6b07dffc10cf01f005a4dca1cc4\"",
+      "expectedSHA256": "f8f7f596c5822039baa2ac6a05d2c10a5930a45a3a794ed05e8eaa7f7059d33b",
+      "observedSHA256": "f8f7f596c5822039baa2ac6a05d2c10a5930a45a3a794ed05e8eaa7f7059d33b",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v2/builds/85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb/index.json"
+    },
+    {
+      "age": "0",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "MISS",
+        "HIT"
+      ],
+      "cfRay": "a61a19ad5e0a3b23-IAD",
+      "contentType": "text/plain; charset=utf-8",
+      "etag": "\"4bdad18cbffd0b6c22c86fe64e57d98a\"",
+      "expectedSHA256": "060e86d07ecc237dd32969900728941291310dafaf84d0e7f9e3d3e22406483c",
+      "observedSHA256": "060e86d07ecc237dd32969900728941291310dafaf84d0e7f9e3d3e22406483c",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v2/builds/85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb/last-updated.txt"
+    },
+    {
+      "age": "0",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "MISS",
+        "HIT"
+      ],
+      "cfRay": "a61a19b1dd656a07-IAD",
+      "contentType": "application/json; charset=utf-8",
+      "etag": "\"178ce8b921420933b90349ae0b61b6e4\"",
+      "expectedSHA256": "1fce22750786db9da238ffcd2884f75ee26212e0bc22232f2745fe14ca65a5ca",
+      "observedSHA256": "1fce22750786db9da238ffcd2884f75ee26212e0bc22232f2745fe14ca65a5ca",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v2/builds/85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb/tcgplayer/2/1110/prices"
+    },
+    {
+      "age": "0",
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatusHistory": [
+        "HIT"
+      ],
+      "cfRay": "a61a19b34b9838c9-IAD",
+      "contentType": "application/json; charset=utf-8",
+      "etag": "\"9cb85c12d11f43d05a6db28140066bad\"",
+      "expectedSHA256": "6ecc4ed8735948660094f5d6f0adb3a219031b8100df45720646469ed2bd1fac",
+      "observedSHA256": "6ecc4ed8735948660094f5d6f0adb3a219031b8100df45720646469ed2bd1fac",
+      "pathClass": "immutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v2/verified-builds/85cae38486c782b92ad90c2685c2090c652a5288a434e51705e0a0457f5859bb.json"
+    }
+  ],
+  "legacyV1": [
+    {
+      "age": null,
+      "cacheControl": "public,max-age=300",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a19b96ea387c7-IAD",
+      "contentType": "application/json",
+      "etag": "\"623db6b07dffc10cf01f005a4dca1cc4\"",
+      "expectedSHA256": "f8f7f596c5822039baa2ac6a05d2c10a5930a45a3a794ed05e8eaa7f7059d33b",
+      "observedSHA256": "f8f7f596c5822039baa2ac6a05d2c10a5930a45a3a794ed05e8eaa7f7059d33b",
+      "pathClass": "legacy-v1",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v1/index.json"
+    },
+    {
+      "age": null,
+      "cacheControl": "public,max-age=300",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a19bcfc4796d5-IAD",
+      "contentType": "application/json; charset=utf-8",
+      "etag": "\"178ce8b921420933b90349ae0b61b6e4\"",
+      "expectedSHA256": "1fce22750786db9da238ffcd2884f75ee26212e0bc22232f2745fe14ca65a5ca",
+      "observedSHA256": "1fce22750786db9da238ffcd2884f75ee26212e0bc22232f2745fe14ca65a5ca",
+      "pathClass": "legacy-v1",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v1/tcgplayer/2/1110/prices"
+    }
+  ],
+  "mutable": [
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a196888fbf455-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "application/json",
+      "etag": "\"9c3f7e66e4c6199942b6e89c31c8bf8d\"",
+      "expectedSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+      "observedSHA256": "62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/v1/current.json"
+    },
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a197cf89b6a07-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "application/json",
+      "etag": "\"1e6fe8add16e562b2b01318ab31d9fa9\"",
+      "expectedSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+      "observedSHA256": "64a18e49c410b7c0c8e3850cfaddc26ffd302bf18a095425631371a02611a1a8",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/one-piece/v1/current.json"
+    },
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a199bdce99c4e-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "application/json",
+      "etag": "\"f75d978b6092857bf31ef45c983c86e9\"",
+      "expectedSHA256": "66a756d5bf9a704847d4ba862afd757ccf112639b2378ad04baf20f87211599b",
+      "observedSHA256": "66a756d5bf9a704847d4ba862afd757ccf112639b2378ad04baf20f87211599b",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/one-piece/v1/market-price-scope.json"
+    },
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a199efb625773-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "application/json",
+      "etag": "\"777e806b122be29395502fd5c9aa8b93\"",
+      "expectedSHA256": "5b03d7c03393fb24ea3882078778c6253bd16a130d0a12e3114b7e7c98f08fa3",
+      "observedSHA256": "5b03d7c03393fb24ea3882078778c6253bd16a130d0a12e3114b7e7c98f08fa3",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/yugioh/v1/market-price-scope.json"
+    },
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a19a2292605ae-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "application/json; charset=utf-8",
+      "etag": "\"9cb85c12d11f43d05a6db28140066bad\"",
+      "expectedSHA256": "6ecc4ed8735948660094f5d6f0adb3a219031b8100df45720646469ed2bd1fac",
+      "observedSHA256": "6ecc4ed8735948660094f5d6f0adb3a219031b8100df45720646469ed2bd1fac",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v2/latest.json"
+    },
+    {
+      "cacheControl": "no-cache",
+      "cfCacheStatusHistory": [
+        "DYNAMIC",
+        "DYNAMIC"
+      ],
+      "cfRay": "a61a19b4abbb824b-IAD",
+      "conditionalRevalidation": {
+        "cfCacheStatus": "DYNAMIC",
+        "status": 304
+      },
+      "contentType": "text/plain; charset=utf-8",
+      "etag": "\"4bdad18cbffd0b6c22c86fe64e57d98a\"",
+      "expectedSHA256": "060e86d07ecc237dd32969900728941291310dafaf84d0e7f9e3d3e22406483c",
+      "observedSHA256": "060e86d07ecc237dd32969900728941291310dafaf84d0e7f9e3d3e22406483c",
+      "pathClass": "mutable",
+      "status": 200,
+      "url": "https://catalog-staging.scan-stash.com/market-prices/v1/last-updated.txt"
+    }
+  ],
+  "negativeCacheProbe": {
+    "afterUpload": {
+      "cacheControl": "public,max-age=31536000,immutable",
+      "cfCacheStatus": "MISS",
+      "cfRay": "a61a19d809bc5773-IAD",
+      "observedSHA256": "5388ff5f2d65b48e63e62b56085dcde87a0949681e5d29608b91c369ef810509",
+      "status": 200
+    },
+    "beforeUpload": [
+      {
+        "cfCacheStatus": "BYPASS",
+        "cfRay": "a61a19bddd0ce60f-IAD",
+        "status": 404
+      },
+      {
+        "cfCacheStatus": "BYPASS",
+        "cfRay": "a61a19beeba26ff2-IAD",
+        "status": 404
+      }
+    ],
+    "cleanedUp": true,
+    "expectedSHA256": "5388ff5f2d65b48e63e62b56085dcde87a0949681e5d29608b91c369ef810509",
+    "key": "v1/releases/_cache-probe/probe-20261128T143541Z-672dc0a7cc764d28.json",
+    "url": "https://catalog-staging.scan-stash.com/v1/releases/_cache-probe/probe-20261128T143541Z-672dc0a7cc764d28.json"
+  },
+  "origin": "https://catalog-staging.scan-stash.com"
+}

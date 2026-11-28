@@ -1,3 +1,60 @@
+# 2026-11-28 — Stage 2 acceptance matrix, live v2 client parity, roll-forward rehearsals, and 7-day ledger
+
+Completed all remaining non-manual Stage 2 acceptance activities on `main`
+(`b713cbde` after merging PR #83 and PR #84):
+
+- **Non-destructive roll-forward rehearsals & One Piece CLI fix (`PR #84`):**
+  Verified live [`scripts/catalog_roll_forward.py`](scripts/catalog_roll_forward.py)
+  against hosted signed revisions on `https://catalog-staging.scan-stash.com`.
+  Pokémon (`rev 26 → rev 25 → candidate rev 27`) passed real pinned-key Swift
+  verification (`pokemon-catalog-publisher verify-release`), parity, and size
+  preflight (`16.21%`). Live One Piece rehearsal (`rev 7 / rev 6`) caught a
+  positional-argument invocation bug calling `scripts/one_piece_pinned_keys.py`,
+  fixed and merged in PR #84 (`test_catalog_roll_forward` +
+  `test_one_piece_pinned_keys`: `10/10` passed); re-running live confirmed both
+  signed envelopes pass `verify-hosted-release` before One Piece's intentional
+  fail-closed permanent-identity guardrail blocks rev `6` (`2,610` new permanent
+  UUIDs in rev `7`).
+- **4-endpoint `ios-release-gate.yml` `Release` matrix + local `full-app-tests` triage:**
+  All four `Release` configurations and compiled `Info.plist` checks passed on
+  `main`: `production-v1` ([`46161724298`](https://github.com/Razorback2424/CardScanner/actions/runs/46161724298),
+  `30m42s`, also verifying `production-v2` override), `staging-v2`
+  ([`46168382414`](https://github.com/Razorback2424/CardScanner/actions/runs/46168382414),
+  `25m26s`), `firebase-rollback-v2` ([`46171098270`](https://github.com/Razorback2424/CardScanner/actions/runs/46171098270),
+  `28m37s`), and `production-v2` ([`46174627673`](https://github.com/Razorback2424/CardScanner/actions/runs/46174627673),
+  `22m18s`, zero staging/Firebase leakage). Shared `full-app-tests` (`46161724298`)
+  **FAILED** (`3,691` passed, `11` failed, zero Stage 2 regressions; remains
+  unresolved); checked all 11 individually under CI's exact
+  `-scheme TradingCardScanner -configuration Debug` (`1` shipping-path `LR03`
+  failure and `5` non-shipping `#if DEBUG` centering/research pilot failures
+  reproduced locally; `4` passed locally with `0` failures; `1` hit
+  existing `XCTSkip` in `CollectorToolsTests.swift:420`). Full release
+  readiness remains held until `full-app-tests` / `LR03` and owner
+  prerequisites close.
+- **iOS 27.0 simulator live v2 parity (R2 vs. Firebase):** Ran
+  `TradingCardScanner-ProfileLocal` across all 4 live game acceptance tests
+  plus `testV2ManifestMatchesPythonGeneratedParityFixture` against both
+  `https://catalog-staging.scan-stash.com/market-prices/v2` and
+  `https://scanstash-catalog-prod.web.app/market-prices/v2` (`5/5` passed, `0`
+  failed, `0` skipped on each origin, persisting identical v2 marker build
+  `85cae384...59bb`, `1,386` files, identical live quotes).
+- **Automated 7-day ledger, daily CI monitor & DNS reconciliation:** Hardened
+  [`scripts/stage2_parallel_ledger.py`](scripts/stage2_parallel_ledger.py)
+  (requiring actual job/step proof and downloaded readiness/cache artifacts)
+  and [`docs/plans/stage2-parallel-validation-ledger.md`](docs/plans/stage2-parallel-validation-ledger.md)
+  anchored at `2026-11-28T15:38:07Z` → target `2026-12-05T15:38:07Z`, with a
+  daily scheduled monitor in
+  [`.github/workflows/r2-rollback-readiness.yml`](.github/workflows/r2-rollback-readiness.yml).
+  Verified `scan-stash.com` NS already moved to Cloudflare
+  (`jillian.ns.cloudflare.com`, `yisroel.ns.cloudflare.com`) and Setup API token
+  already deleted; confirmed no unapproved catalog candidate exists for
+  automatic catalog publish (`pokemon` `46160541844` `authority`, `magic`
+  `46161873784` `newSet`). Updated the
+  [v2 client & release checklist](docs/plans/r2-price-v2-client.md),
+  [rollback readiness runbook](docs/plans/r2-rollback-readiness.md), and
+  [cache verification runbook](docs/plans/r2-cache-verification.md) with the
+  remaining owner-only checklist.
+
 # 2026-11-28 — Live Cloudflare staging cache verification and enforcement activation
 
 Completed Stage 2, Step 5 live Cloudflare staging cache verification on `main`
