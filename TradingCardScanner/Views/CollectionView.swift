@@ -235,6 +235,7 @@ struct CollectionView: View {
     @State private var collectionRefreshFeedback: CollectionRefreshFeedback?
     /// Debug launch routes open their destination once per Collection visit.
     @State private var didOpenLaunchDestination = false
+    @State private var collectionPathDepth: Int?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The collection's destinations, pushed onto the hosting stack after
@@ -303,6 +304,11 @@ struct CollectionView: View {
         // Collection is a screen pushed onto the hosting stack on every size
         // class: its grid fills the width and a card pushes its detail.
         return collectionRoot(snapshot)
+            .onAppear {
+                if collectionPathDepth == nil {
+                    collectionPathDepth = navigationPath.count
+                }
+            }
             .navigationDestination(for: Destination.self) { destination in
                 destinationView(destination, in: snapshot)
             }
@@ -588,6 +594,7 @@ struct CollectionView: View {
                                     unpricedReason: entry.unpricedReason,
                                     artworkReason: entry.artworkReason,
                                     allowsLiveFinishMotion: !isShowingSettings && !isShowingFilters
+                                        && collectionPathDepth == navigationPath.count
                                 )
                             }
                             .buttonStyle(CollectionTileButtonStyle())
@@ -1935,7 +1942,11 @@ private struct CollectionCardArtwork: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
-                .overlay { finishOverlay }
+                .overlay {
+                    if CardFinishArtworkSurface.allowsLocalPhoto(filename: userArtworkFilename) {
+                        finishOverlay
+                    }
+                }
         } else {
             CatalogCachedImage(
                 url: artworkSource.primaryURL,

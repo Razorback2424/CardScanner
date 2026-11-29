@@ -679,6 +679,34 @@ enum CardFinishMotionUsage: Equatable {
     }
 }
 
+/// A scroll viewport, presentation, tab and scene are independent gates.
+/// nil viewport means that the caller does not require scroll tracking.
+struct CardFinishVisibility: Equatable, Sendable {
+    let hasAppeared: Bool
+    let sceneActive: Bool
+    let screenActive: Bool
+    let presentationAllowsMotion: Bool
+    let scrollViewportVisible: Bool?
+
+    var allowsLiveMotion: Bool {
+        hasAppeared && sceneActive && screenActive && presentationAllowsMotion
+            && scrollViewportVisible != false
+    }
+}
+
+/// A decoded custom photograph does not establish the bounds of its printed
+/// card. Do not simulate reflection across a holder or surrounding background.
+/// The dedicated synthetic perf fixture is known, not an arbitrary user photo.
+enum CardFinishArtworkSurface {
+    static func allowsLocalPhoto(filename: String?) -> Bool {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        return filename == PortfolioDebugFixtures.cardFinishPerformanceArtworkFilename
+#else
+        return false
+#endif
+    }
+}
+
 /// Stable, unobserved owner. Reconciliation is idempotent and independently
 /// testable; the motion source retains only a weak registration owner.
 @MainActor
@@ -770,6 +798,16 @@ struct CardFinishOverlay: View {
         self.tracksScrollVisibility = tracksScrollVisibility
     }
 
+    private var visibility: CardFinishVisibility {
+        CardFinishVisibility(
+            hasAppeared: hasAppeared,
+            sceneActive: scenePhase == .active,
+            screenActive: screenActive,
+            presentationAllowsMotion: allowsLiveMotion,
+            scrollViewportVisible: tracksScrollVisibility ? isInScrollViewport : nil
+        )
+    }
+
     private var renderPlan: CardFinishRenderPlan {
         CardFinishRenderPlan.make(
             variant: variant,
@@ -779,8 +817,7 @@ struct CardFinishOverlay: View {
             reduceMotion: reduceMotion,
             reduceTransparency: reduceTransparency,
             policy: performancePolicy,
-            allowsLiveMotion: scenePhase == .active && screenActive && allowsLiveMotion
-                && hasAppeared && (!tracksScrollVisibility || isInScrollViewport)
+            allowsLiveMotion: visibility.allowsLiveMotion
         )
     }
 
@@ -832,9 +869,11 @@ struct CardFinishOverlay: View {
             isInScrollViewport = false
             lifecycle.disappear()
         }
-        .onChange(of: registrationInput, initial: true) { _, input in
-            lifecycle.reconcile(source: motionSource, usage: input.usage,
-                                mode: input.mode, isVisible: input.visible)
+        .onChange(of: registrationInput, initial: true) { _, _ in
+            // Read current state, rather than registering from a captured
+            // value after a disappearance callback has already released it.
+            lifecycle.reconcile(source: motionSource, usage: motionUsage,
+                                mode: renderPlan.mode, isVisible: hasAppeared)
         }
     }
 }

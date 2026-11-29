@@ -199,6 +199,46 @@ final class CardFinishMotionSourceTests: XCTestCase {
         XCTAssertTrue(sampler.isStopped)
     }
 
+    func testEachVisibilityGateReconcilesThroughRealMotionSource() {
+        let sampler = TestMotionSampler()
+        let source = CardFinishMotionSource(sampler: sampler, reduceMotionEnabled: { false })
+        let lifecycle = CardFinishLifecycle()
+        func reconcile(_ visibility: CardFinishVisibility) {
+            let plan = CardFinishRenderPlan.make(
+                variant: .foil, resolution: .uniqueInCatalog, treatments: [],
+                motionUsage: .detail, reduceMotion: false, reduceTransparency: false,
+                policy: .live, allowsLiveMotion: visibility.allowsLiveMotion
+            )
+            lifecycle.reconcile(source: source, usage: .detail,
+                                mode: plan.mode, isVisible: visibility.hasAppeared)
+        }
+        let active = CardFinishVisibility(hasAppeared: true, sceneActive: true,
+            screenActive: true, presentationAllowsMotion: true, scrollViewportVisible: true)
+        let inactive: [CardFinishVisibility] = [
+            .init(hasAppeared: false, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: false, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: false,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: false, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: false)
+        ]
+        for gate in inactive {
+            reconcile(active)
+            XCTAssertEqual(source.activeRegistrationCount, 1)
+            reconcile(gate)
+            XCTAssertEqual(source.activeRegistrationCount, 0)
+            XCTAssertTrue(sampler.isStopped)
+        }
+        reconcile(.init(hasAppeared: true, sceneActive: true, screenActive: true,
+                        presentationAllowsMotion: true, scrollViewportVisible: nil))
+        XCTAssertEqual(source.activeRegistrationCount, 1)
+        lifecycle.disappear()
+    }
+
     func testLifecycleReplacesSourceAndUsageWithoutLeakingRegistration() {
         let first = CardFinishMotionSource(sampler: TestMotionSampler(), reduceMotionEnabled: { false })
         let secondSampler = TestMotionSampler()

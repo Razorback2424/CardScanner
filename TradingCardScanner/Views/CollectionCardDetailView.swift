@@ -1438,7 +1438,11 @@ private struct CollectionCardDetailContent: View {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
-                    .overlay { finishOverlay }
+                    .overlay {
+                        if CardFinishArtworkSurface.allowsLocalPhoto(filename: localArtworkFilename) {
+                            finishOverlay
+                        }
+                    }
             } else {
                 let source = CatalogCardArtworkSource(
                     collectedCard: card,

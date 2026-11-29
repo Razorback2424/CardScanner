@@ -152,6 +152,18 @@ final class CardFinishRenderPlanTests: XCTestCase {
         XCTAssertNil(disabled.family)
     }
 
+    func testUnverifiedLocalPhotoDoesNotAuthorizeFoil() {
+        XCTAssertFalse(CardFinishArtworkSurface.allowsLocalPhoto(filename: nil))
+        XCTAssertFalse(CardFinishArtworkSurface.allowsLocalPhoto(filename: "user-photo.image"))
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        XCTAssertTrue(CardFinishArtworkSurface.allowsLocalPhoto(
+            filename: PortfolioDebugFixtures.cardFinishPerformanceArtworkFilename
+        ))
+#else
+        XCTAssertFalse(CardFinishArtworkSurface.allowsLocalPhoto(filename: "card-finish-performance.image"))
+#endif
+    }
+
     func testMaterialAndCoveragePreserveExistingEligibility() {
         let cases: [(PhysicalVariant, [MagicTreatment], CardFinishMaterial?, CardFinishCoverage)] = [
             (.foil, [], .standardFoil, .fullSurfaceApproximation),
