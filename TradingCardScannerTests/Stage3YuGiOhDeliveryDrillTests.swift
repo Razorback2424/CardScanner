@@ -1,0 +1,626 @@
+import CryptoKit
+import Foundation
+import SwiftData
+import XCTest
+@testable import TradingCardScanner
+
+private final class DrillURLProtocol: URLProtocol {
+    nonisolated(unsafe) static var handler: (@Sendable (URLRequest) -> (Int, [String: String], [Data]))?
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        guard let handler = Self.handler else { return }
+        let (status, headers, chunks) = handler(request)
+        guard status != 0 else { return }
+        client?.urlProtocol(
+            self,
+            didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!,
+            cacheStoragePolicy: .notAllowed
+        )
+        for chunk in chunks { client?.urlProtocol(self, didLoad: chunk) }
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
+private actor DrillServer {
+    struct Release {
+        let revision: Int
+        let pointerBytes: Data
+        let manifestBytes: Data
+        let pointer: CatalogPointerPayload
+        let manifest: CatalogManifestPayload
+        let shardsByPath: [String: Data]
+    }
+
+    var current: Release?
+    var etag: String?
+    var corruptPointer = false
+    var corruptManifest = false
+    var corruptShardPath: String?
+    var requests: [URLRequest] = []
+    var suspendSecondShardPath: String?
+    var suspendCallback: (@Sendable () -> Void)?
+
+    func publish(_ release: Release, etag: String) {
+        current = release
+        self.etag = etag
+    }
+
+    func setCorrupt(pointer: Bool = false, manifest: Bool = false, shardPath: String? = nil) {
+        corruptPointer = pointer
+        corruptManifest = manifest
+        corruptShardPath = shardPath
+    }
+
+    func requestCount(pathSuffix: String) -> Int {
+        requests.filter { $0.url?.path.hasSuffix(pathSuffix) == true }.count
+    }
+
+    func handle(_ request: URLRequest) -> (Int, [String: String], [Data]) {
+        requests.append(request)
+        guard let url = request.url, let release = current else { return (404, [:], []) }
+        if url.path == "/yugioh/v2/current.json" {
+            if corruptPointer { return (200, [:], [Data("{\"tampered\":1}".utf8)]) }
+            if let etag, request.value(forHTTPHeaderField: "If-None-Match") == etag {
+                return (304, ["ETag": etag], [])
+            }
+            return (200, etag.map { ["ETag": $0] } ?? [:], [release.pointerBytes])
+        }
+        let path = url.path.hasPrefix("/") ? String(url.path.dropFirst()) : url.path
+        if path == release.pointer.manifestPath {
+            if corruptManifest { return (200, [:], [Data("{\"tampered\":2}".utf8)]) }
+            return (200, [:], [release.manifestBytes])
+        }
+        if let bytes = release.shardsByPath[path] {
+            if corruptShardPath == path {
+                return (200, [:], [Data("{\"tampered\":3}".utf8)])
+            }
+            return (200, [:], [bytes])
+        }
+        return (404, [:], [])
+    }
+}
+
+private enum DrillFixture {
+    static let endpoint = URL(string: "https://catalog.invalid/yugioh/v2/current.json")!
+    static let keyID = "yugioh-production-k1"
+
+    static func keys() throws -> (priv: Curve25519.Signing.PrivateKey, pub: Curve25519.Signing.PublicKey) {
+        let hex = "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
+        var bytes: [UInt8] = []
+        var idx = hex.startIndex
+        while idx < hex.endIndex {
+            let next = hex.index(idx, offsetBy: 2)
+            bytes.append(UInt8(hex[idx..<next], radix: 16)!)
+            idx = next
+        }
+        let priv = try Curve25519.Signing.PrivateKey(rawRepresentation: Data(bytes))
+        return (priv, priv.publicKey)
+    }
+
+    static func buildYuGiOhV2(
+        baseObject: [String: Any],
+        revision: Int,
+        privateKey: Curve25519.Signing.PrivateKey,
+        legacyV1AnchorSHA256: String? = nil,
+        parentRevision: Int? = nil,
+        parentManifestSHA256: String? = nil,
+        checkpointBaseSHA256: String? = nil,
+        ancestors: [String: String]? = nil
+    ) throws -> DrillServer.Release {
+        let generation = try XCTUnwrap(baseObject["generation"] as? String)
+        let capturedAt = try XCTUnwrap(baseObject["capturedAt"] as? String)
+        let policyVersion = (baseObject["policyVersion"] as? String) ?? "yugioh-provider-membership-v1-2026-10-21"
+        let sets = try XCTUnwrap(baseObject["sets"] as? [[String: Any]])
+        let cards = try XCTUnwrap(baseObject["cards"] as? [[String: Any]])
+        let printings = try XCTUnwrap(baseObject["printings"] as? [[String: Any]])
+        let incompleteCodes = try XCTUnwrap(baseObject["incompleteCodes"] as? [String])
+        let autoEligibleCodes = try XCTUnwrap(baseObject["autoEligibleCodes"] as? [String])
+
+        let cardUUIDs = try cards.map { try XCTUnwrap($0["id"] as? String).lowercased() }
+        var printingsByG: [Int: [[String: Any]]] = [:]
+        for row in printings {
+            var copy = row
+            let k = try XCTUnwrap(copy.removeValue(forKey: "k") as? Int)
+            copy["cid"] = cardUUIDs[k]
+            let g = try XCTUnwrap(copy["g"] as? Int)
+            printingsByG[g, default: []].append(copy)
+        }
+
+        let metaDoc: [String: Any] = [
+            "schemaVersion": 2,
+            "policyVersion": policyVersion,
+            "sets": sets,
+            "incompleteCodes": incompleteCodes,
+            "autoEligibleCodes": autoEligibleCodes,
+        ]
+        let cardsDoc: [String: Any] = [
+            "schemaVersion": 2,
+            "cards": cards,
+        ]
+
+        var entries: [CatalogShardEntry] = []
+        var shardsByPath: [String: Data] = [:]
+
+        func appendShard(id: String, kind: CatalogShardKind, partition: String?, obj: [String: Any]) throws {
+            let bytes = try JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys])
+            let sha = CatalogChannelWire.sha256Hex(bytes)
+            let path = "yugioh/v2/shards/\(sha).json"
+            entries.append(CatalogShardEntry(
+                id: id,
+                kind: kind,
+                path: path,
+                sha256: sha,
+                bytes: bytes.count,
+                partitionKey: partition
+            ))
+            shardsByPath[path] = bytes
+        }
+
+        try appendShard(id: "meta", kind: .metadata, partition: nil, obj: metaDoc)
+        try appendShard(id: "cards", kind: .cards, partition: nil, obj: cardsDoc)
+        for gid in printingsByG.keys.sorted() {
+            let doc: [String: Any] = [
+                "schemaVersion": 2,
+                "g": gid,
+                "printings": printingsByG[gid] ?? [],
+            ]
+            try appendShard(id: "set:\(gid)", kind: .set, partition: String(gid), obj: doc)
+        }
+        entries.sort { ($0.kind.sortOrder, $0.id) < ($1.kind.sortOrder, $1.id) }
+
+        let manifestPayload = CatalogManifestPayload(
+            schemaVersion: 2,
+            game: "yugioh",
+            revision: revision,
+            status: CatalogChannelPublicationState.approved.rawValue,
+            generation: generation,
+            policyVersion: policyVersion,
+            capturedAt: capturedAt,
+            totalShardBytes: entries.reduce(0) { $0 + $1.bytes },
+            summary: [
+                "setCount": .int(sets.count),
+                "cardCount": .int(cards.count),
+                "printingCount": .int(printings.count),
+                "referencePrintingCount": .int(0),
+            ],
+            shards: entries,
+            reviewID: "drill-\(revision)",
+            parentRevision: parentRevision,
+            parentManifestSHA256: parentManifestSHA256,
+            checkpointBaseSHA256: checkpointBaseSHA256,
+            legacyV1AnchorSHA256: legacyV1AnchorSHA256,
+            ancestors: ancestors
+        )
+        let manifestBytes = try CatalogChannelWire.signEnvelope(
+            payload: try CatalogChannelWire.canonicalJSONData(manifestPayload),
+            keyID: keyID,
+            privateKey: privateKey
+        )
+        let manifestSHA = CatalogChannelWire.sha256Hex(manifestBytes)
+        let manifestPath = "yugioh/v2/manifests/\(manifestSHA).json"
+        let pointerPayload = CatalogPointerPayload(
+            schemaVersion: 2,
+            game: "yugioh",
+            revision: revision,
+            status: CatalogChannelPublicationState.approved.rawValue,
+            generation: generation,
+            policyVersion: policyVersion,
+            publishedAt: capturedAt,
+            manifestPath: manifestPath,
+            manifestSHA256: manifestSHA,
+            manifestBytes: manifestBytes.count,
+            parentRevision: parentRevision,
+            parentManifestSHA256: parentManifestSHA256,
+            reviewID: "drill-\(revision)"
+        )
+        let pointerBytes = try CatalogChannelWire.signEnvelope(
+            payload: try CatalogChannelWire.canonicalJSONData(pointerPayload),
+            keyID: keyID,
+            privateKey: privateKey
+        )
+        return DrillServer.Release(
+            revision: revision,
+            pointerBytes: pointerBytes,
+            manifestBytes: manifestBytes,
+            pointer: pointerPayload,
+            manifest: manifestPayload,
+            shardsByPath: shardsByPath
+        )
+    }
+
+    static func shaHex(_ data: Data) -> String {
+        CatalogChannelWire.sha256Hex(data)
+    }
+}
+
+final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
+    private var root: URL!
+
+    override func setUp() {
+        super.setUp()
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Stage3Drills-\(UUID())")
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    }
+
+    override func tearDown() {
+        DrillURLProtocol.handler = nil
+        try? FileManager.default.removeItem(at: root)
+        super.tearDown()
+    }
+
+    private func makeSessionConfig(server: DrillServer) -> URLSessionConfiguration {
+        DrillURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var reply: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                reply = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return reply
+        }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [DrillURLProtocol.self]
+        return cfg
+    }
+
+    @MainActor
+    private func bindAuthority(
+        coordinator: YuGiOhCatalogV2Coordinator,
+        bundled: YuGiOhCatalog
+    ) async throws -> (ModelContainer, CardGameRuntimeContainer) {
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
+        )
+        let runtime = YuGiOhGameRuntime(
+            catalog: bundled,
+            activationSourceOverride: coordinator,
+            catalogProvider: { await coordinator.catalog() }
+        ).runtime
+        let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+        return (container, bound)
+    }
+
+    func testDrill1And2FreshOfflineInstallAndSkippedRevisionCheckpointUpgrade() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1Anchor = DrillFixture.shaHex(v1Bytes)
+
+        let (priv, pub) = try DrillFixture.keys()
+        let failingConfig = URLSessionConfiguration.ephemeral
+        failingConfig.protocolClasses = [DrillURLProtocol.self]
+        DrillURLProtocol.handler = { _ in (503, [:], []) }
+
+        // Drill 1: Fresh offline install keeps bundled fallback functional with 0 network.
+        let offlineCoord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("drill1-channel"),
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1Anchor,
+            configuration: failingConfig
+        )
+        let failedOfflineRefresh = await offlineCoord.refresh(force: true)
+        if case .rejected = failedOfflineRefresh {} else { XCTFail("Expected offline rejection, got \(failedOfflineRefresh)") }
+        let offlineCatalog = await offlineCoord.catalog()
+        XCTAssertEqual(offlineCatalog.generation, v1Catalog.generation)
+        XCTAssertNil(offlineCatalog.publicationRevision)
+
+        // Drill 2: Skipped revision catch-up from bundled anchor -> rev 1 -> rev 4 via checkpoint + ancestors.
+        var r1Obj = v1Obj
+        r1Obj["generation"] = "yugioh-en-drill-r1"
+        r1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        let rel1 = try DrillFixture.buildYuGiOhV2(baseObject: r1Obj, revision: 1, privateKey: priv, legacyV1AnchorSHA256: v1Anchor)
+        let rel1SHA = DrillFixture.shaHex(rel1.manifestBytes)
+
+        var r4Obj = v1Obj
+        r4Obj["generation"] = "yugioh-en-drill-r4"
+        r4Obj["capturedAt"] = "2026-10-24T21:00:00Z"
+        var sets = try XCTUnwrap(r4Obj["sets"] as? [[String: Any]])
+        var extraSet = sets[0]
+        extraSet["g"] = 777004
+        extraSet["a"] = "DRL4"
+        extraSet["n"] = "Drill Set 4"
+        sets.append(extraSet)
+        r4Obj["sets"] = sets
+        var printings = try XCTUnwrap(r4Obj["printings"] as? [[String: Any]])
+        var extraRow = printings[0]
+        extraRow["id"] = UUID().uuidString.lowercased()
+        extraRow["c"] = "DRL4-EN001"
+        extraRow["g"] = 777004
+        extraRow["p"] = 7770041
+        printings.append(extraRow)
+        r4Obj["printings"] = printings
+        let rel4 = try DrillFixture.buildYuGiOhV2(
+            baseObject: r4Obj,
+            revision: 4,
+            privateKey: priv,
+            parentRevision: 3,
+            parentManifestSHA256: String(repeating: "a", count: 64),
+            checkpointBaseSHA256: rel1SHA,
+            ancestors: ["1": rel1SHA, "3": String(repeating: "a", count: 64)]
+        )
+
+        let server = DrillServer()
+        let cfg = makeSessionConfig(server: server)
+        let upgradeCoord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("drill2-channel"),
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1Anchor,
+            configuration: cfg,
+            shardStore: CatalogShardStore(
+                rootURL: root.appendingPathComponent("drill2-shards"),
+                safetyMarginBytes: 1_024,
+                freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+            )
+        )
+
+        await server.publish(rel1, etag: "\"r1\"")
+        let upgradeAuthority = try await bindAuthority(coordinator: upgradeCoord, bundled: v1Catalog)
+        defer { _ = upgradeAuthority }
+        let rev1Result = await upgradeCoord.refresh(force: true)
+        XCTAssertEqual(rev1Result, .activated(revision: 1, previousRevision: nil))
+
+        // Client jumps straight from rev 1 to rev 4 via checkpoint/ancestors without downloading rev 2 or rev 3!
+        await server.publish(rel4, etag: "\"r4\"")
+        let rev4Result = await upgradeCoord.refresh(force: true)
+        XCTAssertEqual(rev4Result, .activated(revision: 4, previousRevision: 1))
+        let postJumpCatalog = await upgradeCoord.catalog()
+        XCTAssertEqual(postJumpCatalog.generation, "yugioh-en-drill-r4")
+        XCTAssertEqual(postJumpCatalog.publicationRevision, 4)
+        XCTAssertNotNil(postJumpCatalog.setsByGroupID[777004])
+        XCTAssertNotNil(upgradeAuthority.1.runtime(for: .yuGiOh))
+    }
+
+    func testDrill3And4CorruptDownloadsInterruptedReuseAndDiskSpaceFailClosed() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1Anchor = DrillFixture.shaHex(v1Bytes)
+        let (priv, pub) = try DrillFixture.keys()
+
+        var r1Obj = v1Obj
+        r1Obj["generation"] = "yugioh-en-drill-r1"
+        r1Obj["capturedAt"] = "2026-10-20T22:00:00Z"
+        let rel1 = try DrillFixture.buildYuGiOhV2(baseObject: r1Obj, revision: 1, privateKey: priv, legacyV1AnchorSHA256: v1Anchor)
+        let rel1SHA = DrillFixture.shaHex(rel1.manifestBytes)
+
+        var r2Obj = v1Obj
+        r2Obj["generation"] = "yugioh-en-drill-r2"
+        r2Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        var sets = try XCTUnwrap(r2Obj["sets"] as? [[String: Any]])
+        var extraSet = sets[0]
+        extraSet["g"] = 666002
+        extraSet["a"] = "DRL2"
+        extraSet["n"] = "Drill Set 2"
+        sets.append(extraSet)
+        r2Obj["sets"] = sets
+        var printings = try XCTUnwrap(r2Obj["printings"] as? [[String: Any]])
+        var extraRow = printings[0]
+        extraRow["id"] = UUID().uuidString.lowercased()
+        extraRow["c"] = "DRL2-EN001"
+        extraRow["g"] = 666002
+        extraRow["p"] = 6660021
+        printings.append(extraRow)
+        r2Obj["printings"] = printings
+        let rel2 = try DrillFixture.buildYuGiOhV2(
+            baseObject: r2Obj,
+            revision: 2,
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: rel1SHA
+        )
+
+        let server = DrillServer()
+        let cfg = makeSessionConfig(server: server)
+
+        // Low disk space fails closed before mutating active state.
+        let lowDiskChannel = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: root.appendingPathComponent("lowdisk-ch"),
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            legacyV1AnchorSHA256: v1Anchor,
+            configuration: cfg,
+            shardStore: CatalogShardStore(
+                rootURL: root.appendingPathComponent("lowdisk-shards"),
+                safetyMarginBytes: 50 * 1_024 * 1_024,
+                freeDiskSpaceBytes: { _ in 10 * 1_024 * 1_024 }
+            )
+        )
+        await server.publish(rel1, etag: "\"r1\"")
+        if case .rejected = await lowDiskChannel.refresh(force: true) {} else { XCTFail("Expected low disk rejection") }
+        let lowDiskRev = await lowDiskChannel.activeRevision()
+        XCTAssertNil(lowDiskRev)
+
+        // Normal channel installs rev 1, then rejects corrupted pointer, corrupted manifest, and corrupted shard on rev 2.
+        let shardStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("corrupt-shards"),
+            safetyMarginBytes: 1_024,
+            freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+        )
+        let coord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("corrupt-ch"),
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1Anchor,
+            configuration: cfg,
+            shardStore: shardStore
+        )
+        let corruptAuthority = try await bindAuthority(coordinator: coord, bundled: v1Catalog)
+        defer { _ = corruptAuthority }
+        let initialAct = await coord.refresh(force: true)
+        XCTAssertEqual(initialAct, .activated(revision: 1, previousRevision: nil))
+
+        await server.publish(rel2, etag: "\"r2\"")
+        await server.setCorrupt(pointer: true)
+        if case .rejected = await coord.refresh(force: true) {} else { XCTFail("Corrupt pointer must reject") }
+
+        await server.setCorrupt(manifest: true)
+        if case .rejected = await coord.refresh(force: true) {} else { XCTFail("Corrupt manifest must reject") }
+
+        let newShard = try XCTUnwrap(rel2.manifest.shards.first { $0.id == "set:666002" })
+        await server.setCorrupt(shardPath: newShard.path)
+        if case .rejected = await coord.refresh(force: true) {} else { XCTFail("Corrupt shard must reject") }
+        let currentCat = await coord.catalog()
+        XCTAssertEqual(currentCat.publicationRevision, 1)
+
+        // Interrupted download resume: cards shard unchanged between rev1 and rev2 is already intact locally (0 fetches on retry!).
+        await server.setCorrupt()
+        let priorCardRequests = await server.requestCount(pathSuffix: rel2.manifest.shards.first { $0.id == "cards" }!.path)
+        let resumedAct = await coord.refresh(force: true)
+        XCTAssertEqual(resumedAct, .activated(revision: 2, previousRevision: 1))
+        let postCardRequests = await server.requestCount(pathSuffix: rel2.manifest.shards.first { $0.id == "cards" }!.path)
+        XCTAssertEqual(postCardRequests, priorCardRequests, "Shared immutable cards shard must be reused across incremental upgrade")
+        XCTAssertNotNil(corruptAuthority.1.runtime(for: .yuGiOh))
+    }
+
+    func testDrill5ShadowValidationExercisesRealShardsAndSemanticParityWithoutMutatingActiveState() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let sets = try XCTUnwrap(v1Obj["sets"] as? [[String: Any]])
+        var secondSet = sets[0]
+        secondSet["g"] = 999001
+        secondSet["a"] = "SHW1"
+        secondSet["n"] = "Shadow Base Set"
+        v1Obj["sets"] = sets + [secondSet]
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1Anchor = DrillFixture.shaHex(v1Bytes)
+        let (priv, pub) = try DrillFixture.keys()
+
+        // Valid v2 shadow release.
+        var validObj = v1Obj
+        validObj["generation"] = "yugioh-en-shadow-valid"
+        validObj["capturedAt"] = "2026-10-21T21:00:00Z"
+        let validRel = try DrillFixture.buildYuGiOhV2(baseObject: validObj, revision: 1, privateKey: priv, legacyV1AnchorSHA256: v1Anchor)
+
+        // Semantically broken shadow release (moves existing printing into another real set, violating preservesIdentity!).
+        var invalidObj = v1Obj
+        invalidObj["generation"] = "yugioh-en-shadow-bad-identity"
+        invalidObj["capturedAt"] = "2026-10-22T21:00:00Z"
+        var badPrintings = try XCTUnwrap(invalidObj["printings"] as? [[String: Any]])
+        badPrintings[0]["g"] = 999001
+        invalidObj["printings"] = badPrintings
+        let invalidRel = try DrillFixture.buildYuGiOhV2(baseObject: invalidObj, revision: 2, privateKey: priv, legacyV1AnchorSHA256: v1Anchor)
+
+        let server = DrillServer()
+        let cfg = makeSessionConfig(server: server)
+        let shadowRoot = root.appendingPathComponent("drill5-shadow-ch")
+        let shadowShards = root.appendingPathComponent("drill5-shadow-shards")
+        let shardStore = CatalogShardStore(
+            rootURL: shadowShards,
+            safetyMarginBytes: 1_024,
+            freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+        )
+
+        let coord = YuGiOhCatalogV2Coordinator(
+            rootURL: shadowRoot,
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .shadowValidation,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1Anchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: shardStore
+        )
+
+        // 1. Corrupt shard fails shadow validation rather than falsely reporting .shadowValidated!
+        await server.publish(validRel, etag: "\"s1\"")
+        await server.setCorrupt(shardPath: validRel.manifest.shards.first { $0.id == "cards" }!.path)
+        let corruptShadow = await coord.refresh(force: true)
+        if case .rejected = corruptShadow {} else { XCTFail("Corrupt shard must fail shadow validation, got \(corruptShadow)") }
+
+        // 2. Valid release passes full shard download + semantic decode + transition parity, and cleans up shards/slots/ETag!
+        await server.setCorrupt()
+        let okShadow = await coord.refresh(force: true)
+        XCTAssertEqual(okShadow, .shadowValidated(revision: 1))
+        let activeRev = await coord.channel.activeRevision()
+        XCTAssertNil(activeRev)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: shadowRoot.appendingPathComponent("pointer-etag.json").path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: shadowRoot.appendingPathComponent("activation-ack.json").path))
+        let cardsShardOnDisk = try await shardStore.shardFileURL(sha256: validRel.manifest.shards.first { $0.id == "cards" }!.sha256)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: cardsShardOnDisk.path), "Shadow mode must GC unpinned staged shards")
+        let stillBundled = await coord.catalog()
+        XCTAssertEqual(stillBundled.generation, v1Catalog.generation)
+
+        // 3. Semantically invalid shadow release (preservesIdentity violation) is rejected!
+        await server.publish(invalidRel, etag: "\"s2\"")
+        let badIdentityShadow = await coord.refresh(force: true)
+        if case .rejected = badIdentityShadow {} else { XCTFail("Semantic identity regression must fail shadow validation, got \(badIdentityShadow)") }
+    }
+
+    func testDrill6ConcurrentCoalescingAndReaderPinsSurviveGarbageCollection() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1Anchor = DrillFixture.shaHex(v1Bytes)
+        let (priv, pub) = try DrillFixture.keys()
+
+        v1Obj["generation"] = "yugioh-en-drill-concurrent"
+        v1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        let rel1 = try DrillFixture.buildYuGiOhV2(baseObject: v1Obj, revision: 1, privateKey: priv, legacyV1AnchorSHA256: v1Anchor)
+        let server = DrillServer()
+        await server.publish(rel1, etag: "\"c1\"")
+        let cfg = makeSessionConfig(server: server)
+
+        let shardStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("drill6-shards"),
+            safetyMarginBytes: 1_024,
+            freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+        )
+        let coord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("drill6-ch"),
+            endpoint: DrillFixture.endpoint,
+            keys: [DrillFixture.keyID: pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1Anchor,
+            configuration: cfg,
+            shardStore: shardStore
+        )
+
+        let concurrentAuthority = try await bindAuthority(coordinator: coord, bundled: v1Catalog)
+        defer { _ = concurrentAuthority }
+
+        async let first = coord.refresh(force: false)
+        async let second = coord.refresh(force: false)
+        let results = await [first, second]
+        XCTAssertEqual(results, [.activated(revision: 1, previousRevision: nil), .activated(revision: 1, previousRevision: nil)])
+        let pointerCalls = await server.requestCount(pathSuffix: "/yugioh/v2/current.json")
+        XCTAssertEqual(pointerCalls, 1)
+
+        // Acquire active reader pin for rev 1, run GC, verify all shard files remain readable.
+        let cardDigest = try XCTUnwrap(rel1.manifest.shards.first { $0.id == "cards" }?.sha256)
+        let readerToken = await shardStore.acquireReaderPin(
+            manifestSHA256: DrillFixture.shaHex(rel1.manifestBytes),
+            shardSHA256s: [cardDigest]
+        )
+        await shardStore.collectGarbage()
+        let cardURL = try await shardStore.shardFileURL(sha256: cardDigest)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: cardURL.path))
+        await shardStore.releaseReaderPin(readerToken)
+        XCTAssertNotNil(concurrentAuthority.1.runtime(for: .yuGiOh))
+    }
+}

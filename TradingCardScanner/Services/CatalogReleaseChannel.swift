@@ -361,6 +361,12 @@ actor CatalogReleaseChannel {
                         return .rejected("same-revision manifest hash mismatch")
                     }
                     if rolloutMode == .shadowValidation {
+                        let activeActivated = try await resolveActiveActivated(for: activeSlot, siteBaseURL: siteBaseURL)
+                        try await runShadowValidation(
+                            manifest: activeManifest,
+                            activeActivated: activeActivated,
+                            siteBaseURL: siteBaseURL
+                        )
                         lastCheckedAt = now()
                         return .shadowValidated(revision: activeRev)
                     }
@@ -415,37 +421,17 @@ actor CatalogReleaseChannel {
                 return .rejected("untrusted release ancestry for revision \(verifiedManifest.payload.revision)")
             }
 
+            let activeActivated = try await resolveActiveActivated(for: activeSlot, siteBaseURL: siteBaseURL)
             if rolloutMode == .shadowValidation {
+                try await runShadowValidation(
+                    manifest: verifiedManifest,
+                    activeActivated: activeActivated,
+                    siteBaseURL: siteBaseURL
+                )
                 lastCheckedAt = now()
                 return .shadowValidated(revision: verifiedManifest.payload.revision)
             }
 
-            let activeActivated: CatalogActivatedRelease?
-            if let activeSlot {
-                if let intact = await activeRelease() {
-                    activeActivated = intact
-                } else {
-                    do {
-                        let repaired = try await shardStore.stage(
-                            manifest: activeSlot.registry,
-                            baseURL: siteBaseURL,
-                            configuration: configuration
-                        )
-                        let pins = await collectAllSlotPins()
-                        await shardStore.commitStagedRelease(repaired, activeReleases: pins)
-                        activeActivated = CatalogActivatedRelease(
-                            pointer: activeSlot.release,
-                            manifest: activeSlot.registry,
-                            manifestURL: repaired.manifestURL,
-                            shardURLsByID: repaired.shardURLsByID
-                        )
-                    } catch {
-                        return .rejected("active release artifacts unavailable for transition validation: \(error)")
-                    }
-                }
-            } else {
-                activeActivated = nil
-            }
             let staged = try await shardStore.stage(
                 manifest: verifiedManifest,
                 baseURL: siteBaseURL,
@@ -492,6 +478,50 @@ actor CatalogReleaseChannel {
             }
         } catch {
             return .rejected(String(describing: error))
+        }
+    }
+
+    private func resolveActiveActivated(
+        for activeSlot: SignedCatalogReleaseStore<CatalogSignedEnvelope, VerifiedCatalogPointer, VerifiedCatalogManifest>.StoredRelease?,
+        siteBaseURL: URL
+    ) async throws -> CatalogActivatedRelease? {
+        guard let activeSlot else { return nil }
+        if let intact = await activeRelease() {
+            return intact
+        }
+        let repaired = try await shardStore.stage(
+            manifest: activeSlot.registry,
+            baseURL: siteBaseURL,
+            configuration: configuration
+        )
+        let pins = await collectAllSlotPins()
+        await shardStore.commitStagedRelease(repaired, activeReleases: pins)
+        return CatalogActivatedRelease(
+            pointer: activeSlot.release,
+            manifest: activeSlot.registry,
+            manifestURL: repaired.manifestURL,
+            shardURLsByID: repaired.shardURLsByID
+        )
+    }
+
+    private func runShadowValidation(
+        manifest: VerifiedCatalogManifest,
+        activeActivated: CatalogActivatedRelease?,
+        siteBaseURL: URL
+    ) async throws {
+        let staged = try await shardStore.stage(
+            manifest: manifest,
+            baseURL: siteBaseURL,
+            configuration: configuration
+        )
+        do {
+            try await validateTransition?(activeActivated, staged)
+            await shardStore.abandonStagedRelease(staged)
+            await shardStore.collectGarbage()
+        } catch {
+            await shardStore.abandonStagedRelease(staged)
+            await shardStore.collectGarbage()
+            throw error
         }
     }
 
