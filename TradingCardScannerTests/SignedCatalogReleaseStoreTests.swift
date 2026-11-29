@@ -497,16 +497,23 @@ final class OnePieceCatalogActivationTests: XCTestCase {
     func testRetainedIdentityPersistsExactSignedBytesAndPreservesEnvelopeEquality() async throws {
         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
         let seed = try envelope(1), next = try envelope(2), sibling = try envelope(2, name: "Different signed payload")
-        XCTAssertEqual(OnePieceCatalogEnvelopeIdentity(next),
-            OnePieceCatalogEnvelopeIdentity(.init(keyID: next.keyID, payload: next.payload, signature: next.signature)))
-        XCTAssertNotEqual(OnePieceCatalogEnvelopeIdentity(next), OnePieceCatalogEnvelopeIdentity(sibling))
-        let resigned = OnePieceCatalogReleaseEnvelope(keyID: next.keyID, payload: next.payload, signature: sibling.signature)
-        XCTAssertNotEqual(OnePieceCatalogEnvelopeIdentity(next), OnePieceCatalogEnvelopeIdentity(resigned))
+        let verified = try OnePieceCatalogSignature.verify(next, trustedKeys: keys, now: now)
+        XCTAssertEqual(OnePieceCatalogSignature.payloadFingerprint(of: next), verified.payloadFingerprint)
+        let expected = OnePieceCatalogEnvelopeIdentity(verified: next, release: verified)
 
         let store = try OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: seed, now: now)
         _ = try await store.activate(next, now: now)
-        let identity = await store.activeIdentity
-        XCTAssertEqual(identity, OnePieceCatalogEnvelopeIdentity(next))
+        let activeIdentity = await store.activeIdentity
+        let identity = try XCTUnwrap(activeIdentity)
+        XCTAssertEqual(identity, expected)
+        XCTAssertTrue(identity.matches(.init(keyID: next.keyID, payload: next.payload, signature: next.signature)))
+        XCTAssertFalse(identity.matches(sibling))
+        XCTAssertFalse(identity.matches(.init(keyID: next.keyID, payload: next.payload, signature: sibling.signature)))
+        // The current signature attached to different or non-canonical payload text is not this envelope.
+        XCTAssertFalse(identity.matches(.init(keyID: next.keyID, payload: sibling.payload, signature: next.signature)))
+        XCTAssertFalse(identity.matches(.init(keyID: next.keyID, payload: next.payload + "=", signature: next.signature)))
+        let isActive = await store.isActive(next)
+        XCTAssertTrue(isActive)
         let currentURL = root.appendingPathComponent(OnePieceCatalogReleaseStore.Slot.current.rawValue)
         let persisted = try JSONDecoder().decode(OnePieceCatalogReleaseEnvelope.self, from: Data(contentsOf: currentURL))
         XCTAssertEqual(persisted, next, "The durable slot must hold the full signed envelope, not identity metadata")

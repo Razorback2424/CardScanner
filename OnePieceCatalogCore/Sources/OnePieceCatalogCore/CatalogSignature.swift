@@ -71,6 +71,17 @@ public enum OnePieceCatalogSignature {
         return .init(release: release, payload: payload, verifiedAt: now)
     }
 
+    /// SHA-256 of the canonical decoded payload bytes, or nil when the payload
+    /// is not canonical unpadded base64url. For an envelope `verify` accepts,
+    /// this equals `OnePieceVerifiedCatalogRelease.payloadFingerprint`, and
+    /// canonical decoding makes equal bytes imply equal payload text.
+    public static func payloadFingerprint(of envelope: OnePieceCatalogReleaseEnvelope,
+                                          maximumPayloadBytes: Int = OnePieceCatalogSignature.maximumPayloadBytes) -> String? {
+        guard envelope.payload.utf8.count / 4 * 3 <= maximumPayloadBytes,
+              let payload = decode(envelope.payload) else { return nil }
+        return OnePieceSourceObservation.sha256(payload)
+    }
+
     private static func encode(_ data: Data) -> String {
         data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
