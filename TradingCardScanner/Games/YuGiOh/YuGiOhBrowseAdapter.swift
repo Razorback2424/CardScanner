@@ -7,7 +7,8 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
     var generation: String { catalog.generation }
     private let pageSize = 60
     /// Grouping and search text cover every printing, so they are built on
-    /// first browse rather than when Yu-Gi-Oh is registered at launch.
+    /// first browse. Store only printing IDs and search text; construct full
+    /// display summaries for requested pages, never for the entire catalog.
     private let index: LoadOnce<Index>
 
     private struct SearchRow: Sendable {
@@ -18,7 +19,7 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
 
     private struct Index: Sendable {
         let setsByID: [CatalogSetID: CatalogSet]
-        let cardsBySetID: [CatalogSetID: [CatalogCardSummary]]
+        let printingIDsBySetID: [CatalogSetID: [UUID]]
         let searchRows: [SearchRow]
 
         init(catalog: YuGiOhCatalog) {
@@ -26,10 +27,9 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
             for p in catalog.printingByID.values {
                 grouped[CatalogSetID(game: .yuGiOh, providerID: p.set.providerID), default: []].append(p)
             }
-            var sets: [CatalogSetID: CatalogSet] = [:], cards: [CatalogSetID: [CatalogCardSummary]] = [:]
+            var sets: [CatalogSetID: CatalogSet] = [:], cards: [CatalogSetID: [UUID]] = [:]
             var search: [(id: String, row: SearchRow)] = []
             search.reserveCapacity(catalog.printingByID.count)
-            let generation = catalog.generation
             for (id, members) in grouped {
                 let ordered = members.sorted {
                     if $0.code != $1.code { return $0.code < $1.code }
@@ -48,22 +48,22 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
                 if ordered.contains(where: { !$0.code.isEmpty && !$0.explicitSelectionSupported }) {
                     set.collectionAvailabilityNotice = "Partial catalog"
                 }
-                let summaries = ordered.enumerated().map { offset, p in
-                    let summary = CatalogCardSummary(game: .yuGiOh, providerID: p.idString, setID: id,
-                        setName: p.set.name, setCode: p.set.abbreviation, name: p.browseName, collectorNumber: p.code,
-                        thumbnailURL: p.thumbnailURL, imageURL: p.imageURL, catalogGeneration: generation,
-                        verifiedBrowseFinishes: p.browseVariants)
+                var seen: Set<URL> = []
+                var artwork: [URL] = []
+                for (offset, p) in ordered.enumerated() {
                     let text = CardNameSearch.normalize([p.cardName, p.productName, p.code, p.displayRarity,
                         p.displayArtLabel ?? "", p.set.name].joined(separator: " "))
-                    search.append((summary.id, SearchRow(setID: id, cardOffset: offset, text: text)))
-                    return summary
+                    // Same sort key as CatalogCardSummary.id for an unexpanded printing.
+                    search.append((id.id + ":" + p.idString, SearchRow(setID: id, cardOffset: offset, text: text)))
+                    if artwork.count < 3, let url = p.thumbnailURL, seen.insert(url).inserted {
+                        artwork.append(url)
+                    }
                 }
-                var seen: Set<URL> = []
-                set.artworkFallbackURLs = Array(summaries.compactMap(\.thumbnailURL).filter { seen.insert($0).inserted }.prefix(3))
-                sets[id] = set; cards[id] = summaries
+                set.artworkFallbackURLs = artwork
+                sets[id] = set; cards[id] = ordered.map(\.id)
             }
             setsByID = sets
-            cardsBySetID = cards
+            printingIDsBySetID = cards
             searchRows = search.sorted { $0.id < $1.id }.map(\.row)
         }
     }
@@ -72,6 +72,15 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
         self.catalog = catalog
         index = LoadOnce { Index(catalog: catalog) }
     }
+    private func summary(for printingID: UUID, setID: CatalogSetID) throws -> CatalogCardSummary {
+        guard let p = catalog.printingByID[printingID],
+              p.set.providerID == setID.providerID else { throw CatalogLookupError.staleCatalog }
+        return CatalogCardSummary(game: .yuGiOh, providerID: p.idString, setID: setID,
+            setName: p.set.name, setCode: p.set.abbreviation, name: p.browseName, collectorNumber: p.code,
+            thumbnailURL: p.thumbnailURL, imageURL: p.imageURL, catalogGeneration: generation,
+            verifiedBrowseFinishes: p.browseVariants)
+    }
+
     func sets() async throws -> [CatalogSet] {
         try Task.checkCancellation()
         return index.get().setsByID.values.sorted { left, right in
@@ -83,20 +92,20 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
         try Task.checkCancellation()
         let index = index.get()
         guard set.game == game, index.setsByID[set.catalogID] == set else { throw CatalogLookupError.staleCatalog }
-        let rows = index.cardsBySetID[set.catalogID] ?? []
+        let rows = index.printingIDsBySetID[set.catalogID] ?? []
         let fingerprint = fingerprint("set:" + set.id)
         let start = try offset(for: cursor, fingerprint: fingerprint, count: rows.count)
         guard start.isMultiple(of: pageSize) else { throw CatalogLookupError.staleCatalog }
         let end = min(start + pageSize, rows.count)
         let next = end < rows.count ? try nextCursor(at: end, fingerprint: fingerprint) : nil
-        return .init(items: Array(rows[start..<end]), nextCursor: next)
+        return .init(items: try rows[start..<end].map { try summary(for: $0, setID: set.catalogID) }, nextCursor: next)
     }
 
     func completeLocalCards(in set: CatalogSet) async throws -> [CatalogCardSummary]? {
         try Task.checkCancellation()
         let index = index.get()
         guard index.setsByID[set.catalogID] == set else { throw CatalogLookupError.staleCatalog }
-        return index.cardsBySetID[set.catalogID] ?? []
+        return try (index.printingIDsBySetID[set.catalogID] ?? []).map { try summary(for: $0, setID: set.catalogID) }
     }
     func search(query: String, setIDs: Set<CatalogSetID>, cursor: String?) async throws -> CatalogPage<CatalogCardSummary> {
         try Task.checkCancellation()
@@ -117,11 +126,11 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
             if position.isMultiple(of: 256) { try Task.checkCancellation() }
             let row = index.searchRows[position]
             guard setIDs.isEmpty || setIDs.contains(row.setID),
-                  row.text.contains(normalized), let cards = index.cardsBySetID[row.setID] else { continue }
+                  row.text.contains(normalized), let cards = index.printingIDsBySetID[row.setID] else { continue }
             if matches.count == pageSize {
                 return .init(items: matches, nextCursor: try nextCursor(at: position, fingerprint: fingerprint))
             }
-            matches.append(cards[row.cardOffset])
+            matches.append(try summary(for: cards[row.cardOffset], setID: row.setID))
         }
         try Task.checkCancellation()
         return .init(items: matches, nextCursor: nil)
@@ -129,8 +138,11 @@ struct YuGiOhBrowseAdapter: GameBrowseAdapter {
     func details(for summary: CatalogCardSummary) async throws -> CatalogCardDetails {
         let index = index.get()
         guard summary.game == game, summary.catalogGeneration == generation,
-              index.cardsBySetID[summary.setID]?.contains(summary.baseBrowseSelection) == true, let set = index.setsByID[summary.setID],
-              let id = UUID(uuidString: summary.providerID), let p = catalog.printingByID[id] else { throw CatalogLookupError.staleCatalog }
+              let set = index.setsByID[summary.setID],
+              let id = UUID(uuidString: summary.providerID),
+              index.printingIDsBySetID[summary.setID]?.contains(id) == true,
+              let p = catalog.printingByID[id],
+              try self.summary(for: id, setID: summary.setID) == summary.baseBrowseSelection else { throw CatalogLookupError.staleCatalog }
         let resolved = try YuGiOhCatalogAdapter(catalog: catalog).discoveryResolution(id)
         let referenceNotice = p.code.isEmpty ? "Reference display card without a printed set code." : nil
         let reason = referenceNotice ?? p.identityReason.map { "This printing needs identity review (\($0))." }
