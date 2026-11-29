@@ -152,6 +152,85 @@ final class CardFinishRenderPlanTests: XCTestCase {
         XCTAssertNil(disabled.family)
     }
 
+    func testMaterialAndCoveragePreserveExistingEligibility() {
+        let cases: [(PhysicalVariant, [MagicTreatment], CardFinishMaterial?, CardFinishCoverage)] = [
+            (.foil, [], .standardFoil, .fullSurfaceApproximation),
+            (.holo, [], .genericHolo, .fullSurfaceApproximation),
+            (.reverse, [], .reverseHolo, .borderOnlyApproximation),
+            (.foil, [.neonInk], .neon, .fullSurfaceApproximation),
+            (.reverse, [.neonInk], .neon, .borderOnlyApproximation),
+            (.etched, [], nil, .none),
+            (.pokeBall, [], nil, .none),
+            (.masterBall, [], nil, .none),
+            (.normal, [], nil, .none),
+            (.nonfoil, [], nil, .none)
+        ]
+        for (variant, treatments, material, coverage) in cases {
+            let plan = CardFinishRenderPlan.make(
+                variant: variant, resolution: confirmed, treatments: treatments,
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: false, policy: .live
+            )
+            XCTAssertEqual(plan.material, material, variant.id)
+            XCTAssertEqual(plan.coverage, coverage, variant.id)
+        }
+    }
+
+    func testInactiveSceneUsesStaticSurfaceWithoutOverridingDisabledPolicy() {
+        for policy in [CardFinishPerformancePolicy.live, .staticCollection, .staticAll, .disabled] {
+            let plan = CardFinishRenderPlan.make(
+                variant: .holo, resolution: confirmed, treatments: [],
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: false, policy: policy, allowsLiveMotion: false
+            )
+            XCTAssertEqual(plan.mode, policy == .disabled ? .disabled : .staticSurface)
+        }
+    }
+
+    func testBackendRequestCannotOverrideEligibilityOrAccessibility() {
+        for selection in [CardFinishRendererSelection.automatic, .legacy, .shader] {
+            for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
+                let plan = CardFinishRenderPlan.make(
+                    variant: .foil, resolution: confirmed, treatments: [],
+                    motionUsage: .detail, reduceMotion: false,
+                    reduceTransparency: false, policy: policy
+                )
+                XCTAssertEqual(selection.backend(for: plan), policy == .disabled ? nil : .legacy)
+            }
+            for resolution in [nil, VariantResolution.catalogSilent, .imported] {
+                let plan = CardFinishRenderPlan.make(
+                    variant: .foil, resolution: resolution, treatments: [],
+                    motionUsage: .detail, reduceMotion: false,
+                    reduceTransparency: false, policy: .live
+                )
+                XCTAssertNil(selection.backend(for: plan))
+                XCTAssertNil(plan.material)
+                XCTAssertEqual(plan.coverage, .none)
+            }
+            let transparent = CardFinishRenderPlan.make(
+                variant: .foil, resolution: confirmed, treatments: [],
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: true, policy: .live
+            )
+            XCTAssertNil(selection.backend(for: transparent))
+        }
+    }
+
+    func testExistingTreatmentPrecedenceIsPreservedUntilCalibration() {
+        let cases: [([MagicTreatment], SheenFamily)] = [
+            ([.neonInk, .surgeFoil], .neon),
+            ([.surgeFoil, .neonInk], .dispersed)
+        ]
+        for (treatments, family) in cases {
+            let plan = CardFinishRenderPlan.make(
+                variant: .foil, resolution: confirmed, treatments: treatments,
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: false, policy: .live
+            )
+            XCTAssertEqual(plan.family, family)
+        }
+    }
+
 #if DEBUG || CARD_FINISH_PERF_HARNESS
     func testPerformanceFixtureSpecKeepsRequestedFinishCountAndControls() {
         let finishFixture = PortfolioDebugFixtures.cardFinishPerformanceFixtureSpec(

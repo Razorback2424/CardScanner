@@ -82,6 +82,7 @@ final class CardFinishPerformanceDiagnostics {
 #endif
     }
 
+    /// Counts evaluations of the actual legacy surface, not disabled wrappers.
     func overlayBodyEvaluated() {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
         overlayBodyEvaluationCount += 1
@@ -99,6 +100,41 @@ enum CardFinishPerformancePolicy: Equatable, Sendable {
     case disabled
 }
 
+/// Presentation-only material identity. These are conservative approximations,
+/// not persisted printing/finish identifiers or evidence of a specific pattern.
+enum CardFinishMaterial: Equatable, Sendable {
+    case standardFoil
+    case genericHolo
+    case reverseHolo
+    case neon
+}
+
+enum CardFinishCoverage: Equatable, Sendable {
+    case none
+    case fullSurfaceApproximation
+    case borderOnlyApproximation
+}
+
+/// The experimental shader request intentionally falls back to legacy until a
+/// shader renderer exists. A backend request never grants finish eligibility.
+enum CardFinishRendererSelection: String, Equatable, Sendable {
+    case automatic
+    case legacy
+    case shader
+
+    enum Backend: Equatable, Sendable {
+        case legacy
+    }
+
+    func backend(for plan: CardFinishRenderPlan) -> Backend? {
+        guard plan.mode != .disabled else { return nil }
+        switch self {
+        case .automatic, .legacy, .shader:
+            return .legacy
+        }
+    }
+}
+
 struct CardFinishRenderPlan: Equatable, Sendable {
     enum Mode: Equatable, Sendable {
         case disabled
@@ -109,6 +145,12 @@ struct CardFinishRenderPlan: Equatable, Sendable {
     let family: SheenFamily?
     let isReverse: Bool
     let mode: Mode
+    let material: CardFinishMaterial?
+
+    var coverage: CardFinishCoverage {
+        guard mode != .disabled else { return .none }
+        return isReverse ? .borderOnlyApproximation : .fullSurfaceApproximation
+    }
 
     static func make(
         variant: PhysicalVariant?,
@@ -117,7 +159,8 @@ struct CardFinishRenderPlan: Equatable, Sendable {
         motionUsage: CardFinishMotionUsage,
         reduceMotion: Bool,
         reduceTransparency: Bool,
-        policy: CardFinishPerformancePolicy
+        policy: CardFinishPerformancePolicy,
+        allowsLiveMotion: Bool = true
     ) -> CardFinishRenderPlan {
         guard let variant,
               let resolution,
@@ -126,21 +169,36 @@ struct CardFinishRenderPlan: Equatable, Sendable {
               isSupportedSurface(variant),
               !reduceTransparency,
               policy != .disabled else {
-            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled)
+            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
         }
 
         let family = treatments.first?.sheenFamily ?? .dispersed
-        let isStatic = reduceMotion
+        let isStatic = !allowsLiveMotion || reduceMotion
             || policy == .staticAll
             || (policy == .staticCollection && motionUsage == .passive)
         let mode: Mode = isStatic
             ? .staticSurface
             : .live
 
+        // Preserve the existing first-treatment family behavior for visual
+        // parity. More specific, order-independent treatment mapping is a
+        // separate evidence/calibration change, not part of this refactor.
+        let isReverse = variant.id == PhysicalVariant.reverse.id
+        let material: CardFinishMaterial
+        if family == .neon {
+            material = .neon
+        } else if isReverse {
+            material = .reverseHolo
+        } else if variant.id == PhysicalVariant.holo.id {
+            material = .genericHolo
+        } else {
+            material = .standardFoil
+        }
         return CardFinishRenderPlan(
             family: family,
-            isReverse: variant.id == PhysicalVariant.reverse.id,
-            mode: mode
+            isReverse: isReverse,
+            mode: mode,
+            material: material
         )
     }
 
@@ -520,6 +578,15 @@ extension EnvironmentValues {
         get { self[CardFinishPerformancePolicyKey.self] }
         set { self[CardFinishPerformancePolicyKey.self] = newValue }
     }
+
+    var cardFinishRendererSelection: CardFinishRendererSelection {
+        get { self[CardFinishRendererSelectionKey.self] }
+        set { self[CardFinishRendererSelectionKey.self] = newValue }
+    }
+}
+
+private struct CardFinishRendererSelectionKey: EnvironmentKey {
+    static let defaultValue = CardFinishRendererSelection.automatic
 }
 
 private struct CardFinishPerformancePolicyKey: EnvironmentKey {
@@ -540,7 +607,8 @@ enum CardFinishMotionUsage: Equatable {
 
 private final class CardFinishMotionRegistrationOwner {}
 
-/// The card's finish, rendered rather than captioned.
+/// Owns evidence/accessibility policy and registration, without subscribing
+/// to high-frequency motion updates. Only the live renderer observes tilt.
 struct CardFinishOverlay: View {
     let variant: PhysicalVariant?
     let resolution: VariantResolution?
@@ -551,11 +619,134 @@ struct CardFinishOverlay: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.cardFinishPerformancePolicy) private var performancePolicy
+    @Environment(\.cardFinishRendererSelection) private var rendererSelection
+    @Environment(\.scenePhase) private var scenePhase
     private let motionSource: CardFinishMotionSource
-    @ObservedObject private var motionChannel: CardFinishMotionChannel
     @State private var registrationOwner = CardFinishMotionRegistrationOwner()
     @State private var motionRegistration: UUID?
     @State private var isRendererCounted = false
+    @State private var isVisible = false
+
+    init(
+        variant: PhysicalVariant?,
+        resolution: VariantResolution?,
+        treatments: [MagicTreatment],
+        cornerRadius: CGFloat,
+        motionSource: CardFinishMotionSource,
+        motionUsage: CardFinishMotionUsage = .passive
+    ) {
+        self.variant = variant
+        self.resolution = resolution
+        self.treatments = treatments
+        self.cornerRadius = cornerRadius
+        self.motionUsage = motionUsage
+        self.motionSource = motionSource
+    }
+
+    private var renderPlan: CardFinishRenderPlan {
+        CardFinishRenderPlan.make(
+            variant: variant,
+            resolution: resolution,
+            treatments: treatments,
+            motionUsage: motionUsage,
+            reduceMotion: reduceMotion,
+            reduceTransparency: reduceTransparency,
+            policy: performancePolicy,
+            allowsLiveMotion: scenePhase == .active
+        )
+    }
+
+    var body: some View {
+        let plan = renderPlan
+        Group {
+            if rendererSelection.backend(for: plan) == .legacy {
+                if plan.mode == .live {
+                    CardFinishLiveLegacyRenderer(
+                        renderPlan: plan,
+                        cornerRadius: cornerRadius,
+                        motionChannel: motionSource.channel(for: motionUsage)
+                    )
+                } else {
+                    CardFinishLegacyRenderer(
+                        renderPlan: plan,
+                        cornerRadius: cornerRadius,
+                        tilt: .zero
+                    )
+                }
+            }
+        }
+        .onAppear {
+            isVisible = true
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
+        .onDisappear {
+            isVisible = false
+            if isRendererCounted {
+                CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
+                isRendererCounted = false
+            }
+            unregisterMotion()
+        }
+        .onChange(of: plan.mode) { _, _ in
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
+        .onChange(of: motionUsage) { _, _ in
+            unregisterMotion()
+            updateMotionRegistration()
+        }
+    }
+
+    private func updateMotionRegistration() {
+        guard isVisible, renderPlan.mode == .live else {
+            unregisterMotion()
+            return
+        }
+        guard motionRegistration == nil else { return }
+        motionRegistration = motionSource.register(motionUsage, owner: registrationOwner)
+    }
+
+    private func updateRendererDiagnostics() {
+        let shouldCount = isVisible && renderPlan.mode != .disabled
+        guard shouldCount != isRendererCounted else { return }
+        isRendererCounted = shouldCount
+        if shouldCount {
+            CardFinishPerformanceDiagnostics.shared.rendererAppeared(owner: registrationOwner)
+        } else {
+            CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
+        }
+    }
+
+    private func unregisterMotion() {
+        guard let motionRegistration else { return }
+        motionSource.unregister(motionRegistration)
+        self.motionRegistration = nil
+    }
+}
+
+/// The only view observing the motion channel. Static/disabled overlays do
+/// not subscribe, even when another card is actively receiving tilt.
+private struct CardFinishLiveLegacyRenderer: View {
+    let renderPlan: CardFinishRenderPlan
+    let cornerRadius: CGFloat
+    @ObservedObject var motionChannel: CardFinishMotionChannel
+
+    var body: some View {
+        CardFinishLegacyRenderer(
+            renderPlan: renderPlan,
+            cornerRadius: cornerRadius,
+            tilt: motionChannel.tilt
+        )
+    }
+}
+
+/// Original gradient rendering, deliberately unchanged in visual math.
+/// Accepts plain values so the same renderer can be compared against Metal.
+private struct CardFinishLegacyRenderer: View {
+    let renderPlan: CardFinishRenderPlan
+    let cornerRadius: CGFloat
+    let tilt: CGSize
 
     /// How far the sweep travels at full tilt, as a fraction of the gradient's
     /// own length. Chosen to preserve the travel distance used by the detail
@@ -578,25 +769,6 @@ struct CardFinishOverlay: View {
         var isPrimary: Bool = false
     }
 
-    init(
-        variant: PhysicalVariant?,
-        resolution: VariantResolution?,
-        treatments: [MagicTreatment],
-        cornerRadius: CGFloat,
-        motionSource: CardFinishMotionSource,
-        motionUsage: CardFinishMotionUsage = .passive
-    ) {
-        self.variant = variant
-        self.resolution = resolution
-        self.treatments = treatments
-        self.cornerRadius = cornerRadius
-        self.motionUsage = motionUsage
-        self.motionSource = motionSource
-        self._motionChannel = ObservedObject(
-            wrappedValue: motionSource.channel(for: motionUsage)
-        )
-    }
-
     private var counterBand: SheenBand {
         SheenBand(
             phase: -0.20,
@@ -604,18 +776,6 @@ struct CardFinishOverlay: View {
             width: 0.09,
             tint: renderPlan.family == .neon ? .purple : .white,
             intensity: 0.42
-        )
-    }
-
-    private var renderPlan: CardFinishRenderPlan {
-        CardFinishRenderPlan.make(
-            variant: variant,
-            resolution: resolution,
-            treatments: treatments,
-            motionUsage: motionUsage,
-            reduceMotion: reduceMotion,
-            reduceTransparency: reduceTransparency,
-            policy: performancePolicy
         )
     }
 
@@ -665,66 +825,34 @@ struct CardFinishOverlay: View {
 
     var body: some View {
         let _ = CardFinishPerformanceDiagnostics.shared.overlayBodyEvaluated()
-        Group {
-            if renderPlan.mode != .disabled {
-                GeometryReader { proxy in
-                    ZStack {
-                        ForEach(bands.indices, id: \.self) { index in
-                            sheen(bands[index], in: proxy.size, specular: false)
-                        }
-                        // A single narrow additive core, on the band that rests
-                        // at centre. Everything else is soft-light.
-                        if let primary = bands.first(where: \.isPrimary) {
-                            sheen(primary, in: proxy.size, specular: true)
-                        }
-                    }
-                    .mask {
-                        if renderPlan.isReverse {
-                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                                .strokeBorder(.white, lineWidth: proxy.size.width * 0.10)
-                        } else {
-                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        }
-                    }
+        GeometryReader { proxy in
+            ZStack {
+                ForEach(bands.indices, id: \.self) { index in
+                    sheen(bands[index], in: proxy.size, specular: false)
                 }
-                .allowsHitTesting(false)
+                // A single narrow additive core, on the band that rests
+                // at centre. Everything else is soft-light.
+                if let primary = bands.first(where: \.isPrimary) {
+                    sheen(primary, in: proxy.size, specular: true)
+                }
+            }
+            .mask {
+                if renderPlan.coverage == .borderOnlyApproximation {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(.white, lineWidth: proxy.size.width * 0.10)
+                } else {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                }
             }
         }
-        .onAppear {
-            updateRendererDiagnostics()
-            updateMotionRegistration()
-        }
-        .onDisappear {
-            if isRendererCounted {
-                CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
-                isRendererCounted = false
-            }
-            unregisterMotion()
-        }
-        .onChange(of: reduceMotion) { _, _ in
-            updateRendererDiagnostics()
-            updateMotionRegistration()
-        }
-        .onChange(of: reduceTransparency) { _, _ in
-            updateRendererDiagnostics()
-            updateMotionRegistration()
-        }
-        .onChange(of: renderPlan.mode) { _, _ in
-            updateRendererDiagnostics()
-            updateMotionRegistration()
-        }
+        .allowsHitTesting(false)
+
     }
 
     private func sheen(_ band: SheenBand, in size: CGSize, specular: Bool) -> some View {
         let diagonal = sqrt(size.width * size.width + size.height * size.height)
         // Roll dominates: turning the phone in the hand is how anyone looks
         // for foil. Pitch contributes so the band still answers a nod.
-        let tilt: CGSize
-        if case .live = renderPlan.mode {
-            tilt = motionChannel.tilt
-        } else {
-            tilt = .zero
-        }
         let drive = max(
             -1,
             min(1, tilt.width * 0.85 + tilt.height * 0.45)
@@ -764,31 +892,6 @@ struct CardFinishOverlay: View {
         ]
     }
 
-    private func updateMotionRegistration() {
-        guard case .live = renderPlan.mode else {
-            unregisterMotion()
-            return
-        }
-        guard motionRegistration == nil else { return }
-        motionRegistration = motionSource.register(motionUsage, owner: registrationOwner)
-    }
-
-    private func updateRendererDiagnostics() {
-        let shouldCount = renderPlan.mode != .disabled
-        guard shouldCount != isRendererCounted else { return }
-        isRendererCounted = shouldCount
-        if shouldCount {
-            CardFinishPerformanceDiagnostics.shared.rendererAppeared(owner: registrationOwner)
-        } else {
-            CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
-        }
-    }
-
-    private func unregisterMotion() {
-        guard let motionRegistration else { return }
-        motionSource.unregister(motionRegistration)
-        self.motionRegistration = nil
-    }
 }
 
 #if DEBUG || CARD_FINISH_PERF_HARNESS
