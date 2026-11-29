@@ -126,13 +126,40 @@ The host changes; the formats don't. Every path, file and header the app sees st
   1. **PR 3.1 (merged, #86):** Shared v2 sharding contract (`catalog_sharding.py`), Yu-Gi-Oh v2 builder/assembler (`yugioh_catalog_v2.py`), strict v2 parity reader (`catalog_parity.py`).
   2. **PR 3.2:** Swift shared wire (`CatalogChannelWire`), extracted `BoundedCatalogDownloader` + legacy transport regression tests, `CatalogShardStore` with corrupt-shard repair & reader-safe GC, local publisher v2 sign/verify, preflight budget wiring.
   3. **PR 3.3:** Shared `CatalogReleaseChannel` + activation acknowledgement / same-revision reconciliation + ETag-after-ack ordering.
-  4. **PR 3.4:** Yu-Gi-Oh v2 lazy catalog reader / adapter preserving full ancestry & transition checks + memory optimizations toward `< 400 MB`.
-  5. **PR 3.5:** Yu-Gi-Oh channel shadow/parallel validation wiring and interruption/corruption failure drills.
+  4. **PR 3.4 (merged, [#91](https://github.com/Razorback2424/CardScanner/pull/91)):** Yu-Gi-Oh v2 lazy catalog reader / adapter preserving full ancestry & transition checks + memory optimizations toward `< 400 MB`.
+  5. **PR 3.5 (merged, [#93](https://github.com/Razorback2424/CardScanner/pull/93)):** Yu-Gi-Oh channel shadow/parallel validation wiring and interruption/corruption failure drills.
   6. **PR 3.6:** Switch Yu-Gi-Oh bundled seed to v2 sharded format (`YuGiOhCatalogSeed`) within `<= 5%` bundle growth budget.
   7. **PR 3.7:** Yu-Gi-Oh offline → authority cutover & collection migration upgrade test.
   8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot holds in parity, drills, and `< 400 MB` / `< 300 MB` budgets).
   9. **PR 3.9:** Channel rollout to Pokémon (including `finish-coverage.json`), Stage 3 budget & device sign-off.
 - **Isolation:** While Stage 2's 7-day observation and cutover remain open, Stage 3 PRs do not alter production DNS, active hosting workflows, `Config/Cloudflare/`, or `.xcconfig` production defaults.
+
+### PR 3.6 baseline and candidate
+
+On 2026-11-28, the offline [v2 builder](../../scripts/yugioh_catalog_v2.py) converted the checked-in seed at `51f3658d` to a bundled-status v2 tree, revision 1. Strict verification and the [parity comparator](../../scripts/catalog_parity.py) passed for 687 sets and 47,956 printings, including 1,097 reference printings. The input seed SHA-256 was `5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4`. The candidate manifest SHA-256 was `4f47854a124f7ad5881c4a5a73cafbc55a0e9248ae00a410d29411ec8cd93175`.
+
+| Logical size | Bytes | Evidence |
+| --- | ---: | --- |
+| Existing v1 seed | 34,368,555 | Input bytes match the simulator app's copy by SHA-256 |
+| Generated v2 tree | 36,419,137 | 643 shards plus two copies of the manifest |
+| Existing simulator app | 246,521,967 | Local `DebugRemoteLocal` bundle, excluding test plug-ins |
+| App with seed replaced | 248,572,549 | Projected growth of 0.83% against the 5% budget |
+
+The projected cost of packaging both seeds is 14.77% app growth. The Xcode app target now generates the sharded resource from the retained v1 publisher input. It packages one manifest and 643 shards totaling 36,265,416 bytes. The packaged manifest SHA-256 is `2e1e52ed35a1bb3f17074800b1775fcb16cb5d4a95f1baa06e664b220da56273`. It carries the v1 input digest for the [legacy updater](../../TradingCardScanner/Games/YuGiOh/YuGiOhCatalogCoordinator.swift) and [v2 pilot bootstrap](../../TradingCardScanner/Games/YuGiOh/YuGiOhCatalogV2Bootstrap.swift). The loader verifies each shard against that manifest and indexes printings one shard at a time.
+
+Paired Xcode `ReleaseLocal` simulator builds measured 267,973,431 logical app bytes at `51f3658d` and 270,110,372 bytes on the Stage 3.6 working tree, an increase of **0.80%** against the 5% budget. The full v2 bundle passed strict catalog verification and the native adapter parity test against the v1 publisher input.
+
+On the same iPhone 17 simulator (iOS 27.0), an XCUITest opened Browse, filtered the search to Yu-Gi-Oh!, searched for Blue-Eyes White Dragon, and tapped a matching result. Peak physical footprint came from `vmmap -summary` after that flow. Cold-launch timing is from process launch to the first screenshot showing Portfolio, across three later launches per build. The app used the normal launch configuration for both builds.
+
+| Simulator measurement | v1 | v2 |
+| --- | ---: | ---: |
+| Peak physical footprint after Browse | 638.4 MB | 643.8 MB |
+| Median later cold launch to Portfolio | 8.40 s | 7.94 s |
+| Logical data in Documents, Application Support and Caches after Browse | 63,564,941 bytes | 63,709,139 bytes |
+
+This workload showed no material peak-memory improvement and exceeded the 400 MB target. The sampled container size is below 300 MB. The [full populated-session comparison](offline-catalog-delivery-stage-1.md#populated-session-2026-11-26-simulator-releaselocal-fresh-install-production-serving), peak storage during an update, first offline launch timing, and physical-device measurements remain open.
+
+Focused simulator testing passed 104 of 105 cases on the initial combined run. The skipped-revision drill passed in isolation and then passed with the other three delivery drills after the fixture exercised the production acknowledgement retry for a busy collection writer. The app and packager retained parity across all set and printing identities.
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 

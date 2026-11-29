@@ -86,7 +86,7 @@ struct YuGiOhCatalog: Sendable {
     struct Contents: Sendable {
         let generation: String
         let capturedAt: Date
-        let printingsByCode: [String: [Printing]]
+        private(set) var printingsByCode: [String: [Printing]]
         let printingByID: [UUID: Printing]
         let incompleteCodes: Set<String>
         let autoEligibleCodes: Set<String>
@@ -152,34 +152,27 @@ struct YuGiOhCatalog: Sendable {
             }
 
             let rawPrintings = seed.printings + (seed.referencePrintings ?? [])
-            let sourceDates = Set(rawPrintings.flatMap { ($0.m ?? []).compactMap(\.s) })
-            let validSourceDates = Set(sourceDates.filter { plainISO.date(from: $0) != nil || iso.date(from: $0) != nil })
-
-            var sharedRows: [(SharedPrintingRow, isReference: Bool)] = []
-            sharedRows.reserveCapacity(rawPrintings.count)
-            for (index, row) in rawPrintings.enumerated() {
-                guard cards.indices.contains(row.k) else { throw LoadError.invalidRow(row.id) }
-                let shared = SharedPrintingRow(
-                    id: row.id, c: row.c, g: row.g, card: cards[row.k],
-                    r: row.r, art: row.art, p: row.p, pn: row.pn, pg: row.pg,
-                    e: row.e, ec: row.ec, ee: row.ee, pe: row.pe, img: row.img,
-                    m: row.m, ir: row.ir, canonicalLink: row.canonicalLink,
-                    pf: row.pf, vr: row.vr, on: row.on, dn: row.dn
-                )
-                sharedRows.append((shared, index >= seed.printings.count))
-            }
-
             self = try Self.buildValidatedContents(
                 generation: seed.generation,
                 capturedAt: header.date,
                 sets: sets,
-                rows: sharedRows,
                 incompleteCodes: header.incomplete,
                 autoEligibleCodes: header.autoEligible,
-                validSourceDates: validSourceDates,
                 iso: iso,
                 plainISO: plainISO
-            )
+            ) { indexPrinting in
+                for (index, row) in rawPrintings.enumerated() {
+                    guard cards.indices.contains(row.k) else { throw LoadError.invalidRow(row.id) }
+                    let shared = SharedPrintingRow(
+                        id: row.id, c: row.c, g: row.g, card: cards[row.k],
+                        r: row.r, art: row.art, p: row.p, pn: row.pn, pg: row.pg,
+                        e: row.e, ec: row.ec, ee: row.ee, pe: row.pe, img: row.img,
+                        m: row.m, ir: row.ir, canonicalLink: row.canonicalLink,
+                        pf: row.pf, vr: row.vr, on: row.on, dn: row.dn
+                    )
+                    try indexPrinting(shared, index >= seed.printings.count)
+                }
+            }
         }
 
         /// Decodes and semantically validates a sharded v2 Yu-Gi-Oh! release using
@@ -241,49 +234,54 @@ struct YuGiOhCatalog: Sendable {
 
             var normalCount = 0
             var referenceCount = 0
-            var sharedRows: [(SharedPrintingRow, isReference: Bool)] = []
-            var validSourceDates: Set<String> = []
 
-            for entry in setEntries {
-                let shardData = try loadShard(entry)
-                let shard = try JSONDecoder().decode(V2SetShard.self, from: shardData)
-                guard shard.schemaVersion == 2,
-                      let set = sets[shard.g],
-                      entry.partitionKey == String(shard.g),
-                      shard.ref == set.referenceID,
-                      entry.id == (set.referenceID.map { "ref:\($0)" } ?? "set:\(shard.g)") else {
-                    throw LoadError.invalidRow("set shard \(entry.id)")
-                }
-
-                func appendRows(_ source: [V2PrintingRow], isReference: Bool) throws {
-                    for row in source {
-                        guard row.g == shard.g,
-                              let cid = UUID(uuidString: row.cid),
-                              cid.uuidString.lowercased() == row.cid,
-                              let card = cardsByID[cid] else {
-                            throw LoadError.invalidRow(row.id)
+            var contents = try Self.buildValidatedContents(
+                generation: payload.generation,
+                capturedAt: header.date,
+                sets: sets,
+                incompleteCodes: header.incomplete,
+                autoEligibleCodes: header.autoEligible,
+                iso: iso,
+                plainISO: plainISO
+            ) { indexPrinting in
+                for entry in setEntries {
+                    try autoreleasepool {
+                        let shardData = try loadShard(entry)
+                        let shard = try JSONDecoder().decode(V2SetShard.self, from: shardData)
+                        guard shard.schemaVersion == 2,
+                              let set = sets[shard.g],
+                              entry.partitionKey == String(shard.g),
+                              shard.ref == set.referenceID,
+                              entry.id == (set.referenceID.map { "ref:\($0)" } ?? "set:\(shard.g)") else {
+                            throw LoadError.invalidRow("set shard \(entry.id)")
                         }
-                        if let memberships = row.m {
-                            for m in memberships {
-                                if let s = m.s, plainISO.date(from: s) != nil || iso.date(from: s) != nil {
-                                    validSourceDates.insert(s)
+
+                        func indexRows(_ source: [V2PrintingRow], isReference: Bool) throws {
+                            for row in source {
+                                guard row.g == shard.g,
+                                      let cid = UUID(uuidString: row.cid),
+                                      cid.uuidString.lowercased() == row.cid,
+                                      let card = cardsByID[cid] else {
+                                    throw LoadError.invalidRow(row.id)
                                 }
+                                let shared = SharedPrintingRow(
+                                    id: row.id, c: row.c, g: row.g, card: card,
+                                    r: row.r, art: row.art, p: row.p, pn: row.pn, pg: row.pg,
+                                    e: row.e, ec: row.ec, ee: row.ee, pe: row.pe, img: row.img,
+                                    m: row.m, ir: row.ir, canonicalLink: row.canonicalLink,
+                                    pf: row.pf, vr: row.vr, on: row.on, dn: row.dn
+                                )
+                                try indexPrinting(shared, isReference)
                             }
                         }
-                        let shared = SharedPrintingRow(
-                            id: row.id, c: row.c, g: row.g, card: card,
-                            r: row.r, art: row.art, p: row.p, pn: row.pn, pg: row.pg,
-                            e: row.e, ec: row.ec, ee: row.ee, pe: row.pe, img: row.img,
-                            m: row.m, ir: row.ir, canonicalLink: row.canonicalLink,
-                            pf: row.pf, vr: row.vr, on: row.on, dn: row.dn
-                        )
-                        sharedRows.append((shared, isReference))
-                        if isReference { referenceCount += 1 } else { normalCount += 1 }
+
+                        let references = shard.referencePrintings ?? []
+                        try indexRows(shard.printings, isReference: false)
+                        try indexRows(references, isReference: true)
+                        normalCount += shard.printings.count
+                        referenceCount += references.count
                     }
                 }
-
-                try appendRows(shard.printings, isReference: false)
-                try appendRows(shard.referencePrintings ?? [], isReference: true)
             }
 
             if payload.summary["setCount"] != .int(sets.count)
@@ -295,20 +293,9 @@ struct YuGiOhCatalog: Sendable {
 
             // Sort code families identically to the canonical reassembled v1 seed
             // (normal printings before reference printings; set release date, rarity, art, productID, UUID).
-            let contents = try Self.buildValidatedContents(
-                generation: payload.generation,
-                capturedAt: header.date,
-                sets: sets,
-                rows: sharedRows,
-                incompleteCodes: header.incomplete,
-                autoEligibleCodes: header.autoEligible,
-                validSourceDates: validSourceDates,
-                iso: iso,
-                plainISO: plainISO
-            )
-            var sortedByCode = contents.printingsByCode
-            for (code, family) in sortedByCode where family.count > 1 {
-                sortedByCode[code] = family.sorted { left, right in
+            let familiesToSort = contents.printingsByCode.compactMap { $0.value.count > 1 ? $0.key : nil }
+            for code in familiesToSort {
+                contents.printingsByCode[code]?.sort { left, right in
                     if left.isReference != right.isReference { return !left.isReference }
                     let leftDate = setDateStrings[left.set.groupID] ?? ""
                     let rightDate = setDateStrings[right.set.groupID] ?? ""
@@ -323,15 +310,7 @@ struct YuGiOhCatalog: Sendable {
                     return left.idString < right.idString
                 }
             }
-            self = Contents(
-                generation: contents.generation,
-                capturedAt: contents.capturedAt,
-                printingsByCode: sortedByCode,
-                printingByID: contents.printingByID,
-                incompleteCodes: contents.incompleteCodes,
-                autoEligibleCodes: contents.autoEligibleCodes,
-                setsByGroupID: contents.setsByGroupID
-            )
+            self = contents
         }
 
         private static func makeFractionalISOFormatter() -> ISO8601DateFormatter {
@@ -385,15 +364,22 @@ struct YuGiOhCatalog: Sendable {
             generation: String,
             capturedAt date: Date,
             sets: [Int: SetInfo],
-            rows: [(SharedPrintingRow, isReference: Bool)],
             incompleteCodes: Set<String>,
             autoEligibleCodes: Set<String>,
-            validSourceDates: Set<String>,
             iso: ISO8601DateFormatter,
-            plainISO: ISO8601DateFormatter
+            plainISO: ISO8601DateFormatter,
+            readRows: (_ indexPrinting: (SharedPrintingRow, Bool) throws -> Void) throws -> Void
         ) throws -> Contents {
             var byID: [UUID: Printing] = [:], byCode: [String: [Printing]] = [:], products: Set<Int> = []
-            for (row, isReference) in rows {
+            var validSourceDates: [String: Bool] = [:]
+            func isValidSourceDate(_ value: String?) -> Bool {
+                guard let value else { return false }
+                if let cached = validSourceDates[value] { return cached }
+                let valid = plainISO.date(from: value) != nil || iso.date(from: value) != nil
+                validSourceDates[value] = valid
+                return valid
+            }
+            try readRows { row, isReference in
                 let hasScanCode = YuGiOhCatalog.validCode(row.c)
                 let unnumberedDisplay = isReference && row.c.isEmpty && row.ir == "unnumberedDisplay" && row.p != nil
                     && row.e.isEmpty && row.pe.isEmpty && !row.ec && (row.m ?? []).isEmpty
@@ -410,7 +396,7 @@ struct YuGiOhCatalog: Sendable {
                       (row.m ?? []).allSatisfy({ m in
                           row.e.contains(m.e) && ["providerMarket", "providerListing", "independentlyReviewed"].contains(m.t)
                           && m.h.map({ $0.utf8.count == 64 && $0.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) } }) == true
-                          && validSourceDates.contains(m.s ?? "")
+                          && isValidSourceDate(m.s)
                           && (m.q.map { $0.isFinite && $0 >= 0 } ?? true)
                           && (m.t != "providerListing" || m.q == nil || m.q == 0)
                       }),

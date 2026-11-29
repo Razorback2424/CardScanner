@@ -95,7 +95,7 @@ enum YuGiOhBundledLaunch {
     static let defaultsKey = "yugioh.bundledLaunchManifest"
 
     static func seedURL(bundle: Bundle = .main) -> URL? {
-        bundle.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed")
+        bundle.url(forResource: "manifest", withExtension: "json", subdirectory: "YuGiOhCatalogSeed")
     }
 
     static func buildKey(bundle: Bundle = .main) -> String? {
@@ -129,8 +129,27 @@ enum YuGiOhBundledLaunch {
     }
 
     static func loadSeed(bundle: Bundle = .main) throws -> YuGiOhCatalog.Contents {
+        let manifest = try verifiedSeedManifest(bundle: bundle)
+        guard let directory = seedURL(bundle: bundle)?.deletingLastPathComponent() else {
+            throw YuGiOhCatalog.LoadError.missingResource
+        }
+        return try YuGiOhCatalog.Contents(shardedManifest: manifest) { entry in
+            let data = try Data(contentsOf: directory.appendingPathComponent(entry.path), options: .mappedIfSafe)
+            guard data.count == entry.bytes, CatalogChannelWire.sha256Hex(data) == entry.sha256 else {
+                throw YuGiOhCatalog.LoadError.invalidRow(entry.id)
+            }
+            return data
+        }
+    }
+
+    static func verifiedSeedManifest(bundle: Bundle = .main) throws -> VerifiedCatalogManifest {
         guard let url = seedURL(bundle: bundle) else { throw YuGiOhCatalog.LoadError.missingResource }
-        return try YuGiOhCatalog.Contents(data: Data(contentsOf: url, options: .mappedIfSafe))
+        let manifest = try CatalogChannelWire.verifyUnsignedManifest(
+            Data(contentsOf: url, options: .mappedIfSafe),
+            expectedGame: "yugioh"
+        )
+        guard manifest.payload.legacyV1AnchorSHA256 != nil else { throw YuGiOhCatalog.LoadError.invalidSchema }
+        return manifest
     }
 
     /// The bundled-mode runtime for a normal launch. A cache hit registers the

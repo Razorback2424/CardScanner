@@ -370,7 +370,7 @@
 		F40A00000000000000000005 /* YuGiOhPriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000005; };
 		F40A00000000000000000006 /* YuGiOhImportAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000006; };
 		F40A00000000000000000007 /* YuGiOhBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000007; };
-		F40A00000000000000000008 /* YuGiOhCatalogSeed in Resources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000008; };
+		F40A00000000000000000008 /* YuGiOhCatalogSeed in Test Resources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000008; };
 		F40A00000000000000000009 /* YuGiOhIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000009; };
 		F36A00000000000000000001 /* CatalogChannelWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000001 /* CatalogChannelWire.swift */; };
 		F36A00000000000000000002 /* BoundedCatalogDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B00000000000000000002 /* BoundedCatalogDownloader.swift */; };
@@ -1333,6 +1333,7 @@
 				C0010001 /* Sources */,
 				C0010002 /* Frameworks */,
 				C0010003 /* Resources */,
+				F40C00000000000000000001 /* Generate Yu-Gi-Oh! Seed */,
 			);
 			buildRules = (
 			);
@@ -1456,7 +1457,6 @@
 				F35A0000000000000000000B /* pokemon-prize-pack-printings.json in Resources */,
 				A00100E4 /* MagicTreatmentCatalog in Resources */,
 				A0010128 /* MagicCatalogSeed in Resources */,
-				F40A00000000000000000008 /* YuGiOhCatalogSeed in Resources */,
 				F30A00000000000000000014 /* LorcanaCatalogSeed in Resources */,
 				A001019B /* MagicHistoricalPilot in Resources */,
 				F11D00000000000000000090 /* OnePieceOwnerCatalog in Resources */,
@@ -1482,10 +1482,32 @@
 				A00200E3 /* MagicTreatmentCatalog in Resources */,
 				A6F06E16B0A2C00200000001 /* TradingCards fixtures in Resources */,
 				F40A0000000000000000000D,
+				F40A00000000000000000008 /* YuGiOhCatalogSeed in Test Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F40C00000000000000000001 /* Generate Yu-Gi-Oh! Seed */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/TradingCardScanner/YuGiOhCatalogSeed/catalog.json",
+				"$(SRCROOT)/scripts/yugioh_catalog_v2.py",
+				"$(SRCROOT)/scripts/catalog_sharding.py",
+			);
+			name = "Generate Yu-Gi-Oh! Seed";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/YuGiOhCatalogSeed",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 

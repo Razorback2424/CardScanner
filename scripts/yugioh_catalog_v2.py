@@ -8,7 +8,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
+import tempfile
 import uuid
 from typing import Any, Mapping
 
@@ -691,19 +693,45 @@ def main(argv: list[str] | None = None) -> int:
     build_p.add_argument("--revision", type=int, default=1)
     build_p.add_argument("--status", default="bundled")
     build_p.add_argument("--review-id", default=None)
+    build_p.add_argument("--app-bundle", action="store_true",
+                         help="Replace the generated app resource with a bundled manifest and its shards")
 
     verify_p = subparsers.add_parser("verify", help="Verify a v2 sharded Yu-Gi-Oh! catalog directory")
     verify_p.add_argument("--input-dir", type=Path, required=True)
 
     args = parser.parse_args(argv)
     if args.command == "build":
-        v1 = json.loads(args.input.read_bytes())
+        if args.app_bundle:
+            if args.status != "bundled":
+                parser.error("--app-bundle requires bundled status")
+            if args.input.resolve().is_relative_to(args.output_dir.resolve()):
+                parser.error("--output-dir cannot contain the publisher input")
+            if args.output_dir.is_symlink() or (args.output_dir.exists() and (
+                not args.output_dir.is_dir()
+                or any(child.name not in {"catalog.json", "manifest.json", GAME}
+                       for child in args.output_dir.iterdir())
+            )):
+                parser.error("--output-dir contains files outside the generated Yu-Gi-Oh! seed")
+        source_bytes = args.input.read_bytes()
+        v1 = json.loads(source_bytes)
         manifest, shard_bytes = build_yugioh_v2_from_v1(
             v1,
             revision=args.revision,
             status=args.status,
             review_id=args.review_id,
+            legacy_v1_anchor_sha256=sha256_hex(source_bytes) if args.app_bundle else None,
         )
+        if args.app_bundle:
+            args.output_dir.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=args.output_dir.parent, prefix=".yugioh-seed-") as scratch:
+                tree = Path(scratch) / "seed"
+                write_sharded_tree(tree, manifest=manifest, shard_bytes_by_path=shard_bytes,
+                                   write_immutable_manifest=False)
+                if args.output_dir.exists():
+                    shutil.rmtree(args.output_dir)
+                tree.rename(args.output_dir)
+            print(f"Packaged {len(manifest['shards'])} verified Yu-Gi-Oh! shards in {args.output_dir}")
+            return 0
         manifest_file = write_sharded_tree(
             args.output_dir,
             manifest=manifest,

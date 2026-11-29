@@ -196,8 +196,7 @@ final class YuGiOhCandidateDeliveryTests: XCTestCase {
     }
 
     func testRealBundledCandidatePassesSignedHashAdmissionAndProvenanceChecks() throws {
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"))
-        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String:Any])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: YuGiOhFixture.publisherSeedBytes()) as? [String:Any])
         let key = Curve25519.Signing.PrivateKey()
         let candidate = try envelope(object, revision: 1, key: key)
         let (manifest, snapshot) = try YuGiOhCandidateVerifier.verify(candidate, keys: ["yugioh-fixture":key.publicKey], now: .now)
@@ -541,6 +540,13 @@ final class YuGiOhCandidateDeliveryTests: XCTestCase {
 
 /// All fixture review references are synthetic; they prove contracts only.
 enum YuGiOhFixture {
+    static func publisherSeedBytes() throws -> Data {
+        let url = try XCTUnwrap(Bundle(for: YuGiOhCandidateDeliveryTests.self).url(
+            forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"
+        ))
+        return try Data(contentsOf: url, options: .mappedIfSafe)
+    }
+
     static func object(count: Int = 1, complete: Bool = true, auto: Bool = true, identical: Bool = false,
                        editions: [String] = ["yugioh1stEdition", "yugiohUnlimited"], priced: [String] = ["yugioh1stEdition"]) -> [String: Any] {
         let rows: [[String: Any]] = (1...count).map { index in
@@ -573,8 +579,7 @@ enum YuGiOhFixture {
         return object
     }
     static func mp24Object() throws -> [String: Any] {
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"))
-        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: publisherSeedBytes()) as? [String: Any])
         var row = try XCTUnwrap((object["printings"] as? [[String: Any]])?.first { $0["c"] as? String == "MP24-EN372" })
         let card = (object["cards"] as! [[String: Any]])[row["k"] as! Int]
         row["k"] = 0
@@ -2247,8 +2252,7 @@ final class YuGiOhWorkflowTests: XCTestCase {
         let targetURL = root.appendingPathComponent("target.store"), target = try container(targetURL)
         let targetRuntimes: CardGameRuntimeContainer
         if realProductID != nil {
-            let url = try XCTUnwrap(Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"))
-            var updated = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String:Any])
+            var updated = try XCTUnwrap(JSONSerialization.jsonObject(with: YuGiOhFixture.publisherSeedBytes()) as? [String:Any])
             updated["generation"] = catalog.generation + "-import"
             var printings = updated["printings"] as! [[String:Any]]
             for index in printings.indices {
@@ -2515,8 +2519,7 @@ final class YuGiOhCatalogTests: XCTestCase {
             let pattern = "^(?:[A-Z0-9]{2,4}-(?:(?:EN|E)[A-Z0-9]{3}|[0-9]{3})|IOC-SE[1-4]|(?:LOB|SDY|SDK)-A[0-9]{3}|EEN-EN015K|EOJ-EN004K|MDP2-EN00[12456]K|POTD-EN031K|TLM-EN035K)$"
             return code.range(of: pattern, options: .regularExpression) != nil
         }
-        let url = try XCTUnwrap(YuGiOhBundledLaunch.seedURL())
-        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: YuGiOhFixture.publisherSeedBytes()) as? [String: Any])
         let codes = try XCTUnwrap(object["printings"] as? [[String: Any]]).compactMap { $0["c"] as? String }
         XCTAssertFalse(codes.isEmpty)
         let edges = ["", "-", "A-001", "AB-001", "ABCD-001", "ABCDE-001", "AB-00", "AB-0001", "AB-E00", "AB-EN00",

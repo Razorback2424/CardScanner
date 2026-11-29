@@ -135,6 +135,26 @@ def _sample_v1_catalog() -> dict:
 
 
 class Stage3ShardingTests(unittest.TestCase):
+    def test_app_bundle_replaces_v1_resource_and_retains_its_anchor(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "publisher.json"
+            catalog = _sample_v1_catalog()
+            catalog["printings"][0]["m"][0]["s"] = "2026-11-20T00:00:00+0000"
+            source.write_text(json.dumps(catalog))
+            bundle = root / "YuGiOhCatalogSeed"
+            bundle.mkdir()
+            (bundle / "catalog.json").write_bytes(source.read_bytes())
+
+            self.assertEqual(ygo_v2.main([
+                "build", "--app-bundle", "--input", str(source), "--output-dir", str(bundle),
+            ]), 0)
+            manifest = json.loads((bundle / "manifest.json").read_bytes())
+            self.assertEqual(manifest["legacyV1AnchorSHA256"], sharding.sha256_hex(source.read_bytes()))
+            self.assertFalse((bundle / "catalog.json").exists())
+            self.assertFalse((bundle / "yugioh/v2/manifests").exists())
+            self.assertEqual(ygo_v2.main(["verify", "--input-dir", str(bundle)]), 0)
+
     def test_shards_are_deterministic_and_free_of_build_timestamps(self) -> None:
         doc1 = _sample_v1_catalog()
         doc2 = copy.deepcopy(doc1)

@@ -1,3 +1,7 @@
+# 2026-11-28 — Stage 3.6 Yu-Gi-Oh bundled seed baseline
+
+Stage 3.6 started locally from PR #93 head `51f3658d`. The app now packages a verified v2 Yu-Gi-Oh seed and indexes printings one shard at a time. Offline parity passed across 687 sets and 47,956 printings. Paired `ReleaseLocal` simulator builds measured 0.80% app bundle growth. The matching Yu-Gi-Oh Browse workload measured 638.4 MB peak on v1 and 643.8 MB on v2. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#pr-36-baseline-and-candidate) records the launch, storage, and verification evidence.
+
 # 2026-11-28 — Stage 2 acceptance matrix, live v2 client parity, roll-forward rehearsals, and 7-day ledger
 
 Completed all remaining non-manual Stage 2 acceptance activities on `main`
