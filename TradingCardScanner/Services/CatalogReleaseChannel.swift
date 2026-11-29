@@ -332,6 +332,9 @@ actor CatalogReleaseChannel {
                 return .notModified
             }
             guard (200..<300).contains(http.statusCode) else {
+                if pendingAck, http.statusCode == 429 || (500...599).contains(http.statusCode) {
+                    return await reconcilePendingActivation()
+                }
                 return .rejected("pointer HTTP \(http.statusCode)")
             }
 
@@ -417,7 +420,32 @@ actor CatalogReleaseChannel {
                 return .shadowValidated(revision: verifiedManifest.payload.revision)
             }
 
-            let activeActivated: CatalogActivatedRelease? = await activeRelease()
+            let activeActivated: CatalogActivatedRelease?
+            if let activeSlot {
+                if let intact = await activeRelease() {
+                    activeActivated = intact
+                } else {
+                    do {
+                        let repaired = try await shardStore.stage(
+                            manifest: activeSlot.registry,
+                            baseURL: siteBaseURL,
+                            configuration: configuration
+                        )
+                        let pins = await collectAllSlotPins()
+                        await shardStore.commitStagedRelease(repaired, activeReleases: pins)
+                        activeActivated = CatalogActivatedRelease(
+                            pointer: activeSlot.release,
+                            manifest: activeSlot.registry,
+                            manifestURL: repaired.manifestURL,
+                            shardURLsByID: repaired.shardURLsByID
+                        )
+                    } catch {
+                        return .rejected("active release artifacts unavailable for transition validation: \(error)")
+                    }
+                }
+            } else {
+                activeActivated = nil
+            }
             let staged = try await shardStore.stage(
                 manifest: verifiedManifest,
                 baseURL: siteBaseURL,

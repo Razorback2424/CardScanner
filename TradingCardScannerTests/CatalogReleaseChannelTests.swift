@@ -37,14 +37,28 @@ private actor ChannelServer {
     var etag: String?
     var requests: [URLRequest] = []
     var corruptShardPath: String?
+    var missingShardPath: String?
+    var pointerStatusOverride: Int?
+    var allShardsByPath: [String: Data] = [:]
 
     func publish(_ release: ReleaseFixture, etag: String) {
         currentRelease = release
         self.etag = etag
+        for (path, data) in release.shardsByPath {
+            allShardsByPath[path] = data
+        }
     }
 
     func setCorruptShardPath(_ path: String?) {
         corruptShardPath = path
+    }
+
+    func setMissingShardPath(_ path: String?) {
+        missingShardPath = path
+    }
+
+    func setPointerStatusOverride(_ status: Int?) {
+        pointerStatusOverride = status
     }
 
     func requestCount(forPathSuffix suffix: String) -> Int {
@@ -61,6 +75,9 @@ private actor ChannelServer {
             return (404, [:], [])
         }
         if url.path == "/yugioh/v2/current.json" {
+            if let override = pointerStatusOverride {
+                return (override, [:], [])
+            }
             if let etag, request.value(forHTTPHeaderField: "If-None-Match") == etag {
                 return (304, ["ETag": etag], [])
             }
@@ -71,7 +88,10 @@ private actor ChannelServer {
         if trimmed == release.pointer.manifestPath {
             return (200, [:], [release.manifestBytes])
         }
-        if let bytes = release.shardsByPath[trimmed] {
+        if missingShardPath == trimmed {
+            return (404, [:], [])
+        }
+        if let bytes = release.shardsByPath[trimmed] ?? allShardsByPath[trimmed] {
             if corruptShardPath == trimmed {
                 return (200, [:], [Data("{\"tampered\":true}".utf8)])
             }
@@ -640,6 +660,187 @@ final class CatalogReleaseChannelTests: XCTestCase {
         XCTAssertEqual(elapsedResult, .notModified)
         let postCooldownCount = await server.requestCount(forPathSuffix: "/yugioh/v2/current.json")
         XCTAssertEqual(postCooldownCount, 2)
+    }
+
+    func testCorruptedActiveShardCannotBypassTransitionValidationWhenUpgradingToNewerRevision() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let rev1Set = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":1}".utf8))
+        let rev2Set = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":2}".utf8))
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, rev1Set],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor
+        )
+        let rev2 = try ReleaseChannelFixture.buildRelease(
+            revision: 2,
+            shards: [meta, rev2Set],
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: CatalogChannelWire.sha256Hex(rev1.manifestBytes)
+        )
+
+        final class TransitionRecorder: @unchecked Sendable {
+            private let lock = NSLock()
+            var observedPreviousRevisions: [Int?] = []
+            var rejectNext = false
+            func record(_ previous: Int?) throws {
+                let shouldReject: Bool = lock.withLock {
+                    observedPreviousRevisions.append(previous)
+                    return rejectNext
+                }
+                if shouldReject {
+                    throw NSError(domain: "TransitionTest", code: 42)
+                }
+            }
+        }
+
+        let server = ChannelServer()
+        await server.publish(rev1, etag: "\"etag-1\"")
+        let cfg = makeConfiguration(server: server)
+        let shardsRoot = root.appendingPathComponent("corrupt-upgrade-shards")
+        let shardStore = CatalogShardStore(
+            rootURL: shardsRoot,
+            safetyMarginBytes: 1_024,
+            freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+        )
+        let recorder = TransitionRecorder()
+
+        let channel = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: root.appendingPathComponent("corrupt-upgrade-channel"),
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: shardStore,
+            now: { self.baseNow },
+            validateTransition: { previous, _ in
+                try recorder.record(previous?.pointer.payload.revision)
+            }
+        )
+
+        let activatedRev1 = await channel.refresh(force: true)
+        XCTAssertEqual(activatedRev1, .activated(revision: 1, previousRevision: nil))
+        XCTAssertEqual(recorder.observedPreviousRevisions, [nil])
+
+        // Corrupt rev 1's local set shard on disk and publish rev 2.
+        let corruptEntry = try XCTUnwrap(rev1.manifest.shards.first { $0.id == "set:1" })
+        let localShardURL = try await shardStore.shardFileURL(sha256: corruptEntry.sha256)
+        try Data("{\"corrupt\":0}".utf8).write(to: localShardURL, options: .atomic)
+        await server.publish(rev2, etag: "\"etag-2\"")
+
+        // While rev 1's immutable shard is unreachable (404), upgrade MUST fail closed without calling validateTransition(nil, ...).
+        await server.setMissingShardPath(corruptEntry.path)
+        let blockedWhenUnrepairable = await channel.refresh(force: true)
+        if case .rejected = blockedWhenUnrepairable {
+        } else {
+            XCTFail("Expected rejection when active release cannot be verified or repaired, got \(blockedWhenUnrepairable)")
+        }
+        XCTAssertEqual(recorder.observedPreviousRevisions, [nil])
+        let activeRevAfterBlock = await channel.activeRevision()
+        XCTAssertEqual(activeRevAfterBlock, 1)
+
+        // Restore rev 1's immutable shard on origin, inject an identity violation: repair succeeds, non-nil rev 1 is passed, and rejection holds.
+        await server.setMissingShardPath(nil)
+        recorder.rejectNext = true
+        let rejectedByIdentityCheck = await channel.refresh(force: true)
+        if case .rejected = rejectedByIdentityCheck {
+        } else {
+            XCTFail("Expected transition identity rejection, got \(rejectedByIdentityCheck)")
+        }
+        XCTAssertEqual(recorder.observedPreviousRevisions, [nil, 1])
+        let activeRevAfterIdentityReject = await channel.activeRevision()
+        XCTAssertEqual(activeRevAfterIdentityReject, 1)
+
+        // Clear the transition failure -> rev 2 now validates against repaired rev 1 and activates.
+        recorder.rejectNext = false
+        let upgraded = await channel.refresh(force: true)
+        XCTAssertEqual(upgraded, .activated(revision: 2, previousRevision: 1))
+        XCTAssertEqual(recorder.observedPreviousRevisions, [nil, 1, 1])
+        let activeRevAfterSuccess = await channel.activeRevision()
+        XCTAssertEqual(activeRevAfterSuccess, 2)
+    }
+
+    func testPendingActivationReconcilesLocallyDuringHTTP5xxAnd429Outages() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let set1 = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":1}".utf8))
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, set1],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor
+        )
+
+        func makeChannel(server: ChannelServer, cfg: URLSessionConfiguration, gate: AckGate, suffix: String) -> CatalogReleaseChannel {
+            CatalogReleaseChannel(
+                game: "yugioh",
+                rootURL: root.appendingPathComponent("outage-channel-\(suffix)"),
+                endpoint: ReleaseChannelFixture.endpoint,
+                keys: ["yugioh-production-k1": pub],
+                rolloutMode: .remoteAuthority,
+                bundledAnchorSHA256: bundledAnchor,
+                cooldown: 600,
+                configuration: cfg,
+                shardStore: CatalogShardStore(
+                    rootURL: root.appendingPathComponent("outage-shards-\(suffix)"),
+                    safetyMarginBytes: 1_024,
+                    freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+                ),
+                now: { self.baseNow },
+                onActivate: { release in gate.record(release.pointer.payload.revision) }
+            )
+        }
+
+        // Case 1: HTTP 503 outage reconciles pending activation locally without advancing ETag.
+        let server503 = ChannelServer()
+        await server503.publish(rev1, etag: "\"etag-outage\"")
+        let cfg503 = makeConfiguration(server: server503)
+        let gate503 = AckGate()
+        let channel503 = makeChannel(server: server503, cfg: cfg503, gate: gate503, suffix: "503")
+        let initial503 = await channel503.refresh()
+        XCTAssertEqual(initial503, .pendingActivation(revision: 1))
+        gate503.allowAck = true
+        await server503.setPointerStatusOverride(503)
+        let reconciled503 = await channel503.refresh()
+        XCTAssertEqual(reconciled503, .activated(revision: 1, previousRevision: nil))
+        let ack503 = await channel503.persistedActivationAck()
+        XCTAssertEqual(ack503?.revision, 1)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("outage-channel-503/pointer-etag.json").path))
+
+        // Case 2: HTTP 429 rate-limit outage reconciles pending activation locally.
+        let server429 = ChannelServer()
+        await server429.publish(rev1, etag: "\"etag-outage\"")
+        let cfg429 = makeConfiguration(server: server429)
+        let gate429 = AckGate()
+        let channel429 = makeChannel(server: server429, cfg: cfg429, gate: gate429, suffix: "429")
+        let initial429 = await channel429.refresh()
+        XCTAssertEqual(initial429, .pendingActivation(revision: 1))
+        gate429.allowAck = true
+        await server429.setPointerStatusOverride(429)
+        let reconciled429 = await channel429.refresh()
+        XCTAssertEqual(reconciled429, .activated(revision: 1, previousRevision: nil))
+        let ack429 = await channel429.persistedActivationAck()
+        XCTAssertEqual(ack429?.revision, 1)
+
+        // Case 3: Non-outage HTTP 404 still rejects rather than masking permanent configuration/path errors.
+        let server404 = ChannelServer()
+        await server404.publish(rev1, etag: "\"etag-outage\"")
+        let cfg404 = makeConfiguration(server: server404)
+        let gate404 = AckGate()
+        let channel404 = makeChannel(server: server404, cfg: cfg404, gate: gate404, suffix: "404")
+        let initial404 = await channel404.refresh()
+        XCTAssertEqual(initial404, .pendingActivation(revision: 1))
+        gate404.allowAck = true
+        await server404.setPointerStatusOverride(404)
+        let rejected404 = await channel404.refresh()
+        XCTAssertEqual(rejected404, .rejected("pointer HTTP 404"))
+        let pendingStillTrue = await channel404.hasPendingActivation()
+        XCTAssertTrue(pendingStillTrue)
     }
 }
 
