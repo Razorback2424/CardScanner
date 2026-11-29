@@ -34,15 +34,8 @@ struct ArtworkAtmosphereLab: View {
 
         func image() -> UIImage? {
             if self == .local {
-                guard let path = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path"),
-                      let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
-                      let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, [
-                        kCGImageSourceCreateThumbnailFromImageAlways: true,
-                        kCGImageSourceCreateThumbnailWithTransform: true,
-                        kCGImageSourceThumbnailMaxPixelSize: 768,
-                        kCGImageSourceShouldCacheImmediately: true
-                      ] as CFDictionary) else { return nil }
-                return UIImage(cgImage: thumbnail)
+                guard let path = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path") else { return nil }
+                return ArtworkAtmosphereLab.loadLocalImage(at: URL(fileURLWithPath: path))
             }
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
@@ -77,10 +70,10 @@ struct ArtworkAtmosphereLab: View {
     @State private var intensity = 0.85
     @State private var speed = 1.0
     @State private var warp = 0.24
-    @State private var fixedPhase = 0.0
-    @State private var clock = ArtworkAtmosphereClock()
-    @State private var cadence = Int(ArtworkAtmosphereLab.argument("-ui_atmosphere_hz") ?? "") ?? 30
-    @State private var surfaceHeight = 390.0
+    @State private var fixedPhase = ArtworkAtmosphereLab.initialPhase
+    @State private var clock = ArtworkAtmosphereClock(phase: ArtworkAtmosphereLab.initialPhase)
+    @State private var cadence = ArtworkAtmosphereLab.initialCadence
+    @State private var surfaceHeight = ArtworkAtmosphereLab.initialHeight
     @State private var derivative: UIImage?
     @State private var noise: UIImage?
     @State private var prepared: Set<Renderer> = []
@@ -92,6 +85,30 @@ struct ArtworkAtmosphereLab: View {
     @State private var previewVisible = false
 
     static var isRequested: Bool { argument("-ui_debug_route") == "ArtworkAtmosphereLab" }
+    static var initialPhase: Double {
+        let value = Double(argument("-ui_atmosphere_phase") ?? "") ?? 0
+        return value.isFinite ? min(2 * .pi, max(0, value)) : 0
+    }
+    static var initialCadence: Int {
+        let value = Int(argument("-ui_atmosphere_hz") ?? "") ?? 30
+        return [15, 30, 60].contains(value) ? value : 30
+    }
+    static var initialHeight: Double {
+        let value = Double(argument("-ui_atmosphere_height") ?? "") ?? 390
+        return value.isFinite ? min(720, max(390, value)) : 390
+    }
+
+    static func loadLocalImage(at url: URL) -> UIImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL,
+                  [kCGImageSourceShouldCache: false] as CFDictionary),
+              let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 768,
+                kCGImageSourceShouldCacheImmediately: true
+              ] as CFDictionary) else { return nil }
+        return UIImage(cgImage: thumbnail)
+    }
 
     private var rendererReady: Bool {
         switch renderer {
@@ -108,6 +125,7 @@ struct ArtworkAtmosphereLab: View {
     }
 
     private var status: String {
+        if fixtureReady && image == nil { return "No artwork — neutral fallback" }
         if failed.contains(renderer) { return "Shader preparation failed — static fallback" }
         if !rendererReady { return "Preparing renderer — static fallback" }
         return animated ? "Animating (requested \(cadence) Hz)" : "Static / paused"
@@ -117,7 +135,7 @@ struct ArtworkAtmosphereLab: View {
         ScrollView {
             VStack(spacing: 14) {
                 Text("Artwork Atmosphere Lab").font(.headline)
-                Text("DEBUG · comparison, not production detail").font(.caption).foregroundStyle(.secondary)
+                Text("LAB · comparison, not production detail").font(.caption).foregroundStyle(.secondary)
                 ZStack(alignment: .top) {
                     backdrop
                         .accessibilityHidden(true)
@@ -210,9 +228,9 @@ struct ArtworkAtmosphereLab: View {
         }
         .task(id: renderer) {
             prepareMilliseconds = nil
-            guard renderer == .metal || renderer == .imageWarp else { return }
+            guard renderer == .metal || renderer == .imageWarp else { markerRevision += 1; return }
             let selected = renderer
-            guard !prepared.contains(selected) else { return }
+            guard !prepared.contains(selected) else { markerRevision += 1; return }
             failed.remove(selected)
             let begin = ArtworkAtmosphereClock.now
             do {
@@ -242,13 +260,15 @@ struct ArtworkAtmosphereLab: View {
         .task(id: markerRevision) {
             // Readiness means fixture and compilation outcome are known, NOT
             // proof that the GPU actually produced a valid frame.
-            guard fixtureReady, rendererReady || failed.contains(renderer) else { return }
+            guard fixtureReady, rendererReady || failed.contains(renderer) || image == nil else { return }
             guard let path = Self.argument("-ui_debug_ready_path") else { return }
             let payload: [String: Any] = [
                 "artworkAtmosphereReady": true, "renderer": renderer.rawValue,
                 "shaderPrepared": rendererReady, "shaderFailed": failed.contains(renderer),
                 "fixture": fixture.rawValue, "colors": palette.colors.count,
-                "motionRequested": motion, "cadence": cadence
+                "motionRequested": motion, "cadence": cadence,
+                "hasArtwork": image != nil, "fixedPhase": fixedPhase, "height": surfaceHeight,
+                "preparationMilliseconds": prepareMilliseconds ?? 0
             ]
             if let data = try? JSONSerialization.data(withJSONObject: payload, options: .sortedKeys) {
                 try? data.write(to: URL(fileURLWithPath: path), options: .atomic)

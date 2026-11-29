@@ -52,13 +52,14 @@ struct ArtworkAtmospherePalette: Equatable, Sendable {
     /// Normalized weighted chromatic coverage of retained clusters.
     let weights: [Double]
     init(colors: [RGB], weights: [Double] = []) {
-        self.colors = Array(colors.prefix(3))
-        let supplied = Array(weights.prefix(self.colors.count))
+        let selected = Array(colors.prefix(3))
+        self.colors = selected
+        let supplied = Array(weights.prefix(selected.count))
         let total = supplied.reduce(0, +)
-        if supplied.count == self.colors.count, total > 0, supplied.allSatisfy({ $0.isFinite && $0 >= 0 }) {
+        if supplied.count == selected.count, total > 0, supplied.allSatisfy({ $0.isFinite && $0 >= 0 }) {
             self.weights = supplied.map { $0 / total }
         } else {
-            self.weights = self.colors.map { _ in 1 / Double(self.colors.count) }
+            self.weights = selected.map { _ in 1 / Double(selected.count) }
         }
     }
     var isNeutral: Bool { colors.isEmpty }
@@ -190,10 +191,14 @@ struct ArtworkAtmosphereClock: Equatable, Sendable {
     private var initialSpeed = 0.0
     private var targetSpeed = 0.0
     private static let rate = 3.0
-    private static let origin = ContinuousClock.now
+    private static let origin = ContinuousClock().now
+
+    init(phase: Double = 0) {
+        self.phase = Self.wrap(phase)
+    }
 
     static var now: Double {
-        let c = origin.duration(to: .now).components
+        let c = origin.duration(to: ContinuousClock().now).components
         return Double(c.seconds) + Double(c.attoseconds) / 1e18
     }
 

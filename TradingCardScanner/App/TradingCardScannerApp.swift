@@ -1,7 +1,18 @@
 import SwiftUI
 import SwiftData
 
+// Explicit opt-in optimized harness. The production App type remains
+// compiled for its static session metadata, but is not instantiated here.
+#if ARTWORK_ATMOSPHERE_LAB
 @main
+struct ArtworkAtmosphereProfilingApp: App {
+    var body: some Scene {
+        WindowGroup { ArtworkAtmosphereLab() }
+    }
+}
+#else
+@main
+#endif
 struct TradingCardScannerApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var runtimes: CardGameRuntimeContainer?

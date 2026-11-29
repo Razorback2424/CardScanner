@@ -1,6 +1,8 @@
 import XCTest
 import SwiftUI
 import UIKit
+import ImageIO
+import UniformTypeIdentifiers
 @testable import TradingCardScanner
 
 final class ArtworkAtmosphereTests: XCTestCase {
@@ -87,6 +89,9 @@ extension ArtworkAtmosphereTests {
         clock.configure(active: true, speed: 1, at: 100)
         XCTAssertEqual(clock.phase(at: 100), 1.25, accuracy: 0.000001)
         XCTAssertGreaterThan(clock.phase(at: 101), 1.25)
+        clock.seek(2 * .pi - 0.01, at: 101)
+        XCTAssertLessThan(clock.phase(at: 102), 2 * .pi)
+        XCTAssertGreaterThanOrEqual(clock.phase(at: 102), 0)
     }
 
     func testSpeedChangePreservesPhaseAndEases() {
@@ -111,6 +116,25 @@ extension ArtworkAtmosphereTests {
     }
 
 #if DEBUG || ARTWORK_ATMOSPHERE_LAB
+    @MainActor
+    func testLocalThumbnailNormalizesEXIFOrientation() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let input = UIGraphicsImageRenderer(size: CGSize(width: 80, height: 40), format: format).image { context in
+            UIColor.red.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 80, height: 40))
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".jpg")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let destination = try XCTUnwrap(CGImageDestinationCreateWithURL(url as CFURL, UTType.jpeg.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, try XCTUnwrap(input.cgImage),
+                                   [kCGImagePropertyOrientation: 6] as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(destination))
+        let thumbnail = try XCTUnwrap(ArtworkAtmosphereLab.loadLocalImage(at: url))
+        XCTAssertEqual(thumbnail.imageOrientation, .up)
+        XCTAssertEqual(thumbnail.size, CGSize(width: 40, height: 80))
+    }
+
     @MainActor
     func testBoundedTextureAndShaderPreparation() async throws {
         let image = try XCTUnwrap(ArtworkAtmosphereLab.Fixture.warm.image())
