@@ -12,24 +12,77 @@ struct ArtworkAtmospherePalette: Equatable, Sendable {
 
         var color: Color { Color(.sRGB, red: red, green: green, blue: blue) }
 
-        /// Scale down bright colors without shifting their relative hue.
-        var atmosphereColor: Color {
-            let peak = max(red, green, blue)
-            let scale = peak > 0 ? min(1, 0.48 / peak) : 1
-            return Color(.sRGB, red: red * scale, green: green * scale, blue: blue * scale)
+        /// Rec.709 relative luminance in linear sRGB, not encoded RGB.
+        static func linear(_ x: Double) -> Double {
+            x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4)
+        }
+
+        static func encoded(_ x: Double) -> Double {
+            x <= 0.0031308 ? x * 12.92 : 1.055 * pow(x, 1 / 2.4) - 0.055
+        }
+
+        var luminance: Double {
+            0.2126 * Self.linear(red) + 0.7152 * Self.linear(green) + 0.0722 * Self.linear(blue)
+        }
+
+        /// Preserve hue in linear RGB. Lift dark chromatic colors gently,
+        /// bound highlights, and cap the peak to avoid out-of-gamut neon.
+        var toned: RGB {
+            let peak = max(Self.linear(red), Self.linear(green), Self.linear(blue))
+            guard luminance > 0, peak > 0 else { return self }
+            let target = min(0.12, max(0.045, luminance * 0.6))
+            let scale = min(target / luminance, Self.linear(0.72) / peak)
+            return .init(red: Self.encoded(Self.linear(red) * scale),
+                         green: Self.encoded(Self.linear(green) * scale),
+                         blue: Self.encoded(Self.linear(blue) * scale))
+        }
+
+        func mixed(with other: RGB, fraction: Double) -> RGB {
+            let f = min(1, max(0, fraction))
+            func blend(_ a: Double, _ b: Double) -> Double {
+                Self.encoded(Self.linear(a) * (1 - f) + Self.linear(b) * f)
+            }
+            return .init(red: blend(red, other.red), green: blend(green, other.green),
+                         blue: blend(blue, other.blue))
         }
     }
 
     /// Ordered by weighted coverage; at most three distinct hue neighborhoods.
     let colors: [RGB]
+    /// Normalized weighted chromatic coverage of retained clusters.
+    let weights: [Double]
+    init(colors: [RGB], weights: [Double] = []) {
+        self.colors = Array(colors.prefix(3))
+        let supplied = Array(weights.prefix(self.colors.count))
+        let total = supplied.reduce(0, +)
+        if supplied.count == self.colors.count, total > 0, supplied.allSatisfy({ $0.isFinite && $0 >= 0 }) {
+            self.weights = supplied.map { $0 / total }
+        } else {
+            self.weights = self.colors.map { _ in 1 / Double(self.colors.count) }
+        }
+    }
     var isNeutral: Bool { colors.isEmpty }
+    var renderWeights: [Double] {
+        (0..<3).map { $0 < weights.count ? weights[$0] : 0 }
+    }
 
     /// The renderer has a fixed-size uniform interface. Repeat actual colors
     /// when fewer are available instead of inventing a complementary hue.
     var renderColors: [Color] {
         guard let first = colors.first else { return [.black, .black, .black] }
         return (0..<3).map { index in
-            (index < colors.count ? colors[index] : first).atmosphereColor
+            (index < colors.count ? colors[index] : first).toned.color
+        }
+    }
+
+    /// Mesh uses perceptual interpolation between control points; attenuate
+    /// smaller clusters toward the dominant tone using linear sRGB.
+    var meshColors: [Color] {
+        guard let first = colors.first else { return [.black, .black, .black] }
+        return (0..<3).map { index in
+            guard index < colors.count else { return first.toned.color }
+            let share = weights[index] / max(weights[0], 0.0001)
+            return first.toned.mixed(with: colors[index].toned, fraction: sqrt(share)).color
         }
     }
 }
@@ -99,6 +152,7 @@ enum ArtworkAtmosphereExtractor {
         let minimumCoverage = Double(pixels.count / 4) * 0.025
         guard total >= minimumCoverage else { return .init(colors: []) }
         var colors: [ArtworkAtmospherePalette.RGB] = []
+        var weights: [Double] = []
         func neighborhood(_ center: Int) -> [Int] {
             (-1...1).map { (center + $0 + binCount) % binCount }
         }
@@ -107,7 +161,9 @@ enum ArtworkAtmosphereExtractor {
             var best = 0.0
             for center in 0..<binCount {
                 let weight = neighborhood(center).reduce(0.0) { $0 + bins[$1].weight }
-                if weight > best { winner = center; best = weight }
+                if weight > best || (weight == best && bins[center].weight > bins[winner].weight) {
+                    winner = center; best = weight
+                }
             }
             guard best >= max(minimumCoverage, total * 0.12) else { break }
             let members = neighborhood(winner)
@@ -116,9 +172,69 @@ enum ArtworkAtmosphereExtractor {
                 green: members.reduce(0.0) { $0 + bins[$1].green } / best,
                 blue: members.reduce(0.0) { $0 + bins[$1].blue } / best
             ))
+            weights.append(best)
             // Suppress adjacent hue bins so the next color is distinct.
             for offset in -3...3 { bins[(winner + offset + binCount) % binCount] = Bin() }
         }
-        return .init(colors: colors)
+        return .init(colors: colors, weights: weights)
+    }
+}
+
+
+/// Monotonic, analytic clock. The timeline reads it without publishing state
+/// each frame. Speed transitions integrate the exponential easing exactly;
+/// inactive time never advances phase. Test inputs are explicit seconds.
+struct ArtworkAtmosphereClock: Equatable, Sendable {
+    private(set) var phase = 0.0
+    private var start: Double?
+    private var initialSpeed = 0.0
+    private var targetSpeed = 0.0
+    private static let rate = 3.0
+    private static let origin = ContinuousClock.now
+
+    static var now: Double {
+        let c = origin.duration(to: .now).components
+        return Double(c.seconds) + Double(c.attoseconds) / 1e18
+    }
+
+    func phase(at time: Double) -> Double {
+        guard let start else { return phase }
+        let t = max(0, time - start)
+        let integral = targetSpeed * t + (initialSpeed - targetSpeed) *
+            (1 - exp(-Self.rate * t)) / Self.rate
+        return Self.wrap(phase + integral)
+    }
+
+    mutating func configure(active: Bool, speed: Double, at time: Double) {
+        let t = start.map { max(0, time - $0) } ?? 0
+        let currentSpeed = start == nil ? 0 :
+            targetSpeed + (initialSpeed - targetSpeed) * exp(-Self.rate * t)
+        phase = self.phase(at: time)
+        start = active ? time : nil
+        initialSpeed = active ? currentSpeed : 0
+        targetSpeed = active ? max(0, speed) / 5 : 0
+    }
+
+    mutating func seek(_ value: Double, at time: Double) {
+        phase = Self.wrap(value)
+        if start != nil { start = time }
+    }
+
+    private static func wrap(_ x: Double) -> Double {
+        let remainder = x.truncatingRemainder(dividingBy: 2 * .pi)
+        return remainder < 0 ? remainder + 2 * .pi : remainder
+    }
+}
+
+struct ArtworkAtmosphereMotionPolicy: Equatable {
+    let visible: Bool
+    let requested: Bool
+    let sceneActive: Bool
+    let reduceMotion: Bool
+    let reduceTransparency: Bool
+    let rendererReady: Bool
+
+    var animates: Bool {
+        visible && requested && sceneActive && !reduceMotion && !reduceTransparency && rendererReady
     }
 }

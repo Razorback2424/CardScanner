@@ -5,6 +5,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+        if ArtworkAtmosphereLab.isRequested { return true }
+#endif
         PerformanceSignpost.measureLaunch("Launch.backgroundTaskRegistration") {
             BackgroundPriceRefresh.register()
         }

@@ -1,4 +1,6 @@
 import XCTest
+import SwiftUI
+import UIKit
 @testable import TradingCardScanner
 
 final class ArtworkAtmosphereTests: XCTestCase {
@@ -22,6 +24,9 @@ final class ArtworkAtmosphereTests: XCTestCase {
             .init(red: 0, green: 0, blue: 1)
         ])
         XCTAssertEqual(palette, ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels))
+        XCTAssertEqual(palette.weights[0], 0.5, accuracy: 0.0001)
+        XCTAssertEqual(palette.weights[1], 0.3, accuracy: 0.0001)
+        XCTAssertEqual(palette.weights[2], 0.2, accuracy: 0.0001)
     }
 
     func testTinyColoredMarkDoesNotTintNeutralCard() {
@@ -39,4 +44,86 @@ final class ArtworkAtmosphereTests: XCTestCase {
         XCTAssertEqual(red.red, 1, accuracy: 0.001)
         XCTAssertEqual(red.green, red.blue, accuracy: 0.001)
     }
+}
+
+
+extension ArtworkAtmosphereTests {
+    @MainActor
+    func testActualCGImageSamplingAndBorderRejection() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 100, height: 100), format: format).image { ctx in
+            UIColor.white.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 100, height: 100))
+            UIColor.red.setFill()
+            ctx.fill(CGRect(x: 8, y: 8, width: 60, height: 84))
+            UIColor.blue.setFill()
+            ctx.fill(CGRect(x: 68, y: 8, width: 24, height: 84))
+        }
+        let palette = ArtworkAtmosphereExtractor.palette(from: try XCTUnwrap(image.cgImage))
+        XCTAssertEqual(palette.colors.count, 2)
+        let red = try XCTUnwrap(palette.colors.first)
+        XCTAssertGreaterThan(red.red, red.blue)
+        XCTAssertGreaterThan(palette.weights[0], palette.weights[1])
+    }
+
+    func testToneMappingLiftsDarkColorAndBoundsBrightColor() {
+        let dark = ArtworkAtmospherePalette.RGB(red: 0.28, green: 0.10, blue: 0.05)
+        XCTAssertGreaterThan(dark.toned.luminance, dark.luminance)
+        let bright = ArtworkAtmospherePalette.RGB(red: 1, green: 1, blue: 0)
+        XCTAssertLessThanOrEqual(bright.toned.luminance, 0.120001)
+        XCTAssertLessThanOrEqual(bright.toned.red, 0.720001)
+    }
+
+    func testClockPausesAndResumesWithoutSuspendedTime() {
+        var clock = ArtworkAtmosphereClock()
+        clock.configure(active: true, speed: 1, at: 0)
+        let before = clock.phase(at: 2)
+        XCTAssertGreaterThan(before, 0)
+        clock.configure(active: false, speed: 1, at: 2)
+        XCTAssertEqual(clock.phase(at: 100), before, accuracy: 0.000001)
+        clock.seek(1.25, at: 100)
+        clock.configure(active: true, speed: 1, at: 100)
+        XCTAssertEqual(clock.phase(at: 100), 1.25, accuracy: 0.000001)
+        XCTAssertGreaterThan(clock.phase(at: 101), 1.25)
+    }
+
+    func testSpeedChangePreservesPhaseAndEases() {
+        var clock = ArtworkAtmosphereClock()
+        clock.configure(active: true, speed: 1, at: 0)
+        let before = clock.phase(at: 2)
+        clock.configure(active: true, speed: 2, at: 2)
+        XCTAssertEqual(clock.phase(at: 2), before, accuracy: 0.000001)
+        let delta = clock.phase(at: 2.01) - before
+        XCTAssertGreaterThan(delta, 0)
+        XCTAssertLessThan(delta, 0.003)
+    }
+
+    func testMotionPolicyRequiresAllConditions() {
+        for mask in 0..<64 {
+            let policy = ArtworkAtmosphereMotionPolicy(visible: mask & 1 != 0,
+                requested: mask & 2 != 0, sceneActive: mask & 4 != 0,
+                reduceMotion: mask & 8 != 0, reduceTransparency: mask & 16 != 0,
+                rendererReady: mask & 32 != 0)
+            XCTAssertEqual(policy.animates, mask == 39)
+        }
+    }
+
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+    @MainActor
+    func testBoundedTextureAndShaderPreparation() async throws {
+        let image = try XCTUnwrap(ArtworkAtmosphereLab.Fixture.warm.image())
+        let derivative = try XCTUnwrap(ArtworkAtmosphereLab.smallDerivative(image))
+        XCTAssertLessThanOrEqual(max(derivative.size.width, derivative.size.height), 24)
+        let noise = try XCTUnwrap(ArtworkAtmosphereLab.noiseImage())
+        XCTAssertEqual(noise.size, CGSize(width: 128, height: 128))
+        let palette = ArtworkAtmosphereExtractor.palette(from: try XCTUnwrap(image.cgImage))
+        let size = CGSize(width: 320, height: 390)
+        try await ArtworkAtmosphereLab.paletteShader(size: size, phase: 0, palette: palette,
+            intensity: 1, warp: 0.24).compile(as: .shapeStyle)
+        try await ArtworkAtmosphereLab.imageShader(size: size, phase: 0, texture: noise,
+            intensity: 1, warp: 0.24).compile(as: .layerEffect)
+    }
+#endif
 }

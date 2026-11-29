@@ -197,11 +197,6 @@ struct ContentView: View {
             if debugRoute == "CardShareReview" {
                 CardShareReviewView()
             }
-            if debugRoute == "ArtworkAtmosphereLab" {
-                ArtworkAtmosphereLab()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
-            }
 #if LOCAL_ONLY_SIGNING
             if debugRoute == "PricingSettingsReview" {
                 NavigationStack {
