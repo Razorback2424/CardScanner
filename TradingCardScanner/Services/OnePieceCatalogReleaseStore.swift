@@ -4,22 +4,27 @@ import OnePieceCatalogCore
 
 /// Compact identity of a verified signed envelope. Retained in place of the
 /// envelope: its base64 payload text is tens of megabytes per generation.
-/// Equal identity means equal key ID, signature and payload text (SHA-256 over
-/// the exact payload UTF-8), so it preserves envelope equality for revision
-/// collision checks, already-current detection and conditional HTTP state.
+/// `payloadSHA256` is the fingerprint verification already computed over the
+/// canonical decoded payload, so building an identity costs no extra pass.
+/// Verification accepts only canonical base64url, so equal key ID, signature
+/// and payload bytes mean an equal envelope.
 struct OnePieceCatalogEnvelopeIdentity: Codable, Equatable, Sendable {
     let keyID: String
     let signature: String
     let payloadSHA256: String
 
-    init(_ envelope: OnePieceCatalogReleaseEnvelope) {
+    init(verified envelope: OnePieceCatalogReleaseEnvelope, release: OnePieceVerifiedCatalogRelease) {
         keyID = envelope.keyID
         signature = envelope.signature
-        // Hash the payload's contiguous UTF-8 in place; copying tens of
-        // megabytes into Data first would add launch time and peak memory.
-        var payload = envelope.payload
-        payloadSHA256 = payload.withUTF8 { SHA256.hash(data: UnsafeRawBufferPointer($0)) }
-            .map { String(format: "%02x", $0) }.joined()
+        payloadSHA256 = release.payloadFingerprint
+    }
+
+    /// Exact envelope equality against an unverified candidate. Different
+    /// key IDs or signatures settle it without touching the payload; only a
+    /// candidate carrying this release's signature pays for decoding it.
+    func matches(_ envelope: OnePieceCatalogReleaseEnvelope) -> Bool {
+        guard envelope.keyID == keyID, envelope.signature == signature else { return false }
+        return OnePieceCatalogSignature.payloadFingerprint(of: envelope) == payloadSHA256
     }
 }
 
@@ -85,12 +90,15 @@ actor OnePieceCatalogReleaseStore {
 
     var activeIdentity: OnePieceCatalogEnvelopeIdentity? { get async { await core.activeRelease?.envelope } }
 
+    func isActive(_ envelope: OnePieceCatalogReleaseEnvelope) async -> Bool {
+        await core.activeRelease?.envelope.matches(envelope) ?? false
+    }
+
     func activate(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async throws -> ActivationResult {
         await load(now: now)
-        let identity = OnePieceCatalogEnvelopeIdentity(envelope)
         if let current = await core.activeRelease, now >= current.release.verifiedAt,
-           current.envelope == identity { return .alreadyCurrent }
-        let next = try Self.stored(envelope: envelope, identity: identity, keys: keys, now: now)
+           current.envelope.matches(envelope) { return .alreadyCurrent }
+        let next = try Self.stored(envelope: envelope, keys: keys, now: now)
         return try await core.activate(next, encodedEnvelope: { try Self.encode(envelope) })
     }
 
@@ -98,12 +106,11 @@ actor OnePieceCatalogReleaseStore {
 
     func validateEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async throws -> Int {
         await load(now: now)
-        let identity = OnePieceCatalogEnvelopeIdentity(envelope)
         if let previous = await core.activeRelease, now >= previous.release.verifiedAt,
-           previous.envelope == identity {
+           previous.envelope.matches(envelope) {
             return previous.release.release.revision
         }
-        let next = try Self.stored(envelope: envelope, identity: identity, keys: keys, now: now)
+        let next = try Self.stored(envelope: envelope, keys: keys, now: now)
         if let previous = await core.activeRelease {
             guard next.release.release.revision >= previous.release.release.revision else {
                 throw SignedCatalogStoreError.revisionRollback
@@ -123,7 +130,6 @@ actor OnePieceCatalogReleaseStore {
     }
 
     private static func stored(envelope: OnePieceCatalogReleaseEnvelope,
-                               identity: OnePieceCatalogEnvelopeIdentity? = nil,
                                keys: [String: Curve25519.Signing.PublicKey], now: Date) throws -> StoredRelease {
         let verified = try OnePieceCatalogSignature.verify(envelope, trustedKeys: keys, now: now)
         // Local installs keep the same exact Bandai artwork as the owner catalog
@@ -133,6 +139,6 @@ actor OnePieceCatalogReleaseStore {
 #else
         let registry = OnePieceCatalogRegistry(verifiedRelease: verified)
 #endif
-        return .init(envelope: identity ?? .init(envelope), release: verified, registry: registry)
+        return .init(envelope: .init(verified: envelope, release: verified), release: verified, registry: registry)
     }
 }
