@@ -1,3 +1,7 @@
+# 2026-11-29 — Stage 3.6 corrected full-session memory comparison
+
+The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-corrected-full-session-memory-comparison) records the owner/local-agent corrected A/D comparison: four normal simulator runs and both Instruments runs passed the full workload. Mean peak 657.15 → 599.15 MB; final current 639.95 → 581.8 MB. One Piece is the largest attributed heap owner (~302 MB), including ~127 MB envelope representations; attribution is approximate and recorder-inflated. The GitHub connector reviewed ownership source but did not rerun or inspect raw local evidence. The 400 MB gate, first offline launch, cold-launch regression acceptance, peak update storage and physical-device confirmation remain open.
+
 # 2026-11-29 — Stage 3.6 partial-flow memory comparison
 
 The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-four-variant-memory-comparison-partial-browse-flow) records the owner/local-agent four-variant simulator comparison of #95, #96 and #97. The reported combined mean peak is 576.5 MB versus 636.7 MB for #95 (−60.2 MB, −9.5%). All eight UI tests completed the measured Browse segment but failed at the later Portfolio navigation step; full game-switch and physical-device measurements are still open. The GitHub connector recorded the evidence without rerunning the benchmark or inspecting local raw logs. The 400 MB exit gate remains unmet.

@@ -1,6 +1,6 @@
 # Offline-first, outage-resilient catalog and price delivery
 
-**Status** · current plan, updated 2026-11-28.
+**Status** · current plan, updated 2026-11-29.
 - **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory is accepted provisionally as the comparison baseline, and the `< 400 MB` populated peak memory budget is elevated to a formal **Stage 3 exit requirement** (subject to physical-device confirmation). Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
 - **Stage 2:** Cloudflare R2 hosting/caching setup, enforced live price publication, strict Firebase rollback readiness, four-endpoint build matrix, and simulator cross-host parity completed; 7-day operational observation period and physical-device / production cutover remain in progress.
 - **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
@@ -180,6 +180,31 @@ The reported means are rounded. Application Support was identical across variant
 **Open acceptance work:** preserve the four worktrees and original results. Correct benchmark navigation by exiting card detail before tapping Portfolio; retain all workload steps and assertions. Run matched full-flow comparisons of A and D, recording exact source SHAs, configuration, current and peak physical footprint at initial Portfolio, Browse before search, Yu-Gi-Oh results, card detail, return to Portfolio, Pokémon Browse, One Piece Browse, and final Portfolio. Capture allocation/VM categories where feasible; quantify retained catalog data, artwork, price-authority indexes and transient allocations before further changes. Record successful full-flow evidence separately from this partial-flow comparison. Repeat on physical hardware and measure first offline launch and peak replaceable storage during an update.
 
 The combined partial-flow peak remains **176.5 MB above the 400 MB boundary**; the formal `< 400 MB` populated-session gate is **not met**. Full-session, physical-device, cold-launch and update-storage acceptance remain open. Do not extend the pilot to other games until the approved budgets and other pilot gates pass.
+
+#### November 29 corrected full-session memory comparison
+
+Owner/local-agent evidence; not independently reproduced or raw traces inspected via GitHub. The corrected harness exits card detail using the navigation BackButton, asserts the Portfolio tab exists, then taps it. Original workload/assertions remain; final Portfolio checkpoint added. All four normal runs and both Instruments runs completed successfully. The failed initial harness correction and prior partial-flow results are preserved.
+
+iPhone 17 / iOS 27.0 simulator, ProfileLocal scheme, ReleaseLocal configuration; fresh install and three cold launches per run, workload on third launch. A = #95 at `eab863cd53d2257fdec2a931eb7180bcee0e3561` (later docs-only head not rebuilt); D = unpushed local merge `ca12238e51240150e5d5231a6205747737367451` of #96 `0fc09fcc4e5f66a417a41bfd9dff633b525fbba1` and #97 `e6ecdce3bd08e176ce986a4cbbc58576d403bb34`.
+
+| Checkpoint (current / lifetime peak MB) | A r1 | A r2 | D r1 | D r2 |
+| --- | --- | --- | --- | --- |
+| Initial Portfolio | 379.8 / 461.4 | 381.1 / 460.5 | 379.7 / 460.2 | 380.7 / 459.0 |
+| Browse | 567.0 / 601.1 | 558.3 / 586.5 | 519.9 / 520.8 | 514.2 / 524.0 |
+| Yu-Gi-Oh search | 629.0 / 629.0 | 613.0 / 623.7 | 552.6 / 562.3 | 566.8 / 569.6 |
+| Card detail | 630.0 / 631.6 | 629.7 / 630.7 | 569.8 / 570.3 | 574.2 / 574.5 |
+| Return to Portfolio | 652.3 / 657.4 | 651.7 / 656.9 | 594.2 / 599.4 | 593.6 / 598.9 |
+| Pokémon Browse | 652.3 / 657.4 | 651.3 / 656.9 | 594.1 / 599.4 | 593.6 / 598.9 |
+| One Piece Browse | 639.7 / 657.4 | 639.0 / 656.9 | 581.8 / 599.4 | 580.8 / 598.9 |
+| Final Portfolio | 640.3 / 657.4 | 639.6 / 656.9 | 582.2 / 599.4 | 581.4 / 598.9 |
+
+Mean final current footprint 639.95 → 581.8 MB (−58.15 MB, 9.1%); mean lifetime peak 657.15 → 599.15 MB (−58.0 MB, 8.8%). Worst D peak 599.4 MB, still 199.4 MB above the 400 MB boundary. Launch alone peaks about 460 MB and settles near 380 MB. This supersedes the partial-flow comparison for full-session A/D acceptance, not the isolated B/C measurements. Physical-device, first offline launch timing, cold-launch regression acceptance and peak update storage remain open.
+
+**Attribution (diagnostic only):** D final Portfolio call-stack run approximately 584 MB live heap, of which One Piece ~302 MB (175 MB decoded catalog/registry, 47.6 MB current raw bytes, 47.6 MB decoded current envelope string, 31.8 MB bundled envelope string), Yu-Gi-Oh ~133 MB (114 MB catalog/indexes, 19 MB Browse index), Lorcana ~63 MB, Pokémon ~38 MB, system ~37 MB, image cache ~9 MB. Across variants ~221 MB Swift strings and ~57 MB URL objects; URL origins untraced. The recorded workload allocated/freed 3.74 GB A and 3.57 GB D; Yu-Gi-Oh printing arrays 115 → 0.2 MB; ICU number-format data 62.6 MB across 25,658 creations (churn, not measured retained savings). Attribution recording inflated memory (Pokémon step +175 MB atypically); exclude its footprint from normal comparison, and do not subtract heap categories directly from physical footprint. Reported ~160 MB read-only mapped system files excluded from allocation ownership, not a universal claim that all mapped pages are free.
+
+**Next investigation:** source confirms SignedCatalogReleaseStore retains verified current bytes for exact backup, current/previous/fallback releases, and One Piece coordinator uses verified envelope identity for conditional requests. Prioritize bounded One Piece experiments to reduce redundant envelope residency while preserving signed bytes, rollback/collision checks, recovery transitions, offline first launch, conditional validators and activation authority. Trace retained decoded generations and URL allocations separately; do not assume the 127 MB envelope heap translates one-for-one into peak footprint or bypass verification. Measure launch and full workload independently; keep Stage 3 exit open and do not begin the planned production channel rollout to other games on the basis of these results.
+
+Local evidence: `/Volumes/T7/ScanStash-Stage3.6-Memory-20261129/` (EVIDENCE-full-benchmark.md, Stage36Bench-corrected.swift, profile/a-r1, a-r2, d-r1, d-r2, a-r1-harness-attempt1, a-inst, d-inst, d-msl/attribution-by-game.txt). Original harness backed up; old test binary overwritten by rebuild, source and result bundles retained. No physical-device measurements.
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
