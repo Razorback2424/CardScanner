@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -165,6 +166,77 @@ class YuGiOhPublisherTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0, attack)
                 self.assertFalse(output.exists())
                 self.assertEqual(pointer.read_bytes(), first.read_bytes())
+
+    def test_v2_sign_and_verify_round_trip_and_tampering_failures(self):
+        scripts_dir = Path(__file__).resolve().parents[1]
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import catalog_sharding
+        import yugioh_catalog_v2 as ygo_v2
+
+        v2_root = self.root / "v2-site"
+        manifest, shard_bytes_by_path = ygo_v2.build_yugioh_v2_from_v1(
+            self.seed,
+            revision=1,
+            status="approved",
+            review_id="v2-fixture-review-1",
+            strict=False,
+        )
+        catalog_sharding.write_sharded_tree(
+            v2_root,
+            manifest=manifest,
+            shard_bytes_by_path=shard_bytes_by_path,
+            write_bundled_manifest=False,
+        )
+        unsigned_manifest_path = self.root / "unsigned-v2-manifest.json"
+        unsigned_manifest_path.write_bytes(catalog_sharding.canonical_bytes(manifest))
+
+        sign_res = self.run_tool(
+            "sign-v2",
+            manifest=unsigned_manifest_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertEqual(sign_res.returncode, 0, sign_res.stderr)
+        self.assertEqual(sign_res.stdout.strip(), "1")
+
+        pointer_path = v2_root / "yugioh/v2/current.json"
+        self.assertTrue(pointer_path.is_file())
+        # Python structural validator accepts Swift-signed v2 pointer envelope.
+        pointer_payload_raw = catalog_sharding.validate_signed_envelope_bytes(
+            pointer_path.read_bytes(),
+            game="yugioh",
+            require_production_key=False,
+            max_bytes=catalog_sharding.limits_for_game("yugioh").maximum_pointer_bytes,
+        )
+        pointer_payload = json.loads(pointer_payload_raw)
+        self.assertEqual(pointer_payload["revision"], 1)
+        manifest_file = v2_root / pointer_payload["manifestPath"]
+        self.assertTrue(manifest_file.is_file())
+        self.assertEqual(catalog_sharding.sha256_hex(manifest_file.read_bytes()), pointer_payload["manifestSHA256"])
+
+        verify_res = self.run_tool("verify-v2", site_root=v2_root, expected_revision=1)
+        self.assertEqual(verify_res.returncode, 0, verify_res.stderr)
+        self.assertEqual(verify_res.stdout.strip(), "1")
+
+        # Production key enforcement rejects non-production fixture keyID.
+        prod_reject = self.run_tool(
+            "verify-v2",
+            site_root=v2_root,
+            require_production_key="true",
+        )
+        self.assertNotEqual(prod_reject.returncode, 0)
+
+        # Tampering a shard fails verify-v2.
+        shard_path = v2_root / manifest["shards"][0]["path"]
+        original_shard = shard_path.read_bytes()
+        shard_path.write_bytes(b"{}")
+        tampered_res = self.run_tool("verify-v2", site_root=v2_root)
+        self.assertNotEqual(tampered_res.returncode, 0)
+        shard_path.write_bytes(original_shard)
+        self.assertEqual(self.run_tool("verify-v2", site_root=v2_root).returncode, 0)
 
 
 if __name__ == "__main__":

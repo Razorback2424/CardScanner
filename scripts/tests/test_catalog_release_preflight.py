@@ -19,6 +19,10 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(preflight.budget("pokemon", "payload"), 24 * MIB)
         self.assertEqual(preflight.budget("lorcana", "manifest"), 16 * MIB)
         self.assertEqual(preflight.budget("yugioh", "envelope"), 65 * MIB)
+        self.assertEqual(preflight.budget("yugioh-v2", "pointer"), 16 * 1024)
+        self.assertEqual(preflight.budget("yugioh-v2", "manifest"), 4 * MIB)
+        self.assertEqual(preflight.budget("yugioh-v2", "shard"), 8 * MIB)
+        self.assertEqual(preflight.budget("yugioh-v2", "total"), 64 * MIB)
         with self.assertRaises(preflight.PreflightError):
             preflight.budget("pokemon", "envelope")
 

@@ -39,6 +39,12 @@ BUDGET_SOURCES = {
         "payload": ("TradingCardScanner/Games/YuGiOh/YuGiOhReleaseWire.swift", "maximumCatalogBytes"),
         "envelope": ("TradingCardScanner/Games/YuGiOh/YuGiOhReleaseWire.swift", "maximumEnvelopeBytes"),
     },
+    "yugioh-v2": {
+        "pointer": ("TradingCardScanner/Services/CatalogChannelWire.swift", "maximumPointerBytes"),
+        "manifest": ("TradingCardScanner/Services/CatalogChannelWire.swift", "maximumManifestBytes"),
+        "shard": ("TradingCardScanner/Services/CatalogChannelWire.swift", "maximumShardBytes"),
+        "total": ("TradingCardScanner/Services/CatalogChannelWire.swift", "maximumTotalCatalogBytes"),
+    },
 }
 
 _FACTOR = r"\d+(?:_\d{3})*"

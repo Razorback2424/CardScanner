@@ -67,10 +67,11 @@ actor SignedCatalogUpdateClient<Envelope: Decodable & Sendable> {
             try Task.checkCancellation()
             if attempt > 0 { try await Task.sleep(for: .seconds(Double(attempt))) }
             do {
-                let transfer = BoundedCatalogTransfer(maximumBytes: maximumBytes)
-                let (data, response) = try await withTaskCancellationHandler {
-                    try await transfer.read(request, configuration: configuration)
-                } onCancel: { transfer.cancel() }
+                let (data, response) = try await BoundedCatalogDownloader.read(
+                    request,
+                    configuration: configuration,
+                    maximumBytes: maximumBytes
+                )
                 guard let http = response as? HTTPURLResponse, http.url == endpoint else {
                     throw SignedCatalogUpdateError.invalidResponse
                 }
@@ -102,83 +103,5 @@ actor SignedCatalogUpdateClient<Envelope: Decodable & Sendable> {
     func useConditionalHeaders(etag: String?, modified: String?) {
         self.etag = etag
         self.modified = modified
-    }
-}
-
-/// Bounds bytes while receiving them, including responses without Content-Length.
-/// One transfer owns one session; completion/cancellation tears both down once.
-private final class BoundedCatalogTransfer: NSObject, URLSessionDataDelegate, @unchecked Sendable {
-    private let lock = NSLock()
-    private let maximumBytes: Int
-    private var bytes = Data()
-    private var response: URLResponse?
-    private var continuation: CheckedContinuation<(Data, URLResponse), Error>?
-    private var session: URLSession?
-    private var task: URLSessionDataTask?
-    private var finished = false
-
-    init(maximumBytes: Int) { self.maximumBytes = maximumBytes }
-
-    func read(_ request: URLRequest, configuration: URLSessionConfiguration) async throws -> (Data, URLResponse) {
-        try await withCheckedThrowingContinuation { continuation in
-            lock.lock()
-            guard !finished else {
-                lock.unlock(); continuation.resume(throwing: CancellationError()); return
-            }
-            self.continuation = continuation
-            let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-            self.session = session
-            let task = session.dataTask(with: request)
-            self.task = task
-            lock.unlock()
-            task.resume()
-        }
-    }
-
-    func cancel() { finish(.failure(CancellationError())) }
-
-    private func finish(_ result: Result<(Data, URLResponse), Error>) {
-        lock.lock()
-        guard !finished else { lock.unlock(); return }
-        finished = true
-        let continuation = continuation, session = session
-        self.continuation = nil; self.session = nil; self.task = nil; bytes = Data()
-        lock.unlock()
-        session?.invalidateAndCancel()
-        continuation?.resume(with: result)
-    }
-
-    func urlSession(_ session: URLSession, task: URLSessionTask,
-                    willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
-                    completionHandler: @escaping (URLRequest?) -> Void) {
-        completionHandler(nil)
-    }
-
-    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse,
-                    completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
-        guard response.expectedContentLength <= maximumBytes else {
-            completionHandler(.cancel); finish(.failure(SignedCatalogUpdateError.payloadTooLarge)); return
-        }
-        lock.lock(); self.response = response; let finished = finished; lock.unlock()
-        completionHandler(finished ? .cancel : .allow)
-    }
-
-    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-        lock.lock()
-        guard !finished else { lock.unlock(); return }
-        guard data.count <= maximumBytes - bytes.count else {
-            lock.unlock(); finish(.failure(SignedCatalogUpdateError.payloadTooLarge)); return
-        }
-        bytes.append(data)
-        lock.unlock()
-    }
-
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        if let error { finish(.failure(error)); return }
-        lock.lock()
-        let data = bytes, response = response
-        lock.unlock()
-        if let response { finish(.success((data, response))) }
-        else { finish(.failure(SignedCatalogUpdateError.invalidResponse)) }
     }
 }
