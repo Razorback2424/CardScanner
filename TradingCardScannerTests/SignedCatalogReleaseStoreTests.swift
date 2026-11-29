@@ -494,6 +494,42 @@ final class OnePieceCatalogActivationTests: XCTestCase {
         XCTAssertEqual(same, .alreadyCurrent)
     }
 
+    func testRetainedIdentityPersistsExactSignedBytesAndPreservesEnvelopeEquality() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let seed = try envelope(1), next = try envelope(2), sibling = try envelope(2, name: "Different signed payload")
+        XCTAssertEqual(OnePieceCatalogEnvelopeIdentity(next),
+            OnePieceCatalogEnvelopeIdentity(.init(keyID: next.keyID, payload: next.payload, signature: next.signature)))
+        XCTAssertNotEqual(OnePieceCatalogEnvelopeIdentity(next), OnePieceCatalogEnvelopeIdentity(sibling))
+        let resigned = OnePieceCatalogReleaseEnvelope(keyID: next.keyID, payload: next.payload, signature: sibling.signature)
+        XCTAssertNotEqual(OnePieceCatalogEnvelopeIdentity(next), OnePieceCatalogEnvelopeIdentity(resigned))
+
+        let store = try OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: seed, now: now)
+        _ = try await store.activate(next, now: now)
+        let identity = await store.activeIdentity
+        XCTAssertEqual(identity, OnePieceCatalogEnvelopeIdentity(next))
+        let currentURL = root.appendingPathComponent(OnePieceCatalogReleaseStore.Slot.current.rawValue)
+        let persisted = try JSONDecoder().decode(OnePieceCatalogReleaseEnvelope.self, from: Data(contentsOf: currentURL))
+        XCTAssertEqual(persisted, next, "The durable slot must hold the full signed envelope, not identity metadata")
+        let currentBytes = try Data(contentsOf: currentURL)
+
+        // A later activation backs up exactly the verified bytes, even when
+        // the on-disk current file was corrupted after it was written.
+        try Data("corrupt".utf8).write(to: currentURL, options: .atomic)
+        let third = try envelope(3)
+        _ = try await store.activate(third, now: now)
+        let previousURL = root.appendingPathComponent(OnePieceCatalogReleaseStore.Slot.previous.rawValue)
+        XCTAssertEqual(try Data(contentsOf: previousURL), currentBytes)
+
+        let reopened = try OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: seed, now: now)
+        await reopened.load(now: now)
+        let revision = await reopened.activeRevision
+        XCTAssertEqual(revision, 3)
+        do { _ = try await reopened.activate(envelope(3, name: "Different signed payload"), now: now); XCTFail("Revision collision must fail") }
+        catch SignedCatalogStoreError.revisionCollision {}
+        let same = try await reopened.activate(third, now: now)
+        XCTAssertEqual(same, .alreadyCurrent)
+    }
+
     func testTransitionRetainsPrintingIDsAddedByActualDurablePredecessor() async throws {
         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
         let store = try OnePieceCatalogReleaseStore(root: root, keys: keys, now: now)
