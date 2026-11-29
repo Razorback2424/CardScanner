@@ -3125,6 +3125,42 @@ final class YuGiOhResolutionTests: XCTestCase {
         XCTAssertGreaterThan(incomplete.subtracting(unaddable).count, 0)
     }
 
+    func testBrowsePagedAndCompleteSummariesMatchCatalogAndRejectTampering() async throws {
+        let catalog = try YuGiOhCatalog.bundled.get()
+        let browse = YuGiOhBrowseAdapter(catalog: catalog)
+        let sets = try await browse.sets()
+        let set = try XCTUnwrap(sets.first { $0.cardCount > 120 })
+        let expected = catalog.printingByID.values.filter { $0.set.providerID == set.catalogID.providerID }.sorted {
+            if $0.code != $1.code { return $0.code < $1.code }
+            if $0.displayRarity != $1.displayRarity { return $0.displayRarity < $1.displayRarity }
+            return $0.idString < $1.idString
+        }.map { p in
+            CatalogCardSummary(game: .yuGiOh, providerID: p.idString, setID: set.catalogID,
+                setName: p.set.name, setCode: p.set.abbreviation, name: p.browseName, collectorNumber: p.code,
+                thumbnailURL: p.thumbnailURL, imageURL: p.imageURL, catalogGeneration: catalog.generation,
+                verifiedBrowseFinishes: p.browseVariants)
+        }
+        let complete = try await browse.completeLocalCards(in: set)
+        XCTAssertEqual(complete, expected)
+        var paged: [CatalogCardSummary] = []
+        var cursor: String?
+        repeat {
+            let page = try await browse.cards(in: set, cursor: cursor)
+            paged += page.items
+            cursor = page.nextCursor
+        } while cursor != nil && paged.count < expected.count
+        XCTAssertNil(cursor)
+        XCTAssertEqual(paged, expected)
+        let first = try XCTUnwrap(paged.first)
+        _ = try await browse.details(for: first)
+        var tampered = first
+        tampered.verifiedBrowseFinishes = nil
+        do {
+            _ = try await browse.details(for: tampered)
+            XCTFail("A summary that differs from the catalog must not resolve")
+        } catch CatalogLookupError.staleCatalog {}
+    }
+
     func testBrowseOfficialNameDatesAndOrderedSearchPagination() async throws {
         let browse = YuGiOhBrowseAdapter(catalog: try YuGiOhCatalog.bundled.get())
         let printed = try await browse.search(query: "Yummy★Snatchy", setIDs: [], cursor: nil)
