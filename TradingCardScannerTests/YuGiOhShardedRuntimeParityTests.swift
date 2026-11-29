@@ -291,6 +291,23 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
         XCTAssertEqual(v2Catalog.incompleteCodes, v1Catalog.incompleteCodes)
         XCTAssertEqual(v2Catalog.autoEligibleCodes, v1Catalog.autoEligibleCodes)
         XCTAssertEqual(v2Catalog.printingByID, v1Catalog.printingByID)
+        // Image URLs are derived on access from the one retained image string;
+        // they must equal the publisher seed's raw strings for every printing.
+        var rawImages: [String] = []
+        func collect(_ value: Any) {
+            if let object = value as? [String: Any] {
+                if object["c"] is String, let image = object["img"] as? String { rawImages.append(image) }
+                object.values.forEach(collect)
+            } else if let array = value as? [Any] { array.forEach(collect) }
+        }
+        collect(try JSONSerialization.jsonObject(with: v1Bytes))
+        let thumbnails = v2Catalog.printingByID.values.compactMap { $0.thumbnailURL?.absoluteString }
+        XCTAssertEqual(thumbnails.count, rawImages.count)
+        XCTAssertEqual(Set(thumbnails), Set(rawImages))
+        for printing in v2Catalog.printingByID.values {
+            XCTAssertEqual(printing.imageURL?.absoluteString,
+                           printing.thumbnailURL?.absoluteString.replacingOccurrences(of: "_200w", with: "_in_1000x1000"))
+        }
         // A Printing is an immutable shared handle, not a second inline
         // copy of all its fields in the printed-code index.
         XCTAssertEqual(MemoryLayout<YuGiOhCatalog.Printing>.stride,

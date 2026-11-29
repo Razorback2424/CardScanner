@@ -68,8 +68,9 @@ struct YuGiOhCatalog: Sendable {
             let identityReason: String?
             let canonicalLinkStatus: String?
             let familyEvidence: FamilyEvidence?
-            let thumbnailURL: URL?
-            let imageURL: URL?
+            /// The catalog's one image string. Both URLs are derived from it on
+            /// access instead of retaining two URL objects per printing.
+            let imageSource: String?
         }
 
         private final class Storage: Sendable {
@@ -85,7 +86,7 @@ struct YuGiOhCatalog: Sendable {
             physicalRarity: String?, officialName: String?, officialProductName: String?,
             editions: [YuGiOhEdition], coverageVerified: Bool, editionEvidence: String?,
             pricedEditions: [YuGiOhEdition], membership: [Membership], identityReason: String?,
-            canonicalLinkStatus: String?, familyEvidence: FamilyEvidence?, thumbnailURL: URL?, imageURL: URL?
+            canonicalLinkStatus: String?, familyEvidence: FamilyEvidence?, imageSource: String?
         ) {
             storage = Storage(Value(
                 id: id, code: code, set: set, card: card, isReference: isReference, rarity: rarity,
@@ -95,7 +96,7 @@ struct YuGiOhCatalog: Sendable {
                 coverageVerified: coverageVerified, editionEvidence: editionEvidence,
                 pricedEditions: pricedEditions, membership: membership, identityReason: identityReason,
                 canonicalLinkStatus: canonicalLinkStatus, familyEvidence: familyEvidence,
-                thumbnailURL: thumbnailURL, imageURL: imageURL
+                imageSource: imageSource
             ))
         }
 
@@ -128,8 +129,11 @@ struct YuGiOhCatalog: Sendable {
         var identityReason: String? { storage.value.identityReason }
         var canonicalLinkStatus: String? { storage.value.canonicalLinkStatus }
         var familyEvidence: FamilyEvidence? { storage.value.familyEvidence }
-        var thumbnailURL: URL? { storage.value.thumbnailURL }
-        var imageURL: URL? { storage.value.imageURL }
+        var thumbnailURL: URL? { storage.value.imageSource.flatMap(URL.init(string:)) }
+        var imageURL: URL? { storage.value.imageSource.flatMap { URL(string: Self.fullSizeImagePath($0)) } }
+        static func fullSizeImagePath(_ source: String) -> String {
+            source.replacingOccurrences(of: "_200w", with: "_in_1000x1000")
+        }
         var explicitSelectionSupported: Bool {
             identityReason == nil && !editions.isEmpty && (coverageVerified || !membership.isEmpty)
         }
@@ -502,8 +506,7 @@ struct YuGiOhCatalog: Sendable {
                     editions: row.e.sorted { YuGiOhCatalog.editionPriority($0) < YuGiOhCatalog.editionPriority($1) },
                     coverageVerified: row.ec, editionEvidence: row.ee, pricedEditions: row.pe,
                     membership: row.m ?? [], identityReason: row.ir, canonicalLinkStatus: row.canonicalLink, familyEvidence: row.pf,
-                    thumbnailURL: row.img.flatMap(URL.init(string:)),
-                    imageURL: row.img.flatMap { URL(string: $0.replacingOccurrences(of: "_200w", with: "_in_1000x1000")) }
+                    imageSource: row.img
                 )
                 byID[id] = printing
                 if hasScanCode { byCode[row.c, default: []].append(printing) }
