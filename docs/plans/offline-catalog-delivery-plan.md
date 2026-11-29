@@ -161,6 +161,26 @@ This workload showed no material peak-memory improvement and exceeded the 400 MB
 
 Focused simulator testing passed 104 of 105 cases on the initial combined run. The skipped-revision drill passed in isolation and then passed with the other three delivery drills after the fixture exercised the production acknowledgement retry for a busy collection writer. The app and packager retained parity across all set and printing identities.
 
+
+#### November 29 four-variant memory comparison (partial Browse flow)
+
+Owner/local-agent reported measurements, not independently reproduced by the GitHub connector. The same iPhone 17 / iOS 27.0 simulator, `ReleaseLocal` builds, and `Stage36Bench` workload were used for all four variants. Each variant ran twice in an alternating-order comparison; cold-launch medians are from six launches per variant. Source identities: A = [#95](https://github.com/Razorback2424/CardScanner/pull/95) at `eab863cd`; B = A + [#96](https://github.com/Razorback2424/CardScanner/pull/96) at `0fc09fcc`; C = A + [#97](https://github.com/Razorback2424/CardScanner/pull/97) at `e6ecdce3`; D = local combination of B and C (not pushed; exact local merge SHA remains to be recorded). All values below are MB as reported by the benchmark.
+
+| Variant | Peak after Browse (two runs) | Mean | Change vs A | Median later cold launch |
+| --- | ---: | ---: | ---: | ---: |
+| A: #95 | 638.7 / 634.7 | 636.7 | Baseline | 6.40 s |
+| B: + on-demand Browse summaries | 612.6 / 611.9 | 612.3 | −24.4 MB (−3.8%) | 6.69 s |
+| C: + shared immutable printing storage | 611.4 / 603.9 | 607.7 | −29.0 MB (−4.6%) | 6.49 s |
+| D: both optimizations | 577.7 / 575.2 | 576.5 | −60.2 MB (−9.5%) | 6.67 s |
+
+The reported means are rounded. Application Support was identical across variants; Caches ranged from 7.3 to 7.7 MB. The paired runs suggest complementary memory reductions, but the small sample does not establish statistical significance or prove absence of a cold-launch regression.
+
+**Validity boundary:** all eight UI test runs reported FAILED. The local agent reports that each completed Portfolio → Browse → Blue-Eyes search → Yu-Gi-Oh filter → card detail, including the measured segment, then failed at the later Portfolio tap because the tab bar was hidden. Pokémon and One Piece switching steps never executed. Treat these as partial-flow peaks only, not successful full-session tests. The raw logs, result bundles, benchmark source and worktrees remain on the local Mac's external SSD; they have not been independently inspected here. Local evidence directory: `/Volumes/T7/ScanStash-Stage3.6-Memory-20261129/` (including `SUMMARY.md`).
+
+**Open acceptance work:** preserve the four worktrees and original results. Correct benchmark navigation by exiting card detail before tapping Portfolio; retain all workload steps and assertions. Run matched full-flow comparisons of A and D, recording exact source SHAs, configuration, current and peak physical footprint at initial Portfolio, Browse before search, Yu-Gi-Oh results, card detail, return to Portfolio, Pokémon Browse, One Piece Browse, and final Portfolio. Capture allocation/VM categories where feasible; quantify retained catalog data, artwork, price-authority indexes and transient allocations before further changes. Record successful full-flow evidence separately from this partial-flow comparison. Repeat on physical hardware and measure first offline launch and peak replaceable storage during an update.
+
+The combined partial-flow peak remains **176.5 MB above the 400 MB boundary**; the formal `< 400 MB` populated-session gate is **not met**. Full-session, physical-device, cold-launch and update-storage acceptance remain open. Do not extend the pilot to other games until the approved budgets and other pilot gates pass.
+
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.

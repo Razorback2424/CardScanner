@@ -1,3 +1,7 @@
+# 2026-11-29 — Stage 3.6 partial-flow memory comparison
+
+The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-four-variant-memory-comparison-partial-browse-flow) records the owner/local-agent four-variant simulator comparison of #95, #96 and #97. The reported combined mean peak is 576.5 MB versus 636.7 MB for #95 (−60.2 MB, −9.5%). All eight UI tests completed the measured Browse segment but failed at the later Portfolio navigation step; full game-switch and physical-device measurements are still open. The GitHub connector recorded the evidence without rerunning the benchmark or inspecting local raw logs. The 400 MB exit gate remains unmet.
+
 # 2026-11-28 — Stage 3.6 Yu-Gi-Oh bundled seed baseline
 
 Stage 3.6 started locally from PR #93 head `51f3658d`. The app now packages a verified v2 Yu-Gi-Oh seed and indexes printings one shard at a time. Offline parity passed across 687 sets and 47,956 printings. Paired `ReleaseLocal` simulator builds measured 0.80% app bundle growth. The matching Yu-Gi-Oh Browse workload measured 638.4 MB peak on v1 and 643.8 MB on v2. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#pr-36-baseline-and-candidate) records the launch, storage, and verification evidence.
