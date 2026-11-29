@@ -3129,7 +3129,7 @@ final class YuGiOhResolutionTests: XCTestCase {
         let catalog = try YuGiOhCatalog.bundled.get()
         let browse = YuGiOhBrowseAdapter(catalog: catalog)
         let sets = try await browse.sets()
-        let set = try XCTUnwrap(sets.first { $0.cardCount > 120 })
+        let set = try XCTUnwrap(sets.first { ($0.cardCount ?? 0) > 120 })
         let expected = catalog.printingByID.values.filter { $0.set.providerID == set.catalogID.providerID }.sorted {
             if $0.code != $1.code { return $0.code < $1.code }
             if $0.displayRarity != $1.displayRarity { return $0.displayRarity < $1.displayRarity }
