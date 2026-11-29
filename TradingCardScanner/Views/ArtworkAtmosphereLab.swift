@@ -64,8 +64,8 @@ struct ArtworkAtmosphereLab: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.scenePhase) private var scenePhase
-    @State private var renderer: Renderer = Renderer(rawValue: argument("-ui_debug_state") ?? "") ?? .legacy
-    @State private var fixture: Fixture = argument("-ui_atmosphere_artwork_path") == nil ? .warm : .local
+    @State private var renderer: Renderer = Renderer(rawValue: ArtworkAtmosphereLab.argument("-ui_debug_state") ?? "") ?? .legacy
+    @State private var fixture: Fixture = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path") == nil ? .warm : .local
     @State private var image: UIImage?
     @State private var palette = ArtworkAtmospherePalette(colors: [])
     @State private var accent: ArtworkAccent?
@@ -77,9 +77,10 @@ struct ArtworkAtmosphereLab: View {
     @State private var accumulated = 0.0
     @State private var started: Date?
     @State private var visible = false
+    @State private var previewVisible = false
 
     private var animated: Bool {
-        visible && motion && !reduceMotion && !reduceTransparency && !palette.isNeutral &&
+        visible && previewVisible && motion && !reduceMotion && !reduceTransparency && !palette.isNeutral &&
             scenePhase == .active && (renderer == .mesh || renderer == .metal)
     }
 
@@ -110,6 +111,7 @@ struct ArtworkAtmosphereLab: View {
                 .frame(maxWidth: 520)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 .accessibilityIdentifier("artwork-atmosphere-preview")
+                .onScrollVisibilityChange(threshold: 0.25) { previewVisible = $0 }
 
                 Picker("Renderer", selection: $renderer) {
                     ForEach(Renderer.allCases) { Text($0.title).tag($0) }
@@ -150,6 +152,10 @@ struct ArtworkAtmosphereLab: View {
                 accumulated += max(0, now.timeIntervalSince(started)) * speed / 5
                 self.started = nil
             }
+            if !motion {
+                fixedPhase = (fixedPhase + accumulated).truncatingRemainder(dividingBy: 2 * .pi)
+                accumulated = 0
+            }
         }
         .onChange(of: speed) { old, _ in
             guard let started else { return }
@@ -162,7 +168,7 @@ struct ArtworkAtmosphereLab: View {
             // fixture path for production image resolution.
             let selected = fixture
             let loaded = selected.image()
-            let result = loaded?.cgImage.map { ArtworkAtmosphereExtractor.palette(from: $0) }
+            let result = loaded.flatMap(\.cgImage).map { ArtworkAtmosphereExtractor.palette(from: $0) }
             guard !Task.isCancelled, fixture == selected else { return }
             image = loaded
             palette = result ?? .init(colors: [])
