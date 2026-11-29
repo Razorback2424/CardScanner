@@ -638,4 +638,325 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
         let container = try? CardGameRuntimeContainer(runtimes: [])
         await container?.refreshCatalogsOnForeground()
     }
+
+    @MainActor
+    func testPriceAdapterHonorsCatalogProviderAcrossOrdinaryAndStoredRefreshesAfterV2Update() async throws {
+        struct RecordingPriceSource: YuGiOhMarketPriceSource {
+            final class Box: @unchecked Sendable {
+                var calls: [(stored: Bool, generation: String, printingID: UUID)] = []
+            }
+            let box = Box()
+            let capturedAt: Date
+
+            func quote(printing: YuGiOhCatalog.Printing, edition: YuGiOhEdition, generation: String,
+                       minimumFetchedAt: Date?, allowsHistoricalFallback: Bool) async throws -> PriceLookup {
+                box.calls.append((false, generation, printing.id))
+                return .price(NormalizedPrice(
+                    unitMarketPriceUSD: 12.34,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:\(printing.productID ?? 1):1st Edition",
+                    sourceUpdatedAt: capturedAt,
+                    fetchedAt: capturedAt,
+                    catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(printing, edition)
+                ))
+            }
+
+            func quoteForStoredPrinting(printing: YuGiOhCatalog.Printing, edition: YuGiOhEdition, generation: String,
+                                        minimumFetchedAt: Date?) async throws -> PriceLookup {
+                box.calls.append((true, generation, printing.id))
+                return .price(NormalizedPrice(
+                    unitMarketPriceUSD: 12.34,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:\(printing.productID ?? 1):1st Edition",
+                    sourceUpdatedAt: capturedAt,
+                    fetchedAt: capturedAt,
+                    catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(printing, edition)
+                ))
+            }
+        }
+
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        var v2Obj = v1Obj
+        v2Obj["capturedAt"] = "2026-10-22T21:00:00Z"
+        v2Obj["generation"] = "yugioh-en-price-v2"
+        var sets = try XCTUnwrap(v2Obj["sets"] as? [[String: Any]])
+        var extraSet = sets[0]
+        extraSet["g"] = 901234
+        extraSet["n"] = "Price Route V2 Expansion"
+        extraSet["a"] = "PRV2"
+        sets.append(extraSet)
+        v2Obj["sets"] = sets
+
+        let addedPrintingUUID = UUID()
+        var printings = try XCTUnwrap(v2Obj["printings"] as? [[String: Any]])
+        var addedRow = printings[0]
+        addedRow["id"] = addedPrintingUUID.uuidString.lowercased()
+        addedRow["c"] = "PRV2-EN001"
+        addedRow["g"] = 901234
+        addedRow["p"] = 9012341
+        printings.append(addedRow)
+        v2Obj["printings"] = printings
+        let v2SourceBytes = try JSONSerialization.data(withJSONObject: v2Obj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let v2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            v2SourceBytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+        let server = ShardedV2MockServer()
+        await server.publish(v2Sharded.hosted, etag: "\"price-v2\"")
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let coordinator = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("price-route-ch"),
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            configuration: cfg,
+            shardStore: CatalogShardStore(
+                rootURL: root.appendingPathComponent("price-route-shards"),
+                safetyMarginBytes: 1_024,
+                freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+            )
+        )
+
+        do {
+            let dbURL = root.appendingPathComponent("price-route.sqlite")
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let runtime = YuGiOhGameRuntime(
+                catalog: v1Catalog,
+                activationSourceOverride: coordinator,
+                catalogProvider: { await coordinator.catalog() }
+            ).runtime
+            _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+
+            let activated = await coordinator.refresh(force: true)
+            XCTAssertEqual(activated, .activated(revision: 1, previousRevision: nil))
+
+            let activeCatalog = await coordinator.catalog()
+            XCTAssertNil(v1Catalog.printingByID[addedPrintingUUID])
+            XCTAssertNotNil(activeCatalog.printingByID[addedPrintingUUID])
+
+            let resolvedV2Card = try YuGiOhCatalogAdapter(catalog: activeCatalog)
+                .resolution(forPrintingID: addedPrintingUUID).card
+
+            let source = RecordingPriceSource(capturedAt: activeCatalog.capturedAt)
+            let adapter = YuGiOhPriceAdapter(
+                catalog: v1Catalog,
+                source: source,
+                catalogProvider: { await coordinator.catalog() }
+            )
+
+            // Ordinary price refresh must consult active v2 catalog via catalogProvider.
+            let ordinaryLookup = try await adapter.refresh(GamePriceRequest(
+                identity: .legacy(resolvedV2Card),
+                variant: .yugiohFirstEdition,
+                pokemonPrintRun: nil,
+                catalogRefreshOverride: nil
+            ))
+            guard case let .price(ordinaryPrice) = ordinaryLookup else {
+                return XCTFail("Expected price from ordinary refresh, got \(ordinaryLookup)")
+            }
+            XCTAssertEqual(ordinaryPrice.unitMarketPriceUSD, 12.34)
+
+            // Stored-printing price refresh must also consult active v2 catalog via catalogProvider.
+            let storedLookup = try await adapter.refreshStoredPrinting(
+                addedPrintingUUID.uuidString.lowercased(),
+                variant: .yugiohFirstEdition
+            )
+            guard case let .price(storedPrice) = storedLookup else {
+                return XCTFail("Expected price from stored refresh, got \(storedLookup)")
+            }
+            XCTAssertEqual(storedPrice.unitMarketPriceUSD, 12.34)
+
+            XCTAssertEqual(source.box.calls.count, 2)
+            XCTAssertEqual(source.box.calls[0].stored, false)
+            XCTAssertEqual(source.box.calls[0].generation, "yugioh-en-price-v2")
+            XCTAssertEqual(source.box.calls[0].printingID, addedPrintingUUID)
+            XCTAssertEqual(source.box.calls[1].stored, true)
+            XCTAssertEqual(source.box.calls[1].generation, "yugioh-en-price-v2")
+            XCTAssertEqual(source.box.calls[1].printingID, addedPrintingUUID)
+        }
+    }
+
+    @MainActor
+    func testRemoteAuthorityActivationAndRestartReconciliationRequireBoundCollectionAuthority() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        var v2Obj = v1Obj
+        v2Obj["capturedAt"] = "2026-10-22T21:00:00Z"
+        v2Obj["generation"] = "yugioh-en-auth-boundary"
+        let v2SourceBytes = try JSONSerialization.data(withJSONObject: v2Obj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let v2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            v2SourceBytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+        let server = ShardedV2MockServer()
+        await server.publish(v2Sharded.hosted, etag: "\"auth-v2\"")
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let channelRoot = root.appendingPathComponent("auth-boundary-ch")
+        let shardsRoot = root.appendingPathComponent("auth-boundary-shards")
+
+        func makeCoordinator() -> YuGiOhCatalogV2Coordinator {
+            YuGiOhCatalogV2Coordinator(
+                rootURL: channelRoot,
+                endpoint: ShardedV2TestFixture.endpoint,
+                keys: ["yugioh-production-k1": pub],
+                requireProductionKey: false,
+                rolloutMode: .remoteAuthority,
+                bundledFallback: v1Catalog,
+                legacyV1AnchorSHA256: v1AnchorSHA,
+                cooldown: 0,
+                configuration: cfg,
+                shardStore: CatalogShardStore(
+                    rootURL: shardsRoot,
+                    safetyMarginBytes: 1_024,
+                    freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+                )
+            )
+        }
+
+        // 1. Unbound coordinator MUST NOT acknowledge activation; active catalog & snapshot stay on bundled fallback.
+        let unboundFirst = makeCoordinator()
+        let firstResult = await unboundFirst.refresh(force: true)
+        XCTAssertEqual(firstResult, .pendingActivation(revision: 1))
+        let pendingAfterUnbound = await unboundFirst.hasPendingActivation()
+        XCTAssertTrue(pendingAfterUnbound)
+        let ackAfterUnbound = await unboundFirst.channel.persistedActivationAck()
+        XCTAssertNil(ackAfterUnbound)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: channelRoot.appendingPathComponent("pointer-etag.json").path))
+        let unboundCatalog = await unboundFirst.catalog()
+        XCTAssertEqual(unboundCatalog.generation, v1Catalog.generation)
+
+        // 2. Restarted unbound coordinator keeps bundled fallback on startup AND refuses offline reconcile while unbound.
+        let unboundRestarted = makeCoordinator()
+        let restartedCatalog = await unboundRestarted.catalog()
+        XCTAssertEqual(restartedCatalog.generation, v1Catalog.generation)
+        let restartedSnapshot = await unboundRestarted.currentSnapshot()
+        XCTAssertEqual(restartedSnapshot?.revision, 0)
+        let unboundReconcile = await unboundRestarted.reconcilePendingActivation()
+        XCTAssertEqual(unboundReconcile, .pendingActivation(revision: 1))
+
+        // 3. Binding real SwiftData container with failing save preserves pending boundary; clearing fault activates & acks.
+        enum SaveFault: Error { case injected }
+        do {
+            let dbURL = root.appendingPathComponent("auth-boundary.sqlite")
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+
+            let runtime = YuGiOhGameRuntime(
+                catalog: v1Catalog,
+                activationSourceOverride: unboundRestarted,
+                catalogProvider: { await unboundRestarted.catalog() }
+            ).runtime
+            let boundContainer = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+            let authSource = try XCTUnwrap(boundContainer.runtime(for: .yuGiOh)?.activationSource as? CollectionAuthorizedActivationSource)
+
+            // Seed a managed price record after initial bind so rev 1 withdrawal triggers SwiftData context.save().
+            let priceStore = PriceStore(context: container.mainContext)
+            XCTAssertTrue(priceStore.store(
+                .price(NormalizedPrice(
+                    unitMarketPriceUSD: 5,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:1:1st Edition",
+                    sourceUpdatedAt: v1Catalog.capturedAt,
+                    fetchedAt: v1Catalog.capturedAt,
+                    catalogIdentity: nil
+                )),
+                game: .yuGiOh,
+                printingID: "legacy-removed",
+                variantID: YuGiOhEdition.first.rawValue,
+                at: v1Catalog.capturedAt
+            ))
+            XCTAssertTrue(priceStore.save())
+
+            authSource.setBeforeSaveForTesting { _ in throw SaveFault.injected }
+            let failedBoundReconcile = await unboundRestarted.reconcilePendingActivation()
+            XCTAssertEqual(failedBoundReconcile, .pendingActivation(revision: 1))
+            let catalogAfterSaveFailure = await unboundRestarted.catalog()
+            XCTAssertEqual(catalogAfterSaveFailure.generation, v1Catalog.generation)
+            let ackAfterSaveFailure = await unboundRestarted.channel.persistedActivationAck()
+            XCTAssertNil(ackAfterSaveFailure)
+
+            authSource.setBeforeSaveForTesting(nil)
+            let succeededReconcile = await unboundRestarted.reconcilePendingActivation()
+            XCTAssertEqual(succeededReconcile, .activated(revision: 1, previousRevision: nil))
+            let ackAfterSuccess = await unboundRestarted.channel.persistedActivationAck()
+            XCTAssertEqual(ackAfterSuccess?.revision, 1)
+            let activeAfterSuccess = await unboundRestarted.catalog()
+            XCTAssertEqual(activeAfterSuccess.generation, "yugioh-en-auth-boundary")
+        }
+
+        // 4. Restart after acknowledgement keeps unbound coordinator at bundled until CardGameRuntimeContainer binds authority.
+        let postAckRestarted = makeCoordinator()
+        let beforeBindCatalog = await postAckRestarted.catalog()
+        XCTAssertEqual(beforeBindCatalog.generation, v1Catalog.generation)
+        do {
+            let dbURL = root.appendingPathComponent("auth-boundary-reopened.sqlite")
+            let reopenedContainer = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let runtime = YuGiOhGameRuntime(
+                catalog: v1Catalog,
+                activationSourceOverride: postAckRestarted,
+                catalogProvider: { await postAckRestarted.catalog() }
+            ).runtime
+            _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: reopenedContainer)
+
+            let boundPostRestartCatalog = await postAckRestarted.catalog()
+            XCTAssertEqual(boundPostRestartCatalog.generation, "yugioh-en-auth-boundary")
+            let boundSnapshot = await postAckRestarted.currentSnapshot()
+            XCTAssertEqual(boundSnapshot?.revision, 1)
+        }
+    }
 }

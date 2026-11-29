@@ -162,6 +162,10 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
 
     private func loadInitialActiveReleaseIfNeeded() async {
         guard !didSyncInitialActiveRelease else { return }
+        if channel.rolloutMode == .remoteAuthority {
+            guard authorizationSource != nil else { return }
+            guard !(await channel.hasPendingActivation()) else { return }
+        }
         didSyncInitialActiveRelease = true
         guard let release = await channel.activeRelease() else { return }
         do {
@@ -204,10 +208,9 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         )
         _ = snapshot.priceAuthority?.identityByPriceKey
 
-        if let authorizationSource {
-            let installed = await authorizationSource.installSnapshot(snapshot)
-            guard installed else { return false }
-        }
+        guard let authorizationSource else { return false }
+        let installed = await authorizationSource.installSnapshot(snapshot)
+        guard installed else { return false }
 
         didSyncInitialActiveRelease = true
         activeCatalog = catalog

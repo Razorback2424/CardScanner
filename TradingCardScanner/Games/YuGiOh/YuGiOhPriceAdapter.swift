@@ -142,6 +142,10 @@ struct YuGiOhPriceAdapter: GamePriceAdapter {
             let current = await coordinator.catalog()
             return try await YuGiOhPriceAdapter(catalog: current, source: source).refresh(request, storedPrinting: storedPrinting)
         }
+        if let catalogProvider {
+            let current = await catalogProvider()
+            return try await YuGiOhPriceAdapter(catalog: current, source: source).refresh(request, storedPrinting: storedPrinting)
+        }
         guard request.identity.game == game, request.pokemonPrintRun == nil else { throw PriceQuoteError.identityMismatch }
         let card = try exactCard(request.identity.printingID)
         guard request.identity.matches(.legacy(card)), let variant = request.variant,
