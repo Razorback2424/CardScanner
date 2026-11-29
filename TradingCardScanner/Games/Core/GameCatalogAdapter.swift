@@ -314,10 +314,14 @@ protocol GameCatalogActivationSource: Sendable {
     func currentSnapshot() async -> GameCatalogSnapshot?
     func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot>
     func refreshAtLaunch() async
+    func refreshOnForeground() async
+    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async
 }
 
 extension GameCatalogActivationSource {
     func refreshAtLaunch() async {}
+    func refreshOnForeground() async {}
+    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {}
 }
 
 struct GameCatalogAdapterRegistry: Sendable {

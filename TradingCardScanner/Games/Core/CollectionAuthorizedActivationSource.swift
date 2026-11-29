@@ -244,4 +244,5 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
     }
 
     func refreshAtLaunch() async { await source.refreshAtLaunch() }
+    func refreshOnForeground() async { await source.refreshOnForeground() }
 }
