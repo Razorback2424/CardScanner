@@ -247,6 +247,7 @@ jobs:
             -only-testing:TradingCardScannerTests/CatalogShardStoreTests \
             -only-testing:TradingCardScannerTests/CatalogReleaseChannelTests \
             -only-testing:TradingCardScannerTests/YuGiOhShardedRuntimeParityTests \
+            -only-testing:TradingCardScannerTests/Stage3YuGiOhDeliveryDrillTests \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee "$RUNNER_TEMP/catalog-native-tests.log"
       - name: Require executed centering cases and retain failed attempts

@@ -380,6 +380,7 @@
 		F37A00000000000000000002 /* CatalogReleaseChannelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37B00000000000000000002 /* CatalogReleaseChannelTests.swift */; };
 		F38A00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38B00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift */; };
 		F38A00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */; };
+		F39A00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */; };
 /* End PBXBuildFile section */
         F22A00000000000000000001 = {isa = PBXBuildFile; fileRef = F22B00000000000000000001; };
         F21A00000000000000000001 = {isa = PBXBuildFile; fileRef = F21B00000000000000000001; };
@@ -798,6 +799,7 @@
 		F37B00000000000000000002 /* CatalogReleaseChannelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogReleaseChannelTests.swift; sourceTree = "<group>"; };
 		F38B00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOhShardedRuntimeParityTests.swift; sourceTree = "<group>"; };
+		F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage3YuGiOhDeliveryDrillTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
         F22B00000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceCatalogBootstrap.swift; sourceTree = "<group>"; };
         F22B00000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/OnePieceCatalogProduction.xcconfig; sourceTree = "<group>"; };
@@ -1228,6 +1230,7 @@
 				F36B00000000000000000004 /* CatalogChannelV2Tests.swift */,
 				F37B00000000000000000002 /* CatalogReleaseChannelTests.swift */,
 				F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */,
+				F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */,
 				F17B00000000000000000006,
 				F40B00000000000000000009,
 				F30B00000000000000000004,
@@ -1785,6 +1788,7 @@
 				F36A00000000000000000004 /* CatalogChannelV2Tests.swift in Sources */,
 				F37A00000000000000000002 /* CatalogReleaseChannelTests.swift in Sources */,
 				F38A00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift in Sources */,
+				F39A00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift in Sources */,
 				F17A00000000000000000006,
 				F40A00000000000000000009,
 				F30A00000000000000000004,
