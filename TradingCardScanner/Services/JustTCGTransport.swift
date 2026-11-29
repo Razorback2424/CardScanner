@@ -39,6 +39,11 @@ final class JustTCGServerClock: @unchecked Sendable {
 
     private let lock = NSLock()
     private var offsetFromDevice: TimeInterval?
+    private let now: @Sendable () -> Date
+
+    init(now: @escaping @Sendable () -> Date = { .now }) {
+        self.now = now
+    }
 
     var serverClockOffset: TimeInterval? {
         lock.lock()
@@ -46,7 +51,8 @@ final class JustTCGServerClock: @unchecked Sendable {
         return offsetFromDevice
     }
 
-    func observe(serverDateHeader: String?, deviceNow: Date = .now) {
+    func observe(serverDateHeader: String?, deviceNow: Date? = nil) {
+        let deviceNow = deviceNow ?? now()
         guard let serverDate = HTTPDateParser.rfc1123Date(from: serverDateHeader) else {
             return
         }
@@ -279,7 +285,7 @@ actor JustTCGTransport {
     private let configuration: Configuration
     private let session: URLSession
     private let ledger: JustTCGRequestLedger
-    private let pacer: JustTCGPacer
+    private let waitForPacing: @Sendable (JustTCGRequestLane, TimeInterval) async throws -> Void
     private let apiKeyOverride: String?
     private let serverClock: JustTCGServerClock
 
@@ -289,12 +295,17 @@ actor JustTCGTransport {
         ledger: JustTCGRequestLedger = JustTCGRequestLedger(),
         pacer: JustTCGPacer = .shared,
         apiKeyOverride: String? = nil,
-        serverClock: JustTCGServerClock = .shared
+        serverClock: JustTCGServerClock = .shared,
+        pacingWait: (@Sendable (JustTCGRequestLane, TimeInterval) async throws -> Void)? = nil
     ) {
         self.configuration = configuration
         self.session = session
         self.ledger = ledger
-        self.pacer = pacer
+        // The default still uses the shared production pacer. A controlled
+        // wait lets contract tests exercise the final reservation without a timer race.
+        self.waitForPacing = pacingWait ?? { lane, interval in
+            try await pacer.wait(lane: lane, minimumInterval: interval)
+        }
         self.apiKeyOverride = apiKeyOverride
         self.serverClock = serverClock
     }
@@ -485,10 +496,7 @@ actor JustTCGTransport {
     }
 
     private func pace(lane: JustTCGRequestLane) async throws {
-        try await pacer.wait(
-            lane: lane,
-            minimumInterval: configuration.minimumRequestInterval
-        )
+        try await waitForPacing(lane, configuration.minimumRequestInterval)
     }
 
     /// Just the quota block, for reading it out of any response regardless of
