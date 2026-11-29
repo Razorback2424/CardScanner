@@ -91,7 +91,7 @@ actor OnePieceCatalogCoordinator {
                 }
                 let result = await activateEnvelope(envelope, now: now)
                 if case let .rejected(error) = result { throw error }
-                if await store.activeRelease?.envelope == envelope {
+                if await store.activeIdentity == OnePieceCatalogEnvelopeIdentity(envelope) {
                     await client.rememberVerifiedEnvelope(envelope)
                 }
                 return .activation(result)

@@ -2,12 +2,36 @@ import CryptoKit
 import Foundation
 import OnePieceCatalogCore
 
+/// Compact identity of a verified signed envelope. Retained in place of the
+/// envelope: its base64 payload text is tens of megabytes per generation.
+/// Equal identity means equal key ID, signature and payload text (SHA-256 over
+/// the exact payload UTF-8), so it preserves envelope equality for revision
+/// collision checks, already-current detection and conditional HTTP state.
+struct OnePieceCatalogEnvelopeIdentity: Codable, Equatable, Sendable {
+    let keyID: String
+    let signature: String
+    let payloadSHA256: String
+
+    init(_ envelope: OnePieceCatalogReleaseEnvelope) {
+        keyID = envelope.keyID
+        signature = envelope.signature
+        // Hash the payload's contiguous UTF-8 in place; copying tens of
+        // megabytes into Data first would add launch time and peak memory.
+        var payload = envelope.payload
+        payloadSHA256 = payload.withUTF8 { SHA256.hash(data: UnsafeRawBufferPointer($0)) }
+            .map { String(format: "%02x", $0) }.joined()
+    }
+}
+
 actor OnePieceCatalogReleaseStore {
     enum Slot: String, CaseIterable {
         case current = "one-piece-catalog-release-current.json"
         case previous = "one-piece-catalog-release-previous.json"
     }
-    typealias Core = SignedCatalogReleaseStore<OnePieceCatalogReleaseEnvelope, OnePieceVerifiedCatalogRelease, OnePieceCatalogRegistry>
+    typealias Core = SignedCatalogReleaseStore<OnePieceCatalogEnvelopeIdentity, OnePieceVerifiedCatalogRelease, OnePieceCatalogRegistry>
+    /// Identity metadata cannot be re-encoded; activation always supplies the
+    /// exact signed bytes of the full envelope instead.
+    enum StoreError: Error { case signedBytesRequired }
     typealias StoredRelease = Core.StoredRelease
     typealias ActivationResult = SignedCatalogActivationResult
     private let core: Core
@@ -27,10 +51,8 @@ actor OnePieceCatalogReleaseStore {
         core = Core(root: root, currentName: Slot.current.rawValue, previousName: Slot.previous.rawValue,
             revisionPolicy: .activeRelease, strictRevisionContent: true, rejectLowerRevision: true,
             validateRecovery: true, fallback: fallback,
-            revision: { $0.release.revision }, encode: { envelope in
-                let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-                return try encoder.encode(envelope)
-            }, validateTransition: { previous, next in
+            revision: { $0.release.revision }, encode: { _ in throw StoreError.signedBytesRequired },
+            validateTransition: { previous, next in
                 if let previous {
                     try OnePieceCatalogCandidateValidator.validate(next.release.release, previous: previous.release.release)
                 }
@@ -61,23 +83,27 @@ actor OnePieceCatalogReleaseStore {
         })
     }
 
+    var activeIdentity: OnePieceCatalogEnvelopeIdentity? { get async { await core.activeRelease?.envelope } }
+
     func activate(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async throws -> ActivationResult {
         await load(now: now)
+        let identity = OnePieceCatalogEnvelopeIdentity(envelope)
         if let current = await core.activeRelease, now >= current.release.verifiedAt,
-           current.envelope == envelope { return .alreadyCurrent }
-        let next = try Self.stored(envelope: envelope, keys: keys, now: now)
-        return try await core.activate(next)
+           current.envelope == identity { return .alreadyCurrent }
+        let next = try Self.stored(envelope: envelope, identity: identity, keys: keys, now: now)
+        return try await core.activate(next, encodedEnvelope: { try Self.encode(envelope) })
     }
 
     func diskUsageBytes() async -> Int { await core.diskUsageBytes() }
 
     func validateEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async throws -> Int {
         await load(now: now)
+        let identity = OnePieceCatalogEnvelopeIdentity(envelope)
         if let previous = await core.activeRelease, now >= previous.release.verifiedAt,
-           previous.envelope == envelope {
+           previous.envelope == identity {
             return previous.release.release.revision
         }
-        let next = try Self.stored(envelope: envelope, keys: keys, now: now)
+        let next = try Self.stored(envelope: envelope, identity: identity, keys: keys, now: now)
         if let previous = await core.activeRelease {
             guard next.release.release.revision >= previous.release.release.revision else {
                 throw SignedCatalogStoreError.revisionRollback
@@ -91,7 +117,13 @@ actor OnePieceCatalogReleaseStore {
         return next.release.release.revision
     }
 
+    private static func encode(_ envelope: OnePieceCatalogReleaseEnvelope) throws -> Data {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(envelope)
+    }
+
     private static func stored(envelope: OnePieceCatalogReleaseEnvelope,
+                               identity: OnePieceCatalogEnvelopeIdentity? = nil,
                                keys: [String: Curve25519.Signing.PublicKey], now: Date) throws -> StoredRelease {
         let verified = try OnePieceCatalogSignature.verify(envelope, trustedKeys: keys, now: now)
         // Local installs keep the same exact Bandai artwork as the owner catalog
@@ -101,6 +133,6 @@ actor OnePieceCatalogReleaseStore {
 #else
         let registry = OnePieceCatalogRegistry(verifiedRelease: verified)
 #endif
-        return .init(envelope: envelope, release: verified, registry: registry)
+        return .init(envelope: identity ?? .init(envelope), release: verified, registry: registry)
     }
 }

@@ -106,8 +106,13 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         }
     }
 
+    /// - Parameter encodedEnvelope: exact signed bytes for `next`, produced only
+    ///   after revision and transition checks pass. Domains whose retained
+    ///   `Envelope` is compact verified identity metadata supply the full
+    ///   signed wire bytes here instead of keeping the envelope in memory.
     func activate(
         _ next: StoredRelease,
+        encodedEnvelope: (@Sendable () throws -> Data)? = nil,
         canRetainCurrent: @Sendable (Release) -> Bool = { _ in true }
     ) throws -> SignedCatalogActivationResult {
         let comparison = revisionPolicy == .currentSlot ? current : activeRelease
@@ -124,7 +129,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         // Runs inside this actor's non-suspending transaction. A concurrent
         // activation cannot validate corrections against a stale predecessor.
         try validateTransition(activeRelease, next)
-        let nextBytes = try encode(next.envelope)
+        let nextBytes = try encodedEnvelope?() ?? encode(next.envelope)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         if let current, let currentBytes, canRetainCurrent(current.release) {
             // Copy known verified bytes; disk corruption or external cache
