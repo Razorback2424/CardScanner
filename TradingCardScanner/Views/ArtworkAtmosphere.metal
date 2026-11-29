@@ -63,10 +63,10 @@ THE SOFTWARE.
     // Per-axis displacement <= warp * size / 2. Clamp to layer bounds.
     float2 source = clamp(position + (r - 0.5) * clamp(warp, 0.0, 0.5) * size,
                           float2(0.0), max(size - float2(1.0), float2(0.0)));
-    half4 sample = layer.sample(source);
+    half4 sampledColor = layer.sample(source);
     // Keep the sample opaque on black, with darkened highlights and a
     // shared fade/vignette; input is already a small blurred derivative.
-    half3 rgb = sample.rgb;
+    half3 rgb = sampledColor.rgb;
     half peak = max(rgb.r, max(rgb.g, rgb.b));
     rgb *= min(1.0h, 0.48h / max(peak, 0.001h));
     float fade = 1.0 - smoothstep(0.30, 0.92, uv.y);

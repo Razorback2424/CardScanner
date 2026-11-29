@@ -23,16 +23,23 @@ struct ArtworkAtmosphereLab: View {
     enum Fixture: String, CaseIterable, Identifiable {
         case warm, cool, forest, neutral, local
         var id: String { rawValue }
-        var colors: [UIColor] {
+        // Fixed sRGB fixtures, not dynamic system colors that vary by trait.
+        @MainActor var colors: [UIColor] {
             switch self {
-            case .warm: [.systemRed, .systemOrange, .systemPurple]
-            case .cool: [.systemBlue, .systemTeal, .systemIndigo]
-            case .forest: [.systemGreen, .systemYellow, .systemTeal]
+            case .warm: [UIColor(red: 0.90, green: 0.17, blue: 0.12, alpha: 1),
+                         UIColor(red: 0.96, green: 0.60, blue: 0.14, alpha: 1),
+                         UIColor(red: 0.50, green: 0.12, blue: 0.68, alpha: 1)]
+            case .cool: [UIColor(red: 0.10, green: 0.38, blue: 0.85, alpha: 1),
+                         UIColor(red: 0.10, green: 0.75, blue: 0.79, alpha: 1),
+                         UIColor(red: 0.29, green: 0.19, blue: 0.64, alpha: 1)]
+            case .forest: [UIColor(red: 0.12, green: 0.58, blue: 0.24, alpha: 1),
+                           UIColor(red: 0.82, green: 0.72, blue: 0.14, alpha: 1),
+                           UIColor(red: 0.06, green: 0.60, blue: 0.62, alpha: 1)]
             case .neutral, .local: [.darkGray, .gray, .lightGray]
             }
         }
 
-        func image() -> UIImage? {
+        @MainActor func image() -> UIImage? {
             if self == .local {
                 guard let path = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path") else { return nil }
                 return ArtworkAtmosphereLab.loadLocalImage(at: URL(fileURLWithPath: path))
@@ -205,6 +212,7 @@ struct ArtworkAtmosphereLab: View {
             let now = ArtworkAtmosphereClock.now
             clock.configure(active: active, speed: speed, at: now)
             fixedPhase = clock.phase
+            PerformanceSignpost.emitEvent("Atmosphere.motion", active ? "active" : "paused")
         }
         .onChange(of: speed) { _, value in
             clock.configure(active: animated, speed: value, at: ArtworkAtmosphereClock.now)
@@ -233,6 +241,7 @@ struct ArtworkAtmosphereLab: View {
             guard !prepared.contains(selected) else { markerRevision += 1; return }
             failed.remove(selected)
             let begin = ArtworkAtmosphereClock.now
+            PerformanceSignpost.emitEvent("Atmosphere.prepare", selected.rawValue)
             do {
                 switch selected {
                 case .metal:
@@ -249,10 +258,12 @@ struct ArtworkAtmosphereLab: View {
                 }
                 guard !Task.isCancelled, renderer == selected else { return }
                 prepared.insert(selected)
+                PerformanceSignpost.emitEvent("Atmosphere.prepared", selected.rawValue)
                 prepareMilliseconds = (ArtworkAtmosphereClock.now - begin) * 1000
             } catch {
                 guard !Task.isCancelled, renderer == selected else { return }
                 failed.insert(selected)
+                PerformanceSignpost.emitEvent("Atmosphere.prepareFailed", selected.rawValue)
                 prepareMilliseconds = (ArtworkAtmosphereClock.now - begin) * 1000
             }
             markerRevision += 1
@@ -391,7 +402,7 @@ struct ArtworkAtmosphereLab: View {
               let provider = CGDataProvider(data: Data(bytes) as CFData),
               let cgImage = CGImage(width: side, height: side, bitsPerComponent: 8,
                 bitsPerPixel: 32, bytesPerRow: side * 4, space: space,
-                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue | CGBitmapInfo.byteOrder32Big.rawValue),
+                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue),
                 provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent) else { return nil }
         return UIImage(cgImage: cgImage)
     }

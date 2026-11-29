@@ -10,7 +10,8 @@ struct ArtworkAtmosphereProfilingApp: App {
         WindowGroup { ArtworkAtmosphereLab() }
     }
 }
-#else
+#endif
+#if !ARTWORK_ATMOSPHERE_LAB
 @main
 #endif
 struct TradingCardScannerApp: App {
