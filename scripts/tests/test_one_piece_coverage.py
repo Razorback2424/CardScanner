@@ -25,8 +25,21 @@ class OnePieceCoverageTests(unittest.TestCase):
                                                     "artworkAlias": "EB05-001_p1", "productLabels": ["EB-05"]}])
         with self.assertRaisesRegex(ValueError, "different series"):
             parse_cardlist(raw, "2")
-        with self.assertRaisesRegex(ValueError, "Incomplete"):
-            parse_cardlist(raw.replace(b"1 result", b"2 results"), "1")
+        for count in (b"1 Result", b"1 RESULT"):
+            with self.subTest(count=count):
+                self.assertEqual(parse_cardlist(raw.replace(b"1 result", count), "1"),
+                                 parse_cardlist(raw, "1"))
+        second = raw[raw.index(b'<dl class="modalCol"'):].replace(
+            b"EB05-001_p1", b"EB05-001_p2")
+        for count in (b"2 results", b"2 Results", b"2 RESULTS"):
+            with self.subTest(count=count):
+                self.assertEqual([row["artworkAlias"] for row in
+                                  parse_cardlist(raw.replace(b"1 result", count) + second, "1")],
+                                 ["EB05-001_p1", "EB05-001_p2"])
+        for count in (b"2 results", b"2 Results", b"0 Results", b"unknown Results"):
+            with self.subTest(count=count):
+                with self.assertRaisesRegex(ValueError, r"Incomplete Bandai card list: 1 .*parsed 1 card rows"):
+                    parse_cardlist(raw.replace(b"1 result", count), "1")
 
     def test_canonical_match_never_covers_a_different_artwork_or_product(self):
         number = "OP09-020"
