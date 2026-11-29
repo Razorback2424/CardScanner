@@ -206,6 +206,63 @@ Mean final current footprint 639.95 → 581.8 MB (−58.15 MB, 9.1%); mean lifet
 
 Local evidence: `/Volumes/T7/ScanStash-Stage3.6-Memory-20261129/` (EVIDENCE-full-benchmark.md, Stage36Bench-corrected.swift, profile/a-r1, a-r2, d-r1, d-r2, a-r1-harness-attempt1, a-inst, d-inst, d-msl/attribution-by-game.txt). Original harness backed up; old test binary overwritten by rebuild, source and result bundles retained. No physical-device measurements.
 
+#### November 29 One Piece envelope identity, image URLs and measurement modes
+
+Local-agent evidence from the iPhone 17 / iOS 27.0 simulator (`ReleaseLocal`, `TradingCardScanner-ProfileLocal`). The workload is the corrected full-session harness: fresh install, three cold launches, then the workload on the third launch. Raw evidence is in `/Volumes/T7/ScanStash-Stage3.6-Memory-20261129/`. Nothing has been measured on a physical device.
+
+| Build | Branch and commit | Change |
+| --- | --- | --- |
+| D | `stage3/benchmark-baseline-d` `dc11a6ef` (same tree `e2916a88` as the local benchmark commit `ca12238e`) | #95 `eab863cd` + #96 `0fc09fcc` + #97 `e6ecdce3`. Benchmark base only, not for merge. |
+| E | [#98](https://github.com/Razorback2424/CardScanner/pull/98) `aa579388` | The One Piece store keeps a compact verified envelope identity instead of the bundled and current envelopes |
+| F | [#99](https://github.com/Razorback2424/CardScanner/pull/99) `952bf5ff` | The identity reuses the verified payload fingerprint; unverified candidates are compared exactly with `matches(_:)` |
+| G | [#103](https://github.com/Razorback2424/CardScanner/pull/103) `304daad4` | Yu-Gi-Oh! printings keep one image string and derive both URLs on access |
+
+**Investigation of D.** Two One Piece generations are decoded and retained at every checkpoint from launch to final Portfolio:
+
+- **Bundled revision 4** (payload fingerprint `fc34f321…`; 16,294 observations, 4,383 printings). Held by the store fallback, `bundledRegistry`, and the static runtime adapters.
+- **Current revision 7** (fingerprint `6e14b923…`; 22,181 observations, 6,993 printings). Held by the current slot, `currentBytes`, and the coordinator's registry and cached snapshot.
+
+The benchmark install had no previous slot.
+
+Envelope allocations:
+- **Bundled envelope text (31.75 MiB) and current envelope text (47.58 MiB):** used only for equality checks and the conditional-request key, so they can be released.
+- **Verified current bytes (47.58 MiB):** must stay while backup rotation has to write verified bytes from memory after the on-disk file is corrupted.
+
+Retained URLs:
+
+| Origin | URLs | Unique |
+| --- | ---: | ---: |
+| Yu-Gi-Oh! (two per printing) | 93,736 | 93,736 |
+| Pokémon search summaries | ≈ 42,300 | not counted |
+| One Piece observations | 38,475 | 5,739 |
+| Lorcana | ≈ 18,000 | not counted |
+
+The launch peak is One Piece signature verification of both generations. Its temporary base64 and decoded payload buffers are 24–60 MiB each. The step back from card detail adds only about 2 MB of live heap; the rest of its footprint increase is freed malloc pages.
+
+**Launch timing.** Time Profiler cold launches found that E's only added work is about 84 ms of background hashing, with no main-thread One Piece work. F removes that hashing. In the clean D/E/F batch, the medians to Portfolio were 6.58 s (D), 6.65 s (E) and 5.86 s (F). That batch's 1-minute load average ranged from 2 to 16 before sessions. An earlier batch that overlapped a heavy host render job is excluded from timing. No cold-launch regression is established.
+
+**Measurement modes.** Simulator footprint depends on host memory state. In the clean batch, sessions before about 16:08 stayed in a low mode; later sessions settled about 95 MB higher from card detail onward. The retained heap was identical in both modes, 467.4 MB at final Portfolio for E and F. Compare builds only within the same mode. Treat the retained heap from `heap -s` as the stable comparison.
+
+| Lifetime peak (MB) | D | E | F | G |
+| --- | ---: | ---: | ---: | ---: |
+| Low mode (D c1, E c1, F c1–c2) | 495.7 | 427.5 | 423.4–424.2 | not observed |
+| High mode (D c2–c3, E c2–c3, F c3, F g1–g2, G g1–g2) | 596.5–598.5 | 509.8–517.6 | 517.0–521.0 | 488.1–488.6 |
+| Retained heap at final Portfolio | 546.7 (D r1) | 467.4 | 467.4–467.5 | 435.8 |
+
+E and F lower the lifetime peak by 68–84 MB against D. G lowers it by a further 30.6 MB against F, matching its 31.6 MB smaller retained heap. Storage is unchanged: Application Support 56,504,5xx bytes and Caches 7.4–7.7 MB for every build. Each candidate passed its focused suites:
+
+- **F:** the core package (54 tests), plus 190 app tests across One Piece, the signed stores and updater, Lorcana, Magic, the release channel, the Yu-Gi-Oh! drills and Pokémon slice B. One test is skipped: the live price check.
+- **G:** 26 parity, drill and activation tests, plus 119 Yu-Gi-Oh! integration tests with one live test skipped.
+
+**Gate status.** The populated `< 400 MB` lifetime-peak gate is **not met**. The best observed peaks are F at 423.4 MB in the low mode and G at 488.1 MB in the high mode, all on the simulator. Physical-device measurements, first offline launch timing and peak update storage remain open.
+
+Remaining retained memory, largest first:
+- The bundled One Piece generation, which needs generation-following static adapters (an architectural change)
+- The Yu-Gi-Oh! catalog and indexes
+- Lorcana
+- Pokémon search rows
+- Duplicate One Piece observation URLs, about 9 MB
+
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.

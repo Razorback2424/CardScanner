@@ -1,3 +1,13 @@
+# 2026-11-29 — Stage 3.6 One Piece envelope identity and Yu-Gi-Oh! image URL candidates
+
+Three draft candidates were measured on the simulator against benchmark baseline D:
+
+- [#98](https://github.com/Razorback2424/CardScanner/pull/98): the One Piece store keeps a compact verified envelope identity.
+- [#99](https://github.com/Razorback2424/CardScanner/pull/99): the identity reuses the verified payload fingerprint.
+- [#103](https://github.com/Razorback2424/CardScanner/pull/103): Yu-Gi-Oh! printings derive their image URLs on access.
+
+E and F lower the lifetime peak by 68–84 MB against D, and G lowers it a further 30.6 MB against F. The retained heap at final Portfolio goes 546.7 (D) → 467.4 (E and F) → 435.8 MB (G). Simulator footprint showed two host-dependent modes about 95 MB apart, with identical retained heaps. No cold-launch regression was established. The best observed peak is 423.4 MB, so the `< 400 MB` gate is still not met. Physical-device measurements are still open. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-one-piece-envelope-identity-image-urls-and-measurement-modes) records the evidence.
+
 # 2026-11-29 — Stage 3.6 corrected full-session memory comparison
 
 The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-corrected-full-session-memory-comparison) records the owner/local-agent corrected A/D comparison: four normal simulator runs and both Instruments runs passed the full workload. Mean peak 657.15 → 599.15 MB; final current 639.95 → 581.8 MB. One Piece is the largest attributed heap owner (~302 MB), including ~127 MB envelope representations; attribution is approximate and recorder-inflated. The GitHub connector reviewed ownership source but did not rerun or inspect raw local evidence. The 400 MB gate, first offline launch, cold-launch regression acceptance, peak update storage and physical-device confirmation remain open.
