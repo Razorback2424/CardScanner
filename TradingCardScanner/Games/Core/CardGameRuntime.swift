@@ -169,6 +169,9 @@ struct CardGameRuntimeContainer: Sendable {
                 continue
             }
             let source = runtime.activationSource.map { CollectionAuthorizedActivationSource(source: $0, container: container, isCurrent: isCurrent, capabilities: capabilities) }
+            if let source, let rawSource = runtime.activationSource {
+                await rawSource.bindAuthorizedSource(source)
+            }
             do {
                 if let source {
                     guard await source.currentSnapshot() != nil else { throw PriceQuoteError.providerUnavailable }
@@ -396,6 +399,18 @@ struct CardGameRuntimeContainer: Sendable {
         }
         do {
             let runtime = try measured(.yuGiOh) { () throws -> CardGameRuntime in
+                if YuGiOhCatalogV2Bootstrap.isEnabled() {
+                    let catalog = try YuGiOhCatalog.bundled.get()
+                    do {
+                        if let v2Runtime = try YuGiOhCatalogV2Bootstrap.configuredRuntime(bundled: catalog) {
+                            return v2Runtime
+                        }
+                    } catch {
+                        Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
+                            .error("Yu-Gi-Oh v2 delivery configuration rejected; retaining bundled catalog: \(String(describing: error), privacy: .public)")
+                        return catalog.runtime
+                    }
+                }
                 // Approved delivery binds the decoded seed and keeps the eager
                 // path. Otherwise a normal launch registers the bundled catalog
                 // without decoding it; see `YuGiOhBundledLaunch`.
@@ -466,6 +481,14 @@ struct CardGameRuntimeContainer: Sendable {
         await withTaskGroup(of: Void.self) { group in
             for source in runtimes.values.compactMap(\.activationSource) {
                 group.addTask { await source.refreshAtLaunch() }
+            }
+        }
+    }
+
+    func refreshCatalogsOnForeground() async {
+        await withTaskGroup(of: Void.self) { group in
+            for source in runtimes.values.compactMap(\.activationSource) {
+                group.addTask { await source.refreshOnForeground() }
             }
         }
     }

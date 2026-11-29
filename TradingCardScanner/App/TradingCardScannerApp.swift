@@ -60,7 +60,12 @@ struct TradingCardScannerApp: App {
             .environmentObject(opening)
             .task { collectorTools.start() }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Task { await collectorTools.reconcile() } }
+                if phase == .active {
+                    Task { await collectorTools.reconcile() }
+                    if let runtimes {
+                        Task { await runtimes.refreshCatalogsOnForeground() }
+                    }
+                }
             }
             .task {
                 guard runtimes == nil else { return }
