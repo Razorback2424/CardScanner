@@ -143,6 +143,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Portfolio", systemImage: "chart.line.uptrend.xyaxis")
                 }
+                .environment(\.cardFinishScreenActive, selectedTab == .portfolio)
                 .tag(Tab.portfolio)
 
             NavigationStack {
@@ -151,6 +152,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Browse", systemImage: "square.grid.2x2")
                 }
+                .environment(\.cardFinishScreenActive, selectedTab == .browse)
                 .tag(Tab.browse)
 
             ScannerView(browseCatalog: browseCatalog)
