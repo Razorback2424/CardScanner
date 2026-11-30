@@ -1984,6 +1984,39 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertEqual(PriceDisplay.freshness(asOf: original.fetchedAt, now: server.now), .historical)
     }
 
+    /// A cached group days old must not be shown as a stale price while the
+    /// healthy mirror's newer build is one request away. It stands in only
+    /// when that check fails (see the outage test above).
+    func testBrowseQuoteWaitsForNewerBuildWhenCachedCaptureIsNoLongerCurrent() async throws {
+        let products = Data(#"{"success":true,"errors":[],"results":[{"productId":1,"categoryId":71,"groupId":1,"name":"Fixture","extendedData":[]}]}"#.utf8)
+        let server = TCGCSVTestServer(routes: [
+            "/last-updated.txt": Data("2026-09-29T20:05:57+0000".utf8),
+            "/tcgplayer/71/1/products": products,
+            "/tcgplayer/71/1/prices": Data(#"{"success":true,"errors":[],"results":[{"productId":1,"subTypeName":"Normal","marketPrice":4}]}"#.utf8),
+        ], now: date)
+        TCGCSVTestURLProtocol.server = server
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { TCGCSVTestURLProtocol.server = nil; try? FileManager.default.removeItem(at: root) }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let source = TCGCSVProductPriceSource(baseURL: MarketMirrorFixture.baseURL,
+            session: URLSession(configuration: configuration), cacheDirectory: root, now: { server.now })
+        func quote() async throws -> PriceLookup {
+            try await source.quote(category: 71, group: 1, productID: 1, name: "Fixture", number: nil,
+                lane: "Normal", minimumFetchedAt: nil)
+        }
+        guard case let .price(original) = try await quote() else { return XCTFail("Expected a quote") }
+
+        server.advance(10 * 86_400)
+        server.publish(build: ISO8601DateFormatter().string(from: server.now.addingTimeInterval(-60)))
+        server.setRawRoute("/tcgplayer/71/1/prices",
+            Data(#"{"success":true,"errors":[],"results":[{"productId":1,"subTypeName":"Normal","marketPrice":5}]}"#.utf8))
+        guard case let .price(updated) = try await quote() else { return XCTFail("Expected a quote") }
+        XCTAssertEqual(updated.unitMarketPriceUSD, 5)
+        XCTAssertGreaterThan(updated.fetchedAt, original.fetchedAt)
+        XCTAssertEqual(PriceDisplay.freshness(asOf: updated.fetchedAt, now: server.now), .current)
+    }
+
     func testCollectionRefreshWaitsForNewerBuildAndFallsBackOnlyAfterFailure() async throws {
         let server = TCGCSVTestServer(routes: [
             "/last-updated.txt": Data("2026-09-29T20:05:57+0000".utf8),
