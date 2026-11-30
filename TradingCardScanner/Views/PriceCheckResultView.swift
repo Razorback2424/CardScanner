@@ -116,6 +116,7 @@ struct PriceCheckResultView: View {
         return Group {
             if source.primaryURL != nil {
                 CatalogCachedImage(url: source.primaryURL, fallbacks: source.fallbacks)
+                    .clipShape(PrintedCardShape())
                     .aspectRatio(0.727, contentMode: .fit)
             } else {
                 ContentUnavailableView("Image unavailable", systemImage: "photo")
