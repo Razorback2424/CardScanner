@@ -6,40 +6,46 @@ import UniformTypeIdentifiers
 @testable import TradingCardScanner
 
 final class ArtworkAtmosphereTests: XCTestCase {
+    private func repeatedPixel(_ rgba: [UInt8], count: Int) -> [UInt8] {
+        Array(repeating: rgba, count: count).flatMap { $0 }
+    }
+
     func testNeutralAndMalformedInputs() {
         XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: []).isNeutral)
         XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: [255, 0, 0]).isNeutral)
-        let gray = Array(repeating: [UInt8(128), 128, 128, 255], count: 100).flatMap { $0 }
+        let gray = repeatedPixel([128, 128, 128, 255], count: 100)
         XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: gray).isNeutral)
-        let transparent = Array(repeating: [UInt8(0), 0, 0, 0], count: 100).flatMap { $0 }
+        let transparent = repeatedPixel([0, 0, 0, 0], count: 100)
         XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: transparent).isNeutral)
     }
 
     func testThreeDistinctHuesAndDeterminism() {
-        let pixels = Array(repeating: [UInt8(255), 0, 0, 255], count: 50).flatMap { $0 }
-            + Array(repeating: [UInt8(0), 255, 0, 255], count: 30).flatMap { $0 }
-            + Array(repeating: [UInt8(0), 0, 255, 255], count: 20).flatMap { $0 }
+        let pixels = repeatedPixel([255, 0, 0, 255], count: 50)
+            + repeatedPixel([0, 255, 0, 255], count: 30)
+            + repeatedPixel([0, 0, 255, 255], count: 20)
         let palette = ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels)
-        XCTAssertEqual(palette.colors, [
+        let expectedColors: [ArtworkAtmospherePalette.RGB] = [
             .init(red: 1, green: 0, blue: 0),
             .init(red: 0, green: 1, blue: 0),
             .init(red: 0, green: 0, blue: 1)
-        ])
+        ]
+        XCTAssertEqual(palette.colors, expectedColors)
         XCTAssertEqual(palette, ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels))
-        XCTAssertEqual(palette.weights[0], 0.5, accuracy: 0.0001)
-        XCTAssertEqual(palette.weights[1], 0.3, accuracy: 0.0001)
-        XCTAssertEqual(palette.weights[2], 0.2, accuracy: 0.0001)
+        XCTAssertEqual(palette.weights.count, 3)
+        for (actual, expected) in zip(palette.weights, [0.5, 0.3, 0.2]) {
+            XCTAssertEqual(actual, expected, accuracy: 0.0001)
+        }
     }
 
     func testTinyColoredMarkDoesNotTintNeutralCard() {
-        let pixels = Array(repeating: [UInt8(120), 120, 120, 255], count: 99).flatMap { $0 }
+        let pixels = repeatedPixel([120, 120, 120, 255], count: 99)
             + [255, 0, 0, 255]
         XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels).isNeutral)
     }
 
     func testRedHueWraparoundAndPremultipliedAlpha() {
-        let pixels = Array(repeating: [UInt8(128), 0, 4, 128], count: 50).flatMap { $0 }
-            + Array(repeating: [UInt8(128), 4, 0, 128], count: 50).flatMap { $0 }
+        let pixels = repeatedPixel([128, 0, 4, 128], count: 50)
+            + repeatedPixel([128, 4, 0, 128], count: 50)
         let palette = ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels)
         XCTAssertEqual(palette.colors.count, 1)
         guard let red = palette.colors.first else { return }
@@ -67,7 +73,10 @@ extension ArtworkAtmosphereTests {
         XCTAssertEqual(palette.colors.count, 2)
         let red = try XCTUnwrap(palette.colors.first)
         XCTAssertGreaterThan(red.red, red.blue)
-        XCTAssertGreaterThan(palette.weights[0], palette.weights[1])
+        XCTAssertEqual(palette.weights.count, 2)
+        if let first = palette.weights.first, let second = palette.weights.dropFirst().first {
+            XCTAssertGreaterThan(first, second)
+        }
     }
 
     func testToneMappingLiftsDarkColorAndBoundsBrightColor() {
