@@ -1,4 +1,4 @@
-# Foil lab validation (slice 2)
+# Foil lab validation
 
 The DEBUG-only CardFoilLab bypasses normal catalog/storage/bootstrap tasks and background price scheduling. The explicit shader benchmark in the regular app waits for one asynchronous SwiftUI shape-style compile attempt and falls back to legacy on failure. Automatic selection remains legacy.
 
@@ -15,7 +15,7 @@ for state in neutral zero-intensity tilt-left tilt-right; do
   ARTIFACTS_DIR="<external SSD output>/$state" \
   scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal "<bundle ID>" CardFoilLab "$state"
 done
-python3 scripts/verify_card_foil_lab_capture.py \
+python3 scripts/verify_card_foil_lab_capture.py --model material \
   --neutral "<external SSD output>/neutral" \
   --zero "<external SSD output>/zero-intensity" \
   --left "<external SSD output>/tilt-left" \
@@ -32,15 +32,15 @@ Record the same existing CollectionFinishPerformance route on slice 1 main and s
 
 ## Slice 3 candidate: material calibration
 
-The original Slice 2 Metal function stays intact. Regular explicit shader benchmarks still use Slice 2. Only the debug lab exposes the new material model, which is selected by default there. The lab compiles both functions before showing Metal; a thrown compiler error keeps the legacy comparison visible.
+The original Slice 2 Metal function stays intact. Regular explicit shader benchmarks still use Slice 2. Only the debug lab exposes the new material model, which is selected by default there. The lab compiles each function independently. Each model is shown only when its own compilation succeeds; a failure in one does not disable the other. The right sample uses legacy fallback when the selected model has not compiled, and the left can still display a successfully compiled Slice 2 reference.
 
 Use the Metal model picker to switch the right sample between Slice 2 and Material; optionally compare Material directly against Slice 2 on the left. Keep the left sample on Legacy for automated smoke checks. The three additional sliders adjust anisotropy (directional stretch), highlight width and microstructure. All defaults are provisional approximations, not calibrated print-specific material data.
 
-Capture the four baseline presets above with the candidate; repeat with `slice2-neutral`, `slice2-zero-intensity`, `slice2-tilt-left`, `slice2-tilt-right` for manual A/B inspection. Capture `grain-off` versus `neutral` to isolate microstructure; compare screenshots at identical geometry. The ready marker records model, material and tuning parameters. Do not compare fallback pixels as Metal. Check small surfaces for moire and excessive texture, reverse border leakage, and readability under bright highlights. No specialized print patterns or inferred masks are introduced.
+Capture the four baseline presets above with the candidate; repeat with `slice2-neutral`, `slice2-zero-intensity`, `slice2-tilt-left`, `slice2-tilt-right` and run the verifier again with `--model slice2` and the corresponding capture directories. The v2 ready marker and verifier require the actual selected/rendered model, its own successful compiler outcome, the legacy reference, the Holo material, exact preset tilt and default tuning (within float conversion tolerance), accessibility off and matching geometry/scale. Old markers, fallback and mixed-model captures cannot count as evidence. A failed unselected compiler does not invalidate a successful selected-model capture. Capture `grain-off` versus `neutral` to isolate microstructure; compare screenshots at identical geometry. The ready marker records model, material and tuning parameters. Do not compare fallback pixels as Metal. Check small surfaces for moire and excessive texture, reverse border leakage, and readability under bright highlights. No specialized print patterns or inferred masks are introduced.
 
 Calibration evidence is still required: photograph or record a known standard foil, holo, reverse holo and Magic neon printing under the same fixed light, at neutral and opposing tilts. Record printing ID, verified finish, light geometry, exposure, card orientation and viewing distance. Compare highlight width, directional movement, spectral strength and grain against the samples before adjusting defaults. A real-card image alone does not establish physical foil coverage. Retain the existing approximate masks until print-specific coverage evidence exists.
 
-Run the new `CardFinishRenderPlanTests/testMaterialShapeStyleCompilerOnDevice` on device. No measured optical accuracy or performance improvement is asserted. Run the same-size live/static benchmarks and assess GPU frame cost, peak memory, shader compilation cost and inactive motion counters before promoting the candidate outside the lab. Neither shader becomes the production automatic renderer in this slice.
+Run the new `CardFinishRenderPlanTests/testMaterialShapeStyleCompilerOnDevice` on device. No measured optical accuracy or performance improvement is asserted. Run the same-size live/static benchmarks and assess GPU frame cost, peak memory, shader compilation cost and inactive motion counters before promoting the candidate outside the lab. Neither shader becomes the production automatic renderer in this slice. The source-level numerical spot check of the current generic-holo Fresnel-inspired weight (5:7 surface, 41×41 normalized tilt grid, nine sample points) spans approximately 0.883–0.9085, a 2.9% relative range. This is a provisional formula check, not measured reflectivity. Leave coefficients unchanged until controlled reference captures support calibration.
 
 ## Slice 4 — Collection detail integration (experimental)
 
