@@ -577,7 +577,7 @@ enum PokemonMasterSetChecklistBuilder {
             sortRank: descriptor.releaseOrder ?? 0,
             bundledArtworkSourceID: descriptor.bundledArtworkSourceID,
             artworkFallbackURLs: BrowseCatalogArtworkSelection.fallbackURLs(descriptor: descriptor, snapshotURLs: nil),
-            limitlessArtworkAuthorized: descriptor.recognitionKind == .expansion,
+            limitlessArtworkAuthorized: LimitlessArtwork.authorizes(descriptor),
             cardArtwork: BrowseCatalogArtworkSelection.cardArtworkMap(descriptor: descriptor)
         )
     }
@@ -674,9 +674,8 @@ enum PokemonMasterSetChecklistBuilder {
                 releaseDate: descriptor?.releaseDate.flatMap(FlexibleDate.parse),
                 sortRank: hasCompleteSignedOrder ? descriptor?.releaseOrder ?? (rows.count - index) : (rows.count - index),
                 bundledArtworkSourceID: descriptor?.bundledArtworkSourceID,
-                limitlessArtworkAuthorized: descriptor.map {
-                    $0.recognitionKind == .expansion
-                } ?? LimitlessArtwork.supportedSetCodes.contains(displayCode.uppercased()),
+                limitlessArtworkAuthorized: descriptor.map(LimitlessArtwork.authorizes)
+                    ?? LimitlessArtwork.supportedSetCodes.contains(displayCode.uppercased()),
                 cardArtwork: descriptor.flatMap {
                     BrowseCatalogArtworkSelection.cardArtworkMap(descriptor: $0)
                 }

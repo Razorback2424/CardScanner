@@ -368,8 +368,27 @@ enum LimitlessArtwork {
         "ASR", "LOR", "SIT", "CRZ", "PGO",
         "SVI", "PAL", "OBF", "MEW", "PAR", "PAF", "TEF", "TWM", "SFA", "SCR", "SSP",
         "PRE", "JTG", "DRI", "BLK", "WHT", "SVE",
-        "SMA", "MEG", "PFL", "ASC", "POR", "CRI", "PBL", "MEE"
+        "SMA", "MEG", "PFL", "ASC", "POR", "CRI", "PBL", "MEE",
+        // Promo series, listed only after every image-less card's Limitless
+        // name was checked against its printed number (2026-11-30). Cards
+        // Limitless lacks return 403 and keep the placeholder.
+        "SVP", "MEP"
     ]
+
+    /// The one rule for whether a set's cards may use the Limitless fallback.
+    /// Promo series qualify only when their prefix was verified card by card.
+    static func authorizes(_ descriptor: PokemonCatalogSetDescriptor) -> Bool {
+        switch descriptor.recognitionKind {
+        case .expansion:
+            return true
+        case .promo:
+            return descriptor.printedPrefix.map { verifiedPromoSetCodes.contains($0.uppercased()) } ?? false
+        default:
+            return false
+        }
+    }
+
+    static let verifiedPromoSetCodes: Set<String> = ["SVP", "MEP"]
 
     /// Printed keys that are intentionally outside the current TPCi allow-list
     /// and therefore need an explicit future artwork decision before they can
@@ -384,7 +403,10 @@ enum LimitlessArtwork {
         authorizedBySignedRegistry: Bool? = nil
     ) -> (small: URL, full: URL)? {
         let code = setCode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-        let authorized = authorizedBySignedRegistry ?? supportedSetCodes.contains(code)
+        // A verified promo code qualifies even where a cached summary still
+        // carries the earlier expansion-only decision.
+        let authorized = verifiedPromoSetCodes.contains(code)
+            || (authorizedBySignedRegistry ?? supportedSetCodes.contains(code))
         guard authorized,
               !knownUncoveredSetCodes.contains(code),
               let number = normalizedCollectorNumber(collectorNumber) else {

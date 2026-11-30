@@ -872,7 +872,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                     descriptor: descriptor,
                     snapshotURLs: entry.set.artworkFallbackURLs
                 ),
-                limitlessArtworkAuthorized: descriptor.recognitionKind == .expansion && entry.providerID != PokemonM26Catalog.setID,
+                limitlessArtworkAuthorized: LimitlessArtwork.authorizes(descriptor) && entry.providerID != PokemonM26Catalog.setID,
                 cardArtwork: BrowseCatalogArtworkSelection.cardArtworkMap(descriptor: descriptor),
                 officialCollectorCount: entry.officialCount ?? descriptor.officialCount
             )
