@@ -287,6 +287,84 @@ final class CardFinishRenderPlanTests: XCTestCase {
         }
     }
 
+    func testCatalogPreviewUsesVerifiedMembershipWithoutOwnershipResolution() {
+        let evidence = VariantEvidence(game: .magic, setID: "test", cardNumber: "1",
+                                       catalogVariants: [.foil, .nonfoil])
+        for policy in [CardFinishPerformancePolicy.live, .staticCollection, .staticAll] {
+            let plan = CardFinishRenderPlan.makeCatalogPreview(
+                variant: .foil, evidence: evidence, treatments: [],
+                reduceTransparency: false, policy: policy
+            )
+            XCTAssertEqual(plan.mode, .staticSurface)
+            XCTAssertEqual(plan.material, .standardFoil)
+        }
+        for variant in [nil, PhysicalVariant.nonfoil, .holo, .reverse] {
+            XCTAssertEqual(CardFinishRenderPlan.makeCatalogPreview(
+                variant: variant, evidence: evidence, treatments: [],
+                reduceTransparency: false, policy: .live
+            ).mode, .disabled)
+        }
+    }
+
+    func testCatalogPreviewRejectsProvisionalMembershipAndAccessibilityOverrides() {
+        for membership in [false, true] {
+            let evidence = VariantEvidence(game: .magic, setID: "test", cardNumber: "1",
+                catalogVariants: [.foil], physicalCoverageVerified: false,
+                explicitMembershipSupported: membership)
+            XCTAssertEqual(CardFinishRenderPlan.makeCatalogPreview(
+                variant: .foil, evidence: evidence, treatments: [],
+                reduceTransparency: false, policy: .live
+            ).mode, .disabled)
+        }
+        let evidence = VariantEvidence(game: .magic, setID: "test", cardNumber: "1",
+                                       catalogVariants: [.foil])
+        XCTAssertEqual(CardFinishRenderPlan.makeCatalogPreview(
+            variant: .foil, evidence: evidence, treatments: [],
+            reduceTransparency: true, policy: .live
+        ).mode, .disabled)
+        XCTAssertEqual(CardFinishRenderPlan.makeCatalogPreview(
+            variant: .foil, evidence: evidence, treatments: [],
+            reduceTransparency: false, policy: .disabled
+        ).mode, .disabled)
+    }
+
+    func testMaterialGridScopesAndComparisonPolicies() {
+        let plan = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .passive, reduceMotion: false,
+            reduceTransparency: false, policy: .live
+        )
+        for selection in [CardFinishRendererSelection.materialStaticGrid, .materialLiveGrid] {
+            XCTAssertTrue(selection.enablesCatalogPreview)
+            XCTAssertEqual(selection.experimentalModel, .material)
+            XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true), .legacy)
+            XCTAssertEqual(selection.backend(for: plan, shaderAvailable: false, allowsMaterialGrid: true), .legacy)
+            XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true, allowsMaterialGrid: true), .shader)
+            XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true, allowsMaterialDetail: true), .shader)
+            XCTAssertEqual(selection.shaderModel(allowsMaterialDetail: false, allowsMaterialGrid: true), .material)
+            XCTAssertFalse(selection.forcesStaticGrid(allowsMaterialGrid: false))
+            XCTAssertEqual(selection.forcesStaticGrid(allowsMaterialGrid: true), selection == .materialStaticGrid)
+        }
+        for selection in [CardFinishRendererSelection.automatic, .legacy, .shader, .materialDetail] {
+            XCTAssertFalse(selection.enablesCatalogPreview)
+            XCTAssertFalse(selection.forcesStaticGrid(allowsMaterialGrid: true))
+        }
+        XCTAssertEqual(CardFinishRendererSelection.materialDetail.backend(
+            for: plan, shaderAvailable: true, allowsMaterialGrid: true
+        ), .legacy)
+    }
+
+    func testCatalogReversePreviewRetainsApproximateBorder() {
+        let evidence = VariantEvidence(game: .magic, setID: "test", cardNumber: "1",
+                                       catalogVariants: [.reverse])
+        let plan = CardFinishRenderPlan.makeCatalogPreview(
+            variant: .reverse, evidence: evidence, treatments: [],
+            reduceTransparency: false, policy: .live
+        )
+        XCTAssertEqual(plan.mode, .staticSurface)
+        XCTAssertEqual(plan.coverage, .borderOnlyApproximation)
+    }
+
     func testExplicitShaderRequiresAvailabilityAndNeverOverridesEligibility() {
         for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
             let plan = CardFinishRenderPlan.make(

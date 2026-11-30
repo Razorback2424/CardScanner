@@ -115,6 +115,10 @@ struct CatalogCardDetailView: View {
     @Environment(\.cardGameRuntimes) private var runtimes
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.cardFinishRendererSelection) private var finishRendererSelection
+    @Environment(\.cardFoilShaderReady) private var finishShaderReady
+    @Environment(\.cardFinishPerformancePolicy) private var finishPerformancePolicy
+    @Environment(\.cardFinishMotionSource) private var finishMotionSource
     @Environment(\.catalogCopyHistory) private var copyHistory
     @State private var artworkAccent: ArtworkAccent?
     private let originalSummary: CatalogCardSummary
@@ -416,8 +420,37 @@ struct CatalogCardDetailView: View {
         }
     }
 
+    /// Catalog finishes are display-only possibilities, never ownership or
+    /// acquisition evidence. Suppress stale, provisional and mismatched identities.
+    private func catalogFinishPreview(_ details: CatalogCardDetails) -> CardFinishOverlay? {
+        guard finishRendererSelection.enablesCatalogPreview, finishShaderReady,
+              loadedFullDetails, !needsCatalogResolution, !isLoading, error == nil,
+              catalogCardSelection == nil,
+              details.collectionWriteUnavailableReason == nil,
+              details.card.game == summary.game, details.set.catalogID == summary.setID,
+              details.card.providerID.caseInsensitiveCompare(summary.providerID) == .orderedSame,
+              let variant = selectedVariant(details.card),
+              PokemonVariantPolicy.allowsAcquisition(of: details.card, finish: variant,
+                                                      printRun: summary.pokemonPrintRun) else { return nil }
+        let evidence = summary.pokemonPrintRun == nil ? details.card.variantEvidence
+            : details.card.variantEvidence.excludingFirstEditionPseudoFinish()
+        let treatments = details.card.magicTreatments(for: variant)
+        let plan = CardFinishRenderPlan.makeCatalogPreview(
+            variant: variant, evidence: evidence, treatments: treatments,
+            reduceTransparency: reduceTransparency, policy: finishPerformancePolicy
+        )
+        guard plan.mode == .staticSurface else { return nil }
+        return CardFinishOverlay(
+            variant: variant, resolution: nil, treatments: treatments, cornerRadius: 10,
+            motionSource: finishMotionSource, motionUsage: .detail, allowsLiveMotion: false,
+            allowsMaterialDetail: true, catalogPreviewEvidence: evidence
+        )
+    }
+
     private func catalogArtwork(_ details: CatalogCardDetails,
                                 reviewedPrinting: PokemonDeltaReignCatalog.Printing?) -> some View {
+        let preview = catalogFinishPreview(details)
+        return VStack(spacing: 6) {
         CatalogArtworkView(
             thumbnailURL: summary.thumbnailURL,
             imageURL: reviewedPrinting == nil ? details.card.displayImageURL ?? summary.imageURL : reviewedPrinting?.imageURL,
@@ -427,9 +460,17 @@ struct CatalogCardDetailView: View {
             collectorNumber: summary.collectorNumber,
             limitlessArtworkAuthorized: summary.limitlessArtworkAuthorized,
             providerID: summary.providerID,
-            providerSetID: summary.setID.providerID
+            providerSetID: summary.setID.providerID,
+            finishOverlay: preview
         )
         .frame(maxHeight: 470)
+        if preview != nil, let variant = selectedVariant(details.card) {
+            Text("Simulated \(variant.label) finish · catalog artwork")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .accessibilityHint("Approximate visual preview, not confirmation of a physical copy")
+        }
+        }
     }
 
     /// The selected finish's saved copies, oldest first.

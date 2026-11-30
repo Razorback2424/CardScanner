@@ -4156,6 +4156,7 @@ struct CatalogArtworkView: View {
     var limitlessArtworkAuthorized: Bool? = nil
     var providerID: String? = nil
     var providerSetID: String? = nil
+    var finishOverlay: CardFinishOverlay? = nil
 
     private var artworkSource: CatalogCardArtworkSource {
         CatalogCardArtworkSource(
@@ -4174,7 +4175,8 @@ struct CatalogArtworkView: View {
     var body: some View {
         CatalogCachedImage(
             url: artworkSource.primaryURL,
-            fallbacks: artworkSource.fallbacks
+            fallbacks: artworkSource.fallbacks,
+            finishOverlay: finishOverlay
         )
         .aspectRatio(0.727, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 10))
