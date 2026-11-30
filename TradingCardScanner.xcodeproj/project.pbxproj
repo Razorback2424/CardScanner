@@ -159,6 +159,8 @@
 		A0F61003 /* ArtworkAtmosphere.metal in Sources */ = {isa = PBXBuildFile; fileRef = B0F61003 /* ArtworkAtmosphere.metal */; };
 		A0F61002 /* ArtworkAtmosphereLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61002 /* ArtworkAtmosphereLab.swift */; };
 		A0F61001 /* ArtworkAtmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61001 /* ArtworkAtmosphere.swift */; };
+		A0F61005 /* ArtworkBloomBackdrop.metal in Sources */ = {isa = PBXBuildFile; fileRef = B0F61005 /* ArtworkBloomBackdrop.metal */; };
+		A0F61006 /* ArtworkBloomBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61006 /* ArtworkBloomBackdrop.swift */; };
 		A00300E2 /* CollectionFinishDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300E2 /* CollectionFinishDot.swift */; };
 		A0010027 /* ScanReviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010027 /* ScanReviewSheet.swift */; };
 		A8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift */; };
@@ -576,6 +578,8 @@
 		B0F61003 /* ArtworkAtmosphere.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ArtworkAtmosphere.metal; sourceTree = "<group>"; };
 		B0F61002 /* ArtworkAtmosphereLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphereLab.swift; sourceTree = "<group>"; };
 		B0F61001 /* ArtworkAtmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphere.swift; sourceTree = "<group>"; };
+		B0F61005 /* ArtworkBloomBackdrop.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ArtworkBloomBackdrop.metal; sourceTree = "<group>"; };
+		B0F61006 /* ArtworkBloomBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkBloomBackdrop.swift; sourceTree = "<group>"; };
 		B00300E2 /* CollectionFinishDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionFinishDot.swift; sourceTree = "<group>"; };
 		B0010027 /* ScanReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanReviewSheet.swift; sourceTree = "<group>"; };
 		B8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeAnalyzer.swift; sourceTree = "<group>"; };
@@ -1175,6 +1179,8 @@
 				B0F61003 /* ArtworkAtmosphere.metal */,
 				B0F61002 /* ArtworkAtmosphereLab.swift */,
 				B0F61001 /* ArtworkAtmosphere.swift */,
+				B0F61005 /* ArtworkBloomBackdrop.metal */,
+				B0F61006 /* ArtworkBloomBackdrop.swift */,
 				B00300E2 /* CollectionFinishDot.swift */,
 				B0010026 /* ScanSessionOverlays.swift */,
 				B0010027 /* ScanReviewSheet.swift */,
@@ -1598,6 +1604,8 @@
 				A0F61003 /* ArtworkAtmosphere.metal in Sources */,
 				A0F61002 /* ArtworkAtmosphereLab.swift in Sources */,
 				A0F61001 /* ArtworkAtmosphere.swift in Sources */,
+				A0F61005 /* ArtworkBloomBackdrop.metal in Sources */,
+				A0F61006 /* ArtworkBloomBackdrop.swift in Sources */,
 				A00300E2 /* CollectionFinishDot.swift in Sources */,
 				A0010015 /* CameraCapabilities.swift in Sources */,
 				A00300A1 /* CameraRotationTracker.swift in Sources */,

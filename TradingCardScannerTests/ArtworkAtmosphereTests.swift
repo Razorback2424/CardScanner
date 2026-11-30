@@ -236,3 +236,59 @@ extension ArtworkAtmosphereTests {
     }
 #endif
 }
+
+/// Production card-detail Bloom: derivative bounds, fallbacks and the flag.
+final class ArtworkBloomBackdropTests: XCTestCase {
+    private func solidImage(width: Int, height: Int) throws -> CGImage {
+        let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+            bytesPerRow: width * 4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.setFillColor(red: 0.8, green: 0.2, blue: 0.6, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        return try XCTUnwrap(context.makeImage())
+    }
+
+    func testDerivativeIsTinyAndCroppedToTheArtworkInterior() throws {
+        // A 128 px sample, the size ArtworkAccentStore already decodes.
+        let derivative = try XCTUnwrap(ArtworkBloomArtworkStore.make(from: try solidImage(width: 91, height: 128)))
+        XCTAssertEqual(max(derivative.width, derivative.height), ArtworkBloomArtworkStore.longestEdge)
+        // The interior crop of a 91 × 128 card front is 76 × 84 px.
+        XCTAssertEqual(derivative.height, 64)
+        XCTAssertEqual(derivative.width, 58)
+        XCTAssertLessThanOrEqual(derivative.width * derivative.height * 4, 64 * 64 * 4)
+    }
+
+    func testMissingArtworkHasNoDerivative() async {
+        let derivative = await ArtworkBloomArtworkStore.derivative(localFilename: nil, remoteURL: nil)
+        XCTAssertNil(derivative)
+        let empty = await ArtworkBloomArtworkStore.derivative(localFilename: "", remoteURL: nil)
+        XCTAssertNil(empty)
+    }
+
+    @MainActor
+    func testShaderCompilesAndNoiseIsAvailable() async {
+        XCTAssertNotNil(ArtworkBloomShader.noise)
+        let ready = await ArtworkBloomShader.prepare()
+        XCTAssertTrue(ready)
+    }
+
+    func testDevelopmentFlagCanBeSwitchedOffForComparison() {
+        let defaults = UserDefaults.standard
+        let key = ArtworkBloomFeature.defaultsKey
+        let previous = defaults.object(forKey: key)
+        defer { defaults.set(previous, forKey: key) }
+        defaults.removeObject(forKey: key)
+        #if DEBUG
+        XCTAssertTrue(ArtworkBloomFeature.isEnabled)
+        #endif
+        defaults.set(false, forKey: key)
+        XCTAssertFalse(ArtworkBloomFeature.isEnabled)
+    }
+
+    func testBlurScalesWithTheRenderedSurface() {
+        XCTAssertEqual(ArtworkBloomBackdrop.blurRadius(for: CGSize(width: 370, height: 390)), 30, accuracy: 0.001)
+        XCTAssertEqual(ArtworkBloomBackdrop.blurRadius(for: CGSize(width: 740, height: 780)), 60, accuracy: 0.001)
+        XCTAssertLessThan(ArtworkBloomBackdrop.fadeStart, ArtworkBloomBackdrop.fadeEnd)
+        XCTAssertLessThanOrEqual(ArtworkBloomBackdrop.fadeEnd, 1)
+    }
+}
