@@ -230,6 +230,9 @@ struct CardFoilLabView: View {
     @State private var roughness = 0.36
     @State private var spectralStrength = 0.82
     @State private var initializedPreset = false
+    @State private var legacyFrame = CGRect.zero
+    @State private var metalFrame = CGRect.zero
+    @Environment(\.displayScale) private var displayScale
 
     private var tilt: CGSize { CGSize(width: roll, height: pitch) }
     private var plan: CardFinishRenderPlan {
@@ -256,9 +259,9 @@ struct CardFoilLabView: View {
                 }
                 .pickerStyle(.segmented)
                 HStack(alignment: .top, spacing: 12) {
-                    sample("Legacy", backend: .legacy)
+                    sample("Legacy", backend: .legacy, frame: $legacyFrame)
                     sample(gate.status.isReady ? "Metal" : "Legacy fallback",
-                           backend: gate.status.isReady ? .shader : .legacy)
+                           backend: gate.status.isReady ? .shader : .legacy, frame: $metalFrame)
                 }
                 Text(gate.status.label)
                     .font(.caption.weight(.medium))
@@ -298,10 +301,9 @@ struct CardFoilLabView: View {
             await gate.prepare()
             writeReadyMarker()
         }
-        .onChange(of: material) { _, _ in
-            resetMaterial()
-            applyPresetIntensity()
-        }
+        .onChange(of: material) { _, _ in resetMaterial() }
+        .onChange(of: legacyFrame) { _, _ in writeReadyMarker() }
+        .onChange(of: metalFrame) { _, _ in writeReadyMarker() }
         .accessibilityIdentifier("card-foil-lab")
     }
 
@@ -337,15 +339,27 @@ struct CardFoilLabView: View {
     }
 
     private func writeReadyMarker() {
-        guard gate.status.isTerminal else { return }
+        guard initializedPreset, gate.status.isTerminal,
+              !legacyFrame.isEmpty, !metalFrame.isEmpty else { return }
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "-ui_debug_ready_path"),
               arguments.indices.contains(index + 1) else { return }
+        func rect(_ frame: CGRect) -> [Double] {
+            [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]
+        }
         let record: [String: Any] = [
             "cardFoilLabReady": true,
             "shaderCompiled": gate.status.isReady,
             "status": gate.status.label,
-            "preset": launchPreset ?? "neutral"
+            "preset": launchPreset ?? "neutral",
+            "reduceMotion": reduceMotion,
+            "reduceTransparency": reduceTransparency,
+            "scale": Double(displayScale),
+            "legacyFrame": rect(legacyFrame),
+            "metalFrame": rect(metalFrame),
+            "intensity": intensity,
+            "roll": roll,
+            "pitch": pitch
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: record) else { return }
         try? data.write(to: URL(fileURLWithPath: arguments[index + 1]), options: .atomic)
@@ -363,7 +377,8 @@ struct CardFoilLabView: View {
         spectralStrength = Double(inputs.spectralStrength)
     }
 
-    private func sample(_ title: String, backend: CardFinishRendererSelection.Backend) -> some View {
+    private func sample(_ title: String, backend: CardFinishRendererSelection.Backend,
+                        frame: Binding<CGRect>) -> some View {
         VStack(spacing: 8) {
             RoundedRectangle(cornerRadius: 12)
                 .fill(LinearGradient(colors: [.indigo, .black, .teal], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -385,6 +400,11 @@ struct CardFoilLabView: View {
                         .accessibilityHidden(true)
                 }
                 .aspectRatio(5.0 / 7.0, contentMode: .fit)
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { bounds in
+                    frame.wrappedValue = bounds
+                }
                 .accessibilityLabel(title + " reflection sample")
             Text(title).font(.subheadline.weight(.medium))
         }
