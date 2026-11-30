@@ -53,6 +53,48 @@ public struct OnePieceSourceObservation: Codable, Hashable, Sendable {
     }
 }
 
+/// Shares one `URL` value among observations decoded from the same source URL
+/// text. Scoped to one decode: the table is placed in that decoder's
+/// `userInfo` and released with it, so nothing outlives the release it built.
+public final class OnePieceSourceURLTable: @unchecked Sendable {
+    public static let userInfoKey = CodingUserInfoKey(rawValue: "OnePieceSourceURLTable")!
+    private var urls: [String: URL] = [:]
+    public init() {}
+    var count: Int { urls.count }
+    fileprivate func url(for text: String, decode: () throws -> URL) rethrows -> URL {
+        if let url = urls[text] { return url }
+        let url = try decode()
+        urls[text] = url
+        return url
+    }
+}
+
+extension OnePieceSourceObservation {
+    /// Matches the synthesized decoding key for key. `sourceURL` is decoded by
+    /// the standard `URL` decoding the first time its text appears; later
+    /// occurrences of the identical text reuse that value. Encoding stays
+    /// synthesized, so canonical bytes are unchanged.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        kind = try container.decode(OnePieceObservationKind.self, forKey: .kind)
+        alias = try container.decode(OnePieceSourceAlias.self, forKey: .alias)
+        if let table = decoder.userInfo[OnePieceSourceURLTable.userInfoKey] as? OnePieceSourceURLTable {
+            let text = try container.decode(String.self, forKey: .sourceURL)
+            sourceURL = try table.url(for: text) { try container.decode(URL.self, forKey: .sourceURL) }
+        } else {
+            sourceURL = try container.decode(URL.self, forKey: .sourceURL)
+        }
+        observedAt = try container.decode(String.self, forKey: .observedAt)
+        language = try container.decode(String.self, forKey: .language)
+        payloadSHA256 = try container.decode(String.self, forKey: .payloadSHA256)
+        imageSHA256 = try container.decodeIfPresent(String.self, forKey: .imageSHA256)
+        perceptualHash = try container.decodeIfPresent(OnePiecePerceptualHash.self, forKey: .perceptualHash)
+        productEvidence = try container.decode([String].self, forKey: .productEvidence)
+        printedEvidence = try container.decode([String: String].self, forKey: .printedEvidence)
+    }
+}
+
 public struct OnePieceSourceInventory: Codable, Hashable, Sendable {
     public let provider: String
     public let snapshotID: String
