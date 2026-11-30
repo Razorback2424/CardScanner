@@ -29,3 +29,15 @@ Capture foil, reverse and neon presets separately for manual review of coverage 
 ## Benchmark
 
 Record the same existing CollectionFinishPerformance route on slice 1 main and slice 2 with `-card-finish-renderer legacy` and `-card-finish-renderer shader`, including live/static/disabled policies. Record legacy and shader body counts, compile result/time, registrations, frame time, GPU cost and memory separately. Compile result and counts are diagnostics, not proof of visual correctness. No automatic promotion. The lab uses synthetic art and does not run collection writes or subscribe to device motion.
+
+## Slice 3 candidate: material calibration
+
+The original Slice 2 Metal function stays intact. Regular explicit shader benchmarks still use Slice 2. Only the debug lab exposes the new material model, which is selected by default there. The lab compiles both functions before showing Metal; a thrown compiler error keeps the legacy comparison visible.
+
+Use the Metal model picker to switch the right sample between Slice 2 and Material; optionally compare Material directly against Slice 2 on the left. Keep the left sample on Legacy for automated smoke checks. The three additional sliders adjust anisotropy (directional stretch), highlight width and microstructure. All defaults are provisional approximations, not calibrated print-specific material data.
+
+Capture the four baseline presets above with the candidate; repeat with `slice2-neutral`, `slice2-zero-intensity`, `slice2-tilt-left`, `slice2-tilt-right` for manual A/B inspection. Capture `grain-off` versus `neutral` to isolate microstructure; compare screenshots at identical geometry. The ready marker records model, material and tuning parameters. Do not compare fallback pixels as Metal. Check small surfaces for moire and excessive texture, reverse border leakage, and readability under bright highlights. No specialized print patterns or inferred masks are introduced.
+
+Calibration evidence is still required: photograph or record a known standard foil, holo, reverse holo and Magic neon printing under the same fixed light, at neutral and opposing tilts. Record printing ID, verified finish, light geometry, exposure, card orientation and viewing distance. Compare highlight width, directional movement, spectral strength and grain against the samples before adjusting defaults. A real-card image alone does not establish physical foil coverage. Retain the existing approximate masks until print-specific coverage evidence exists.
+
+Run the new `CardFinishRenderPlanTests/testMaterialShapeStyleCompilerOnDevice` on device. No measured optical accuracy or performance improvement is asserted. Run the same-size live/static benchmarks and assess GPU frame cost, peak memory, shader compilation cost and inactive motion counters before promoting the candidate outside the lab. Neither shader becomes the production automatic renderer in this slice.

@@ -320,6 +320,60 @@ final class CardFinishRenderPlanTests: XCTestCase {
         }
     }
 
+    func testMaterialProfilesHaveDistinctBoundedProvisionalParameters() {
+        let foil = CardFoilMaterialProfile(material: .standardFoil)
+        let holo = CardFoilMaterialProfile(material: .genericHolo)
+        let reverse = CardFoilMaterialProfile(material: .reverseHolo)
+        let neon = CardFoilMaterialProfile(material: .neon)
+        XCTAssertGreaterThan(foil.highlightWidth, holo.highlightWidth)
+        XCTAssertGreaterThan(holo.diffractionCycles, foil.diffractionCycles)
+        XCTAssertGreaterThan(holo.grainStrength, foil.grainStrength)
+        XCTAssertNotEqual(reverse, holo)
+        XCTAssertNotEqual(neon, foil)
+        for profile in [foil, holo, reverse, neon] {
+            XCTAssertTrue((0...0.9).contains(profile.anisotropy))
+            XCTAssertTrue((0.06...0.35).contains(profile.highlightWidth))
+            XCTAssertTrue((0.5...4).contains(profile.diffractionCycles))
+            XCTAssertTrue((0...0.25).contains(profile.grainStrength))
+            XCTAssertTrue((2...36).contains(profile.grainFrequency))
+            XCTAssertTrue((0...1).contains(profile.fresnelStrength))
+        }
+    }
+
+    func testMaterialProfileClampsInvalidAndExtremeInputs() {
+        let profile = CardFoilMaterialProfile(
+            anisotropy: Float.infinity, highlightWidth: -1, diffractionCycles: 100,
+            grainStrength: -1, grainFrequency: Float.nan, fresnelStrength: 2
+        )
+        XCTAssertEqual(profile.anisotropy, 0)
+        XCTAssertEqual(profile.highlightWidth, 0.06, accuracy: 0.0001)
+        XCTAssertEqual(profile.diffractionCycles, 4)
+        XCTAssertEqual(profile.grainStrength, 0)
+        XCTAssertEqual(profile.grainFrequency, 12)
+        XCTAssertEqual(profile.fresnelStrength, 1)
+    }
+
+    func testMaterialTuningCanDisableGrainWithoutChangingDiffractionOrFresnel() {
+        let original = CardFoilMaterialProfile(material: .genericHolo)
+        let tuned = original.tuning(anisotropy: 0.2, grainStrength: 0, highlightWidth: 0.2)
+        XCTAssertEqual(tuned.grainStrength, 0)
+        XCTAssertEqual(tuned.diffractionCycles, original.diffractionCycles)
+        XCTAssertEqual(tuned.grainFrequency, original.grainFrequency)
+        XCTAssertEqual(tuned.fresnelStrength, original.fresnelStrength)
+        XCTAssertNotEqual(tuned.anisotropy, original.anisotropy)
+    }
+
+    @MainActor
+    func testMaterialShapeStyleCompilerOnDevice() async throws {
+#if targetEnvironment(simulator)
+        throw XCTSkip("Candidate Metal shape-style compilation requires physical-device verification.")
+#else
+        let input = CardFoilShaderInputs(material: .genericHolo, tilt: .zero)
+        try await CardFoilMaterialProfile(material: .genericHolo)
+            .shader(inputs: input).compile(as: .shapeStyle)
+#endif
+    }
+
     func testExistingTreatmentPrecedenceIsPreservedUntilCalibration() {
         let cases: [([MagicTreatment], SheenFamily)] = [
             ([.neonInk, .surgeFoil], .neon),

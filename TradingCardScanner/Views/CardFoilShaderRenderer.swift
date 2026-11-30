@@ -137,6 +137,72 @@ struct CardFoilShaderInputs: Equatable, Sendable {
     }
 }
 
+/// Slice 2 is retained as the reference. The material experiment is lab-only
+/// until physical-card calibration and performance validation authorize it.
+enum CardFoilShaderModel: String, CaseIterable, Identifiable, Sendable {
+    case slice2 = "Slice 2"
+    case material = "Material"
+    var id: Self { self }
+}
+
+/// Bounded, provisional optical parameters, not printing or mask evidence.
+/// Grain is broad, spatially fixed microstructure, not an invented star pattern.
+struct CardFoilMaterialProfile: Equatable, Sendable {
+    let anisotropy: Float
+    let highlightWidth: Float
+    let diffractionCycles: Float
+    let grainStrength: Float
+    let grainFrequency: Float
+    let fresnelStrength: Float
+
+    init(anisotropy: Float, highlightWidth: Float, diffractionCycles: Float,
+         grainStrength: Float, grainFrequency: Float, fresnelStrength: Float) {
+        self.anisotropy = Self.clamp(anisotropy, 0, 0.9, fallback: 0)
+        self.highlightWidth = Self.clamp(highlightWidth, 0.06, 0.35, fallback: 0.16)
+        self.diffractionCycles = Self.clamp(diffractionCycles, 0.5, 4, fallback: 1)
+        self.grainStrength = Self.clamp(grainStrength, 0, 0.25, fallback: 0)
+        self.grainFrequency = Self.clamp(grainFrequency, 2, 36, fallback: 12)
+        self.fresnelStrength = Self.clamp(fresnelStrength, 0, 1, fallback: 0)
+    }
+
+    init(material: CardFinishMaterial) {
+        switch material {
+        case .standardFoil:
+            self.init(anisotropy: 0.72, highlightWidth: 0.25, diffractionCycles: 0.75,
+                      grainStrength: 0.025, grainFrequency: 10, fresnelStrength: 0.35)
+        case .genericHolo:
+            self.init(anisotropy: 0.38, highlightWidth: 0.13, diffractionCycles: 2.6,
+                      grainStrength: 0.12, grainFrequency: 24, fresnelStrength: 0.65)
+        case .reverseHolo:
+            self.init(anisotropy: 0.55, highlightWidth: 0.18, diffractionCycles: 1.9,
+                      grainStrength: 0.075, grainFrequency: 20, fresnelStrength: 0.5)
+        case .neon:
+            self.init(anisotropy: 0.22, highlightWidth: 0.16, diffractionCycles: 1.35,
+                      grainStrength: 0.04, grainFrequency: 14, fresnelStrength: 0.4)
+        }
+    }
+
+    func tuning(anisotropy: Float, grainStrength: Float, highlightWidth: Float) -> Self {
+        Self(anisotropy: anisotropy, highlightWidth: highlightWidth,
+             diffractionCycles: diffractionCycles, grainStrength: grainStrength,
+             grainFrequency: grainFrequency, fresnelStrength: fresnelStrength)
+    }
+
+    private static func clamp(_ x: Float, _ lower: Float, _ upper: Float, fallback: Float) -> Float {
+        x.isFinite ? min(upper, max(lower, x)) : fallback
+    }
+
+    func shader(inputs: CardFoilShaderInputs) -> Shader {
+        ShaderLibrary.cardFoilMaterialSurface(
+            .boundingRect, .float2(inputs.tilt),
+            .float(inputs.intensity), .float(inputs.roughness),
+            .float(inputs.spectralStrength), .float(inputs.neon ? 1 : 0),
+            .float(anisotropy), .float(highlightWidth), .float(diffractionCycles),
+            .float(grainStrength), .float(grainFrequency), .float(fresnelStrength)
+        )
+    }
+}
+
 /// Both rendering paths share the same plain inputs and motion lifecycle.
 /// No source image or texture is passed to the shader.
 struct CardFinishSurfaceRenderer: View {
@@ -145,6 +211,8 @@ struct CardFinishSurfaceRenderer: View {
     let tilt: CGSize
     let backend: CardFinishRendererSelection.Backend
     var tuning: CardFoilShaderInputs? = nil
+    var shaderModel: CardFoilShaderModel = .slice2
+    var materialTuning: CardFoilMaterialProfile? = nil
 
     @ViewBuilder
     var body: some View {
@@ -161,8 +229,10 @@ struct CardFinishSurfaceRenderer: View {
                                         roughness: $0.roughness, spectralStrength: $0.spectralStrength,
                                         neon: defaults.neon)
                 } ?? defaults
+                let profile = shaderModel == .material
+                    ? (materialTuning ?? CardFoilMaterialProfile(material: material)) : nil
                 CardFoilShaderRenderer(coverage: renderPlan.coverage, cornerRadius: cornerRadius,
-                                       inputs: inputs)
+                                       inputs: inputs, materialProfile: profile)
             }
         }
     }
@@ -172,6 +242,11 @@ private struct CardFoilShaderRenderer: View {
     let coverage: CardFinishCoverage
     let cornerRadius: CGFloat
     let inputs: CardFoilShaderInputs
+    let materialProfile: CardFoilMaterialProfile?
+
+    private var shader: Shader {
+        materialProfile?.shader(inputs: inputs) ?? inputs.shader
+    }
 
     var body: some View {
         let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(backend: .shader)
@@ -181,10 +256,10 @@ private struct CardFoilShaderRenderer: View {
             case .none:
                 Color.clear
             case .fullSurfaceApproximation:
-                shape.fill(inputs.shader)
+                shape.fill(shader)
             case .borderOnlyApproximation:
                 // Preserve the legacy border approximation; no inferred mask.
-                shape.fill(inputs.shader)
+                shape.fill(shader)
                     .mask { shape.strokeBorder(.white, lineWidth: proxy.size.width * 0.10) }
             }
         }
@@ -198,7 +273,12 @@ private struct CardFoilShaderRenderer: View {
 /// Deterministic, offline laboratory: no collection writes, device sensor
 /// subscription, time-driven animation, downloaded image or new texture.
 struct CardFoilLabView: View {
-    @StateObject private var gate = CardFoilCompilationGate()
+    @StateObject private var gate = CardFoilCompilationGate {
+        let inputs = CardFoilShaderInputs(material: .genericHolo, tilt: .zero)
+        try await inputs.shader.compile(as: .shapeStyle)
+        try await CardFoilMaterialProfile(material: .genericHolo)
+            .shader(inputs: inputs).compile(as: .shapeStyle)
+    }
 
     /// Recognize only the explicit debug launch route before app bootstrap.
     static var isRequested: Bool {
@@ -229,6 +309,11 @@ struct CardFoilLabView: View {
     @State private var intensity = 0.70
     @State private var roughness = 0.36
     @State private var spectralStrength = 0.82
+    @State private var shaderModel: CardFoilShaderModel = .material
+    @State private var compareSlice2 = false
+    @State private var anisotropy = 0.38
+    @State private var highlightWidth = 0.13
+    @State private var grainStrength = 0.12
     @State private var initializedPreset = false
     @State private var legacyFrame = CGRect.zero
     @State private var metalFrame = CGRect.zero
@@ -248,6 +333,14 @@ struct CardFoilLabView: View {
                              neon: material == .neon)
     }
 
+    private var materialProfile: CardFoilMaterialProfile? {
+        guard let material = plan.material else { return nil }
+        return CardFoilMaterialProfile(material: material).tuning(
+            anisotropy: Float(anisotropy), grainStrength: Float(grainStrength),
+            highlightWidth: Float(highlightWidth)
+        )
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -258,10 +351,20 @@ struct CardFoilLabView: View {
                     ForEach(Material.allCases) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                Picker("Metal model", selection: $shaderModel) {
+                    ForEach(CardFoilShaderModel.allCases) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                Toggle("Compare with Slice 2 instead of legacy", isOn: $compareSlice2)
+                    .disabled(!gate.status.isReady || shaderModel == .slice2)
                 HStack(alignment: .top, spacing: 12) {
-                    sample("Legacy", backend: .legacy, frame: $legacyFrame)
-                    sample(gate.status.isReady ? "Metal" : "Legacy fallback",
-                           backend: gate.status.isReady ? .shader : .legacy, frame: $metalFrame)
+                    let referenceIsSlice2 = gate.status.isReady && compareSlice2 && shaderModel == .material
+                    sample(referenceIsSlice2 ? "Slice 2" : "Legacy",
+                           backend: referenceIsSlice2 ? .shader : .legacy,
+                           model: .slice2, frame: $legacyFrame)
+                    sample(gate.status.isReady ? shaderModel.rawValue : "Legacy fallback",
+                           backend: gate.status.isReady ? .shader : .legacy,
+                           model: shaderModel, frame: $metalFrame)
                 }
                 Text(gate.status.label)
                     .font(.caption.weight(.medium))
@@ -282,6 +385,11 @@ struct CardFoilLabView: View {
                 control("Intensity", value: $intensity, range: 0...1)
                 control("Roughness", value: $roughness, range: 0.12...1)
                 control("Spectrum", value: $spectralStrength, range: 0...1)
+                if shaderModel == .material {
+                    control("Directional stretch", value: $anisotropy, range: 0...0.9)
+                    control("Highlight width", value: $highlightWidth, range: 0.06...0.35)
+                    control("Microstructure", value: $grainStrength, range: 0...0.25)
+                }
                 HStack {
                     Button("Center tilt") { roll = 0; pitch = 0 }
                     Spacer()
@@ -302,6 +410,9 @@ struct CardFoilLabView: View {
             writeReadyMarker()
         }
         .onChange(of: material) { _, _ in resetMaterial() }
+        .onChange(of: shaderModel) { _, model in
+            if model == .slice2 { compareSlice2 = false }
+        }
         .onChange(of: legacyFrame) { _, _ in writeReadyMarker() }
         .onChange(of: metalFrame) { _, _ in writeReadyMarker() }
         .accessibilityIdentifier("card-foil-lab")
@@ -319,23 +430,23 @@ struct CardFoilLabView: View {
     private func applyLaunchPreset() {
         guard !initializedPreset else { return }
         initializedPreset = true
-        switch launchPreset {
+        let preset = launchPreset ?? "neutral"
+        shaderModel = preset.hasPrefix("slice2-") ? .slice2 : .material
+        let state = preset.hasPrefix("slice2-") ? String(preset.dropFirst(7)) : preset
+        switch state {
         case "foil": material = .foil
         case "reverse": material = .reverse
         case "neon": material = .neon
         default: material = .holo
         }
         resetMaterial()
-        switch launchPreset {
+        switch state {
         case "tilt-left": roll = -1; pitch = 0.5
         case "tilt-right": roll = 1; pitch = -0.5
         default: roll = 0; pitch = 0
         }
-        applyPresetIntensity()
-    }
-
-    private func applyPresetIntensity() {
-        if launchPreset == "zero-intensity" { intensity = 0 }
+        if state == "zero-intensity" { intensity = 0 }
+        if state == "grain-off" { grainStrength = 0 }
     }
 
     private func writeReadyMarker() {
@@ -358,6 +469,12 @@ struct CardFoilLabView: View {
             "legacyFrame": rect(legacyFrame),
             "metalFrame": rect(metalFrame),
             "intensity": intensity,
+            "shaderModel": shaderModel.rawValue,
+            "material": material.rawValue,
+            "reference": compareSlice2 && shaderModel == .material ? "Slice 2" : "Legacy",
+            "anisotropy": anisotropy,
+            "highlightWidth": highlightWidth,
+            "grainStrength": grainStrength,
             "roll": roll,
             "pitch": pitch
         ]
@@ -375,10 +492,14 @@ struct CardFoilLabView: View {
         intensity = Double(inputs.intensity)
         roughness = Double(inputs.roughness)
         spectralStrength = Double(inputs.spectralStrength)
+        let profile = CardFoilMaterialProfile(material: material)
+        anisotropy = Double(profile.anisotropy)
+        highlightWidth = Double(profile.highlightWidth)
+        grainStrength = Double(profile.grainStrength)
     }
 
     private func sample(_ title: String, backend: CardFinishRendererSelection.Backend,
-                        frame: Binding<CGRect>) -> some View {
+                        model: CardFoilShaderModel, frame: Binding<CGRect>) -> some View {
         VStack(spacing: 8) {
             RoundedRectangle(cornerRadius: 12)
                 .fill(LinearGradient(colors: [.indigo, .black, .teal], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -395,7 +516,8 @@ struct CardFoilLabView: View {
                 }
                 .overlay {
                     CardFinishSurfaceRenderer(renderPlan: plan, cornerRadius: 12, tilt: tilt,
-                                              backend: backend, tuning: tuning)
+                                              backend: backend, tuning: tuning,
+                                              shaderModel: model, materialTuning: materialProfile)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
