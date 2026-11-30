@@ -252,10 +252,10 @@ final class CardFinishRenderPlanTests: XCTestCase {
 
     func testShaderInputsClampInvalidAndExtremeValues() {
         let input = CardFoilShaderInputs(
-            tilt: CGSize(width: .infinity, height: -4),
-            intensity: .nan, roughness: -8, spectralStrength: 8, neon: false
+            tilt: CGSize(width: CGFloat.infinity, height: CGFloat(-4)),
+            intensity: Float.nan, roughness: -8, spectralStrength: 8, neon: false
         )
-        XCTAssertEqual(input.tilt, .init(width: 0, height: -1))
+        XCTAssertEqual(input.tilt, CGSize(width: CGFloat(0), height: CGFloat(-1)))
         XCTAssertEqual(input.intensity, 0)
         XCTAssertEqual(input.roughness, 0.12, accuracy: 0.0001)
         XCTAssertEqual(input.spectralStrength, 1)
