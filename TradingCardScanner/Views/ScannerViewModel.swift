@@ -1611,10 +1611,12 @@ final class ScannerViewModel: ObservableObject {
     @Published private(set) var pendingSlabConversionOffer: PendingSlabConversionOffer?
     @Published private(set) var receipt: ScanReceipt?
     @Published private(set) var gradedPriceUpdatedScanID: RecentScan.ID?
-    @Published private(set) var recent: [RecentScan] = []
-    /// The complete successful session projection. `recent` is intentionally
-    /// capped to the five-card inline rail and is never used for accounting.
+    /// The complete successful session projection, newest first. The inline
+    /// rail, the session pill and Review session all read this one list.
     @Published private(set) var sessionScans: [RecentScan] = []
+    /// The inline rail's cards. A read-only view of `sessionScans` so the rail
+    /// can never drift from Review session.
+    var recent: [RecentScan] { sessionScans }
     /// Authoritative consecutive-scan history. `recent` is only the visual rail;
     /// duplicate correctness never depends on its ordering or contents.
     private(set) var committedSessionHistory: [CommittedSessionScan] = []
@@ -1663,7 +1665,6 @@ final class ScannerViewModel: ObservableObject {
     /// Keep bounded presentation history for held-copy authorization and
     /// spatial proofs. Automatic duplicate routing uses only the latest entry.
     private static let committedHistoryLimit = CardLatch.recentlyConsumedLimit
-    private static let recentScanLimit = 5
 
     private let catalog: CardCatalog
     private let unresolvedScanStore: UnresolvedScanStore
@@ -2639,7 +2640,6 @@ final class ScannerViewModel: ObservableObject {
         activeQuoteRefreshID = nil
         priceCheckResult = nil
         presentedPriceCheckSubject = nil
-        recent.removeAll()
         sessionScans.removeAll()
         committedSessionHistory.removeAll()
         pendingGradedCertificationRefinements.removeAll()
@@ -3587,7 +3587,6 @@ final class ScannerViewModel: ObservableObject {
               isStorageGenerationCurrent else { return false }
 
         sessionScans.removeAll { $0.id == scanID }
-        recent.removeAll { $0.id == scanID }
         removeCommittedHistory(for: scanID)
         spatialResetProofs.removeAll { $0.encounterID == removedHistoryEntry?.encounterID }
 
@@ -4079,7 +4078,6 @@ final class ScannerViewModel: ObservableObject {
         // The copy now lives in the report row. A receipt or banner still
         // pointing at the verified row could only fail against it.
         sessionScans.removeAll { $0.id == scanID }
-        recent.removeAll { $0.id == scanID }
         removeCommittedHistory(for: scanID)
         if receipt?.scanID == scanID {
             receipt = nil
@@ -4225,9 +4223,6 @@ final class ScannerViewModel: ObservableObject {
         if let index = sessionScans.firstIndex(where: { $0.id == scan.id }) {
             sessionScans[index] = replacement
         }
-        if let index = recent.firstIndex(where: { $0.id == scan.id }) {
-            recent[index] = replacement
-        }
         if scan.subject.slab == nil {
             queueFallbackPrice(
                 for: scan.card,
@@ -4332,9 +4327,6 @@ final class ScannerViewModel: ObservableObject {
         )
         if let index = sessionScans.firstIndex(where: { $0.id == scan.id }) {
             sessionScans[index] = replacement
-        }
-        if let index = recent.firstIndex(where: { $0.id == scan.id }) {
-            recent[index] = replacement
         }
         if let current = receipt, current.scanID == scan.id {
             receipt = current.updating(for: replacement)
@@ -5129,7 +5121,6 @@ final class ScannerViewModel: ObservableObject {
 
     private func removeCommittedScanProjection(_ scanID: RecentScan.ID) {
         sessionScans.removeAll { $0.id == scanID }
-        recent.removeAll { $0.id == scanID }
         removeCommittedHistory(for: scanID)
         successCount = max(0, successCount - 1)
     }
@@ -5137,9 +5128,6 @@ final class ScannerViewModel: ObservableObject {
     private func replaceCommittedScanProjection(_ scan: RecentScan) {
         if let index = sessionScans.firstIndex(where: { $0.id == scan.id }) {
             sessionScans[index] = scan
-        }
-        if let index = recent.firstIndex(where: { $0.id == scan.id }) {
-            recent[index] = scan
         }
         if let index = committedSessionHistory.firstIndex(where: { $0.id == scan.id }) {
             let previous = committedSessionHistory[index]
@@ -5398,9 +5386,6 @@ final class ScannerViewModel: ObservableObject {
         if let index = sessionScans.firstIndex(where: { $0.id == scanID }) {
             sessionScans[index] = replacement
         }
-        if let index = recent.firstIndex(where: { $0.id == scanID }) {
-            recent[index] = replacement
-        }
         if receipt?.scanID == scanID {
             receipt = receipt?.updating(price: finalQuote)
             if let receipt { scheduleReceiptDismissal(for: receipt) }
@@ -5489,7 +5474,6 @@ final class ScannerViewModel: ObservableObject {
             }
             if refinedMutation.wasDuplicate {
                 sessionScans.removeAll { $0.id == scan.id }
-                recent.removeAll { $0.id == scan.id }
                 committedSessionHistory.removeAll { $0.id == scan.id }
                 successCount = max(0, successCount - 1)
                 if receipt?.scanID == scan.id {
@@ -5514,9 +5498,6 @@ final class ScannerViewModel: ObservableObject {
         let refinedScan = scan.updating(subject: updatedSubject, mutation: mutation)
         if let index = sessionScans.firstIndex(where: { $0.id == scan.id }) {
             sessionScans[index] = refinedScan
-        }
-        if let index = recent.firstIndex(where: { $0.id == scan.id }) {
-            recent[index] = refinedScan
         }
         if let index = committedSessionHistory.firstIndex(where: { $0.id == scan.id }) {
             let previousCommit = committedSessionHistory[index]
@@ -5556,13 +5537,9 @@ final class ScannerViewModel: ObservableObject {
             encounterID: candidate.encounterID
         )
 
-        // Both are projections of the same successful store mutation. The full
-        // session list is kept for review and accounting; only the rail is capped.
+        // The session list is the projection of this successful store
+        // mutation; review, accounting and the rail all read it.
         sessionScans.insert(scan, at: 0)
-        recent.insert(scan, at: 0)
-        if recent.count > Self.recentScanLimit {
-            recent.removeLast(recent.count - Self.recentScanLimit)
-        }
         committedSessionHistory.append(committed)
         if committedSessionHistory.count > Self.committedHistoryLimit {
             committedSessionHistory.removeFirst(
@@ -6399,9 +6376,6 @@ final class ScannerViewModel: ObservableObject {
 
             let replacement = scan.updating(price: quote ?? scan.price, isPricePending: isPricePending)
             sessionScans[index] = replacement
-            if let recentIndex = recent.firstIndex(where: { $0.id == scan.id }) {
-                recent[recentIndex] = replacement
-            }
             updatedScanIDs.insert(scan.id)
         }
 
@@ -7286,7 +7260,6 @@ final class ScannerViewModel: ObservableObject {
                 )
             )
         }
-        recent = Array(sessionScans.prefix(5))
         receipt = ScanReceipt(
             scanID: sessionScans[0].id,
             name: showsAttention ? "Ragavan, Nimble Pilferer" : "Duskull",

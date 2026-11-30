@@ -241,19 +241,22 @@ struct CatalogCardArtworkSource: Equatable, Sendable {
             game: card.cardGame, setCode: card.setCode, collectorNumber: card.cardNumber,
             thumbnailURL: card.lowImageURL, imageURL: card.highImageURL,
             prefersFullSize: prefersFullSize, providerID: providerID,
-            providerSetID: providerID.flatMap { PokemonTCGCSVMapping.byCardID[$0]?.setID }
+            providerSetID: providerID.flatMap { PokemonTCGCSVMapping.byCardID[$0]?.setID },
+            marketProductID: card.tcgplayerProductID
         )
     }
 
     /// A just-identified printing, before or without a collection row. The
     /// identity fields match `init(collectedCard:)`, so a scan shows the same
     /// recovered artwork its saved row will.
-    init(identifiedCard card: IdentifiedCard, thumbnailURL: URL?, imageURL: URL?, prefersFullSize: Bool) {
+    init(identifiedCard card: IdentifiedCard, thumbnailURL: URL?, imageURL: URL?, prefersFullSize: Bool,
+         marketProductID: String? = nil) {
         self.init(
             game: card.game, setCode: card.setCode, collectorNumber: card.cardNumber,
             thumbnailURL: thumbnailURL, imageURL: imageURL,
             prefersFullSize: prefersFullSize, providerID: card.providerID,
-            providerSetID: PokemonTCGCSVMapping.byCardID[card.providerID]?.setID
+            providerSetID: PokemonTCGCSVMapping.byCardID[card.providerID]?.setID,
+            marketProductID: marketProductID
         )
     }
 
@@ -276,7 +279,8 @@ struct CatalogCardArtworkSource: Equatable, Sendable {
         prefersFullSize: Bool,
         limitlessArtworkAuthorized: Bool? = nil,
         providerID: String? = nil,
-        providerSetID: String? = nil
+        providerSetID: String? = nil,
+        marketProductID: String? = nil
     ) {
         let providerURLs = prefersFullSize
             ? [imageURL, thumbnailURL]
@@ -308,7 +312,16 @@ struct CatalogCardArtworkSource: Equatable, Sendable {
         } else {
             reviewedURLs = []
         }
-        let urls = Self.uniqueURLs(providerURLs + reviewedURLs + [derivedURL])
+        // Last resort: the exact TCGplayer product this printing already links
+        // to and is priced from. Some provider sets (for example MEP promos)
+        // publish no artwork at all; the product photo is the same printing.
+        let marketURLs: [URL?] = marketProductID.flatMap { id -> [URL?]? in
+            guard !id.isEmpty, id.utf8.allSatisfy({ (48...57).contains($0) }), id.contains(where: { $0 != "0" }) else { return nil }
+            let thumbnail = URL(string: "https://tcgplayer-cdn.tcgplayer.com/product/\(id)_400w.jpg")
+            let full = URL(string: "https://tcgplayer-cdn.tcgplayer.com/product/\(id)_in_1000x1000.jpg")
+            return prefersFullSize ? [full, thumbnail] : [thumbnail, full]
+        } ?? []
+        let urls = Self.uniqueURLs(providerURLs + reviewedURLs + [derivedURL] + marketURLs)
         primaryURL = urls.first
         fallbacks = Array(urls.dropFirst())
     }

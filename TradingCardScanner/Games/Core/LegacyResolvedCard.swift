@@ -123,7 +123,10 @@ enum LegacyResolvedCard: Identifiable, Sendable {
             if let m26 = PokemonM26Catalog.entry(for: card) { return m26.number }
             if let promo = PokemonDeltaReignCatalog.card(for: card), promo.isPromo { return promo.number }
             if let printed = ReviewedPokemonProductIdentity.printedNumber(for: card) { return printed }
-            if PokemonCatalogRegistry.bundledSeed.descriptor(forProviderSetID: card.set.id)?.recognitionKind == .energy {
+            // Promo and Energy footers print no set total. A checklist's row
+            // count or the provider's zero is not one either.
+            let kind = PokemonCatalogRegistry.bundledSeed.descriptor(forProviderSetID: card.set.id)?.recognitionKind
+            if kind == .energy || kind == .promo || card.set.cardCount.official <= 0 {
                 return card.localId
             }
             return "\(card.localId)/\(card.set.cardCount.official)"

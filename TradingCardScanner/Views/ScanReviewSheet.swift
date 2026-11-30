@@ -25,6 +25,7 @@ struct ScanReviewSheet: View {
     @State private var didReportVariant = false
     @State private var isFixingMatch = false
     @State private var didReplaceCard = false
+    @State private var marketDestination: TCGplayerLinkBuilder.Destination?
 
     init(
         scan: RecentScan,
@@ -36,13 +37,17 @@ struct ScanReviewSheet: View {
         self.onDelete = onDelete
         _variant = State(initialValue: scan.resolved.variant)
         _resolution = State(initialValue: scan.resolved.resolution)
+        _marketDestination = State(initialValue: TCGplayerLinkBuilder.destination(
+            for: scan.card, variant: scan.resolved.variant, pokemonPrintRun: scan.pokemonPrintRun))
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    let artwork = scan.artwork(prefersFullSize: true)
+                    let artwork = CatalogCardArtworkSource(identifiedCard: scan.card,
+                        thumbnailURL: scan.thumbnailURL, imageURL: scan.displayImageURL,
+                        prefersFullSize: true, marketProductID: marketDestination?.productID)
                     Group {
                         if artwork.primaryURL != nil {
                             CatalogCachedImage(url: artwork.primaryURL, fallbacks: artwork.fallbacks)
@@ -79,9 +84,8 @@ struct ScanReviewSheet: View {
                         }
                     }
                     scanPrice
-                    if let destination = TCGplayerLinkBuilder.destination(
-                        for: scan.card, variant: variant, pokemonPrintRun: scan.pokemonPrintRun) {
-                        CardDetailMarketplaceButton(destination: destination)
+                    if let marketDestination {
+                        CardDetailMarketplaceButton(destination: marketDestination)
                     }
 
                     if let correctionFailure {
@@ -95,6 +99,17 @@ struct ScanReviewSheet: View {
                 }
                 .padding(20)
                 .contentWidthLimit(.standard)
+            }
+            .task(id: variant?.id) {
+                // A checklist-resolved card carries no market handle; recover
+                // the exact product so the price can be checked and pictured.
+                marketDestination = TCGplayerLinkBuilder.destination(
+                    for: scan.card, variant: variant, pokemonPrintRun: scan.pokemonPrintRun)
+                guard marketDestination == nil else { return }
+                let recovered = await PokemonMarketProductRecovery.shared.destination(
+                    for: scan.card, variant: variant, pokemonPrintRun: scan.pokemonPrintRun)
+                guard !Task.isCancelled else { return }
+                marketDestination = recovered
             }
             .navigationTitle("Scanned")
             .navigationBarTitleDisplayMode(.inline)

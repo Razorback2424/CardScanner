@@ -65,6 +65,71 @@ final class TCGplayerLinkTests: XCTestCase {
         XCTAssertNil(row.tcgplayerURL)
     }
 
+    // MARK: - Checklist-only promo (MEP 105 Mew)
+
+    /// The live TCGdex record: no artwork, official count 0, exact product.
+    private static let liveMEPMew = #"{"id":"mep-105","localId":"105","name":"Mew","rarity":"Promo","set":{"id":"mep","name":"MEP Black Star Promos","cardCount":{"total":112,"official":0}},"variants":{"firstEdition":false,"holo":true,"normal":false,"reverse":false,"wPromo":false},"variants_detailed":[{"type":"holo","size":"standard","thirdParty":{"cardmarket":895621,"tcgplayer":713288},"variantId":"jr7oetx1mqug9","pricing":{"tcgplayer":{"unit":"USD","holofoil":{"productId":713288,"marketPrice":16.76}}}},{"type":"holo","size":"jumbo","variantId":"slwlv6rn87"}]}"#
+
+    /// What the on-device checklist resolves: identity and finish only, and a
+    /// checklist row count where a printed total would be.
+    private func checklistMEPMew(name: String = "Mew") -> IdentifiedCard {
+        .pokemon(TCGdexCard(id: "mep-105", localId: "105", name: name, image: nil, rarity: "Promo",
+            set: .init(id: "mep", name: "MEP Black Star Promos", cardCount: .init(total: 149, official: 149)),
+            variants: .init(firstEdition: false, holo: true, normal: false, reverse: false, wPromo: nil),
+            pricing: nil, variantsDetailed: nil, projectedCatalogVariants: [.holo]), setCode: "MEP")
+    }
+
+    private func liveRecovery(_ json: String = TCGplayerLinkTests.liveMEPMew) -> PokemonMarketProductRecovery {
+        PokemonMarketProductRecovery { _, _ in try JSONDecoder().decode(TCGdexCard.self, from: Data(json.utf8)) }
+    }
+
+    func testChecklistOnlyPromoRecoversTheExactPricedProduct() async throws {
+        let offline = checklistMEPMew()
+        XCTAssertNil(TCGplayerLinkBuilder.destination(for: offline, variant: .holo),
+                     "The checklist alone carries no market handle")
+        XCTAssertTrue(PokemonMarketProductRecovery.needsRecovery(offline))
+        let recovered = await liveRecovery().destination(for: offline, variant: .holo, pokemonPrintRun: nil)
+        XCTAssertEqual(recovered?.url.absoluteString, "https://www.tcgplayer.com/product/713288?Printing=Holofoil")
+        XCTAssertEqual(recovered?.productID, "713288")
+    }
+
+    func testProductRecoveryRefusesADifferentCardUnsupportedFinishOrOutage() async throws {
+        let renamed = await liveRecovery().destination(for: checklistMEPMew(name: "Mewtwo"), variant: .holo,
+                                                       pokemonPrintRun: nil)
+        XCTAssertNil(renamed, "A record for another card is never borrowed")
+        let reverse = await liveRecovery().destination(for: checklistMEPMew(), variant: .reverse, pokemonPrintRun: nil)
+        XCTAssertNil(reverse, "Only a finish the scanned identity supports")
+        let outage = PokemonMarketProductRecovery { _, _ in throw TCGdexError.providerUnavailable }
+        let failed = await outage.destination(for: checklistMEPMew(), variant: .holo, pokemonPrintRun: nil)
+        XCTAssertNil(failed)
+        let live = try JSONDecoder().decode(TCGdexCard.self, from: Data(Self.liveMEPMew.utf8))
+        XCTAssertFalse(PokemonMarketProductRecovery.needsRecovery(.pokemon(live, setCode: "MEP")))
+    }
+
+    func testPromoNumberNeverShowsAnInventedSetTotal() throws {
+        XCTAssertEqual(checklistMEPMew().identifier, "MEP 105", "Checklist row count is not a printed total")
+        let live = try JSONDecoder().decode(TCGdexCard.self, from: Data(Self.liveMEPMew.utf8))
+        XCTAssertEqual(IdentifiedCard.pokemon(live, setCode: "MEP").identifier, "MEP 105", "Provider zero is not a total")
+        let expansion = try JSONDecoder().decode(TCGdexCard.self, from: Data(#"{"id":"sv01-001","localId":"001","name":"Pineco","set":{"id":"sv01","name":"Scarlet & Violet","cardCount":{"total":258,"official":198}}}"#.utf8))
+        XCTAssertEqual(IdentifiedCard.pokemon(expansion, setCode: "SVI").identifier, "SVI 001/198")
+    }
+
+    func testExactMarketProductPicturesAPrintingWithNoProviderArtwork() {
+        let source = CatalogCardArtworkSource(identifiedCard: checklistMEPMew(), thumbnailURL: nil, imageURL: nil,
+                                              prefersFullSize: true, marketProductID: "713288")
+        let urls = [source.primaryURL].compactMap { $0 } + source.fallbacks
+        XCTAssertTrue(urls.contains(URL(string: "https://tcgplayer-cdn.tcgplayer.com/product/713288_in_1000x1000.jpg")!))
+        XCTAssertNotNil(source.primaryURL)
+        let provider = URL(string: "https://assets.tcgdex.net/en/me/mep/105/high.png")!
+        let withProvider = CatalogCardArtworkSource(identifiedCard: checklistMEPMew(), thumbnailURL: nil,
+            imageURL: provider, prefersFullSize: true, marketProductID: "713288")
+        XCTAssertEqual(withProvider.primaryURL, provider, "Provider artwork stays first")
+        let invalid = CatalogCardArtworkSource(identifiedCard: checklistMEPMew(), thumbnailURL: nil, imageURL: nil,
+                                               prefersFullSize: true, marketProductID: "0")
+        XCTAssertFalse(([invalid.primaryURL].compactMap { $0 } + invalid.fallbacks)
+            .contains { $0.host == "tcgplayer-cdn.tcgplayer.com" })
+    }
+
     private func pricedPokemon() throws -> IdentifiedCard {
         let pokemon = try JSONDecoder().decode(TCGdexCard.self, from: Data(#"{"id":"svp-1","localId":"1","name":"Test","set":{"id":"svp","name":"Set","cardCount":{"total":2,"official":2}},"variants":{"firstEdition":false,"holo":true,"normal":false,"reverse":false},"pricing":{"tcgplayer":{"holofoil":{"marketPrice":12.5,"productId":123456}}}}"#.utf8))
         return .pokemon(pokemon, setCode: "SVP")

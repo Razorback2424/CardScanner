@@ -10,6 +10,8 @@ struct PriceCheckResultView: View {
     let initialResult: PriceCheckResult
     @State private var isShowingSettings = false
     @State private var isSharing = false
+    /// Recovered only when the resolved card carries no market handle of its own.
+    @State private var recoveredDestination: TCGplayerLinkBuilder.Destination?
 
     private var result: PriceCheckResult {
         guard let live = model.priceCheckResult, live.id == initialResult.id else {
@@ -29,12 +31,22 @@ struct PriceCheckResultView: View {
                     artwork
                     identity
                     quote
-                    if let destination = TCGplayerLinkBuilder.destination(for: result.resolvedScan) {
+                    if let destination = marketDestination {
                         CardDetailMarketplaceButton(destination: destination)
                     }
                 }
                 .padding(20)
                 .contentWidthLimit(.standard)
+            }
+            .task(id: recoveryKey) {
+                recoveredDestination = nil
+                let scan = result.resolvedScan
+                guard scan.request.subject.slab == nil,
+                      TCGplayerLinkBuilder.destination(for: scan) == nil else { return }
+                let recovered = await PokemonMarketProductRecovery.shared.destination(
+                    for: scan.card, variant: scan.resolved.variant, pokemonPrintRun: scan.pokemonPrintRun)
+                guard !Task.isCancelled else { return }
+                recoveredDestination = recovered
             }
             .navigationTitle("Price Check")
             .navigationBarTitleDisplayMode(.inline)
@@ -70,6 +82,17 @@ struct PriceCheckResultView: View {
         }
     }
 
+    /// Slabs never get a raw marketplace link; see `TCGplayerLinkBuilder`.
+    private var marketDestination: TCGplayerLinkBuilder.Destination? {
+        TCGplayerLinkBuilder.destination(for: result.resolvedScan)
+            ?? (result.resolvedScan.request.subject.slab == nil ? recoveredDestination : nil)
+    }
+
+    private var recoveryKey: String {
+        [result.card.providerID, result.resolved.variant?.id ?? "", result.pokemonPrintRun?.rawValue ?? ""]
+            .joined(separator: "|")
+    }
+
     private var sharePrice: CardSharePrice? {
         CardSharePrice(priceCheck: result)
     }
@@ -88,7 +111,8 @@ struct PriceCheckResultView: View {
 
     private var artwork: some View {
         let source = CatalogCardArtworkSource(identifiedCard: result.card, thumbnailURL: result.card.thumbnailImageURL,
-                                              imageURL: result.card.displayImageURL, prefersFullSize: true)
+                                              imageURL: result.card.displayImageURL, prefersFullSize: true,
+                                              marketProductID: marketDestination?.productID)
         return Group {
             if source.primaryURL != nil {
                 CatalogCachedImage(url: source.primaryURL, fallbacks: source.fallbacks)
