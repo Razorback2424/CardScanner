@@ -235,6 +235,7 @@ struct CollectionView: View {
     @State private var collectionRefreshFeedback: CollectionRefreshFeedback?
     /// Debug launch routes open their destination once per Collection visit.
     @State private var didOpenLaunchDestination = false
+    @State private var collectionPathDepth: Int?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The collection's destinations, pushed onto the hosting stack after
@@ -303,6 +304,11 @@ struct CollectionView: View {
         // Collection is a screen pushed onto the hosting stack on every size
         // class: its grid fills the width and a card pushes its detail.
         return collectionRoot(snapshot)
+            .onAppear {
+                if collectionPathDepth == nil {
+                    collectionPathDepth = navigationPath.count
+                }
+            }
             .navigationDestination(for: Destination.self) { destination in
                 destinationView(destination, in: snapshot)
             }
@@ -586,7 +592,9 @@ struct CollectionView: View {
                                 CollectionCardTile(
                                     row: entry.row,
                                     unpricedReason: entry.unpricedReason,
-                                    artworkReason: entry.artworkReason
+                                    artworkReason: entry.artworkReason,
+                                    allowsLiveFinishMotion: !isShowingSettings && !isShowingFilters
+                                        && collectionPathDepth == navigationPath.count
                                 )
                             }
                             .buttonStyle(CollectionTileButtonStyle())
@@ -1578,6 +1586,7 @@ struct CollectionCardTile: View {
     /// but display their attributed value instead of today's unit price/copies.
     let addedValue: Money?
     let addedQuantity: Int?
+    let allowsLiveFinishMotion: Bool
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
@@ -1600,7 +1609,8 @@ struct CollectionCardTile: View {
         artworkReason: ArtworkDiagnosticReason?,
         showDefaultFinish: Bool = true,
         addedValue: Money? = nil,
-        addedQuantity: Int? = nil
+        addedQuantity: Int? = nil,
+        allowsLiveFinishMotion: Bool = true
     ) {
         self.row = row
         self.unpricedReason = unpricedReason
@@ -1608,6 +1618,20 @@ struct CollectionCardTile: View {
         self.showDefaultFinish = showDefaultFinish
         self.addedValue = addedValue
         self.addedQuantity = addedQuantity
+        self.allowsLiveFinishMotion = allowsLiveFinishMotion
+    }
+
+    private var finishOverlay: CardFinishOverlay? {
+        guard row.itemKind == .rawCard, row.hasSpecularFinish else { return nil }
+        return CardFinishOverlay(
+            variant: row.variant,
+            resolution: row.variantResolution,
+            treatments: row.displayedMagicTreatmentEvidence.treatments,
+            cornerRadius: 10,
+            motionSource: cardFinishMotion,
+            allowsLiveMotion: allowsLiveFinishMotion,
+            tracksScrollVisibility: true
+        )
     }
 
     private var artworkSource: ArtworkSource {
@@ -1640,19 +1664,10 @@ struct CollectionCardTile: View {
                     CollectionCardArtwork(
                         userArtworkFilename: row.userArtworkFilename,
                         artworkSource: CatalogCardArtworkSource(collectionRow: row, prefersFullSize: true),
-                        placeholderText: artworkReason?.title
+                        placeholderText: artworkReason?.title,
+                        finishOverlay: finishOverlay
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                    if row.hasSpecularFinish {
-                        CardFinishOverlay(
-                            variant: row.variant,
-                            resolution: row.variantResolution,
-                            treatments: row.displayedMagicTreatmentEvidence.treatments,
-                            cornerRadius: 10,
-                            motionSource: cardFinishMotion
-                        )
-                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -1917,6 +1932,7 @@ private struct CollectionCardArtwork: View {
     let userArtworkFilename: String?
     let artworkSource: CatalogCardArtworkSource
     let placeholderText: String?
+    let finishOverlay: CardFinishOverlay?
 
     var body: some View {
         if let image = CollectionArtworkStore.image(
@@ -1926,11 +1942,17 @@ private struct CollectionCardArtwork: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
+                .overlay {
+                    if CardFinishArtworkSurface.allowsLocalPhoto(filename: userArtworkFilename) {
+                        finishOverlay
+                    }
+                }
         } else {
             CatalogCachedImage(
                 url: artworkSource.primaryURL,
                 fallbacks: artworkSource.fallbacks,
-                placeholderText: placeholderText
+                placeholderText: placeholderText,
+                finishOverlay: finishOverlay
             )
         }
     }
