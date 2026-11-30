@@ -34,6 +34,7 @@ actor OnePieceCatalogCoordinator {
     /// Generation accepted by collection authority, read by static adapters.
     nonisolated let active: OnePieceActiveCatalog?
     private var acceptanceTask: Task<Void, Never>?
+    private var acceptanceTaskBinding: UInt64 = 0
 
     init(store: OnePieceCatalogReleaseStore, client: (any OnePieceCatalogUpdateFetching)? = nil,
          rolloutMode: OnePieceCatalogRolloutMode = .disabled, active: OnePieceActiveCatalog? = nil) {
@@ -54,10 +55,17 @@ actor OnePieceCatalogCoordinator {
     func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
         guard let active else { return }
         acceptanceTask?.cancel()
+        acceptanceTask = nil
         let binding = active.beginBinding()
         // Installation is part of acceptance itself, whichever path accepts:
         // the activation stream, a launch bind or a consumer's current read.
-        await source.observeAcceptance { _ = active.install($0, binding: binding) }
+        await source.observeAcceptance(binding: binding) { _ = active.install($0, binding: binding) }
+        #if DEBUG
+        await bindSuspensionForTesting?(binding)
+        #endif
+        // A newer binding began while this one was suspended. It owns the
+        // listener; this one must neither replace nor outlive it.
+        guard active.isCurrentBinding(binding) else { return }
         // Keeps later activations flowing through acceptance even when no UI
         // consumer subscribes; each one installs as its acceptance commits.
         acceptanceTask = Task {
@@ -65,7 +73,17 @@ actor OnePieceCatalogCoordinator {
             _ = await source.currentSnapshot()
             for await _ in accepted { if Task.isCancelled { break } }
         }
+        acceptanceTaskBinding = binding
     }
+
+    #if DEBUG
+    private var bindSuspensionForTesting: (@Sendable (UInt64) async -> Void)?
+    func setBindSuspensionForTesting(_ hook: (@Sendable (UInt64) async -> Void)?) { bindSuspensionForTesting = hook }
+    /// The binding whose listener the coordinator owns, and that listener.
+    var acceptanceListenerForTesting: (binding: UInt64, task: Task<Void, Never>)? {
+        acceptanceTask.map { (acceptanceTaskBinding, $0) }
+    }
+    #endif
 
     /// Obsolete decoded releases stay verified on disk for recovery.
     private func releaseSupersededReleases() async {

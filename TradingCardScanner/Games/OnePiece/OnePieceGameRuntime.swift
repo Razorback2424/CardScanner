@@ -38,6 +38,8 @@ final class OnePieceActiveCatalog: @unchecked Sendable {
         lock.withLock { binding &+= 1; return binding }
     }
 
+    func isCurrentBinding(_ token: UInt64) -> Bool { lock.withLock { token == binding } }
+
     /// Installs a snapshot the current binding's collection authority accepted.
     /// A new storage session adopts its own accepted generation, even an older
     /// one; within a session revisions only move forward.

@@ -1010,6 +1010,130 @@ final class OnePieceActiveGenerationTests: XCTestCase {
         try await assertStaticConsumers(launch.runtimes, revision: 1)
     }
 
+    /// Resolves with the stream's first element, or nil once `limit` passes.
+    private func firstElement(_ stream: AsyncStream<GameCatalogSnapshot>, within limit: Duration = .seconds(3)) async -> Int? {
+        await withTaskGroup(of: Int?.self) { group in
+            group.addTask { var iterator = stream.makeAsyncIterator(); return await iterator.next()?.revision }
+            group.addTask { try? await Task.sleep(for: limit); return nil }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
+    }
+
+    @MainActor
+    func testStreamSubscriberRegisteredBeforeReturnReceivesAnImmediateAcceptanceWithoutARawEvent() async throws {
+        let rootNow = self.root(), rootNext = self.root()
+        defer { try? FileManager.default.removeItem(at: rootNow); try? FileManager.default.removeItem(at: rootNext) }
+        let launch = try self.launch(rootNow)
+        let revision2 = try self.launch(rootNext, seed: envelope(2)).active.current.snapshot
+        let container = try container()
+        launch.runtimes.configureCollectionAuthority(for: container, configurePricing: false)
+        // The raw source never emits: only an explicit acceptance can notify.
+        let authorized = CollectionAuthorizedActivationSource(source: FixedSnapshotSource(revision2), container: container)
+        XCTAssertEqual(authorized.acceptanceObserverCountForTesting, 0)
+        let stream = await authorized.activationSnapshots()
+        XCTAssertEqual(authorized.acceptanceObserverCountForTesting, 1, "Registered before the stream is returned")
+        // Same main-actor job as the return: no scheduling gap for a
+        // registration task to win or lose.
+        XCTAssertTrue(authorized.installSnapshot(revision2))
+        let delivered = await firstElement(stream)
+        XCTAssertEqual(delivered, 2)
+
+        // Ending the subscription removes its observer.
+        let second = await authorized.activationSnapshots()
+        XCTAssertEqual(authorized.acceptanceObserverCountForTesting, 2)
+        let consumer = Task { for await _ in second {} }
+        consumer.cancel()
+        _ = await consumer.value
+        let firstConsumer = Task { for await _ in stream {} }
+        firstConsumer.cancel()
+        _ = await firstConsumer.value
+        for _ in 0..<1_000 where authorized.acceptanceObserverCountForTesting > 0 { await Task.yield() }
+        XCTAssertEqual(authorized.acceptanceObserverCountForTesting, 0)
+    }
+
+    /// Holds the first binding at its post-registration suspension point
+    /// until released, so a newer binding can complete in between.
+    private actor BindGate {
+        private var calls = 0
+        private var held: CheckedContinuation<Void, Never>?
+        private var entered: CheckedContinuation<Void, Never>?
+        private var didEnter = false
+        func pass() async {
+            calls += 1
+            guard calls == 1 else { return }
+            didEnter = true; entered?.resume(); entered = nil
+            await withCheckedContinuation { held = $0 }
+        }
+        func waitUntilHeld() async {
+            if didEnter { return }
+            await withCheckedContinuation { entered = $0 }
+        }
+        func release() { held?.resume(); held = nil }
+    }
+
+    func testOverlappingBindingsLeaveTheNewestBindingOwningTheOnlyLiveListener() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let raw = try XCTUnwrap(launch.runtimes.runtime(for: .onePiece)?.activationSource)
+        let containerA = try container(), containerB = try container(), containerC = try container()
+        for container in [containerA, containerB, containerC] {
+            launch.runtimes.configureCollectionAuthority(for: container, configurePricing: false)
+        }
+        let sourceA = await CollectionAuthorizedActivationSource(source: raw, container: containerA)
+        let sourceB = await CollectionAuthorizedActivationSource(source: raw, container: containerB)
+        let gate = BindGate()
+        await launch.coordinator.setBindSuspensionForTesting { _ in await gate.pass() }
+
+        // A suspends after registering; B begins and completes meanwhile.
+        let bindA = Task { await launch.coordinator.bindAuthorizedSource(sourceA) }
+        await gate.waitUntilHeld()
+        await launch.coordinator.bindAuthorizedSource(sourceB)
+        let listenerBValue = await launch.coordinator.acceptanceListenerForTesting
+        let listenerB = try XCTUnwrap(listenerBValue)
+        await gate.release()
+        await bindA.value
+        // A resumed after B: it neither replaced nor cancelled B's listener.
+        let afterAValue = await launch.coordinator.acceptanceListenerForTesting
+        let afterA = try XCTUnwrap(afterAValue)
+        XCTAssertEqual(afterA.binding, listenerB.binding)
+        XCTAssertFalse(listenerB.task.isCancelled)
+
+        // B's listener alone carries a later activation, with no UI subscriber.
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        let accepted2 = await waitForAccepted(launch.active, revision: 2)
+        XCTAssertTrue(accepted2)
+        try await assertStaticConsumers(launch.runtimes, revision: 2)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerB)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+        // A's stale observer can still accept for A's own container but can
+        // never move the static generation.
+        let acceptedByA = await sourceA.currentSnapshot()
+        XCTAssertEqual(acceptedByA?.revision, 2)
+        XCTAssertEqual(launch.active.current.snapshot.catalog.generation,
+                       CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerB)?.generation)
+
+        // The next binding cancels the listener it replaces.
+        await launch.coordinator.setBindSuspensionForTesting(nil)
+        let sourceC = await CollectionAuthorizedActivationSource(source: raw, container: containerC)
+        await launch.coordinator.bindAuthorizedSource(sourceC)
+        let listenerCValue = await launch.coordinator.acceptanceListenerForTesting
+        let listenerC = try XCTUnwrap(listenerCValue)
+        XCTAssertNotEqual(listenerC.binding, listenerB.binding)
+        XCTAssertTrue(listenerB.task.isCancelled)
+        XCTAssertFalse(listenerC.task.isCancelled)
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(3), now: now) else {
+            return XCTFail("Revision 3 must activate")
+        }
+        let accepted3 = await waitForAccepted(launch.active, revision: 3)
+        XCTAssertTrue(accepted3)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerC)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+    }
+
     /// A managed price no fixture authority vouches for, so every acceptance
     /// must withdraw it and save, which runs the injected pre-save fault.
     private func seedWithdrawablePrice(in container: ModelContainer) -> String {
