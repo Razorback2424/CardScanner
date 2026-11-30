@@ -1,15 +1,95 @@
-import Metal
+import Foundation
 import SwiftUI
 
-/// Lazy and only queried for explicit experimental requests or the lab.
-/// Availability here is a conservative device/library check, not proof of a
-/// successful render. The automatic policy never activates Metal.
-enum CardFoilShaderSupport {
-    static let isAvailable: Bool = {
-        guard let device = MTLCreateSystemDefaultDevice(),
-              let library = device.makeDefaultLibrary() else { return false }
-        return library.functionNames.contains("cardFoilSurface")
-    }()
+/// One attempt per experimental host. SwiftUI's actual shape-style compiler,
+/// not Metal's public function list, is the authority for this gate.
+/// Compilation success is not proof of correct pixels or a frame-time bound.
+@MainActor
+final class CardFoilCompilationGate: ObservableObject {
+    enum Status: Equatable {
+        case idle
+        case compiling
+        case ready
+        case failed(String)
+
+        var isReady: Bool { self == .ready }
+        var isTerminal: Bool {
+            switch self {
+            case .ready, .failed: true
+            case .idle, .compiling: false
+            }
+        }
+
+        var label: String {
+            switch self {
+            case .idle: "Not compiled"
+            case .compiling: "Compiling Metal"
+            case .ready: "Metal compiled"
+            case .failed: "Metal compilation failed — legacy fallback"
+            }
+        }
+    }
+
+    @Published private(set) var status: Status = .idle
+    private let compile: @MainActor () async throws -> Void
+    private var inFlight: Task<Void, Never>?
+
+    init(compile: @escaping @MainActor () async throws -> Void = {
+        let input = CardFoilShaderInputs(material: .genericHolo, tilt: .zero)
+        try await input.shader.compile(as: .shapeStyle)
+    }) {
+        self.compile = compile
+    }
+
+    func prepare() async {
+        if let inFlight {
+            await inFlight.value
+            return
+        }
+        guard status == .idle else { return }
+        status = .compiling
+        let start = ProcessInfo.processInfo.systemUptime
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                try await self.compile()
+                self.status = .ready
+            } catch {
+                self.status = .failed(String(describing: error))
+            }
+            let elapsed = (ProcessInfo.processInfo.systemUptime - start) * 1_000
+            CardFinishPerformanceDiagnostics.shared.shaderCompilationFinished(
+                success: self.status.isReady, milliseconds: elapsed
+            )
+            self.inFlight = nil
+        }
+        inFlight = task
+        await task.value
+    }
+}
+
+private struct CardFoilShaderReadyKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var cardFoilShaderReady: Bool {
+        get { self[CardFoilShaderReadyKey.self] }
+        set { self[CardFoilShaderReadyKey.self] = newValue }
+    }
+}
+
+/// Constructed only for explicit shader requests. Production automatic
+/// selection does not instantiate or observe this compilation gate.
+struct CardFoilExperimentalHost<Content: View>: View {
+    @StateObject private var gate = CardFoilCompilationGate()
+    let content: Content
+
+    var body: some View {
+        content
+            .environment(\.cardFoilShaderReady, gate.status.isReady)
+            .task { await gate.prepare() }
+    }
 }
 
 /// Value-only inputs shared by the lab and the production experiment.
@@ -94,7 +174,7 @@ private struct CardFoilShaderRenderer: View {
     let inputs: CardFoilShaderInputs
 
     var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated()
+        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(backend: .shader)
         GeometryReader { proxy in
             let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             switch coverage {
@@ -118,6 +198,16 @@ private struct CardFoilShaderRenderer: View {
 /// Deterministic, offline laboratory: no collection writes, device sensor
 /// subscription, time-driven animation, downloaded image or new texture.
 struct CardFoilLabView: View {
+    @StateObject private var gate = CardFoilCompilationGate()
+
+    /// Recognize only the explicit debug launch route before app bootstrap.
+    static var isRequested: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-ui_debug_route"),
+              arguments.indices.contains(index + 1) else { return false }
+        return arguments[index + 1] == "CardFoilLab"
+    }
+
     private enum Material: String, CaseIterable, Identifiable {
         case foil = "Foil", holo = "Holo", reverse = "Reverse", neon = "Neon"
         var id: Self { self }
@@ -139,6 +229,7 @@ struct CardFoilLabView: View {
     @State private var intensity = 0.70
     @State private var roughness = 0.36
     @State private var spectralStrength = 0.82
+    @State private var initializedPreset = false
 
     private var tilt: CGSize { CGSize(width: roll, height: pitch) }
     private var plan: CardFinishRenderPlan {
@@ -166,16 +257,15 @@ struct CardFoilLabView: View {
                 .pickerStyle(.segmented)
                 HStack(alignment: .top, spacing: 12) {
                     sample("Legacy", backend: .legacy)
-                    if CardFoilShaderSupport.isAvailable {
-                        sample("Metal", backend: .shader)
-                    } else {
-                        VStack {
-                            Image(systemName: "exclamationmark.triangle")
-                            Text("Metal unavailable").font(.caption)
-                            Text("Device or function check failed").font(.caption2)
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
+                    sample(gate.status.isReady ? "Metal" : "Legacy fallback",
+                           backend: gate.status.isReady ? .shader : .legacy)
+                }
+                Text(gate.status.label)
+                    .font(.caption.weight(.medium))
+                    .accessibilityIdentifier("card-foil-compilation-status")
+                if case .failed(let message) = gate.status {
+                    Text(message).font(.caption2).foregroundStyle(.secondary)
+                        .textSelection(.enabled)
                 }
                 if reduceTransparency {
                     Text("Reduce Transparency: reflection disabled").font(.caption)
@@ -203,8 +293,62 @@ struct CardFoilLabView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemBackground))
-        .onChange(of: material, initial: true) { _, _ in resetMaterial() }
+        .task {
+            applyLaunchPreset()
+            await gate.prepare()
+            writeReadyMarker()
+        }
+        .onChange(of: material) { _, _ in
+            resetMaterial()
+            applyPresetIntensity()
+        }
         .accessibilityIdentifier("card-foil-lab")
+    }
+
+    /// Fixed inputs for screenshots. Presets use the existing debug-state
+    /// argument; they do not modify persisted settings or collection data.
+    private var launchPreset: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-ui_debug_state"),
+              arguments.indices.contains(index + 1) else { return nil }
+        return arguments[index + 1]
+    }
+
+    private func applyLaunchPreset() {
+        guard !initializedPreset else { return }
+        initializedPreset = true
+        switch launchPreset {
+        case "foil": material = .foil
+        case "reverse": material = .reverse
+        case "neon": material = .neon
+        default: material = .holo
+        }
+        resetMaterial()
+        switch launchPreset {
+        case "tilt-left": roll = -1; pitch = 0.5
+        case "tilt-right": roll = 1; pitch = -0.5
+        default: roll = 0; pitch = 0
+        }
+        applyPresetIntensity()
+    }
+
+    private func applyPresetIntensity() {
+        if launchPreset == "zero-intensity" { intensity = 0 }
+    }
+
+    private func writeReadyMarker() {
+        guard gate.status.isTerminal else { return }
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-ui_debug_ready_path"),
+              arguments.indices.contains(index + 1) else { return }
+        let record: [String: Any] = [
+            "cardFoilLabReady": true,
+            "shaderCompiled": gate.status.isReady,
+            "status": gate.status.label,
+            "preset": launchPreset ?? "neutral"
+        ]
+        guard let data = try? JSONSerialization.data(withJSONObject: record) else { return }
+        try? data.write(to: URL(fileURLWithPath: arguments[index + 1]), options: .atomic)
     }
 
     private func resetMaterial() {

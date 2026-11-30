@@ -15,6 +15,10 @@ struct TradingCardScannerApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+#if DEBUG
+        // The isolated lab is a graphics experiment, not an app session.
+        if CardFoilLabView.isRequested { return }
+#endif
         CollectionWriteSerializer.enforcesOwnershipRule =
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         // Proxy builds: gap filling on by default; retire any saved customer key.
@@ -37,13 +41,26 @@ struct TradingCardScannerApp: App {
     @MainActor static var lastBootstrapErrorCategory: String?
 
     var body: some Scene {
+        WindowGroup {
+#if DEBUG
+            if CardFoilLabView.isRequested {
+                CardFoilLabView()
+            } else {
+                normalSession
+            }
+#else
+            normalSession
+#endif
+        }
+    }
+
+    private var normalSession: some View {
         // Register these scene dependencies before building the overlay host.
         // Storage can finish before catalog preparation; that later runtime
         // publication must rebuild the session branch as well.
         let storageState = storageBootstrap.state
         let preparedRuntimes = runtimes
-        return WindowGroup {
-            AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
+        return AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
                 switch storageState {
                 case .ready(let session):
                     if let runtimes = preparedRuntimes {
@@ -88,7 +105,6 @@ struct TradingCardScannerApp: App {
                 self.runtimes = runtimes
                 await runtimes.refreshCatalogsAtLaunch()
             }
-        }
     }
 }
 

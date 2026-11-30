@@ -250,6 +250,55 @@ final class CardFinishRenderPlanTests: XCTestCase {
         XCTAssertNil(CardFinishRendererSelection.shader.backend(for: inaccessible, shaderAvailable: true))
     }
 
+    @MainActor
+    func testShaderCompilationGateCoalescesRequestsAndCachesSuccess() async {
+        var attempts = 0
+        let gate = CardFoilCompilationGate {
+            attempts += 1
+            await Task.yield()
+        }
+        XCTAssertEqual(gate.status, .idle)
+        async let first: Void = gate.prepare()
+        async let second: Void = gate.prepare()
+        _ = await (first, second)
+        await gate.prepare()
+        XCTAssertEqual(attempts, 1)
+        XCTAssertEqual(gate.status, .ready)
+    }
+
+    @MainActor
+    func testShaderCompilationGateCachesFailureAndKeepsLegacy() async {
+        struct ExpectedFailure: Error {}
+        var attempts = 0
+        let gate = CardFoilCompilationGate {
+            attempts += 1
+            throw ExpectedFailure()
+        }
+        await gate.prepare()
+        await gate.prepare()
+        XCTAssertEqual(attempts, 1)
+        XCTAssertFalse(gate.status.isReady)
+        guard case .failed = gate.status else { return XCTFail("Expected compiler failure") }
+        let plan = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false,
+            reduceTransparency: false, policy: .live
+        )
+        XCTAssertEqual(CardFinishRendererSelection.shader.backend(for: plan,
+                    shaderAvailable: gate.status.isReady), .legacy)
+    }
+
+    @MainActor
+    func testActualShapeStyleCompilerOnDevice() async throws {
+#if targetEnvironment(simulator)
+        throw XCTSkip("Native Metal shape-style compilation is verified on a physical device; simulator lab captures remain supported.")
+#else
+        let gate = CardFoilCompilationGate()
+        await gate.prepare()
+        XCTAssertTrue(gate.status.isReady, String(describing: gate.status))
+#endif
+    }
+
     func testShaderInputsClampInvalidAndExtremeValues() {
         let input = CardFoilShaderInputs(
             tilt: CGSize(width: CGFloat.infinity, height: CGFloat(-4)),

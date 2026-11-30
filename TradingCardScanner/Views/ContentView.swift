@@ -129,6 +129,14 @@ struct ContentView: View {
 #endif
 
     var body: some View {
+        if cardFinishRendererSelection == .shader {
+            CardFoilExperimentalHost(content: normalContent)
+        } else {
+            normalContent
+        }
+    }
+
+    private var normalContent: some View {
         TabView(selection: $selectedTab) {
             PortfolioView(
                 portfolio: portfolio,
@@ -199,9 +207,6 @@ struct ContentView: View {
         .overlay {
             if debugRoute == "CardShareReview" {
                 CardShareReviewView()
-            }
-            if debugRoute == "CardFoilLab" {
-                CardFoilLabView()
             }
 #if LOCAL_ONLY_SIGNING
             if debugRoute == "PricingSettingsReview" {

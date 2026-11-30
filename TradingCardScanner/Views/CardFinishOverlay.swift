@@ -19,6 +19,11 @@ final class CardFinishPerformanceDiagnostics {
     private(set) var overlayBodyEvaluationCount = 0
     private(set) var liveWrapperEvaluationCount = 0
     private(set) var surfaceBodyEvaluationCount = 0
+    private(set) var legacySurfaceEvaluationCount = 0
+    private(set) var shaderSurfaceEvaluationCount = 0
+    private(set) var shaderCompilationSuccessCount = 0
+    private(set) var shaderCompilationFailureCount = 0
+    private(set) var shaderCompilationMilliseconds: Double = 0
     private(set) var registrationCount = 0
     private(set) var unregistrationCount = 0
     private(set) var samplingStartCount = 0
@@ -51,6 +56,11 @@ final class CardFinishPerformanceDiagnostics {
         overlayBodyEvaluationCount = 0
         liveWrapperEvaluationCount = 0
         surfaceBodyEvaluationCount = 0
+        legacySurfaceEvaluationCount = 0
+        shaderSurfaceEvaluationCount = 0
+        shaderCompilationSuccessCount = 0
+        shaderCompilationFailureCount = 0
+        shaderCompilationMilliseconds = 0
         registrationCount = 0
         unregistrationCount = 0
         samplingStartCount = 0
@@ -108,9 +118,24 @@ final class CardFinishPerformanceDiagnostics {
 #endif
     }
 
-    func surfaceBodyEvaluated() {
+    func surfaceBodyEvaluated(backend: CardFinishRendererSelection.Backend) {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
         surfaceBodyEvaluationCount += 1
+        switch backend {
+        case .legacy: legacySurfaceEvaluationCount += 1
+        case .shader: shaderSurfaceEvaluationCount += 1
+        }
+#endif
+    }
+
+    func shaderCompilationFinished(success: Bool, milliseconds: Double) {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        if success {
+            shaderCompilationSuccessCount += 1
+        } else {
+            shaderCompilationFailureCount += 1
+        }
+        shaderCompilationMilliseconds += milliseconds
 #endif
     }
 
@@ -775,6 +800,7 @@ struct CardFinishOverlay: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.cardFinishPerformancePolicy) private var performancePolicy
     @Environment(\.cardFinishRendererSelection) private var rendererSelection
+    @Environment(\.cardFoilShaderReady) private var shaderReady
     @Environment(\.cardFinishScreenActive) private var screenActive
     @Environment(\.scenePhase) private var scenePhase
     private let motionSource: CardFinishMotionSource
@@ -846,7 +872,7 @@ struct CardFinishOverlay: View {
             Color.clear
             if let backend = rendererSelection.backend(
                 for: plan,
-                shaderAvailable: rendererSelection == .shader && CardFoilShaderSupport.isAvailable
+                shaderAvailable: shaderReady
             ) {
                 if plan.mode == .live {
                     CardFinishLiveRenderer(
@@ -989,7 +1015,7 @@ struct CardFinishLegacyRenderer: View {
     }
 
     var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated()
+        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(backend: .legacy)
         GeometryReader { proxy in
             ZStack {
                 ForEach(bands.indices, id: \.self) { index in
@@ -1068,6 +1094,8 @@ struct CardFinishPerformanceHUD: View {
                 Text("Finish perf · \(diagnostics.scenario) · \(diagnostics.rowCount) rows")
                     .font(.caption.weight(.semibold))
                 Text("renderers \(diagnostics.activeRendererCount) · policy \(diagnostics.overlayBodyEvaluationCount) · live \(diagnostics.liveWrapperEvaluationCount) · surface \(diagnostics.surfaceBodyEvaluationCount)")
+                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · shader \(diagnostics.shaderSurfaceEvaluationCount)")
+                Text("compile ok \(diagnostics.shaderCompilationSuccessCount) / fail \(diagnostics.shaderCompilationFailureCount) · \(diagnostics.shaderCompilationMilliseconds, specifier: "%.1f") ms")
                 Text("reg \(diagnostics.registrationCount) / unreg \(diagnostics.unregistrationCount) · start \(diagnostics.samplingStartCount) / stop \(diagnostics.samplingStopCount)")
                 Text("sensor \(diagnostics.sensorCallbackCount) · collection \(diagnostics.collectionDeliveryCount) · detail \(diagnostics.detailDeliveryCount)")
             }
