@@ -83,6 +83,9 @@ jobs:
           export UI_PREBUILT_APP_PATH="$RUNNER_TEMP/atmosphere-profile/Build/Products/ReleaseLocal-iphonesimulator/TradingCardScanner.app"
           test -d "$UI_PREBUILT_APP_PATH"
           export UI_PRESERVE_APP_DATA=1
+          # The runner reported primary LCD as display 1; foldable or other
+          # multi-display runtimes must not leave display selection implicit.
+          export UI_SCREENSHOT_DISPLAY=1
           for renderer in legacy staticPalette mesh metal imageWarp; do
             export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-captures/$renderer"
             bash scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal com.seankeller.CardScanner ArtworkAtmosphereLab "$renderer"

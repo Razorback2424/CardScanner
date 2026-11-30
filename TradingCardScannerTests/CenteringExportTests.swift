@@ -948,16 +948,27 @@ final class CenteringNativePrecisionTests: XCTestCase {
             try await fixture.mount()
             let input = try fixture.nativeInput(position)
             XCTAssertEqual(log.focus(position), false)
-            let begin = DispatchTime.now().uptimeNanoseconds
-            XCTAssertTrue(input.becomeFirstResponder())
-            // No suspension or SwiftUI focus readiness wait is allowed between
-            // native begin, typing and Done. The active native draft must own it.
-            try fixture.replaceText("119,1193", field: position)
-            XCTAssertTrue(input.isFirstResponder)
-            XCTAssertFalse(log.contains("focus.observed", field: position, after: begin, focused: true))
-            XCTAssertEqual(log.focus(position), false)
-            XCTAssertTrue(fixture.probe.mutations.isEmpty, "Typing before observed focus must not move a guide")
-            let done = fixture.done()
+            // Start the race on a fresh main-queue turn, as the routine
+            // focus helper does. Mount may have returned inside a SwiftUI
+            // update transaction; entering UIKit's synchronous keyboard
+            // queue there can hang the test host. Do not yield AFTER native
+            // begin: the actual stale-focus scenario remains mandatory.
+            let done = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<UInt64, Error>) in
+                DispatchQueue.main.async {
+                    do {
+                        let begin = DispatchTime.now().uptimeNanoseconds
+                        XCTAssertTrue(input.becomeFirstResponder())
+                        try fixture.replaceText("119,1193", field: position)
+                        XCTAssertTrue(input.isFirstResponder)
+                        XCTAssertFalse(log.contains("focus.observed", field: position, after: begin, focused: true))
+                        XCTAssertEqual(log.focus(position), false)
+                        XCTAssertTrue(fixture.probe.mutations.isEmpty, "Typing before observed focus must not move a guide")
+                        continuation.resume(returning: fixture.done())
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
+                }
+            }
             try await fixture.expectMutation(0, field: position, value: 119.1193, requested: done)
             let delivered = try log.event("done.delivered", field: position, after: done)
             XCTAssertEqual(delivered.focused, false, "This case must actually deliver Done while SwiftUI focus is stale")

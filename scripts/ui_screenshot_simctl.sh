@@ -13,6 +13,13 @@ trap 'rm -rf "$STAGING_DIR"' EXIT
 # CoreSimulator's screenshot service may lack removable-volume permission.
 # Stage this small capture in system temporary storage, then move it to the
 # caller's preferred artifact location.
-"${SIMCTL[@]}" io "$DEVICE_ID" screenshot --type=png "$STAGING_DIR/screenshot.png"
+# Multi-display simulators require an explicit display. Keep the existing
+# single-display behavior unless the caller selects a display.
+SCREENSHOT_ARGS=(--type=png)
+if [[ -n "${UI_SCREENSHOT_DISPLAY:-}" ]]; then
+  [[ "$UI_SCREENSHOT_DISPLAY" =~ ^[0-9]+$ ]] || { echo "Invalid UI_SCREENSHOT_DISPLAY: $UI_SCREENSHOT_DISPLAY" >&2; exit 2; }
+  SCREENSHOT_ARGS+=("--display=$UI_SCREENSHOT_DISPLAY")
+fi
+"${SIMCTL[@]}" io "$DEVICE_ID" screenshot "${SCREENSHOT_ARGS[@]}" "$STAGING_DIR/screenshot.png"
 mv "$STAGING_DIR/screenshot.png" "$OUT_PATH"
 echo "Wrote screenshot: $OUT_PATH"

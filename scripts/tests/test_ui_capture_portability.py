@@ -50,6 +50,8 @@ elif args[0] == 'launch':
     marker.write_text(json.dumps({'artworkAtmosphereReady': True, 'renderer': 'metal',
         'shaderPrepared': not failed, 'shaderFailed': failed, 'hasArtwork': True, 'fixture': 'warm'}))
 elif args[0] == 'io':
+    if '--display=1' not in args:
+        sys.exit('Cannot choose between 2 displays; explicit primary display required')
     Path(args[-1]).write_bytes(b'mock screenshot')
 """)
                 xcrun.chmod(0o755)
@@ -57,7 +59,7 @@ elif args[0] == 'io':
                        "MOCK_SHADER_FAILURE": str(int(failure)), "UI_DEVICE_ID": "mock-device",
                        "UI_PREBUILT_APP_PATH": str(app), "UI_PRESERVE_APP_DATA": "1",
                        "UI_USE_INSTALLED_APP": "0", "ARTIFACTS_DIR": str(artifacts),
-                       "UI_CAPTURE_DELAY_SECONDS": "0", "TMPDIR": str(base)}
+                       "UI_CAPTURE_DELAY_SECONDS": "0", "UI_SCREENSHOT_DISPLAY": "1", "TMPDIR": str(base)}
                 # Remove optional caller overrides so the fixture is hermetic.
                 for key in ("UI_DEVICE_SET", "UI_ATMOSPHERE_ARTWORK_SOURCE", "UI_CENTERING_EXPECTED_SHA256"):
                     env.pop(key, None)
