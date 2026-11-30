@@ -164,8 +164,9 @@ enum CardFinishCoverage: Equatable, Sendable {
     case borderOnlyApproximation
 }
 
-/// The experimental shader request intentionally falls back to legacy until a
-/// shader renderer exists. A backend request never grants finish eligibility.
+/// Automatic is deliberately legacy until device/visual benchmarks authorize
+/// a default change. Explicit shader requests require a supported device and
+/// never grant finish eligibility.
 enum CardFinishRendererSelection: String, Equatable, Sendable {
     case automatic
     case legacy
@@ -173,13 +174,16 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
 
     enum Backend: Equatable, Sendable {
         case legacy
+        case shader
     }
 
-    func backend(for plan: CardFinishRenderPlan) -> Backend? {
-        guard plan.mode != .disabled else { return nil }
+    func backend(for plan: CardFinishRenderPlan, shaderAvailable: Bool = false) -> Backend? {
+        guard plan.mode != .disabled, plan.material != nil, plan.coverage != .none else { return nil }
         switch self {
-        case .automatic, .legacy, .shader:
+        case .automatic, .legacy:
             return .legacy
+        case .shader:
+            return shaderAvailable ? .shader : .legacy
         }
     }
 }
@@ -840,18 +844,23 @@ struct CardFinishOverlay: View {
         // The clear child also preserves the artwork's overlay bounds when disabled.
         ZStack {
             Color.clear
-            if rendererSelection.backend(for: plan) == .legacy {
+            if let backend = rendererSelection.backend(
+                for: plan,
+                shaderAvailable: rendererSelection == .shader && CardFoilShaderSupport.isAvailable
+            ) {
                 if plan.mode == .live {
-                    CardFinishLiveLegacyRenderer(
+                    CardFinishLiveRenderer(
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
+                        backend: backend,
                         motionChannel: motionSource.channel(for: motionUsage)
                     )
                 } else {
-                    CardFinishLegacyRenderer(
+                    CardFinishSurfaceRenderer(
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
-                        tilt: .zero
+                        tilt: .zero,
+                        backend: backend
                     )
                 }
             }
@@ -880,24 +889,26 @@ struct CardFinishOverlay: View {
 
 /// The only view observing the motion channel. Static/disabled overlays do
 /// not subscribe, even when another card is actively receiving tilt.
-private struct CardFinishLiveLegacyRenderer: View {
+private struct CardFinishLiveRenderer: View {
     let renderPlan: CardFinishRenderPlan
     let cornerRadius: CGFloat
+    let backend: CardFinishRendererSelection.Backend
     @ObservedObject var motionChannel: CardFinishMotionChannel
 
     var body: some View {
         let _ = CardFinishPerformanceDiagnostics.shared.liveWrapperEvaluated()
-        CardFinishLegacyRenderer(
+        CardFinishSurfaceRenderer(
             renderPlan: renderPlan,
             cornerRadius: cornerRadius,
-            tilt: motionChannel.tilt
+            tilt: motionChannel.tilt,
+            backend: backend
         )
     }
 }
 
 /// Original gradient rendering, deliberately unchanged in visual math.
 /// Accepts plain values so the same renderer can be compared against Metal.
-private struct CardFinishLegacyRenderer: View {
+struct CardFinishLegacyRenderer: View {
     let renderPlan: CardFinishRenderPlan
     let cornerRadius: CGFloat
     let tilt: CGSize

@@ -200,6 +200,9 @@ struct ContentView: View {
             if debugRoute == "CardShareReview" {
                 CardShareReviewView()
             }
+            if debugRoute == "CardFoilLab" {
+                CardFoilLabView()
+            }
 #if LOCAL_ONLY_SIGNING
             if debugRoute == "PricingSettingsReview" {
                 NavigationStack {

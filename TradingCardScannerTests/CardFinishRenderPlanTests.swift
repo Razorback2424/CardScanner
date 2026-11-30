@@ -228,6 +228,49 @@ final class CardFinishRenderPlanTests: XCTestCase {
         }
     }
 
+    func testExplicitShaderRequiresAvailabilityAndNeverOverridesEligibility() {
+        for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
+            let plan = CardFinishRenderPlan.make(
+                variant: .holo, resolution: confirmed, treatments: [],
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: false, policy: policy
+            )
+            XCTAssertEqual(CardFinishRendererSelection.automatic.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .legacy)
+            XCTAssertEqual(CardFinishRendererSelection.legacy.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .legacy)
+            XCTAssertEqual(CardFinishRendererSelection.shader.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .shader)
+        }
+        let inaccessible = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false,
+            reduceTransparency: true, policy: .live
+        )
+        XCTAssertNil(CardFinishRendererSelection.shader.backend(for: inaccessible, shaderAvailable: true))
+    }
+
+    func testShaderInputsClampInvalidAndExtremeValues() {
+        let input = CardFoilShaderInputs(
+            tilt: CGSize(width: .infinity, height: -4),
+            intensity: .nan, roughness: -8, spectralStrength: 8, neon: false
+        )
+        XCTAssertEqual(input.tilt, .init(width: 0, height: -1))
+        XCTAssertEqual(input.intensity, 0)
+        XCTAssertEqual(input.roughness, 0.12, accuracy: 0.0001)
+        XCTAssertEqual(input.spectralStrength, 1)
+    }
+
+    func testShaderProfilesHaveBoundedUniforms() {
+        for material in [CardFinishMaterial.standardFoil, .genericHolo, .reverseHolo, .neon] {
+            let input = CardFoilShaderInputs(material: material, tilt: .zero)
+            XCTAssertTrue((0...1).contains(input.intensity))
+            XCTAssertTrue((0.12...1).contains(input.roughness))
+            XCTAssertTrue((0...1).contains(input.spectralStrength))
+            XCTAssertEqual(input.neon, material == .neon)
+        }
+    }
+
     func testExistingTreatmentPrecedenceIsPreservedUntilCalibration() {
         let cases: [([MagicTreatment], SheenFamily)] = [
             ([.neonInk, .surgeFoil], .neon),
