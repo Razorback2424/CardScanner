@@ -63,7 +63,10 @@ public enum OnePieceCatalogSignature {
         }
         guard payload.count <= maximumPayloadBytes else { throw OnePieceCatalogSignatureError.oversizedPayload }
         guard key.isValidSignature(signature, for: payload) else { throw OnePieceCatalogSignatureError.invalidSignature }
-        let release = try JSONDecoder().decode(OnePieceCatalogRelease.self, from: payload)
+        // Observations repeat source URLs; one decode-scoped table shares them.
+        let decoder = JSONDecoder()
+        decoder.userInfo[OnePieceSourceURLTable.userInfoKey] = OnePieceSourceURLTable()
+        let release = try decoder.decode(OnePieceCatalogRelease.self, from: payload)
         try OnePieceCatalogCandidateValidator.validate(release)
         if let minimumRevision, release.revision <= minimumRevision { throw OnePieceCatalogSignatureError.nonMonotonicRevision }
         guard let generatedAt = ISO8601DateFormatter().date(from: release.generatedAt),

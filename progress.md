@@ -1,3 +1,37 @@
+# 2026-11-30 — Stage 3 memory acceptance revised by owner
+
+The hard <400 MB populated peak gate is retired; it remains an aspirational metric. The [current physical-device acceptance protocol](docs/plans/offline-catalog-delivery-plan.md#stage-3-physical-device-acceptance-owner-decision-november-30) defines a fixed ten-loop workload, settled memory-growth tolerances, minimum-device coverage, termination/pressure checks, responsiveness and offline pending-update drill. Existing storage, bundle, identity, parity, offline and cutover gates remain. Original H′ matched G peak ~487 → 426 MB; cross-batch comparisons are approximate. H′ concurrency fixes `feda2d8c` approved for integration, I `1049b134` and #107 to be combined and verified. No physical-device evidence or merge approval yet; do not restructure catalogs solely to reach 400 MB. Track the earlier intermittent via CI and existing diagnostics.
+
+# 2026-11-29 — Stage 3.6 One Piece active generation H′
+
+H′ `20528a27` is pushed to [draft #106](https://github.com/Razorback2424/CardScanner/pull/106). It moves the One Piece static generation switch into collection acceptance itself: price withdrawal and collection authority install first, then, under the same ownership lock, the static adapters and every activation stream subscriber are notified. Superseded storage sessions can no longer publish a generation.
+
+- Tests: the corrected failed-acceptance fixtures prove the save fault ran. Broad set 326 executed, 0 failures, 2 skipped. Repetitions: 369 of 370 passed. The single concurrent-readers failure did not reproduce and remains an open intermittent.
+- Matched simulator benchmark against G: at final Portfolio, retained heap is 373.0 MB against 435.8 MB, and lifetime peak about 426 MB against about 487 MB. One One Piece generation is resident instead of two. Cold launch (6.83 s against 6.78 s) and storage are unchanged.
+- Still open: the populated lifetime peak is above the 400 MB gate, and nothing is physical-device validated. Nothing is merged.
+
+# 2026-11-29 — Stage 3.6 One Piece active generation candidate H
+
+Original H [draft #106](https://github.com/Razorback2424/CardScanner/pull/106) at `ab2c9f8f` reportedly reduces final Portfolio retained heap from G's 435.8 MB to 373.0 MB and lifetime peak to approximately 427–429 MB. Seven new tests passed ten repetitions; broad original H set 322 executed, zero failures, two live checks skipped. Cold launch inconclusive; one preserved harness failure did not crash the app. H′ corrects acceptance publication and storage-session binding locally but is uncommitted and has three failing new tests. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-one-piece-active-generation-candidate-h-and-h-follow-up) records evidence and remaining gates. No raw traces or H′ code inspected via GitHub; no physical-device data. The <400 MB gate remains unmet.
+
+# 2026-11-29 — Stage 3.6 One Piece envelope identity and Yu-Gi-Oh! image URL candidates
+
+Three draft candidates were measured on the simulator against benchmark baseline D:
+
+- [#98](https://github.com/Razorback2424/CardScanner/pull/98): the One Piece store keeps a compact verified envelope identity.
+- [#99](https://github.com/Razorback2424/CardScanner/pull/99): the identity reuses the verified payload fingerprint.
+- [#103](https://github.com/Razorback2424/CardScanner/pull/103): Yu-Gi-Oh! printings derive their image URLs on access.
+
+E and F lower the lifetime peak by 68–84 MB against D, and G lowers it a further 30.6 MB against F. The retained heap at final Portfolio goes 546.7 (D) → 467.4 (E and F) → 435.8 MB (G). Simulator footprint showed two host-dependent modes about 95 MB apart, with identical retained heaps. No cold-launch regression was established. The best observed peak is 423.4 MB, so the `< 400 MB` gate is still not met. Physical-device measurements are still open. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-one-piece-envelope-identity-image-urls-and-measurement-modes) records the evidence.
+
+# 2026-11-29 — Stage 3.6 corrected full-session memory comparison
+
+The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-corrected-full-session-memory-comparison) records the owner/local-agent corrected A/D comparison: four normal simulator runs and both Instruments runs passed the full workload. Mean peak 657.15 → 599.15 MB; final current 639.95 → 581.8 MB. One Piece is the largest attributed heap owner (~302 MB), including ~127 MB envelope representations; attribution is approximate and recorder-inflated. The GitHub connector reviewed ownership source but did not rerun or inspect raw local evidence. The 400 MB gate, first offline launch, cold-launch regression acceptance, peak update storage and physical-device confirmation remain open.
+
+# 2026-11-29 — Stage 3.6 partial-flow memory comparison
+
+The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-four-variant-memory-comparison-partial-browse-flow) records the owner/local-agent four-variant simulator comparison of #95, #96 and #97. The reported combined mean peak is 576.5 MB versus 636.7 MB for #95 (−60.2 MB, −9.5%). All eight UI tests completed the measured Browse segment but failed at the later Portfolio navigation step; full game-switch and physical-device measurements are still open. The GitHub connector recorded the evidence without rerunning the benchmark or inspecting local raw logs. The 400 MB exit gate remains unmet.
+
 # 2026-11-28 — Stage 3.6 Yu-Gi-Oh bundled seed baseline
 
 Stage 3.6 started locally from PR #93 head `51f3658d`. The app now packages a verified v2 Yu-Gi-Oh seed and indexes printings one shard at a time. Offline parity passed across 687 sets and 47,956 printings. Paired `ReleaseLocal` simulator builds measured 0.80% app bundle growth. The matching Yu-Gi-Oh Browse workload measured 638.4 MB peak on v1 and 643.8 MB on v2. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#pr-36-baseline-and-candidate) records the launch, storage, and verification evidence.
