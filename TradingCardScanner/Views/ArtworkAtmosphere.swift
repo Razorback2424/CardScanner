@@ -247,3 +247,33 @@ struct ArtworkAtmosphereMotionPolicy: Equatable {
         visible && requested && sceneActive && !reduceMotion && !reduceTransparency && rendererReady
     }
 }
+
+/// Explicit terminal outcomes prevent indefinite preparation.
+enum ArtworkAtmosphereReadiness: String, Equatable {
+    case preparing, ready, noArtwork, derivativeUnavailable, neutral, shaderFailed
+    static func resolve(fixtureReady: Bool, hasArtwork: Bool, needsDerivative: Bool,
+                        hasDerivative: Bool, neutral: Bool, needsShader: Bool,
+                        shaderPrepared: Bool, shaderFailed: Bool) -> Self {
+        guard fixtureReady else { return .preparing }
+        guard hasArtwork else { return .noArtwork }
+        if needsDerivative && !hasDerivative { return .derivativeUnavailable }
+        if shaderFailed { return .shaderFailed }
+        if neutral { return .neutral }
+        if needsShader && !shaderPrepared { return .preparing }
+        return .ready
+    }
+}
+enum ArtworkAtmospherePowerPolicy {
+    static func allowsMotion(lowPower: Bool, thermal: ProcessInfo.ThermalState) -> Bool {
+        guard !lowPower else { return false }
+        switch thermal {
+        case .nominal, .fair: return true
+        case .serious, .critical: return false
+        @unknown default: return false
+        }
+    }
+    static func cadence(requested: Int, thermal: ProcessInfo.ThermalState) -> Int {
+        let valid = [15, 30, 60].contains(requested) ? requested : 30
+        return thermal == .nominal ? valid : min(15, valid)
+    }
+}

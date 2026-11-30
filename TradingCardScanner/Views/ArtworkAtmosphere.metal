@@ -108,7 +108,7 @@ THE SOFTWARE.
 
 // Softer, lower-frequency displacement of the blurred artwork derivative.
 // Unlike the original, the field is dominated by spatial source color, not
-// by small repeated noise features. Bound each axis to warp * size / 2.
+// by small repeated noise features. Bloom uses a larger declared bound.
 [[ stitchable ]] half4 scanStashRefinedWarp(
     float2 position, SwiftUI::Layer layer, float2 size,
     texture2d<half> noise, float phase, float intensity, float warp, float variant
@@ -120,8 +120,12 @@ THE SOFTWARE.
     float2 q = float2(noise.sample(s, uv * frequency + travel).rg);
     float2 r = float2(noise.sample(s, uv * (frequency * 1.6) + q * 0.32 - travel).rg);
     float2 field = clamp(mix(q, r, 0.42), 0.0, 1.0);
-    float2 source = clamp(position + (field - 0.5) * clamp(warp, 0.0, 0.5) * size,
-                          float2(0.0), max(size - float2(1.0), float2(0.0)));
+    float2 localUV = uv + (field - 0.5) * clamp(warp, 0.0, 0.5);
+    // Bloom uses Apple's full-region domain remapping, blended with local
+    // displacement to retain the artwork relationship.
+    float2 remapped = clamp((r - 0.5) * 1.2 + 0.5, 0.0, 1.0);
+    float2 sourceUV = variant > 0.5 && variant < 1.5 ? mix(localUV, remapped, 0.62) : localUV;
+    float2 source = clamp(sourceUV * size, float2(0.0), max(size - float2(1.0), float2(0.0)));
     half3 rgb = layer.sample(source).rgb;
     half gray = dot(rgb, half3(0.2126h, 0.7152h, 0.0722h));
     half saturation = variant < 0.5 ? 0.90h : (variant < 1.5 ? 1.10h : 1.02h);

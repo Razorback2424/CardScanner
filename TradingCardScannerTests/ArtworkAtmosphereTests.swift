@@ -125,6 +125,29 @@ extension ArtworkAtmosphereTests {
         XCTAssertLessThan(delta, 0.003)
     }
 
+    func testTerminalReadinessAndPowerPolicy() {
+        func state(_ fixture: Bool = true, _ art: Bool = true, _ derivative: Bool = true,
+                   _ neutral: Bool = false, _ prepared: Bool = true, _ failed: Bool = false) -> ArtworkAtmosphereReadiness {
+            .resolve(fixtureReady: fixture, hasArtwork: art, needsDerivative: true,
+                hasDerivative: derivative, neutral: neutral, needsShader: true,
+                shaderPrepared: prepared, shaderFailed: failed)
+        }
+        XCTAssertEqual(state(false), .preparing)
+        XCTAssertEqual(state(true, false), .noArtwork)
+        XCTAssertEqual(state(true, true, false), .derivativeUnavailable)
+        XCTAssertEqual(state(true, true, true, true), .neutral)
+        XCTAssertEqual(state(true, true, true, false, false), .preparing)
+        XCTAssertEqual(state(true, true, true, false, false, true), .shaderFailed)
+        XCTAssertEqual(state(), .ready)
+        XCTAssertTrue(ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: false, thermal: .nominal))
+        XCTAssertTrue(ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: false, thermal: .fair))
+        XCTAssertFalse(ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: true, thermal: .nominal))
+        XCTAssertFalse(ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: false, thermal: .serious))
+        XCTAssertFalse(ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: false, thermal: .critical))
+        XCTAssertEqual(ArtworkAtmospherePowerPolicy.cadence(requested: 60, thermal: .fair), 15)
+        XCTAssertEqual(ArtworkAtmospherePowerPolicy.cadence(requested: 30, thermal: .nominal), 30)
+    }
+
     func testMotionPolicyRequiresAllConditions() {
         for mask in 0..<64 {
             let policy = ArtworkAtmosphereMotionPolicy(visible: mask & 1 != 0,
@@ -163,6 +186,20 @@ extension ArtworkAtmosphereTests {
         XCTAssertLessThan(region.size.height, input.size.height)
         let derivative = try XCTUnwrap(ArtworkAtmosphereLab.smallDerivative(region, longestEdge: 16))
         XCTAssertLessThanOrEqual(max(derivative.size.width, derivative.size.height), 16)
+        for edge in [16, 32, 64] {
+            let tiny = try XCTUnwrap(ArtworkAtmosphereLab.smallDerivative(region, longestEdge: edge))
+            XCTAssertEqual(max(tiny.size.width, tiny.size.height), CGFloat(edge))
+            let blurred = try XCTUnwrap(ArtworkAtmosphereLab.preblurImage(try XCTUnwrap(tiny.cgImage), radius: 30))
+            XCTAssertEqual(blurred.width, Int(tiny.size.width))
+            XCTAssertEqual(blurred.height, Int(tiny.size.height))
+        }
+        let full = ArtworkAtmosphereLab.normalizedRegion(crop: .full, fixtureID: "magic-starting-town")
+        let card = ArtworkAtmosphereLab.normalizedRegion(crop: .cardAware, fixtureID: "magic-starting-town")
+        XCTAssertTrue(full.contains(card))
+        XCTAssertNotEqual(card, ArtworkAtmosphereLab.normalizedRegion(crop: .interior, fixtureID: "magic-starting-town"))
+        let bounds = ArtworkAtmosphereLab.refinedSampleOffset(size: CGSize(width: 320, height: 390), warp: 0.22, variant: 1)
+        XCTAssertGreaterThan(bounds.width, 320 * 0.62)
+        XCTAssertLessThan(bounds.width, 320)
         let noise = try XCTUnwrap(ArtworkAtmosphereLab.noiseImage())
         let palette = ArtworkAtmosphereExtractor.palette(from: try XCTUnwrap(region.cgImage), refined: true)
         let size = CGSize(width: 320, height: 390)
