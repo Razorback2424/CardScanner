@@ -1,7 +1,7 @@
 # Offline-first, outage-resilient catalog and price delivery
 
-**Status** · current plan, updated 2026-11-29.
-- **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory is accepted provisionally as the comparison baseline, and the `< 400 MB` populated peak memory budget is elevated to a formal **Stage 3 exit requirement** (subject to physical-device confirmation). Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
+**Status** · current plan, updated 2026-11-30. Owner decision: the 400 MB peak is now an optimization objective, not an exit gate. The physical-device acceptance protocol below replaces the old numeric memory gate.
+- **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory remains the provisional comparison baseline; the former `< 400 MB` exit gate was retired by the owner on 2026-11-30 in favor of measured device stability. Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
 - **Stage 2:** Cloudflare R2 hosting/caching setup, enforced live price publication, strict Firebase rollback readiness, four-endpoint build matrix, and simulator cross-host parity completed; 7-day operational observation period and physical-device / production cutover remain in progress.
 - **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
 
@@ -11,7 +11,7 @@
 - Internal price delivery is unified, not providers.
 - Legacy code is removed only after its replacement is proven.
 - Revised Stage 3 v2 architecture (per-set shards, stable canonical card UUIDs, deterministic serialization, reuse of existing activation infrastructure, and Yu-Gi-Oh as initial pilot) is **approved** across PRs **3.1–3.9**.
-- Approved performance and storage budgets: Stage 1 memory accepted provisionally as comparison baseline; **populated peak memory `< 400 MB`** is a formal **Stage 3 exit requirement** (subject to physical-device confirmation); **replaceable storage `< 300 MB`**; **bundle growth `<= 5%` per stage**; **no cold-launch regression**.
+- Approved performance and storage budgets: Stage 1 memory accepted provisionally as comparison baseline; **populated peak memory `< 400 MB`** is aspirational; the measurable device criteria below are required; **replaceable storage `< 300 MB`**; **bundle growth `<= 5%` per stage**; **no cold-launch regression**.
 
 ## Context
 
@@ -89,7 +89,7 @@
   - app bundle growth `<= 5%` per stage (deferred bundled-seed replacement lands in PR 3.6);
   - replaceable catalog and price data `< 300 MB` (user-owned data is never evicted to meet an infrastructure budget);
   - no cold-launch regression from the Stage 1 baseline;
-  - populated session peak memory `< 400 MB`, enforced as a formal **Stage 3 exit requirement** (subject to physical-device confirmation).
+  - populated session peak memory `< 400 MB` is a non-blocking objective; pass the physical-device stability protocol below instead.
 - **Failure drills (automated where possible):**
   - fresh offline install;
   - upgrade of an existing install;
@@ -102,7 +102,7 @@
 
 ## Stage 1 status
 
-Implemented in [#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), and [#64](https://github.com/Razorback2424/CardScanner/pull/64), with follow-up marker-recheck fixes in PR #80 and PR #87. Stage 1 simulator memory is recorded as the provisional comparison baseline (546 MB first-launch / 629.5 MB populated session / 491.9 MB later cold launch) with `< 400 MB` populated peak memory moved to a formal Stage 3 exit gate pending physical-device confirmation. See [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md).
+Implemented in [#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), and [#64](https://github.com/Razorback2424/CardScanner/pull/64), with follow-up marker-recheck fixes in PR #80 and PR #87. Stage 1 simulator memory is recorded as the provisional comparison baseline (546 MB first-launch / 629.5 MB populated session / 491.9 MB later cold launch) with the former `< 400 MB` exit gate superseded by the 2026-11-30 physical-device protocol. See [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md).
 
 ## Stage 2: move static hosting to R2 (same files, same URLs)
 
@@ -121,7 +121,7 @@ The host changes; the formats don't. Every path, file and header the app sees st
   - Shared `CatalogChannelWire` + `CatalogShardStore` (backup-excluded `Application Support`, pre-staging free disk-space checks, resumable staging, active/reader/staging pin-safe GC) and `BoundedCatalogDownloader` extracted from `SignedCatalogUpdateClient` (with dedicated legacy transport regression tests).
   - **Corrupt local shard/manifest repair:** Integrity verification detects locally corrupted immutable manifests or shards and repairs them via verified redownload and atomic replacement instead of stranding updates.
   - **Activation acknowledgement & same-revision retry:** `CollectionAuthorizedActivationSource` installation must be explicitly acknowledged **before** advancing the conditional ETag; a same-revision retry reconciles pending collection authority activation rather than short-circuiting as a 304 no-op.
-  - **Lazy/demand loading:** Preserves full ancestry, anti-rollback, and transition verification while eliminating whole-envelope decode residency to satisfy the **`< 400 MB` populated peak memory** Stage 3 exit requirement.
+  - **Lazy/demand loading:** Preserves full ancestry, anti-rollback, and transition verification while eliminating whole-envelope decode residency to reduce peak memory without compromising reliability; `< 400 MB` remains an objective, not a release blocker.
 - **PR sequence (PR 3.1–3.9):**
   1. **PR 3.1 (merged, #86):** Shared v2 sharding contract (`catalog_sharding.py`), Yu-Gi-Oh v2 builder/assembler (`yugioh_catalog_v2.py`), strict v2 parity reader (`catalog_parity.py`).
   2. **PR 3.2:** Swift shared wire (`CatalogChannelWire`), extracted `BoundedCatalogDownloader` + legacy transport regression tests, `CatalogShardStore` with corrupt-shard repair & reader-safe GC, local publisher v2 sign/verify, preflight budget wiring.
@@ -130,9 +130,34 @@ The host changes; the formats don't. Every path, file and header the app sees st
   5. **PR 3.5 (merged, [#93](https://github.com/Razorback2424/CardScanner/pull/93)):** Yu-Gi-Oh channel shadow/parallel validation wiring and interruption/corruption failure drills.
   6. **PR 3.6:** Switch Yu-Gi-Oh bundled seed to v2 sharded format (`YuGiOhCatalogSeed`) within `<= 5%` bundle growth budget.
   7. **PR 3.7:** Yu-Gi-Oh offline → authority cutover & collection migration upgrade test.
-  8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot holds in parity, drills, and `< 400 MB` / `< 300 MB` budgets).
+  8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot passes parity, drills, physical-device stability and the `< 300 MB` storage budget).
   9. **PR 3.9:** Channel rollout to Pokémon (including `finish-coverage.json`), Stage 3 budget & device sign-off.
 - **Isolation:** While Stage 2's 7-day observation and cutover remain open, Stage 3 PRs do not alter production DNS, active hosting workflows, `Config/Cloudflare/`, or `.xcconfig` production defaults.
+
+### Stage 3 physical-device acceptance (owner decision, November 30)
+
+**This section is the current authority.** All dated benchmark sections below retain their historical results and then-current gate language; they do not reinstate the retired 400 MB gate. No further catalog restructuring solely to reach 400 MB. Finish existing candidates, consolidate, verify, then continue the delivery plan when the required gates pass. Investigate memory again only on measured device instability, sustained growth, memory pressure or meaningful regression. No merging without owner approval.
+
+| Criterion | Required evidence / pass condition |
+| --- | --- |
+| Peak memory | Record actual physical footprint and peak; 400 MB aspirational only. A peak above 400 MB alone cannot fail the test. |
+| Device coverage | Oldest/lowest-RAM supported iPhone available, on a supported iOS version. Record model, RAM, OS, SHA, configuration and test collection. If unavailable, record the coverage gap; the owner's explicit acceptance is required before claiming the low-memory-device gate satisfied. A flagship pass alone does not establish minimum-device coverage. |
+| Repeated use | Ten identical loops on a populated test collection, same process; see fixed workload below. All loops complete without crash, unexpected relaunch, data loss, unrecoverable error or blocked navigation. |
+| Memory growth | Let F1 be settled footprint after loop 1, F10 after loop 10. Pass if F10 minus F1 is at most max(20 MB, 5% of F1), and max(F8,F9,F10) minus min(F8,F9,F10) is at most 10 MB. Flag a sustained upward pattern over the final five loops even if within tolerance. Repeat once under comparable conditions if flagged; persistent growth fails the gate and merits profiling. These are project-specific tolerances, not Apple limits. |
+| Pressure/termination | Zero ScanStash memory-related terminations or crashes during representative instrumented and uninstrumented runs. Record warnings and yellow/red gauge excursions; reproducible warnings or sustained red pressure require investigation before sign-off, not an arbitrary footprint target. Check timestamp-matched JetsamEvent and crash logs; unrelated processes in a jetsam report are not failures. |
+| Responsiveness | Compare baseline and candidate on the same device/configuration/workload. Record five cold launches to usable Portfolio, and median scan-to-result and Browse search-to-result over the fixed workload. Investigate any reproducible slowdown exceeding max(0.5 seconds, 10% of baseline median) or visible repeated stalls; no material regression accepted without owner review. Existing no-cold-launch-regression requirement remains. |
+| Offline and live update | Fresh offline seed launch and populated offline cold launch with a verified newer revision pending; scan/Browse/Portfolio remain usable. Reconnect with app open, observe exactly the intended newer generation accepted, confirm consumers switch, no invalid collection/price identity or orphaned row, and relaunch offline to confirm persistence. A real pending update is required; a 304/no-op is not evidence. Use staging/test data, never change production just to run the drill. |
+| Other existing gates | Full catalog parity, identity and pricing continuity, upgrade and failure drills, replaceable storage below 300 MB including update peak, bundle growth at most 5% per stage, and other delivery/cutover requirements are unchanged. |
+
+**Fixed hardware checklist:**
+
+1. Install the combined candidate on the selected iPhone using the existing ReleaseLocal/ProfileLocal configuration where supported, or equivalent release-like signed build; record exact SHA/configuration. Use a disposable populated collection with representative identities across all available games, and a fixed real-card fixture list; preserve user data. Record starting revisions, collection counts, price mappings, network, device thermal/power state, and test start time. Compare to a fixed baseline on the same hardware if available; disclose if not.
+2. Attach Xcode memory gauge or Instruments (physical footprint, not cumulative allocations). Record cold-launch peak and settled Portfolio. Run ten identical loops: scan the same representative cards (avoid accumulating duplicate ownership; use preview/cancel or reset the fixed fixture between runs if needed), Browse each enabled game in the same order, search and open a card detail in each, return to Portfolio, background for 30 seconds, foreground, return to Portfolio and settle for 60 seconds. Record footprint and peak for each loop, warnings, PID/relaunch, scan/search timing, and any visible stalls. Keep images/cache and network conditions comparable. Do not reset app or caches between loops.
+3. Calculate F1/F10 and final-three range from the recorded values; inspect the last five points. If growth exceeds criteria, capture memory graph/allocations and repeat once. Run an additional uninstrumented representative session (including background/foreground) because debugger/instrumentation changes behavior. Record any intentional versus unexpected process restart.
+4. After tests, open Settings → Privacy & Security → Analytics & Improvements → Analytics Data (wording may vary) or Xcode device logs. Inspect time-matched JetsamEvent and app crash reports for ScanStash/TradingCardScanner; record findings, not raw identifying logs. See [Apple memory gauge guidance](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use) and [jetsam report guidance](https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports). Absence of a report alone is not proof: also verify the process survived and all operations completed.
+5. Execute the offline/pending-update drill separately: verify airplane mode with Wi-Fi off, fresh offline seed and populated cold launch, then reconnect while the app is open to a controlled newer signed release. Record before/after generations and exact affected printing/price checks, offline relaunch and update peak storage. Preserve redacted traces, results, and a clear pass/fail per criterion. If a prerequisite cannot be exercised, mark not tested, not passed.
+
+One matched simulator run of the final combined candidate is sufficient for the record; it is not a numeric memory gate. The matched G→H′ batch measured ~487→426 MB peak (~12.5%) and 435.8→373.0 MB retained heap (14.4%); original ~657→426 MB is only an approximate cross-batch comparison because host pressure differed. The one unexplained concurrent-reader timeout (1/370) stays tracked via existing diagnostics and CI; do not extend timeouts or embark on further speculative race hunting unless it recurs. H′ concurrency fixes at `feda2d8c` passed remote CI and were approved for integration testing; I at `1049b134` passed the One Piece package workflow and full iOS suite, with catalog-coverage simulator launch failure requiring retry. Combined verification and device testing remain open.
 
 ### PR 3.6 baseline and candidate
 

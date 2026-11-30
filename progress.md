@@ -1,3 +1,7 @@
+# 2026-11-30 — Stage 3 memory acceptance revised by owner
+
+The hard <400 MB populated peak gate is retired; it remains an aspirational metric. The [current physical-device acceptance protocol](docs/plans/offline-catalog-delivery-plan.md#stage-3-physical-device-acceptance-owner-decision-november-30) defines a fixed ten-loop workload, settled memory-growth tolerances, minimum-device coverage, termination/pressure checks, responsiveness and offline pending-update drill. Existing storage, bundle, identity, parity, offline and cutover gates remain. Original H′ matched G peak ~487 → 426 MB; cross-batch comparisons are approximate. H′ concurrency fixes `feda2d8c` approved for integration, I `1049b134` and #107 to be combined and verified. No physical-device evidence or merge approval yet; do not restructure catalogs solely to reach 400 MB. Track the earlier intermittent via CI and existing diagnostics.
+
 # 2026-11-29 — Stage 3.6 One Piece active generation H′
 
 H′ `20528a27` is pushed to [draft #106](https://github.com/Razorback2424/CardScanner/pull/106). It moves the One Piece static generation switch into collection acceptance itself: price withdrawal and collection authority install first, then, under the same ownership lock, the static adapters and every activation stream subscriber are notified. Superseded storage sessions can no longer publish a generation.
