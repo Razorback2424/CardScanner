@@ -1,4 +1,5 @@
 #if DEBUG || ARTWORK_ATMOSPHERE_LAB
+import CryptoKit
 import ImageIO
 import SwiftUI
 import UIKit
@@ -86,6 +87,7 @@ struct ArtworkAtmosphereLab: View {
     @State private var prepared: Set<Renderer> = []
     @State private var failed: Set<Renderer> = []
     @State private var prepareMilliseconds: Double?
+    @State private var fixtureSHA256: String?
     @State private var fixtureReady = false
     @State private var markerRevision = 0
     @State private var visible = false
@@ -157,7 +159,8 @@ struct ArtworkAtmosphereLab: View {
                             ContentUnavailableView("No artwork", systemImage: "photo")
                                 .frame(height: 244)
                         }
-                        Text("Example card").font(.title3.bold())
+                        Text(fixture == .local ? (Self.argument("-ui_atmosphere_fixture_label") ?? "Local card") : "Example card")
+                            .font(.title3.bold()).lineLimit(1).minimumScaleFactor(0.75)
                         Text("Illustrative pricing").font(.caption).foregroundStyle(.secondary)
                         Text("$42.80").font(.title.bold()).monospacedDigit()
                     }
@@ -225,9 +228,14 @@ struct ArtworkAtmosphereLab: View {
             let selected = fixture
             // Bounded fixture decode; this is not the production loader.
             let loaded = selected.image()
+            let digest: String? = selected == .local ? Self.argument("-ui_atmosphere_artwork_path").flatMap { path in
+                guard let bytes = try? Data(contentsOf: URL(fileURLWithPath: path), options: .mappedIfSafe) else { return nil }
+                return SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+            } : nil
             let result = loaded.flatMap(\.cgImage).map { ArtworkAtmosphereExtractor.palette(from: $0) }
             guard !Task.isCancelled, fixture == selected else { return }
             image = loaded
+            fixtureSHA256 = digest
             palette = result ?? .init(colors: [])
             accent = loaded.flatMap { ArtworkAccentExtractor.make(from: $0) }
             derivative = loaded.flatMap { Self.smallDerivative($0) }
@@ -276,7 +284,9 @@ struct ArtworkAtmosphereLab: View {
             let payload: [String: Any] = [
                 "artworkAtmosphereReady": true, "renderer": renderer.rawValue,
                 "shaderPrepared": rendererReady, "shaderFailed": failed.contains(renderer),
-                "fixture": fixture.rawValue, "colors": palette.colors.count,
+                "fixture": fixture.rawValue, "fixtureSHA256": fixtureSHA256 ?? "",
+                "fixtureLabel": Self.argument("-ui_atmosphere_fixture_label") ?? "",
+                "colors": palette.colors.count,
                 "motionRequested": motion, "cadence": cadence,
                 "hasArtwork": image != nil, "fixedPhase": fixedPhase, "height": surfaceHeight,
                 "preparationMilliseconds": prepareMilliseconds ?? 0

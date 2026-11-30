@@ -10,6 +10,7 @@ on:
       - 'TradingCardScanner.xcodeproj/**'
       - 'scripts/ui_build_and_shoot.sh'
       - 'scripts/ui_screenshot_simctl.sh'
+      - 'scripts/prepare_atmosphere_card_fixtures.py'
       - 'scripts/tests/test_ui_capture_portability.py'
       - '.github/workflows/artwork-atmosphere-lab.yml'
   workflow_dispatch:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   lab:
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
     steps:
@@ -57,6 +58,8 @@ jobs:
           with open(os.environ['GITHUB_ENV'],'a') as f:
               f.write('UI_DEVICE_ID=' + udid + '\n')
           PY
+      - name: Prepare real card fixtures (test-only provider downloads)
+        run: python3 scripts/prepare_atmosphere_card_fixtures.py --output "$RUNNER_TEMP/atmosphere-fixtures"
       - name: Compile Debug lab and run focused tests
         run: |
           set -o pipefail
@@ -86,10 +89,52 @@ jobs:
           # The runner reported primary LCD as display 1; foldable or other
           # multi-display runtimes must not leave display selection implicit.
           export UI_SCREENSHOT_DISPLAY=1
-          for renderer in legacy staticPalette mesh metal imageWarp; do
-            export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-captures/$renderer"
-            bash scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal com.seankeller.CardScanner ArtworkAtmosphereLab "$renderer"
-          done
+          export UI_ATMOSPHERE_PHASE=0 UI_ATMOSPHERE_MOTION=0
+          while IFS=
+      - name: Retain test and render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artwork-atmosphere-evidence
+          path: |
+            ${{ runner.temp }}/atmosphere-tests.log
+            ${{ runner.temp }}/atmosphere-tests.xcresult
+            ${{ runner.temp }}/atmosphere-profile.log
+            ${{ runner.temp }}/atmosphere-captures
+            ${{ runner.temp }}/atmosphere-fixtures
+          retention-days: 14
+      - name: Remove only the disposable simulator
+        if: always()
+        run: |
+          if [[ -n "${UI_DEVICE_ID:-}" ]]; then
+            xcrun simctl shutdown "$UI_DEVICE_ID" || true
+            xcrun simctl delete "$UI_DEVICE_ID"
+          fi
+\t' read -r slug filename label; do
+            export UI_ATMOSPHERE_ARTWORK_SOURCE="$RUNNER_TEMP/atmosphere-fixtures/$filename"
+            export UI_ATMOSPHERE_FIXTURE_LABEL="$label"
+            for renderer in legacy staticPalette mesh metal imageWarp; do
+              export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-captures/$slug/$renderer"
+              bash scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal com.seankeller.CardScanner ArtworkAtmosphereLab "$renderer"
+              export UI_USE_INSTALLED_APP=1
+            done
+          done < "$RUNNER_TEMP/atmosphere-fixtures/capture.tsv"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          fixtures = json.loads((root / "atmosphere-fixtures/manifest.json").read_text())
+          assert len(fixtures) == 5 and len({x["game"] for x in fixtures}) == 5
+          for fixture in fixtures:
+              for renderer in ("legacy", "staticPalette", "mesh", "metal", "imageWarp"):
+                  d = root / "atmosphere-captures" / fixture["slug"] / renderer
+                  marker = json.loads((d / "artwork-atmosphere-ready.json").read_text())
+                  assert marker["fixtureSHA256"] == fixture["sha256"], (fixture, renderer, marker)
+                  assert marker["renderer"] == renderer and marker["fixedPhase"] == 0
+                  assert marker["motionRequested"] is False
+                  assert (d / "ui-latest.png").stat().st_size > 0
+          print("Verified 25 captures across five games")
+          PY
       - name: Retain test and render evidence
         if: always()
         uses: actions/upload-artifact@v4
