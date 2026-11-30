@@ -31,10 +31,63 @@ actor OnePieceCatalogCoordinator {
     private var didLoad = false
     private var loadingTask: Task<OnePieceCatalogReleaseStore.StoredRelease?, Never>?
     private var continuations: [UUID: AsyncStream<ActivationEvent>.Continuation] = [:]
+    /// Generation accepted by collection authority, read by static adapters.
+    nonisolated let active: OnePieceActiveCatalog?
+    private var acceptanceTask: Task<Void, Never>?
+    private var acceptanceTaskBinding: UInt64 = 0
 
     init(store: OnePieceCatalogReleaseStore, client: (any OnePieceCatalogUpdateFetching)? = nil,
-         rolloutMode: OnePieceCatalogRolloutMode = .disabled) {
-        self.store = store; self.client = client; self.rolloutMode = rolloutMode
+         rolloutMode: OnePieceCatalogRolloutMode = .disabled, active: OnePieceActiveCatalog? = nil) {
+        self.store = store; self.client = client; self.rolloutMode = rolloutMode; self.active = active
+    }
+
+    static func makeSnapshot(_ registry: OnePieceCatalogRegistry) -> GameCatalogSnapshot {
+        GameCatalogSnapshot(revision: registry.verifiedRelease.release.revision,
+            catalog: OnePieceCatalogAdapter(registry: registry),
+            recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
+            variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
+            importer: OnePieceImportAdapter(registry: registry),
+            priceAuthority: OnePiecePriceAdapter.priceAuthority(registry))
+    }
+
+    /// Static adapters follow only snapshots this container's collection
+    /// authority accepted, never a loaded or activated release ahead of it.
+    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        guard let active else { return }
+        acceptanceTask?.cancel()
+        acceptanceTask = nil
+        let binding = active.beginBinding()
+        // Installation is part of acceptance itself, whichever path accepts:
+        // the activation stream, a launch bind or a consumer's current read.
+        await source.observeAcceptance(binding: binding) { _ = active.install($0, binding: binding) }
+        #if DEBUG
+        await bindSuspensionForTesting?(binding)
+        #endif
+        // A newer binding began while this one was suspended. It owns the
+        // listener; this one must neither replace nor outlive it.
+        guard active.isCurrentBinding(binding) else { return }
+        // Keeps later activations flowing through acceptance even when no UI
+        // consumer subscribes; each one installs as its acceptance commits.
+        acceptanceTask = Task {
+            let accepted = await source.activationSnapshots()
+            _ = await source.currentSnapshot()
+            for await _ in accepted { if Task.isCancelled { break } }
+        }
+        acceptanceTaskBinding = binding
+    }
+
+    #if DEBUG
+    private var bindSuspensionForTesting: (@Sendable (UInt64) async -> Void)?
+    func setBindSuspensionForTesting(_ hook: (@Sendable (UInt64) async -> Void)?) { bindSuspensionForTesting = hook }
+    /// The binding whose listener the coordinator owns, and that listener.
+    var acceptanceListenerForTesting: (binding: UInt64, task: Task<Void, Never>)? {
+        acceptanceTask.map { (acceptanceTaskBinding, $0) }
+    }
+    #endif
+
+    /// Obsolete decoded releases stay verified on disk for recovery.
+    private func releaseSupersededReleases() async {
+        await store.releaseSupersededReleases()
     }
     var registry: OnePieceCatalogRegistry? { activeRegistry }
     var revision: Int? { activeRegistry?.verifiedRelease.release.revision }
@@ -43,12 +96,10 @@ actor OnePieceCatalogCoordinator {
         if let cachedSnapshot, cachedSnapshot.catalog.generation == registry.generation {
             return cachedSnapshot
         }
-        let snapshot = GameCatalogSnapshot(revision: registry.verifiedRelease.release.revision,
-            catalog: OnePieceCatalogAdapter(registry: registry),
-            recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
-            variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
-            importer: OnePieceImportAdapter(registry: registry),
-            priceAuthority: OnePiecePriceAdapter.priceAuthority(registry))
+        // Reuse the seed's adapters when the bundled release stays active.
+        let seeded = active?.current.snapshot
+        let snapshot = seeded.flatMap { $0.catalog.generation == registry.generation ? $0 : nil }
+            ?? Self.makeSnapshot(registry)
         // A buffered older event must not evict the current generation's cache.
         if cachedSnapshot.map({ snapshot.revision >= $0.revision }) ?? true {
             cachedSnapshot = snapshot
@@ -129,6 +180,7 @@ actor OnePieceCatalogCoordinator {
         }
         didLoad = true
         loadingTask = nil
+        await releaseSupersededReleases()
     }
 
     func activateEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async -> ActivationResult {
@@ -145,6 +197,7 @@ actor OnePieceCatalogCoordinator {
             let event = ActivationEvent(registry: next, revision: next.verifiedRelease.release.revision,
                 previousRevision: revision, recognitionVocabularyChanged: oldPrefixes != newPrefixes)
             activeRegistry = next
+            await releaseSupersededReleases()
             for continuation in continuations.values { continuation.yield(event) }
             return .activated(event)
         } catch { return .rejected(error) }

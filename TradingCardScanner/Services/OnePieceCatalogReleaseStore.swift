@@ -41,7 +41,10 @@ actor OnePieceCatalogReleaseStore {
     typealias ActivationResult = SignedCatalogActivationResult
     private let core: Core
     private let keys: [String: Curve25519.Signing.PublicKey]
-    nonisolated let bundledRegistry: OnePieceCatalogRegistry?
+    /// Verified bundled registry, available until a newer verified release
+    /// supersedes it; the seed itself stays on disk as the offline fallback.
+    nonisolated var bundledRegistry: OnePieceCatalogRegistry? { bundled.value }
+    private nonisolated let bundled: BundledRegistryHandle
     nonisolated let conditionalStateURL: URL
 
     init(root: URL? = nil, keys: [String: Curve25519.Signing.PublicKey],
@@ -49,7 +52,7 @@ actor OnePieceCatalogReleaseStore {
          writeData: @escaping @Sendable (Data, URL) throws -> Void = { try $0.write(to: $1, options: .atomic) }) throws {
         self.keys = keys
         let fallback = try bundledEnvelope.map { try Self.stored(envelope: $0, keys: keys, now: now) }
-        bundledRegistry = fallback?.registry
+        bundled = BundledRegistryHandle(fallback?.registry)
         let root = root ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first!.appendingPathComponent("BrowseCatalogCache/OnePieceCatalogReleases", isDirectory: true)
         conditionalStateURL = root.appendingPathComponent("verified-http-validator.json")
@@ -104,6 +107,12 @@ actor OnePieceCatalogReleaseStore {
 
     func diskUsageBytes() async -> Int { await core.diskUsageBytes() }
 
+    /// Drops in-memory decoded releases a verified current release supersedes.
+    func releaseSupersededReleases() async {
+        guard await core.releaseSupersededReleases() else { return }
+        bundled.release()
+    }
+
     func validateEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async throws -> Int {
         await load(now: now)
         if let previous = await core.activeRelease, now >= previous.release.verifiedAt,
@@ -122,6 +131,14 @@ actor OnePieceCatalogReleaseStore {
             }
         }
         return next.release.release.revision
+    }
+
+    private final class BundledRegistryHandle: @unchecked Sendable {
+        private let lock = NSLock()
+        private var registry: OnePieceCatalogRegistry?
+        init(_ registry: OnePieceCatalogRegistry?) { self.registry = registry }
+        var value: OnePieceCatalogRegistry? { lock.withLock { registry } }
+        func release() { lock.withLock { registry = nil } }
     }
 
     private static func encode(_ envelope: OnePieceCatalogReleaseEnvelope) throws -> Data {

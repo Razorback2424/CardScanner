@@ -221,7 +221,11 @@ enum OnePieceCatalogBootstrap {
         let client = try configuration.endpoint.map {
             try OnePieceCatalogUpdateClient(endpoint: $0, conditionalStateURL: store.conditionalStateURL)
         }
-        let coordinator = OnePieceCatalogCoordinator(store: store, client: client, rolloutMode: configuration.mode)
+        // Static adapters start at the verified bundled generation and follow
+        // collection-accepted releases, so the bundled registry is not pinned.
+        let active = OnePieceActiveCatalog(seed: registry, snapshot: OnePieceCatalogCoordinator.makeSnapshot(registry))
+        let coordinator = OnePieceCatalogCoordinator(store: store, client: client, rolloutMode: configuration.mode,
+                                                     active: active)
         if preloadsPersistedRelease {
             Task(priority: .userInitiated) { _ = await coordinator.currentSnapshot() }
         }

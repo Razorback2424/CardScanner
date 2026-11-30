@@ -1634,7 +1634,7 @@ enum ActiveCatalogHealthCSV {
             }
         }
 
-        if let registry = (catalog as? OnePieceCatalogAdapter)?.registry,
+        if let registry = OnePieceCatalogAdapter.resolving(catalog)?.registry,
            let uuid = UUID(uuidString: summary.providerID),
            let printing = registry.printingByID[uuid] {
             base.artworkID = printing.artworkID.uuidString
