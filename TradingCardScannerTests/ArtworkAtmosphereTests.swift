@@ -234,6 +234,26 @@ extension ArtworkAtmosphereTests {
         try await ArtworkAtmosphereLab.imageShader(size: size, phase: 0, texture: noise,
             intensity: 1, warp: 0.24).compile(as: .layerEffect)
     }
+
+    func testSessionControlDecodingAndPerCardPreparation() throws {
+        let minimal = try JSONDecoder().decode(ArtworkAtmosphereLab.Control.self,
+            from: Data(#"{"requestID": 3, "renderer": "imageWarpBloom"}"#.utf8))
+        XCTAssertEqual(minimal.requestID, 3)
+        XCTAssertNil(minimal.phase)
+        XCTAssertNil(minimal.intensity)
+        let full = try JSONDecoder().decode(ArtworkAtmosphereLab.Control.self, from: Data(#"""
+            {"requestID": 4, "renderer": "metalDepth", "phase": 3.14, "edge": 16, "crop": "full",
+             "preblur": true, "motion": true, "artworkPath": "/a.png", "fixtureID": "x", "warp": 0.3}
+            """#.utf8))
+        XCTAssertEqual(full.edge, 16)
+        XCTAssertEqual(full.warp, 0.3)
+        // Switching cards in one session must invalidate prepared artwork.
+        let a = ArtworkAtmosphereLab.PreparationKey(fixture: .local, crop: .cardAware, edge: 64,
+            preblur: false, renderer: .imageWarpBloom, source: "/a.png|pokemon-pikachu")
+        let b = ArtworkAtmosphereLab.PreparationKey(fixture: .local, crop: .cardAware, edge: 64,
+            preblur: false, renderer: .imageWarpBloom, source: "/b.jpg|yugioh-dark-magician")
+        XCTAssertNotEqual(a, b)
+    }
 #endif
 }
 

@@ -74,7 +74,35 @@ struct ArtworkAtmosphereLab: View {
         let edge: Int
         let preblur: Bool
         let renderer: Renderer
+        /// Local artwork path and fixture id; lets one running session switch cards.
+        let source: String
     }
+    /// Fast-iteration request read from `-ui_atmosphere_control_path`. Every
+    /// omitted value falls back to the renderer's profile, as at launch.
+    struct Control: Decodable, Equatable {
+        let requestID: Int
+        let renderer: String
+        var phase: Double?
+        var edge: Int?
+        var crop: String?
+        var preblur: Bool?
+        var motion: Bool?
+        var artworkPath: String?
+        var fixtureID: String?
+        var fixtureLabel: String?
+        var intensity: Double?
+        var warp: Double?
+        var speed: Double?
+        var blur: Double?
+        var height: Double?
+        /// A .metallib compiled from ArtworkAtmosphere.metal outside Xcode;
+        /// replaces the bundled library without rebuilding the app.
+        var shaderLibraryPath: String?
+    }
+
+    /// Lab-only: the bundled library unless a session hot-loads another.
+    nonisolated(unsafe) static var shaderLibrary = ShaderLibrary.default
+    struct RendererPreparation: Hashable { let renderer: Renderer; let generation: Int }
     struct PreparedArtwork: Sendable {
         let image: CGImage?
         let digest: String?
@@ -181,6 +209,17 @@ struct ArtworkAtmosphereLab: View {
     @State private var markerRevision = 0
     @State private var visible = false
     @State private var previewVisible = false
+    @State private var localArtworkPath = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path")
+    @State private var fixtureID = ArtworkAtmosphereLab.argument("-ui_atmosphere_fixture_id") ?? ""
+    @State private var fixtureLabel = ArtworkAtmosphereLab.argument("-ui_atmosphere_fixture_label")
+    @State private var requestedPhase = ArtworkAtmosphereLab.initialPhase
+    @State private var controlRequestID: Int?
+    @State private var suppressRendererDefaults = false
+    @State private var blurOverride: Double?
+    @State private var shaderLibraryDigest = "default"
+    @State private var shaderGeneration = 0
+    @State private var publishedRequestID: Int?
+    @State private var publishedPhase = 0.0
 
     static var isRequested: Bool { argument("-ui_debug_route") == "ArtworkAtmosphereLab" }
     static var initialPhase: Double {
@@ -211,7 +250,8 @@ struct ArtworkAtmosphereLab: View {
     private var profile: Profile? { Self.profile(for: renderer) }
     private var activePalette: ArtworkAtmospherePalette { Self.isRefinedMetal(renderer) ? refinedPalette : palette }
     private var preparationKey: PreparationKey {
-        .init(fixture: fixture, crop: cropMode, edge: derivativeEdge, preblur: preblur, renderer: renderer)
+        .init(fixture: fixture, crop: cropMode, edge: derivativeEdge, preblur: preblur, renderer: renderer,
+              source: fixture == .local ? "\(localArtworkPath ?? "")|\(fixtureID)" : "")
     }
     private var needsShader: Bool { renderer == .metal || renderer == .imageWarp || profile != nil }
     private var needsDerivative: Bool { renderer == .imageWarp || Self.isRefinedWarp(renderer) }
@@ -275,7 +315,7 @@ struct ArtworkAtmosphereLab: View {
                             ContentUnavailableView("No artwork", systemImage: "photo")
                                 .frame(height: 244)
                         }
-                        Text(fixture == .local ? (Self.argument("-ui_atmosphere_fixture_label") ?? "Local card") : "Example card")
+                        Text(fixture == .local ? (fixtureLabel ?? "Local card") : "Example card")
                             .font(.title3.bold()).lineLimit(1).minimumScaleFactor(0.75)
                         Text("Illustrative pricing").font(.caption).foregroundStyle(.secondary)
                         Text("$42.80").font(.title.bold()).monospacedDigit()
@@ -348,6 +388,8 @@ struct ArtworkAtmosphereLab: View {
             markerRevision += 1
         }
         .onChange(of: renderer) { _, selected in
+            // A control request has already set every value explicitly.
+            if suppressRendererDefaults { suppressRendererDefaults = false; return }
             let p = Self.profile(for: selected)
             intensity = p?.intensity ?? 0.85
             warp = p?.warp ?? 0.24
@@ -364,8 +406,8 @@ struct ArtworkAtmosphereLab: View {
             let key = preparationKey
             fixtureReady = false
             let begin = ArtworkAtmosphereClock.now
-            let localPath = key.fixture == .local ? Self.argument("-ui_atmosphere_artwork_path") : nil
-            let fixtureID = Self.argument("-ui_atmosphere_fixture_id") ?? ""
+            let localPath = key.fixture == .local ? localArtworkPath : nil
+            let fixtureID = self.fixtureID
             let synthetic = key.fixture == .local ? nil : key.fixture.image()?.cgImage
             let blur = Self.profile(for: key.renderer)?.blur ?? 30
             let shouldPreblur = key.preblur && Self.isRefinedWarp(key.renderer)
@@ -389,7 +431,7 @@ struct ArtworkAtmosphereLab: View {
             fixtureReady = true
             markerRevision += 1
         }
-        .task(id: renderer) {
+        .task(id: RendererPreparation(renderer: renderer, generation: shaderGeneration)) {
             prepareMilliseconds = nil
             guard renderer == .metal || renderer == .imageWarp || profile != nil else { markerRevision += 1; return }
             let selected = renderer
@@ -436,6 +478,7 @@ struct ArtworkAtmosphereLab: View {
             }
             markerRevision += 1
         }
+        .task { await pollControl() }
         .task(id: markerRevision) {
             // Readiness means fixture and compilation outcome are known, NOT
             // proof that the GPU actually produced a valid frame.
@@ -450,24 +493,98 @@ struct ArtworkAtmosphereLab: View {
                 "shaderPrepared": rendererReady, "shaderFailed": failed.contains(renderer),
                 "readiness": readiness.rawValue, "cropMode": cropMode.rawValue,
                 "derivativeEdge": derivativeEdge, "preblur": preblur,
-                "fixtureID": Self.argument("-ui_atmosphere_fixture_id") ?? "",
+                "fixtureID": fixtureID, "controlRequestID": controlRequestID ?? -1, "shaderLibrary": shaderLibraryDigest,
                 "lowPower": lowPower, "thermalState": thermalState.rawValue, "effectiveCadence": effectiveCadence,
                 "displayScale": displayScale,
                 "previewFrame": [previewFrame.minX, previewFrame.minY, previewFrame.width, previewFrame.height],
                 "cardFrame": [cardFrame.minX, cardFrame.minY, cardFrame.width, cardFrame.height],
                 "imagePreparationMilliseconds": imagePreparationMilliseconds,
                 "fixture": fixture.rawValue, "fixtureSHA256": fixtureSHA256 ?? "",
-                "fixtureLabel": Self.argument("-ui_atmosphere_fixture_label") ?? "",
+                "fixtureLabel": fixtureLabel ?? "",
                 "colors": activePalette.colors.count, "paletteWeights": activePalette.weights,
                 "motionRequested": motion, "motionActive": animated, "cadence": cadence,
-                "variant": profile?.variant ?? -1, "blur": profile?.blur ?? 18,
+                "variant": profile?.variant ?? -1, "blur": blurOverride ?? profile?.blur ?? 18,
                 "intensity": intensity, "warp": warp, "speed": speed,
-                "hasArtwork": image != nil, "fixedPhase": clock.phase, "requestedPhase": Self.initialPhase, "height": surfaceHeight,
+                "hasArtwork": image != nil, "fixedPhase": clock.phase, "requestedPhase": requestedPhase, "height": surfaceHeight,
                 "preparationMilliseconds": prepareMilliseconds ?? 0
             ]
-            if let data = try? JSONSerialization.data(withJSONObject: payload, options: .sortedKeys) {
-                try? data.write(to: URL(fileURLWithPath: path), options: .atomic)
+            if let data = try? JSONSerialization.data(withJSONObject: payload, options: .sortedKeys),
+               (try? data.write(to: URL(fileURLWithPath: path), options: .atomic)) != nil,
+               readiness == .ready, !motion || animated {
+                publishedRequestID = controlRequestID
+                publishedPhase = clock.phase
             }
+        }
+    }
+
+    /// Polls the control file of a fast-iteration session (lab builds only).
+    private func pollControl() async {
+        guard let path = Self.argument("-ui_atmosphere_control_path") else { return }
+        let url = URL(fileURLWithPath: path)
+        while !Task.isCancelled {
+            if let data = try? Data(contentsOf: url),
+               let request = try? JSONDecoder().decode(Control.self, from: data),
+               request.requestID != controlRequestID {
+                apply(request)
+            } else if controlRequestID != nil, publishedRequestID != controlRequestID ||
+                        (!motion && abs(remainder(publishedPhase - requestedPhase, 2 * .pi)) > 1e-9) {
+                // Observed on iOS 27.0 simulator: after the final preparation
+                // state change the body was not re-evaluated, so neither the
+                // screen nor the marker advanced. A fresh mutation from this
+                // loop flushes it; publication still happens only from the
+                // marker task below, after the view has been updated.
+                markerRevision += 1
+            }
+            try? await Task.sleep(for: .milliseconds(40))
+        }
+    }
+
+    private func apply(_ request: Control) {
+        let selected = Renderer(rawValue: request.renderer) ?? renderer
+        let p = Self.profile(for: selected)
+        if selected != renderer { suppressRendererDefaults = true }
+        renderer = selected
+        if let path = request.artworkPath { localArtworkPath = path; fixture = .local }
+        if let id = request.fixtureID { fixtureID = id }
+        if let label = request.fixtureLabel { fixtureLabel = label }
+        cropMode = CropMode(rawValue: request.crop ?? "") ?? .cardAware
+        let edge = request.edge ?? 0
+        derivativeEdge = [16, 32, 64].contains(edge) ? edge : Self.defaultEdge(for: selected)
+        preblur = request.preblur ?? false
+        intensity = request.intensity ?? p?.intensity ?? 0.85
+        warp = request.warp ?? p?.warp ?? 0.24
+        speed = request.speed ?? p?.speed ?? 1
+        blurOverride = request.blur
+        let libraryDigest = request.shaderLibraryPath.flatMap { path in
+            (try? Data(contentsOf: URL(fileURLWithPath: path))).map {
+                SHA256.hash(data: $0).map { String(format: "%02x", $0) }.joined()
+            }
+        } ?? (request.shaderLibraryPath == nil ? "default" : "unreadable")
+        if libraryDigest != shaderLibraryDigest {
+            Self.shaderLibrary = request.shaderLibraryPath.map { ShaderLibrary(url: URL(fileURLWithPath: $0)) } ?? .default
+            shaderLibraryDigest = libraryDigest
+            // Recompile against the new library so a broken shader is reported
+            // as shaderFailed instead of silently rendering the old one.
+            prepared.removeAll()
+            failed.removeAll()
+            shaderGeneration += 1
+        }
+        if let height = request.height, height.isFinite { surfaceHeight = min(720, max(390, height)) }
+        let phase = request.phase.map { $0.isFinite ? min(2 * .pi, max(0, $0)) : 0 } ?? 0
+        requestedPhase = phase
+        clock.seek(phase, at: ArtworkAtmosphereClock.now)
+        fixedPhase = phase
+        motion = request.motion ?? false
+        controlRequestID = request.requestID
+        markerRevision += 1
+        // onChange handlers for speed/animation run after this update and
+        // may re-derive the clock phase; settle a static request afterwards.
+        Task { @MainActor in
+            await Task.yield()
+            guard controlRequestID == request.requestID, !motion, !animated else { return }
+            clock.seek(phase, at: ArtworkAtmosphereClock.now)
+            fixedPhase = phase
+            markerRevision += 1
         }
     }
 
@@ -504,7 +621,7 @@ struct ArtworkAtmosphereLab: View {
                 Image(uiImage: refinedDerivative)
                     .resizable().interpolation(.high)
                     .frame(width: proxy.size.width, height: proxy.size.height)
-                    .blur(radius: preblur ? 0 : profile.blur, opaque: true)
+                    .blur(radius: preblur ? 0 : (blurOverride ?? profile.blur), opaque: true)
                     .layerEffect(Self.refinedImageShader(size: proxy.size, phase: phase, texture: noise,
                         intensity: intensity, warp: warp, variant: profile.variant),
                         maxSampleOffset: Self.refinedSampleOffset(size: proxy.size, warp: warp, variant: profile.variant))
@@ -552,21 +669,21 @@ struct ArtworkAtmosphereLab: View {
     static func paletteShader(size: CGSize, phase: Double, palette: ArtworkAtmospherePalette,
                               intensity: Double, warp: Double) -> Shader {
         let c = palette.renderColors, w = palette.renderWeights
-        return ShaderLibrary.scanStashArtworkAtmosphere(.float2(size), .float(phase),
+        return shaderLibrary.scanStashArtworkAtmosphere(.float2(size), .float(phase),
             .color(c[0]), .color(c[1]), .color(c[2]),
             .float(w[0]), .float(w[1]), .float(w[2]), .float(intensity), .float(warp))
     }
 
     static func imageShader(size: CGSize, phase: Double, texture: UIImage,
                             intensity: Double, warp: Double) -> Shader {
-        ShaderLibrary.scanStashImageAtmosphere(.float2(size), .image(Image(uiImage: texture)),
+        shaderLibrary.scanStashImageAtmosphere(.float2(size), .image(Image(uiImage: texture)),
             .float(phase), .float(intensity), .float(warp))
     }
 
     static func refinedPaletteShader(size: CGSize, phase: Double, palette: ArtworkAtmospherePalette,
                                      intensity: Double, warp: Double, variant: Double) -> Shader {
         let c = palette.renderColors, w = palette.renderWeights
-        var shader = ShaderLibrary.scanStashRefinedMetal(.float2(size), .float(phase),
+        var shader = shaderLibrary.scanStashRefinedMetal(.float2(size), .float(phase),
             .color(c[0]), .color(c[1]), .color(c[2]), .float(w[0]), .float(w[1]), .float(w[2]),
             .float(intensity), .float(warp), .float(variant))
         shader.dithersColor = true
@@ -575,7 +692,7 @@ struct ArtworkAtmosphereLab: View {
 
     static func refinedImageShader(size: CGSize, phase: Double, texture: UIImage,
                                    intensity: Double, warp: Double, variant: Double) -> Shader {
-        var shader = ShaderLibrary.scanStashRefinedWarp(.float2(size), .image(Image(uiImage: texture)),
+        var shader = shaderLibrary.scanStashRefinedWarp(.float2(size), .image(Image(uiImage: texture)),
             .float(phase), .float(intensity), .float(warp), .float(variant))
         shader.dithersColor = true
         return shader
