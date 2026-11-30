@@ -94,7 +94,7 @@ enum ArtworkAtmosphereExtractor {
 
     /// The caller supplies an orientation-normalized image. Work is bounded
     /// to a 48-square sRGB sample; the input is not retained.
-    static func palette(from image: CGImage) -> ArtworkAtmospherePalette {
+    static func palette(from image: CGImage, refined: Bool = false) -> ArtworkAtmospherePalette {
         let inset = CGRect(x: 0, y: 0, width: image.width, height: image.height)
             .insetBy(dx: CGFloat(image.width) * 0.08, dy: CGFloat(image.height) * 0.08)
         guard !inset.isEmpty,
@@ -112,11 +112,11 @@ enum ArtworkAtmosphereExtractor {
             context.draw(cropped, in: CGRect(x: 0, y: 0, width: side, height: side))
             return true
         }
-        return drew ? palette(premultipliedRGBA: pixels) : .init(colors: [])
+        return drew ? palette(premultipliedRGBA: pixels, refined: refined) : .init(colors: [])
     }
 
     /// Pure test seam. Input is 8-bit premultiplied sRGB RGBA.
-    static func palette(premultipliedRGBA pixels: [UInt8]) -> ArtworkAtmospherePalette {
+    static func palette(premultipliedRGBA pixels: [UInt8], refined: Bool = false) -> ArtworkAtmospherePalette {
         guard pixels.count >= 4, pixels.count.isMultiple(of: 4) else {
             return .init(colors: [])
         }
@@ -135,7 +135,7 @@ enum ArtworkAtmosphereExtractor {
             let b = min(1, Double(pixels[i + 2]) / 255 / alpha)
             let high = max(r, g, b), low = min(r, g, b)
             let delta = high - low
-            guard high >= 0.22, delta / high >= 0.25 else { continue }
+            guard high >= 0.22, delta / high >= (refined ? 0.18 : 0.25) else { continue }
             var hue: Double
             if high == r { hue = (g - b) / delta }
             else if high == g { hue = 2 + (b - r) / delta }
@@ -166,7 +166,10 @@ enum ArtworkAtmosphereExtractor {
                     winner = center; best = weight
                 }
             }
-            guard best >= max(minimumCoverage, total * 0.12) else { break }
+            // Preserve smaller meaningful secondary clusters, but keep the
+            // original whole-image neutrality gate for all modes.
+            let clusterFloor = refined && !colors.isEmpty ? Double(pixels.count / 4) * 0.008 : minimumCoverage
+            guard best >= max(clusterFloor, total * (refined && !colors.isEmpty ? 0.06 : 0.12)) else { break }
             let members = neighborhood(winner)
             colors.append(.init(
                 red: members.reduce(0.0) { $0 + bins[$1].red } / best,
@@ -175,7 +178,8 @@ enum ArtworkAtmosphereExtractor {
             ))
             weights.append(best)
             // Suppress adjacent hue bins so the next color is distinct.
-            for offset in -3...3 { bins[(winner + offset + binCount) % binCount] = Bin() }
+            let suppression = refined ? 2 : 3
+            for offset in -suppression...suppression { bins[(winner + offset + binCount) % binCount] = Bin() }
         }
         return .init(colors: colors, weights: weights)
     }

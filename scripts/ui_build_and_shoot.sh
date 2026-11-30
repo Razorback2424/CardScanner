@@ -176,7 +176,7 @@ if record.get("inputSHA256") != sys.argv[2]:
 PY
   fi
   if [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
-    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" <<'PY'
+    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" "${UI_ATMOSPHERE_MOTION:-0}" <<'PY'
 import hashlib, json, sys
 record = json.load(open(sys.argv[1]))
 if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") != sys.argv[2]
@@ -184,6 +184,8 @@ if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") !
     raise SystemExit(f"Requested atmosphere renderer did not prepare: {record}")
 if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "local"):
     raise SystemExit(f"Requested artwork was not loaded: {record}")
+if sys.argv[4] == "1" and record.get("motionActive") is not True:
+    raise SystemExit(f"Requested motion is not active: {record}")
 if sys.argv[3]:
     with open(sys.argv[3], "rb") as fixture:
         expected = hashlib.sha256(fixture.read()).hexdigest()

@@ -73,3 +73,63 @@ THE SOFTWARE.
     float vignette = 1.0 - 0.30 * abs(uv.x * 2.0 - 1.0);
     return half4(rgb * half(fade * vignette * clamp(intensity, 0.0, 1.0)), 1.0h);
 }
+
+
+// Broader and slower light fields. All travel is periodic in phase, with
+// absent colors carrying zero weight. No extra image or offscreen surface.
+[[ stitchable ]] half4 scanStashRefinedMetal(
+    float2 position, float2 size, float phase,
+    half4 a, half4 b, half4 c, float wa, float wb, float wc,
+    float intensity, float warp, float variant
+) {
+    float2 uv = clamp(position / max(size, float2(1.0)), 0.0, 1.0);
+    float amplitude = clamp(warp, 0.0, 0.5) * 0.45;
+    float2 drift = amplitude * float2(cos(phase), sin(phase));
+    float2 A = float2(0.18, 0.18) + drift;
+    float2 B = float2(0.83, 0.32) - drift;
+    float2 C = float2(0.48, 0.60) + amplitude * float2(sin(phase + 1.2), cos(phase + 1.2));
+    float spread = variant < 0.5 ? 2.8 : (variant < 1.5 ? 3.9 : 4.8);
+    if (variant > 1.5) {
+        A = float2(0.25, 0.05) + drift;
+        B = float2(0.85, 0.18) - drift;
+        C = float2(0.10, 0.55) + drift;
+    }
+    float2 da = uv - A, db = uv - B, dc = uv - C;
+    float3 light = float3(exp(-spread * dot(da, da)), exp(-spread * dot(db, db)),
+                          exp(-spread * dot(dc, dc)));
+    float3 weights = light * sqrt(max(float3(wa, wb, wc), 0.0));
+    float sum = max(dot(weights, float3(1.0)), 0.0001);
+    half3 rgb = (a.rgb * half(weights.x) + b.rgb * half(weights.y) + c.rgb * half(weights.z)) / half(sum);
+    float gain = 0.72 + 0.28 * max(light.x, max(light.y, light.z));
+    float fade = 1.0 - smoothstep(0.28, 0.87, uv.y);
+    float vignette = 1.0 - (variant > 1.5 ? 0.44 : 0.26) * pow(abs(uv.x * 2.0 - 1.0), 1.4);
+    return half4(rgb * half(gain * fade * vignette * clamp(intensity, 0.0, 1.0)), 1.0h);
+}
+
+// Softer, lower-frequency displacement of the blurred artwork derivative.
+// Unlike the original, the field is dominated by spatial source color, not
+// by small repeated noise features. Bound each axis to warp * size / 2.
+[[ stitchable ]] half4 scanStashRefinedWarp(
+    float2 position, SwiftUI::Layer layer, float2 size,
+    texture2d<half> noise, float phase, float intensity, float warp, float variant
+) {
+    constexpr sampler s(address::repeat, filter::linear);
+    float2 uv = clamp(position / max(size, float2(1.0)), 0.0, 1.0);
+    float frequency = variant < 0.5 ? 0.22 : (variant < 1.5 ? 0.35 : 0.27);
+    float2 travel = float2(cos(phase), sin(phase)) * 0.12;
+    float2 q = float2(noise.sample(s, uv * frequency + travel).rg);
+    float2 r = float2(noise.sample(s, uv * (frequency * 1.6) + q * 0.32 - travel).rg);
+    float2 field = clamp(mix(q, r, 0.42), 0.0, 1.0);
+    float2 source = clamp(position + (field - 0.5) * clamp(warp, 0.0, 0.5) * size,
+                          float2(0.0), max(size - float2(1.0), float2(0.0)));
+    half3 rgb = layer.sample(source).rgb;
+    half gray = dot(rgb, half3(0.2126h, 0.7152h, 0.0722h));
+    half saturation = variant < 0.5 ? 0.90h : (variant < 1.5 ? 1.10h : 1.02h);
+    rgb = max(mix(half3(gray), rgb, saturation), half3(0.0h));
+    half cap = variant < 0.5 ? 0.42h : (variant < 1.5 ? 0.52h : 0.46h);
+    half peak = max(rgb.r, max(rgb.g, rgb.b));
+    rgb *= min(1.0h, cap / max(peak, 0.001h));
+    float fade = 1.0 - smoothstep(variant > 1.5 ? 0.22 : 0.31, 0.87, uv.y);
+    float vignette = 1.0 - (variant > 1.5 ? 0.52 : 0.28) * pow(abs(uv.x * 2.0 - 1.0), 1.4);
+    return half4(rgb * half(fade * vignette * clamp(intensity, 0.0, 1.0)), 1.0h);
+}

@@ -79,6 +79,17 @@ extension ArtworkAtmosphereTests {
         }
     }
 
+    func testRefinementRetainsSecondaryColorWithoutTintingNeutralCard() {
+        let pixels = repeatedPixel([255, 0, 0, 255], count: 90)
+            + repeatedPixel([0, 0, 255, 255], count: 10)
+        XCTAssertEqual(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels).colors.count, 1)
+        let refined = ArtworkAtmosphereExtractor.palette(premultipliedRGBA: pixels, refined: true)
+        XCTAssertEqual(refined.colors.count, 2)
+        XCTAssertEqual(refined.weights.last ?? 0, 0.1, accuracy: 0.0001)
+        let tinyMark = repeatedPixel([120, 120, 120, 255], count: 99) + [255, 0, 0, 255]
+        XCTAssertTrue(ArtworkAtmosphereExtractor.palette(premultipliedRGBA: tinyMark, refined: true).isNeutral)
+    }
+
     func testToneMappingLiftsDarkColorAndBoundsBrightColor() {
         let dark = ArtworkAtmospherePalette.RGB(red: 0.28, green: 0.10, blue: 0.05)
         XCTAssertGreaterThan(dark.toned.luminance, dark.luminance)
@@ -142,6 +153,34 @@ extension ArtworkAtmosphereTests {
         let thumbnail = try XCTUnwrap(ArtworkAtmosphereLab.loadLocalImage(at: url))
         XCTAssertEqual(thumbnail.imageOrientation, .up)
         XCTAssertEqual(thumbnail.size, CGSize(width: 40, height: 80))
+    }
+
+    @MainActor
+    func testRefinedProfilesAndShaderPreparation() async throws {
+        let input = try XCTUnwrap(ArtworkAtmosphereLab.Fixture.warm.image())
+        let region = try XCTUnwrap(ArtworkAtmosphereLab.artworkRegion(input))
+        XCTAssertLessThan(region.size.width, input.size.width)
+        XCTAssertLessThan(region.size.height, input.size.height)
+        let derivative = try XCTUnwrap(ArtworkAtmosphereLab.smallDerivative(region, longestEdge: 16))
+        XCTAssertLessThanOrEqual(max(derivative.size.width, derivative.size.height), 16)
+        let noise = try XCTUnwrap(ArtworkAtmosphereLab.noiseImage())
+        let palette = ArtworkAtmosphereExtractor.palette(from: try XCTUnwrap(region.cgImage), refined: true)
+        let size = CGSize(width: 320, height: 390)
+        let renderers = ArtworkAtmosphereLab.Renderer.allCases.filter { ArtworkAtmosphereLab.profile(for: $0) != nil }
+        XCTAssertEqual(renderers.count, 6)
+        for renderer in renderers {
+            let p = try XCTUnwrap(ArtworkAtmosphereLab.profile(for: renderer))
+            XCTAssertLessThan(p.warp, 0.24)
+            XCTAssertLessThan(p.speed, 1)
+            if ArtworkAtmosphereLab.isRefinedWarp(renderer) {
+                XCTAssertGreaterThan(p.blur, 18)
+                try await ArtworkAtmosphereLab.refinedImageShader(size: size, phase: 1, texture: noise,
+                    intensity: p.intensity, warp: p.warp, variant: p.variant).compile(as: .layerEffect)
+            } else {
+                try await ArtworkAtmosphereLab.refinedPaletteShader(size: size, phase: 1, palette: palette,
+                    intensity: p.intensity, warp: p.warp, variant: p.variant).compile(as: .shapeStyle)
+            }
+        }
     }
 
     @MainActor
