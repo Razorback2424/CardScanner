@@ -1427,7 +1427,8 @@ private struct CollectionCardDetailContent: View {
             motionSource: cardFinishMotion,
             motionUsage: .detail,
             allowsLiveMotion: presentationActive,
-            tracksScrollVisibility: true
+            tracksScrollVisibility: true,
+            allowsMaterialDetail: true
         )
     }
 

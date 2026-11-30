@@ -21,6 +21,7 @@ final class CardFinishPerformanceDiagnostics {
     private(set) var surfaceBodyEvaluationCount = 0
     private(set) var legacySurfaceEvaluationCount = 0
     private(set) var shaderSurfaceEvaluationCount = 0
+    private(set) var materialSurfaceEvaluationCount = 0
     private(set) var shaderCompilationSuccessCount = 0
     private(set) var shaderCompilationFailureCount = 0
     private(set) var shaderCompilationMilliseconds: Double = 0
@@ -58,6 +59,7 @@ final class CardFinishPerformanceDiagnostics {
         surfaceBodyEvaluationCount = 0
         legacySurfaceEvaluationCount = 0
         shaderSurfaceEvaluationCount = 0
+        materialSurfaceEvaluationCount = 0
         // Compile totals are process-lifetime: an experimental host can
         // finish compiling before the fixture resets its scenario counters.
         registrationCount = 0
@@ -117,12 +119,15 @@ final class CardFinishPerformanceDiagnostics {
 #endif
     }
 
-    func surfaceBodyEvaluated(backend: CardFinishRendererSelection.Backend) {
+    func surfaceBodyEvaluated(backend: CardFinishRendererSelection.Backend,
+                              model: CardFoilShaderModel = .slice2) {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
         surfaceBodyEvaluationCount += 1
         switch backend {
         case .legacy: legacySurfaceEvaluationCount += 1
-        case .shader: shaderSurfaceEvaluationCount += 1
+        case .shader:
+            shaderSurfaceEvaluationCount += 1
+            if model == .material { materialSurfaceEvaluationCount += 1 }
         }
 #endif
     }
@@ -195,20 +200,36 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
     case automatic
     case legacy
     case shader
+    case materialDetail
 
     enum Backend: Equatable, Sendable {
         case legacy
         case shader
     }
 
-    func backend(for plan: CardFinishRenderPlan, shaderAvailable: Bool = false) -> Backend? {
+    func backend(for plan: CardFinishRenderPlan, shaderAvailable: Bool = false,
+                 allowsMaterialDetail: Bool = false) -> Backend? {
         guard plan.mode != .disabled, plan.material != nil, plan.coverage != .none else { return nil }
         switch self {
         case .automatic, .legacy:
             return .legacy
         case .shader:
             return shaderAvailable ? .shader : .legacy
+        case .materialDetail:
+            return shaderAvailable && allowsMaterialDetail ? .shader : .legacy
         }
+    }
+
+    var experimentalModel: CardFoilShaderModel? {
+        switch self {
+        case .automatic, .legacy: nil
+        case .shader: .slice2
+        case .materialDetail: .material
+        }
+    }
+
+    func shaderModel(allowsMaterialDetail: Bool) -> CardFoilShaderModel {
+        self == .materialDetail && allowsMaterialDetail ? .material : .slice2
     }
 }
 
@@ -794,6 +815,8 @@ struct CardFinishOverlay: View {
     let motionUsage: CardFinishMotionUsage
     let allowsLiveMotion: Bool
     let tracksScrollVisibility: Bool
+    // Only the Collection detail artwork call site grants this scope.
+    let allowsMaterialDetail: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -815,7 +838,8 @@ struct CardFinishOverlay: View {
         motionSource: CardFinishMotionSource,
         motionUsage: CardFinishMotionUsage = .passive,
         allowsLiveMotion: Bool = true,
-        tracksScrollVisibility: Bool = false
+        tracksScrollVisibility: Bool = false,
+        allowsMaterialDetail: Bool = false
     ) {
         self.variant = variant
         self.resolution = resolution
@@ -825,6 +849,7 @@ struct CardFinishOverlay: View {
         self.motionSource = motionSource
         self.allowsLiveMotion = allowsLiveMotion
         self.tracksScrollVisibility = tracksScrollVisibility
+        self.allowsMaterialDetail = allowsMaterialDetail
     }
 
     private var visibility: CardFinishVisibility {
@@ -871,13 +896,16 @@ struct CardFinishOverlay: View {
             Color.clear
             if let backend = rendererSelection.backend(
                 for: plan,
-                shaderAvailable: shaderReady
+                shaderAvailable: shaderReady,
+                allowsMaterialDetail: allowsMaterialDetail
             ) {
+                let model = rendererSelection.shaderModel(allowsMaterialDetail: allowsMaterialDetail)
                 if plan.mode == .live {
                     CardFinishLiveRenderer(
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
                         backend: backend,
+                        shaderModel: model,
                         motionChannel: motionSource.channel(for: motionUsage)
                     )
                 } else {
@@ -885,7 +913,8 @@ struct CardFinishOverlay: View {
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
                         tilt: .zero,
-                        backend: backend
+                        backend: backend,
+                        shaderModel: model
                     )
                 }
             }
@@ -918,6 +947,7 @@ private struct CardFinishLiveRenderer: View {
     let renderPlan: CardFinishRenderPlan
     let cornerRadius: CGFloat
     let backend: CardFinishRendererSelection.Backend
+    let shaderModel: CardFoilShaderModel
     @ObservedObject var motionChannel: CardFinishMotionChannel
 
     var body: some View {
@@ -926,7 +956,8 @@ private struct CardFinishLiveRenderer: View {
             renderPlan: renderPlan,
             cornerRadius: cornerRadius,
             tilt: motionChannel.tilt,
-            backend: backend
+            backend: backend,
+            shaderModel: shaderModel
         )
     }
 }
@@ -1093,7 +1124,7 @@ struct CardFinishPerformanceHUD: View {
                 Text("Finish perf · \(diagnostics.scenario) · \(diagnostics.rowCount) rows")
                     .font(.caption.weight(.semibold))
                 Text("renderers \(diagnostics.activeRendererCount) · policy \(diagnostics.overlayBodyEvaluationCount) · live \(diagnostics.liveWrapperEvaluationCount) · surface \(diagnostics.surfaceBodyEvaluationCount)")
-                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · shader \(diagnostics.shaderSurfaceEvaluationCount)")
+                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · slice 2 \(diagnostics.shaderSurfaceEvaluationCount - diagnostics.materialSurfaceEvaluationCount) · material \(diagnostics.materialSurfaceEvaluationCount)")
                 Text("compile ok \(diagnostics.shaderCompilationSuccessCount) / fail \(diagnostics.shaderCompilationFailureCount) · \(diagnostics.shaderCompilationMilliseconds, specifier: "%.1f") ms")
                 Text("reg \(diagnostics.registrationCount) / unreg \(diagnostics.unregistrationCount) · start \(diagnostics.samplingStartCount) / stop \(diagnostics.samplingStopCount)")
                 Text("sensor \(diagnostics.sensorCallbackCount) · collection \(diagnostics.collectionDeliveryCount) · detail \(diagnostics.detailDeliveryCount)")
