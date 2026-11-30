@@ -22,6 +22,8 @@ enum TCGplayerLinkBuilder {
         var printingLabel: String? = nil
         var title: String { printingLabel.map { "View \($0) on TCGplayer" } ?? "View on TCGplayer" }
         var accessibilityLabel: String { printingLabel == nil ? "View this printing on TCGplayer" : title }
+        /// The exact product this destination opens; its photo is that printing.
+        var productID: String? { TCGplayerLinkBuilder.isProductPage(url) ? url.pathComponents[2] : nil }
     }
 
     /// Only show a marketplace action when the exact product is known.
@@ -249,5 +251,72 @@ enum TCGplayerLinkBuilder {
               host == "tcgplayer.com" || host == "www.tcgplayer.com",
               isProductPage(url) else { return nil }
         return url
+    }
+}
+
+/// Recovers the marketplace product for a Pokémon card resolved from the
+/// on-device checklist.
+///
+/// The checklist proves identity and finish but deliberately carries no market
+/// handle, so a scan resolved from it had no TCGplayer link and — for provider
+/// sets that publish no artwork, such as MEP promos — no picture either. The
+/// price shown for that scan was read from the provider's live record for the
+/// same exact card, so presentation may read the product from that record too.
+///
+/// Every guard of `TCGplayerLinkBuilder` still applies, the record must be the
+/// same card (id, set, number and name), and the selected finish must already
+/// be one the scanned identity supports. Identity, finish and price are never
+/// changed, and there is still no search fallback.
+actor PokemonMarketProductRecovery {
+    typealias Fetch = @Sendable (_ setID: String, _ localID: String) async throws -> TCGdexCard
+
+    static let shared = PokemonMarketProductRecovery()
+
+    private let fetch: Fetch
+    private var records = BoundedCache<String, Task<TCGdexCard?, Never>>(capacity: 64)
+
+    init(fetch: @escaping Fetch = { setID, localID in
+        try await TCGdexService().fetchCard(setID: setID, localID: localID, recoversArtwork: false)
+    }) {
+        self.fetch = fetch
+    }
+
+    /// True only for a Pokémon record with no market handle anywhere in it.
+    nonisolated static func needsRecovery(_ card: IdentifiedCard) -> Bool {
+        guard case let .pokemon(pokemon, _) = card.legacyIdentity else { return false }
+        return pokemon.pricing == nil && (pokemon.variantsDetailed ?? []).allSatisfy {
+            $0.thirdParty?.tcgplayer == nil && $0.pricing?.tcgplayer == nil
+        }
+    }
+
+    func destination(for card: IdentifiedCard, variant: PhysicalVariant?,
+                     pokemonPrintRun: PokemonPrintRun?) async -> TCGplayerLinkBuilder.Destination? {
+        if let direct = TCGplayerLinkBuilder.destination(for: card, variant: variant,
+                                                         pokemonPrintRun: pokemonPrintRun) {
+            return direct
+        }
+        guard Self.needsRecovery(card), case let .pokemon(offline, setCode) = card.legacyIdentity else { return nil }
+        if let variant, !offline.catalogVariants.contains(where: { $0.id == variant.id }) { return nil }
+        guard let live = await record(setID: offline.set.id, localID: offline.localId),
+              live.id == offline.id, live.set.id == offline.set.id, live.localId == offline.localId,
+              CatalogIdentityNormalization.canonicalText(live.name)
+                == CatalogIdentityNormalization.canonicalText(offline.name) else { return nil }
+        var market = live
+        market.reviewedAdditionalVariants = offline.reviewedAdditionalVariants
+        market.acquisitionCatalog = offline.acquisitionCatalog
+        return TCGplayerLinkBuilder.destination(for: .pokemon(market, setCode: setCode),
+                                                variant: variant, pokemonPrintRun: pokemonPrintRun)
+    }
+
+    private func record(setID: String, localID: String) async -> TCGdexCard? {
+        let key = setID + "-" + localID
+        if let pending = records[key] { return await pending.value }
+        let fetch = fetch
+        let task = Task<TCGdexCard?, Never> { try? await fetch(setID, localID) }
+        records[key] = task
+        let result = await task.value
+        // A miss or outage is not remembered; the next sheet may try again.
+        if result == nil { records.removeValue(forKey: key) }
+        return result
     }
 }
