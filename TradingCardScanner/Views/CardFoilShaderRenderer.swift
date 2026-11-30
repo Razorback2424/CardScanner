@@ -162,6 +162,16 @@ enum CardFoilShaderModel: String, CaseIterable, Identifiable, Sendable {
     case material = "Material"
     case specialized = "Specialized"
     var id: Self { self }
+
+    func isReady(slice2: CardFoilCompilationGate.Status,
+                 material: CardFoilCompilationGate.Status) -> Bool {
+        switch self {
+        case .slice2: slice2.isReady
+        case .material: material.isReady
+        // Specialized has its own independent gate, not either baseline gate.
+        case .specialized: false
+        }
+    }
 }
 
 extension CardFoilSpecializedPattern {
@@ -309,11 +319,21 @@ private struct CardFoilShaderRenderer: View {
 /// Deterministic, offline laboratory: no collection writes, device sensor
 /// subscription, time-driven animation, downloaded image or new texture.
 struct CardFoilLabView: View {
-    @StateObject private var gate = CardFoilCompilationGate {
+    @StateObject private var slice2Gate = CardFoilCompilationGate()
+    @StateObject private var materialGate = CardFoilCompilationGate {
         let inputs = CardFoilShaderInputs(material: .genericHolo, tilt: .zero)
-        try await inputs.shader.compile(as: .shapeStyle)
         try await CardFoilMaterialProfile(material: .genericHolo)
             .shader(inputs: inputs).compile(as: .shapeStyle)
+    }
+
+    private var selectedStatus: CardFoilCompilationGate.Status {
+        shaderModel == .slice2 ? slice2Gate.status : materialGate.status
+    }
+    private var selectedReady: Bool {
+        shaderModel.isReady(slice2: slice2Gate.status, material: materialGate.status)
+    }
+    private var referenceIsSlice2: Bool {
+        slice2Gate.status.isReady && compareSlice2 && shaderModel == .material
     }
 
     /// Recognize only the explicit debug launch route before app bootstrap.
@@ -393,20 +413,22 @@ struct CardFoilLabView: View {
                 }
                 .pickerStyle(.segmented)
                 Toggle("Compare with Slice 2 instead of legacy", isOn: $compareSlice2)
-                    .disabled(!gate.status.isReady || shaderModel == .slice2)
+                    .disabled(!slice2Gate.status.isReady || shaderModel == .slice2)
                 HStack(alignment: .top, spacing: 12) {
-                    let referenceIsSlice2 = gate.status.isReady && compareSlice2 && shaderModel == .material
                     sample(referenceIsSlice2 ? "Slice 2" : "Legacy",
                            backend: referenceIsSlice2 ? .shader : .legacy,
                            model: .slice2, frame: $legacyFrame)
-                    sample(gate.status.isReady ? shaderModel.rawValue : "Legacy fallback",
-                           backend: gate.status.isReady ? .shader : .legacy,
+                    sample(selectedReady ? shaderModel.rawValue : "Legacy fallback",
+                           backend: selectedReady ? .shader : .legacy,
                            model: shaderModel, frame: $metalFrame)
                 }
-                Text(gate.status.label)
+                Text("Slice 2: " + slice2Gate.status.label)
                     .font(.caption.weight(.medium))
-                    .accessibilityIdentifier("card-foil-compilation-status")
-                if case .failed(let message) = gate.status {
+                    .accessibilityIdentifier("card-foil-slice2-compilation-status")
+                Text("Material: " + materialGate.status.label)
+                    .font(.caption.weight(.medium))
+                    .accessibilityIdentifier("card-foil-material-compilation-status")
+                if case .failed(let message) = selectedStatus {
                     Text(message).font(.caption2).foregroundStyle(.secondary)
                         .textSelection(.enabled)
                 }
@@ -447,7 +469,11 @@ struct CardFoilLabView: View {
         .background(Color(uiColor: .systemBackground))
         .task {
             applyLaunchPreset()
-            await gate.prepare()
+            // Each gate caches its own outcome. A failed candidate must
+            // not disable the known reference, or vice versa.
+            async let reference: Void = slice2Gate.prepare()
+            async let candidate: Void = materialGate.prepare()
+            _ = await (reference, candidate)
             writeReadyMarker()
         }
         .onChange(of: material) { _, _ in resetMaterial() }
@@ -491,7 +517,7 @@ struct CardFoilLabView: View {
     }
 
     private func writeReadyMarker() {
-        guard initializedPreset, gate.status.isTerminal,
+        guard initializedPreset, slice2Gate.status.isTerminal, materialGate.status.isTerminal,
               !legacyFrame.isEmpty, !metalFrame.isEmpty else { return }
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "-ui_debug_ready_path"),
@@ -501,8 +527,11 @@ struct CardFoilLabView: View {
         }
         let record: [String: Any] = [
             "cardFoilLabReady": true,
-            "shaderCompiled": gate.status.isReady,
-            "status": gate.status.label,
+            "schemaVersion": 2,
+            "shaderCompiled": selectedReady,
+            "status": selectedStatus.label,
+            "slice2Compiled": slice2Gate.status.isReady,
+            "materialCompiled": materialGate.status.isReady,
             "preset": launchPreset ?? "neutral",
             "reduceMotion": reduceMotion,
             "reduceTransparency": reduceTransparency,
@@ -512,10 +541,16 @@ struct CardFoilLabView: View {
             "intensity": intensity,
             "shaderModel": shaderModel.rawValue,
             "material": material.rawValue,
-            "reference": compareSlice2 && shaderModel == .material ? "Slice 2" : "Legacy",
+            "reference": referenceIsSlice2 ? "Slice 2" : "Legacy",
+            "renderedModel": selectedReady ? shaderModel.rawValue : "Legacy",
+            "roughness": roughness,
+            "spectralStrength": spectralStrength,
             "anisotropy": anisotropy,
             "highlightWidth": highlightWidth,
             "grainStrength": grainStrength,
+            "diffractionCycles": Double(materialProfile?.diffractionCycles ?? 0),
+            "grainFrequency": Double(materialProfile?.grainFrequency ?? 0),
+            "fresnelStrength": Double(materialProfile?.fresnelStrength ?? 0),
             "roll": roll,
             "pitch": pitch
         ]
@@ -588,7 +623,6 @@ struct CardFoilLabView: View {
         }
     }
 }
-
 /// Independent opt-in synthetic samples; baseline capture protocol is unchanged.
 private struct CardFoilSpecializedLabSamples: View {
     @StateObject private var gate = CardFoilCompilationGate {
