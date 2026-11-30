@@ -54,13 +54,16 @@ actor OnePieceCatalogCoordinator {
     func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
         guard let active else { return }
         acceptanceTask?.cancel()
+        let binding = active.beginBinding()
+        // Installation is part of acceptance itself, whichever path accepts:
+        // the activation stream, a launch bind or a consumer's current read.
+        await source.observeAcceptance { _ = active.install($0, binding: binding) }
+        // Keeps later activations flowing through acceptance even when no UI
+        // consumer subscribes; each one installs as its acceptance commits.
         acceptanceTask = Task {
             let accepted = await source.activationSnapshots()
-            if let snapshot = await source.currentSnapshot() { active.install(snapshot) }
-            for await snapshot in accepted {
-                guard !Task.isCancelled else { break }
-                active.install(snapshot)
-            }
+            _ = await source.currentSnapshot()
+            for await _ in accepted { if Task.isCancelled { break } }
         }
     }
 

@@ -2089,6 +2089,76 @@ final class OnePieceIntegrationTests: XCTestCase {
             .filter { $0.kind == .explicitInvalidation }.count, 1)
     }
 
+    /// Pricing resolves through the coordinator's durable generation, but can
+    /// neither request nor publish a quote for a mapping collection authority
+    /// has not accepted. Acceptance by any path also moves the static adapters.
+    func testActiveGenerationPricingWaitsForCollectionAcceptanceOfANewMapping() async throws {
+        enum SaveFault: Error { case injected }
+        let first = try registry(complete: false)
+        let second = try registry(complete: false, revision: 2, withMarketMapping: true)
+        XCTAssertTrue(first.printingByID[uuid(1)]?.marketMappings.isEmpty == true)
+        let (_, container) = try model(registry: first)
+        let key = Curve25519.Signing.PrivateKey(), keyID = "one-piece-active-pricing"
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceActivePricing-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
+        let bundled = try XCTUnwrap(store.bundledRegistry)
+        let active = OnePieceActiveCatalog(seed: bundled, snapshot: OnePieceCatalogCoordinator.makeSnapshot(bundled))
+        let coordinator = OnePieceCatalogCoordinator(store: store, active: active)
+        let raw = try CardGameRuntimeContainer(runtimes: [OnePieceGameRuntime(registry: bundled,
+            coordinator: coordinator, capabilities: [.scan, .browse, .pricing, .collectionWrite]).runtime])
+        let bound = try await raw.bound(to: container)
+        let authorized = try XCTUnwrap(bound.runtime(for: .onePiece)?.activationSource as? CollectionAuthorizedActivationSource)
+        let bundledGeneration = active.current.snapshot.catalog.generation
+
+        // Durable activation succeeds but collection acceptance fails: a
+        // managed price outside every fixture authority forces a real save.
+        let prices = PriceStore(context: container.mainContext)
+        XCTAssertTrue(prices.store(.price(NormalizedPrice(unitMarketPriceUSD: 5, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:1:Normal", sourceUpdatedAt: nil, fetchedAt: now, catalogIdentity: nil)),
+            game: .onePiece, printingID: "legacy-removed", variantID: "normal", at: now))
+        XCTAssertTrue(prices.save())
+        let staleKey = PriceRecord.key(game: .onePiece, printingID: "legacy-removed", variantID: "normal")
+        final class FaultCount: @unchecked Sendable { var value = 0 }
+        let faults = FaultCount()
+        authorized.setBeforeSaveForTesting { _ in faults.value += 1; throw SaveFault.injected }
+        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
+        try? await Task.sleep(for: .milliseconds(200))
+        XCTAssertGreaterThan(faults.value, 0, "The injected save failure must execute")
+        XCTAssertEqual(active.current.snapshot.revision, 1)
+
+        let priceSource = OnePieceTestPriceSource()
+        let pricing = ActivatedGamePriceAdapter(adapter: OnePiecePriceAdapter(active: active,
+            coordinator: coordinator, source: priceSource), source: authorized, container: container)
+        let id = uuid(1).uuidString.lowercased()
+        do {
+            _ = try await pricing.refreshStoredPrinting(id, variant: .foil)
+            XCTFail("An unaccepted mapping must not price")
+        } catch PriceQuoteError.providerUnavailable {}
+        let callsBeforeAcceptance = await priceSource.calls
+        XCTAssertEqual(callsBeforeAcceptance, 0, "No provider request for an unaccepted mapping")
+        XCTAssertEqual(active.current.snapshot.catalog.generation, bundledGeneration)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation, bundledGeneration)
+        XCTAssertNil(PriceStore(context: ModelContext(container)).record(forKey:
+            PriceRecord.key(game: .onePiece, printingID: id, variantID: "foil"))?.effectiveUnitMarketPriceUSD)
+
+        // The dropped stream event is not replayed. The next current read
+        // accepts, and the static adapters move with that same acceptance.
+        XCTAssertEqual(PriceStore(context: ModelContext(container)).record(forKey: staleKey)?.isInvalidated, false)
+        authorized.setBeforeSaveForTesting(nil)
+        let quote = try await pricing.refreshStoredPrinting(id, variant: .foil)
+        XCTAssertEqual(PriceStore(context: ModelContext(container)).record(forKey: staleKey)?.isInvalidated, true)
+        let mapping = try XCTUnwrap(second.printingByID[uuid(1)]?.marketMappings.first)
+        XCTAssertEqual(quote.usablePrice?.catalogIdentity, OnePiecePriceAdapter.mappingIdentity(mapping))
+        XCTAssertEqual(active.current.snapshot.revision, 2)
+        let acceptedGeneration = active.current.snapshot.catalog.generation
+        XCTAssertNotEqual(acceptedGeneration, bundledGeneration)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation, acceptedGeneration)
+        XCTAssertEqual(OnePieceCatalogAdapter.resolving(bound.runtime(for: .onePiece)?.catalog)?.generation, acceptedGeneration)
+    }
+
     func testBoundActivationPublishesWithdrawalBeforeBrowseOrCorrection() async throws {
         let first = try registry(complete: false, withMarketMapping: true)
         let second = try registry(complete: false, revision: 2, firstStatus: .quarantined)

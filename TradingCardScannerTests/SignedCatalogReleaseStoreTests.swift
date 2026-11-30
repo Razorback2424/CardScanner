@@ -896,7 +896,12 @@ final class OnePieceActiveGenerationTests: XCTestCase {
             return XCTFail("Revision 2 must activate")
         }
         let accepted9 = await waitForAccepted(launch.active, revision: 2)
-        XCTAssertTrue(accepted9)
+        if !accepted9 {
+            let coordinatorRevision = await launch.coordinator.revision
+            let authorized = bound.runtime(for: .onePiece)?.activationSource as? CollectionAuthorizedActivationSource
+            let probe = await authorized?.currentSnapshot()?.revision
+            XCTFail("DIAG not accepted: coordinator=\(String(describing: coordinatorRevision)) active=\(launch.active.current.snapshot.revision) probe=\(String(describing: probe)) activeAfterProbe=\(launch.active.current.snapshot.revision)")
+        }
         let consistent = await readers.value
         XCTAssertTrue(consistent)
 
@@ -905,6 +910,165 @@ final class OnePieceActiveGenerationTests: XCTestCase {
         catch CatalogLookupError.staleCatalog {}
         let rebased = try catalog.identifierForRetry(oldIdentifier)
         XCTAssertEqual(rebased.catalogGeneration, catalog.generation)
+    }
+
+    @MainActor private final class SessionFlag { var isCurrent = true }
+
+    func testObsoleteStorageSessionCannotPublishAGenerationAfterRapidRebinding() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let first = SessionFlag(), second = SessionFlag()
+        let containerA = try container(), containerB = try container()
+        _ = try await launch.runtimes.bound(to: containerA, isCurrent: { first.isCurrent })
+        let acceptedA = await waitForAccepted(launch.active, revision: 1)
+        XCTAssertTrue(acceptedA)
+
+        // Session A becomes obsolete before a delayed activation arrives: with
+        // no current session, nothing collection authority accepted moves.
+        first.isCurrent = false
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        try? await Task.sleep(for: .milliseconds(200))
+        try await assertStaticConsumers(launch.runtimes, revision: 1)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerA)?
+            .generation, try staticCatalog(launch.runtimes).generation)
+
+        // Rapid rebinding: B binds, then is superseded by C before a further
+        // activation. Only the current session's acceptance publishes.
+        let containerC = try container()
+        let boundB = try await launch.runtimes.bound(to: containerB, isCurrent: { second.isCurrent })
+        let acceptedB = await waitForAccepted(launch.active, revision: 2)
+        XCTAssertTrue(acceptedB)
+        try await assertStaticConsumers(boundB, revision: 2)
+        second.isCurrent = false
+        let boundC = try await launch.runtimes.bound(to: containerC)
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(3), now: now) else {
+            return XCTFail("Revision 3 must activate")
+        }
+        let acceptedC = await waitForAccepted(launch.active, revision: 3)
+        XCTAssertTrue(acceptedC)
+        try await assertStaticConsumers(boundC, revision: 3)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerC)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+        // Obsolete sessions never accepted the newer generation.
+        let generationA = CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerA)?.generation
+        let generationB = CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerB)?.generation
+        XCTAssertNotEqual(generationA, try staticCatalog(launch.runtimes).generation)
+        XCTAssertNotEqual(generationB, try staticCatalog(launch.runtimes).generation)
+        XCTAssertNotEqual(generationA, generationB)
+    }
+
+    /// A collection authority's fixed view, for sessions whose accepted
+    /// revision differs from the coordinator's current one.
+    private actor FixedSnapshotSource: GameCatalogActivationSource {
+        nonisolated let game = CardGame.onePiece
+        let snapshot: GameCatalogSnapshot
+        init(_ snapshot: GameCatalogSnapshot) { self.snapshot = snapshot }
+        func currentSnapshot() async -> GameCatalogSnapshot? { snapshot }
+        func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot> { AsyncStream { _ in } }
+    }
+
+    func testRebindingToASessionWithAnOlderAcceptedRevisionAdoptsThatSessionsGeneration() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let revision1 = launch.active.current.snapshot
+        let flagA = SessionFlag(), containerA = try container()
+        let boundA = try await launch.runtimes.bound(to: containerA, isCurrent: { flagA.isCurrent })
+        let sourceA = try XCTUnwrap(boundA.runtime(for: .onePiece)?.activationSource as? CollectionAuthorizedActivationSource)
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        let accepted2 = await waitForAccepted(launch.active, revision: 2)
+        XCTAssertTrue(accepted2)
+
+        // Session B's collection authority accepts only revision 1. Static
+        // consumers follow B, not the higher revision session A left behind.
+        flagA.isCurrent = false
+        let containerB = try container()
+        launch.runtimes.configureCollectionAuthority(for: containerB, configurePricing: false)
+        let sourceB = CollectionAuthorizedActivationSource(source: FixedSnapshotSource(revision1), container: containerB)
+        await launch.coordinator.bindAuthorizedSource(sourceB)
+        let acceptedB = await sourceB.currentSnapshot()
+        XCTAssertEqual(acceptedB?.revision, 1)
+        XCTAssertEqual(launch.active.current.snapshot.revision, 1)
+        try await assertStaticConsumers(launch.runtimes, revision: 1)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerB)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+
+        // The superseded session cannot move them again, even while it can
+        // still accept for its own container.
+        flagA.isCurrent = true
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(3), now: now) else {
+            return XCTFail("Revision 3 must activate")
+        }
+        let acceptedA = await sourceA.currentSnapshot()
+        XCTAssertEqual(acceptedA?.revision, 3)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: containerA)?.generation,
+                       acceptedA?.catalog.generation)
+        XCTAssertEqual(launch.active.current.snapshot.revision, 1)
+        try await assertStaticConsumers(launch.runtimes, revision: 1)
+    }
+
+    /// A managed price no fixture authority vouches for, so every acceptance
+    /// must withdraw it and save, which runs the injected pre-save fault.
+    private func seedWithdrawablePrice(in container: ModelContainer) -> String {
+        let store = PriceStore(context: container.mainContext)
+        XCTAssertTrue(store.store(.price(NormalizedPrice(unitMarketPriceUSD: 5, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:1:Normal", sourceUpdatedAt: nil, fetchedAt: now, catalogIdentity: nil)),
+            game: .onePiece, printingID: "legacy-removed", variantID: "normal", at: now))
+        XCTAssertTrue(store.save())
+        return PriceRecord.key(game: .onePiece, printingID: "legacy-removed", variantID: "normal")
+    }
+
+    private final class FaultCount: @unchecked Sendable { var value = 0 }
+
+    func testFailedAcceptanceRetriedWithoutAnotherEventSwitchesEveryConsumer() async throws {
+        enum SaveFault: Error { case injected }
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let container = try container()
+        let bound = try await launch.runtimes.bound(to: container)
+        let accepted1 = await waitForAccepted(launch.active, revision: 1)
+        XCTAssertTrue(accepted1)
+        let authorized = try XCTUnwrap(bound.runtime(for: .onePiece)?.activationSource as? CollectionAuthorizedActivationSource)
+        // A stream subscriber stands in for the scanner and Browse observers.
+        let stream = await authorized.activationSnapshots()
+        let delivered = Task { () -> Int? in
+            var iterator = stream.makeAsyncIterator()
+            return await iterator.next()?.revision
+        }
+        let browse = bound.makeBrowseCatalog()
+        _ = try await browse.sets(for: .onePiece)
+
+        let priceKey = seedWithdrawablePrice(in: container)
+        let faults = FaultCount()
+        authorized.setBeforeSaveForTesting { _ in faults.value += 1; throw SaveFault.injected }
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        try? await Task.sleep(for: .milliseconds(200))
+        XCTAssertGreaterThan(faults.value, 0, "The injected save failure must execute")
+        XCTAssertEqual(PriceStore(context: ModelContext(container)).record(forKey: priceKey)?.isInvalidated, false)
+        try await assertStaticConsumers(bound, revision: 1)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation,
+                       try staticCatalog(bound).generation)
+
+        // No further activation event: a consumer's next current read retries
+        // acceptance of the same revision, and every consumer switches with it.
+        authorized.setBeforeSaveForTesting(nil)
+        let retried = await authorized.currentSnapshot()
+        XCTAssertEqual(retried?.revision, 2)
+        XCTAssertEqual(PriceStore(context: ModelContext(container)).record(forKey: priceKey)?.isInvalidated, true)
+        try await assertStaticConsumers(bound, revision: 2)
+        try await assertStaticConsumers(launch.runtimes, revision: 2)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation,
+                       try staticCatalog(bound).generation)
+        let streamed = await delivered.value
+        XCTAssertEqual(streamed, 2, "Stream subscribers receive the retried acceptance")
+        let names = try await browse.searchCards(named: "fixture", game: .onePiece, setIDs: [], cursor: nil).items.map(\.name)
+        XCTAssertTrue(names.contains { $0.contains("Updated fixture r2") }, "\(names)")
+        XCTAssertFalse(names.contains { $0.contains("Bundled fixture") }, "\(names)")
     }
 }
 

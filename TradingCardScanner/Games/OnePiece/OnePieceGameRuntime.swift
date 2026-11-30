@@ -29,13 +29,24 @@ final class OnePieceActiveCatalog: @unchecked Sendable {
         lock.withLock { (snapshot, registry) }
     }
 
-    /// Installs an accepted snapshot of a strictly higher revision.
+    private var binding: UInt64 = 0
+    private var installedBinding: UInt64 = 0
+
+    /// Starts a storage-session binding. Acceptances reported for any earlier
+    /// binding can no longer install, whatever order they arrive in.
+    func beginBinding() -> UInt64 {
+        lock.withLock { binding &+= 1; return binding }
+    }
+
+    /// Installs a snapshot the current binding's collection authority accepted.
+    /// A new storage session adopts its own accepted generation, even an older
+    /// one; within a session revisions only move forward.
     @discardableResult
-    func install(_ next: GameCatalogSnapshot) -> Bool {
+    func install(_ next: GameCatalogSnapshot, binding token: UInt64) -> Bool {
         guard let catalog = next.catalog as? OnePieceCatalogAdapter, next.browse != nil, next.importer != nil else { return false }
         return lock.withLock {
-            guard next.revision > snapshot.revision else { return false }
-            snapshot = next; registry = catalog.registry
+            guard token == binding, installedBinding != token || next.revision > snapshot.revision else { return false }
+            snapshot = next; registry = catalog.registry; installedBinding = token
             return true
         }
     }

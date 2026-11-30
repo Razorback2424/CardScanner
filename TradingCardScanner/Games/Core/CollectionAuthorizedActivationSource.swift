@@ -148,6 +148,10 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
     private let isCurrent: @MainActor @Sendable () -> Bool
     private let capabilities: GameCatalogCapabilityState?
     private var accepted: GameCatalogSnapshot?
+    /// Notified inside the ownership lock as each acceptance commits: the
+    /// adopted static generation and every activation-stream subscriber.
+    private var acceptanceObservers: [UUID: (GameCatalogSnapshot) -> Void] = [:]
+    private let bindingObserverID = UUID()
     #if DEBUG
     private var beforeSaveForTesting: ((ModelContext) throws -> Void)?
 
@@ -185,14 +189,25 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
                 guard CollectionStore.installCatalogAdapter(snapshot.catalog, revision: snapshot.revision,
                     priceAuthority: snapshot.priceAuthority, for: container) else { return false }
                 if let next = snapshot.capabilities { capabilities?.install(next, for: game) }
+                // The single generation switch: price withdrawal and collection
+                // authority have committed, and the ownership lock is still
+                // held, so no collection write observes a partial switch.
+                accepted = snapshot
+                for observer in acceptanceObservers.values { observer(snapshot) }
                 return true
             }
             guard installed else { return nil }
         }
         catch CollectionStoreError.collectionBusy { throw CollectionStoreError.collectionBusy }
         catch { return nil } // No new authority or UI generation on a failed save.
-        accepted = snapshot
         return snapshot
+    }
+
+    /// Adopts the accepted snapshot and each later one as its acceptance
+    /// commits, by whichever path accepts it. Replaces an earlier adoption.
+    func observeAcceptance(_ observer: @escaping @Sendable (GameCatalogSnapshot) -> Void) {
+        acceptanceObservers[bindingObserverID] = observer
+        if let accepted { observer(accepted) }
     }
 
     func currentSnapshot() async -> GameCatalogSnapshot? {
@@ -214,17 +229,23 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
         let events = await source.activationSnapshots()
         return AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let task = Task { @MainActor [weak self] in
-                var lastYieldedRevision = -1
+                // An acceptance by any path, including a retry after this
+                // stream's own attempt failed, reaches every subscriber.
+                final class Revision { var yielded = -1 }
+                let revision = Revision(), observerID = UUID()
+                let publish = { (installed: GameCatalogSnapshot) in
+                    guard installed.revision > revision.yielded else { return }
+                    revision.yielded = installed.revision
+                    continuation.yield(installed)
+                }
+                self?.acceptanceObservers[observerID] = publish
+                defer { self?.acceptanceObservers[observerID] = nil }
                 for await snapshot in events {
                     guard !Task.isCancelled, let self else { break }
                     var candidate = snapshot
                     while !Task.isCancelled, self.isCurrent() {
                         do {
-                            if let installed = try self.accept(candidate, timeout: .immediate),
-                               installed.revision > lastYieldedRevision {
-                                lastYieldedRevision = installed.revision
-                                continuation.yield(installed)
-                            }
+                            if let installed = try self.accept(candidate, timeout: .immediate) { publish(installed) }
                             break
                         } catch CollectionStoreError.collectionBusy {
                             // An import or another ownership write may outlast
