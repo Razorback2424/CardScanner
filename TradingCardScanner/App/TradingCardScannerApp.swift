@@ -1,7 +1,19 @@
 import SwiftUI
 import SwiftData
 
+// Explicit opt-in optimized harness. The production App type remains
+// compiled for its static session metadata, but is not instantiated here.
+#if ARTWORK_ATMOSPHERE_LAB
 @main
+struct ArtworkAtmosphereProfilingApp: App {
+    var body: some Scene {
+        WindowGroup { ArtworkAtmosphereLab() }
+    }
+}
+#endif
+#if !ARTWORK_ATMOSPHERE_LAB
+@main
+#endif
 struct TradingCardScannerApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var runtimes: CardGameRuntimeContainer?
@@ -15,8 +27,13 @@ struct TradingCardScannerApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+        // The opt-in graphics route must not prepare catalogs, configure
+        // pricing, or start a storage session.
+        if ArtworkAtmosphereLab.isRequested { return }
+#endif
 #if DEBUG
-        // The isolated lab is a graphics experiment, not an app session.
+        // The isolated foil lab is a graphics experiment, not an app session.
         if CardFoilLabView.isRequested { return }
 #endif
         CollectionWriteSerializer.enforcesOwnershipRule =
@@ -42,30 +59,44 @@ struct TradingCardScannerApp: App {
 
     var body: some Scene {
 #if DEBUG
-        let labRequested = CardFoilLabView.isRequested
-        // Preserve the regular app's dependency reads outside the escaping
-        // WindowGroup builder, but do not evaluate them for the lab.
-        let session = labRequested ? nil : normalSession
+        let foilRequested = CardFoilLabView.isRequested
+        let atmosphereRequested = ArtworkAtmosphereLab.isRequested
+        // Preserve regular-session dependency reads outside the escaping
+        // WindowGroup builder, without evaluating them for either lab.
+        let session = (foilRequested || atmosphereRequested) ? nil : normalContent
         return WindowGroup {
-            if labRequested {
+            if foilRequested {
                 CardFoilLabView()
+            } else if atmosphereRequested {
+                ArtworkAtmosphereLab()
+            } else if let session {
+                session
+            }
+        }
+#elseif ARTWORK_ATMOSPHERE_LAB
+        let atmosphereRequested = ArtworkAtmosphereLab.isRequested
+        let session = atmosphereRequested ? nil : normalContent
+        return WindowGroup {
+            if atmosphereRequested {
+                ArtworkAtmosphereLab()
             } else if let session {
                 session
             }
         }
 #else
-        let session = normalSession
+        let session = normalContent
         return WindowGroup { session }
 #endif
     }
 
-    private var normalSession: some View {
+    private var normalContent: some View {
         // Register these scene dependencies before building the overlay host.
         // Storage can finish before catalog preparation; that later runtime
         // publication must rebuild the session branch as well.
         let storageState = storageBootstrap.state
         let preparedRuntimes = runtimes
-        return AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
+        return Group {
+            AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
                 switch storageState {
                 case .ready(let session):
                     if let runtimes = preparedRuntimes {
@@ -110,6 +141,7 @@ struct TradingCardScannerApp: App {
                 self.runtimes = runtimes
                 await runtimes.refreshCatalogsAtLaunch()
             }
+        }
     }
 }
 

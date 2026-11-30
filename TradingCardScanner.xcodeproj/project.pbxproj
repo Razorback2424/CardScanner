@@ -158,6 +158,9 @@
 		A00300E1 /* CardFinishOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300E1 /* CardFinishOverlay.swift */; };
 		F2A601001000000000000001 /* CardFoilShaderRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B601001000000000000001 /* CardFoilShaderRenderer.swift */; };
 		F2A601001000000000000002 /* CardFoilShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = F2B601001000000000000002 /* CardFoilShaders.metal */; };
+		A0F61003 /* ArtworkAtmosphere.metal in Sources */ = {isa = PBXBuildFile; fileRef = B0F61003 /* ArtworkAtmosphere.metal */; };
+		A0F61002 /* ArtworkAtmosphereLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61002 /* ArtworkAtmosphereLab.swift */; };
+		A0F61001 /* ArtworkAtmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61001 /* ArtworkAtmosphere.swift */; };
 		A00300E2 /* CollectionFinishDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300E2 /* CollectionFinishDot.swift */; };
 		A0010027 /* ScanReviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010027 /* ScanReviewSheet.swift */; };
 		A8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift */; };
@@ -231,6 +234,7 @@
 		A0020150 /* BrowsePriceHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020150 /* BrowsePriceHistoryTests.swift */; };
 		A0020151 /* SwiftDataConcurrencyCharacterizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */; };
 		A0020152 /* DetailDeletionRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020152 /* DetailDeletionRenderTests.swift */; };
+		A0F61004 /* ArtworkAtmosphereTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61004 /* ArtworkAtmosphereTests.swift */; };
 		A0020153 /* OwnershipConcurrencyStressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020153 /* OwnershipConcurrencyStressTests.swift */; };
 		A0020154 /* RefreshStructuralWriteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020154 /* RefreshStructuralWriteTests.swift */; };
 		A0020155 /* CSVImportResumeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020155 /* CSVImportResumeTests.swift */; };
@@ -573,6 +577,9 @@
 		B00300E1 /* CardFinishOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFinishOverlay.swift; sourceTree = "<group>"; };
 		F2B601001000000000000001 /* CardFoilShaderRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFoilShaderRenderer.swift; sourceTree = "<group>"; };
 		F2B601001000000000000002 /* CardFoilShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = CardFoilShaders.metal; sourceTree = "<group>"; };
+		B0F61003 /* ArtworkAtmosphere.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ArtworkAtmosphere.metal; sourceTree = "<group>"; };
+		B0F61002 /* ArtworkAtmosphereLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphereLab.swift; sourceTree = "<group>"; };
+		B0F61001 /* ArtworkAtmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphere.swift; sourceTree = "<group>"; };
 		B00300E2 /* CollectionFinishDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionFinishDot.swift; sourceTree = "<group>"; };
 		B0010027 /* ScanReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanReviewSheet.swift; sourceTree = "<group>"; };
 		B8EF3B7A97C94B1AADFAA401 /* TradeAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradeAnalyzer.swift; sourceTree = "<group>"; };
@@ -648,6 +655,7 @@
 		B0020150 /* BrowsePriceHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsePriceHistoryTests.swift; sourceTree = "<group>"; };
 		B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataConcurrencyCharacterizationTests.swift; sourceTree = "<group>"; };
 		B0020152 /* DetailDeletionRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDeletionRenderTests.swift; sourceTree = "<group>"; };
+		B0F61004 /* ArtworkAtmosphereTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphereTests.swift; sourceTree = "<group>"; };
 		B0020153 /* OwnershipConcurrencyStressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnershipConcurrencyStressTests.swift; sourceTree = "<group>"; };
 		B0020154 /* RefreshStructuralWriteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshStructuralWriteTests.swift; sourceTree = "<group>"; };
 		B0020155 /* CSVImportResumeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImportResumeTests.swift; sourceTree = "<group>"; };
@@ -1170,6 +1178,9 @@
 				B00300E1 /* CardFinishOverlay.swift */,
 				F2B601001000000000000001 /* CardFoilShaderRenderer.swift */,
 				F2B601001000000000000002 /* CardFoilShaders.metal */,
+				B0F61003 /* ArtworkAtmosphere.metal */,
+				B0F61002 /* ArtworkAtmosphereLab.swift */,
+				B0F61001 /* ArtworkAtmosphere.swift */,
 				B00300E2 /* CollectionFinishDot.swift */,
 				B0010026 /* ScanSessionOverlays.swift */,
 				B0010027 /* ScanReviewSheet.swift */,
@@ -1291,6 +1302,7 @@
 				B0020150 /* BrowsePriceHistoryTests.swift */,
 				B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */,
 				B0020152 /* DetailDeletionRenderTests.swift */,
+				B0F61004 /* ArtworkAtmosphereTests.swift */,
 				B0020153 /* OwnershipConcurrencyStressTests.swift */,
 				B0020154 /* RefreshStructuralWriteTests.swift */,
 				B0020155 /* CSVImportResumeTests.swift */,
@@ -1591,6 +1603,9 @@
 				A00300E1 /* CardFinishOverlay.swift in Sources */,
 				F2A601001000000000000001 /* CardFoilShaderRenderer.swift in Sources */,
 				F2A601001000000000000002 /* CardFoilShaders.metal in Sources */,
+				A0F61003 /* ArtworkAtmosphere.metal in Sources */,
+				A0F61002 /* ArtworkAtmosphereLab.swift in Sources */,
+				A0F61001 /* ArtworkAtmosphere.swift in Sources */,
 				A00300E2 /* CollectionFinishDot.swift in Sources */,
 				A0010015 /* CameraCapabilities.swift in Sources */,
 				A00300A1 /* CameraRotationTracker.swift in Sources */,
@@ -1843,6 +1858,7 @@
 				A0020150 /* BrowsePriceHistoryTests.swift in Sources */,
 				A0020151 /* SwiftDataConcurrencyCharacterizationTests.swift in Sources */,
 				A0020152 /* DetailDeletionRenderTests.swift in Sources */,
+				A0F61004 /* ArtworkAtmosphereTests.swift in Sources */,
 				A0020153 /* OwnershipConcurrencyStressTests.swift in Sources */,
 				A0020154 /* RefreshStructuralWriteTests.swift in Sources */,
 				A0020155 /* CSVImportResumeTests.swift in Sources */,

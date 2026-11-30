@@ -5,6 +5,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+        if ArtworkAtmosphereLab.isRequested { return true }
+#endif
 #if DEBUG
         // A standalone graphics lab does not schedule background price work.
         if CardFoilLabView.isRequested { return true }
