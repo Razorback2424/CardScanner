@@ -2439,22 +2439,23 @@ final class OnePieceIntegrationTests: XCTestCase {
         let registry = try registry(count: 1)
         let catalog = CardCatalog(gameCatalogAdapters: try .init(adapters: [OnePieceCatalogAdapter(registry: registry)]))
         let unknown = try identifier(registry, confirmedEnglish: false)
-        guard case let .needsPrintingChoice(_, choices) = try await catalog.lookupOutcome(for: unknown) else {
-            return XCTFail("A printed number cannot establish physical language")
+        // Owner policy (2026-10-05): a sole certified printing resolves without
+        // a language tap, and its automatic save revalidates.
+        guard case let .resolved(automatic) = try await catalog.lookupOutcome(for: unknown) else {
+            return XCTFail("A sole certified printing should resolve without a language picker")
         }
-        let choice = try XCTUnwrap(choices.first)
+        try await catalog.validateAcquisition(unknown, printingID: automatic.card.providerID, automatic: true)
         do {
-            try await catalog.validateAcquisition(unknown, printingID: choice.id, automatic: false)
-            XCTFail("An unconfirmed language must not authorize a save")
+            try await catalog.validateAcquisition(unknown, printingID: automatic.card.providerID, automatic: false)
+            XCTFail("An explicit choice without English confirmation must not authorize a save")
         } catch CatalogLookupError.invalidPrintingChoice {}
         let english = try unknown.confirmingOnePieceEnglish()
         guard case let .resolved(selected) = try await catalog.lookupOutcome(for: english) else {
             return XCTFail("Confirmed English and certified singleton should resolve")
         }
-        let resolvedChoice = try await catalog.resolvePrintingChoice(choice, for: english)
         XCTAssertEqual(selected.card.language, "en")
         XCTAssertEqual(selected.card.providerID, uuid(1).uuidString.lowercased())
-        XCTAssertEqual(resolvedChoice.card.providerID, selected.card.providerID)
+        XCTAssertEqual(automatic.card.providerID, selected.card.providerID)
         XCTAssertEqual(selected.retrievedAt, now)
     }
 

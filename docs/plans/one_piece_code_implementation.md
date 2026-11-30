@@ -258,6 +258,19 @@ coverage or independently detected card language. The printing picker now uses
 a headline, a full-width set subtitle, compact rounded buttons, and two columns
 from three choices onward; Details retains artwork/footer evidence.
 
+**Regression fix — 2026-11-30:** `b9a26486` (2026-11-12) had reintroduced the
+English-confirmation requirement in lookup, so every live One Piece scan showed
+a one-button "Which English printing?" picker. Lookup again resolves a sole
+verified printing in the certified automatic index without a language tap, and
+automatic saves revalidate through that same lookup. An explicit picker choice
+still carries the English confirmation. Automatic resolution still requires
+`printingCoverageComplete`: production revision 7 certifies 2,670 of 2,969
+cards, while the bundled seed (revision 4) and owner catalog (revision 10)
+certify none, so they keep showing the picker until a certified catalog is
+active. Evidence: `OnePieceIntegrationTests` 117 run, 0 failures, 1 skipped
+live-feed test, simulator only, in
+`TradingCardScannerDerivedData/onepiece-gate-20261130` on the external SSD.
+
 Verification at `534127f` plus local changes: the 97-case One Piece/variant run
 and 56-case final recovery/scanner run both passed, covering 118 distinct cases.
 Shiki OP17-047 from the bundled verified catalog saves without either picker;
