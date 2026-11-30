@@ -51,10 +51,12 @@ def parse_cardlist(raw, series_id):
     selected = one((n for n in select.nodes("option") if "selected" in n.attrs), "selected Bandai series")
     if selected.attrs.get("value") != series_id:
         raise ValueError("Bandai response is for a different series: " + series_id)
-    advertised = re.fullmatch(r"([0-9,]+) results?", one(document.nodes(cls="countCol"), "card count").text())
+    count_text = one(document.nodes(cls="countCol"), "card count").text()
+    advertised = re.fullmatch(r"([0-9,]+) results?", count_text, flags=re.IGNORECASE)
     modals = list(document.nodes("dl", "modalCol"))
     if not advertised or int(advertised[1].replace(",", "")) != len(modals):
-        raise ValueError("Incomplete Bandai card list: " + series_id)
+        raise ValueError(f"Incomplete Bandai card list: {series_id} "
+                         f"(advertised {count_text!r}, parsed {len(modals)} card rows)")
     rows = []
     for modal in modals:
         alias = modal.attrs.get("id", "")
