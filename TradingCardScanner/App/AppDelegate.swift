@@ -8,6 +8,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 #if DEBUG || ARTWORK_ATMOSPHERE_LAB
         if ArtworkAtmosphereLab.isRequested { return true }
 #endif
+#if DEBUG
+        // A standalone graphics lab does not schedule background price work.
+        if CardFoilLabView.isRequested { return true }
+#endif
         PerformanceSignpost.measureLaunch("Launch.backgroundTaskRegistration") {
             BackgroundPriceRefresh.register()
         }

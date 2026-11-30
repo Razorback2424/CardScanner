@@ -228,6 +228,98 @@ final class CardFinishRenderPlanTests: XCTestCase {
         }
     }
 
+    func testExplicitShaderRequiresAvailabilityAndNeverOverridesEligibility() {
+        for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
+            let plan = CardFinishRenderPlan.make(
+                variant: .holo, resolution: confirmed, treatments: [],
+                motionUsage: .detail, reduceMotion: false,
+                reduceTransparency: false, policy: policy
+            )
+            XCTAssertEqual(CardFinishRendererSelection.automatic.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .legacy)
+            XCTAssertEqual(CardFinishRendererSelection.legacy.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .legacy)
+            XCTAssertEqual(CardFinishRendererSelection.shader.backend(for: plan, shaderAvailable: true),
+                           policy == .disabled ? nil : .shader)
+        }
+        let inaccessible = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false,
+            reduceTransparency: true, policy: .live
+        )
+        XCTAssertNil(CardFinishRendererSelection.shader.backend(for: inaccessible, shaderAvailable: true))
+    }
+
+    @MainActor
+    func testShaderCompilationGateCoalescesRequestsAndCachesSuccess() async {
+        var attempts = 0
+        let gate = CardFoilCompilationGate {
+            attempts += 1
+            await Task.yield()
+        }
+        XCTAssertEqual(gate.status, .idle)
+        async let first: Void = gate.prepare()
+        async let second: Void = gate.prepare()
+        _ = await (first, second)
+        await gate.prepare()
+        XCTAssertEqual(attempts, 1)
+        XCTAssertEqual(gate.status, .ready)
+    }
+
+    @MainActor
+    func testShaderCompilationGateCachesFailureAndKeepsLegacy() async {
+        struct ExpectedFailure: Error {}
+        var attempts = 0
+        let gate = CardFoilCompilationGate {
+            attempts += 1
+            throw ExpectedFailure()
+        }
+        await gate.prepare()
+        await gate.prepare()
+        XCTAssertEqual(attempts, 1)
+        XCTAssertFalse(gate.status.isReady)
+        guard case .failed = gate.status else { return XCTFail("Expected compiler failure") }
+        let plan = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false,
+            reduceTransparency: false, policy: .live
+        )
+        XCTAssertEqual(CardFinishRendererSelection.shader.backend(for: plan,
+                    shaderAvailable: gate.status.isReady), .legacy)
+    }
+
+    @MainActor
+    func testActualShapeStyleCompilerOnDevice() async throws {
+#if targetEnvironment(simulator)
+        throw XCTSkip("Native Metal shape-style compilation is verified on a physical device; simulator lab captures remain supported.")
+#else
+        let gate = CardFoilCompilationGate()
+        await gate.prepare()
+        XCTAssertTrue(gate.status.isReady, String(describing: gate.status))
+#endif
+    }
+
+    func testShaderInputsClampInvalidAndExtremeValues() {
+        let input = CardFoilShaderInputs(
+            tilt: CGSize(width: CGFloat.infinity, height: CGFloat(-4)),
+            intensity: Float.nan, roughness: -8, spectralStrength: 8, neon: false
+        )
+        XCTAssertEqual(input.tilt, CGSize(width: CGFloat(0), height: CGFloat(-1)))
+        XCTAssertEqual(input.intensity, 0)
+        XCTAssertEqual(input.roughness, 0.12, accuracy: 0.0001)
+        XCTAssertEqual(input.spectralStrength, 1)
+    }
+
+    func testShaderProfilesHaveBoundedUniforms() {
+        for material in [CardFinishMaterial.standardFoil, .genericHolo, .reverseHolo, .neon] {
+            let input = CardFoilShaderInputs(material: material, tilt: .zero)
+            XCTAssertTrue((0...1).contains(input.intensity))
+            XCTAssertTrue((0.12...1).contains(input.roughness))
+            XCTAssertTrue((0...1).contains(input.spectralStrength))
+            XCTAssertEqual(input.neon, material == .neon)
+        }
+    }
+
     func testExistingTreatmentPrecedenceIsPreservedUntilCalibration() {
         let cases: [([MagicTreatment], SheenFamily)] = [
             ([.neonInk, .surgeFoil], .neon),

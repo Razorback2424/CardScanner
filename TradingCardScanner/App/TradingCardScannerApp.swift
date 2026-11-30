@@ -32,6 +32,10 @@ struct TradingCardScannerApp: App {
         // pricing, or start a storage session.
         if ArtworkAtmosphereLab.isRequested { return }
 #endif
+#if DEBUG
+        // The isolated foil lab is a graphics experiment, not an app session.
+        if CardFoilLabView.isRequested { return }
+#endif
         CollectionWriteSerializer.enforcesOwnershipRule =
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         // Proxy builds: gap filling on by default; retire any saved customer key.
@@ -54,17 +58,35 @@ struct TradingCardScannerApp: App {
     @MainActor static var lastBootstrapErrorCategory: String?
 
     var body: some Scene {
-        WindowGroup {
-#if DEBUG || ARTWORK_ATMOSPHERE_LAB
-            if ArtworkAtmosphereLab.isRequested {
+#if DEBUG
+        let foilRequested = CardFoilLabView.isRequested
+        let atmosphereRequested = ArtworkAtmosphereLab.isRequested
+        // Preserve regular-session dependency reads outside the escaping
+        // WindowGroup builder, without evaluating them for either lab.
+        let session = (foilRequested || atmosphereRequested) ? nil : normalContent
+        return WindowGroup {
+            if foilRequested {
+                CardFoilLabView()
+            } else if atmosphereRequested {
                 ArtworkAtmosphereLab()
-            } else {
-                normalContent
+            } else if let session {
+                session
             }
-#else
-            normalContent
-#endif
         }
+#elseif ARTWORK_ATMOSPHERE_LAB
+        let atmosphereRequested = ArtworkAtmosphereLab.isRequested
+        let session = atmosphereRequested ? nil : normalContent
+        return WindowGroup {
+            if atmosphereRequested {
+                ArtworkAtmosphereLab()
+            } else if let session {
+                session
+            }
+        }
+#else
+        let session = normalContent
+        return WindowGroup { session }
+#endif
     }
 
     private var normalContent: some View {

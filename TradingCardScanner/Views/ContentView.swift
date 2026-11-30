@@ -129,6 +129,14 @@ struct ContentView: View {
 #endif
 
     var body: some View {
+        if cardFinishRendererSelection == .shader {
+            CardFoilExperimentalHost(content: normalContent)
+        } else {
+            normalContent
+        }
+    }
+
+    private var normalContent: some View {
         TabView(selection: $selectedTab) {
             PortfolioView(
                 portfolio: portfolio,

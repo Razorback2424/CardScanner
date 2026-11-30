@@ -106,6 +106,11 @@ elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
   fi
   LAUNCH_ARGS+=("-ui_atmosphere_phase" "${UI_ATMOSPHERE_PHASE:-0}" "-ui_atmosphere_hz" "${UI_ATMOSPHERE_HZ:-30}"
                 "-ui_atmosphere_height" "${UI_ATMOSPHERE_HEIGHT:-390}" "-ui_atmosphere_motion" "${UI_ATMOSPHERE_MOTION:-0}")
+elif [[ "$ROUTE" == "CardFoilLab" ]]; then
+  CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
+  MARKER_PATH="$CONTAINER_PATH/Documents/card-foil-lab-ready.json"
+  MARKER_PATTERN='cardFoilLabReady'
+  MARKER_ARTIFACT='card-foil-lab-ready.json'
 elif [[ "$ROUTE" == "PricingSettingsReview" || "$ROUTE" == "StorageSettingsReview" ]]; then
   CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
   MARKER_PATH="$CONTAINER_PATH/Documents/settings-ui-ready.json"
@@ -184,6 +189,14 @@ if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "lo
 PY
   fi
   cp "$MARKER_PATH" "$ARTIFACTS_DIR/$MARKER_ARTIFACT"
+  if [[ "$ROUTE" == "CardFoilLab" && "${UI_REQUIRE_FOIL_SHADER:-0}" == "1" ]]; then
+    python3 - "$MARKER_PATH" <<'PY'
+import json, sys
+record = json.load(open(sys.argv[1]))
+if record.get("shaderCompiled") is not True:
+    raise SystemExit("Foil lab compiler did not succeed: " + str(record))
+PY
+  fi
   sleep "${UI_CAPTURE_DELAY_SECONDS:-1}"
 else
   sleep "${UI_CAPTURE_DELAY_SECONDS:-2.5}"

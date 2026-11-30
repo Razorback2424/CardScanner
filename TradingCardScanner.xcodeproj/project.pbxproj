@@ -156,6 +156,8 @@
 		A00300D1 /* AppGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300D1 /* AppGlass.swift */; };
 		A0030F01 /* ProArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0030F01 /* ProArtwork.swift */; };
 		A00300E1 /* CardFinishOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00300E1 /* CardFinishOverlay.swift */; };
+		F2A601001000000000000001 /* CardFoilShaderRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B601001000000000000001 /* CardFoilShaderRenderer.swift */; };
+		F2A601001000000000000002 /* CardFoilShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = F2B601001000000000000002 /* CardFoilShaders.metal */; };
 		A0F61003 /* ArtworkAtmosphere.metal in Sources */ = {isa = PBXBuildFile; fileRef = B0F61003 /* ArtworkAtmosphere.metal */; };
 		A0F61002 /* ArtworkAtmosphereLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61002 /* ArtworkAtmosphereLab.swift */; };
 		A0F61001 /* ArtworkAtmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F61001 /* ArtworkAtmosphere.swift */; };
@@ -573,6 +575,8 @@
 		B00300D1 /* AppGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGlass.swift; sourceTree = "<group>"; };
 		B0030F01 /* ProArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProArtwork.swift; sourceTree = "<group>"; };
 		B00300E1 /* CardFinishOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFinishOverlay.swift; sourceTree = "<group>"; };
+		F2B601001000000000000001 /* CardFoilShaderRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFoilShaderRenderer.swift; sourceTree = "<group>"; };
+		F2B601001000000000000002 /* CardFoilShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = CardFoilShaders.metal; sourceTree = "<group>"; };
 		B0F61003 /* ArtworkAtmosphere.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ArtworkAtmosphere.metal; sourceTree = "<group>"; };
 		B0F61002 /* ArtworkAtmosphereLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphereLab.swift; sourceTree = "<group>"; };
 		B0F61001 /* ArtworkAtmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkAtmosphere.swift; sourceTree = "<group>"; };
@@ -1172,6 +1176,8 @@
 				B00300D1 /* AppGlass.swift */,
 				B0030F01 /* ProArtwork.swift */,
 				B00300E1 /* CardFinishOverlay.swift */,
+				F2B601001000000000000001 /* CardFoilShaderRenderer.swift */,
+				F2B601001000000000000002 /* CardFoilShaders.metal */,
 				B0F61003 /* ArtworkAtmosphere.metal */,
 				B0F61002 /* ArtworkAtmosphereLab.swift */,
 				B0F61001 /* ArtworkAtmosphere.swift */,
@@ -1595,6 +1601,8 @@
 				A00300D1 /* AppGlass.swift in Sources */,
 				A0030F01 /* ProArtwork.swift in Sources */,
 				A00300E1 /* CardFinishOverlay.swift in Sources */,
+				F2A601001000000000000001 /* CardFoilShaderRenderer.swift in Sources */,
+				F2A601001000000000000002 /* CardFoilShaders.metal in Sources */,
 				A0F61003 /* ArtworkAtmosphere.metal in Sources */,
 				A0F61002 /* ArtworkAtmosphereLab.swift in Sources */,
 				A0F61001 /* ArtworkAtmosphere.swift in Sources */,

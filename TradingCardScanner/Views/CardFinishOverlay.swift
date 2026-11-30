@@ -19,6 +19,11 @@ final class CardFinishPerformanceDiagnostics {
     private(set) var overlayBodyEvaluationCount = 0
     private(set) var liveWrapperEvaluationCount = 0
     private(set) var surfaceBodyEvaluationCount = 0
+    private(set) var legacySurfaceEvaluationCount = 0
+    private(set) var shaderSurfaceEvaluationCount = 0
+    private(set) var shaderCompilationSuccessCount = 0
+    private(set) var shaderCompilationFailureCount = 0
+    private(set) var shaderCompilationMilliseconds: Double = 0
     private(set) var registrationCount = 0
     private(set) var unregistrationCount = 0
     private(set) var samplingStartCount = 0
@@ -51,6 +56,10 @@ final class CardFinishPerformanceDiagnostics {
         overlayBodyEvaluationCount = 0
         liveWrapperEvaluationCount = 0
         surfaceBodyEvaluationCount = 0
+        legacySurfaceEvaluationCount = 0
+        shaderSurfaceEvaluationCount = 0
+        // Compile totals are process-lifetime: an experimental host can
+        // finish compiling before the fixture resets its scenario counters.
         registrationCount = 0
         unregistrationCount = 0
         samplingStartCount = 0
@@ -108,9 +117,24 @@ final class CardFinishPerformanceDiagnostics {
 #endif
     }
 
-    func surfaceBodyEvaluated() {
+    func surfaceBodyEvaluated(backend: CardFinishRendererSelection.Backend) {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
         surfaceBodyEvaluationCount += 1
+        switch backend {
+        case .legacy: legacySurfaceEvaluationCount += 1
+        case .shader: shaderSurfaceEvaluationCount += 1
+        }
+#endif
+    }
+
+    func shaderCompilationFinished(success: Bool, milliseconds: Double) {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        if success {
+            shaderCompilationSuccessCount += 1
+        } else {
+            shaderCompilationFailureCount += 1
+        }
+        shaderCompilationMilliseconds += milliseconds
 #endif
     }
 
@@ -164,8 +188,9 @@ enum CardFinishCoverage: Equatable, Sendable {
     case borderOnlyApproximation
 }
 
-/// The experimental shader request intentionally falls back to legacy until a
-/// shader renderer exists. A backend request never grants finish eligibility.
+/// Automatic is deliberately legacy until device/visual benchmarks authorize
+/// a default change. Explicit shader requests require a supported device and
+/// never grant finish eligibility.
 enum CardFinishRendererSelection: String, Equatable, Sendable {
     case automatic
     case legacy
@@ -173,13 +198,16 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
 
     enum Backend: Equatable, Sendable {
         case legacy
+        case shader
     }
 
-    func backend(for plan: CardFinishRenderPlan) -> Backend? {
-        guard plan.mode != .disabled else { return nil }
+    func backend(for plan: CardFinishRenderPlan, shaderAvailable: Bool = false) -> Backend? {
+        guard plan.mode != .disabled, plan.material != nil, plan.coverage != .none else { return nil }
         switch self {
-        case .automatic, .legacy, .shader:
+        case .automatic, .legacy:
             return .legacy
+        case .shader:
+            return shaderAvailable ? .shader : .legacy
         }
     }
 }
@@ -771,6 +799,7 @@ struct CardFinishOverlay: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.cardFinishPerformancePolicy) private var performancePolicy
     @Environment(\.cardFinishRendererSelection) private var rendererSelection
+    @Environment(\.cardFoilShaderReady) private var shaderReady
     @Environment(\.cardFinishScreenActive) private var screenActive
     @Environment(\.scenePhase) private var scenePhase
     private let motionSource: CardFinishMotionSource
@@ -840,18 +869,23 @@ struct CardFinishOverlay: View {
         // The clear child also preserves the artwork's overlay bounds when disabled.
         ZStack {
             Color.clear
-            if rendererSelection.backend(for: plan) == .legacy {
+            if let backend = rendererSelection.backend(
+                for: plan,
+                shaderAvailable: shaderReady
+            ) {
                 if plan.mode == .live {
-                    CardFinishLiveLegacyRenderer(
+                    CardFinishLiveRenderer(
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
+                        backend: backend,
                         motionChannel: motionSource.channel(for: motionUsage)
                     )
                 } else {
-                    CardFinishLegacyRenderer(
+                    CardFinishSurfaceRenderer(
                         renderPlan: plan,
                         cornerRadius: cornerRadius,
-                        tilt: .zero
+                        tilt: .zero,
+                        backend: backend
                     )
                 }
             }
@@ -880,24 +914,26 @@ struct CardFinishOverlay: View {
 
 /// The only view observing the motion channel. Static/disabled overlays do
 /// not subscribe, even when another card is actively receiving tilt.
-private struct CardFinishLiveLegacyRenderer: View {
+private struct CardFinishLiveRenderer: View {
     let renderPlan: CardFinishRenderPlan
     let cornerRadius: CGFloat
+    let backend: CardFinishRendererSelection.Backend
     @ObservedObject var motionChannel: CardFinishMotionChannel
 
     var body: some View {
         let _ = CardFinishPerformanceDiagnostics.shared.liveWrapperEvaluated()
-        CardFinishLegacyRenderer(
+        CardFinishSurfaceRenderer(
             renderPlan: renderPlan,
             cornerRadius: cornerRadius,
-            tilt: motionChannel.tilt
+            tilt: motionChannel.tilt,
+            backend: backend
         )
     }
 }
 
 /// Original gradient rendering, deliberately unchanged in visual math.
 /// Accepts plain values so the same renderer can be compared against Metal.
-private struct CardFinishLegacyRenderer: View {
+struct CardFinishLegacyRenderer: View {
     let renderPlan: CardFinishRenderPlan
     let cornerRadius: CGFloat
     let tilt: CGSize
@@ -978,7 +1014,7 @@ private struct CardFinishLegacyRenderer: View {
     }
 
     var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated()
+        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(backend: .legacy)
         GeometryReader { proxy in
             ZStack {
                 ForEach(bands.indices, id: \.self) { index in
@@ -1057,6 +1093,8 @@ struct CardFinishPerformanceHUD: View {
                 Text("Finish perf · \(diagnostics.scenario) · \(diagnostics.rowCount) rows")
                     .font(.caption.weight(.semibold))
                 Text("renderers \(diagnostics.activeRendererCount) · policy \(diagnostics.overlayBodyEvaluationCount) · live \(diagnostics.liveWrapperEvaluationCount) · surface \(diagnostics.surfaceBodyEvaluationCount)")
+                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · shader \(diagnostics.shaderSurfaceEvaluationCount)")
+                Text("compile ok \(diagnostics.shaderCompilationSuccessCount) / fail \(diagnostics.shaderCompilationFailureCount) · \(diagnostics.shaderCompilationMilliseconds, specifier: "%.1f") ms")
                 Text("reg \(diagnostics.registrationCount) / unreg \(diagnostics.unregistrationCount) · start \(diagnostics.samplingStartCount) / stop \(diagnostics.samplingStopCount)")
                 Text("sensor \(diagnostics.sensorCallbackCount) · collection \(diagnostics.collectionDeliveryCount) · detail \(diagnostics.detailDeliveryCount)")
             }
