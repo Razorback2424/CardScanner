@@ -58,13 +58,17 @@ public struct OnePieceSourceObservation: Codable, Hashable, Sendable {
 /// `userInfo` and released with it, so nothing outlives the release it built.
 public final class OnePieceSourceURLTable: @unchecked Sendable {
     public static let userInfoKey = CodingUserInfoKey(rawValue: "OnePieceSourceURLTable")!
-    private var urls: [String: URL] = [:]
+    // Swift String equality normalizes canonically equivalent Unicode. URL
+    // decoding can preserve those distinct UTF-8 spellings as different escaped
+    // bytes, so only identical source text bytes may share a cached value.
+    private var urls: [Data: URL] = [:]
     public init() {}
     var count: Int { urls.count }
     fileprivate func url(for text: String, decode: () throws -> URL) rethrows -> URL {
-        if let url = urls[text] { return url }
+        let key = Data(text.utf8)
+        if let url = urls[key] { return url }
         let url = try decode()
-        urls[text] = url
+        urls[key] = url
         return url
     }
 }

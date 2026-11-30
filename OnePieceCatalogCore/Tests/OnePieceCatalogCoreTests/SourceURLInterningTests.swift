@@ -73,6 +73,33 @@ final class SourceURLInterningTests: XCTestCase {
         XCTAssertEqual(table.count, 2)
     }
 
+    func testCanonicallyEquivalentUnicodeTextDoesNotShareDifferentURLBytes() throws {
+        let composed = "https://example.invalid/caf\u{00E9}"
+        let decomposed = "https://example.invalid/cafe\u{0301}"
+        XCTAssertEqual(composed, decomposed, "Swift String equality is canonical")
+        XCTAssertNotEqual(Data(composed.utf8), Data(decomposed.utf8))
+        let table = OnePieceSourceURLTable()
+        let composedJSON = try observation(sourceURL: composed)
+        let decomposedJSON = try observation(sourceURL: decomposed)
+        let expectedComposed = try decode(OnePieceSourceObservation.self, composedJSON, table: nil)
+        let expectedDecomposed = try decode(OnePieceSourceObservation.self, decomposedJSON, table: nil)
+        XCTAssertNotEqual(expectedComposed.sourceURL.absoluteString, expectedDecomposed.sourceURL.absoluteString)
+        // Exercise both insertion orders and repeated hits.
+        for inputs in [[composedJSON, decomposedJSON], [decomposedJSON, composedJSON]] {
+            let scopedTable = OnePieceSourceURLTable()
+            for input in inputs + inputs {
+                let expected = try decode(OnePieceSourceObservation.self, input, table: nil)
+                let interned = try decode(OnePieceSourceObservation.self, input, table: scopedTable)
+                XCTAssertEqual(interned.sourceURL.absoluteString, expected.sourceURL.absoluteString)
+                XCTAssertEqual(try sorted.encode(interned), try sorted.encode(expected))
+            }
+            XCTAssertEqual(scopedTable.count, 2)
+        }
+        _ = try decode(OnePieceSourceObservation.self, composedJSON, table: table)
+        _ = try decode(OnePieceSourceObservation.self, decomposedJSON, table: table)
+        XCTAssertEqual(table.count, 2)
+    }
+
     func testInvalidURLTextFailsExactlyAsWithoutTheTable() throws {
         let json = try observation(sourceURL: "")
         XCTAssertThrowsError(try decode(OnePieceSourceObservation.self, json, table: nil))
@@ -88,11 +115,16 @@ final class SourceURLInterningTests: XCTestCase {
     func testTheTableIsReleasedWithItsDecodeAndNothingIsGloballyRetained() throws {
         weak var released: OnePieceSourceURLTable?
         var release: OnePieceCatalogRelease?
-        try autoreleasepool {
+        func decodeRelease() throws {
             let table = OnePieceSourceURLTable()
             released = table
             release = try decode(OnePieceCatalogRelease.self, try bundledPayload(), table: table)
         }
+        #if canImport(ObjectiveC)
+        try autoreleasepool { try decodeRelease() }
+        #else
+        try decodeRelease()
+        #endif
         XCTAssertNotNil(release)
         XCTAssertNil(released, "Decoded values must not retain the decode-scoped table")
     }
