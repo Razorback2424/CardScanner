@@ -41,17 +41,22 @@ struct TradingCardScannerApp: App {
     @MainActor static var lastBootstrapErrorCategory: String?
 
     var body: some Scene {
-        WindowGroup {
 #if DEBUG
-            if CardFoilLabView.isRequested {
+        let labRequested = CardFoilLabView.isRequested
+        // Preserve the regular app's dependency reads outside the escaping
+        // WindowGroup builder, but do not evaluate them for the lab.
+        let session = labRequested ? nil : normalSession
+        return WindowGroup {
+            if labRequested {
                 CardFoilLabView()
-            } else {
-                normalSession
+            } else if let session {
+                session
             }
-#else
-            normalSession
-#endif
         }
+#else
+        let session = normalSession
+        return WindowGroup { session }
+#endif
     }
 
     private var normalSession: some View {

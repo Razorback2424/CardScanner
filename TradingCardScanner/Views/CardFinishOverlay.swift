@@ -58,9 +58,8 @@ final class CardFinishPerformanceDiagnostics {
         surfaceBodyEvaluationCount = 0
         legacySurfaceEvaluationCount = 0
         shaderSurfaceEvaluationCount = 0
-        shaderCompilationSuccessCount = 0
-        shaderCompilationFailureCount = 0
-        shaderCompilationMilliseconds = 0
+        // Compile totals are process-lifetime: an experimental host can
+        // finish compiling before the fixture resets its scenario counters.
         registrationCount = 0
         unregistrationCount = 0
         samplingStartCount = 0
