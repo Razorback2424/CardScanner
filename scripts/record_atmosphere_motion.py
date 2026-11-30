@@ -11,7 +11,10 @@ def main():
     parser.add_argument("--device", required=True)
     parser.add_argument("--display", required=True)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--seconds", type=float, default=8)
     args = parser.parse_args()
+    if not 4 <= args.seconds <= 60:
+        parser.error("seconds must be in [4, 60]")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.output.exists():
         raise FileExistsError(args.output)
@@ -19,7 +22,7 @@ def main():
            "--display=" + args.display, str(args.output)]
     with subprocess.Popen(cmd) as proc:
         try:
-            time.sleep(8)
+            time.sleep(args.seconds)
             if proc.poll() is not None:
                 raise RuntimeError(f"Recorder exited early: {proc.returncode}")
             proc.send_signal(signal.SIGINT)

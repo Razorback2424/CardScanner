@@ -100,6 +100,7 @@ elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
   MARKER_PATTERN='artworkAtmosphereReady'
   MARKER_ARTIFACT='artwork-atmosphere-ready.json'
   if [[ -n "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" ]]; then
+    mkdir -p "$CONTAINER_PATH/Documents"
     fixture="$CONTAINER_PATH/Documents/atmosphere-fixture.${UI_ATMOSPHERE_ARTWORK_SOURCE##*.}"
     cp "$UI_ATMOSPHERE_ARTWORK_SOURCE" "$fixture"
     LAUNCH_ARGS+=("-ui_atmosphere_artwork_path" "$fixture")
