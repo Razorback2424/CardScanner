@@ -117,6 +117,7 @@ struct CatalogCardDetailView: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.catalogCopyHistory) private var copyHistory
     @State private var artworkAccent: ArtworkAccent?
+    @State private var bloomArtwork: CGImage?
     private let originalSummary: CatalogCardSummary
     let catalog: any BrowseCatalogProviding
     private let openingFinishID: String?
@@ -206,7 +207,7 @@ struct CatalogCardDetailView: View {
         // Owned or not, a card's detail is the same surface: black, washed
         // with the card's own colour.
         .background {
-            AppCardDetailBackdrop(accent: reduceTransparency ? nil : artworkAccent)
+            ArtworkBloomBackdrop(accent: reduceTransparency ? nil : artworkAccent, artwork: bloomArtwork)
                 .ignoresSafeArea()
         }
         .environment(\.colorScheme, .dark)
@@ -215,10 +216,14 @@ struct CatalogCardDetailView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .task(id: details.map { $0.card.displayImageURL ?? summary.imageURL }) {
             guard let details else { return }
+            let remoteURL = details.card.displayImageURL ?? summary.imageURL
             artworkAccent = await ArtworkAccentStore.accent(
                 localFilename: nil,
-                remoteURL: details.card.displayImageURL ?? summary.imageURL
+                remoteURL: remoteURL
             )
+            let derivative = await ArtworkBloomArtworkStore.derivative(localFilename: nil, remoteURL: remoteURL)
+            guard !Task.isCancelled else { return }
+            bloomArtwork = derivative
         }
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
