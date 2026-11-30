@@ -263,6 +263,25 @@ Remaining retained memory, largest first:
 - Pokémon search rows
 - Duplicate One Piece observation URLs, about 9 MB
 
+#### November 29 One Piece active-generation candidate H and H′ follow-up
+
+Original H is published as draft [#106](https://github.com/Razorback2424/CardScanner/pull/106), exact source `ab2c9f8fd26de1fa92d2484458c3c63c3d1c7b7f`, stacked on G [#103](https://github.com/Razorback2424/CardScanner/pull/103) at `304daad4c4393b57407a9370131cae901344cb88`. It forwards static adapters to an accepted generation and releases superseded decoded store releases while keeping signed disk recovery.
+
+Local-agent reported simulator evidence (not independently reproduced):
+
+| Metric | G | Original H |
+| --- | ---: | ---: |
+| Final Portfolio retained heap | 435.8 MB | 373.0 MB |
+| Lifetime peak physical footprint | approximately 477–487 MB | approximately 427–429 MB |
+
+Retained heap fell 62.8 MB (14.4%); heap attribution reports one One Piece generation instead of two. Seven new tests passed ten repetitions; broad regression set: 322 executed, zero failures, two live network checks skipped. ReleaseLocal build succeeded. Cold-launch comparison is inconclusive because host load varied (approximately 3–9). Run h-h1 failed in the harness at the BackButton tap; the application remained alive with the same PID, a subsequent vmmap was captured, and no crash report was found. Cause of the harness race is not established. The agent preserved that run in `profile/h-h1-failed-harness`; detailed measurements are local in `GH-batch-tables.md`. No new storage measurement supplied for H. Do not combine these results with the earlier low/high-mode batches as a single comparable dataset.
+
+**H′ is not yet published or verified.** Source review of original H and local targeted tests exposed a real publication gap: a failed acceptance save can drop a stream event, then a later successful acceptance through currentSnapshot does not update the static adapters. The local H′ candidate moves the generation switch into the accepted transaction, introduces binding tokens and permits a new storage session to adopt its own accepted lower revision. It builds, but three new tests fail; the existing seven H tests reportedly pass on H′. The two failed-acceptance tests may never invoke the fault hook (price withdrawal calls it only when there are actual changes to save); the lower-revision session fixture may lack normal collection authority initialization. Neither explanation is verified until the fixtures are corrected and tests pass.
+
+**Blocking next work:** seed a managed-provider record that revision 1 accepts and revision 2 must withdraw; explicitly prove the pre-save failure hook fires, failed acceptance does not publish, pricing makes no provider calls, and retry of the same durable revision without a new event switches all consumers. Bind the lower-revision session through normal runtime binding, verify its initial authority, test delayed obsolete-session events and rapid rebinding. Review lock order, non-reentrant acceptance callbacks, stale storage-session checks and retained references. Run targeted repetitions and One Piece, signed-store, release-channel, Yu-Gi-Oh parity and broad regression suites. Push H′ to the existing #106 branch, benchmark final G/H′ under comparable conditions and record actual SHA and storage/launch evidence separately. Only after verification proceed to candidate I (decoder-scoped One Piece URL deduplication; preserve canonical signed encoding and URL semantics).
+
+**Acceptance:** original H is not merge-ready and H′ has no measured results. The populated <400 MB lifetime peak gate remains open, including physical-device confirmation, first offline launch, cold-launch regression acceptance and peak update storage. No production cutover or merging on the strength of this evidence.
+
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.

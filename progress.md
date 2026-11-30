@@ -1,3 +1,7 @@
+# 2026-11-29 — Stage 3.6 One Piece active generation candidate H
+
+Original H [draft #106](https://github.com/Razorback2424/CardScanner/pull/106) at `ab2c9f8f` reportedly reduces final Portfolio retained heap from G's 435.8 MB to 373.0 MB and lifetime peak to approximately 427–429 MB. Seven new tests passed ten repetitions; broad original H set 322 executed, zero failures, two live checks skipped. Cold launch inconclusive; one preserved harness failure did not crash the app. H′ corrects acceptance publication and storage-session binding locally but is uncommitted and has three failing new tests. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-one-piece-active-generation-candidate-h-and-h-follow-up) records evidence and remaining gates. No raw traces or H′ code inspected via GitHub; no physical-device data. The <400 MB gate remains unmet.
+
 # 2026-11-29 — Stage 3.6 One Piece envelope identity and Yu-Gi-Oh! image URL candidates
 
 Three draft candidates were measured on the simulator against benchmark baseline D:
