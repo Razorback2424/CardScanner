@@ -9,6 +9,8 @@ on:
       - 'TradingCardScanner/App/AppDelegate.swift'
       - 'TradingCardScanner.xcodeproj/**'
       - 'scripts/ui_build_and_shoot.sh'
+      - 'scripts/ui_screenshot_simctl.sh'
+      - 'scripts/tests/test_ui_capture_portability.py'
       - '.github/workflows/artwork-atmosphere-lab.yml'
   workflow_dispatch:
 
@@ -29,6 +31,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Validate capture script before expensive Xcode builds
+        run: |
+          bash -n scripts/ui_build_and_shoot.sh scripts/ui_screenshot_simctl.sh
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_ui_capture_portability.py -v
       - name: Record toolchain and allocate disposable simulator
         run: |
           set -euo pipefail

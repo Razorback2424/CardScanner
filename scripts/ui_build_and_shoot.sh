@@ -16,6 +16,12 @@ if [[ -n "${UI_DEVICE_SET:-}" ]]; then
   SIMCTL+=(--set "$UI_DEVICE_SET")
 fi
 
+# The runner need not have Homebrew or ripgrep. Fail before boot/build if
+# a required tool is missing, rather than misreporting a readiness timeout.
+for tool in xcrun python3 grep; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "Required command not found: $tool" >&2; exit 127; }
+done
+
 mkdir -p "$ARTIFACTS_DIR"
 "${SIMCTL[@]}" boot "$UI_DEVICE_ID" >/dev/null 2>&1 || true
 "${SIMCTL[@]}" bootstatus "$UI_DEVICE_ID" -b
@@ -126,22 +132,38 @@ elif [[ "$ROUTE" == "LorcanaReview" || "$ROUTE" == "LorcanaPricingReview" ]]; th
   MARKER_PATTERN='lorcanaReviewReady'
   MARKER_ARTIFACT='lorcana-ready.json'
 fi
+# Stop the previous process before removing its marker: it must not be
+# able to publish readiness for the next launch.
+"${SIMCTL[@]}" terminate "$UI_DEVICE_ID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 if [[ -n "${MARKER_PATH:-}" ]]; then
   rm -f "$MARKER_PATH"
   LAUNCH_ARGS+=("-ui_debug_ready_path" "$MARKER_PATH")
 fi
-"${SIMCTL[@]}" terminate "$UI_DEVICE_ID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 "${SIMCTL[@]}" launch "$UI_DEVICE_ID" "$BUNDLE_ID" "${LAUNCH_ARGS[@]}"
 if [[ -n "${MARKER_PATH:-}" ]]; then
   settled=0
   for _ in $(seq 1 300); do
-    if [[ -f "$MARKER_PATH" ]] && rg -q "$MARKER_PATTERN" "$MARKER_PATH"; then
-      settled=1
-      break
+    if [[ -f "$MARKER_PATH" ]]; then
+      # Every route uses a literal JSON key, not a regex. POSIX grep is
+      # available on macOS without installing a separate package.
+      if grep -F -q -e "$MARKER_PATTERN" "$MARKER_PATH"; then
+        settled=1
+        break
+      else
+        match_status=$?
+        if [[ "$match_status" -ne 1 ]]; then
+          echo "Cannot read readiness marker ($match_status): $MARKER_PATH" >&2
+          exit "$match_status"
+        fi
+      fi
     fi
     sleep 0.10
   done
-  [[ "$settled" == "1" ]] || { echo "$ROUTE did not settle" >&2; exit 1; }
+  # Preserve the marker even if readiness or semantic validation fails.
+  if [[ -f "$MARKER_PATH" ]]; then
+    cp "$MARKER_PATH" "$ARTIFACTS_DIR/$MARKER_ARTIFACT"
+  fi
+  [[ "$settled" == "1" ]] || { echo "$ROUTE did not settle: expected $MARKER_PATTERN in $MARKER_PATH" >&2; exit 1; }
   if [[ -n "${UI_CENTERING_EXPECTED_SHA256:-}" ]]; then
     python3 - "$MARKER_PATH" "$UI_CENTERING_EXPECTED_SHA256" <<'PY'
 import json, sys
@@ -154,7 +176,8 @@ PY
     python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" <<'PY'
 import json, sys
 record = json.load(open(sys.argv[1]))
-if record.get("renderer") != sys.argv[2] or not record.get("shaderPrepared") or record.get("shaderFailed"):
+if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") != sys.argv[2]
+        or record.get("shaderPrepared") is not True or record.get("shaderFailed") is not False):
     raise SystemExit(f"Requested atmosphere renderer did not prepare: {record}")
 if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "local"):
     raise SystemExit(f"Requested artwork was not loaded: {record}")
