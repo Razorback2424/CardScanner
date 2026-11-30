@@ -119,9 +119,10 @@ struct OnePieceCatalogAdapter: GameCatalogAdapter {
         // ambiguous. Filtering it out must not automatically select another
         // presentation (for example, P-001 winner versus participant).
         // Explicit selection remains available for the verified printing only.
+        // Owner policy (2026-10-05): a sole certified printing resolves within
+        // the English catalog like Pokémon/Magic, without a language tap.
         let automatic = registry.verifiedRelease.release.indexes.automaticCandidateIDsByCanonicalID[card.id]
-        if !identifier.needsOnePieceEnglishConfirmation, eligible.count == 1,
-           automatic == [eligible[0].id] {
+        if eligible.count == 1, automatic == [eligible[0].id] {
             return .resolved(try resolution(for: eligible[0], canonical: card))
         }
         return .needsPrintingChoice(canonical: summary, candidates: eligible.map { candidate($0, canonical: card) })
@@ -163,7 +164,10 @@ struct OnePieceCatalogAdapter: GameCatalogAdapter {
     }
 
     private func validateCurrentAcquisition(_ identifier: ScanIdentifier, printingID: String, automatic: Bool) throws {
-        guard let canonical = try canonical(for: identifier), !identifier.needsOnePieceEnglishConfirmation,
+        // Only an explicit picker choice carries the English confirmation; an
+        // automatic save is authorized by the lookup recheck below instead.
+        guard let canonical = try canonical(for: identifier),
+              automatic || !identifier.needsOnePieceEnglishConfirmation,
               let id = UUID(uuidString: printingID), id.uuidString.lowercased() == printingID,
               let printing = registry.printingByID[id], printing.canonicalCardID == canonical.id,
               printing.language == "en", printing.status == .verified else {
