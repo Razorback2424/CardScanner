@@ -96,6 +96,9 @@ struct CardFoilExperimentalHost<Content: View>: View {
             case .material:
                 try await CardFoilMaterialProfile(material: .genericHolo)
                     .shader(inputs: inputs).compile(as: .shapeStyle)
+            case .specialized:
+                try await CardFoilSpecializedPattern.galaxy.shader(tilt: .zero, intensity: 0.7)
+                    .compile(as: .shapeStyle)
             }
         })
     }
@@ -157,7 +160,18 @@ struct CardFoilShaderInputs: Equatable, Sendable {
 enum CardFoilShaderModel: String, CaseIterable, Identifiable, Sendable {
     case slice2 = "Slice 2"
     case material = "Material"
+    case specialized = "Specialized"
     var id: Self { self }
+}
+
+extension CardFoilSpecializedPattern {
+    func shader(tilt: CGSize, intensity: Float) -> Shader {
+        let input = CardFoilShaderInputs(tilt: tilt, intensity: intensity,
+                                        roughness: 0.5, spectralStrength: 0.5, neon: false)
+        return ShaderLibrary.cardFoilSpecializedSurface(
+            .boundingRect, .float2(input.tilt), .float(input.intensity), .float(Float(rawValue))
+        )
+    }
 }
 
 /// Bounded, provisional optical parameters, not printing or mask evidence.
@@ -247,7 +261,8 @@ struct CardFinishSurfaceRenderer: View {
                 let profile = shaderModel == .material
                     ? (materialTuning ?? CardFoilMaterialProfile(material: material)) : nil
                 CardFoilShaderRenderer(coverage: renderPlan.coverage, cornerRadius: cornerRadius,
-                                       inputs: inputs, materialProfile: profile)
+                                       inputs: inputs, materialProfile: profile,
+                                       specializedPattern: shaderModel == .specialized ? renderPlan.specializedPattern : nil)
             }
         }
     }
@@ -258,14 +273,18 @@ private struct CardFoilShaderRenderer: View {
     let cornerRadius: CGFloat
     let inputs: CardFoilShaderInputs
     let materialProfile: CardFoilMaterialProfile?
+    let specializedPattern: CardFoilSpecializedPattern?
 
     private var shader: Shader {
-        materialProfile?.shader(inputs: inputs) ?? inputs.shader
+        if let specializedPattern {
+            return specializedPattern.shader(tilt: inputs.tilt, intensity: inputs.intensity)
+        }
+        return materialProfile?.shader(inputs: inputs) ?? inputs.shader
     }
 
     var body: some View {
         let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(
-            backend: .shader, model: materialProfile == nil ? .slice2 : .material
+            backend: .shader, model: specializedPattern != nil ? .specialized : (materialProfile == nil ? .slice2 : .material)
         )
         GeometryReader { proxy in
             let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
@@ -331,6 +350,7 @@ struct CardFoilLabView: View {
     @State private var anisotropy = 0.38
     @State private var highlightWidth = 0.13
     @State private var grainStrength = 0.12
+    @State private var showSpecialized = false
     @State private var initializedPreset = false
     @State private var legacyFrame = CGRect.zero
     @State private var metalFrame = CGRect.zero
@@ -369,7 +389,7 @@ struct CardFoilLabView: View {
                 }
                 .pickerStyle(.segmented)
                 Picker("Metal model", selection: $shaderModel) {
-                    ForEach(CardFoilShaderModel.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach([CardFoilShaderModel.slice2, .material]) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 Toggle("Compare with Slice 2 instead of legacy", isOn: $compareSlice2)
@@ -415,6 +435,10 @@ struct CardFoilLabView: View {
                 .buttonStyle(.bordered)
                 Text("Reverse uses the existing approximate border. These are uncalibrated materials, not verified printing patterns.")
                     .font(.footnote).foregroundStyle(.secondary)
+                Toggle("Specialized motif laboratory", isOn: $showSpecialized)
+                if showSpecialized {
+                    CardFoilSpecializedLabSamples()
+                }
             }
             .padding()
             .frame(maxWidth: 620)
@@ -562,6 +586,59 @@ struct CardFoilLabView: View {
             Slider(value: value, in: range)
                 .accessibilityLabel(label)
         }
+    }
+}
+
+/// Independent opt-in synthetic samples; baseline capture protocol is unchanged.
+private struct CardFoilSpecializedLabSamples: View {
+    @StateObject private var gate = CardFoilCompilationGate {
+        try await CardFoilSpecializedPattern.galaxy.shader(tilt: .zero, intensity: 0.7)
+            .compile(as: .shapeStyle)
+    }
+    @State private var pattern = CardFoilSpecializedPattern.etched
+    @State private var roll = 0.0
+    @State private var pitch = 0.0
+    @State private var intensity = 0.7
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Specialized motifs — provisional").font(.headline)
+            Picker("Motif", selection: $pattern) {
+                ForEach(CardFoilSpecializedPattern.allCases) { Text($0.label).tag($0) }
+            }
+            let shape = RoundedRectangle(cornerRadius: 12)
+            HStack {
+                shape.fill(Color.indigo.gradient)
+                    .aspectRatio(5.0 / 7.0, contentMode: .fit)
+                    .accessibilityLabel("Control sample")
+                shape.fill(Color.indigo.gradient)
+                    .overlay {
+                        if gate.status.isReady && !reduceTransparency {
+                            shape.fill(pattern.shader(
+                                tilt: reduceMotion ? .zero : CGSize(width: roll, height: pitch),
+                                intensity: Float(intensity)
+                            ))
+                            .blendMode(.screen)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                        }
+                    }
+                    .aspectRatio(5.0 / 7.0, contentMode: .fit)
+                    .accessibilityLabel(pattern.label + " synthetic sample")
+            }
+            Text(gate.status.label).font(.caption)
+            Text("Roll")
+            Slider(value: $roll, in: -1...1).accessibilityLabel("Specialized roll")
+            Text("Pitch")
+            Slider(value: $pitch, in: -1...1).accessibilityLabel("Specialized pitch")
+            Text("Intensity")
+            Slider(value: $intensity, in: 0...1).accessibilityLabel("Specialized intensity")
+            Text("Not a measured pattern or coverage mask. Cosmos is a lab-only hypothesis.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .task { await gate.prepare() }
     }
 }
 #endif
