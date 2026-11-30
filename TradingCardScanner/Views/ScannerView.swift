@@ -81,7 +81,7 @@ struct ScannerView: View {
     }
 
     private func injectAcceptanceSample() {
-        guard let adapter = runtimes?.runtime(for: .onePiece)?.catalog as? OnePieceCatalogAdapter,
+        guard let adapter = OnePieceCatalogAdapter.resolving(runtimes?.runtime(for: .onePiece)?.catalog),
               case let .identified(subject) = OnePieceScanProfile(registry: adapter.registry)
                 .identify([.init(text: acceptanceNumber)]) else { return }
         model.scanner.onConfirmedSubjectCandidate?(nil, UUID(), subject, nil)

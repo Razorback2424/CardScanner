@@ -159,7 +159,7 @@ final class OnePieceIntegrationTests: XCTestCase {
             throw XCTSkip("Live feed acceptance requires an unexpired local receipt")
         }
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
         let source = OnePieceTCGCSVPriceSource(cacheDirectory: root)
@@ -190,7 +190,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testFourReleaseFamilyPricingSampleUsesReviewedProductMappings() async throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         XCTAssertFalse(runtime.descriptor.capabilities.contains(.gradedPricing))
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OP-set-sample-\(UUID())")
         defer { OnePiecePriceTestProtocol.handler = nil; try? FileManager.default.removeItem(at: root) }
@@ -361,7 +361,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { preferences.removePersistentDomain(forName: suite) }
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime(preferences: preferences))
-        let registry = try XCTUnwrap((runtime.catalog as? OnePieceCatalogAdapter)?.registry)
+        let registry = try XCTUnwrap((OnePieceCatalogAdapter.resolving(runtime.catalog))?.registry)
         let (model, container) = try model(registry: registry, fixtureWritesEnabled: true)
         defer { model.viewDisappeared() }
         guard case let .identified(subject) = OnePieceScanProfile(registry: registry).identify([.init(text: "OP17-047")]) else {
@@ -407,7 +407,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testBundledOwnerCatalogRepairsIdentifierTitlesAcrossReleaseFamilies() throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let adapter = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let adapter = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         for number in ["OP17-020", "OP16-052", "OP15-001", "OP14-034", "ST01-012", "EB03-010"] {
             let printing = try XCTUnwrap(adapter.registry.printingsByCanonicalID["one-piece:en:" + number]?
                 .first(where: { $0.status == .verified && $0.treatment == "Standard artwork" }))
@@ -421,7 +421,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testBundledOwnerCatalogUsesExactFinishesAndExposesUnresolvedNumbers() async throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         let browse = try XCTUnwrap(runtime.browse)
         let profile = OnePieceScanProfile(registry: catalog.registry, languageConfirmation: .userConfirmedEnglish)
 
@@ -515,7 +515,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testBundledOwnerCatalogListsEB05AsADatedBoosterSet() async throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         let browse = try XCTUnwrap(runtime.browse)
         let sets = try await browse.sets()
         let eb05 = try XCTUnwrap(sets.first { $0.providerID == "product:bandai-series:569205" })
@@ -555,7 +555,7 @@ final class OnePieceIntegrationTests: XCTestCase {
     @MainActor
     func testBundledNamiShareDistinguishesStandardAndAlternateArtwork() throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         let alternateID = try XCTUnwrap(UUID(uuidString: "c017092f-db40-5b4e-b968-776697242892"))
         let standardID = try XCTUnwrap(UUID(uuidString: "f0dfd415-89d1-5370-af7b-015c97286ccc"))
         let alternate = try catalog.resolution(forPrintingID: alternateID).card
@@ -583,7 +583,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testBundledOwnerCatalogResolvesPromoAndPRB01FinishesInScanAndBrowse() async throws {
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime())
-        let catalog = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter)
+        let catalog = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog))
         let browse = try XCTUnwrap(runtime.browse)
         let profile = OnePieceScanProfile(registry: catalog.registry, languageConfirmation: .userConfirmedEnglish)
         let samples: [(number: String, search: String, id: String, finish: String)] = [
@@ -809,7 +809,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
         // The production release keeps every owner printing identity, so an
         // existing collection keeps its links when the owner build moves to it.
-        let production = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter).registry
+        let production = try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtime.catalog)).registry
         let owner = try XCTUnwrap(XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime()).catalog as? OnePieceCatalogAdapter).registry
         XCTAssertEqual(production.verifiedRelease.release.revision, 4)
         let eb05Printings = production.printingByID.values.filter { $0.releaseID == eb05.providerID }

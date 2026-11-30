@@ -35,9 +35,23 @@ actor OnePieceTCGCSVPriceSource: OnePieceMarketPriceSource {
 
 struct OnePiecePriceAdapter: GamePriceAdapter {
     let game = CardGame.onePiece
-    let registry: OnePieceCatalogRegistry
+    private let fixedRegistry: OnePieceCatalogRegistry?
+    private let active: OnePieceActiveCatalog?
     var coordinator: OnePieceCatalogCoordinator? = nil
     var source: any OnePieceMarketPriceSource = OnePieceTCGCSVPriceSource.shared
+    /// The fallback generation when no coordinator registry is loaded.
+    var registry: OnePieceCatalogRegistry { fixedRegistry ?? active!.current.registry }
+
+    init(registry: OnePieceCatalogRegistry, coordinator: OnePieceCatalogCoordinator? = nil,
+         source: any OnePieceMarketPriceSource = OnePieceTCGCSVPriceSource.shared) {
+        fixedRegistry = registry; active = nil; self.coordinator = coordinator; self.source = source
+    }
+
+    /// Follows the accepted generation rather than retaining the bundled one.
+    init(active: OnePieceActiveCatalog, coordinator: OnePieceCatalogCoordinator? = nil,
+         source: any OnePieceMarketPriceSource = OnePieceTCGCSVPriceSource.shared) {
+        fixedRegistry = nil; self.active = active; self.coordinator = coordinator; self.source = source
+    }
     var allowsProviderFallback: Bool { false }
     var supportsStoredPrintingRefresh: Bool { true }
 

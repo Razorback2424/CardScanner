@@ -25,7 +25,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
     private let strictRevisionContent: Bool
     private let rejectLowerRevision: Bool
     private let validateRecovery: Bool
-    private let fallback: StoredRelease?
+    private var fallback: StoredRelease?
     private let revision: @Sendable (Release) -> Int
     private let encode: @Sendable (Envelope) throws -> Data
     private let sameRevisionContent: @Sendable (StoredRelease, StoredRelease) -> Bool
@@ -140,6 +140,20 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         try writeConfirmingCommit(nextBytes, to: url(.current))
         current = next; currentBytes = nextBytes
         return .activated(revision: nextRevision, previousRevision: previousRevision)
+    }
+
+    /// Releases in-memory decoded releases that cannot become active again in
+    /// this process: a loaded or activated current slot supersedes the bundled
+    /// fallback and the previous slot. Load-time recovery, rollback and
+    /// collision checks already ran against them, and both stay on disk, so the
+    /// next launch verifies and recovers from them exactly as before. Returns
+    /// whether a current release superseded them.
+    @discardableResult
+    func releaseSupersededReleases() -> Bool {
+        guard didLoad, current != nil else { return false }
+        fallback = nil
+        previous = nil
+        return true
     }
 
     func diskUsageBytes() -> Int {

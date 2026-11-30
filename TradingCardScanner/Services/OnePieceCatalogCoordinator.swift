@@ -31,10 +31,42 @@ actor OnePieceCatalogCoordinator {
     private var didLoad = false
     private var loadingTask: Task<OnePieceCatalogReleaseStore.StoredRelease?, Never>?
     private var continuations: [UUID: AsyncStream<ActivationEvent>.Continuation] = [:]
+    /// Generation accepted by collection authority, read by static adapters.
+    nonisolated let active: OnePieceActiveCatalog?
+    private var acceptanceTask: Task<Void, Never>?
 
     init(store: OnePieceCatalogReleaseStore, client: (any OnePieceCatalogUpdateFetching)? = nil,
-         rolloutMode: OnePieceCatalogRolloutMode = .disabled) {
-        self.store = store; self.client = client; self.rolloutMode = rolloutMode
+         rolloutMode: OnePieceCatalogRolloutMode = .disabled, active: OnePieceActiveCatalog? = nil) {
+        self.store = store; self.client = client; self.rolloutMode = rolloutMode; self.active = active
+    }
+
+    static func makeSnapshot(_ registry: OnePieceCatalogRegistry) -> GameCatalogSnapshot {
+        GameCatalogSnapshot(revision: registry.verifiedRelease.release.revision,
+            catalog: OnePieceCatalogAdapter(registry: registry),
+            recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
+            variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
+            importer: OnePieceImportAdapter(registry: registry),
+            priceAuthority: OnePiecePriceAdapter.priceAuthority(registry))
+    }
+
+    /// Static adapters follow only snapshots this container's collection
+    /// authority accepted, never a loaded or activated release ahead of it.
+    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        guard let active else { return }
+        acceptanceTask?.cancel()
+        acceptanceTask = Task {
+            let accepted = await source.activationSnapshots()
+            if let snapshot = await source.currentSnapshot() { active.install(snapshot) }
+            for await snapshot in accepted {
+                guard !Task.isCancelled else { break }
+                active.install(snapshot)
+            }
+        }
+    }
+
+    /// Obsolete decoded releases stay verified on disk for recovery.
+    private func releaseSupersededReleases() async {
+        await store.releaseSupersededReleases()
     }
     var registry: OnePieceCatalogRegistry? { activeRegistry }
     var revision: Int? { activeRegistry?.verifiedRelease.release.revision }
@@ -43,12 +75,10 @@ actor OnePieceCatalogCoordinator {
         if let cachedSnapshot, cachedSnapshot.catalog.generation == registry.generation {
             return cachedSnapshot
         }
-        let snapshot = GameCatalogSnapshot(revision: registry.verifiedRelease.release.revision,
-            catalog: OnePieceCatalogAdapter(registry: registry),
-            recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
-            variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
-            importer: OnePieceImportAdapter(registry: registry),
-            priceAuthority: OnePiecePriceAdapter.priceAuthority(registry))
+        // Reuse the seed's adapters when the bundled release stays active.
+        let seeded = active?.current.snapshot
+        let snapshot = seeded.flatMap { $0.catalog.generation == registry.generation ? $0 : nil }
+            ?? Self.makeSnapshot(registry)
         // A buffered older event must not evict the current generation's cache.
         if cachedSnapshot.map({ snapshot.revision >= $0.revision }) ?? true {
             cachedSnapshot = snapshot
@@ -129,6 +159,7 @@ actor OnePieceCatalogCoordinator {
         }
         didLoad = true
         loadingTask = nil
+        await releaseSupersededReleases()
     }
 
     func activateEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope, now: Date = .now) async -> ActivationResult {
@@ -145,6 +176,7 @@ actor OnePieceCatalogCoordinator {
             let event = ActivationEvent(registry: next, revision: next.verifiedRelease.release.revision,
                 previousRevision: revision, recognitionVocabularyChanged: oldPrefixes != newPrefixes)
             activeRegistry = next
+            await releaseSupersededReleases()
             for continuation in continuations.values { continuation.yield(event) }
             return .activated(event)
         } catch { return .rejected(error) }

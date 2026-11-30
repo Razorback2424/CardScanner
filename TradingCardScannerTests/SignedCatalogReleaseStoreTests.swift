@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import OnePieceCatalogCore
+import SwiftData
 import XCTest
 @testable import TradingCardScanner
 
@@ -619,5 +620,298 @@ final class OnePieceCatalogActivationTests: XCTestCase {
         XCTAssertEqual(event?.revision, 6)
         let active = await coordinator.currentSnapshot()
         XCTAssertEqual(active?.revision, 6)
+    }
+}
+
+/// Stage 3.6 H: One Piece static runtime adapters follow the generation that
+/// collection authority accepted, and superseded decoded releases are released.
+@MainActor
+final class OnePieceActiveGenerationTests: XCTestCase {
+    private let key = Curve25519.Signing.PrivateKey()
+    private let keyID = "one-piece-active-generation-test"
+    private var keys: [String: Curve25519.Signing.PublicKey] { [keyID: key.publicKey] }
+    private let date = "2026-10-03T00:00:00Z"
+    private var now: Date { ISO8601DateFormatter().date(from: date)! }
+    private func root() -> URL { FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceActive-\(UUID())") }
+    private func uuid(_ value: Int) -> UUID { UUID(uuidString: String(format: "30000000-0000-4000-8000-%012x", value))! }
+
+    /// Revision 1 is the bundled seed. Later revisions add a printing, a new
+    /// printed number and a renamed card, so a consumer reading the bundled
+    /// generation returns observably different results.
+    private func envelope(_ revision: Int) throws -> OnePieceCatalogReleaseEnvelope {
+        let name = revision == 1 ? "Bundled fixture" : "Updated fixture r\(revision)"
+        let card = OnePieceCanonicalCard(printedNumber: "OP01-120", language: "en", name: name)
+        let extra = revision >= 2 ? [OnePieceCanonicalCard(printedNumber: "OP01-121", language: "en", name: "Added fixture")] : []
+        let observation = OnePieceProviderNormalizer.observation(provider: .bandai, capture: .init(
+            observationID: "fixture-discovery", sourceID: "fixture-row", sourceURL: URL(string: "https://fixture.invalid/card")!,
+            observedAt: date, language: "en", payloadBytes: Data("fixture discovery".utf8), printedEvidence: ["number": "OP01-120"]))
+        let printingIDs = revision >= 2 ? [1, 2] : [1]
+        let registry = OnePieceRegistryDocument(canonicalCards: [card] + extra,
+            artworks: [.init(id: uuid(900), observationIDs: [observation.id])],
+            printings: printingIDs.map { .init(id: uuid($0), canonicalCardID: card.id, artworkID: uuid(900), language: "en",
+                supportedVariantIDs: ["normal"], status: .provisional) }, variants: [.init(id: "normal", label: "Normal")])
+        let release = try OnePieceCatalogBuilder.build(registry: registry, observations: [observation],
+            inventories: [.init(provider: "bandai", snapshotID: "fixture", paginationComplete: true, observationIDs: [observation.id])],
+            revision: revision, generatedAt: date)
+        return try OnePieceCatalogSignature.sign(release, keyID: keyID, privateKey: key)
+    }
+
+    private struct Launch {
+        let store: OnePieceCatalogReleaseStore
+        let coordinator: OnePieceCatalogCoordinator
+        let active: OnePieceActiveCatalog
+        let runtimes: CardGameRuntimeContainer
+    }
+
+    /// Mirrors `OnePieceCatalogBootstrap.runtime`: the verified bundled seed
+    /// seeds the static adapters; the persisted slots load in the coordinator.
+    private func launch(_ root: URL, seed: OnePieceCatalogReleaseEnvelope? = nil,
+                        writeData: (@Sendable (Data, URL) throws -> Void)? = nil) throws -> Launch {
+        let seed = try seed ?? envelope(1)
+        let store = try writeData.map {
+            try OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: seed, now: now, writeData: $0)
+        } ?? OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: seed, now: now)
+        let registry = try XCTUnwrap(store.bundledRegistry)
+        let active = OnePieceActiveCatalog(seed: registry, snapshot: OnePieceCatalogCoordinator.makeSnapshot(registry))
+        let coordinator = OnePieceCatalogCoordinator(store: store, active: active)
+        let module = OnePieceGameRuntime(registry: registry, coordinator: coordinator,
+                                         capabilities: [.scan, .browse, .pricing, .collectionWrite, .sealed])
+        return .init(store: store, coordinator: coordinator, active: active,
+                     runtimes: try CardGameRuntimeContainer(runtimes: [module.runtime]))
+    }
+
+    private func container() throws -> ModelContainer {
+        let schema = Schema([CollectedCard.self, PriceRecord.self, CollectionActivity.self, InventoryEvent.self,
+                             ReferenceQuote.self, PriceObservation.self, PriceCheckDay.self])
+        return try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    }
+
+    private func waitForAccepted(_ active: OnePieceActiveCatalog, revision: Int) async -> Bool {
+        for _ in 0..<300 {
+            if active.current.snapshot.revision == revision { return true }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return false
+    }
+
+    private func staticCatalog(_ runtimes: CardGameRuntimeContainer) throws -> OnePieceCatalogAdapter {
+        try XCTUnwrap(OnePieceCatalogAdapter.resolving(runtimes.runtime(for: .onePiece)?.catalog))
+    }
+
+    private func identify(_ recognizer: (any GameRecognitionAdapter)?, _ number: String) -> ScanIdentifier? {
+        guard case let .identified(subject)? = recognizer?.identify([RecognizedLine(text: number)]) else { return nil }
+        return subject.identifier
+    }
+
+    /// Every static consumer observes the generation in use.
+    private func assertStaticConsumers(_ runtimes: CardGameRuntimeContainer, revision: Int,
+                                       file: StaticString = #filePath, line: UInt = #line) async throws {
+        let runtime = try XCTUnwrap(runtimes.runtime(for: .onePiece), file: file, line: line)
+        let catalog = try staticCatalog(runtimes)
+        XCTAssertEqual(catalog.registry.verifiedRelease.release.revision, revision, file: file, line: line)
+        XCTAssertEqual(runtime.catalog?.generation, catalog.generation, file: file, line: line)
+        XCTAssertEqual(runtime.browse?.generation, catalog.generation, file: file, line: line)
+        XCTAssertEqual(runtime.importer?.generation, catalog.generation, file: file, line: line)
+        XCTAssertEqual(catalog.registry.printingByID[uuid(2)] != nil, revision >= 2, file: file, line: line)
+        // Recognition stamps the active generation; the added printed number
+        // is a catalog card only after revision 1.
+        XCTAssertEqual(identify(runtime.recognizer, "OP01-120")?.catalogGeneration, catalog.generation, file: file, line: line)
+        XCTAssertEqual(identify(runtime.recognizer, "OP01-121")?.catalogGeneration, catalog.generation, file: file, line: line)
+        XCTAssertEqual(catalog.registry.canonicalByPrintedNumber["OP01-121"] != nil, revision >= 2, file: file, line: line)
+        // Browse returns the active generation's card names.
+        let browse = try XCTUnwrap(runtime.browse, file: file, line: line)
+        let names = try await browse.sets().asyncFlatMap { try await browse.cards(in: $0, cursor: nil).items.map(\.name) }
+        let expected = revision == 1 ? "Bundled fixture" : "Updated fixture r\(revision)"
+        XCTAssertTrue(names.contains { $0.contains(expected) }, "\(names)", file: file, line: line)
+        XCTAssertFalse(revision > 1 && names.contains { $0.contains("Bundled fixture") }, file: file, line: line)
+        XCTAssertEqual(runtimes.registry.variantPolicy(for: .onePiece)?.selectableVariants.map(\.id), ["normal"],
+                       file: file, line: line)
+    }
+
+    func testFreshOfflineInstallServesVerifiedBundledGenerationAndKeepsFallback() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let container = try container()
+        let bound = try await launch.runtimes.bound(to: container)
+        let accepted1 = await waitForAccepted(launch.active, revision: 1)
+        XCTAssertTrue(accepted1)
+        try await assertStaticConsumers(launch.runtimes, revision: 1)
+        try await assertStaticConsumers(bound, revision: 1)
+        // No newer verified release exists: the bundled generation is the
+        // active one and must remain available.
+        XCTAssertNotNil(launch.store.bundledRegistry)
+        let active = await launch.store.activeRevision
+        XCTAssertEqual(active, 1)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+    }
+
+    func testStaticAdaptersMoveOnlyAfterCollectionAcceptanceAndReleaseBundledGeneration() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let bundledGeneration = try staticCatalog(launch.runtimes).generation
+        // Durable activation alone does not move static consumers ahead of
+        // collection authority, price withdrawal included.
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        XCTAssertEqual(try staticCatalog(launch.runtimes).generation, bundledGeneration)
+        try await assertStaticConsumers(launch.runtimes, revision: 1)
+
+        let container = try container()
+        let bound = try await launch.runtimes.bound(to: container)
+        let accepted2 = await waitForAccepted(launch.active, revision: 2)
+        XCTAssertTrue(accepted2)
+        try await assertStaticConsumers(launch.runtimes, revision: 2)
+        try await assertStaticConsumers(bound, revision: 2)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation,
+                       try staticCatalog(launch.runtimes).generation)
+        // The store no longer keeps the superseded bundled generation decoded;
+        // the seed stays verifiable from the bundle for the next launch.
+        XCTAssertNil(launch.store.bundledRegistry)
+        let revision = await launch.store.activeRevision
+        XCTAssertEqual(revision, 2)
+    }
+
+    func testPersistedNewerReleaseIsActiveAfterRelaunchAndCollectionIdentityContinues() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let first = try launch(root)
+        _ = try await first.store.activate(envelope(2), now: now)
+
+        let relaunch = try launch(root)
+        let container = try container()
+        let bound = try await relaunch.runtimes.bound(to: container)
+        let accepted3 = await waitForAccepted(relaunch.active, revision: 2)
+        XCTAssertTrue(accepted3)
+        try await assertStaticConsumers(bound, revision: 2)
+        XCTAssertNil(relaunch.store.bundledRegistry)
+        // Printing and canonical identity carried by the bundled seed continue.
+        let catalog = try staticCatalog(bound)
+        let printing = try XCTUnwrap(catalog.registry.printingByID[uuid(1)])
+        let bundled = try XCTUnwrap(try OnePieceCatalogReleaseStore(root: self.root(), keys: keys,
+            bundledEnvelope: envelope(1), now: now).bundledRegistry?.printingByID[uuid(1)])
+        XCTAssertEqual(printing.id, bundled.id)
+        XCTAssertEqual(printing.canonicalCardID, bundled.canonicalCardID)
+        let bundledAdapter = OnePieceCatalogAdapter(registry: try XCTUnwrap(try OnePieceCatalogReleaseStore(root: self.root(),
+            keys: keys, bundledEnvelope: envelope(1), now: now).bundledRegistry))
+        XCTAssertEqual((try? catalog.resolution(forPrintingID: uuid(1)))?.card.providerID,
+                       (try? bundledAdapter.resolution(forPrintingID: uuid(1)))?.card.providerID)
+        XCTAssertEqual(CollectionStore.activeCatalogAdapter(for: .onePiece, in: container)?.generation, catalog.generation)
+    }
+
+    func testLiveUpdateMovesBoundConsumersAndReleasesPreviousInMemory() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        _ = try await launch.store.activate(envelope(2), now: now)
+        let relaunch = try self.launch(root)
+        let container = try container()
+        let bound = try await relaunch.runtimes.bound(to: container)
+        let accepted4 = await waitForAccepted(relaunch.active, revision: 2)
+        XCTAssertTrue(accepted4)
+        let browse = bound.makeBrowseCatalog()
+        _ = try await browse.sets(for: .onePiece)
+
+        guard case .activated = await relaunch.coordinator.activateEnvelope(try envelope(3), now: now) else {
+            return XCTFail("Revision 3 must activate")
+        }
+        let accepted5 = await waitForAccepted(relaunch.active, revision: 3)
+        XCTAssertTrue(accepted5)
+        try await assertStaticConsumers(bound, revision: 3)
+        // Revision 2 stays durable as the previous slot for recovery.
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root
+            .appendingPathComponent(OnePieceCatalogReleaseStore.Slot.previous.rawValue).path))
+        let reopened = try OnePieceCatalogReleaseStore(root: root, keys: keys, bundledEnvelope: envelope(1), now: now)
+        await reopened.load(now: now)
+        let revision = await reopened.activeRevision
+        XCTAssertEqual(revision, 3)
+    }
+
+    func testCorruptCurrentRecoversPreviousAndStaticAdaptersFollowRecoveredGeneration() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let setup = try launch(root)
+        _ = try await setup.store.activate(envelope(2), now: now)
+        _ = try await setup.store.activate(envelope(3), now: now)
+        try Data("corrupt".utf8).write(to: root.appendingPathComponent(OnePieceCatalogReleaseStore.Slot.current.rawValue))
+
+        let relaunch = try launch(root)
+        let container = try container()
+        let bound = try await relaunch.runtimes.bound(to: container)
+        let accepted6 = await waitForAccepted(relaunch.active, revision: 2)
+        XCTAssertTrue(accepted6)
+        try await assertStaticConsumers(bound, revision: 2)
+        // Without a verified current slot the bundled fallback stays decoded.
+        XCTAssertNotNil(relaunch.store.bundledRegistry)
+    }
+
+    func testRejectedAndFailedActivationsLeaveAcceptedGenerationUnchanged() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let fault = CatalogWriteFault()
+        let launch = try launch(root, writeData: { data, url in try fault.write(data, url) })
+        let container = try container()
+        let bound = try await launch.runtimes.bound(to: container)
+        let accepted7 = await waitForAccepted(launch.active, revision: 1)
+        XCTAssertTrue(accepted7)
+
+        fault.fail(OnePieceCatalogReleaseStore.Slot.current.rawValue)
+        guard case .rejected = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("A failed durable write must not activate")
+        }
+        try? await Task.sleep(for: .milliseconds(100))
+        try await assertStaticConsumers(bound, revision: 1)
+        XCTAssertNotNil(launch.store.bundledRegistry)
+
+        // A same-revision different payload is a collision, never a new generation.
+        let collision = OnePieceCatalogReleaseEnvelope(keyID: keyID, payload: try envelope(2).payload, signature: try envelope(1).signature)
+        guard case .rejected = await launch.coordinator.activateEnvelope(collision, now: now) else {
+            return XCTFail("A mismatched signature must be rejected")
+        }
+        try await assertStaticConsumers(bound, revision: 1)
+    }
+
+    func testInFlightIdentifierFromOldGenerationFailsClosedAndConcurrentReadersStayConsistent() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let launch = try launch(root)
+        let container = try container()
+        let bound = try await launch.runtimes.bound(to: container)
+        let accepted8 = await waitForAccepted(launch.active, revision: 1)
+        XCTAssertTrue(accepted8)
+        let runtime = try XCTUnwrap(bound.runtime(for: .onePiece))
+        let oldIdentifier = try XCTUnwrap(identify(runtime.recognizer, "OP01-120"))
+        let catalog = try XCTUnwrap(runtime.catalog)
+
+        // Concurrent readers resolve one generation per call: its generation
+        // and its contents always agree, before, during and after activation.
+        let active = launch.active
+        let readers = Task.detached { () -> Bool in
+            var consistent = true
+            for _ in 0..<2_000 {
+                let adapter = OnePieceCatalogAdapter.resolving(OnePieceActiveCatalogAdapter(active: active))!
+                let revision = adapter.registry.verifiedRelease.release.revision
+                let hasAdded = adapter.registry.printingByID[UUID(uuidString: "30000000-0000-4000-8000-000000000002")!] != nil
+                if hasAdded != (revision >= 2) { consistent = false }
+            }
+            return consistent
+        }
+        guard case .activated = await launch.coordinator.activateEnvelope(try envelope(2), now: now) else {
+            return XCTFail("Revision 2 must activate")
+        }
+        let accepted9 = await waitForAccepted(launch.active, revision: 2)
+        XCTAssertTrue(accepted9)
+        let consistent = await readers.value
+        XCTAssertTrue(consistent)
+
+        // Work started on revision 1 cannot complete against revision 2.
+        do { _ = try await catalog.lookup(oldIdentifier); XCTFail("An old-generation identifier must fail closed") }
+        catch CatalogLookupError.staleCatalog {}
+        let rebased = try catalog.identifierForRetry(oldIdentifier)
+        XCTAssertEqual(rebased.catalogGeneration, catalog.generation)
+    }
+}
+
+private extension Array {
+    func asyncFlatMap<T>(_ transform: (Element) async throws -> [T]) async rethrows -> [T] {
+        var values: [T] = []
+        for element in self { values += try await transform(element) }
+        return values
     }
 }
