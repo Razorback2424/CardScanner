@@ -82,8 +82,23 @@ extension EnvironmentValues {
 /// Constructed only for explicit shader requests. Production automatic
 /// selection does not instantiate or observe this compilation gate.
 struct CardFoilExperimentalHost<Content: View>: View {
-    @StateObject private var gate = CardFoilCompilationGate()
+    @StateObject private var gate: CardFoilCompilationGate
     let content: Content
+
+    // The selected model is fixed by launch arguments for the process.
+    init(model: CardFoilShaderModel, content: Content) {
+        self.content = content
+        _gate = StateObject(wrappedValue: CardFoilCompilationGate {
+            let inputs = CardFoilShaderInputs(material: .genericHolo, tilt: .zero)
+            switch model {
+            case .slice2:
+                try await inputs.shader.compile(as: .shapeStyle)
+            case .material:
+                try await CardFoilMaterialProfile(material: .genericHolo)
+                    .shader(inputs: inputs).compile(as: .shapeStyle)
+            }
+        })
+    }
 
     var body: some View {
         content
@@ -257,7 +272,9 @@ private struct CardFoilShaderRenderer: View {
     }
 
     var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(backend: .shader)
+        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated(
+            backend: .shader, model: materialProfile == nil ? .slice2 : .material
+        )
         GeometryReader { proxy in
             let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
             switch coverage {

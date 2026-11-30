@@ -129,8 +129,8 @@ struct ContentView: View {
 #endif
 
     var body: some View {
-        if cardFinishRendererSelection == .shader {
-            CardFoilExperimentalHost(content: normalContent)
+        if let model = cardFinishRendererSelection.experimentalModel {
+            CardFoilExperimentalHost(model: model, content: normalContent)
         } else {
             normalContent
         }

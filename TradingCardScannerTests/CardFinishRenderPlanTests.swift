@@ -228,6 +228,65 @@ final class CardFinishRenderPlanTests: XCTestCase {
         }
     }
 
+    func testMaterialDetailRequestIsScopedAndFallsBackUntilCompiled() {
+        let plan = CardFinishRenderPlan.make(
+            variant: .holo, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false,
+            reduceTransparency: false, policy: .live
+        )
+        let selection = CardFinishRendererSelection.materialDetail
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true), .legacy)
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: false, allowsMaterialDetail: true), .legacy)
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true, allowsMaterialDetail: true), .shader)
+        XCTAssertEqual(selection.shaderModel(allowsMaterialDetail: true), .material)
+        XCTAssertEqual(selection.shaderModel(allowsMaterialDetail: false), .slice2)
+        XCTAssertEqual(CardFinishRendererSelection.shader.shaderModel(allowsMaterialDetail: true), .slice2)
+        XCTAssertNil(CardFinishRendererSelection.automatic.experimentalModel)
+        XCTAssertNil(CardFinishRendererSelection.legacy.experimentalModel)
+        XCTAssertEqual(CardFinishRendererSelection.shader.experimentalModel, .slice2)
+        XCTAssertEqual(selection.experimentalModel, .material)
+    }
+
+    func testMaterialDetailPreservesAccessibilityAndMotionPolicy() {
+        for policy in [CardFinishPerformancePolicy.live, .staticCollection, .staticAll, .disabled] {
+            for reduceMotion in [false, true] {
+                for reduceTransparency in [false, true] {
+                    for visible in [false, true] {
+                        let plan = CardFinishRenderPlan.make(
+                            variant: .reverse, resolution: confirmed, treatments: [],
+                            motionUsage: .detail, reduceMotion: reduceMotion,
+                            reduceTransparency: reduceTransparency, policy: policy,
+                            allowsLiveMotion: visible
+                        )
+                        let disabled = reduceTransparency || policy == .disabled
+                        let staticOnly = reduceMotion || !visible || policy == .staticAll
+                        XCTAssertEqual(plan.mode, disabled ? .disabled : (staticOnly ? .staticSurface : .live))
+                        XCTAssertEqual(plan.coverage, disabled ? .none : .borderOnlyApproximation)
+                        XCTAssertEqual(CardFinishRendererSelection.materialDetail.backend(
+                            for: plan, shaderAvailable: true, allowsMaterialDetail: true
+                        ), disabled ? nil : .shader)
+                    }
+                }
+            }
+        }
+    }
+
+    func testMaterialDetailCannotGrantUnconfirmedOrNonfoilEligibility() {
+        for resolution in [nil, VariantResolution.catalogSilent, .imported, confirmed] {
+            for variant in [PhysicalVariant.holo, .nonfoil] {
+                let plan = CardFinishRenderPlan.make(
+                    variant: variant, resolution: resolution, treatments: [],
+                    motionUsage: .detail, reduceMotion: false,
+                    reduceTransparency: false, policy: .live
+                )
+                let eligible = variant.id == PhysicalVariant.holo.id && resolution == confirmed
+                XCTAssertEqual(CardFinishRendererSelection.materialDetail.backend(
+                    for: plan, shaderAvailable: true, allowsMaterialDetail: true
+                ), eligible ? .shader : nil)
+            }
+        }
+    }
+
     func testExplicitShaderRequiresAvailabilityAndNeverOverridesEligibility() {
         for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
             let plan = CardFinishRenderPlan.make(
