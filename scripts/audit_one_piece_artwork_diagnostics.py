@@ -11,7 +11,6 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
-import re
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -180,7 +179,12 @@ def audit(baseline, fetcher):
         refs, ref_details = {}, {}
         for row in siblings:
             key = row["artworkAlias"]
-            refs[key], ref_details[key] = load_image(fetcher, urls.get(key), {OFFICIAL_HOST})
+            url = urls.get(key)
+            refs[key], ref_details[key] = load_image(fetcher, url, {OFFICIAL_HOST})
+            ref_details[key]["url"] = url
+            old_sha = baseline["sourceReceipts"].get(url, {}).get("sha256")
+            ref_details[key]["sameBytesAsBaseline"] = (
+                ref_details[key].get("sha256") == old_sha if old_sha and refs[key] is not None else None)
         additional = []
         leads = list(VISION[alias])
         if alias in ERRATA:
@@ -210,6 +214,10 @@ def audit(baseline, fetcher):
                 pid = p["productID"]
                 img = images[pid]
                 p["source"] = details[pid]
+                original_url = next(c["imageURL"] for c in candidates if c["productID"] == pid)
+                old_sha = baseline["sourceReceipts"].get(original_url, {}).get("sha256")
+                p["source"]["sameBytesAsBaselineThumbnail"] = (
+                    details[pid].get("sha256") == old_sha if old_sha and img is not None else None)
                 p["diagnosticsAgainstOfficial"] = {k: metrics(img, ref) for k, ref in refs.items()
                                                    if img is not None and ref is not None}
                 p["diagnosticsAgainstAdditional"] = [
@@ -220,7 +228,27 @@ def audit(baseline, fetcher):
                         "originalLiveAudit": prior, "officialSources": ref_details,
                         "resolutions": per_resolution,
                         "additionalReferences": [record for record, _ in additional]})
+    summary = {}
+    for resolution in ("baseline", "400", "1000"):
+        outcomes = {"uniqueHypothesisCandidates": 0, "nearHypothesisCandidates": 0,
+                    "ambiguousOrUnresolved": 0, "hypothesisImageUnavailable": 0}
+        for case in results:
+            products = case["resolutions"][resolution]["candidates"]
+            expected = next(p for p in products if p["productID"] == case["hypothesisProductID"])
+            claims = [p for p in products if p.get("matchedAlias") == case["alias"]]
+            if expected["decision"] == "market-image-unavailable":
+                outcomes["hypothesisImageUnavailable"] += 1
+            elif (len(claims) == 1 and claims[0]["productID"] == case["hypothesisProductID"]
+                  and all(p["decision"] not in {"market-image-unavailable",
+                           "official-sibling-image-unavailable"} for p in products)):
+                key = ("uniqueHypothesisCandidates" if expected["decision"] == "unique-artwork-candidate"
+                       else "nearHypothesisCandidates")
+                outcomes[key] += 1
+            else:
+                outcomes["ambiguousOrUnresolved"] += 1
+        summary[resolution] = outcomes
     return {"schemaVersion": 1, "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "summary": summary,
             "officialSeries": SERIES, "tcgcsvGroup": GROUP,
             "baselineGeneratedAt": baseline["generatedAt"],
             "baselineOfficialReceipt": baseline["sourceReceipts"].get(CARDLIST),
@@ -246,7 +274,8 @@ def main():
     report = audit(json.loads(args.baseline.read_text()), DiagnosticFetcher())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"Diagnosed {len(report['cases'])} cases; {report['requestsAttempted']} requests; no certification")
+    print(json.dumps({"cases": len(report["cases"]), "requests": report["requestsAttempted"],
+                      "summary": report["summary"], "certification": False}, sort_keys=True))
 
 
 if __name__ == "__main__":
