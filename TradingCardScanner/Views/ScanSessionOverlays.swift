@@ -1303,9 +1303,11 @@ struct RecentScanRail: View {
     let onDelete: (RecentScan) -> Void
 
     var body: some View {
+        // Every card added this visit, newest first, matching Review session.
+        // Lazy so a long session only decodes the thumbnails on screen.
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(scans.prefix(5)) { scan in
+            LazyHStack(spacing: 10) {
+                ForEach(scans) { scan in
                     Button {
                         onSelect(scan)
                     } label: {
