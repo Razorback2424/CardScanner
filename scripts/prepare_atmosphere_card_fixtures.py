@@ -23,6 +23,15 @@ CARDS = [
 HOSTS = {"assets.tcgdex.net", "api.scryfall.com", "cards.scryfall.io",
          "en.onepiece-cardgame.com", "cards.lorcast.io", "images.ygoprodeck.com"}
 LIMIT = 8 * 1024 * 1024
+# Exact source bytes inspected in PR 108, run 46480710642. A provider
+# change requires intentional re-baselining rather than silent substitution.
+EXPECTED_SHA256 = {
+    "pokemon-pikachu": "5d3659ff87a09d6f8da9d5857571d9b8a44018bbfe17c8c27443793594323b2d",
+    "magic-starting-town": "131a3772ebf84b18f659d622135ec95fbaa206259389dbde590377079798880b",
+    "onepiece-zoro": "b0c4160dfbeb257338de51a0df816ccf1b7825242044c5ec5057507a0b47cf47",
+    "lorcana-elsa": "8461fc906250bb0a7f05ac9ff8ba636523ad1d16a7d866ec5cb44bc583ce1cbe",
+    "yugioh-dark-magician": "704d9bd6a620f24084b761555fc9543d3308d3383088106423f72a216dc34764",
+}
 
 def fetch(url, media):
     def allowed(value):
@@ -69,6 +78,9 @@ def main():
         data, final_url = fetch(url, "image")
         if not signature_matches(data, extension):
             raise ValueError(f"Unexpected image bytes for {slug}")
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != EXPECTED_SHA256[slug]:
+            raise ValueError(f"Provider artwork changed for {slug}: {digest}; expected {EXPECTED_SHA256[slug]}")
         filename = f"{slug}.{extension}"
         (args.output / filename).write_bytes(data)
         manifest.append(dict(slug=slug, game=game, name=name, printing=printing,

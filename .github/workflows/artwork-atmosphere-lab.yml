@@ -11,6 +11,10 @@ on:
       - 'scripts/ui_build_and_shoot.sh'
       - 'scripts/ui_screenshot_simctl.sh'
       - 'scripts/prepare_atmosphere_card_fixtures.py'
+      - 'scripts/record_atmosphere_motion.py'
+      - 'scripts/validate_atmosphere_evidence.py'
+      - 'scripts/decode_atmosphere_video.swift'
+      - 'scripts/tests/test_atmosphere_evidence.py'
       - 'scripts/tests/test_ui_capture_portability.py'
       - '.github/workflows/artwork-atmosphere-lab.yml'
   workflow_dispatch:
@@ -25,7 +29,7 @@ concurrency:
 jobs:
   lab:
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
     steps:
@@ -34,7 +38,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Validate capture script before expensive Xcode builds
         run: |
-          bash -n scripts/ui_build_and_shoot.sh scripts/ui_screenshot_simctl.sh
+          bash -n scripts/ui_build_and_shoot.sh
+          bash -n scripts/ui_screenshot_simctl.sh
+          python3 -m py_compile scripts/prepare_atmosphere_card_fixtures.py scripts/record_atmosphere_motion.py scripts/validate_atmosphere_evidence.py
+          python3 -m venv "$RUNNER_TEMP/atmosphere-qa-venv"
+          "$RUNNER_TEMP/atmosphere-qa-venv/bin/python" -m pip install Pillow==11.3.0
+          "$RUNNER_TEMP/atmosphere-qa-venv/bin/python" -m unittest discover -s scripts/tests -p test_atmosphere_evidence.py -v
+          xcrun swiftc -parse-as-library scripts/decode_atmosphere_video.swift -o "$RUNNER_TEMP/decode-atmosphere-video"
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_ui_capture_portability.py -v
       - name: Record toolchain and allocate disposable simulator
         run: |
@@ -89,32 +99,51 @@ jobs:
           # The runner reported primary LCD as display 1; foldable or other
           # multi-display runtimes must not leave display selection implicit.
           export UI_SCREENSHOT_DISPLAY=1
-          export UI_ATMOSPHERE_PHASE=0 UI_ATMOSPHERE_MOTION=0
+          export UI_ATMOSPHERE_MOTION=0 UI_ATMOSPHERE_CROP=cardAware UI_ATMOSPHERE_PREBLUR=0
+          capture() {
+            bash scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal com.seankeller.CardScanner ArtworkAtmosphereLab "$1"
+            export UI_USE_INSTALLED_APP=1
+          }
           while IFS="$(printf '\t')" read -r slug filename label; do
             export UI_ATMOSPHERE_ARTWORK_SOURCE="$RUNNER_TEMP/atmosphere-fixtures/$filename"
-            export UI_ATMOSPHERE_FIXTURE_LABEL="$label"
-            for renderer in legacy staticPalette mesh metal imageWarp; do
-              export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-captures/$slug/$renderer"
-              bash scripts/ui_build_and_shoot.sh TradingCardScanner-ProfileLocal com.seankeller.CardScanner ArtworkAtmosphereLab "$renderer"
-              export UI_USE_INSTALLED_APP=1
+            export UI_ATMOSPHERE_FIXTURE_LABEL="$label" UI_ATMOSPHERE_FIXTURE_ID="$slug"
+            for renderer in legacy imageWarpSilk imageWarpBloom imageWarpDepth metalSilk metalBloom metalDepth; do
+              export UI_ATMOSPHERE_EDGE=0 UI_ATMOSPHERE_CROP=cardAware UI_ATMOSPHERE_PREBLUR=0 UI_ATMOSPHERE_MOTION=0
+              for phase in 0 1.5707963267948966 3.141592653589793 4.71238898038469 6.283185307179586; do
+                if [[ "$renderer" == legacy && "$phase" != 0 ]]; then continue; fi
+                export UI_ATMOSPHERE_PHASE="$phase"
+                export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-captures/$slug/$renderer/$phase"
+                capture "$renderer"
+              done
+              if [[ "$renderer" != legacy ]]; then
+                export UI_ATMOSPHERE_PHASE=0 UI_ATMOSPHERE_MOTION=1
+                export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-motion/$slug/$renderer"
+                capture "$renderer"
+                seconds=8
+                if [[ "$slug" == pokemon-pikachu ]]; then
+                  case "$renderer" in imageWarpBloom) seconds=41;; metalDepth) seconds=46;; esac
+                fi
+                python3 scripts/record_atmosphere_motion.py --device "$UI_DEVICE_ID" --display "$UI_SCREENSHOT_DISPLAY" --output "$ARTIFACTS_DIR/motion.mp4" --seconds "$seconds"
+              fi
+            done
+            # One factor at a time against the default Bloom configuration.
+            export UI_ATMOSPHERE_MOTION=0 UI_ATMOSPHERE_PHASE=0
+            for variant in edge16 edge32 full interior preblur; do
+              export UI_ATMOSPHERE_EDGE=64 UI_ATMOSPHERE_CROP=cardAware UI_ATMOSPHERE_PREBLUR=0
+              case "$variant" in
+                edge16) export UI_ATMOSPHERE_EDGE=16;;
+                edge32) export UI_ATMOSPHERE_EDGE=32;;
+                full) export UI_ATMOSPHERE_CROP=full;;
+                interior) export UI_ATMOSPHERE_CROP=interior;;
+                preblur) export UI_ATMOSPHERE_PREBLUR=1;;
+              esac
+              export ARTIFACTS_DIR="$RUNNER_TEMP/atmosphere-source-comparisons/$slug/$variant"
+              capture imageWarpBloom
             done
           done < "$RUNNER_TEMP/atmosphere-fixtures/capture.tsv"
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          root = Path(os.environ["RUNNER_TEMP"])
-          fixtures = json.loads((root / "atmosphere-fixtures/manifest.json").read_text())
-          assert len(fixtures) == 5 and len({x["game"] for x in fixtures}) == 5
-          for fixture in fixtures:
-              for renderer in ("legacy", "staticPalette", "mesh", "metal", "imageWarp"):
-                  d = root / "atmosphere-captures" / fixture["slug"] / renderer
-                  marker = json.loads((d / "artwork-atmosphere-ready.json").read_text())
-                  assert marker["fixtureSHA256"] == fixture["sha256"], (fixture, renderer, marker)
-                  assert marker["renderer"] == renderer and marker["fixedPhase"] == 0
-                  assert marker["motionRequested"] is False
-                  assert (d / "ui-latest.png").stat().st_size > 0
-          print("Verified 25 captures across five games")
-          PY
+      - name: Decode and validate visual evidence
+        run: |
+          "$RUNNER_TEMP/atmosphere-qa-venv/bin/python" scripts/validate_atmosphere_evidence.py --root "$RUNNER_TEMP" --decoder "$RUNNER_TEMP/decode-atmosphere-video"
       - name: Retain test and render evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -126,6 +155,9 @@ jobs:
             ${{ runner.temp }}/atmosphere-profile.log
             ${{ runner.temp }}/atmosphere-captures
             ${{ runner.temp }}/atmosphere-fixtures
+            ${{ runner.temp }}/atmosphere-motion
+            ${{ runner.temp }}/atmosphere-source-comparisons
+            ${{ runner.temp }}/atmosphere-visual-report.json
           retention-days: 14
       - name: Remove only the disposable simulator
         if: always()

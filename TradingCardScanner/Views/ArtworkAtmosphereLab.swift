@@ -1,4 +1,6 @@
 #if DEBUG || ARTWORK_ATMOSPHERE_LAB
+import Combine
+import CoreImage
 import CryptoKit
 import ImageIO
 import SwiftUI
@@ -7,8 +9,9 @@ import UIKit
 /// Deliberately disconnected from production details and their image loaders.
 /// The same foreground fixture is used for every renderer. No network access.
 struct ArtworkAtmosphereLab: View {
-    enum Renderer: String, CaseIterable, Identifiable {
+    enum Renderer: String, CaseIterable, Identifiable, Sendable {
         case legacy, staticPalette, mesh, metal, imageWarp
+        case imageWarpSilk, imageWarpBloom, imageWarpDepth, metalSilk, metalBloom, metalDepth
         var id: String { rawValue }
         var title: String {
             switch self {
@@ -16,12 +19,86 @@ struct ArtworkAtmosphereLab: View {
             case .staticPalette: "Static"
             case .mesh: "Mesh"
             case .metal: "Metal"
-            case .imageWarp: "Image warp"
+            case .imageWarp: "Image warp (original)"
+            case .imageWarpSilk: "Warp · Silk"
+            case .imageWarpBloom: "Warp · Bloom"
+            case .imageWarpDepth: "Warp · Depth"
+            case .metalSilk: "Metal · Silk"
+            case .metalBloom: "Metal · Bloom"
+            case .metalDepth: "Metal · Depth"
             }
         }
     }
 
-    enum Fixture: String, CaseIterable, Identifiable {
+    // Each preset is a deliberate, reproducible design alternative, not
+    // a random parameter sweep. Original renderers remain untouched.
+    struct Profile: Equatable {
+        let variant: Double
+        let blur: Double
+        let warp: Double
+        let intensity: Double
+        let speed: Double
+    }
+
+    static func profile(for renderer: Renderer) -> Profile? {
+        switch renderer {
+        case .imageWarpSilk: .init(variant: 0, blur: 42, warp: 0.12, intensity: 0.88, speed: 0.65)
+        case .imageWarpBloom: .init(variant: 1, blur: 30, warp: 0.22, intensity: 0.94, speed: 0.85)
+        case .imageWarpDepth: .init(variant: 2, blur: 36, warp: 0.16, intensity: 0.90, speed: 0.75)
+        case .metalSilk: .init(variant: 0, blur: 0, warp: 0.12, intensity: 0.90, speed: 0.65)
+        case .metalBloom: .init(variant: 1, blur: 0, warp: 0.18, intensity: 0.96, speed: 0.85)
+        case .metalDepth: .init(variant: 2, blur: 0, warp: 0.16, intensity: 0.92, speed: 0.75)
+        default: nil
+        }
+    }
+
+    static var initialRenderer: Renderer {
+        Renderer(rawValue: argument("-ui_debug_state") ?? "") ?? .legacy
+    }
+
+    static func isRefinedWarp(_ renderer: Renderer) -> Bool {
+        [.imageWarpSilk, .imageWarpBloom, .imageWarpDepth].contains(renderer)
+    }
+
+    static func isRefinedMetal(_ renderer: Renderer) -> Bool {
+        [.metalSilk, .metalBloom, .metalDepth].contains(renderer)
+    }
+
+    enum CropMode: String, CaseIterable, Identifiable, Sendable {
+        case full, interior, cardAware
+        var id: String { rawValue }
+    }
+    struct PreparationKey: Hashable, Sendable {
+        let fixture: Fixture
+        let crop: CropMode
+        let edge: Int
+        let preblur: Bool
+        let renderer: Renderer
+    }
+    struct PreparedArtwork: Sendable {
+        let image: CGImage?
+        let digest: String?
+        let palette: ArtworkAtmospherePalette
+        let derivative: CGImage?
+        let refinedPalette: ArtworkAtmospherePalette
+        let refinedDerivative: CGImage?
+    }
+    static func defaultEdge(for renderer: Renderer) -> Int {
+        switch renderer {
+        case .imageWarpSilk: 16
+        case .imageWarpBloom: 64
+        default: 32
+        }
+    }
+    static var initialEdge: Int {
+        let value = Int(argument("-ui_atmosphere_edge") ?? "") ?? defaultEdge(for: initialRenderer)
+        return [16, 32, 64].contains(value) ? value : defaultEdge(for: initialRenderer)
+    }
+    static var initialCrop: CropMode {
+        CropMode(rawValue: argument("-ui_atmosphere_crop") ?? "") ?? .cardAware
+    }
+
+    enum Fixture: String, CaseIterable, Identifiable, Sendable {
         case warm, cool, forest, neutral, local
         var id: String { rawValue }
         // Fixed sRGB fixtures, not dynamic system colors that vary by trait.
@@ -69,20 +146,32 @@ struct ArtworkAtmosphereLab: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.scenePhase) private var scenePhase
-    @State private var renderer: Renderer = Renderer(rawValue: ArtworkAtmosphereLab.argument("-ui_debug_state") ?? "") ?? .legacy
+    @Environment(\.displayScale) private var displayScale
+    @State private var cropMode = ArtworkAtmosphereLab.initialCrop
+    @State private var derivativeEdge = ArtworkAtmosphereLab.initialEdge
+    @State private var preblur = ArtworkAtmosphereLab.argument("-ui_atmosphere_preblur") == "1"
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var thermalState = ProcessInfo.processInfo.thermalState
+    @State private var previewFrame = CGRect.zero
+    @State private var cardFrame = CGRect.zero
+    @State private var preparedKey: PreparationKey?
+    @State private var imagePreparationMilliseconds = 0.0
+    @State private var renderer: Renderer = ArtworkAtmosphereLab.initialRenderer
     @State private var fixture: Fixture = ArtworkAtmosphereLab.argument("-ui_atmosphere_artwork_path") == nil ? .warm : .local
     @State private var image: UIImage?
     @State private var palette = ArtworkAtmospherePalette(colors: [])
     @State private var accent: ArtworkAccent?
     @State private var motion = ArtworkAtmosphereLab.argument("-ui_atmosphere_motion") == "1"
-    @State private var intensity = 0.85
-    @State private var speed = 1.0
-    @State private var warp = 0.24
+    @State private var intensity = ArtworkAtmosphereLab.profile(for: ArtworkAtmosphereLab.initialRenderer)?.intensity ?? 0.85
+    @State private var speed = ArtworkAtmosphereLab.profile(for: ArtworkAtmosphereLab.initialRenderer)?.speed ?? 1.0
+    @State private var warp = ArtworkAtmosphereLab.profile(for: ArtworkAtmosphereLab.initialRenderer)?.warp ?? 0.24
     @State private var fixedPhase = ArtworkAtmosphereLab.initialPhase
     @State private var clock = ArtworkAtmosphereClock(phase: ArtworkAtmosphereLab.initialPhase)
     @State private var cadence = ArtworkAtmosphereLab.initialCadence
     @State private var surfaceHeight = ArtworkAtmosphereLab.initialHeight
     @State private var derivative: UIImage?
+    @State private var refinedDerivative: UIImage?
+    @State private var refinedPalette = ArtworkAtmospherePalette(colors: [])
     @State private var noise: UIImage?
     @State private var prepared: Set<Renderer> = []
     @State private var failed: Set<Renderer> = []
@@ -119,25 +208,49 @@ struct ArtworkAtmosphereLab: View {
         return UIImage(cgImage: thumbnail)
     }
 
-    private var rendererReady: Bool {
-        switch renderer {
-        case .metal: prepared.contains(.metal)
-        case .imageWarp: prepared.contains(.imageWarp) && derivative != nil
-        default: true
-        }
+    private var profile: Profile? { Self.profile(for: renderer) }
+    private var activePalette: ArtworkAtmospherePalette { Self.isRefinedMetal(renderer) ? refinedPalette : palette }
+    private var preparationKey: PreparationKey {
+        .init(fixture: fixture, crop: cropMode, edge: derivativeEdge, preblur: preblur, renderer: renderer)
+    }
+    private var needsShader: Bool { renderer == .metal || renderer == .imageWarp || profile != nil }
+    private var needsDerivative: Bool { renderer == .imageWarp || Self.isRefinedWarp(renderer) }
+    private var availableDerivative: Bool { Self.isRefinedWarp(renderer) ? refinedDerivative != nil : derivative != nil }
+    private var readiness: ArtworkAtmosphereReadiness {
+        .resolve(fixtureReady: fixtureReady && preparedKey == preparationKey,
+            hasArtwork: image != nil, needsDerivative: needsDerivative,
+            hasDerivative: availableDerivative, neutral: renderer != .legacy && !needsDerivative && activePalette.isNeutral,
+            needsShader: needsShader, shaderPrepared: prepared.contains(renderer), shaderFailed: failed.contains(renderer))
+    }
+    private var rendererReady: Bool { readiness == .ready }
+    private var powerAllowsMotion: Bool {
+        ArtworkAtmospherePowerPolicy.allowsMotion(lowPower: lowPower, thermal: thermalState)
+    }
+    private var effectiveCadence: Int {
+        ArtworkAtmospherePowerPolicy.cadence(requested: cadence, thermal: thermalState)
+    }
+    private func refreshPower() {
+        lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+        thermalState = ProcessInfo.processInfo.thermalState
+        markerRevision += 1
     }
     private var animated: Bool {
         ArtworkAtmosphereMotionPolicy(visible: visible && previewVisible, requested: motion,
             sceneActive: scenePhase == .active, reduceMotion: reduceMotion,
             reduceTransparency: reduceTransparency, rendererReady: rendererReady &&
-                !palette.isNeutral && (renderer == .mesh || renderer == .metal || renderer == .imageWarp)).animates
+                powerAllowsMotion && (renderer == .mesh || needsShader)).animates
     }
-
     private var status: String {
-        if fixtureReady && image == nil { return "No artwork — neutral fallback" }
-        if failed.contains(renderer) { return "Shader preparation failed — static fallback" }
-        if !rendererReady { return "Preparing renderer — static fallback" }
-        return animated ? "Animating (requested \(cadence) Hz)" : "Static / paused"
+        switch readiness {
+        case .preparing: "Preparing renderer — static fallback"
+        case .noArtwork: "No artwork — neutral fallback"
+        case .derivativeUnavailable: "Artwork derivative unavailable — static fallback"
+        case .neutral: "Neutral artwork — static fallback"
+        case .shaderFailed: "Shader preparation failed — static fallback"
+        case .ready:
+            !powerAllowsMotion ? "Static — power or thermal policy" :
+                (animated ? "Animating (requested \(effectiveCadence) Hz)" : "Static / paused")
+        }
     }
 
     var body: some View {
@@ -155,6 +268,9 @@ struct ArtworkAtmosphereLab: View {
                                 .frame(maxWidth: 174, maxHeight: 244)
                                 .clipShape(RoundedRectangle(cornerRadius: 13))
                                 .shadow(color: .black.opacity(0.55), radius: 16, y: 8)
+                                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                                    cardFrame = frame; markerRevision += 1
+                                }
                         } else {
                             ContentUnavailableView("No artwork", systemImage: "photo")
                                 .frame(height: 244)
@@ -170,6 +286,9 @@ struct ArtworkAtmosphereLab: View {
                 .frame(maxWidth: 520)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 .accessibilityIdentifier("artwork-atmosphere-preview")
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                    previewFrame = frame; markerRevision += 1
+                }
                 .onScrollVisibilityChange(threshold: 0.25) { previewVisible = $0 }
 
                 Picker("Renderer", selection: $renderer) {
@@ -179,17 +298,24 @@ struct ArtworkAtmosphereLab: View {
                     ForEach(Fixture.allCases) { Text($0.rawValue.capitalized).tag($0) }
                 }.pickerStyle(.menu)
                 HStack {
-                    ForEach(Array(palette.colors.enumerated()), id: \.offset) { entry in
+                    ForEach(Array(activePalette.colors.enumerated()), id: \.offset) { entry in
                         RoundedRectangle(cornerRadius: 5).fill(entry.element.color)
                             .frame(width: 30, height: 22).accessibilityHidden(true)
                     }
-                    Text(palette.isNeutral ? "Neutral palette" : palette.weights.map { "\(Int(($0 * 100).rounded()))%" }.joined(separator: " / "))
+                    Text(activePalette.isNeutral ? "Neutral palette" : activePalette.weights.map { "\(Int(($0 * 100).rounded()))%" }.joined(separator: " / "))
                         .font(.caption)
                 }
                 Text(status).font(.caption).accessibilityIdentifier("artwork-atmosphere-status")
                 if let prepareMilliseconds {
                     Text("Shader preparation: \(prepareMilliseconds, specifier: "%.1f") ms").font(.caption)
                 }
+                Picker("Artwork region", selection: $cropMode) {
+                    ForEach(CropMode.allCases) { Text($0.rawValue).tag($0) }
+                }.pickerStyle(.menu)
+                Picker("Derivative pixels", selection: $derivativeEdge) {
+                    ForEach([16, 32, 64], id: \.self) { Text("\($0)").tag($0) }
+                }.pickerStyle(.segmented)
+                Toggle("Preblur derivative (comparison)", isOn: $preblur)
                 Toggle("Animate", isOn: $motion)
                 Picker("Requested cadence", selection: $cadence) {
                     ForEach([15, 30, 60], id: \.self) { Text("\($0) Hz").tag($0) }
@@ -209,13 +335,24 @@ struct ArtworkAtmosphereLab: View {
         }
         .background(.black)
         .preferredColorScheme(.dark)
-        .onAppear { visible = true }
+        .onAppear { visible = true; refreshPower() }
+        .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange).receive(on: RunLoop.main)) { _ in refreshPower() }
+        .onReceive(NotificationCenter.default.publisher(for: ProcessInfo.thermalStateDidChangeNotification).receive(on: RunLoop.main)) { _ in refreshPower() }
+        .onChange(of: scenePhase) { _, _ in refreshPower() }
         .onDisappear { visible = false }
         .onChange(of: animated, initial: true) { _, active in
             let now = ArtworkAtmosphereClock.now
             clock.configure(active: active, speed: speed, at: now)
             fixedPhase = clock.phase
             PerformanceSignpost.emitEvent("Atmosphere.motion", active ? "active" : "paused")
+            markerRevision += 1
+        }
+        .onChange(of: renderer) { _, selected in
+            let p = Self.profile(for: selected)
+            intensity = p?.intensity ?? 0.85
+            warp = p?.warp ?? 0.24
+            speed = p?.speed ?? 1
+            derivativeEdge = Self.defaultEdge(for: selected)
         }
         .onChange(of: speed) { _, value in
             clock.configure(active: animated, speed: value, at: ArtworkAtmosphereClock.now)
@@ -223,28 +360,38 @@ struct ArtworkAtmosphereLab: View {
         .onChange(of: fixedPhase) { _, value in
             if !animated { clock.seek(value, at: ArtworkAtmosphereClock.now) }
         }
-        .task(id: fixture) {
+        .task(id: preparationKey) {
+            let key = preparationKey
             fixtureReady = false
-            let selected = fixture
-            // Bounded fixture decode; this is not the production loader.
-            let loaded = selected.image()
-            let digest: String? = selected == .local ? Self.argument("-ui_atmosphere_artwork_path").flatMap { path in
-                guard let bytes = try? Data(contentsOf: URL(fileURLWithPath: path), options: .mappedIfSafe) else { return nil }
-                return SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
-            } : nil
-            let result = loaded.flatMap(\.cgImage).map { ArtworkAtmosphereExtractor.palette(from: $0) }
-            guard !Task.isCancelled, fixture == selected else { return }
-            image = loaded
-            fixtureSHA256 = digest
-            palette = result ?? .init(colors: [])
-            accent = loaded.flatMap { ArtworkAccentExtractor.make(from: $0) }
-            derivative = loaded.flatMap { Self.smallDerivative($0) }
+            let begin = ArtworkAtmosphereClock.now
+            let localPath = key.fixture == .local ? Self.argument("-ui_atmosphere_artwork_path") : nil
+            let fixtureID = Self.argument("-ui_atmosphere_fixture_id") ?? ""
+            let synthetic = key.fixture == .local ? nil : key.fixture.image()?.cgImage
+            let blur = Self.profile(for: key.renderer)?.blur ?? 30
+            let shouldPreblur = key.preblur && Self.isRefinedWarp(key.renderer)
+            let worker = Task.detached(priority: .userInitiated) {
+                Self.prepareArtwork(localPath: localPath, synthetic: synthetic,
+                    fixtureID: fixtureID, crop: key.crop, edge: key.edge, preblur: shouldPreblur, blur: blur)
+            }
+            let result = await withTaskCancellationHandler {
+                await worker.value
+            } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, preparationKey == key else { return }
+            image = result.image.map { UIImage(cgImage: $0) }
+            fixtureSHA256 = result.digest
+            palette = result.palette
+            accent = image.flatMap { ArtworkAccentExtractor.make(from: $0) }
+            derivative = result.derivative.map { UIImage(cgImage: $0) }
+            refinedPalette = result.refinedPalette
+            refinedDerivative = result.refinedDerivative.map { UIImage(cgImage: $0) }
+            preparedKey = key
+            imagePreparationMilliseconds = (ArtworkAtmosphereClock.now - begin) * 1000
             fixtureReady = true
             markerRevision += 1
         }
         .task(id: renderer) {
             prepareMilliseconds = nil
-            guard renderer == .metal || renderer == .imageWarp else { markerRevision += 1; return }
+            guard renderer == .metal || renderer == .imageWarp || profile != nil else { markerRevision += 1; return }
             let selected = renderer
             guard !prepared.contains(selected) else { markerRevision += 1; return }
             failed.remove(selected)
@@ -262,6 +409,19 @@ struct ArtworkAtmosphereLab: View {
                     noise = texture
                     try await Self.imageShader(size: CGSize(width: 320, height: 390), phase: 0,
                         texture: texture, intensity: 1, warp: 0.24).compile(as: .layerEffect)
+                case .metalSilk, .metalBloom, .metalDepth:
+                    guard let p = Self.profile(for: selected) else { throw CocoaError(.coderInvalidValue) }
+                    try await Self.refinedPaletteShader(size: CGSize(width: 320, height: 390), phase: 0,
+                        palette: refinedPalette, intensity: p.intensity, warp: p.warp,
+                        variant: p.variant).compile(as: .shapeStyle)
+                case .imageWarpSilk, .imageWarpBloom, .imageWarpDepth:
+                    guard let p = Self.profile(for: selected), let texture = noise ?? Self.noiseImage() else {
+                        throw CocoaError(.fileReadCorruptFile)
+                    }
+                    noise = texture
+                    try await Self.refinedImageShader(size: CGSize(width: 320, height: 390), phase: 0,
+                        texture: texture, intensity: p.intensity, warp: p.warp,
+                        variant: p.variant).compile(as: .layerEffect)
                 default: break
                 }
                 guard !Task.isCancelled, renderer == selected else { return }
@@ -279,16 +439,30 @@ struct ArtworkAtmosphereLab: View {
         .task(id: markerRevision) {
             // Readiness means fixture and compilation outcome are known, NOT
             // proof that the GPU actually produced a valid frame.
-            guard fixtureReady, rendererReady || failed.contains(renderer) || image == nil else { return }
+            guard readiness != .preparing, !previewFrame.isEmpty,
+                  image == nil || !cardFrame.isEmpty else { return }
+            // Only transient visibility should delay a motion capture.
+            if motion && profile != nil && readiness == .ready && powerAllowsMotion &&
+                !reduceMotion && !reduceTransparency && !animated { return }
             guard let path = Self.argument("-ui_debug_ready_path") else { return }
             let payload: [String: Any] = [
                 "artworkAtmosphereReady": true, "renderer": renderer.rawValue,
                 "shaderPrepared": rendererReady, "shaderFailed": failed.contains(renderer),
+                "readiness": readiness.rawValue, "cropMode": cropMode.rawValue,
+                "derivativeEdge": derivativeEdge, "preblur": preblur,
+                "fixtureID": Self.argument("-ui_atmosphere_fixture_id") ?? "",
+                "lowPower": lowPower, "thermalState": thermalState.rawValue, "effectiveCadence": effectiveCadence,
+                "displayScale": displayScale,
+                "previewFrame": [previewFrame.minX, previewFrame.minY, previewFrame.width, previewFrame.height],
+                "cardFrame": [cardFrame.minX, cardFrame.minY, cardFrame.width, cardFrame.height],
+                "imagePreparationMilliseconds": imagePreparationMilliseconds,
                 "fixture": fixture.rawValue, "fixtureSHA256": fixtureSHA256 ?? "",
                 "fixtureLabel": Self.argument("-ui_atmosphere_fixture_label") ?? "",
-                "colors": palette.colors.count,
-                "motionRequested": motion, "cadence": cadence,
-                "hasArtwork": image != nil, "fixedPhase": fixedPhase, "height": surfaceHeight,
+                "colors": activePalette.colors.count, "paletteWeights": activePalette.weights,
+                "motionRequested": motion, "motionActive": animated, "cadence": cadence,
+                "variant": profile?.variant ?? -1, "blur": profile?.blur ?? 18,
+                "intensity": intensity, "warp": warp, "speed": speed,
+                "hasArtwork": image != nil, "fixedPhase": clock.phase, "requestedPhase": Self.initialPhase, "height": surfaceHeight,
                 "preparationMilliseconds": prepareMilliseconds ?? 0
             ]
             if let data = try? JSONSerialization.data(withJSONObject: payload, options: .sortedKeys) {
@@ -305,12 +479,12 @@ struct ArtworkAtmosphereLab: View {
     }
 
     @ViewBuilder private var backdrop: some View {
-        if reduceTransparency || palette.isNeutral && renderer != .legacy {
+        if reduceTransparency {
             Color.black
-        } else if renderer == .legacy {
+        } else if readiness != .ready || renderer == .legacy {
             AppCardDetailBackdrop(accent: accent)
         } else if animated {
-            TimelineView(.animation(minimumInterval: 1 / Double([15, 30, 60].contains(cadence) ? cadence : 30))) { _ in
+            TimelineView(.animation(minimumInterval: 1 / Double(effectiveCadence))) { _ in
                 surface(phase: clock.phase(at: ArtworkAtmosphereClock.now))
             }
         } else {
@@ -319,7 +493,24 @@ struct ArtworkAtmosphereLab: View {
     }
 
     @ViewBuilder private func surface(phase: Double) -> some View {
-        if renderer == .metal && prepared.contains(.metal) {
+        if Self.isRefinedMetal(renderer), let profile, prepared.contains(renderer) {
+            GeometryReader { proxy in
+                Rectangle().fill(Self.refinedPaletteShader(size: proxy.size, phase: phase,
+                    palette: refinedPalette, intensity: intensity, warp: warp, variant: profile.variant))
+            }
+        } else if Self.isRefinedWarp(renderer), let profile, prepared.contains(renderer),
+                  let refinedDerivative, let noise {
+            GeometryReader { proxy in
+                Image(uiImage: refinedDerivative)
+                    .resizable().interpolation(.high)
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .blur(radius: preblur ? 0 : profile.blur, opaque: true)
+                    .layerEffect(Self.refinedImageShader(size: proxy.size, phase: phase, texture: noise,
+                        intensity: intensity, warp: warp, variant: profile.variant),
+                        maxSampleOffset: Self.refinedSampleOffset(size: proxy.size, warp: warp, variant: profile.variant))
+                    .clipped()
+            }
+        } else if renderer == .metal && prepared.contains(.metal) {
             GeometryReader { proxy in
                 Rectangle().fill(Self.paletteShader(size: proxy.size, phase: phase,
                     palette: palette, intensity: intensity, warp: warp))
@@ -372,23 +563,122 @@ struct ArtworkAtmosphereLab: View {
             .float(phase), .float(intensity), .float(warp))
     }
 
-    /// 24px longest edge, deliberately low-pass source with no full-size
-    /// additional retained texture. The source layer is still rasterized by
-    /// SwiftUI at display resolution: measure that cost independently.
-    static func smallDerivative(_ image: UIImage) -> UIImage? {
-        guard let source = image.cgImage, source.width > 0, source.height > 0,
+    static func refinedPaletteShader(size: CGSize, phase: Double, palette: ArtworkAtmospherePalette,
+                                     intensity: Double, warp: Double, variant: Double) -> Shader {
+        let c = palette.renderColors, w = palette.renderWeights
+        var shader = ShaderLibrary.scanStashRefinedMetal(.float2(size), .float(phase),
+            .color(c[0]), .color(c[1]), .color(c[2]), .float(w[0]), .float(w[1]), .float(w[2]),
+            .float(intensity), .float(warp), .float(variant))
+        shader.dithersColor = true
+        return shader
+    }
+
+    static func refinedImageShader(size: CGSize, phase: Double, texture: UIImage,
+                                   intensity: Double, warp: Double, variant: Double) -> Shader {
+        var shader = ShaderLibrary.scanStashRefinedWarp(.float2(size), .image(Image(uiImage: texture)),
+            .float(phase), .float(intensity), .float(warp), .float(variant))
+        shader.dithersColor = true
+        return shader
+    }
+
+    // Bloom blends full-region sampling with local displacement. The
+    // bound is b*size + (1-b)*warp*size/2, plus one point for clamping.
+    static func refinedSampleOffset(size: CGSize, warp: Double, variant: Double) -> CGSize {
+        let local = min(0.5, max(0, warp)) / 2
+        let blend = variant == 1 ? 0.62 : 0
+        let fraction = blend + (1 - blend) * local
+        return CGSize(width: size.width * fraction + 1, height: size.height * fraction + 1)
+    }
+
+    // Fixture-specific candidates, not a universal game layout parser.
+    nonisolated static func normalizedRegion(crop: CropMode, fixtureID: String) -> CGRect {
+        let interior = CGRect(x: 0.08, y: 0.08, width: 0.84, height: 0.66)
+        switch crop {
+        case .full: return CGRect(x: 0, y: 0, width: 1, height: 1)
+        case .interior: return interior
+        case .cardAware:
+            switch fixtureID {
+            case "pokemon-pikachu", "lorcana-elsa": return CGRect(x: 0.06, y: 0.07, width: 0.88, height: 0.72)
+            case "magic-starting-town": return CGRect(x: 0.074, y: 0.111, width: 0.85, height: 0.447)
+            case "onepiece-zoro": return CGRect(x: 0.08, y: 0.10, width: 0.84, height: 0.56)
+            case "yugioh-dark-magician": return CGRect(x: 0.12, y: 0.19, width: 0.76, height: 0.46)
+            default: return interior
+            }
+        }
+    }
+    static func artworkRegion(_ image: UIImage) -> UIImage? {
+        image.cgImage.flatMap { cropImage($0, crop: .interior, fixtureID: "") }.map { UIImage(cgImage: $0) }
+    }
+    nonisolated static func cropImage(_ source: CGImage, crop: CropMode, fixtureID: String) -> CGImage? {
+        let region = normalizedRegion(crop: crop, fixtureID: fixtureID)
+        let w = CGFloat(source.width), h = CGFloat(source.height)
+        let bounds = CGRect(x: 0, y: 0, width: w, height: h)
+        let rect = CGRect(x: region.minX * w, y: region.minY * h,
+                          width: region.width * w, height: region.height * h).integral.intersection(bounds)
+        guard !rect.isEmpty else { return nil }
+        return source.cropping(to: rect)
+    }
+    static func smallDerivative(_ image: UIImage, longestEdge: Int = 24) -> UIImage? {
+        image.cgImage.flatMap { derivativeImage($0, longestEdge: longestEdge) }.map { UIImage(cgImage: $0) }
+    }
+    nonisolated static func derivativeImage(_ source: CGImage, longestEdge: Int) -> CGImage? {
+        guard source.width > 0, source.height > 0,
               let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
-        let scale = 24.0 / Double(max(source.width, source.height))
+        let scale = Double(max(1, min(64, longestEdge))) / Double(max(source.width, source.height))
         let w = max(1, Int((Double(source.width) * scale).rounded()))
         let h = max(1, Int((Double(source.height) * scale).rounded()))
         guard let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8,
             bytesPerRow: w * 4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         let rect = CGRect(x: 0, y: 0, width: w, height: h)
-        context.setFillColor(UIColor.black.cgColor)
+        context.setFillColor(red: 0, green: 0, blue: 0, alpha: 1)
         context.fill(rect)
         context.interpolationQuality = .high
         context.draw(source, in: rect)
-        return context.makeImage().map { UIImage(cgImage: $0) }
+        return context.makeImage()
+    }
+    nonisolated static func preblurImage(_ source: CGImage, radius: Double) -> CGImage? {
+        let input = CIImage(cgImage: source)
+        // Approximation for the 390pt preview; not pixel-equivalent runtime blur.
+        let sigma = max(0.1, radius * Double(max(source.width, source.height)) / 390)
+        let filtered = input.clampedToExtent().applyingFilter("CIGaussianBlur",
+            parameters: [kCIInputRadiusKey: sigma]).cropped(to: input.extent)
+        let context = CIContext(options: [.useSoftwareRenderer: true, .cacheIntermediates: false])
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        return context.createCGImage(filtered, from: input.extent, format: .RGBA8, colorSpace: space)
+    }
+    nonisolated static func prepareArtwork(localPath: String?, synthetic: CGImage?,
+        fixtureID: String, crop: CropMode, edge: Int, preblur: Bool, blur: Double) -> PreparedArtwork {
+        var source = synthetic
+        var digest: String?
+        if let localPath {
+            let url = URL(fileURLWithPath: localPath)
+            // Decode the exact bytes whose digest is published; cap input.
+            if let values = try? url.resourceValues(forKeys: [.fileSizeKey]),
+               let size = values.fileSize, size > 0, size <= 8 * 1024 * 1024,
+               let data = try? Data(contentsOf: url), data.count == size, !Task.isCancelled,
+               let imageSource = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) {
+                digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+                source = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, [
+                    kCGImageSourceCreateThumbnailFromImageAlways: true,
+                    kCGImageSourceCreateThumbnailWithTransform: true,
+                    kCGImageSourceThumbnailMaxPixelSize: 768,
+                    kCGImageSourceShouldCacheImmediately: true
+                ] as CFDictionary)
+            }
+        }
+        let empty = ArtworkAtmospherePalette(colors: [])
+        guard let source, !Task.isCancelled else {
+            return .init(image: nil, digest: digest, palette: empty, derivative: nil,
+                         refinedPalette: empty, refinedDerivative: nil)
+        }
+        let palette = ArtworkAtmosphereExtractor.palette(from: source)
+        let derivative = derivativeImage(source, longestEdge: 24)
+        let region = cropImage(source, crop: crop, fixtureID: fixtureID)
+        let refinedPalette = region.map { ArtworkAtmosphereExtractor.palette(from: $0, refined: true) } ?? empty
+        let tiny = region.flatMap { derivativeImage($0, longestEdge: edge) }
+        let refinedDerivative = preblur ? tiny.flatMap { preblurImage($0, radius: blur) } : tiny
+        return .init(image: source, digest: digest, palette: palette, derivative: derivative,
+                     refinedPalette: refinedPalette, refinedDerivative: refinedDerivative)
     }
 
     /// Repeating, deterministic two-channel smooth noise, 128² RGBA8.

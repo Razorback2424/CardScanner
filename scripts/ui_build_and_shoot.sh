@@ -100,6 +100,7 @@ elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
   MARKER_PATTERN='artworkAtmosphereReady'
   MARKER_ARTIFACT='artwork-atmosphere-ready.json'
   if [[ -n "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" ]]; then
+    mkdir -p "$CONTAINER_PATH/Documents"
     fixture="$CONTAINER_PATH/Documents/atmosphere-fixture.${UI_ATMOSPHERE_ARTWORK_SOURCE##*.}"
     cp "$UI_ATMOSPHERE_ARTWORK_SOURCE" "$fixture"
     LAUNCH_ARGS+=("-ui_atmosphere_artwork_path" "$fixture")
@@ -107,6 +108,9 @@ elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
       LAUNCH_ARGS+=("-ui_atmosphere_fixture_label" "$UI_ATMOSPHERE_FIXTURE_LABEL")
     fi
   fi
+  LAUNCH_ARGS+=("-ui_atmosphere_fixture_id" "${UI_ATMOSPHERE_FIXTURE_ID:-}"
+                "-ui_atmosphere_crop" "${UI_ATMOSPHERE_CROP:-cardAware}"
+                "-ui_atmosphere_edge" "${UI_ATMOSPHERE_EDGE:-0}" "-ui_atmosphere_preblur" "${UI_ATMOSPHERE_PREBLUR:-0}")
   LAUNCH_ARGS+=("-ui_atmosphere_phase" "${UI_ATMOSPHERE_PHASE:-0}" "-ui_atmosphere_hz" "${UI_ATMOSPHERE_HZ:-30}"
                 "-ui_atmosphere_height" "${UI_ATMOSPHERE_HEIGHT:-390}" "-ui_atmosphere_motion" "${UI_ATMOSPHERE_MOTION:-0}")
 elif [[ "$ROUTE" == "PricingSettingsReview" || "$ROUTE" == "StorageSettingsReview" ]]; then
@@ -176,14 +180,17 @@ if record.get("inputSHA256") != sys.argv[2]:
 PY
   fi
   if [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
-    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" <<'PY'
+    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" "${UI_ATMOSPHERE_MOTION:-0}" <<'PY'
 import hashlib, json, sys
 record = json.load(open(sys.argv[1]))
 if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") != sys.argv[2]
-        or record.get("shaderPrepared") is not True or record.get("shaderFailed") is not False):
+        or record.get("shaderPrepared") is not True or record.get("shaderFailed") is not False
+        or record.get("readiness", "ready") != "ready"):
     raise SystemExit(f"Requested atmosphere renderer did not prepare: {record}")
 if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "local"):
     raise SystemExit(f"Requested artwork was not loaded: {record}")
+if sys.argv[4] == "1" and record.get("motionActive") is not True:
+    raise SystemExit(f"Requested motion is not active: {record}")
 if sys.argv[3]:
     with open(sys.argv[3], "rb") as fixture:
         expected = hashlib.sha256(fixture.read()).hexdigest()
