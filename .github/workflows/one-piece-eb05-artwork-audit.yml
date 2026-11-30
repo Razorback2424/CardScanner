@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - "scripts/audit_one_piece_live_artwork.py"
+      - "scripts/audit_one_piece_coverage.py"
       - "scripts/tests/test_one_piece_live_artwork.py"
+      - "scripts/tests/test_one_piece_coverage.py"
       - ".github/workflows/one-piece-eb05-artwork-audit.yml"
   workflow_dispatch:
 
@@ -26,8 +28,10 @@ jobs:
           python-version: "3.12"
       - name: Install bounded audit dependency
         run: python3 -m pip install Pillow==11.3.0
-      - name: Test artwork candidate comparison
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_live_artwork.py -v
+      - name: Test artwork candidate comparison and card-list parsing
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_coverage.py -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_live_artwork.py -v
       - name: Compare retained EB05 discovery aliases with live official and marketplace images
         run: |
           mkdir -p "$RUNNER_TEMP/one-piece-evidence"

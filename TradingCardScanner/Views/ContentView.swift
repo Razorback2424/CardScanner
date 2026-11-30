@@ -143,6 +143,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Portfolio", systemImage: "chart.line.uptrend.xyaxis")
                 }
+                .environment(\.cardFinishScreenActive, selectedTab == .portfolio)
                 .tag(Tab.portfolio)
 
             NavigationStack {
@@ -151,6 +152,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Browse", systemImage: "square.grid.2x2")
                 }
+                .environment(\.cardFinishScreenActive, selectedTab == .browse)
                 .tag(Tab.browse)
 
             ScannerView(browseCatalog: browseCatalog)
@@ -176,6 +178,7 @@ struct ContentView: View {
         .environmentObject(setCompletionStore)
         .environmentObject(revisionStore)
         .environment(\.cardFinishPerformancePolicy, cardFinishPerformancePolicy)
+        .environment(\.cardFinishRendererSelection, cardFinishRendererSelection)
         .background(AppOpeningReadinessReporter(
             portfolio: portfolio,
             skipsPortfolio: selectedTab != .portfolio,
@@ -472,6 +475,18 @@ struct ContentView: View {
 #else
         return .live
 #endif
+    }
+
+    private var cardFinishRendererSelection: CardFinishRendererSelection {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-card-finish-renderer"),
+           arguments.indices.contains(index + 1),
+           let selection = CardFinishRendererSelection(rawValue: arguments[index + 1]) {
+            return selection
+        }
+#endif
+        return .automatic
     }
 
     @MainActor

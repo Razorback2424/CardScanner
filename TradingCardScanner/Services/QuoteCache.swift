@@ -256,15 +256,15 @@ actor ReferenceQuoteStore: BackgroundModelActor {
     /// Persists exact checks that found no USD quote, so a relaunched Browse
     /// does not promote the disproved amount. Only the quote's own source can
     /// disprove it; a failed or incomplete check is never passed here.
-    func recordConfirmedMisses(_ misses: [CatalogQuoteKey: ConfirmedQuoteMiss]) {
-        guard !misses.isEmpty, isCurrent(), !Task.isCancelled else { return }
-        try? CollectionWriteSerializer.perform(container: modelContainer, timeout: .immediate) { context in
-            let cache = QuoteCache(context: context)
+    func recordConfirmedMisses(_ misses: [CatalogQuoteKey: ConfirmedQuoteMiss]) async {
+        guard !misses.isEmpty else { return }
+        // A transient ownership write must not silently discard a confirmed
+        // withdrawal on the first busy-lock result. Use the same bounded,
+        // generation-checked retry policy as other reference price checks.
+        await writePriceCheck { cache in
             for (key, miss) in misses {
                 cache.recordConfirmedMiss(miss, key: key)
             }
-            guard isCurrent(), !Task.isCancelled else { throw CancellationError() }
-            cache.save()
         }
     }
 
