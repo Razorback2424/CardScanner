@@ -276,11 +276,28 @@ Local-agent reported simulator evidence (not independently reproduced):
 
 Retained heap fell 62.8 MB (14.4%); heap attribution reports one One Piece generation instead of two. Seven new tests passed ten repetitions; broad regression set: 322 executed, zero failures, two live network checks skipped. ReleaseLocal build succeeded. Cold-launch comparison is inconclusive because host load varied (approximately 3–9). Run h-h1 failed in the harness at the BackButton tap; the application remained alive with the same PID, a subsequent vmmap was captured, and no crash report was found. Cause of the harness race is not established. The agent preserved that run in `profile/h-h1-failed-harness`; detailed measurements are local in `GH-batch-tables.md`. No new storage measurement supplied for H. Do not combine these results with the earlier low/high-mode batches as a single comparable dataset.
 
-**H′ is not yet published or verified.** Source review of original H and local targeted tests exposed a real publication gap: a failed acceptance save can drop a stream event, then a later successful acceptance through currentSnapshot does not update the static adapters. The local H′ candidate moves the generation switch into the accepted transaction, introduces binding tokens and permits a new storage session to adopt its own accepted lower revision. It builds, but three new tests fail; the existing seven H tests reportedly pass on H′. The two failed-acceptance tests may never invoke the fault hook (price withdrawal calls it only when there are actual changes to save); the lower-revision session fixture may lack normal collection authority initialization. Neither explanation is verified until the fixtures are corrected and tests pass.
+**H′ (`20528a271efbde49c942b6f3e2d6203cf15f1b17`, pushed to #106 on top of original H).** `CollectionAuthorizedActivationSource.accept` is the single generation switch point. After price withdrawal and collection-authority installation commit, still inside the `CollectionWriteSerializer` ownership lock, it records the accepted snapshot and notifies the One Piece static generation and every activation-stream subscriber (scanner, Browse). An acceptance by any path, including a same-revision retry, therefore reaches all consumers. A storage-session binding token rejects late acceptances from superseded sessions, and a newly bound session adopts its own accepted generation even when that revision is lower. Collection writers cannot observe a partial switch. Lock-free static readers may briefly see the new authority before the static adapters move; their generation-stamped identifiers fail closed with `staleCatalog`.
 
-**Blocking next work:** seed a managed-provider record that revision 1 accepts and revision 2 must withdraw; explicitly prove the pre-save failure hook fires, failed acceptance does not publish, pricing makes no provider calls, and retry of the same durable revision without a new event switches all consumers. Bind the lower-revision session through normal runtime binding, verify its initial authority, test delayed obsolete-session events and rapid rebinding. Review lock order, non-reentrant acceptance callbacks, stale storage-session checks and retained references. Run targeted repetitions and One Piece, signed-store, release-channel, Yu-Gi-Oh parity and broad regression suites. Push H′ to the existing #106 branch, benchmark final G/H′ under comparable conditions and record actual SHA and storage/launch evidence separately. Only after verification proceed to candidate I (decoder-scoped One Piece URL deduplication; preserve canonical signed encoding and URL semantics).
+The failed-acceptance fixtures now seed a managed One Piece price outside every fixture authority, so withdrawal really saves. The tests assert the injected fault executed, the price is unchanged after the failure and withdrawn after the retry. The lower-revision session is configured through `configureCollectionAuthority`. Simulator results (iOS 27.0, ProfileLocal):
 
-**Acceptance:** original H is not merge-ready and H′ has no measured results. The populated <400 MB lifetime peak gate remains open, including physical-device confirmation, first offline launch, cold-launch regression acceptance and peak update storage. No production cutover or merging on the strength of this evidence.
+- New and changed tests: 11/11 pass.
+- Broad set: 326 executed, 0 failures, 2 live checks skipped.
+- Repetitions: 109/110 in the first 10-iteration run, then 260/260 in follow-up runs. The one failure, `testInFlightIdentifier…ConcurrentReaders`, did not observe revision 2 acceptance within 3 s. The cause is not established; the test now records the coordinator, accepted and static revisions on failure, and it remains an open intermittent.
+
+Matched G/H′ benchmark (alternating runs g-p1..3 and hp-p1..3, all harness runs passed, same footprint mode; host 1-minute load 2.4–16.5 is logged per run):
+
+| Final Portfolio metric | G (`304daad4`) | H′ (`20528a27`) | Δ |
+| --- | ---: | ---: | ---: |
+| Retained heap | 435.8 MB | 373.0–373.1 MB | −62.8 MB |
+| Current physical footprint | 468.9–469.9 MB | 408.5–409.1 MB | about −61 MB |
+| Lifetime peak physical footprint | 486.9–487.5 MB | 425.4–426.4 MB | about −61 MB |
+| One Piece observation arrays / printing dictionaries | 2 / 2 | 1 / 1 | bundled generation released |
+| Median cold launch to Portfolio (9 launches) | 6.78 s | 6.83 s | +0.05 s, within noise |
+| App Support after workload | 56.5 MB | 56.5 MB | unchanged |
+
+Original H's failed run h-h1 is preserved separately (`profile/h-h1-failed-harness`). A `BackButton` matched about 3.8 s after the first pop and vanished before the tap. The app process stayed live (same pid, end-of-run vmmap captured) and there was no crash report. The cause is not established, and it did not recur in six H′ runs.
+
+**Acceptance:** H′ is the candidate for review; nothing is merged. The <400 MB populated lifetime-peak gate remains unmet (about 426 MB on the simulator), and physical-device confirmation, first offline launch and peak update storage are still open. Candidate I (decoder-scoped One Piece URL deduplication) starts only after the H′ acceptance mechanism is reviewed.
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 

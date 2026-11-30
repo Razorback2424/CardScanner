@@ -1,3 +1,11 @@
+# 2026-11-29 — Stage 3.6 One Piece active generation H′
+
+H′ `20528a27` is pushed to [draft #106](https://github.com/Razorback2424/CardScanner/pull/106). It moves the One Piece static generation switch into collection acceptance itself: price withdrawal and collection authority install first, then, under the same ownership lock, the static adapters and every activation stream subscriber are notified. Superseded storage sessions can no longer publish a generation.
+
+- Tests: the corrected failed-acceptance fixtures prove the save fault ran. Broad set 326 executed, 0 failures, 2 skipped. Repetitions: 369 of 370 passed. The single concurrent-readers failure did not reproduce and remains an open intermittent.
+- Matched simulator benchmark against G: at final Portfolio, retained heap is 373.0 MB against 435.8 MB, and lifetime peak about 426 MB against about 487 MB. One One Piece generation is resident instead of two. Cold launch (6.83 s against 6.78 s) and storage are unchanged.
+- Still open: the populated lifetime peak is above the 400 MB gate, and nothing is physical-device validated. Nothing is merged.
+
 # 2026-11-29 — Stage 3.6 One Piece active generation candidate H
 
 Original H [draft #106](https://github.com/Razorback2424/CardScanner/pull/106) at `ab2c9f8f` reportedly reduces final Portfolio retained heap from G's 435.8 MB to 373.0 MB and lifetime peak to approximately 427–429 MB. Seven new tests passed ten repetitions; broad original H set 322 executed, zero failures, two live checks skipped. Cold launch inconclusive; one preserved harness failure did not crash the app. H′ corrects acceptance publication and storage-session binding locally but is uncommitted and has three failing new tests. The [delivery plan](docs/plans/offline-catalog-delivery-plan.md#november-29-one-piece-active-generation-candidate-h-and-h-follow-up) records evidence and remaining gates. No raw traces or H′ code inspected via GitHub; no physical-device data. The <400 MB gate remains unmet.
