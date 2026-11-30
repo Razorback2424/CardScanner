@@ -289,6 +289,27 @@ final class CardFinishRenderPlanTests: XCTestCase {
     }
 
     @MainActor
+    func testIndependentShaderGatesPreserveEitherSuccessfulModel() async {
+        struct ExpectedFailure: Error {}
+        for failingModel in CardFoilShaderModel.allCases {
+            let slice2 = CardFoilCompilationGate {
+                if failingModel == .slice2 { throw ExpectedFailure() }
+            }
+            let candidate = CardFoilCompilationGate {
+                if failingModel == .material { throw ExpectedFailure() }
+            }
+            await slice2.prepare()
+            await candidate.prepare()
+            XCTAssertTrue(slice2.status.isTerminal)
+            XCTAssertTrue(candidate.status.isTerminal)
+            for model in CardFoilShaderModel.allCases {
+                XCTAssertEqual(model.isReady(slice2: slice2.status, material: candidate.status),
+                               model != failingModel)
+            }
+        }
+    }
+
+    @MainActor
     func testActualShapeStyleCompilerOnDevice() async throws {
 #if targetEnvironment(simulator)
         throw XCTSkip("Native Metal shape-style compilation is verified on a physical device; simulator lab captures remain supported.")
