@@ -38,6 +38,38 @@ final class QuoteCacheTests: XCTestCase {
         XCTAssertEqual(row?.lastFailureAt, date)
     }
 
+    func testConfirmedMissSurvivesTransientSerializerContention() async throws {
+        let context = try makeContext()
+        let container = context.container
+        let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
+        let key = CatalogQuoteKey.make(game: .pokemon, providerID: "fixture",
+            printRun: nil, variantID: "holo", treatmentIDs: [])
+        let now = Date.now
+        let original = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(-60))
+        await store.store([key: original], successfulCheckAt: original.fetchedAt)
+        let seeded = await store.quotes(forKeys: [key.rawValue], now: now)
+        XCTAssertEqual(seeded[key.rawValue]?.unitMarketPriceUSD, 42)
+
+        let token = try CollectionWriteSerializer.beginExclusive(timeout: .mainThread)
+        var completed = false
+        let pending = Task {
+            await store.recordConfirmedMisses([key: .init(source: .tcgCSV, checkedAt: now)])
+            completed = true
+        }
+        // Allow the initial immediate write to encounter the deliberately
+        // held serializer, then release it within the bounded retry budget.
+        try? await Task.sleep(for: .milliseconds(160))
+        XCTAssertFalse(completed, "A transient busy result must not drop confirmed absence")
+        CollectionWriteSerializer.endExclusive(token)
+        await pending.value
+
+        let current = await store.quotes(forKeys: [key.rawValue], now: now, excludingConfirmedMisses: true)
+        let lastKnown = await store.quotes(forKeys: [key.rawValue], now: now)
+        XCTAssertNil(current[key.rawValue])
+        XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42)
+    }
+
     func testPriceCheckDropsBusyWriteAndNextQuoteCanPersist() async throws {
         let context = try makeContext()
         let container = context.container
