@@ -90,27 +90,7 @@ jobs:
           # multi-display runtimes must not leave display selection implicit.
           export UI_SCREENSHOT_DISPLAY=1
           export UI_ATMOSPHERE_PHASE=0 UI_ATMOSPHERE_MOTION=0
-          while IFS=
-      - name: Retain test and render evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artwork-atmosphere-evidence
-          path: |
-            ${{ runner.temp }}/atmosphere-tests.log
-            ${{ runner.temp }}/atmosphere-tests.xcresult
-            ${{ runner.temp }}/atmosphere-profile.log
-            ${{ runner.temp }}/atmosphere-captures
-            ${{ runner.temp }}/atmosphere-fixtures
-          retention-days: 14
-      - name: Remove only the disposable simulator
-        if: always()
-        run: |
-          if [[ -n "${UI_DEVICE_ID:-}" ]]; then
-            xcrun simctl shutdown "$UI_DEVICE_ID" || true
-            xcrun simctl delete "$UI_DEVICE_ID"
-          fi
-\t' read -r slug filename label; do
+          while IFS="$(printf '\t')" read -r slug filename label; do
             export UI_ATMOSPHERE_ARTWORK_SOURCE="$RUNNER_TEMP/atmosphere-fixtures/$filename"
             export UI_ATMOSPHERE_FIXTURE_LABEL="$label"
             for renderer in legacy staticPalette mesh metal imageWarp; do
@@ -145,6 +125,7 @@ jobs:
             ${{ runner.temp }}/atmosphere-tests.xcresult
             ${{ runner.temp }}/atmosphere-profile.log
             ${{ runner.temp }}/atmosphere-captures
+            ${{ runner.temp }}/atmosphere-fixtures
           retention-days: 14
       - name: Remove only the disposable simulator
         if: always()
