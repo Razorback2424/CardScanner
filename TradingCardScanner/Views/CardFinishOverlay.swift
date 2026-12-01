@@ -17,12 +17,6 @@ final class CardFinishPerformanceDiagnostics {
     private(set) var collectionDeliveryCount = 0
     private(set) var detailDeliveryCount = 0
     private(set) var overlayBodyEvaluationCount = 0
-    private(set) var liveWrapperEvaluationCount = 0
-    private(set) var surfaceBodyEvaluationCount = 0
-    private(set) var registrationCount = 0
-    private(set) var unregistrationCount = 0
-    private(set) var samplingStartCount = 0
-    private(set) var samplingStopCount = 0
 
     private final class WeakRendererOwner {
         weak var value: AnyObject?
@@ -49,12 +43,6 @@ final class CardFinishPerformanceDiagnostics {
         collectionDeliveryCount = 0
         detailDeliveryCount = 0
         overlayBodyEvaluationCount = 0
-        liveWrapperEvaluationCount = 0
-        surfaceBodyEvaluationCount = 0
-        registrationCount = 0
-        unregistrationCount = 0
-        samplingStartCount = 0
-        samplingStopCount = 0
 #endif
     }
 
@@ -94,47 +82,9 @@ final class CardFinishPerformanceDiagnostics {
 #endif
     }
 
-    /// Policy wrapper evaluations; the pre-refactor body combined policy and
-    /// surface work, so historical body totals are not directly comparable.
     func overlayBodyEvaluated() {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
         overlayBodyEvaluationCount += 1
-#endif
-    }
-
-    func liveWrapperEvaluated() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        liveWrapperEvaluationCount += 1
-#endif
-    }
-
-    func surfaceBodyEvaluated() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        surfaceBodyEvaluationCount += 1
-#endif
-    }
-
-    func registered() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        registrationCount += 1
-#endif
-    }
-
-    func unregistered() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        unregistrationCount += 1
-#endif
-    }
-
-    func samplingStarted() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        samplingStartCount += 1
-#endif
-    }
-
-    func samplingStopped() {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        samplingStopCount += 1
 #endif
     }
 }
@@ -149,41 +99,6 @@ enum CardFinishPerformancePolicy: Equatable, Sendable {
     case disabled
 }
 
-/// Presentation-only material identity. These are conservative approximations,
-/// not persisted printing/finish identifiers or evidence of a specific pattern.
-enum CardFinishMaterial: Equatable, Sendable {
-    case standardFoil
-    case genericHolo
-    case reverseHolo
-    case neon
-}
-
-enum CardFinishCoverage: Equatable, Sendable {
-    case none
-    case fullSurfaceApproximation
-    case borderOnlyApproximation
-}
-
-/// The experimental shader request intentionally falls back to legacy until a
-/// shader renderer exists. A backend request never grants finish eligibility.
-enum CardFinishRendererSelection: String, Equatable, Sendable {
-    case automatic
-    case legacy
-    case shader
-
-    enum Backend: Equatable, Sendable {
-        case legacy
-    }
-
-    func backend(for plan: CardFinishRenderPlan) -> Backend? {
-        guard plan.mode != .disabled else { return nil }
-        switch self {
-        case .automatic, .legacy, .shader:
-            return .legacy
-        }
-    }
-}
-
 struct CardFinishRenderPlan: Equatable, Sendable {
     enum Mode: Equatable, Sendable {
         case disabled
@@ -194,12 +109,6 @@ struct CardFinishRenderPlan: Equatable, Sendable {
     let family: SheenFamily?
     let isReverse: Bool
     let mode: Mode
-    let material: CardFinishMaterial?
-
-    var coverage: CardFinishCoverage {
-        guard mode != .disabled else { return .none }
-        return isReverse ? .borderOnlyApproximation : .fullSurfaceApproximation
-    }
 
     static func make(
         variant: PhysicalVariant?,
@@ -208,8 +117,7 @@ struct CardFinishRenderPlan: Equatable, Sendable {
         motionUsage: CardFinishMotionUsage,
         reduceMotion: Bool,
         reduceTransparency: Bool,
-        policy: CardFinishPerformancePolicy,
-        allowsLiveMotion: Bool = true
+        policy: CardFinishPerformancePolicy
     ) -> CardFinishRenderPlan {
         guard let variant,
               let resolution,
@@ -218,36 +126,21 @@ struct CardFinishRenderPlan: Equatable, Sendable {
               isSupportedSurface(variant),
               !reduceTransparency,
               policy != .disabled else {
-            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
+            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled)
         }
 
         let family = treatments.first?.sheenFamily ?? .dispersed
-        let isStatic = !allowsLiveMotion || reduceMotion
+        let isStatic = reduceMotion
             || policy == .staticAll
             || (policy == .staticCollection && motionUsage == .passive)
         let mode: Mode = isStatic
             ? .staticSurface
             : .live
 
-        // Preserve the existing first-treatment family behavior for visual
-        // parity. More specific, order-independent treatment mapping is a
-        // separate evidence/calibration change, not part of this refactor.
-        let isReverse = variant.id == PhysicalVariant.reverse.id
-        let material: CardFinishMaterial
-        if family == .neon {
-            material = .neon
-        } else if isReverse {
-            material = .reverseHolo
-        } else if variant.id == PhysicalVariant.holo.id {
-            material = .genericHolo
-        } else {
-            material = .standardFoil
-        }
         return CardFinishRenderPlan(
             family: family,
-            isReverse: isReverse,
-            mode: mode,
-            material: material
+            isReverse: variant.id == PhysicalVariant.reverse.id,
+            mode: mode
         )
     }
 
@@ -378,7 +271,6 @@ final class CardFinishMotionSource: ObservableObject {
     private var passiveRegistrationCount = 0
     private var detailRegistrationCount = 0
     private var currentFrequency: Double?
-    private var samplingGeneration: UInt64 = 0
     private var reference: (roll: Double, pitch: Double)?
     private var currentTilt: CGSize = .zero
     private var reduceMotionObserver: NSObjectProtocol?
@@ -432,7 +324,6 @@ final class CardFinishMotionSource: ObservableObject {
         let token = UUID()
         registrations[token] = Registration(usage: usage, owner: owner)
         incrementRegistrationCount(for: usage)
-        CardFinishPerformanceDiagnostics.shared.registered()
         PerformanceSignpost.emitEvent(
             "cardFinishMotion",
             "event=register usage=\(usage == .detail ? "detail" : "collection") active=\(registrations.count)"
@@ -444,7 +335,6 @@ final class CardFinishMotionSource: ObservableObject {
     func unregister(_ token: UUID) {
         guard let registration = registrations.removeValue(forKey: token) else { return }
         decrementRegistrationCount(for: registration.usage)
-        CardFinishPerformanceDiagnostics.shared.unregistered()
         if registrationCount(for: registration.usage) == 0 {
             channel(for: registration.usage).reset()
         }
@@ -493,7 +383,6 @@ final class CardFinishMotionSource: ObservableObject {
         for token in deadTokens {
             guard let registration = registrations.removeValue(forKey: token) else { continue }
             decrementRegistrationCount(for: registration.usage)
-            CardFinishPerformanceDiagnostics.shared.unregistered()
         }
         if passiveRegistrationCount == 0 {
             collectionChannel.reset()
@@ -535,12 +424,6 @@ final class CardFinishMotionSource: ObservableObject {
             : Double(CardFinishMotionUsage.passive.rateHz)
         guard currentFrequency != frequency else { return }
 
-        // Invalidate queued callbacks before stopping/restarting the sampler.
-        samplingGeneration &+= 1
-        let generation = samplingGeneration
-        if currentFrequency != nil {
-            CardFinishPerformanceDiagnostics.shared.samplingStopped()
-        }
         sampler.stop()
         reference = nil
         currentTilt = .zero
@@ -551,15 +434,13 @@ final class CardFinishMotionSource: ObservableObject {
             "cardFinishMotion",
             "event=start rateHz=\(Int(frequency)) active=\(registrations.count)"
         )
-        CardFinishPerformanceDiagnostics.shared.samplingStarted()
         sampler.start(interval: 1.0 / frequency) { [weak self] attitude in
-            self?.receive(attitude, generation: generation)
+            guard let self else { return }
+            self.receive(attitude)
         }
     }
 
-    private func receive(_ attitude: CardFinishMotionAttitude, generation: UInt64) {
-        guard generation == samplingGeneration, currentFrequency != nil,
-              !registrations.isEmpty else { return }
+    private func receive(_ attitude: CardFinishMotionAttitude) {
         // Core Motion delivers on the main queue, so a callback can already be
         // queued when the accessibility setting changes. Re-check here rather
         // than relying only on updateMotion() to keep Reduce Motion a strict
@@ -570,9 +451,7 @@ final class CardFinishMotionSource: ObservableObject {
         }
         if pruneDeadRegistrations() {
             updateMotion()
-            // Pruning may have restarted sampling at a different cadence.
-            guard generation == samplingGeneration, currentFrequency != nil,
-                  !registrations.isEmpty else { return }
+            guard !registrations.isEmpty else { return }
         }
         CardFinishPerformanceDiagnostics.shared.sensorCallback()
         if reference == nil {
@@ -609,11 +488,9 @@ final class CardFinishMotionSource: ObservableObject {
     }
 
     private func stopDeviceMotion() {
-        guard currentFrequency != nil else { return }
-        samplingGeneration &+= 1
-        currentFrequency = nil
+        guard currentFrequency != nil || !registrations.isEmpty else { return }
         sampler?.stop()
-        CardFinishPerformanceDiagnostics.shared.samplingStopped()
+        currentFrequency = nil
         reference = nil
         currentTilt = .zero
         collectionChannel.reset()
@@ -643,24 +520,6 @@ extension EnvironmentValues {
         get { self[CardFinishPerformancePolicyKey.self] }
         set { self[CardFinishPerformancePolicyKey.self] = newValue }
     }
-
-    var cardFinishRendererSelection: CardFinishRendererSelection {
-        get { self[CardFinishRendererSelectionKey.self] }
-        set { self[CardFinishRendererSelectionKey.self] = newValue }
-    }
-
-    var cardFinishScreenActive: Bool {
-        get { self[CardFinishScreenActiveKey.self] }
-        set { self[CardFinishScreenActiveKey.self] = newValue }
-    }
-}
-
-private struct CardFinishScreenActiveKey: EnvironmentKey {
-    static let defaultValue = true
-}
-
-private struct CardFinishRendererSelectionKey: EnvironmentKey {
-    static let defaultValue = CardFinishRendererSelection.automatic
 }
 
 private struct CardFinishPerformancePolicyKey: EnvironmentKey {
@@ -679,228 +538,24 @@ enum CardFinishMotionUsage: Equatable {
     }
 }
 
-/// A scroll viewport, presentation, tab and scene are independent gates.
-/// nil viewport means that the caller does not require scroll tracking.
-struct CardFinishVisibility: Equatable, Sendable {
-    let hasAppeared: Bool
-    let sceneActive: Bool
-    let screenActive: Bool
-    let presentationAllowsMotion: Bool
-    let scrollViewportVisible: Bool?
+private final class CardFinishMotionRegistrationOwner {}
 
-    var allowsLiveMotion: Bool {
-        hasAppeared && sceneActive && screenActive && presentationAllowsMotion
-            && scrollViewportVisible != false
-    }
-}
-
-/// A decoded custom photograph does not establish the bounds of its printed
-/// card. Do not simulate reflection across a holder or surrounding background.
-/// The dedicated synthetic perf fixture is known, not an arbitrary user photo.
-enum CardFinishArtworkSurface {
-    static func allowsLocalPhoto(filename: String?) -> Bool {
-#if DEBUG || CARD_FINISH_PERF_HARNESS
-        return filename == PortfolioDebugFixtures.cardFinishPerformanceArtworkFilename
-#else
-        return false
-#endif
-    }
-}
-
-/// Stable, unobserved owner. Reconciliation is idempotent and independently
-/// testable; the motion source retains only a weak registration owner.
-@MainActor
-final class CardFinishLifecycle {
-    private var registration: UUID?
-    private var registeredSource: CardFinishMotionSource?
-    private var registeredUsage: CardFinishMotionUsage?
-    private var isCounted = false
-
-    func reconcile(source: CardFinishMotionSource, usage: CardFinishMotionUsage,
-                   mode: CardFinishRenderPlan.Mode, isVisible: Bool) {
-        let wantsMotion = isVisible && mode == .live
-        if !wantsMotion || registeredSource !== source || registeredUsage != usage {
-            releaseMotion()
-        }
-        if wantsMotion && registration == nil {
-            registeredSource = source
-            registeredUsage = usage
-            registration = source.register(usage, owner: self)
-        }
-
-        let shouldCount = isVisible && mode != .disabled
-        guard shouldCount != isCounted else { return }
-        isCounted = shouldCount
-        if shouldCount {
-            CardFinishPerformanceDiagnostics.shared.rendererAppeared(owner: self)
-        } else {
-            CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: self)
-        }
-    }
-
-    func disappear() {
-        releaseMotion()
-        if isCounted {
-            CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: self)
-            isCounted = false
-        }
-    }
-
-    private func releaseMotion() {
-        if let registration {
-            registeredSource?.unregister(registration)
-        }
-        registration = nil
-        registeredSource = nil
-        registeredUsage = nil
-    }
-}
-
-/// Owns evidence/accessibility policy and registration, without subscribing
-/// to high-frequency motion updates. Only the live renderer observes tilt.
+/// The card's finish, rendered rather than captioned.
 struct CardFinishOverlay: View {
     let variant: PhysicalVariant?
     let resolution: VariantResolution?
     let treatments: [MagicTreatment]
     let cornerRadius: CGFloat
     let motionUsage: CardFinishMotionUsage
-    let allowsLiveMotion: Bool
-    let tracksScrollVisibility: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.cardFinishPerformancePolicy) private var performancePolicy
-    @Environment(\.cardFinishRendererSelection) private var rendererSelection
-    @Environment(\.cardFinishScreenActive) private var screenActive
-    @Environment(\.scenePhase) private var scenePhase
     private let motionSource: CardFinishMotionSource
-    @State private var lifecycle = CardFinishLifecycle()
-    @State private var hasAppeared = false
-    @State private var isInScrollViewport = false
-
-    init(
-        variant: PhysicalVariant?,
-        resolution: VariantResolution?,
-        treatments: [MagicTreatment],
-        cornerRadius: CGFloat,
-        motionSource: CardFinishMotionSource,
-        motionUsage: CardFinishMotionUsage = .passive,
-        allowsLiveMotion: Bool = true,
-        tracksScrollVisibility: Bool = false
-    ) {
-        self.variant = variant
-        self.resolution = resolution
-        self.treatments = treatments
-        self.cornerRadius = cornerRadius
-        self.motionUsage = motionUsage
-        self.motionSource = motionSource
-        self.allowsLiveMotion = allowsLiveMotion
-        self.tracksScrollVisibility = tracksScrollVisibility
-    }
-
-    private var visibility: CardFinishVisibility {
-        CardFinishVisibility(
-            hasAppeared: hasAppeared,
-            sceneActive: scenePhase == .active,
-            screenActive: screenActive,
-            presentationAllowsMotion: allowsLiveMotion,
-            scrollViewportVisible: tracksScrollVisibility ? isInScrollViewport : nil
-        )
-    }
-
-    private var renderPlan: CardFinishRenderPlan {
-        CardFinishRenderPlan.make(
-            variant: variant,
-            resolution: resolution,
-            treatments: treatments,
-            motionUsage: motionUsage,
-            reduceMotion: reduceMotion,
-            reduceTransparency: reduceTransparency,
-            policy: performancePolicy,
-            allowsLiveMotion: visibility.allowsLiveMotion
-        )
-    }
-
-    private struct RegistrationInput: Equatable {
-        let sourceID: ObjectIdentifier
-        let usage: CardFinishMotionUsage
-        let mode: CardFinishRenderPlan.Mode
-        let visible: Bool
-    }
-
-    private var registrationInput: RegistrationInput {
-        RegistrationInput(sourceID: ObjectIdentifier(motionSource), usage: motionUsage,
-                          mode: renderPlan.mode, visible: hasAppeared)
-    }
-
-    var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.overlayBodyEvaluated()
-        let plan = renderPlan
-        // Unlike Group, this container keeps its identity across branch changes.
-        // The clear child also preserves the artwork's overlay bounds when disabled.
-        ZStack {
-            Color.clear
-            if rendererSelection.backend(for: plan) == .legacy {
-                if plan.mode == .live {
-                    CardFinishLiveLegacyRenderer(
-                        renderPlan: plan,
-                        cornerRadius: cornerRadius,
-                        motionChannel: motionSource.channel(for: motionUsage)
-                    )
-                } else {
-                    CardFinishLegacyRenderer(
-                        renderPlan: plan,
-                        cornerRadius: cornerRadius,
-                        tilt: .zero
-                    )
-                }
-            }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-        .onScrollVisibilityChange(threshold: 0.1) { visible in
-            if tracksScrollVisibility {
-                isInScrollViewport = visible
-            }
-        }
-        .onAppear { hasAppeared = true }
-        .onDisappear {
-            hasAppeared = false
-            isInScrollViewport = false
-            lifecycle.disappear()
-        }
-        .onChange(of: registrationInput, initial: true) { _, _ in
-            // Read current state, rather than registering from a captured
-            // value after a disappearance callback has already released it.
-            lifecycle.reconcile(source: motionSource, usage: motionUsage,
-                                mode: renderPlan.mode, isVisible: hasAppeared)
-        }
-    }
-}
-
-/// The only view observing the motion channel. Static/disabled overlays do
-/// not subscribe, even when another card is actively receiving tilt.
-private struct CardFinishLiveLegacyRenderer: View {
-    let renderPlan: CardFinishRenderPlan
-    let cornerRadius: CGFloat
-    @ObservedObject var motionChannel: CardFinishMotionChannel
-
-    var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.liveWrapperEvaluated()
-        CardFinishLegacyRenderer(
-            renderPlan: renderPlan,
-            cornerRadius: cornerRadius,
-            tilt: motionChannel.tilt
-        )
-    }
-}
-
-/// Original gradient rendering, deliberately unchanged in visual math.
-/// Accepts plain values so the same renderer can be compared against Metal.
-private struct CardFinishLegacyRenderer: View {
-    let renderPlan: CardFinishRenderPlan
-    let cornerRadius: CGFloat
-    let tilt: CGSize
+    @ObservedObject private var motionChannel: CardFinishMotionChannel
+    @State private var registrationOwner = CardFinishMotionRegistrationOwner()
+    @State private var motionRegistration: UUID?
+    @State private var isRendererCounted = false
 
     /// How far the sweep travels at full tilt, as a fraction of the gradient's
     /// own length. Chosen to preserve the travel distance used by the detail
@@ -923,6 +578,25 @@ private struct CardFinishLegacyRenderer: View {
         var isPrimary: Bool = false
     }
 
+    init(
+        variant: PhysicalVariant?,
+        resolution: VariantResolution?,
+        treatments: [MagicTreatment],
+        cornerRadius: CGFloat,
+        motionSource: CardFinishMotionSource,
+        motionUsage: CardFinishMotionUsage = .passive
+    ) {
+        self.variant = variant
+        self.resolution = resolution
+        self.treatments = treatments
+        self.cornerRadius = cornerRadius
+        self.motionUsage = motionUsage
+        self.motionSource = motionSource
+        self._motionChannel = ObservedObject(
+            wrappedValue: motionSource.channel(for: motionUsage)
+        )
+    }
+
     private var counterBand: SheenBand {
         SheenBand(
             phase: -0.20,
@@ -930,6 +604,18 @@ private struct CardFinishLegacyRenderer: View {
             width: 0.09,
             tint: renderPlan.family == .neon ? .purple : .white,
             intensity: 0.42
+        )
+    }
+
+    private var renderPlan: CardFinishRenderPlan {
+        CardFinishRenderPlan.make(
+            variant: variant,
+            resolution: resolution,
+            treatments: treatments,
+            motionUsage: motionUsage,
+            reduceMotion: reduceMotion,
+            reduceTransparency: reduceTransparency,
+            policy: performancePolicy
         )
     }
 
@@ -978,35 +664,67 @@ private struct CardFinishLegacyRenderer: View {
     }
 
     var body: some View {
-        let _ = CardFinishPerformanceDiagnostics.shared.surfaceBodyEvaluated()
-        GeometryReader { proxy in
-            ZStack {
-                ForEach(bands.indices, id: \.self) { index in
-                    sheen(bands[index], in: proxy.size, specular: false)
+        let _ = CardFinishPerformanceDiagnostics.shared.overlayBodyEvaluated()
+        Group {
+            if renderPlan.mode != .disabled {
+                GeometryReader { proxy in
+                    ZStack {
+                        ForEach(bands.indices, id: \.self) { index in
+                            sheen(bands[index], in: proxy.size, specular: false)
+                        }
+                        // A single narrow additive core, on the band that rests
+                        // at centre. Everything else is soft-light.
+                        if let primary = bands.first(where: \.isPrimary) {
+                            sheen(primary, in: proxy.size, specular: true)
+                        }
+                    }
+                    .mask {
+                        if renderPlan.isReverse {
+                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                                .strokeBorder(.white, lineWidth: proxy.size.width * 0.10)
+                        } else {
+                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        }
+                    }
                 }
-                // A single narrow additive core, on the band that rests
-                // at centre. Everything else is soft-light.
-                if let primary = bands.first(where: \.isPrimary) {
-                    sheen(primary, in: proxy.size, specular: true)
-                }
-            }
-            .mask {
-                if renderPlan.coverage == .borderOnlyApproximation {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(.white, lineWidth: proxy.size.width * 0.10)
-                } else {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                }
+                .allowsHitTesting(false)
             }
         }
-        .allowsHitTesting(false)
-
+        .onAppear {
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
+        .onDisappear {
+            if isRendererCounted {
+                CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
+                isRendererCounted = false
+            }
+            unregisterMotion()
+        }
+        .onChange(of: reduceMotion) { _, _ in
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
+        .onChange(of: reduceTransparency) { _, _ in
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
+        .onChange(of: renderPlan.mode) { _, _ in
+            updateRendererDiagnostics()
+            updateMotionRegistration()
+        }
     }
 
     private func sheen(_ band: SheenBand, in size: CGSize, specular: Bool) -> some View {
         let diagonal = sqrt(size.width * size.width + size.height * size.height)
         // Roll dominates: turning the phone in the hand is how anyone looks
         // for foil. Pitch contributes so the band still answers a nod.
+        let tilt: CGSize
+        if case .live = renderPlan.mode {
+            tilt = motionChannel.tilt
+        } else {
+            tilt = .zero
+        }
         let drive = max(
             -1,
             min(1, tilt.width * 0.85 + tilt.height * 0.45)
@@ -1046,6 +764,31 @@ private struct CardFinishLegacyRenderer: View {
         ]
     }
 
+    private func updateMotionRegistration() {
+        guard case .live = renderPlan.mode else {
+            unregisterMotion()
+            return
+        }
+        guard motionRegistration == nil else { return }
+        motionRegistration = motionSource.register(motionUsage, owner: registrationOwner)
+    }
+
+    private func updateRendererDiagnostics() {
+        let shouldCount = renderPlan.mode != .disabled
+        guard shouldCount != isRendererCounted else { return }
+        isRendererCounted = shouldCount
+        if shouldCount {
+            CardFinishPerformanceDiagnostics.shared.rendererAppeared(owner: registrationOwner)
+        } else {
+            CardFinishPerformanceDiagnostics.shared.rendererDisappeared(owner: registrationOwner)
+        }
+    }
+
+    private func unregisterMotion() {
+        guard let motionRegistration else { return }
+        motionSource.unregister(motionRegistration)
+        self.motionRegistration = nil
+    }
 }
 
 #if DEBUG || CARD_FINISH_PERF_HARNESS
@@ -1056,8 +799,7 @@ struct CardFinishPerformanceHUD: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Finish perf · \(diagnostics.scenario) · \(diagnostics.rowCount) rows")
                     .font(.caption.weight(.semibold))
-                Text("renderers \(diagnostics.activeRendererCount) · policy \(diagnostics.overlayBodyEvaluationCount) · live \(diagnostics.liveWrapperEvaluationCount) · surface \(diagnostics.surfaceBodyEvaluationCount)")
-                Text("reg \(diagnostics.registrationCount) / unreg \(diagnostics.unregistrationCount) · start \(diagnostics.samplingStartCount) / stop \(diagnostics.samplingStopCount)")
+                Text("renderers \(diagnostics.activeRendererCount) · bodies \(diagnostics.overlayBodyEvaluationCount)")
                 Text("sensor \(diagnostics.sensorCallbackCount) · collection \(diagnostics.collectionDeliveryCount) · detail \(diagnostics.detailDeliveryCount)")
             }
             .font(.caption2.monospacedDigit())

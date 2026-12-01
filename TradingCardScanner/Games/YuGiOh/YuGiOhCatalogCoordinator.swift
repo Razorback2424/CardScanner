@@ -28,12 +28,19 @@ actor YuGiOhCatalogCoordinator: GameCatalogActivationSource {
          endpoint: URL? = nil, configuration: URLSessionConfiguration = .ephemeral,
          bundledCatalog: YuGiOhCatalog? = nil) throws {
         let bundle = try bundledCatalog ?? YuGiOhCatalog(data: bundledBytes)
+        try self.init(root: root, keys: keys, bundledSHA256: YuGiOhReleaseWire.hash(bundledBytes),
+            endpoint: endpoint, configuration: configuration, bundledCatalog: bundle)
+    }
+
+    init(root: URL, keys: [String: Curve25519.Signing.PublicKey], bundledSHA256: String,
+         endpoint: URL? = nil, configuration: URLSessionConfiguration = .ephemeral,
+         bundledCatalog: YuGiOhCatalog) throws {
         self.endpoint = endpoint
         self.configuration = configuration.copy() as! URLSessionConfiguration
         self.keys = keys
-        bundledSHA256 = YuGiOhReleaseWire.hash(bundledBytes)
-        store = try .init(root: root, keys: keys, bundled: bundle, state: .approved,
-            bundledSHA256: YuGiOhReleaseWire.hash(bundledBytes))
+        self.bundledSHA256 = bundledSHA256
+        store = try .init(root: root, keys: keys, bundled: bundledCatalog, state: .approved,
+            bundledSHA256: bundledSHA256)
         client = try endpoint.map { try .init(endpoint: $0, configuration: configuration,
             maximumBytes: YuGiOhReleaseWire.maximumEnvelopeBytes) }
     }
@@ -190,13 +197,11 @@ enum YuGiOhCatalogBootstrap {
         guard mode == "approved" else { throw ConfigurationError.mode }
         let keys = try productionKeys(bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_PINNED_KEYS") as? String)
         let endpoint = try productionEndpoint(bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_BASE_URL") as? String)
-        guard let url = bundle.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed") else { throw ConfigurationError.seed }
-        let file = try FileHandle(forReadingFrom: url); defer { try? file.close() }
-        let bytes = try file.read(upToCount: YuGiOhReleaseWire.maximumCatalogBytes + 1) ?? Data()
-        guard bytes.count <= YuGiOhReleaseWire.maximumCatalogBytes else { throw ConfigurationError.seed }
+        let manifest = try YuGiOhBundledLaunch.verifiedSeedManifest(bundle: bundle)
+        guard let bundledSHA256 = manifest.payload.legacyV1AnchorSHA256 else { throw ConfigurationError.seed }
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("YuGiOhApprovedCatalog")
-        let coordinator = try YuGiOhCatalogCoordinator(root: root, keys: keys, bundledBytes: bytes,
+        let coordinator = try YuGiOhCatalogCoordinator(root: root, keys: keys, bundledSHA256: bundledSHA256,
             endpoint: endpoint, bundledCatalog: bundled)
         return YuGiOhGameRuntime(catalog: bundled, coordinator: coordinator).runtime
     }

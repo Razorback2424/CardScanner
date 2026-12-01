@@ -280,7 +280,16 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
             activationSourceOverride: coordinator,
             catalogProvider: { await coordinator.catalog() }
         ).runtime
-        let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+        let runtimes = try CardGameRuntimeContainer(runtimes: [runtime])
+        let deadline = ContinuousClock.now + .seconds(15)
+        var bound = try await runtimes.bound(to: container)
+        // The hosted test app can still own the process-wide write serializer
+        // during startup. Wait for the fixture authority before testing delivery.
+        while bound.runtime(for: .yuGiOh) == nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(100))
+            bound = try await runtimes.bound(to: container)
+        }
+        _ = try XCTUnwrap(bound.runtime(for: .yuGiOh))
         return (container, bound)
     }
 
@@ -369,7 +378,14 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         await server.publish(rel1, etag: "\"r1\"")
         let upgradeAuthority = try await bindAuthority(coordinator: upgradeCoord, bundled: v1Catalog)
         defer { _ = upgradeAuthority }
-        let rev1Result = await upgradeCoord.refresh(force: true)
+        var rev1Result = await upgradeCoord.refresh(force: true)
+        let activationDeadline = ContinuousClock.now + .seconds(15)
+        // A staged revision can legitimately wait for the hosted app's writer.
+        // Exercise the production acknowledgement retry before advancing.
+        while rev1Result == .pendingActivation(revision: 1), ContinuousClock.now < activationDeadline {
+            try await Task.sleep(for: .milliseconds(100))
+            rev1Result = await upgradeCoord.reconcilePendingActivation()
+        }
         XCTAssertEqual(rev1Result, .activated(revision: 1, previousRevision: nil))
 
         // Client jumps straight from rev 1 to rev 4 via checkpoint/ancestors without downloading rev 2 or rev 3!

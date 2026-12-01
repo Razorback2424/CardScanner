@@ -142,6 +142,9 @@ def parse_iso_utc(raw: str, *, field_name: str = "timestamp") -> datetime:
     if not isinstance(raw, str) or not raw.strip():
         raise ValueError(f"Missing {field_name}")
     normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+    # Xcode's system Python also runs the app bundle generator. Older Python
+    # releases require a colon in ISO offsets such as the retained +0000 stamps.
+    normalized = re.sub(r"([+-][0-9]{2})([0-9]{2})$", r"\1:\2", normalized)
     try:
         dt = datetime.fromisoformat(normalized)
     except ValueError as exc:
@@ -592,9 +595,12 @@ def write_sharded_tree(
     shard_bytes_by_path: Mapping[str, bytes],
     pointer: Mapping[str, Any] | None = None,
     write_bundled_manifest: bool = True,
+    write_immutable_manifest: bool = True,
     limits: CatalogV2Limits | None = None,
 ) -> Path:
     """Write a verified v2 manifest and immutable shard files into `output_dir`."""
+    if not write_immutable_manifest and (not write_bundled_manifest or pointer is not None):
+        raise ValueError("A tree without an immutable manifest requires a bundled manifest and no pointer")
     validated = validate_manifest_payload(manifest, limits=limits)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -614,7 +620,8 @@ def write_sharded_tree(
     manifest_digest = sha256_hex(manifest_raw)
     game = validated["game"]
     immutable_manifest = _safe_child(output_dir, f"{game}/v2/manifests/{manifest_digest}.json")
-    _write_immutable_bytes(immutable_manifest, manifest_raw)
+    if write_immutable_manifest:
+        _write_immutable_bytes(immutable_manifest, manifest_raw)
 
     if write_bundled_manifest:
         top_manifest = _safe_child(output_dir, DEFAULT_BUNDLED_MANIFEST_NAME)
@@ -629,7 +636,7 @@ def write_sharded_tree(
             raise ValueError(f"Symlink forbidden: {pointer_path}")
         pointer_path.write_bytes(canonical_bytes(validated_pointer))
 
-    return immutable_manifest
+    return immutable_manifest if write_immutable_manifest else output_dir / DEFAULT_BUNDLED_MANIFEST_NAME
 
 
 def _read_bounded_file(path: Path, limit: int, *, label: str) -> bytes:

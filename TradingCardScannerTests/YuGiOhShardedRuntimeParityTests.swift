@@ -276,21 +276,14 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
     }
 
     func testBundledSeedShardedRuntimeMatchesMonolithicV1AcrossAdaptersAndQuotes() async throws {
-        let seedURL = try XCTUnwrap(YuGiOhBundledLaunch.seedURL())
-        let v1Bytes = try Data(contentsOf: seedURL)
+        let v1Bytes = try YuGiOhFixture.publisherSeedBytes()
         let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
-
-        let (priv, _) = try ShardedV2TestFixture.keys()
-        let sharded = try ShardedV2TestFixture.shardV1Seed(v1Bytes, privateKey: priv)
-        let v2Catalog = try YuGiOhCatalog(
-            shardedManifest: sharded.manifest,
-            loadShard: { entry in
-                guard let bytes = sharded.shardsByID[entry.id] else {
-                    throw YuGiOhCatalog.LoadError.missingResource
-                }
-                return bytes
-            }
+        XCTAssertNil(Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"))
+        XCTAssertEqual(
+            try YuGiOhBundledLaunch.verifiedSeedManifest().payload.legacyV1AnchorSHA256,
+            CatalogChannelWire.sha256Hex(v1Bytes)
         )
+        let v2Catalog = try YuGiOhCatalog.bundled.get()
 
         XCTAssertEqual(v2Catalog.generation, v1Catalog.generation)
         XCTAssertEqual(v2Catalog.capturedAt, v1Catalog.capturedAt)

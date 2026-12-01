@@ -1411,26 +1411,6 @@ private struct CollectionCardDetailContent: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var finishOverlay: CardFinishOverlay? {
-        guard card.itemKind == .rawCard else { return nil }
-        var presentationActive = !isSharing && !isChoosingArtwork
-            && dispositionTarget == nil && !isPickingReportLink
-            && !isChoosingReportFinish && !isConfirmingRemoval
-#if DEBUG
-        presentationActive = presentationActive && !isShowingPrintingDetailsRoute
-#endif
-        return CardFinishOverlay(
-            variant: card.variant,
-            resolution: card.variantResolution,
-            treatments: card.displayedMagicTreatmentEvidence.treatments,
-            cornerRadius: Self.cardCornerRadius,
-            motionSource: cardFinishMotion,
-            motionUsage: .detail,
-            allowsLiveMotion: presentationActive,
-            tracksScrollVisibility: true
-        )
-    }
-
     @ViewBuilder
     private var artwork: some View {
         Group {
@@ -1438,11 +1418,6 @@ private struct CollectionCardDetailContent: View {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
-                    .overlay {
-                        if CardFinishArtworkSurface.allowsLocalPhoto(filename: localArtworkFilename) {
-                            finishOverlay
-                        }
-                    }
             } else {
                 let source = CatalogCardArtworkSource(
                     collectedCard: card,
@@ -1452,8 +1427,7 @@ private struct CollectionCardDetailContent: View {
                     CatalogCachedImage(
                         url: source.primaryURL,
                         fallbacks: source.fallbacks,
-                        placeholderText: artworkReason?.title,
-                        finishOverlay: finishOverlay
+                        placeholderText: artworkReason?.title
                     )
                 } else {
                     // AsyncImage with a nil URL remains in .empty forever. End
@@ -1463,6 +1437,18 @@ private struct CollectionCardDetailContent: View {
                     missingArtworkPlaceholder
                 }
             }
+        }
+        .overlay {
+            // An overlay follows the fitted artwork's bounds without adding
+            // flexible height above and below the printed card.
+            CardFinishOverlay(
+                variant: card.variant,
+                resolution: card.variantResolution,
+                treatments: card.displayedMagicTreatmentEvidence.treatments,
+                cornerRadius: Self.cardCornerRadius,
+                motionSource: cardFinishMotion,
+                motionUsage: .detail
+            )
         }
     }
 
