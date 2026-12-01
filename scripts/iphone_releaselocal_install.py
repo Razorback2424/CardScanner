@@ -379,10 +379,19 @@ def catalog_report(container: Path | None, app: Path) -> list[dict]:
                  "counts": f"{len(registry.get('canonicalCards', []))} cards, "
                            f"{len(registry.get('printings', []))} printings"})
 
-    ygo = json.loads((app / "YuGiOhCatalogSeed/catalog.json").read_text())
+    ygo_dir = app / "YuGiOhCatalogSeed"
+    ygo_manifest = ygo_dir / "manifest.json"
+    if ygo_manifest.is_file():
+        ygo = json.loads(ygo_manifest.read_text())
+        card_count = ygo["summary"]["cardCount"]
+        printing_count = ygo["summary"]["printingCount"]
+    else:
+        ygo = json.loads((ygo_dir / "catalog.json").read_text())
+        card_count = len(ygo.get("cards", []))
+        printing_count = len(ygo.get("printings", []))
     rows.append({"game": "Yu-Gi-Oh", "packaged": ygo.get("generation"), "persistedCurrent": None,
                  "active": ygo.get("generation"), "source": "bundled seed",
-                 "counts": f"{len(ygo.get('cards', []))} cards, {len(ygo.get('printings', []))} printings"})
+                 "counts": f"{card_count} cards, {printing_count} printings"})
 
     lorcana = json.loads((app / "LorcanaCatalogSeed/discovery.json").read_text())
     rows.append({"game": "Lorcana", "packaged": lorcana.get("generatedOn"), "persistedCurrent": None,

@@ -202,6 +202,16 @@ class CatalogReportTests(unittest.TestCase):
             self.assertEqual(rows["Pokémon"]["source"], "bundled signed release")
             self.assertEqual(rows["One Piece"]["active"], 10)
             self.assertEqual(rows["Magic"]["active"], 1)
+            self.assertEqual(rows["Yu-Gi-Oh"]["active"], "g")
+
+            (app / "YuGiOhCatalogSeed/catalog.json").unlink()
+            (app / "YuGiOhCatalogSeed/manifest.json").write_text(json.dumps({
+                "generation": "g2",
+                "summary": {"cardCount": 14, "printingCount": 47, "referencePrintingCount": 1},
+            }))
+            yugioh = next(r for r in tool.catalog_report(container, app) if r["game"] == "Yu-Gi-Oh")
+            self.assertEqual(yugioh["active"], "g2")
+            self.assertEqual(yugioh["counts"], "14 cards, 47 printings")
 
 
 if __name__ == "__main__":

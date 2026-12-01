@@ -313,11 +313,10 @@ enum YuGiOhCatalogV2Bootstrap {
             .deletingLastPathComponent() // yugioh -> site root
         let v2PointerURL = originBase.appendingPathComponent("yugioh/v2/current.json", isDirectory: false)
 
-        guard let bundledSeedURL = YuGiOhBundledLaunch.seedURL(bundle: bundle) else {
+        let seedManifest = try YuGiOhBundledLaunch.verifiedSeedManifest(bundle: bundle)
+        guard let legacyAnchorSHA256 = seedManifest.payload.legacyV1AnchorSHA256 else {
             throw ConfigurationError.seed
         }
-        let legacyAnchorBytes = try Data(contentsOf: bundledSeedURL, options: .mappedIfSafe)
-        let legacyAnchorSHA256 = CatalogChannelWire.sha256Hex(legacyAnchorBytes)
 
         let rootBase = applicationSupportURL
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -331,6 +330,7 @@ enum YuGiOhCatalogV2Bootstrap {
             requireProductionKey: true,
             rolloutMode: mode,
             bundledFallback: bundled,
+            bundledAnchorSHA256: seedManifest.manifestEnvelopeSHA256,
             legacyV1AnchorSHA256: legacyAnchorSHA256
         )
         return YuGiOhGameRuntime(
