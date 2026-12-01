@@ -115,6 +115,10 @@ struct CatalogCardDetailView: View {
     @Environment(\.cardGameRuntimes) private var runtimes
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.cardFinishRendererSelection) private var finishRendererSelection
+    @Environment(\.cardFoilShaderReady) private var finishShaderReady
+    @Environment(\.cardFinishPerformancePolicy) private var finishPerformancePolicy
+    @Environment(\.cardFinishMotionSource) private var finishMotionSource
     @Environment(\.catalogCopyHistory) private var copyHistory
     @State private var artworkAccent: ArtworkAccent?
     private let originalSummary: CatalogCardSummary
@@ -202,7 +206,9 @@ struct CatalogCardDetailView: View {
             }
             .onChange(of: details?.card.id) { _, _ in
 #if DEBUG
-                if OwnedPriceReviewView.isActive { proxy.scrollTo("catalog-market-prices", anchor: .top) }
+                if OwnedPriceReviewView.isActive, !OwnedPriceReviewView.showsArtwork {
+                    proxy.scrollTo("catalog-market-prices", anchor: .top)
+                }
 #endif
             }
         }
@@ -429,8 +435,37 @@ struct CatalogCardDetailView: View {
         }
     }
 
+    /// Catalog finishes are display-only possibilities, never ownership or
+    /// acquisition evidence. Suppress stale, provisional and mismatched identities.
+    private func catalogFinishPreview(_ details: CatalogCardDetails) -> CardFinishOverlay? {
+        guard finishRendererSelection.enablesCatalogPreview, finishShaderReady,
+              loadedFullDetails, !needsCatalogResolution, !isLoading, error == nil,
+              catalogCardSelection == nil,
+              details.collectionWriteUnavailableReason == nil,
+              details.card.game == summary.game, details.set.catalogID == summary.setID,
+              details.card.providerID.caseInsensitiveCompare(summary.providerID) == .orderedSame,
+              let variant = selectedVariant(details.card),
+              PokemonVariantPolicy.allowsAcquisition(of: details.card, finish: variant,
+                                                      printRun: summary.pokemonPrintRun) else { return nil }
+        let evidence = summary.pokemonPrintRun == nil ? details.card.variantEvidence
+            : details.card.variantEvidence.excludingFirstEditionPseudoFinish()
+        let treatments = details.card.magicTreatments(for: variant)
+        let plan = CardFinishRenderPlan.makeCatalogPreview(
+            variant: variant, evidence: evidence, treatments: treatments,
+            reduceTransparency: reduceTransparency, policy: finishPerformancePolicy
+        )
+        guard plan.mode == .staticSurface else { return nil }
+        return CardFinishOverlay(
+            variant: variant, resolution: nil, treatments: treatments, cornerRadius: 10,
+            motionSource: finishMotionSource, motionUsage: .detail, allowsLiveMotion: false,
+            allowsMaterialDetail: true, catalogPreviewEvidence: evidence
+        )
+    }
+
     private func catalogArtwork(_ details: CatalogCardDetails,
                                 reviewedPrinting: PokemonDeltaReignCatalog.Printing?) -> some View {
+        let preview = catalogFinishPreview(details)
+        return VStack(spacing: 6) {
         CatalogArtworkView(
             thumbnailURL: summary.thumbnailURL,
             imageURL: reviewedPrinting == nil ? details.card.displayImageURL ?? summary.imageURL : reviewedPrinting?.imageURL,
@@ -441,9 +476,17 @@ struct CatalogCardDetailView: View {
             limitlessArtworkAuthorized: summary.limitlessArtworkAuthorized,
             providerID: summary.providerID,
             providerSetID: summary.setID.providerID,
-            marketProductID: marketDestination(details)?.productID
+            marketProductID: marketDestination(details)?.productID,
+            finishOverlay: preview
         )
         .frame(maxHeight: 470)
+        if preview != nil, let variant = selectedVariant(details.card) {
+            Text("Simulated \(variant.label) finish · catalog artwork")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .accessibilityHint("Approximate visual preview, not confirmation of a physical copy")
+        }
+        }
     }
 
     private func directDestination(_ details: CatalogCardDetails) -> TCGplayerLinkBuilder.Destination? {
@@ -2017,6 +2060,8 @@ struct OwnedPriceReviewView: View {
     @State private var failure: String?
 
     static var isActive: Bool { argument("-ui_debug_route") == "OwnedPriceReview" }
+    /// `-artwork` states keep the hero artwork in view for finish-preview capture.
+    static var showsArtwork: Bool { argument("-ui_debug_state")?.hasSuffix("-artwork") == true }
     private static func argument(_ key: String) -> String? {
         let args = ProcessInfo.processInfo.arguments
         guard let index = args.firstIndex(of: key), args.indices.contains(index + 1) else { return nil }
@@ -2072,16 +2117,24 @@ private struct OwnedPriceReviewFixture {
     let quote: PriceLookup
     let catalog: OwnedPriceReviewCatalog
 
+    /// `-artwork` states use a printing with certified finish coverage
+    /// (Celebrations Ho-Oh, holo only) so the catalog finish preview gate can
+    /// pass on real decoded artwork. Other states keep the synthetic id.
+    private static func artworkCardID(_ state: String) -> String? {
+        state.hasSuffix("-artwork") ? "cel25-1" : nil
+    }
+
     init(state: String) throws {
         self.state = state
         let isQuantityReview = state.hasPrefix("catalog-multi-18-copies")
         container = try ModelContainer(for: CollectionStorageModelSchema.full,
             configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
         let card = try JSONDecoder().decode(TCGdexCard.self, from: Data(#"""
-        {"id":"fixture-001","localId":"001","name":"Price consistency fixture",
+        {"id":"CARD_ID","localId":"001","name":"Price consistency fixture",
          "set":{"id":"fixture","name":"Pricing review","cardCount":{"total":1,"official":1}},
          "variants":{"firstEdition":false,"normal":NORMAL,"holo":true,"reverse":MULTI}}
-        """#.replacingOccurrences(of: "NORMAL", with: state.contains("multi") && !isQuantityReview ? "true" : "false")
+        """#.replacingOccurrences(of: "CARD_ID", with: Self.artworkCardID(state) ?? "fixture-001")
+            .replacingOccurrences(of: "NORMAL", with: state.contains("multi") && !isQuantityReview ? "true" : "false")
             .replacingOccurrences(of: "MULTI", with: state.contains("multi") ? "true" : "false").utf8))
         let identified = IdentifiedCard.pokemon(card, setCode: "FIX")
         let printRun: PokemonPrintRun? = state.contains("first-edition") ? .firstEdition : nil
@@ -2090,7 +2143,10 @@ private struct OwnedPriceReviewFixture {
             cardCount: 1, releaseDate: nil, sortRank: 0)
         summary = CatalogCardSummary(game: .pokemon, providerID: card.id, setID: set.catalogID,
             setName: set.name, setCode: "FIX", name: card.name, collectorNumber: "001", thumbnailURL: nil,
-            imageURL: nil, masterSetVariant: .holo, isSoleSlotForCard: true)
+            // `-artwork` states load real catalog artwork so the experimental
+            // finish preview can be checked on decoded art, not a placeholder.
+            imageURL: Self.artworkCardID(state) == nil ? nil : URL(string: "https://images.pokemontcg.io/cel25/1_hires.png"),
+            masterSetVariant: .holo, isSoleSlotForCard: true)
         details = CatalogCardDetails(card: identified, set: set)
         let legacy = state.contains("legacy")
         row = CollectedCard(collectionKey: legacy ? "pokemon:csv:fixture:holo" : "pokemon:fixture-001:holo",

@@ -1,3 +1,17 @@
+# 2026-12-01 — Foil graphics simulator validation and corrective pass
+
+On branch `validation/foil-graphics-0b055715` (from `integration/foil-graphics` at
+`0b055715`), not merged:
+
+- Restored the `CollectionFinishPerformance` route. Its fixture artwork no longer
+  depends on `UIImage(named: "AppIcon")`, which returns `nil` on iOS 27.
+- Localized the Slice 2 and Material highlight: a narrower, brighter core plus a
+  compact-support shoulder. The default periodic microstructure is now off.
+- Added specialized motif lab presets, and DEBUG fixture support for checking the
+  catalog finish preview on real artwork.
+- Simulator evidence only; automatic/production rendering is unchanged (legacy). See
+  [the dated results](docs/audits/foil-graphics-simulator-validation-2026-12-01.md).
+
 # 2026-11-28 — Stage 2 acceptance matrix, live v2 client parity, roll-forward rehearsals, and 7-day ledger
 
 Completed all remaining non-manual Stage 2 acceptance activities on `main`

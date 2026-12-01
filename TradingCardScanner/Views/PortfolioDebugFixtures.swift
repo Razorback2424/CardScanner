@@ -472,9 +472,30 @@ enum PortfolioDebugFixtures {
         CardFinishPerformanceFixtureSpec(scenario: scenario, rowCount: rowCount)
     }
 
+    /// Drawn in code: app-icon renditions are not loadable with
+    /// `UIImage(named:)` on current iOS, which crashed this route at launch.
+    /// Fixed size, scale and colors keep every run's artwork identical.
     private static func prepareCardFinishPerformanceArtwork() -> String {
-        guard let image = UIImage(named: "AppIcon"),
-              let data = image.pngData(),
+        let size = CGSize(width: 600, height: 840)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            let cg = context.cgContext
+            let colors = [UIColor(red: 0.35, green: 0.34, blue: 0.84, alpha: 1).cgColor,
+                          UIColor.black.cgColor,
+                          UIColor(red: 0.19, green: 0.69, blue: 0.78, alpha: 1).cgColor]
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                                         colors: colors as CFArray, locations: [0, 0.5, 1]) {
+                cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width, y: size.height),
+                                      options: [])
+            }
+            UIColor.white.withAlphaComponent(0.85).setFill()
+            cg.fillEllipse(in: CGRect(x: 200, y: 260, width: 200, height: 200))
+            UIColor(red: 1, green: 0.8, blue: 0, alpha: 1).setFill()
+            cg.fill(CGRect(x: 60, y: 620, width: 480, height: 120))
+        }
+        guard let data = image.pngData(),
               let filename = CollectionArtworkStore.save(
                   data,
                   filename: cardFinishPerformanceArtworkFilename

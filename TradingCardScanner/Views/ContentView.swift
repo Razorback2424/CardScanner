@@ -59,6 +59,8 @@ struct ContentView: View {
     @State private var debugCardDetailCollectionKey: String?
 #if DEBUG || CARD_FINISH_PERF_HARNESS
     private let debugRoute: String?
+    /// TEMPORARY on-device renderer evaluation; nil keeps the launch arguments.
+    @State private var finishEvaluationMode: CardFinishEvaluationMode?
 #endif
 
     init(
@@ -129,6 +131,52 @@ struct ContentView: View {
 #endif
 
     var body: some View {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        CardFinishEvaluationHost(mode: $finishEvaluationMode,
+                                 launchSelection: cardFinishRendererSelection,
+                                 showsPicker: showsFinishEvaluationPicker,
+                                 content: normalContent)
+#else
+        if let model = cardFinishRendererSelection.experimentalModel {
+            CardFoilExperimentalHost(model: model, content: normalContent)
+        } else {
+            normalContent
+        }
+#endif
+    }
+
+    /// The renderer and policy the finish overlays actually use. Outside the
+    /// evaluation builds these are exactly the launch-time values.
+    private var effectiveFinishRendererSelection: CardFinishRendererSelection {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        finishEvaluationMode?.selection ?? cardFinishRendererSelection
+#else
+        cardFinishRendererSelection
+#endif
+    }
+
+    private var effectiveFinishPerformancePolicy: CardFinishPerformancePolicy {
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+        finishEvaluationMode == .raw ? .disabled : cardFinishPerformancePolicy
+#else
+        cardFinishPerformancePolicy
+#endif
+    }
+
+#if DEBUG || CARD_FINISH_PERF_HARNESS
+    /// Always shown in the perf-harness evaluation build (except on the
+    /// benchmark route, whose workload it would change). DEBUG builds show it
+    /// only with `-card-finish-evaluation`, so simulator captures are unchanged.
+    private var showsFinishEvaluationPicker: Bool {
+#if CARD_FINISH_PERF_HARNESS
+        return debugRoute != "CollectionFinishPerformance"
+#else
+        return ProcessInfo.processInfo.arguments.contains("-card-finish-evaluation")
+#endif
+    }
+#endif
+
+    private var normalContent: some View {
         TabView(selection: $selectedTab) {
             PortfolioView(
                 portfolio: portfolio,
@@ -177,8 +225,8 @@ struct ContentView: View {
         .environmentObject(projectionStore)
         .environmentObject(setCompletionStore)
         .environmentObject(revisionStore)
-        .environment(\.cardFinishPerformancePolicy, cardFinishPerformancePolicy)
-        .environment(\.cardFinishRendererSelection, cardFinishRendererSelection)
+        .environment(\.cardFinishPerformancePolicy, effectiveFinishPerformancePolicy)
+        .environment(\.cardFinishRendererSelection, effectiveFinishRendererSelection)
         .background(AppOpeningReadinessReporter(
             portfolio: portfolio,
             skipsPortfolio: selectedTab != .portfolio,
@@ -233,10 +281,16 @@ struct ContentView: View {
 #endif
             if debugRoute == "OwnedPriceReview" {
                 OwnedPriceReviewView()
+                    // Overlays sit outside the TabView's environment scope;
+                    // pass the finish experiment through explicitly.
+                    .environment(\.cardFinishPerformancePolicy, effectiveFinishPerformancePolicy)
+                    .environment(\.cardFinishRendererSelection, effectiveFinishRendererSelection)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(uiColor: .systemBackground))
             } else if debugRoute == "MagicTreatmentSlice4" {
                 MagicTreatmentSlice4DebugView()
+                    .environment(\.cardFinishPerformancePolicy, effectiveFinishPerformancePolicy)
+                    .environment(\.cardFinishRendererSelection, effectiveFinishRendererSelection)
                     .environmentObject(projectionStore)
                     .environmentObject(setCompletionStore)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)

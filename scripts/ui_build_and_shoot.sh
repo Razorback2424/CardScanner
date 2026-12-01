@@ -94,6 +94,11 @@ if [[ "$ROUTE" == Centering* ]]; then
   MARKER_PATH="$CONTAINER_PATH/Documents/centering-ui-ready.json"
   MARKER_PATTERN='presentedImageFrame'
   MARKER_ARTIFACT='centering-geometry.json'
+elif [[ "$ROUTE" == "CardFoilLab" ]]; then
+  CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
+  MARKER_PATH="$CONTAINER_PATH/Documents/card-foil-lab-ready.json"
+  MARKER_PATTERN='cardFoilLabReady'
+  MARKER_ARTIFACT='card-foil-lab-ready.json'
 elif [[ "$ROUTE" == "PricingSettingsReview" || "$ROUTE" == "StorageSettingsReview" ]]; then
   CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
   MARKER_PATH="$CONTAINER_PATH/Documents/settings-ui-ready.json"
@@ -161,6 +166,14 @@ if record.get("inputSHA256") != sys.argv[2]:
 PY
   fi
   cp "$MARKER_PATH" "$ARTIFACTS_DIR/$MARKER_ARTIFACT"
+  if [[ "$ROUTE" == "CardFoilLab" && "${UI_REQUIRE_FOIL_SHADER:-0}" == "1" ]]; then
+    python3 - "$MARKER_PATH" <<'PY'
+import json, sys
+record = json.load(open(sys.argv[1]))
+if record.get("shaderCompiled") is not True:
+    raise SystemExit("Foil lab compiler did not succeed: " + str(record))
+PY
+  fi
   sleep "${UI_CAPTURE_DELAY_SECONDS:-1}"
 else
   sleep "${UI_CAPTURE_DELAY_SECONDS:-2.5}"

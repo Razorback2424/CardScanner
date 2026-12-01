@@ -15,6 +15,10 @@ struct TradingCardScannerApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+#if DEBUG
+        // The isolated foil lab is a graphics experiment, not an app session.
+        if CardFoilLabView.isRequested { return }
+#endif
         CollectionWriteSerializer.enforcesOwnershipRule =
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         // Proxy builds: gap filling on by default; retire any saved customer key.
@@ -37,12 +41,31 @@ struct TradingCardScannerApp: App {
     @MainActor static var lastBootstrapErrorCategory: String?
 
     var body: some Scene {
+#if DEBUG
+        let foilRequested = CardFoilLabView.isRequested
+        // Preserve regular-session dependency reads outside the escaping
+        // WindowGroup builder, without evaluating them for the foil lab.
+        let session = foilRequested ? nil : normalContent
+        return WindowGroup {
+            if foilRequested {
+                CardFoilLabView()
+            } else if let session {
+                session
+            }
+        }
+#else
+        let session = normalContent
+        return WindowGroup { session }
+#endif
+    }
+
+    private var normalContent: some View {
         // Register these scene dependencies before building the overlay host.
         // Storage can finish before catalog preparation; that later runtime
         // publication must rebuild the session branch as well.
         let storageState = storageBootstrap.state
         let preparedRuntimes = runtimes
-        return WindowGroup {
+        return Group {
             AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
                 switch storageState {
                 case .ready(let session):

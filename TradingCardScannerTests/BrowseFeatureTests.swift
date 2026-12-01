@@ -1283,9 +1283,25 @@ final class BrowseFeatureTests: XCTestCase {
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
             let key = CatalogQuoteKey.make(for: summary, variant: .holo)
-            await store.store([key: NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
-                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-3600))],
-                successfulCheckAt: date.addingTimeInterval(-3600))
+            // This test starts with durable evidence, not an attempt to
+            // publish a best-effort Browse quote. ReferenceQuoteStore.store
+            // deliberately drops an immediate busy-lock result. Seed this
+            // isolated in-memory fixture synchronously, check its save, then
+            // exercise the actual Browse actors and their withdrawal writer.
+            func persistFixtureQuote(_ amount: Double, capturedAt: Date) throws {
+                let context = ModelContext(container)
+                context.autosaveEnabled = false
+                let price = NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgCSV,
+                    sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: capturedAt)
+                let stored = QuoteCache(context: context).storeIfNewer(price, key: key,
+                    successfulCheckAt: capturedAt, saveImmediately: false)
+                XCTAssertEqual(stored, price)
+                try context.save()
+            }
+            try persistFixtureQuote(42, capturedAt: date.addingTimeInterval(-3600))
+            let seeded = await store.quotes(forKeys: [key.rawValue], now: date)
+            XCTAssertEqual(try XCTUnwrap(seeded[key.rawValue]).unitMarketPriceUSD, 42,
+                "Fixture must contain durable last-known evidence before Browse checks it")
             let first = browse()
             await first.setQuoteStoreProvider { _ in store }
             await first.resetPriceResolution(for: [summary.id])
@@ -1307,9 +1323,7 @@ final class BrowseFeatureTests: XCTestCase {
                 XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42, "Last-known evidence remains available")
             }
 
-            await store.store([key: NormalizedPrice(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgCSV,
-                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-60))],
-                successfulCheckAt: date.addingTimeInterval(-60))
+            try persistFixtureQuote(50, capturedAt: date.addingTimeInterval(-60))
             let restored = browse()
             await restored.setQuoteStoreProvider { _ in store }
             let restoredDetailQuotes = await restored.referenceQuotes(for: summary, variants: [.holo])

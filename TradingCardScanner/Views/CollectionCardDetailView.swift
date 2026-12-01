@@ -1427,7 +1427,10 @@ private struct CollectionCardDetailContent: View {
             motionSource: cardFinishMotion,
             motionUsage: .detail,
             allowsLiveMotion: presentationActive,
-            tracksScrollVisibility: true
+            tracksScrollVisibility: true,
+            allowsMaterialDetail: true,
+            allowsSpecializedEvidence: card.cardGame == .magic && !card.isUnverified
+                && card.identityResolution != nil && card.identityResolution != .imported
         )
     }
 

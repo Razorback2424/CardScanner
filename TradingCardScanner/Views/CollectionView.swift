@@ -1630,7 +1630,8 @@ struct CollectionCardTile: View {
             cornerRadius: 10,
             motionSource: cardFinishMotion,
             allowsLiveMotion: allowsLiveFinishMotion,
-            tracksScrollVisibility: true
+            tracksScrollVisibility: true,
+            allowsMaterialGrid: true
         )
     }
 

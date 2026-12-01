@@ -4158,6 +4158,7 @@ struct CatalogArtworkView: View {
     var providerSetID: String? = nil
     /// The exact marketplace product, pictured only after every catalog source.
     var marketProductID: String? = nil
+    var finishOverlay: CardFinishOverlay? = nil
 
     private var artworkSource: CatalogCardArtworkSource {
         CatalogCardArtworkSource(
@@ -4177,7 +4178,8 @@ struct CatalogArtworkView: View {
     var body: some View {
         CatalogCachedImage(
             url: artworkSource.primaryURL,
-            fallbacks: artworkSource.fallbacks
+            fallbacks: artworkSource.fallbacks,
+            finishOverlay: finishOverlay
         )
         // Clip the fitted picture, not the frame around it: a product photo
         // is slightly narrower than the frame, so a frame clip misses its
