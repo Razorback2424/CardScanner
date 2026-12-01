@@ -22,6 +22,7 @@ final class CardFinishPerformanceDiagnostics {
     private(set) var legacySurfaceEvaluationCount = 0
     private(set) var shaderSurfaceEvaluationCount = 0
     private(set) var materialSurfaceEvaluationCount = 0
+    private(set) var specializedSurfaceEvaluationCount = 0
     private(set) var shaderCompilationSuccessCount = 0
     private(set) var shaderCompilationFailureCount = 0
     private(set) var shaderCompilationMilliseconds: Double = 0
@@ -60,6 +61,7 @@ final class CardFinishPerformanceDiagnostics {
         legacySurfaceEvaluationCount = 0
         shaderSurfaceEvaluationCount = 0
         materialSurfaceEvaluationCount = 0
+        specializedSurfaceEvaluationCount = 0
         // Compile totals are process-lifetime: an experimental host can
         // finish compiling before the fixture resets its scenario counters.
         registrationCount = 0
@@ -128,6 +130,7 @@ final class CardFinishPerformanceDiagnostics {
         case .shader:
             shaderSurfaceEvaluationCount += 1
             if model == .material { materialSurfaceEvaluationCount += 1 }
+            if model == .specialized { specializedSurfaceEvaluationCount += 1 }
         }
 #endif
     }
@@ -203,6 +206,7 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
     case materialDetail
     case materialStaticGrid
     case materialLiveGrid
+    case specializedDetail
 
     enum Backend: Equatable, Sendable {
         case legacy
@@ -220,6 +224,8 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
             return shaderAvailable ? .shader : .legacy
         case .materialDetail:
             return shaderAvailable && allowsMaterialDetail ? .shader : .legacy
+        case .specializedDetail:
+            return shaderAvailable && allowsMaterialDetail && plan.specializedPattern != nil ? .shader : .legacy
         case .materialStaticGrid, .materialLiveGrid:
             return shaderAvailable && (allowsMaterialDetail || allowsMaterialGrid) ? .shader : .legacy
         }
@@ -230,6 +236,7 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
         case .automatic, .legacy: nil
         case .shader: .slice2
         case .materialDetail, .materialStaticGrid, .materialLiveGrid: .material
+        case .specializedDetail: .specialized
         }
     }
 
@@ -245,10 +252,49 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
         switch self {
         case .materialDetail:
             return allowsMaterialDetail ? .material : .slice2
+        case .specializedDetail:
+            return allowsMaterialDetail ? .specialized : .slice2
         case .materialStaticGrid, .materialLiveGrid:
             return allowsMaterialDetail || allowsMaterialGrid ? .material : .slice2
         default:
             return .slice2
+        }
+    }
+}
+
+/// Rendering-only motifs. No persisted identity, pattern detection, or masks.
+enum CardFoilSpecializedPattern: Int, CaseIterable, Identifiable, Sendable {
+    case etched = 1, textured, surge, galaxy, cosmos
+    var id: Self { self }
+    var label: String {
+        switch self {
+        case .etched: "Etched"
+        case .textured: "Textured"
+        case .surge: "Surge"
+        case .galaxy: "Galaxy"
+        case .cosmos: "Cosmos (lab only)"
+        }
+    }
+
+    /// Exact Magic finish/treatment evidence only. Unknown or conflicting
+    /// surface treatments stay on the prior renderer; never infer from rarity.
+    static func select(variant: PhysicalVariant?, treatments: [MagicTreatment]) -> Self? {
+        guard let variant else { return nil }
+        let applicable = Set(treatments.filter {
+            $0.requiredFinishes.contains(where: { $0.id == variant.id })
+        })
+        // Unknown treatment metadata cannot authorize a named approximation.
+        guard !treatments.contains(where: { if case .unclassified = $0 { return true }; return false }) else { return nil }
+        if variant.id == PhysicalVariant.etched.id {
+            return applicable.isEmpty ? .etched : nil
+        }
+        guard variant.id == PhysicalVariant.foil.id, applicable.count == 1,
+              let treatment = applicable.first else { return nil }
+        switch treatment {
+        case .textured: return .textured
+        case .surgeFoil: return .surge
+        case .galaxyFoil: return .galaxy
+        default: return nil
         }
     }
 }
@@ -264,6 +310,7 @@ struct CardFinishRenderPlan: Equatable, Sendable {
     let isReverse: Bool
     let mode: Mode
     let material: CardFinishMaterial?
+    var specializedPattern: CardFoilSpecializedPattern? = nil
 
     var coverage: CardFinishCoverage {
         guard mode != .disabled else { return .none }
@@ -278,18 +325,23 @@ struct CardFinishRenderPlan: Equatable, Sendable {
         reduceMotion: Bool,
         reduceTransparency: Bool,
         policy: CardFinishPerformancePolicy,
-        allowsLiveMotion: Bool = true
+        allowsLiveMotion: Bool = true,
+        allowsSpecializedEvidence: Bool = false
     ) -> CardFinishRenderPlan {
         guard let variant,
               let resolution,
               resolution != .catalogSilent,
               resolution != .imported,
-              isSupportedSurface(variant),
               !reduceTransparency,
               policy != .disabled else {
             return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
         }
 
+        let pattern = allowsSpecializedEvidence
+            ? CardFoilSpecializedPattern.select(variant: variant, treatments: treatments) : nil
+        guard isSupportedSurface(variant) || pattern == .etched else {
+            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
+        }
         let isStatic = !allowsLiveMotion || reduceMotion
             || policy == .staticAll
             || (policy == .staticCollection && motionUsage == .passive)
@@ -297,7 +349,9 @@ struct CardFinishRenderPlan: Equatable, Sendable {
             ? .staticSurface
             : .live
 
-        return eligible(variant: variant, treatments: treatments, mode: mode)
+        var plan = eligible(variant: variant, treatments: treatments, mode: mode)
+        plan.specializedPattern = pattern
+        return plan
     }
 
     /// Catalog membership describes an available printing, not the finish of
@@ -862,6 +916,7 @@ struct CardFinishOverlay: View {
     let allowsMaterialDetail: Bool
     let allowsMaterialGrid: Bool
     private let catalogPreviewEvidence: VariantEvidence?
+    private let allowsSpecializedEvidence: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -886,7 +941,8 @@ struct CardFinishOverlay: View {
         tracksScrollVisibility: Bool = false,
         allowsMaterialDetail: Bool = false,
         allowsMaterialGrid: Bool = false,
-        catalogPreviewEvidence: VariantEvidence? = nil
+        catalogPreviewEvidence: VariantEvidence? = nil,
+        allowsSpecializedEvidence: Bool = false
     ) {
         self.variant = variant
         self.resolution = resolution
@@ -899,6 +955,7 @@ struct CardFinishOverlay: View {
         self.allowsMaterialDetail = allowsMaterialDetail
         self.allowsMaterialGrid = allowsMaterialGrid
         self.catalogPreviewEvidence = catalogPreviewEvidence
+        self.allowsSpecializedEvidence = allowsSpecializedEvidence
     }
 
     private var visibility: CardFinishVisibility {
@@ -930,7 +987,9 @@ struct CardFinishOverlay: View {
             reduceTransparency: reduceTransparency,
             policy: performancePolicy,
             allowsLiveMotion: visibility.allowsLiveMotion
-                && !rendererSelection.forcesStaticGrid(allowsMaterialGrid: allowsMaterialGrid)
+                && !rendererSelection.forcesStaticGrid(allowsMaterialGrid: allowsMaterialGrid),
+            allowsSpecializedEvidence: allowsSpecializedEvidence && allowsMaterialDetail
+                && rendererSelection == .specializedDetail && shaderReady
         )
     }
 
@@ -1186,7 +1245,7 @@ struct CardFinishPerformanceHUD: View {
                 Text("Finish perf · \(diagnostics.scenario) · \(diagnostics.rowCount) rows")
                     .font(.caption.weight(.semibold))
                 Text("renderers \(diagnostics.activeRendererCount) · policy \(diagnostics.overlayBodyEvaluationCount) · live \(diagnostics.liveWrapperEvaluationCount) · surface \(diagnostics.surfaceBodyEvaluationCount)")
-                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · slice 2 \(diagnostics.shaderSurfaceEvaluationCount - diagnostics.materialSurfaceEvaluationCount) · material \(diagnostics.materialSurfaceEvaluationCount)")
+                Text("legacy \(diagnostics.legacySurfaceEvaluationCount) · slice 2 \(diagnostics.shaderSurfaceEvaluationCount - diagnostics.materialSurfaceEvaluationCount - diagnostics.specializedSurfaceEvaluationCount) · material \(diagnostics.materialSurfaceEvaluationCount) · special \(diagnostics.specializedSurfaceEvaluationCount)")
                 Text("compile ok \(diagnostics.shaderCompilationSuccessCount) / fail \(diagnostics.shaderCompilationFailureCount) · \(diagnostics.shaderCompilationMilliseconds, specifier: "%.1f") ms")
                 Text("reg \(diagnostics.registrationCount) / unreg \(diagnostics.unregistrationCount) · start \(diagnostics.samplingStartCount) / stop \(diagnostics.samplingStopCount)")
                 Text("sensor \(diagnostics.sensorCallbackCount) · collection \(diagnostics.collectionDeliveryCount) · detail \(diagnostics.detailDeliveryCount)")

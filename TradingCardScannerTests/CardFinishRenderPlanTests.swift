@@ -365,6 +365,82 @@ final class CardFinishRenderPlanTests: XCTestCase {
         XCTAssertEqual(plan.coverage, .borderOnlyApproximation)
     }
 
+    func testSpecializedMotifsRequireExactCompatibleEvidence() {
+        XCTAssertEqual(CardFoilSpecializedPattern.select(variant: .etched, treatments: []), .etched)
+        XCTAssertEqual(CardFoilSpecializedPattern.select(variant: .foil, treatments: [.textured]), .textured)
+        XCTAssertEqual(CardFoilSpecializedPattern.select(variant: .foil, treatments: [.surgeFoil]), .surge)
+        XCTAssertEqual(CardFoilSpecializedPattern.select(variant: .foil, treatments: [.galaxyFoil]), .galaxy)
+        XCTAssertEqual(CardFoilSpecializedPattern.select(variant: .foil, treatments: [.serialized, .surgeFoil]), .surge)
+        for treatments: [MagicTreatment] in [[], [.cosmicFoil], [.neonInk],
+                                             [.surgeFoil, .textured],
+                                             [.textured, .surgeFoil],
+                                             [.galaxyFoil, .unclassified("future")]] {
+            XCTAssertNil(CardFoilSpecializedPattern.select(variant: .foil, treatments: treatments))
+        }
+        for variant in [PhysicalVariant.holo, .reverse, .nonfoil] {
+            XCTAssertNil(CardFoilSpecializedPattern.select(variant: variant, treatments: [.galaxyFoil]))
+        }
+        XCTAssertNil(CardFoilSpecializedPattern.select(variant: .etched, treatments: [.rippleFoil]))
+    }
+
+    func testSpecializedEtchedIsOptInAndRespectsEligibility() {
+        for allowed in [false, true] {
+            for resolution in [nil, VariantResolution.imported, .catalogSilent, confirmed] {
+                for reduceTransparency in [false, true] {
+                    let plan = CardFinishRenderPlan.make(
+                        variant: .etched, resolution: resolution, treatments: [],
+                        motionUsage: .detail, reduceMotion: true,
+                        reduceTransparency: reduceTransparency, policy: .live,
+                        allowsSpecializedEvidence: allowed
+                    )
+                    let eligible = allowed && resolution == confirmed && !reduceTransparency
+                    XCTAssertEqual(plan.mode, eligible ? .staticSurface : .disabled)
+                    XCTAssertEqual(plan.specializedPattern, eligible ? .etched : nil)
+                }
+            }
+        }
+    }
+
+    func testSpecializedRendererIsDetailScopedAndPreservesFallback() {
+        let plan = CardFinishRenderPlan.make(
+            variant: .foil, resolution: confirmed, treatments: [.surgeFoil],
+            motionUsage: .detail, reduceMotion: false, reduceTransparency: false,
+            policy: .live, allowsSpecializedEvidence: true
+        )
+        let selection = CardFinishRendererSelection.specializedDetail
+        XCTAssertEqual(plan.specializedPattern, .surge)
+        XCTAssertEqual(selection.experimentalModel, .specialized)
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true, allowsMaterialGrid: true), .legacy)
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: false, allowsMaterialDetail: true), .legacy)
+        XCTAssertEqual(selection.backend(for: plan, shaderAvailable: true, allowsMaterialDetail: true), .shader)
+        XCTAssertEqual(selection.shaderModel(allowsMaterialDetail: true), .specialized)
+        XCTAssertFalse(selection.enablesCatalogPreview)
+        let generic = CardFinishRenderPlan.make(
+            variant: .foil, resolution: confirmed, treatments: [],
+            motionUsage: .detail, reduceMotion: false, reduceTransparency: false,
+            policy: .live, allowsSpecializedEvidence: true
+        )
+        XCTAssertNil(generic.specializedPattern)
+        XCTAssertEqual(selection.backend(for: generic, shaderAvailable: true, allowsMaterialDetail: true), .legacy)
+        let disabled = CardFinishRenderPlan.make(
+            variant: .foil, resolution: confirmed, treatments: [.surgeFoil],
+            motionUsage: .detail, reduceMotion: false, reduceTransparency: false,
+            policy: .disabled, allowsSpecializedEvidence: true
+        )
+        XCTAssertNil(selection.backend(for: disabled, shaderAvailable: true, allowsMaterialDetail: true))
+    }
+
+    @MainActor
+    func testSpecializedShapeStyleCompilerOnDevice() async throws {
+#if targetEnvironment(simulator)
+        throw XCTSkip("Specialized shader compilation and rendering require physical-device verification.")
+#else
+        for pattern in CardFoilSpecializedPattern.allCases {
+            try await pattern.shader(tilt: .zero, intensity: 0.7).compile(as: .shapeStyle)
+        }
+#endif
+    }
+
     func testExplicitShaderRequiresAvailabilityAndNeverOverridesEligibility() {
         for policy in [CardFinishPerformancePolicy.live, .staticAll, .disabled] {
             let plan = CardFinishRenderPlan.make(
@@ -428,7 +504,7 @@ final class CardFinishRenderPlanTests: XCTestCase {
     @MainActor
     func testIndependentShaderGatesPreserveEitherSuccessfulModel() async {
         struct ExpectedFailure: Error {}
-        for failingModel in CardFoilShaderModel.allCases {
+        for failingModel in [CardFoilShaderModel.slice2, .material] {
             let slice2 = CardFoilCompilationGate {
                 if failingModel == .slice2 { throw ExpectedFailure() }
             }
@@ -439,11 +515,13 @@ final class CardFinishRenderPlanTests: XCTestCase {
             await candidate.prepare()
             XCTAssertTrue(slice2.status.isTerminal)
             XCTAssertTrue(candidate.status.isTerminal)
-            for model in CardFoilShaderModel.allCases {
+            for model in [CardFoilShaderModel.slice2, .material] {
                 XCTAssertEqual(model.isReady(slice2: slice2.status, material: candidate.status),
                                model != failingModel)
             }
         }
+        // Baseline compilation must never authorize the third shader.
+        XCTAssertFalse(CardFoilShaderModel.specialized.isReady(slice2: .ready, material: .ready))
     }
 
     @MainActor

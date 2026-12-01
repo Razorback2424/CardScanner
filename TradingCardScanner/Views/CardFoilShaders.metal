@@ -103,3 +103,66 @@ using namespace metal;
     float alpha = clamp(clamp(intensity, 0.0f, 1.0f)*reflection*fresnel, 0.0f, 0.58f);
     return half4(half3(clamp(color, 0.0f, 1.0f)*alpha), half(alpha));
 }
+
+// Slice 6: procedural, uncalibrated motif approximations. Existing entry
+// points above are untouched for control captures. No texture, clock,
+// source-layer sampling, or claimed printing-specific coverage.
+[[ stitchable ]] half4 cardFoilSpecializedSurface(
+    float2 position, float4 rect, float2 tilt, float intensity, float pattern
+) {
+    if (!all(isfinite(rect)) || !all(isfinite(position)) || !all(isfinite(tilt)) ||
+        !isfinite(intensity) || !isfinite(pattern) ||
+        rect.z <= 0.0f || rect.w <= 0.0f || intensity <= 0.0f ||
+        pattern < 1.0f || pattern > 5.0f) {
+        return half4(0.0h);
+    }
+    float2 uv = clamp((position - rect.xy) / rect.zw, 0.0f, 1.0f);
+    float2 t = clamp(tilt, -1.0f, 1.0f);
+    constexpr float tau = 6.28318530718f;
+    float along = dot(uv - 0.5f, normalize(float2(0.48f, 1.0f)));
+    float across = dot(uv - 0.5f, normalize(float2(1.0f, -0.48f)));
+    float drive = dot(t, float2(0.28f, 0.18f));
+    float span = min(rect.z, rect.w);
+    float lobe = exp(-5.0f * (along - drive) * (along - drive));
+    float phase = 1.6f*along + 0.50f*t.x - 0.35f*t.y;
+    float3 spectrum = 0.5f + 0.5f*cos(tau*(phase + float3(0.0f, 0.333333f, 0.666667f)));
+    float3 tint = mix(float3(1.0f), spectrum, 0.45f);
+    float reflection = 0.14f * lobe;
+    int kind = int(pattern);
+
+    if (kind == 1 || kind == 2) {
+        // Etched: quiet satin microstructure. Textured: stronger directional
+        // ridges, without inventing the actual printed embossing layout.
+        float frequency = kind == 1 ? 24.0f : 15.0f;
+        float fade = smoothstep(3.0f, 8.0f, span/(frequency*1.5f));
+        float ridges = 0.5f + 0.5f*cos(tau*frequency*(across + 0.10f*sin(tau*along)));
+        float response = 0.5f + 0.5f*cos(tau*(across + 0.45f*t.x - 0.25f*t.y));
+        reflection = lobe*(0.16f + fade*(kind == 1 ? 0.10f : 0.25f)*ridges*response);
+        tint = mix(float3(1.0f), spectrum, kind == 1 ? 0.10f : 0.35f);
+    } else if (kind == 3) {
+        // Surge: broad curving waves fixed in the card coordinate system;
+        // only reflection brightness and color move with tilt.
+        float wave = 0.5f + 0.5f*cos(tau*(5.0f*along + 0.6f*sin(tau*across)));
+        float sweep = exp(-18.0f*(along-drive)*(along-drive));
+        reflection = 0.12f*lobe + 0.35f*sweep*wave*wave;
+        tint = mix(float3(1.0f), spectrum, 0.55f);
+    } else {
+        // Galaxy and lab-only cosmos: bounded, deterministic spatial glints.
+        // Fade fine features at small sizes rather than shimmer subpixels.
+        float cells = kind == 4 ? 19.0f : 10.0f;
+        float2 grid = uv*cells;
+        float2 cell = floor(grid);
+        float seed = fract(sin(dot(cell, float2(127.1f, 311.7f)))*43758.5453f);
+        float2 center = 0.30f + 0.40f*float2(seed, fract(seed*19.37f));
+        float distance = length(fract(grid)-center);
+        float radius = kind == 4 ? 0.13f : 0.24f;
+        float dotShape = 1.0f - smoothstep(radius*0.45f, radius, distance);
+        float angle = 0.5f + 0.5f*cos(tau*(seed + 0.47f*t.x - 0.31f*t.y));
+        float fade = smoothstep(8.0f, 20.0f, span/cells);
+        reflection = 0.11f*lobe + 0.41f*fade*dotShape*angle*angle*lobe*step(0.34f, seed);
+        float3 glint = 0.5f + 0.5f*cos(tau*(seed + phase + float3(0.0f, 0.333333f, 0.666667f)));
+        tint = mix(float3(1.0f), glint, 0.38f);
+    }
+    float alpha = clamp(clamp(intensity, 0.0f, 1.0f)*reflection, 0.0f, 0.58f);
+    return half4(half3(clamp(tint, 0.0f, 1.0f)*alpha), half(alpha));
+}
