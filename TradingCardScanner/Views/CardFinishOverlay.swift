@@ -201,6 +201,8 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
     case legacy
     case shader
     case materialDetail
+    case materialStaticGrid
+    case materialLiveGrid
 
     enum Backend: Equatable, Sendable {
         case legacy
@@ -208,7 +210,8 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
     }
 
     func backend(for plan: CardFinishRenderPlan, shaderAvailable: Bool = false,
-                 allowsMaterialDetail: Bool = false) -> Backend? {
+                 allowsMaterialDetail: Bool = false,
+                 allowsMaterialGrid: Bool = false) -> Backend? {
         guard plan.mode != .disabled, plan.material != nil, plan.coverage != .none else { return nil }
         switch self {
         case .automatic, .legacy:
@@ -217,6 +220,8 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
             return shaderAvailable ? .shader : .legacy
         case .materialDetail:
             return shaderAvailable && allowsMaterialDetail ? .shader : .legacy
+        case .materialStaticGrid, .materialLiveGrid:
+            return shaderAvailable && (allowsMaterialDetail || allowsMaterialGrid) ? .shader : .legacy
         }
     }
 
@@ -224,12 +229,27 @@ enum CardFinishRendererSelection: String, Equatable, Sendable {
         switch self {
         case .automatic, .legacy: nil
         case .shader: .slice2
-        case .materialDetail: .material
+        case .materialDetail, .materialStaticGrid, .materialLiveGrid: .material
         }
     }
 
-    func shaderModel(allowsMaterialDetail: Bool) -> CardFoilShaderModel {
-        self == .materialDetail && allowsMaterialDetail ? .material : .slice2
+    var enablesCatalogPreview: Bool {
+        self == .materialStaticGrid || self == .materialLiveGrid
+    }
+
+    func forcesStaticGrid(allowsMaterialGrid: Bool) -> Bool {
+        self == .materialStaticGrid && allowsMaterialGrid
+    }
+
+    func shaderModel(allowsMaterialDetail: Bool, allowsMaterialGrid: Bool = false) -> CardFoilShaderModel {
+        switch self {
+        case .materialDetail:
+            return allowsMaterialDetail ? .material : .slice2
+        case .materialStaticGrid, .materialLiveGrid:
+            return allowsMaterialDetail || allowsMaterialGrid ? .material : .slice2
+        default:
+            return .slice2
+        }
     }
 }
 
@@ -270,7 +290,6 @@ struct CardFinishRenderPlan: Equatable, Sendable {
             return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
         }
 
-        let family = treatments.first?.sheenFamily ?? .dispersed
         let isStatic = !allowsLiveMotion || reduceMotion
             || policy == .staticAll
             || (policy == .staticCollection && motionUsage == .passive)
@@ -278,6 +297,30 @@ struct CardFinishRenderPlan: Equatable, Sendable {
             ? .staticSurface
             : .live
 
+        return eligible(variant: variant, treatments: treatments, mode: mode)
+    }
+
+    /// Catalog membership describes an available printing, not the finish of
+    /// a scanned or owned copy. Never manufacture a VariantResolution here.
+    /// Keep the first preview deliberately conservative: exact, verified
+    /// catalog membership, no inferred options and no motion registration.
+    static func makeCatalogPreview(
+        variant: PhysicalVariant?, evidence: VariantEvidence,
+        treatments: [MagicTreatment], reduceTransparency: Bool,
+        policy: CardFinishPerformancePolicy
+    ) -> CardFinishRenderPlan {
+        guard let variant, evidence.physicalCoverageVerified,
+              evidence.catalogVariants.contains(where: { $0.id == variant.id }),
+              VariantResolver.options(for: evidence).contains(where: { $0.id == variant.id }),
+              isSupportedSurface(variant), !reduceTransparency, policy != .disabled else {
+            return CardFinishRenderPlan(family: nil, isReverse: false, mode: .disabled, material: nil)
+        }
+        return eligible(variant: variant, treatments: treatments, mode: .staticSurface)
+    }
+
+    private static func eligible(variant: PhysicalVariant, treatments: [MagicTreatment],
+                                 mode: Mode) -> CardFinishRenderPlan {
+        let family = treatments.first?.sheenFamily ?? .dispersed
         // Preserve the existing first-treatment family behavior for visual
         // parity. More specific, order-independent treatment mapping is a
         // separate evidence/calibration change, not part of this refactor.
@@ -815,8 +858,10 @@ struct CardFinishOverlay: View {
     let motionUsage: CardFinishMotionUsage
     let allowsLiveMotion: Bool
     let tracksScrollVisibility: Bool
-    // Only the Collection detail artwork call site grants this scope.
+    // Only explicitly scoped detail/grid artwork grants these experiments.
     let allowsMaterialDetail: Bool
+    let allowsMaterialGrid: Bool
+    private let catalogPreviewEvidence: VariantEvidence?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -839,7 +884,9 @@ struct CardFinishOverlay: View {
         motionUsage: CardFinishMotionUsage = .passive,
         allowsLiveMotion: Bool = true,
         tracksScrollVisibility: Bool = false,
-        allowsMaterialDetail: Bool = false
+        allowsMaterialDetail: Bool = false,
+        allowsMaterialGrid: Bool = false,
+        catalogPreviewEvidence: VariantEvidence? = nil
     ) {
         self.variant = variant
         self.resolution = resolution
@@ -850,6 +897,8 @@ struct CardFinishOverlay: View {
         self.allowsLiveMotion = allowsLiveMotion
         self.tracksScrollVisibility = tracksScrollVisibility
         self.allowsMaterialDetail = allowsMaterialDetail
+        self.allowsMaterialGrid = allowsMaterialGrid
+        self.catalogPreviewEvidence = catalogPreviewEvidence
     }
 
     private var visibility: CardFinishVisibility {
@@ -863,7 +912,16 @@ struct CardFinishOverlay: View {
     }
 
     private var renderPlan: CardFinishRenderPlan {
-        CardFinishRenderPlan.make(
+        if let evidence = catalogPreviewEvidence {
+            // The catalog experiment is additive only after compilation.
+            // No legacy sheen on catalog art if compilation fails.
+            return CardFinishRenderPlan.makeCatalogPreview(
+                variant: variant, evidence: evidence, treatments: treatments,
+                reduceTransparency: reduceTransparency,
+                policy: rendererSelection.enablesCatalogPreview && shaderReady ? performancePolicy : .disabled
+            )
+        }
+        return CardFinishRenderPlan.make(
             variant: variant,
             resolution: resolution,
             treatments: treatments,
@@ -872,6 +930,7 @@ struct CardFinishOverlay: View {
             reduceTransparency: reduceTransparency,
             policy: performancePolicy,
             allowsLiveMotion: visibility.allowsLiveMotion
+                && !rendererSelection.forcesStaticGrid(allowsMaterialGrid: allowsMaterialGrid)
         )
     }
 
@@ -897,9 +956,12 @@ struct CardFinishOverlay: View {
             if let backend = rendererSelection.backend(
                 for: plan,
                 shaderAvailable: shaderReady,
-                allowsMaterialDetail: allowsMaterialDetail
+                allowsMaterialDetail: allowsMaterialDetail,
+                allowsMaterialGrid: allowsMaterialGrid
             ) {
-                let model = rendererSelection.shaderModel(allowsMaterialDetail: allowsMaterialDetail)
+                let model = rendererSelection.shaderModel(
+                    allowsMaterialDetail: allowsMaterialDetail, allowsMaterialGrid: allowsMaterialGrid
+                )
                 if plan.mode == .live {
                     CardFinishLiveRenderer(
                         renderPlan: plan,
