@@ -172,6 +172,127 @@ final class CardFinishMotionSourceTests: XCTestCase {
         XCTAssertTrue(sampler.isStopped)
     }
 
+    func testLifecycleReconcilesLiveStaticDisabledAndDisappearance() {
+        let sampler = TestMotionSampler()
+        let source = CardFinishMotionSource(sampler: sampler, reduceMotionEnabled: { false })
+        let lifecycle = CardFinishLifecycle()
+
+        lifecycle.reconcile(source: source, usage: .detail, mode: .live, isVisible: false)
+        XCTAssertEqual(source.activeRegistrationCount, 0)
+        lifecycle.reconcile(source: source, usage: .detail, mode: .live, isVisible: true)
+        lifecycle.reconcile(source: source, usage: .detail, mode: .live, isVisible: true)
+        XCTAssertEqual(source.activeRegistrationCount, 1)
+        XCTAssertEqual(sampler.startCount, 1)
+
+        lifecycle.reconcile(source: source, usage: .detail, mode: .staticSurface, isVisible: true)
+        XCTAssertEqual(source.activeRegistrationCount, 0)
+        XCTAssertTrue(sampler.isStopped)
+        lifecycle.reconcile(source: source, usage: .detail, mode: .live, isVisible: true)
+        XCTAssertEqual(source.activeRegistrationCount, 1)
+        XCTAssertEqual(sampler.startCount, 2)
+        lifecycle.reconcile(source: source, usage: .detail, mode: .disabled, isVisible: true)
+        XCTAssertEqual(source.activeRegistrationCount, 0)
+        lifecycle.reconcile(source: source, usage: .detail, mode: .live, isVisible: true)
+        lifecycle.disappear()
+        lifecycle.disappear()
+        XCTAssertEqual(source.activeRegistrationCount, 0)
+        XCTAssertTrue(sampler.isStopped)
+    }
+
+    func testEachVisibilityGateReconcilesThroughRealMotionSource() {
+        let sampler = TestMotionSampler()
+        let source = CardFinishMotionSource(sampler: sampler, reduceMotionEnabled: { false })
+        let lifecycle = CardFinishLifecycle()
+        func reconcile(_ visibility: CardFinishVisibility) {
+            let plan = CardFinishRenderPlan.make(
+                variant: .foil, resolution: .uniqueInCatalog, treatments: [],
+                motionUsage: .detail, reduceMotion: false, reduceTransparency: false,
+                policy: .live, allowsLiveMotion: visibility.allowsLiveMotion
+            )
+            lifecycle.reconcile(source: source, usage: .detail,
+                                mode: plan.mode, isVisible: visibility.hasAppeared)
+        }
+        let active = CardFinishVisibility(hasAppeared: true, sceneActive: true,
+            screenActive: true, presentationAllowsMotion: true, scrollViewportVisible: true)
+        let inactive: [CardFinishVisibility] = [
+            .init(hasAppeared: false, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: false, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: false,
+                  presentationAllowsMotion: true, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: false, scrollViewportVisible: true),
+            .init(hasAppeared: true, sceneActive: true, screenActive: true,
+                  presentationAllowsMotion: true, scrollViewportVisible: false)
+        ]
+        for gate in inactive {
+            reconcile(active)
+            XCTAssertEqual(source.activeRegistrationCount, 1)
+            reconcile(gate)
+            XCTAssertEqual(source.activeRegistrationCount, 0)
+            XCTAssertTrue(sampler.isStopped)
+        }
+        reconcile(.init(hasAppeared: true, sceneActive: true, screenActive: true,
+                        presentationAllowsMotion: true, scrollViewportVisible: nil))
+        XCTAssertEqual(source.activeRegistrationCount, 1)
+        lifecycle.disappear()
+    }
+
+    func testLifecycleReplacesSourceAndUsageWithoutLeakingRegistration() {
+        let first = CardFinishMotionSource(sampler: TestMotionSampler(), reduceMotionEnabled: { false })
+        let secondSampler = TestMotionSampler()
+        let second = CardFinishMotionSource(sampler: secondSampler, reduceMotionEnabled: { false })
+        let lifecycle = CardFinishLifecycle()
+        lifecycle.reconcile(source: first, usage: .detail, mode: .live, isVisible: true)
+        lifecycle.reconcile(source: second, usage: .detail, mode: .live, isVisible: true)
+        XCTAssertEqual(first.activeRegistrationCount, 0)
+        XCTAssertEqual(second.activeRegistrationCount, 1)
+        lifecycle.reconcile(source: second, usage: .passive, mode: .live, isVisible: true)
+        XCTAssertEqual(second.activeRegistrationCount, 1)
+        XCTAssertEqual(secondSampler.interval, 1.0 / 30.0, accuracy: 0.0001)
+        lifecycle.disappear()
+        XCTAssertEqual(second.activeRegistrationCount, 0)
+    }
+
+    func testOldCallbackCannotEstablishReferenceAfterStopAndRestart() {
+        let sampler = TestMotionSampler()
+        var now = 0.0
+        let source = CardFinishMotionSource(sampler: sampler, now: { now }, reduceMotionEnabled: { false })
+        let owner = TestRegistrationOwner()
+        let first = source.register(.detail, owner: owner)
+        let stale = sampler.retainedHandler
+        source.unregister(first)
+        let second = source.register(.detail, owner: owner)
+        let channel = source.channel(for: .detail)
+        stale?(CardFinishMotionAttitude(roll: 0.8, pitch: 0))
+        XCTAssertEqual(channel.deliveredSampleCount, 0)
+        sampler.emit(roll: 0.1, pitch: 0)
+        XCTAssertEqual(channel.tilt, .zero)
+        now += 1.0 / 60.0
+        sampler.emit(roll: 0.2, pitch: 0)
+        XCTAssertGreaterThan(channel.tilt.width, 0)
+        source.unregister(second)
+        stale?(CardFinishMotionAttitude(roll: -0.8, pitch: 0))
+        XCTAssertEqual(channel.tilt, .zero)
+    }
+
+    func testOldCallbackCannotCrossCadenceRestart() {
+        let sampler = TestMotionSampler()
+        let source = CardFinishMotionSource(sampler: sampler, reduceMotionEnabled: { false })
+        let owner = TestRegistrationOwner()
+        let passive = source.register(.passive, owner: owner)
+        let stale = sampler.retainedHandler
+        let detail = source.register(.detail, owner: owner)
+        stale?(CardFinishMotionAttitude(roll: 0.8, pitch: 0))
+        XCTAssertEqual(source.channel(for: .detail).deliveredSampleCount, 0)
+        XCTAssertEqual(source.channel(for: .passive).deliveredSampleCount, 0)
+        sampler.emit(roll: 0.1, pitch: 0)
+        XCTAssertEqual(source.channel(for: .detail).tilt, .zero)
+        source.unregister(detail)
+        source.unregister(passive)
+    }
+
     func testQueuedSensorCallbackAfterReduceMotionStopsWithoutDelivery() {
         let sampler = TestMotionSampler()
         var reduceMotionEnabled = false
@@ -204,11 +325,14 @@ private final class TestMotionSampler: CardFinishMotionSampler {
     var isStopped = true
     var interval: TimeInterval = 0
     private var handler: ((CardFinishMotionAttitude) -> Void)?
+    var retainedHandler: ((CardFinishMotionAttitude) -> Void)? { handler }
+    private(set) var startCount = 0
 
     func start(
         interval: TimeInterval,
         handler: @escaping (CardFinishMotionAttitude) -> Void
     ) {
+        startCount += 1
         self.interval = interval
         self.handler = handler
         isStopped = false
