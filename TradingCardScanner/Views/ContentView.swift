@@ -392,7 +392,7 @@ struct ContentView: View {
     private static let collectionDebugRoutes: Set<String> = [
         "SealedArtwork", "CardMovement", "CardDetail", "TrustCardDetail", "CollectionTiles",
         "CollectionTilesLongContent", "CollectionFinishPerformance", "MagicTreatmentSlice4",
-        "OwnedPriceReview",
+        "OwnedPriceReview", "ArtworkBloomDetail",
     ]
 #endif
 
@@ -422,7 +422,7 @@ struct ContentView: View {
 
     private var isCardDetailDebugRoute: Bool {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
-        return debugRoute == "CardDetail" || debugRoute == "TrustCardDetail"
+        return debugRoute == "CardDetail" || debugRoute == "TrustCardDetail" || debugRoute == "ArtworkBloomDetail"
 #else
         return false
 #endif
@@ -430,7 +430,7 @@ struct ContentView: View {
 
     private var isTrustCardDetailDebugRoute: Bool {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
-        return debugRoute == "TrustCardDetail"
+        return debugRoute == "TrustCardDetail" || debugRoute == "ArtworkBloomDetail"
 #else
         return false
 #endif
@@ -568,6 +568,22 @@ struct ContentView: View {
                 in: modelContext
             )
             history.range = .oneMonth
+#if DEBUG
+        case "ArtworkBloomDetail":
+            // The trust fixture row, shown with a local card front passed as
+            // `-ui_bloom_artwork_path`, so the real detail renders that art.
+            let key = PortfolioDebugFixtures.seedTrustProvenanceIfNeeded(
+                in: modelContext, resolution: .uniqueInCatalog)
+            if let key, let index = ProcessInfo.processInfo.arguments.firstIndex(of: "-ui_bloom_artwork_path"),
+               ProcessInfo.processInfo.arguments.indices.contains(index + 1),
+               let data = FileManager.default.contents(atPath: ProcessInfo.processInfo.arguments[index + 1]),
+               let filename = CollectionArtworkStore.save(data) {
+                try? CollectionArtworkStore.set(filename: filename, for: key, in: modelContext)
+                try? modelContext.save()
+            }
+            debugCardDetailCollectionKey = key
+            history.range = .oneMonth
+#endif
         case "TrustCardDetail":
             debugCardDetailCollectionKey = PortfolioDebugFixtures.seedTrustProvenanceIfNeeded(
                 in: modelContext,

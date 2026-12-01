@@ -94,6 +94,25 @@ if [[ "$ROUTE" == Centering* ]]; then
   MARKER_PATH="$CONTAINER_PATH/Documents/centering-ui-ready.json"
   MARKER_PATTERN='presentedImageFrame'
   MARKER_ARTIFACT='centering-geometry.json'
+elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
+  CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
+  MARKER_PATH="$CONTAINER_PATH/Documents/artwork-atmosphere-ui-ready.json"
+  MARKER_PATTERN='artworkAtmosphereReady'
+  MARKER_ARTIFACT='artwork-atmosphere-ready.json'
+  if [[ -n "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" ]]; then
+    mkdir -p "$CONTAINER_PATH/Documents"
+    fixture="$CONTAINER_PATH/Documents/atmosphere-fixture.${UI_ATMOSPHERE_ARTWORK_SOURCE##*.}"
+    cp "$UI_ATMOSPHERE_ARTWORK_SOURCE" "$fixture"
+    LAUNCH_ARGS+=("-ui_atmosphere_artwork_path" "$fixture")
+    if [[ -n "${UI_ATMOSPHERE_FIXTURE_LABEL:-}" ]]; then
+      LAUNCH_ARGS+=("-ui_atmosphere_fixture_label" "$UI_ATMOSPHERE_FIXTURE_LABEL")
+    fi
+  fi
+  LAUNCH_ARGS+=("-ui_atmosphere_fixture_id" "${UI_ATMOSPHERE_FIXTURE_ID:-}"
+                "-ui_atmosphere_crop" "${UI_ATMOSPHERE_CROP:-cardAware}"
+                "-ui_atmosphere_edge" "${UI_ATMOSPHERE_EDGE:-0}" "-ui_atmosphere_preblur" "${UI_ATMOSPHERE_PREBLUR:-0}")
+  LAUNCH_ARGS+=("-ui_atmosphere_phase" "${UI_ATMOSPHERE_PHASE:-0}" "-ui_atmosphere_hz" "${UI_ATMOSPHERE_HZ:-30}"
+                "-ui_atmosphere_height" "${UI_ATMOSPHERE_HEIGHT:-390}" "-ui_atmosphere_motion" "${UI_ATMOSPHERE_MOTION:-0}")
 elif [[ "$ROUTE" == "PricingSettingsReview" || "$ROUTE" == "StorageSettingsReview" ]]; then
   CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
   MARKER_PATH="$CONTAINER_PATH/Documents/settings-ui-ready.json"
@@ -158,6 +177,25 @@ import json, sys
 record = json.load(open(sys.argv[1]))
 if record.get("inputSHA256") != sys.argv[2]:
     raise SystemExit("The rendered input hash does not match the requested development image")
+PY
+  fi
+  if [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
+    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" "${UI_ATMOSPHERE_MOTION:-0}" <<'PY'
+import hashlib, json, sys
+record = json.load(open(sys.argv[1]))
+if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") != sys.argv[2]
+        or record.get("shaderPrepared") is not True or record.get("shaderFailed") is not False
+        or record.get("readiness", "ready") != "ready"):
+    raise SystemExit(f"Requested atmosphere renderer did not prepare: {record}")
+if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "local"):
+    raise SystemExit(f"Requested artwork was not loaded: {record}")
+if sys.argv[4] == "1" and record.get("motionActive") is not True:
+    raise SystemExit(f"Requested motion is not active: {record}")
+if sys.argv[3]:
+    with open(sys.argv[3], "rb") as fixture:
+        expected = hashlib.sha256(fixture.read()).hexdigest()
+    if record.get("fixtureSHA256") != expected:
+        raise SystemExit(f"Rendered fixture digest mismatch: {record}")
 PY
   fi
   cp "$MARKER_PATH" "$ARTIFACTS_DIR/$MARKER_ARTIFACT"

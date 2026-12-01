@@ -1,7 +1,19 @@
 import SwiftUI
 import SwiftData
 
+// Explicit opt-in optimized harness. The production App type remains
+// compiled for its static session metadata, but is not instantiated here.
+#if ARTWORK_ATMOSPHERE_LAB
 @main
+struct ArtworkAtmosphereProfilingApp: App {
+    var body: some Scene {
+        WindowGroup { ArtworkAtmosphereLab() }
+    }
+}
+#endif
+#if !ARTWORK_ATMOSPHERE_LAB
+@main
+#endif
 struct TradingCardScannerApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var runtimes: CardGameRuntimeContainer?
@@ -15,6 +27,11 @@ struct TradingCardScannerApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+        // The opt-in graphics route must not prepare catalogs, configure
+        // pricing, or start a storage session.
+        if ArtworkAtmosphereLab.isRequested { return }
+#endif
         CollectionWriteSerializer.enforcesOwnershipRule =
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         // Proxy builds: gap filling on by default; retire any saved customer key.
@@ -37,12 +54,26 @@ struct TradingCardScannerApp: App {
     @MainActor static var lastBootstrapErrorCategory: String?
 
     var body: some Scene {
+        WindowGroup {
+#if DEBUG || ARTWORK_ATMOSPHERE_LAB
+            if ArtworkAtmosphereLab.isRequested {
+                ArtworkAtmosphereLab()
+            } else {
+                normalContent
+            }
+#else
+            normalContent
+#endif
+        }
+    }
+
+    private var normalContent: some View {
         // Register these scene dependencies before building the overlay host.
         // Storage can finish before catalog preparation; that later runtime
         // publication must rebuild the session branch as well.
         let storageState = storageBootstrap.state
         let preparedRuntimes = runtimes
-        return WindowGroup {
+        return Group {
             AppOpeningContainer(bootstrap: storageBootstrap, opening: opening) {
                 switch storageState {
                 case .ready(let session):

@@ -191,6 +191,7 @@ private struct CollectionCardDetailContent: View {
     @State private var artworkGeneration = 0
     @State private var pendingArtwork: ArtworkRequest?
     @State private var artworkAccent: ArtworkAccent?
+    @State private var bloomArtwork: CGImage?
     @State private var quantityState = CollectionDetailQuantityState()
     @State private var isOwnershipWritePending = false
     @State private var isPickingReportLink = false
@@ -268,7 +269,7 @@ private struct CollectionCardDetailContent: View {
 
     var body: some View {
         return ZStack {
-            AppCardDetailBackdrop(accent: reduceTransparency ? nil : artworkAccent)
+            ArtworkBloomBackdrop(accent: reduceTransparency ? nil : artworkAccent, artwork: bloomArtwork)
                 .ignoresSafeArea()
 
             ScrollViewReader { scrollProxy in
@@ -399,6 +400,10 @@ private struct CollectionCardDetailContent: View {
                 localFilename: localFilename,
                 remoteURL: remoteURL
             )
+            let derivative = await ArtworkBloomArtworkStore.derivative(
+                localFilename: localFilename, remoteURL: remoteURL)
+            guard !Task.isCancelled else { return }
+            bloomArtwork = derivative
         }
         .task(id: card.catalogProviderID ?? card.providerID) {
             guard !personalOnly else { return }
