@@ -94,18 +94,6 @@ if [[ "$ROUTE" == Centering* ]]; then
   MARKER_PATH="$CONTAINER_PATH/Documents/centering-ui-ready.json"
   MARKER_PATTERN='presentedImageFrame'
   MARKER_ARTIFACT='centering-geometry.json'
-elif [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
-  CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
-  MARKER_PATH="$CONTAINER_PATH/Documents/artwork-atmosphere-ui-ready.json"
-  MARKER_PATTERN='artworkAtmosphereReady'
-  MARKER_ARTIFACT='artwork-atmosphere-ready.json'
-  if [[ -n "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" ]]; then
-    fixture="$CONTAINER_PATH/Documents/atmosphere-fixture.${UI_ATMOSPHERE_ARTWORK_SOURCE##*.}"
-    cp "$UI_ATMOSPHERE_ARTWORK_SOURCE" "$fixture"
-    LAUNCH_ARGS+=("-ui_atmosphere_artwork_path" "$fixture")
-  fi
-  LAUNCH_ARGS+=("-ui_atmosphere_phase" "${UI_ATMOSPHERE_PHASE:-0}" "-ui_atmosphere_hz" "${UI_ATMOSPHERE_HZ:-30}"
-                "-ui_atmosphere_height" "${UI_ATMOSPHERE_HEIGHT:-390}" "-ui_atmosphere_motion" "${UI_ATMOSPHERE_MOTION:-0}")
 elif [[ "$ROUTE" == "PricingSettingsReview" || "$ROUTE" == "StorageSettingsReview" ]]; then
   CONTAINER_PATH="$("${SIMCTL[@]}" get_app_container "$UI_DEVICE_ID" "$BUNDLE_ID" data)"
   MARKER_PATH="$CONTAINER_PATH/Documents/settings-ui-ready.json"
@@ -170,17 +158,6 @@ import json, sys
 record = json.load(open(sys.argv[1]))
 if record.get("inputSHA256") != sys.argv[2]:
     raise SystemExit("The rendered input hash does not match the requested development image")
-PY
-  fi
-  if [[ "$ROUTE" == "ArtworkAtmosphereLab" ]]; then
-    python3 - "$MARKER_PATH" "${STATE:-legacy}" "${UI_ATMOSPHERE_ARTWORK_SOURCE:-}" <<'PY'
-import json, sys
-record = json.load(open(sys.argv[1]))
-if (record.get("artworkAtmosphereReady") is not True or record.get("renderer") != sys.argv[2]
-        or record.get("shaderPrepared") is not True or record.get("shaderFailed") is not False):
-    raise SystemExit(f"Requested atmosphere renderer did not prepare: {record}")
-if not record.get("hasArtwork") or (sys.argv[3] and record.get("fixture") != "local"):
-    raise SystemExit(f"Requested artwork was not loaded: {record}")
 PY
   fi
   cp "$MARKER_PATH" "$ARTIFACTS_DIR/$MARKER_ARTIFACT"
