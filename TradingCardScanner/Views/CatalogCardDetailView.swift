@@ -166,6 +166,9 @@ struct CatalogCardDetailView: View {
     @State private var ownershipChange: CatalogOwnershipChange?
     @State private var ownershipChangeTask: Task<Void, Never>?
     @State private var needsCatalogResolution = false
+    /// A checklist-only printing's exact product, recovered from the live
+    /// record and kept with the key it was recovered for.
+    @State private var recoveredDestination: (key: String, destination: TCGplayerLinkBuilder.Destination)?
     /// One transport per presentation, so the graded picker shares the app's
     /// pacing and request ledger rather than keeping its own.
     private let marketTransport = JustTCGTransport.shared
@@ -280,6 +283,16 @@ struct CatalogCardDetailView: View {
                 }
                 catalogUpdateSequence = update.sequence ?? catalogUpdateSequence
             }
+        }
+        .task(id: details.map(recoveryKey)) {
+            guard let details, !needsCatalogResolution,
+                  directDestination(details) == nil else { return }
+            let key = recoveryKey(details)
+            guard recoveredDestination?.key != key else { return }
+            let recovered = await PokemonMarketProductRecovery.shared.destination(
+                for: details.card, variant: selectedVariant(details.card), pokemonPrintRun: summary.pokemonPrintRun)
+            guard !Task.isCancelled, let recovered else { return }
+            recoveredDestination = (key, recovered)
         }
         .task(id: selectedQuoteRequest) {
             if let request = selectedQuoteRequest { await loadSelectedQuote(request) }
@@ -427,9 +440,29 @@ struct CatalogCardDetailView: View {
             collectorNumber: summary.collectorNumber,
             limitlessArtworkAuthorized: summary.limitlessArtworkAuthorized,
             providerID: summary.providerID,
-            providerSetID: summary.setID.providerID
+            providerSetID: summary.setID.providerID,
+            marketProductID: marketDestination(details)?.productID
         )
         .frame(maxHeight: 470)
+    }
+
+    private func directDestination(_ details: CatalogCardDetails) -> TCGplayerLinkBuilder.Destination? {
+        TCGplayerLinkBuilder.destination(
+            for: details.card, variant: selectedVariant(details.card), pokemonPrintRun: summary.pokemonPrintRun)
+    }
+
+    private func recoveryKey(_ details: CatalogCardDetails) -> String {
+        [details.card.providerID, selectedVariant(details.card)?.id ?? "", summary.pokemonPrintRun?.rawValue ?? ""]
+            .joined(separator: "|")
+    }
+
+    /// The exact product for the selected finish: the catalog's own, else one
+    /// recovered for this same printing and finish. Never a search.
+    private func marketDestination(_ details: CatalogCardDetails) -> TCGplayerLinkBuilder.Destination? {
+        guard !needsCatalogResolution else { return nil }
+        if let direct = directDestination(details) { return direct }
+        guard let recoveredDestination, recoveredDestination.key == recoveryKey(details) else { return nil }
+        return recoveredDestination.destination
     }
 
     /// The selected finish's saved copies, oldest first.
@@ -1015,8 +1048,7 @@ struct CatalogCardDetailView: View {
     /// marketplace leaves the app and says so with its trailing arrow.
     @ViewBuilder
     private func referenceList(_ details: CatalogCardDetails) -> some View {
-        let destination = needsCatalogResolution ? nil : TCGplayerLinkBuilder.destination(
-            for: details.card, variant: selectedVariant(details.card), pokemonPrintRun: summary.pokemonPrintRun)
+        let destination = marketDestination(details)
         let variant = selectedVariant(details.card)
         let showsPriceDetails = catalog.gameRegistry.supports(summary.game, .pricing) && !needsCatalogResolution
             && variant != nil

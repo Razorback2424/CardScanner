@@ -4156,6 +4156,8 @@ struct CatalogArtworkView: View {
     var limitlessArtworkAuthorized: Bool? = nil
     var providerID: String? = nil
     var providerSetID: String? = nil
+    /// The exact marketplace product, pictured only after every catalog source.
+    var marketProductID: String? = nil
 
     private var artworkSource: CatalogCardArtworkSource {
         CatalogCardArtworkSource(
@@ -4167,7 +4169,8 @@ struct CatalogArtworkView: View {
             prefersFullSize: prefersFullSize,
             limitlessArtworkAuthorized: limitlessArtworkAuthorized,
             providerID: providerID,
-            providerSetID: providerSetID
+            providerSetID: providerSetID,
+            marketProductID: marketProductID
         )
     }
 
@@ -4176,8 +4179,20 @@ struct CatalogArtworkView: View {
             url: artworkSource.primaryURL,
             fallbacks: artworkSource.fallbacks
         )
+        // Clip the fitted picture, not the frame around it: a product photo
+        // is slightly narrower than the frame, so a frame clip misses its
+        // white JPEG corners.
+        .clipShape(PrintedCardShape())
         .aspectRatio(0.727, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+/// A printed card's own corner, about 5% of its width (measured on TCGplayer
+/// product photos, whose JPEG corners are white rather than transparent). A
+/// fixed radius under-rounds large artwork and leaves those corners showing.
+struct PrintedCardShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(roundedRect: rect, cornerRadius: rect.width * 0.055)
     }
 }
 

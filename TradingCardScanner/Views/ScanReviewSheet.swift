@@ -51,6 +51,7 @@ struct ScanReviewSheet: View {
                     Group {
                         if artwork.primaryURL != nil {
                             CatalogCachedImage(url: artwork.primaryURL, fallbacks: artwork.fallbacks)
+                                .clipShape(PrintedCardShape())
                                 .aspectRatio(0.727, contentMode: .fit)
                         } else {
                             ContentUnavailableView("Image unavailable", systemImage: "photo")

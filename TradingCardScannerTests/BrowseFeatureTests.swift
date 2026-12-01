@@ -9627,6 +9627,35 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         }
     }
 
+    /// MEP and SVP promos publish no provider artwork for many cards. Their
+    /// Limitless keys were verified card by card, so every surface (Browse,
+    /// search, saved copies with no registry decision, and cached summaries
+    /// that still carry the old expansion-only `false`) derives the same art.
+    func testVerifiedPromoSeriesDeriveLimitlessArtworkOnEverySurface() throws {
+        let mep106 = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_106_R_EN.png"
+        for authorized in [nil, false, true] as [Bool?] {
+            let urls = try XCTUnwrap(LimitlessArtwork.urls(setCode: "MEP", collectorNumber: "106",
+                                                            authorizedBySignedRegistry: authorized))
+            XCTAssertEqual(urls.full.absoluteString, mep106)
+        }
+        XCTAssertNotNil(LimitlessArtwork.urls(setCode: "SVP", collectorNumber: "102"))
+        // Older promo series are not hosted under any verified key, and a
+        // non-numeric promo is never turned into a guessed key.
+        XCTAssertNil(LimitlessArtwork.urls(setCode: "SWSH", collectorNumber: "SWSH074"))
+        XCTAssertNil(LimitlessArtwork.urls(setCode: "SM", collectorNumber: "SM125"))
+        XCTAssertNil(LimitlessArtwork.urls(setCode: "MEP", collectorNumber: "Museum"))
+
+        let registry = PokemonCatalogRegistry.bundledSeed
+        XCTAssertTrue(LimitlessArtwork.authorizes(try XCTUnwrap(registry.descriptor(forProviderSetID: "mep"))))
+        XCTAssertTrue(LimitlessArtwork.authorizes(try XCTUnwrap(registry.descriptor(forProviderSetID: "svp"))))
+        XCTAssertFalse(LimitlessArtwork.authorizes(try XCTUnwrap(registry.descriptor(forProviderSetID: "swshp"))))
+
+        // A saved copy or portfolio holding with no provider artwork.
+        let saved = CatalogCardArtworkSource(game: .pokemon, setCode: "MEP", collectorNumber: "106",
+                                             thumbnailURL: nil, imageURL: nil, prefersFullSize: true)
+        XCTAssertEqual(saved.primaryURL?.absoluteString, mep106)
+    }
+
     func testCatalogCardDisplayGroupRejectsEmptySummaries() {
         let identity = CatalogCardDisplayIdentity(
             game: .pokemon,

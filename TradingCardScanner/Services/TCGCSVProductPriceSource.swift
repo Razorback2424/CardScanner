@@ -650,6 +650,12 @@ actor TCGCSVProductPriceSource {
            knownBuild.map({ $0.matches(sourceBuild: sourceBuild, verifiedBuildID: cached.verifiedBuildID) })
                 ?? (baseURL?.path != "/market-prices/v2" || cached.verifiedBuildID != nil) { return (cached, false) }
         let servable = cached.flatMap { isServable($0) && canUseFallback($0) ? $0 : nil }
+        // Answering before the check is only for a copy that is still current.
+        // An older one would be shown as stale while its replacement downloads;
+        // it waits for the check and stands in only if that check fails.
+        let currentServable = servable.flatMap {
+            PriceDisplay.freshness(asOf: $0.fetchedAt, now: now()) == .current ? $0 : nil
+        }
         let immediateFallback = minimumFetchedAt == nil && !forceRefresh
             && !TCGCSVPriceMirror.awaitsRevalidation && (!waitForKnownBuild
             || knownBuild == nil || knownBuild?.matches(sourceBuild: cached?.sourceBuild, verifiedBuildID: cached?.verifiedBuildID) == true
@@ -662,7 +668,7 @@ actor TCGCSVProductPriceSource {
                 return try await snapshot(group: group, minimumFetchedAt: minimumFetchedAt, forceRefresh: true,
                                           waitForKnownBuild: waitForKnownBuild, canUseFallback: canUseFallback)
             }
-            if immediateFallback, let servable { return (servable, false) }
+            if immediateFallback, let currentServable { return (currentServable, false) }
             return try await waitForSnapshot(request.task, key: key, canUseFallback: canUseFallback)
         }
         if !forceRefresh, let failure = failures[key], TCGCSVPriceMirror.isWithinAge(failure, now: now(), maxAge: 900) {
@@ -720,7 +726,7 @@ actor TCGCSVProductPriceSource {
         }
         pending[key] = PendingSnapshot(task: task, forced: forceRefresh)
         // The unstructured task owns the revalidation even if no caller waits.
-        if immediateFallback, let servable { return (servable, false) }
+        if immediateFallback, let currentServable { return (currentServable, false) }
         return try await waitForSnapshot(task, key: key, canUseFallback: canUseFallback)
     }
 
