@@ -62,9 +62,6 @@ struct TradingCardScannerApp: App {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     Task { await collectorTools.reconcile() }
-                    if let runtimes {
-                        Task { await runtimes.refreshCatalogsOnForeground() }
-                    }
                 }
             }
             .task {
@@ -86,7 +83,6 @@ struct TradingCardScannerApp: App {
                 let runtimes = await prepared
                 guard !Task.isCancelled else { return }
                 self.runtimes = runtimes
-                await runtimes.refreshCatalogsAtLaunch()
             }
         }
     }
@@ -96,6 +92,7 @@ struct TradingCardScannerApp: App {
 @MainActor
 private struct CollectionSessionContent: View {
     @EnvironmentObject private var opening: AppOpeningModel
+    @Environment(\.scenePhase) private var scenePhase
     let runtimes: CardGameRuntimeContainer
     let container: ModelContainer
     private struct Services {
@@ -104,6 +101,7 @@ private struct CollectionSessionContent: View {
         let scanner: ScannerViewModel
     }
     @State private var services: Services?
+    @State private var launchSourceRuntimes: CardGameRuntimeContainer?
     @State private var failed = false
     @State private var attempt = 0
     @State private var preparing = false
@@ -205,6 +203,7 @@ private struct CollectionSessionContent: View {
                 if services == nil || services?.runtimes.registry.games(supporting: []) != bound.registry.games(supporting: [])
                     || services?.runtimes.unavailableGames.map(\.game) != bound.unavailableGames.map(\.game) {
                     services?.scanner.viewDisappeared()
+                    launchSourceRuntimes = candidate
                     services = .init(runtimes: bound, scanner: bound.makeScannerModel())
                     recoveryReady = false
                 }
@@ -221,10 +220,29 @@ private struct CollectionSessionContent: View {
                 }
             }
         }
+        .task(id: services?.id) {
+            guard let services else { return }
+            await services.runtimes.refreshCatalogsAtLaunch()
+            let unavailable = Set(services.runtimes.unavailableGames.map(\.game))
+            if !unavailable.isEmpty {
+                await (launchSourceRuntimes ?? runtimes).refreshCatalogsAtLaunch(onlyGames: unavailable)
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, let services else { return }
+            let sourceRuntimes = launchSourceRuntimes ?? runtimes
+            Task {
+                await services.runtimes.refreshCatalogsOnForeground()
+                let unavailable = Set(services.runtimes.unavailableGames.map(\.game))
+                if !unavailable.isEmpty {
+                    await sourceRuntimes.refreshCatalogsOnForeground(onlyGames: unavailable)
+                }
+            }
+        }
         .task(id: services?.runtimes.unavailableGames.map(\.game)) {
             guard let services, !services.runtimes.unavailableGames.isEmpty else { return }
             let games = Set(services.runtimes.unavailableGames.map(\.game))
-            for await _ in runtimes.optionalCatalogRecoveryEvents(for: games) {
+            for await _ in (launchSourceRuntimes ?? runtimes).optionalCatalogRecoveryEvents(for: games) {
                 guard !Task.isCancelled else { break }
                 recoveryReady = true
                 retryStillUnavailable = false

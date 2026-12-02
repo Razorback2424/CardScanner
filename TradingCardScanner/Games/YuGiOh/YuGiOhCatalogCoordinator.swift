@@ -188,7 +188,11 @@ enum YuGiOhCatalogBootstrap {
         return !mode.isEmpty && mode != "disabled"
     }
 
-    static func configuredRuntime(bundled: YuGiOhCatalog, bundle: Bundle = .main) throws -> CardGameRuntime? {
+    static func configuredCoordinator(
+        bundled: YuGiOhCatalog,
+        bundle: Bundle = .main,
+        applicationSupportURL: URL? = nil
+    ) throws -> YuGiOhCatalogCoordinator? {
         #if DEBUG && LOCAL_ONLY_SIGNING
         if YuGiOhAcceptanceLaunch.enabled { return nil }
         #endif
@@ -199,10 +203,15 @@ enum YuGiOhCatalogBootstrap {
         let endpoint = try productionEndpoint(bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_BASE_URL") as? String)
         let manifest = try YuGiOhBundledLaunch.verifiedSeedManifest(bundle: bundle)
         guard let bundledSHA256 = manifest.payload.legacyV1AnchorSHA256 else { throw ConfigurationError.seed }
-        let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("YuGiOhApprovedCatalog")
-        let coordinator = try YuGiOhCatalogCoordinator(root: root, keys: keys, bundledSHA256: bundledSHA256,
+        let rootBase = applicationSupportURL
+            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let root = rootBase.appendingPathComponent("YuGiOhApprovedCatalog")
+        return try YuGiOhCatalogCoordinator(root: root, keys: keys, bundledSHA256: bundledSHA256,
             endpoint: endpoint, bundledCatalog: bundled)
+    }
+
+    static func configuredRuntime(bundled: YuGiOhCatalog, bundle: Bundle = .main) throws -> CardGameRuntime? {
+        guard let coordinator = try configuredCoordinator(bundled: bundled, bundle: bundle) else { return nil }
         return YuGiOhGameRuntime(catalog: bundled, coordinator: coordinator).runtime
     }
 

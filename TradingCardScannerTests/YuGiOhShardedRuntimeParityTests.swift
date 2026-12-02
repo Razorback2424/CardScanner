@@ -952,4 +952,1101 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
             XCTAssertEqual(boundSnapshot?.revision, 1)
         }
     }
+
+    @MainActor
+    func testLaunchOrderingDefersRefreshUntilBoundAndReconcilesOfflinePendingActivation() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        var r1Obj = v1Obj
+        r1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        r1Obj["generation"] = "yugioh-en-launch-r1"
+        let r1Bytes = try JSONSerialization.data(withJSONObject: r1Obj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let r1Sharded = try ShardedV2TestFixture.shardV1Seed(
+            r1Bytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+        let server = ShardedV2MockServer()
+        await server.publish(r1Sharded.hosted, etag: "\"launch-r1\"")
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let channelRoot = root.appendingPathComponent("launch-order-ch")
+        let shardsRoot = root.appendingPathComponent("launch-order-shards")
+
+        let coordinator = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+
+        // Calling refreshAtLaunch before binding defers instead of stranding in pendingActivation.
+        await coordinator.refreshAtLaunch()
+        let pointerCallsBeforeBind = await server.pointerRequestCount
+        XCTAssertEqual(pointerCallsBeforeBind, 0)
+        let preBindGen = await coordinator.catalog().generation
+        XCTAssertEqual(preBindGen, v1Catalog.generation)
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
+        )
+        let runtime = YuGiOhGameRuntime(
+            catalog: v1Catalog,
+            activationSourceOverride: coordinator,
+            catalogProvider: { await coordinator.catalog() }
+        ).runtime
+        let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+
+        let deadline = ContinuousClock.now + .seconds(5)
+        while await coordinator.catalog().publicationRevision != 1, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        let activeAfterBind = await coordinator.catalog()
+        XCTAssertEqual(activeAfterBind.generation, "yugioh-en-launch-r1")
+        XCTAssertEqual(activeAfterBind.publicationRevision, 1)
+        let pendingAfterBind = await coordinator.hasPendingActivation()
+        XCTAssertFalse(pendingAfterBind)
+
+        // Restart offline with an unacknowledged rev 2 slot; bound(to:) -> refreshCatalogsAtLaunch reconciles it.
+        var r2Obj = r1Obj
+        r2Obj["capturedAt"] = "2026-10-22T21:00:00Z"
+        r2Obj["generation"] = "yugioh-en-launch-r2"
+        let r2Bytes = try JSONSerialization.data(withJSONObject: r2Obj, options: [.sortedKeys])
+        let r2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            r2Bytes,
+            revision: 2,
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: r1Sharded.manifest.manifestEnvelopeSHA256
+        )
+        await server.publish(r2Sharded.hosted, etag: "\"launch-r2\"")
+        let unackedStagingCoord = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let stagedPending = await unackedStagingCoord.refresh(force: true)
+        XCTAssertEqual(stagedPending, .pendingActivation(revision: 2))
+
+        ShardedV2MockURLProtocol.handler = { _ in (503, [:], []) }
+        let offlineRestartCoord = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let offlineRuntime = YuGiOhGameRuntime(
+            catalog: v1Catalog,
+            activationSourceOverride: offlineRestartCoord,
+            catalogProvider: { await offlineRestartCoord.catalog() }
+        ).runtime
+        let offlineBound = try await CardGameRuntimeContainer(runtimes: [offlineRuntime]).bound(to: container)
+        await offlineBound.refreshCatalogsAtLaunch()
+        let activeAfterOfflineLaunch = await offlineRestartCoord.catalog()
+        XCTAssertEqual(activeAfterOfflineLaunch.generation, "yugioh-en-launch-r2")
+        XCTAssertEqual(activeAfterOfflineLaunch.publicationRevision, 2)
+        let pendingAfterOfflineLaunch = await offlineRestartCoord.hasPendingActivation()
+        XCTAssertFalse(pendingAfterOfflineLaunch)
+        _ = bound
+    }
+
+    @MainActor
+    func testPendingNewerRevisionOnRestartRetainsLastAcknowledgedRevisionAndManagedPrices() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        let p1UUID = UUID()
+        var r1Obj = v1Obj
+        r1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        r1Obj["generation"] = "yugioh-en-acked-r1"
+        var sets = try XCTUnwrap(r1Obj["sets"] as? [[String: Any]])
+        var set1 = sets[0]
+        set1["g"] = 555001
+        set1["n"] = "Rev 1 Set"
+        set1["a"] = "REV1"
+        sets.append(set1)
+        r1Obj["sets"] = sets
+        var printings = try XCTUnwrap(r1Obj["printings"] as? [[String: Any]])
+        var p1Row = printings[0]
+        p1Row["id"] = p1UUID.uuidString.lowercased()
+        p1Row["c"] = "REV1-EN001"
+        p1Row["g"] = 555001
+        p1Row["p"] = 5550011
+        printings.append(p1Row)
+        r1Obj["printings"] = printings
+        let r1Bytes = try JSONSerialization.data(withJSONObject: r1Obj, options: [.sortedKeys])
+
+        let p2UUID = UUID()
+        var r2Obj = r1Obj
+        r2Obj["capturedAt"] = "2026-10-22T21:00:00Z"
+        r2Obj["generation"] = "yugioh-en-pending-r2"
+        var p2Row = printings[0]
+        p2Row["id"] = p2UUID.uuidString.lowercased()
+        p2Row["c"] = "REV1-EN002"
+        p2Row["g"] = 555001
+        p2Row["p"] = 5550012
+        r2Obj["printings"] = printings + [p2Row]
+        let r2Bytes = try JSONSerialization.data(withJSONObject: r2Obj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let r1Sharded = try ShardedV2TestFixture.shardV1Seed(
+            r1Bytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+        let r2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            r2Bytes,
+            revision: 2,
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: r1Sharded.manifest.manifestEnvelopeSHA256
+        )
+
+        let server = ShardedV2MockServer()
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let channelRoot = root.appendingPathComponent("pending-fallback-ch")
+        let shardsRoot = root.appendingPathComponent("pending-fallback-shards")
+        let dbURL = root.appendingPathComponent("pending-fallback.sqlite")
+
+        // Step 1: Activate & acknowledge rev 1, and record managed PriceRecord for P1 (only in rev 1+, NOT in rev 0).
+        await server.publish(r1Sharded.hosted, etag: "\"r1\"")
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let coord1 = YuGiOhCatalogV2Coordinator(
+                rootURL: channelRoot,
+                endpoint: ShardedV2TestFixture.endpoint,
+                keys: ["yugioh-production-k1": pub],
+                requireProductionKey: false,
+                rolloutMode: .remoteAuthority,
+                bundledFallback: v1Catalog,
+                legacyV1AnchorSHA256: v1AnchorSHA,
+                cooldown: 0,
+                configuration: cfg,
+                shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+            )
+            let runtime = YuGiOhGameRuntime(
+                catalog: v1Catalog,
+                activationSourceOverride: coord1,
+                catalogProvider: { await coord1.catalog() }
+            ).runtime
+            _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+            let res1 = await coord1.refresh(force: true)
+            XCTAssertEqual(res1, .activated(revision: 1, previousRevision: nil))
+
+            let r1Catalog = await coord1.catalog()
+            let p1 = try XCTUnwrap(r1Catalog.printingByID[p1UUID])
+            let priceStore = PriceStore(context: container.mainContext)
+            XCTAssertTrue(priceStore.store(
+                .price(NormalizedPrice(
+                    unitMarketPriceUSD: 8.25,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:5550011:1st Edition",
+                    sourceUpdatedAt: r1Catalog.capturedAt,
+                    fetchedAt: r1Catalog.capturedAt,
+                    catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(p1, .first)
+                )),
+                game: .yuGiOh,
+                printingID: p1.idString,
+                variantID: YuGiOhEdition.first.rawValue,
+                at: r1Catalog.capturedAt
+            ))
+            XCTAssertTrue(priceStore.save())
+        }
+
+        // Step 2: Write rev 2 to slots/current.json with unacked activation (simulating crash/failure before ack).
+        await server.publish(r2Sharded.hosted, etag: "\"r2\"")
+        let unackedCoord = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let pendingRes = await unackedCoord.refresh(force: true)
+        XCTAssertEqual(pendingRes, .pendingActivation(revision: 2))
+
+        // Step 3: Relaunch offline, bind container, verify rev 1 stays active and P1's managed price is NOT withdrawn!
+        ShardedV2MockURLProtocol.handler = { _ in (503, [:], []) }
+        do {
+            let reopened = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let coord3 = YuGiOhCatalogV2Coordinator(
+                rootURL: channelRoot,
+                endpoint: ShardedV2TestFixture.endpoint,
+                keys: ["yugioh-production-k1": pub],
+                requireProductionKey: false,
+                rolloutMode: .remoteAuthority,
+                bundledFallback: v1Catalog,
+                legacyV1AnchorSHA256: v1AnchorSHA,
+                cooldown: 0,
+                configuration: cfg,
+                shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+            )
+            let runtime = YuGiOhGameRuntime(
+                catalog: v1Catalog,
+                activationSourceOverride: coord3,
+                catalogProvider: { await coord3.catalog() }
+            ).runtime
+            let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: reopened)
+
+            let snapshotBeforeLaunchRefresh = await coord3.currentSnapshot()
+            XCTAssertEqual(snapshotBeforeLaunchRefresh?.revision, 1)
+            let catalogBeforeLaunchRefresh = await coord3.catalog()
+            XCTAssertEqual(catalogBeforeLaunchRefresh.generation, "yugioh-en-acked-r1")
+            XCTAssertNotNil(catalogBeforeLaunchRefresh.printingByID[p1UUID])
+
+            let p1Key = PriceRecord.key(game: .yuGiOh, printingID: p1UUID.uuidString.lowercased(), variantID: YuGiOhEdition.first.rawValue)
+            XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p1Key)).isInvalidated, false)
+
+            // Launch refresh reconciles pending rev 2 offline cleanly.
+            await bound.refreshCatalogsAtLaunch()
+            let catalogAfterReconcile = await coord3.catalog()
+            XCTAssertEqual(catalogAfterReconcile.generation, "yugioh-en-pending-r2")
+            XCTAssertEqual(catalogAfterReconcile.publicationRevision, 2)
+            XCTAssertNotNil(catalogAfterReconcile.printingByID[p2UUID])
+            XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p1Key)).isInvalidated, false)
+        }
+    }
+
+    @MainActor
+    func testShadowValidatingActivationSourceKeepsV1AuthoritativeWhileShadowValidatingV2() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        v1Obj["policyVersion"] = YuGiOhReleaseWire.policy
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        var v1RemoteObj = v1Obj
+        v1RemoteObj["capturedAt"] = "2026-10-21T21:00:00Z"
+        v1RemoteObj["generation"] = "yugioh-en-v1-live"
+        let v1RemoteBytes = try JSONSerialization.data(withJSONObject: v1RemoteObj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let v1Manifest = YuGiOhCandidateManifest(
+            schemaVersion: 2,
+            revision: 1,
+            generation: "yugioh-en-v1-live",
+            policyVersion: YuGiOhReleaseWire.policy,
+            path: "yugioh/v1/releases/1/catalog.json",
+            sha256: CatalogChannelWire.sha256Hex(v1RemoteBytes),
+            bytes: v1RemoteBytes.count,
+            status: YuGiOhPublicationState.approved.rawValue,
+            capturedAt: "2026-10-21T21:00:00Z",
+            parentSHA256: v1AnchorSHA,
+            reviewID: "v1-review-1",
+            parentRevision: nil,
+            checkpointSHA256: v1AnchorSHA,
+            ancestors: nil
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let v1Payload = try encoder.encode(v1Manifest)
+        let v1EnvelopeBytes = try encoder.encode(YuGiOhCandidateEnvelope(
+            keyID: "yugioh-production-k1",
+            payload: YuGiOhReleaseWire.encodeURL(v1Payload),
+            signature: YuGiOhReleaseWire.encodeURL(try priv.signature(for: v1Payload)),
+            catalog: v1RemoteBytes
+        ))
+
+        var v2ShadowObj = v1Obj
+        v2ShadowObj["capturedAt"] = "2026-10-22T21:00:00Z"
+        v2ShadowObj["generation"] = "yugioh-en-v2-shadow"
+        let v2ShadowBytes = try JSONSerialization.data(withJSONObject: v2ShadowObj, options: [.sortedKeys])
+        let v2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            v2ShadowBytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+
+        nonisolated(unsafe) var v2PointerRequests = 0
+        ShardedV2MockURLProtocol.handler = { request in
+            guard let path = request.url?.path else { return (404, [:], []) }
+            if path == "/yugioh/v1/current.json" {
+                return (200, ["ETag": "\"v1-r1\""], [v1EnvelopeBytes])
+            }
+            if path == "/yugioh/v2/current.json" {
+                v2PointerRequests += 1
+                return (200, ["ETag": "\"v2-r1\""], [v2Sharded.hosted.pointerBytes])
+            }
+            let trimmed = path.hasPrefix("/") ? String(path.dropFirst()) : path
+            if trimmed == v2Sharded.hosted.manifestPath {
+                return (200, [:], [v2Sharded.hosted.manifestBytes])
+            }
+            if let shard = v2Sharded.hosted.shardsByPath[trimmed] {
+                return (200, [:], [shard])
+            }
+            return (404, [:], [])
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let v1Coord = try YuGiOhCatalogCoordinator(
+            root: root.appendingPathComponent("shadow-v1-root"),
+            keys: ["yugioh-production-k1": pub],
+            bundledBytes: v1Bytes,
+            endpoint: URL(string: "https://catalog.invalid/yugioh/v1/current.json")!,
+            configuration: cfg,
+            bundledCatalog: v1Catalog
+        )
+        let v2Coord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("shadow-v2-ch"),
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .shadowValidation,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            baselineCatalogProvider: { await v1Coord.catalog() },
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: root.appendingPathComponent("shadow-v2-shards"), safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let shadowSource = YuGiOhShadowValidatingActivationSource(primary: v1Coord, shadow: v2Coord)
+        let runtime = YuGiOhGameRuntime(
+            catalog: v1Catalog,
+            coordinator: v1Coord,
+            activationSourceOverride: shadowSource
+        ).runtime
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
+        )
+        let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+        await bound.refreshCatalogsAtLaunch()
+
+        let activeV1 = await v1Coord.catalog()
+        XCTAssertEqual(activeV1.generation, "yugioh-en-v1-live")
+        XCTAssertEqual(activeV1.publicationRevision, 1)
+        let liveSnapshot = await shadowSource.currentSnapshot()
+        XCTAssertEqual(liveSnapshot?.revision, 1)
+        XCTAssertEqual(v2PointerRequests, 1)
+        let v2Active = await v2Coord.catalog()
+        XCTAssertEqual(v2Active.generation, v1Catalog.generation)
+        let v2ChannelRev = await v2Coord.channel.activeRevision()
+        XCTAssertNil(v2ChannelRev)
+    }
+
+    @MainActor
+    func testV1ToV2UpgradePreservesPersistedV1OfflineEnforcesBaselineRevisionAndValidatesTransition() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        v1Obj["policyVersion"] = YuGiOhReleaseWire.policy
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        // Build persisted v1 approved rev 5 adding P5.
+        let p5UUID = UUID()
+        var r5Obj = v1Obj
+        r5Obj["capturedAt"] = "2026-10-25T21:00:00Z"
+        r5Obj["generation"] = "yugioh-en-persisted-v1-r5"
+        var sets = try XCTUnwrap(r5Obj["sets"] as? [[String: Any]])
+        var set5 = sets[0]
+        set5["g"] = 444005
+        set5["n"] = "V1 Rev 5 Set"
+        set5["a"] = "V1R5"
+        sets.append(set5)
+        r5Obj["sets"] = sets
+        var printings = try XCTUnwrap(r5Obj["printings"] as? [[String: Any]])
+        var p5Row = printings[0]
+        p5Row["id"] = p5UUID.uuidString.lowercased()
+        p5Row["c"] = "V1R5-EN001"
+        p5Row["g"] = 444005
+        p5Row["p"] = 4440051
+        printings.append(p5Row)
+        r5Obj["printings"] = printings
+        let r5Bytes = try JSONSerialization.data(withJSONObject: r5Obj, options: [.sortedKeys])
+        let r5Catalog = try YuGiOhCatalog(data: r5Bytes)
+        let r5SHA = CatalogChannelWire.sha256Hex(r5Bytes)
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let v1Root = root.appendingPathComponent("YuGiOhApprovedCatalog")
+        let v1Manifest = YuGiOhCandidateManifest(
+            schemaVersion: 2,
+            revision: 5,
+            generation: "yugioh-en-persisted-v1-r5",
+            policyVersion: YuGiOhReleaseWire.policy,
+            path: "yugioh/v1/releases/5/catalog.json",
+            sha256: r5SHA,
+            bytes: r5Bytes.count,
+            status: YuGiOhPublicationState.approved.rawValue,
+            capturedAt: "2026-10-25T21:00:00Z",
+            parentSHA256: v1AnchorSHA,
+            reviewID: "v1-r5",
+            parentRevision: nil,
+            checkpointSHA256: v1AnchorSHA,
+            ancestors: nil
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let v1Payload = try encoder.encode(v1Manifest)
+        let v1Envelope = YuGiOhCandidateEnvelope(
+            keyID: "yugioh-production-k1",
+            payload: YuGiOhReleaseWire.encodeURL(v1Payload),
+            signature: YuGiOhReleaseWire.encodeURL(try priv.signature(for: v1Payload)),
+            catalog: r5Bytes
+        )
+        let v1Store = try YuGiOhCandidateReleaseStore(
+            root: v1Root,
+            keys: ["yugioh-production-k1": pub],
+            bundled: v1Catalog,
+            state: .approved,
+            bundledSHA256: v1AnchorSHA
+        )
+        let stagedV1 = try await v1Store.stage(v1Envelope)
+        XCTAssertEqual(stagedV1, .activated(revision: 5, previousRevision: nil))
+
+        // Seed SwiftData PriceRecord for P5 from the v1 installation.
+        let dbURL = root.appendingPathComponent("v1-to-v2-offline.sqlite")
+        let p5 = try XCTUnwrap(r5Catalog.printingByID[p5UUID])
+        do {
+            let v1Container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let priceStore = PriceStore(context: v1Container.mainContext)
+            XCTAssertTrue(priceStore.store(
+                .price(NormalizedPrice(
+                    unitMarketPriceUSD: 21.00,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:4440051:1st Edition",
+                    sourceUpdatedAt: r5Catalog.capturedAt,
+                    fetchedAt: r5Catalog.capturedAt,
+                    catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(p5, .first)
+                )),
+                game: .yuGiOh,
+                printingID: p5.idString,
+                variantID: YuGiOhEdition.first.rawValue,
+                at: r5Catalog.capturedAt
+            ))
+            XCTAssertTrue(priceStore.save())
+        }
+
+        // Offline launch after upgrade to v2 must load persisted v1 rev 5 and keep P5 + its price alive.
+        let server = ShardedV2MockServer()
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (503, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+
+        let coordinator = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("v1-to-v2-ch"),
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            legacyV1StoreRootURL: v1Root,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: root.appendingPathComponent("v1-to-v2-shards"), safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let reopened = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+        )
+        let runtime = YuGiOhGameRuntime(
+            catalog: v1Catalog,
+            activationSourceOverride: coordinator,
+            catalogProvider: { await coordinator.catalog() }
+        ).runtime
+        _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: reopened)
+
+        let offlineSnap = await coordinator.currentSnapshot()
+        XCTAssertEqual(offlineSnap?.revision, 5)
+        let offlineCat = await coordinator.catalog()
+        XCTAssertEqual(offlineCat.generation, "yugioh-en-persisted-v1-r5")
+        XCTAssertNotNil(offlineCat.printingByID[p5UUID])
+        let p5Key = PriceRecord.key(game: .yuGiOh, printingID: p5.idString, variantID: YuGiOhEdition.first.rawValue)
+        XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p5Key)).isInvalidated, false)
+
+        // Online: lower revision (rev 4) is rejected against persisted v1 rev 5 baseline.
+        var r4Obj = v1Obj
+        r4Obj["capturedAt"] = "2026-10-24T21:00:00Z"
+        r4Obj["generation"] = "yugioh-en-rollback-r4"
+        let r4Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: r4Obj, options: [.sortedKeys]),
+            revision: 4,
+            privateKey: priv,
+            legacyV1AnchorSHA256: r5SHA
+        )
+        await server.publish(r4Sharded.hosted, etag: "\"r4\"")
+        let rollbackRes = await coordinator.refresh(force: true)
+        if case .rejected = rollbackRes {} else { XCTFail("Expected rev 4 rollback rejection, got \(rollbackRes)") }
+
+        // Online: rev 6 anchored to rev 5 that drops P5 is rejected by semantic transition validation.
+        var badR6Obj = v1Obj
+        badR6Obj["capturedAt"] = "2026-10-26T21:00:00Z"
+        badR6Obj["generation"] = "yugioh-en-bad-r6"
+        let badR6Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: badR6Obj, options: [.sortedKeys]),
+            revision: 6,
+            privateKey: priv,
+            legacyV1AnchorSHA256: r5SHA
+        )
+        await server.publish(badR6Sharded.hosted, etag: "\"bad-r6\"")
+        let dropRes = await coordinator.refresh(force: true)
+        if case .rejected = dropRes {} else { XCTFail("Expected transition rejection when dropping rev 5 printing, got \(dropRes)") }
+
+        // Online: valid rev 6 anchored to rev 5 preserving P5 and adding P6 activates cleanly.
+        let p6UUID = UUID()
+        var goodR6Obj = r5Obj
+        goodR6Obj["capturedAt"] = "2026-10-26T21:00:00Z"
+        goodR6Obj["generation"] = "yugioh-en-good-r6"
+        var p6Row = printings[0]
+        p6Row["id"] = p6UUID.uuidString.lowercased()
+        p6Row["c"] = "V1R5-EN002"
+        p6Row["g"] = 444005
+        p6Row["p"] = 4440052
+        goodR6Obj["printings"] = printings + [p6Row]
+        let goodR6Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: goodR6Obj, options: [.sortedKeys]),
+            revision: 6,
+            privateKey: priv,
+            legacyV1AnchorSHA256: r5SHA
+        )
+        await server.publish(goodR6Sharded.hosted, etag: "\"good-r6\"")
+        let goodRes = await coordinator.refresh(force: true)
+        XCTAssertEqual(goodRes, .activated(revision: 6, previousRevision: nil))
+        let postR6 = await coordinator.catalog()
+        XCTAssertNotNil(postR6.printingByID[p5UUID])
+        XCTAssertNotNil(postR6.printingByID[p6UUID])
+        XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p5Key)).isInvalidated, false)
+    }
+
+    @MainActor
+    func testNewerBundledSeedSupersedesPersistedV2SlotOffline() async throws {
+        var oldBundledObj = YuGiOhFixture.providerSupportedObject()
+        oldBundledObj["capturedAt"] = "2026-10-20T21:00:00Z"
+        oldBundledObj["generation"] = "yugioh-en-bundled-old"
+        let oldBundledBytes = try JSONSerialization.data(withJSONObject: oldBundledObj, options: [.sortedKeys])
+        let oldBundled = try YuGiOhCatalog(data: oldBundledBytes)
+        let oldAnchor = CatalogChannelWire.sha256Hex(oldBundledBytes)
+
+        var rev1Obj = oldBundledObj
+        rev1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        rev1Obj["generation"] = "yugioh-en-persisted-r1"
+        let rev1Bytes = try JSONSerialization.data(withJSONObject: rev1Obj, options: [.sortedKeys])
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let rev1Sharded = try ShardedV2TestFixture.shardV1Seed(
+            rev1Bytes,
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: oldAnchor
+        )
+        let server = ShardedV2MockServer()
+        await server.publish(rev1Sharded.hosted, etag: "\"r1\"")
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+        let channelRoot = root.appendingPathComponent("bundled-supersede-ch")
+        let shardsRoot = root.appendingPathComponent("bundled-supersede-shards")
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
+        )
+
+        let coord1 = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: oldBundled,
+            legacyV1AnchorSHA256: oldAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let runtime1 = YuGiOhGameRuntime(catalog: oldBundled, activationSourceOverride: coord1).runtime
+        _ = try await CardGameRuntimeContainer(runtimes: [runtime1]).bound(to: container)
+        let firstAct = await coord1.refresh(force: true)
+        XCTAssertEqual(firstAct, .activated(revision: 1, previousRevision: nil))
+
+        // App upgrades to newer bundled seed (2026-11-01) and launches offline -> older persisted rev 1 is superseded.
+        var newBundledObj = oldBundledObj
+        newBundledObj["capturedAt"] = "2026-11-01T00:00:00Z"
+        newBundledObj["generation"] = "yugioh-en-bundled-new"
+        let newBundledBytes = try JSONSerialization.data(withJSONObject: newBundledObj, options: [.sortedKeys])
+        let newBundled = try YuGiOhCatalog(data: newBundledBytes)
+        let newAnchor = CatalogChannelWire.sha256Hex(newBundledBytes)
+
+        ShardedV2MockURLProtocol.handler = { _ in (503, [:], []) }
+        let coord2 = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: newBundled,
+            legacyV1AnchorSHA256: newAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let runtime2 = YuGiOhGameRuntime(catalog: newBundled, activationSourceOverride: coord2).runtime
+        _ = try await CardGameRuntimeContainer(runtimes: [runtime2]).bound(to: container)
+        let activeAfterUpgrade = await coord2.catalog()
+        XCTAssertEqual(activeAfterUpgrade.generation, "yugioh-en-bundled-new")
+        XCTAssertNil(activeAfterUpgrade.publicationRevision)
+        let pending = await coord2.hasPendingActivation()
+        XCTAssertFalse(pending)
+    }
+
+    func testV2ShardedDecodeRejectsInvalidPolicyVersionAndFutureMembershipTimestamp() throws {
+        var baseObj = YuGiOhFixture.providerSupportedObject()
+        baseObj["capturedAt"] = "2026-10-20T21:00:00Z"
+        let (priv, _) = try ShardedV2TestFixture.keys()
+
+        // 1. Non-canonical policyVersion in both meta shard and manifest is rejected.
+        var badPolicyObj = baseObj
+        badPolicyObj["policyVersion"] = "yugioh-untrusted-policy-v99"
+        let badPolicyBytes = try JSONSerialization.data(withJSONObject: badPolicyObj, options: [.sortedKeys])
+        let badPolicySharded = try ShardedV2TestFixture.shardV1Seed(badPolicyBytes, privateKey: priv)
+        XCTAssertThrowsError(try YuGiOhCatalog(shardedManifest: badPolicySharded.manifest) { entry in
+            badPolicySharded.shardsByID[entry.id]!
+        })
+
+        // 2. Membership source timestamp m.s > manifest.capturedAt is rejected on v2 decode.
+        var futureStampObj = baseObj
+        var rows = try XCTUnwrap(futureStampObj["printings"] as? [[String: Any]])
+        var members = try XCTUnwrap(rows[0]["m"] as? [[String: Any]])
+        members[0]["s"] = "2026-10-20T22:00:00Z"
+        rows[0]["m"] = members
+        futureStampObj["printings"] = rows
+        let futureStampBytes = try JSONSerialization.data(withJSONObject: futureStampObj, options: [.sortedKeys])
+        let futureStampSharded = try ShardedV2TestFixture.shardV1Seed(futureStampBytes, privateKey: priv)
+        XCTAssertThrowsError(try YuGiOhCatalog(shardedManifest: futureStampSharded.manifest) { entry in
+            futureStampSharded.shardsByID[entry.id]!
+        })
+    }
+
+    @MainActor
+    func testStaleV2CacheCannotBypassLiveV1RevisionValidationOrInvalidateV1Prices() async throws {
+        try await exerciseV1BaselineWithCachedV2(pendingOffline: false)
+    }
+
+    @MainActor
+    func testOfflinePendingV2CannotWithdrawPricesIntroducedByV1() async throws {
+        try await exerciseV1BaselineWithCachedV2(pendingOffline: true)
+    }
+
+    @MainActor
+    private func exerciseV1BaselineWithCachedV2(pendingOffline: Bool) async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        v1Obj["policyVersion"] = YuGiOhReleaseWire.policy
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let server = ShardedV2MockServer()
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+
+        let channelRoot = root.appendingPathComponent("stale-v2-ch")
+        let shardsRoot = root.appendingPathComponent("stale-v2-shards")
+        let dbURL = root.appendingPathComponent("stale-v2-live-v1.sqlite")
+
+        // Both cached catalogs predate the installation of the v1-only printing.
+        let cachedRevision = pendingOffline ? 6 : 2
+        var r2Obj = v1Obj
+        r2Obj["capturedAt"] = pendingOffline ? "2026-10-26T21:00:00Z" : "2026-10-22T21:00:00Z"
+        r2Obj["generation"] = "yugioh-en-cached-\(cachedRevision)"
+        let r2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: r2Obj, options: [.sortedKeys]),
+            revision: cachedRevision,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+        await server.publish(r2Sharded.hosted, etag: "\"v2-r2\"")
+        do {
+            let initContainer = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let initCoord = YuGiOhCatalogV2Coordinator(
+                rootURL: channelRoot,
+                endpoint: ShardedV2TestFixture.endpoint,
+                keys: ["yugioh-production-k1": pub],
+                requireProductionKey: false,
+                rolloutMode: .remoteAuthority,
+                bundledFallback: v1Catalog,
+                legacyV1AnchorSHA256: v1AnchorSHA,
+                cooldown: 0,
+                configuration: cfg,
+                shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+            )
+            let runtime = YuGiOhGameRuntime(catalog: v1Catalog, activationSourceOverride: initCoord).runtime
+            _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: initContainer)
+            if pendingOffline { await initCoord.setAuthorizationSource(nil) }
+            let result = await initCoord.refresh(force: true)
+            XCTAssertEqual(result, pendingOffline ? .pendingActivation(revision: 6) : .activated(revision: 2, previousRevision: nil))
+        }
+
+        // Phase B: Separately persist v1 rev 5 in YuGiOhApprovedCatalog introducing P5, plus P5's managed PriceRecord.
+        let p5UUID = UUID()
+        var r5Obj = v1Obj
+        r5Obj["capturedAt"] = "2026-10-25T21:00:00Z"
+        r5Obj["generation"] = "yugioh-en-live-v1-r5"
+        var sets = try XCTUnwrap(r5Obj["sets"] as? [[String: Any]])
+        var set5 = sets[0]
+        set5["g"] = 445005
+        set5["n"] = "V1 Rev 5 Set"
+        set5["a"] = "V5ST"
+        sets.append(set5)
+        r5Obj["sets"] = sets
+        var printings = try XCTUnwrap(r5Obj["printings"] as? [[String: Any]])
+        var p5Row = printings[0]
+        p5Row["id"] = p5UUID.uuidString.lowercased()
+        p5Row["c"] = "V5ST-EN001"
+        p5Row["g"] = 445005
+        p5Row["p"] = 4450051
+        printings.append(p5Row)
+        r5Obj["printings"] = printings
+        let r5Bytes = try JSONSerialization.data(withJSONObject: r5Obj, options: [.sortedKeys])
+        let r5Catalog = try YuGiOhCatalog(data: r5Bytes)
+        let r5SHA = CatalogChannelWire.sha256Hex(r5Bytes)
+
+        let v1Root = root.appendingPathComponent("YuGiOhApprovedCatalog-StaleV2")
+        let v1Manifest = YuGiOhCandidateManifest(
+            schemaVersion: 2,
+            revision: 5,
+            generation: "yugioh-en-live-v1-r5",
+            policyVersion: YuGiOhReleaseWire.policy,
+            path: "yugioh/v1/releases/5/catalog.json",
+            sha256: r5SHA,
+            bytes: r5Bytes.count,
+            status: YuGiOhPublicationState.approved.rawValue,
+            capturedAt: "2026-10-25T21:00:00Z",
+            parentSHA256: v1AnchorSHA,
+            reviewID: "v1-r5",
+            parentRevision: nil,
+            checkpointSHA256: v1AnchorSHA,
+            ancestors: nil
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let v1Payload = try encoder.encode(v1Manifest)
+        let v1Envelope = YuGiOhCandidateEnvelope(
+            keyID: "yugioh-production-k1",
+            payload: YuGiOhReleaseWire.encodeURL(v1Payload),
+            signature: YuGiOhReleaseWire.encodeURL(try priv.signature(for: v1Payload)),
+            catalog: r5Bytes
+        )
+        let v1Store = try YuGiOhCandidateReleaseStore(
+            root: v1Root,
+            keys: ["yugioh-production-k1": pub],
+            bundled: v1Catalog,
+            state: .approved,
+            bundledSHA256: v1AnchorSHA
+        )
+        let stagedV1 = try await v1Store.stage(v1Envelope)
+        XCTAssertEqual(stagedV1, .activated(revision: 5, previousRevision: nil))
+
+        let p5 = try XCTUnwrap(r5Catalog.printingByID[p5UUID])
+        let p5Key = PriceRecord.key(game: .yuGiOh, printingID: p5.idString, variantID: YuGiOhEdition.first.rawValue)
+        do {
+            let v1Container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+            )
+            let priceStore = PriceStore(context: v1Container.mainContext)
+            XCTAssertTrue(priceStore.store(
+                .price(NormalizedPrice(
+                    unitMarketPriceUSD: 33.00,
+                    currencyCode: "USD",
+                    source: .tcgCSV,
+                    sourceVariantID: "tcgplayer:4450051:1st Edition",
+                    sourceUpdatedAt: r5Catalog.capturedAt,
+                    fetchedAt: r5Catalog.capturedAt,
+                    catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(p5, .first)
+                )),
+                game: .yuGiOh,
+                printingID: p5.idString,
+                variantID: YuGiOhEdition.first.rawValue,
+                at: r5Catalog.capturedAt
+            ))
+            XCTAssertTrue(priceStore.save())
+        }
+
+        // Phase C: Reopen with BOTH stale v2 rev 2 on disk and v1 rev 5 on disk.
+        let reopened = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, url: dbURL)]
+        )
+        let coord = YuGiOhCatalogV2Coordinator(
+            rootURL: channelRoot,
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            legacyV1StoreRootURL: v1Root,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardsRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let runtime = YuGiOhGameRuntime(
+            catalog: v1Catalog,
+            activationSourceOverride: coord,
+            catalogProvider: { await coord.catalog() }
+        ).runtime
+        let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: reopened)
+
+        // Stale v2 rev 2 was superseded; v1 rev 5 is active and P5's price is intact.
+        let activeRevBeforeRefresh = await coord.catalog().publicationRevision
+        XCTAssertEqual(activeRevBeforeRefresh, 5)
+        XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p5Key)).isInvalidated, false)
+
+        if pendingOffline {
+            ShardedV2MockURLProtocol.handler = { _ in (503, [:], []) }
+            await bound.refreshCatalogsAtLaunch()
+            let result = await coord.reconcilePendingActivation()
+            XCTAssertEqual(result, .pendingActivation(revision: 6))
+            let live = await coord.catalog()
+            XCTAssertEqual(live.publicationRevision, 5)
+            XCTAssertNotNil(live.printingByID[p5UUID])
+            let stored = try XCTUnwrap(PriceStore(context: ModelContext(reopened)).record(forKey: p5Key))
+            XCTAssertFalse(stored.isInvalidated)
+            return
+        }
+
+        // A newly fetched rev 6 must pass the same v1 identity checks.
+        var badR6Obj = r2Obj
+        badR6Obj["capturedAt"] = "2026-10-26T21:00:00Z"
+        badR6Obj["generation"] = "yugioh-en-bad-r6-drops-p5"
+        let badR6Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: badR6Obj, options: [.sortedKeys]),
+            revision: 6,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            parentRevision: 2,
+            parentManifestSHA256: r2Sharded.manifest.manifestEnvelopeSHA256
+        )
+        await server.publish(badR6Sharded.hosted, etag: "\"bad-r6\"")
+        let badRes = await coord.refresh(force: true)
+        if case .rejected = badRes {} else { XCTFail("Expected rejection of rev 6 dropping v1 rev 5 printing, got \(badRes)") }
+        let activeAfterBadR6 = await coord.catalog()
+        XCTAssertEqual(activeAfterBadR6.publicationRevision, 5)
+        XCTAssertNotNil(activeAfterBadR6.printingByID[p5UUID])
+        XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p5Key)).isInvalidated, false)
+
+        // Valid v2 rev 6 anchored to v1 rev 5 preserving P5 activates cleanly and preserves P5's price.
+        let p6UUID = UUID()
+        var goodR6Obj = r5Obj
+        goodR6Obj["capturedAt"] = "2026-10-26T21:00:00Z"
+        goodR6Obj["generation"] = "yugioh-en-good-r6-from-v1"
+        var p6Row = printings[0]
+        p6Row["id"] = p6UUID.uuidString.lowercased()
+        p6Row["c"] = "V5ST-EN002"
+        p6Row["g"] = 445005
+        p6Row["p"] = 4450052
+        goodR6Obj["printings"] = printings + [p6Row]
+        let goodR6Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: goodR6Obj, options: [.sortedKeys]),
+            revision: 6,
+            privateKey: priv,
+            legacyV1AnchorSHA256: r5SHA
+        )
+        await server.publish(goodR6Sharded.hosted, etag: "\"good-r6\"")
+        let goodRes = await coord.refresh(force: true)
+        XCTAssertEqual(goodRes, .activated(revision: 6, previousRevision: nil))
+        let activeAfterGoodR6 = await coord.catalog()
+        XCTAssertNotNil(activeAfterGoodR6.printingByID[p5UUID])
+        XCTAssertNotNil(activeAfterGoodR6.printingByID[p6UUID])
+        XCTAssertEqual(try XCTUnwrap(PriceStore(context: reopened.mainContext).record(forKey: p5Key)).isInvalidated, false)
+    }
+
+    @MainActor
+    func testApprovedSameSnapshotCorrectionWithChangedGenerationActivatesInV2() async throws {
+        var v1Obj = YuGiOhFixture.providerSupportedObject()
+        v1Obj["capturedAt"] = "2026-10-20T21:00:00Z"
+        v1Obj["policyVersion"] = YuGiOhReleaseWire.policy
+        let v1Bytes = try JSONSerialization.data(withJSONObject: v1Obj, options: [.sortedKeys])
+        let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
+        let v1AnchorSHA = CatalogChannelWire.sha256Hex(v1Bytes)
+
+        var r1Obj = v1Obj
+        r1Obj["capturedAt"] = "2026-10-21T21:00:00Z"
+        r1Obj["generation"] = "yugioh-en-same-snap-1"
+        let (priv, pub) = try ShardedV2TestFixture.keys()
+        let r1Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: r1Obj, options: [.sortedKeys]),
+            revision: 1,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA
+        )
+
+        // Same capturedAt as rev 1, new generation & added printing -> approved same-snapshot correction!
+        var r2Obj = r1Obj
+        r2Obj["generation"] = "yugioh-en-same-snap-2"
+        var sets = try XCTUnwrap(r2Obj["sets"] as? [[String: Any]])
+        var set2 = sets[0]
+        set2["g"] = 665002
+        set2["n"] = "Same Snapshot Set"
+        set2["a"] = "SMS2"
+        sets.append(set2)
+        r2Obj["sets"] = sets
+        var printings = try XCTUnwrap(r2Obj["printings"] as? [[String: Any]])
+        var extraRow = printings[0]
+        extraRow["id"] = UUID().uuidString.lowercased()
+        extraRow["c"] = "SMS2-EN001"
+        extraRow["g"] = 665002
+        extraRow["p"] = 6650021
+        r2Obj["printings"] = printings + [extraRow]
+        let r2Sharded = try ShardedV2TestFixture.shardV1Seed(
+            try JSONSerialization.data(withJSONObject: r2Obj, options: [.sortedKeys]),
+            revision: 2,
+            privateKey: priv,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            parentRevision: 1,
+            parentManifestSHA256: r1Sharded.manifest.manifestEnvelopeSHA256
+        )
+
+        let server = ShardedV2MockServer()
+        ShardedV2MockURLProtocol.handler = { request in
+            let sem = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var response: (Int, [String: String], [Data]) = (500, [:], [])
+            Task {
+                response = await server.handle(request)
+                sem.signal()
+            }
+            sem.wait()
+            return response
+        }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [ShardedV2MockURLProtocol.self]
+
+        let coord = YuGiOhCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("same-snap-ch"),
+            endpoint: ShardedV2TestFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            requireProductionKey: false,
+            rolloutMode: .remoteAuthority,
+            bundledFallback: v1Catalog,
+            legacyV1AnchorSHA256: v1AnchorSHA,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: root.appendingPathComponent("same-snap-shards"), safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 })
+        )
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
+        )
+        let runtime = YuGiOhGameRuntime(catalog: v1Catalog, activationSourceOverride: coord).runtime
+        _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+
+        await server.publish(r1Sharded.hosted, etag: "\"r1\"")
+        let act1 = await coord.refresh(force: true)
+        XCTAssertEqual(act1, .activated(revision: 1, previousRevision: nil))
+
+        await server.publish(r2Sharded.hosted, etag: "\"r2\"")
+        let act2 = await coord.refresh(force: true)
+        XCTAssertEqual(act2, .activated(revision: 2, previousRevision: 1))
+        let postR2 = await coord.catalog()
+        XCTAssertEqual(postR2.generation, "yugioh-en-same-snap-2")
+        XCTAssertNotNil(postR2.setsByGroupID[665002])
+    }
 }

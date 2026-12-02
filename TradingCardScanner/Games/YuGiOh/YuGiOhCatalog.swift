@@ -209,7 +209,9 @@ struct YuGiOhCatalog: Sendable {
             }
 
             let meta = try JSONDecoder().decode(V2MetaShard.self, from: try loadShard(metaEntry))
-            guard meta.schemaVersion == 2, meta.policyVersion == payload.policyVersion else {
+            guard meta.schemaVersion == 2,
+                  meta.policyVersion == payload.policyVersion,
+                  payload.policyVersion == YuGiOhReleaseWire.policy else {
                 throw LoadError.invalidSchema
             }
             let header = try Self.validateHeader(
@@ -242,7 +244,8 @@ struct YuGiOhCatalog: Sendable {
                 incompleteCodes: header.incomplete,
                 autoEligibleCodes: header.autoEligible,
                 iso: iso,
-                plainISO: plainISO
+                plainISO: plainISO,
+                enforceMembershipTimestampBound: true
             ) { indexPrinting in
                 for entry in setEntries {
                     try autoreleasepool {
@@ -368,6 +371,7 @@ struct YuGiOhCatalog: Sendable {
             autoEligibleCodes: Set<String>,
             iso: ISO8601DateFormatter,
             plainISO: ISO8601DateFormatter,
+            enforceMembershipTimestampBound: Bool = false,
             readRows: (_ indexPrinting: (SharedPrintingRow, Bool) throws -> Void) throws -> Void
         ) throws -> Contents {
             var byID: [UUID: Printing] = [:], byCode: [String: [Printing]] = [:], products: Set<Int> = []
@@ -375,7 +379,8 @@ struct YuGiOhCatalog: Sendable {
             func isValidSourceDate(_ value: String?) -> Bool {
                 guard let value else { return false }
                 if let cached = validSourceDates[value] { return cached }
-                let valid = plainISO.date(from: value) != nil || iso.date(from: value) != nil
+                let parsed = plainISO.date(from: value) ?? iso.date(from: value)
+                let valid = parsed.map { !enforceMembershipTimestampBound || $0 <= date } ?? false
                 validSourceDates[value] = valid
                 return valid
             }

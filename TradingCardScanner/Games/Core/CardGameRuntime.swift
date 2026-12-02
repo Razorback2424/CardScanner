@@ -348,7 +348,9 @@ struct CardGameRuntimeContainer: Sendable {
         // Decode the independent bundled seeds side by side. `appDefaults()`
         // then finds each ready, or waits only for the one it needs next.
         Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
-        if YuGiOhCatalogBootstrap.requestsDelivery() || YuGiOhBundledLaunch.cachedManifest() == nil {
+        if YuGiOhCatalogBootstrap.requestsDelivery()
+            || YuGiOhCatalogV2Bootstrap.isEnabled()
+            || YuGiOhBundledLaunch.cachedManifest() == nil {
             Task.detached(priority: .userInitiated) { _ = try? YuGiOhCatalog.bundledHandle.loaded() }
         }
         // One Piece verifies a signed release of tens of megabytes, the
@@ -407,8 +409,7 @@ struct CardGameRuntimeContainer: Sendable {
                         }
                     } catch {
                         Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
-                            .error("Yu-Gi-Oh v2 delivery configuration rejected; retaining bundled catalog: \(String(describing: error), privacy: .public)")
-                        return catalog.runtime
+                            .error("Yu-Gi-Oh v2 delivery configuration rejected; falling back to v1/bundled bootstrap: \(String(describing: error), privacy: .public)")
                     }
                 }
                 // Approved delivery binds the decoded seed and keeps the eager
@@ -477,17 +478,21 @@ struct CardGameRuntimeContainer: Sendable {
         return try! Self(runtimes: modules, unavailableGames: unavailable)
     }
 
-    func refreshCatalogsAtLaunch() async {
+    func refreshCatalogsAtLaunch(onlyGames: Set<CardGame>? = nil) async {
         await withTaskGroup(of: Void.self) { group in
-            for source in runtimes.values.compactMap(\.activationSource) {
+            for runtime in runtimes.values {
+                if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
+                guard let source = runtime.activationSource else { continue }
                 group.addTask { await source.refreshAtLaunch() }
             }
         }
     }
 
-    func refreshCatalogsOnForeground() async {
+    func refreshCatalogsOnForeground(onlyGames: Set<CardGame>? = nil) async {
         await withTaskGroup(of: Void.self) { group in
-            for source in runtimes.values.compactMap(\.activationSource) {
+            for runtime in runtimes.values {
+                if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
+                guard let source = runtime.activationSource else { continue }
                 group.addTask { await source.refreshOnForeground() }
             }
         }
