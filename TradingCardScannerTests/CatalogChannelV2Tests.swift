@@ -523,6 +523,53 @@ final class BoundedCatalogDownloaderTests: XCTestCase {
         let preserved = await client.conditionalHeaders()
         XCTAssertEqual(preserved.etag, "\"rev-3\"")
     }
+
+    func testDownloadToFileReportsHTTPStatusBeforePayloadLimitForOversizedErrorPages() async throws {
+        let req = URLRequest(url: URL(string: "https://catalog.invalid/yugioh/v2/shards/small.json")!)
+
+        // Advertised Content-Length larger than expectedBytes on HTTP 404 -> badResponse(404), not payloadTooLarge.
+        let dest404 = root.appendingPathComponent("shards/404.json")
+        let errorPage = Data(repeating: 0x41, count: 2_048)
+        ChannelV2URLProtocol.handler = { _ in
+            (404, ["Content-Length": "\(errorPage.count)"], [errorPage])
+        }
+        do {
+            _ = try await BoundedCatalogDownloader.downloadToFile(
+                req,
+                destination: dest404,
+                configuration: configuration(),
+                maximumBytes: 128,
+                expectedSHA256: String(repeating: "a", count: 64),
+                expectedBytes: 128
+            )
+            XCTFail("Expected badResponse(404)")
+        } catch SignedCatalogUpdateError.badResponse(404) {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: dest404.path))
+
+        // Chunked HTTP 503 without Content-Length exceeding expectedBytes -> badResponse(503).
+        let dest503 = root.appendingPathComponent("shards/503.json")
+        ChannelV2URLProtocol.handler = { _ in
+            (503, [:], [Data(repeating: 0x42, count: 256), Data(repeating: 0x43, count: 256)])
+        }
+        do {
+            _ = try await BoundedCatalogDownloader.downloadToFile(
+                req,
+                destination: dest503,
+                configuration: configuration(),
+                maximumBytes: 128,
+                expectedSHA256: String(repeating: "b", count: 64),
+                expectedBytes: 128
+            )
+            XCTFail("Expected badResponse(503)")
+        } catch SignedCatalogUpdateError.badResponse(503) {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: dest503.path))
+
+        let leftovers = (try? FileManager.default.contentsOfDirectory(
+            at: root.appendingPathComponent("shards"),
+            includingPropertiesForKeys: nil
+        )) ?? []
+        XCTAssertFalse(leftovers.contains { $0.lastPathComponent.hasPrefix(".download-") })
+    }
 }
 
 final class CatalogShardStoreTests: XCTestCase {

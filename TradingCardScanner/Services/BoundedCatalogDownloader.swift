@@ -58,6 +58,7 @@ enum BoundedCatalogDownloader {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let temporaryURL = directory.appendingPathComponent(".download-\(UUID().uuidString).tmp")
         let transfer = BoundedFileTransfer(
+            expectedURL: expectedURL,
             temporaryURL: temporaryURL,
             maximumBytes: effectiveMax
         )
@@ -183,6 +184,7 @@ private final class BoundedMemoryTransfer: NSObject, URLSessionDataDelegate, @un
 
 private final class BoundedFileTransfer: NSObject, URLSessionDataDelegate, @unchecked Sendable {
     private let lock = NSLock()
+    private let expectedURL: URL
     private let temporaryURL: URL
     private let maximumBytes: Int
     private var fileHandle: FileHandle?
@@ -194,7 +196,8 @@ private final class BoundedFileTransfer: NSObject, URLSessionDataDelegate, @unch
     private var task: URLSessionDataTask?
     private var finished = false
 
-    init(temporaryURL: URL, maximumBytes: Int) {
+    init(expectedURL: URL, temporaryURL: URL, maximumBytes: Int) {
+        self.expectedURL = expectedURL
         self.temporaryURL = temporaryURL
         self.maximumBytes = maximumBytes
     }
@@ -250,6 +253,16 @@ private final class BoundedFileTransfer: NSObject, URLSessionDataDelegate, @unch
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse,
                     completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+        guard let http = response as? HTTPURLResponse, http.url == expectedURL else {
+            completionHandler(.cancel)
+            finish(.failure(SignedCatalogUpdateError.invalidResponse))
+            return
+        }
+        guard (200..<300).contains(http.statusCode) else {
+            completionHandler(.cancel)
+            finish(.failure(SignedCatalogUpdateError.badResponse(http.statusCode)))
+            return
+        }
         guard response.expectedContentLength <= maximumBytes else {
             completionHandler(.cancel)
             finish(.failure(SignedCatalogUpdateError.payloadTooLarge))
