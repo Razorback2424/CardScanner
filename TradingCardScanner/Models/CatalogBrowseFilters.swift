@@ -86,10 +86,11 @@ struct CatalogBrowseFilters: Equatable, Sendable {
 
     static func explicitFinishes(of card: CatalogCardSummary) -> [CatalogCardSummary] {
         guard card.masterSetVariant == nil else { return [] }
-        return finishes(of: card).map { finish in
+        var seen: Set<String> = []
+        return finishes(of: card).compactMap { finish in
             var slot = card
             slot.masterSetVariant = finish
-            return slot
+            return seen.insert(slot.id).inserted ? slot : nil
         }
     }
 
@@ -194,6 +195,17 @@ struct CatalogBrowseQuote: Equatable, Sendable {
             case .failed: return "Price unavailable"
             }
         }
+
+        var compactLabel: String? {
+            switch self {
+            case .pending, .priced: return nil
+            case .stale: return "Stale"
+            case .noQuote: return "No quote"
+            case .mappingPending: return "Pending"
+            case .printingReview: return "Review"
+            case .failed: return "Unavailable"
+            }
+        }
     }
 
     var amount: Double?
@@ -215,6 +227,26 @@ struct CatalogBrowseQuote: Equatable, Sendable {
               PriceDisplay.freshness(asOf: asOf) == .current else { return dated }
         return String(localized: "Refresh failed · \(dated)")
     }
+
+    /// Compact alert copy shown on grid tiles only when a displayed price is
+    /// genuinely stale (> 24h old, historical, or retained after a failed refresh).
+    /// Returns `nil` for fresh priced quotes and unpriced statuses.
+    func staleAlertLabel(now: Date = .now) -> String? {
+        guard amount != nil else { return nil }
+        if let asOf {
+            switch PriceDisplay.freshness(asOf: asOf, now: now) {
+            case .current:
+                return (status == .stale || status == .failed) ? String(localized: "Stale") : nil
+            case let .stale(days):
+                return String(localized: "\(days)d old")
+            case .historical:
+                return String(localized: "30d+ old")
+            }
+        }
+        return (status == .stale || status == .failed) ? String(localized: "Stale") : nil
+    }
+
+    var staleAlertLabel: String? { staleAlertLabel(now: .now) }
 
     static func from(_ update: CatalogPriceUpdate, id: String) -> Self {
         if update.printingNeedsReviewIDs.contains(id) { return .init(amount: nil, status: .printingReview) }
@@ -246,6 +278,43 @@ struct CatalogBrowseQuote: Equatable, Sendable {
         guard let filter else { return true }
         if let amount { return filter.matches(amount) }
         return (status == .noQuote || status == .mappingPending || status == .printingReview) && filter.matches(nil)
+    }
+}
+
+/// Visual accent classification for a card finish or special treatment in browse grids.
+enum CatalogFinishVisualStyle: Equatable, Sendable {
+    case specialTreatment
+    case foil
+    case etched
+    case reverse
+    case pokeBall
+    case masterBall
+    case matte
+
+    var isMatte: Bool { self == .matte }
+
+    static func resolve(variant: PhysicalVariant?, treatmentLabel: String?) -> CatalogFinishVisualStyle {
+        if let treatmentLabel, !treatmentLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return .specialTreatment
+        }
+        switch variant?.id {
+        case PhysicalVariant.foil.id, PhysicalVariant.holo.id, PhysicalVariant.waveFoil.id:
+            return .foil
+        case PhysicalVariant.etched.id:
+            return .etched
+        case PhysicalVariant.reverse.id:
+            return .reverse
+        case PhysicalVariant.pokeBall.id:
+            return .pokeBall
+        case PhysicalVariant.masterBall.id,
+             PhysicalVariant.duskBall.id,
+             PhysicalVariant.friendBall.id,
+             PhysicalVariant.quickBall.id,
+             PhysicalVariant.loveBall.id:
+            return .masterBall
+        default:
+            return .matte
+        }
     }
 }
 
@@ -304,9 +373,12 @@ struct CatalogBrowsePresentation: Sendable {
 
     static func row(_ group: CatalogCardDisplayGroup, setDate: Date?, quotes: [String: CatalogBrowseQuote],
                     ownership: CatalogOwnershipIndex? = nil) -> Row {
-        let tileQuotes = Dictionary(uniqueKeysWithValues: group.summaries.map { card in
-            (card.id, effectiveQuote(card, quoted: quotes[card.id], ownership: ownership))
-        })
+        let tileQuotes = Dictionary(
+            group.summaries.map { card in
+                (card.id, effectiveQuote(card, quoted: quotes[card.id], ownership: ownership))
+            },
+            uniquingKeysWith: { first, _ in first }
+        )
         let representative = group.summaries.filter { tileQuotes[$0.id]?.amount != nil }.max {
             (tileQuotes[$0.id]?.amount ?? 0) < (tileQuotes[$1.id]?.amount ?? 0)
         }
@@ -322,9 +394,117 @@ struct CatalogBrowsePresentation: Sendable {
         guard !owned.entries.isEmpty else { return quoted ?? .pending }
         let amount = owned.display.amount
         let date = owned.display.effectiveAsOf
-        let stale = date.map { !SortPriceHint(price: amount ?? 0, checkedAt: $0).isFresh() } ?? false
+        let stale = owned.display.refreshFailed
+            || (date.map { !SortPriceHint(price: amount ?? 0, checkedAt: $0).isFresh() } ?? false)
         return .init(amount: amount, status: amount == nil ? .noQuote : (stale ? .stale : .priced),
                      asOf: date, source: owned.display.source)
+    }
+
+    /// Expands any printing-level summary in `group` that advertises explicit
+    /// finishes into its per-finish slots (sorted by display variant order) and
+    /// resolves per-finish quotes and ownership metadata for grid rendering.
+    static func displayRow(
+        for group: CatalogCardDisplayGroup,
+        setDate: Date?,
+        quotes: [String: CatalogBrowseQuote],
+        ownership: CatalogOwnershipIndex
+    ) -> Row {
+        var seen: Set<String> = []
+        let expanded = group.summaries.flatMap { summary -> [CatalogCardSummary] in
+            let finishes = CatalogBrowseFilters.explicitFinishes(of: summary)
+            return finishes.isEmpty ? [summary] : finishes
+        }.filter { seen.insert($0.id).inserted }
+        let displayGroup = CatalogCardDisplayGroup(
+            identity: group.identity,
+            summaries: expanded.sorted(by: CatalogCardDisplayGrouping.variantPrecedes)
+        ) ?? group
+        return row(displayGroup, setDate: setDate, quotes: quotes, ownership: ownership)
+    }
+}
+
+/// View-independent model for a single finish/treatment row rendered beneath a card tile.
+struct CatalogFinishLedgerItem: Identifiable, Equatable, Sendable {
+    let summary: CatalogCardSummary
+    let label: String
+    let style: CatalogFinishVisualStyle
+    let amount: Double?
+    let statusLabel: String?
+    let staleAlertLabel: String?
+    let freshnessLabel: String?
+    let ownedCount: Int
+    var id: String { summary.id }
+
+    static func rows(
+        for group: CatalogCardDisplayGroup,
+        browseRow: CatalogBrowsePresentation.Row?,
+        fallbackPrices: [String: Double] = [:],
+        ownedCounts: [String: Int],
+        now: Date = .now
+    ) -> [Self] {
+        group.summaries.compactMap { summary in
+            let applicableTreatments = summary.masterSetVariant.map {
+                summary.magicTreatmentEvidence.applicableTreatments(for: $0)
+            } ?? summary.magicTreatments
+            let treatmentSignal = applicableTreatments.isEmpty ? nil : MagicTreatmentEvidence(
+                treatments: applicableTreatments,
+                qualifiers: summary.magicTreatmentQualifiers
+            ).displayLabel
+            let quote = browseRow?.quotes[summary.id]
+            // When browseRow is present, its effective quote is authoritative:
+            // never fall back to cached catalog prices for an unpriced owned finish.
+            let amount: Double? = browseRow != nil ? quote?.amount : fallbackPrices[summary.id]
+            let statusLabel = amount == nil ? quote?.status.compactLabel : nil
+            let staleAlertLabel = quote?.staleAlertLabel(now: now)
+            let fallbackLabel = (group.summaries.count > 1 || amount != nil || statusLabel != nil) ? "Market" : nil
+            let finishAwareLabel = summary.magicTreatmentEvidence.displayLabel(with: summary.masterSetVariant)
+            guard let label = finishAwareLabel ?? fallbackLabel else {
+                return nil
+            }
+            return Self(
+                summary: summary,
+                label: label,
+                style: CatalogFinishVisualStyle.resolve(
+                    variant: summary.masterSetVariant,
+                    treatmentLabel: treatmentSignal
+                ),
+                amount: amount,
+                statusLabel: statusLabel,
+                staleAlertLabel: staleAlertLabel,
+                freshnessLabel: quote?.freshnessLabel,
+                ownedCount: ownedCounts[summary.id] ?? 0
+            )
+        }
+    }
+
+    static func cardAccessibilityLabel(
+        for group: CatalogCardDisplayGroup,
+        browseRow: CatalogBrowsePresentation.Row?,
+        fallbackPrices: [String: Double] = [:],
+        totalOwnedQuantity: Int,
+        releaseLabel: String? = nil
+    ) -> String {
+        let summary = browseRow?.representative ?? group.preferredSummary
+        let price: String
+        if let browseRow {
+            price = browseRow.representative.flatMap { rep in
+                browseRow.quotes[rep.id]?.amount.map { ", \($0.formatted(.currency(code: "USD")))" }
+            } ?? ""
+        } else {
+            price = fallbackPrices[summary.id].map { ", price \($0.formatted(.currency(code: "USD")))" } ?? ""
+        }
+        let variant = summary.masterSetVariantLabel.map { ", \($0) variation" } ?? ""
+        let applicableTreatments = summary.masterSetVariant.map {
+            summary.magicTreatmentEvidence.applicableTreatments(for: $0)
+        } ?? summary.magicTreatments
+        let treatmentText = applicableTreatments.isEmpty ? nil : MagicTreatmentEvidence(
+            treatments: applicableTreatments,
+            qualifiers: summary.magicTreatmentQualifiers
+        ).displayLabel
+        let treatment = treatmentText.map { ", \($0) treatment" } ?? ""
+        let availability = summary.collectionAvailabilityNotice.map { ", \($0)" } ?? ""
+        let number = summary.printedCollectorNumber.map { "card \($0)" } ?? "unnumbered card"
+        let release = releaseLabel.map { ", \($0)" } ?? ""
+        return "\(summary.displayName), \(summary.setName), \(number)\(variant)\(treatment)\(price)\(release)\(totalOwnedQuantity > 0 ? ", owned quantity \(totalOwnedQuantity)" : ", missing")\(availability)"
     }
 }
 

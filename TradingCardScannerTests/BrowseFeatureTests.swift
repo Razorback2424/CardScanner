@@ -10671,8 +10671,12 @@ final class BrowsePaginationRenderTests: XCTestCase {
         scroll.setContentOffset(CGPoint(x: 0, y: 400), animated: false)
         scroll.setContentOffset(CGPoint(x: 0, y: -scroll.adjustedContentInset.top), animated: false)
         try await Task.sleep(for: .milliseconds(150))
+        let returnedSearchFrame = search.convert(search.bounds, to: window)
         XCTAssertEqual(scroll.contentOffset.y, -scroll.adjustedContentInset.top, accuracy: 1)
-        XCTAssertGreaterThanOrEqual(scroll.convert(CGPoint.zero, to: window).y, searchFrame.maxY)
+        XCTAssertGreaterThanOrEqual(
+            scroll.convert(CGPoint.zero, to: window).y,
+            returnedSearchFrame.maxY
+        )
     }
 
     func testSetSearchKeepsInputWidthAndEndsFocusBeforeBackgroundSnapshot() async throws {

@@ -73,6 +73,75 @@ final class BrowseFilterTests: XCTestCase {
                        .init(amount: nil, status: .noQuote))
     }
 
+    func testStaleAlertLabelIsNilWhenFreshAndSurfacesOnlyWhenStale() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let freshDate = now.addingTimeInterval(-3600)
+        let staleThreeDays = now.addingTimeInterval(-3 * 86_400 - 60)
+        let historicalDate = now.addingTimeInterval(-45 * 86_400)
+
+        let freshQuote = CatalogBrowseQuote(amount: 156.43, status: .priced, asOf: freshDate, source: .tcgCSV)
+        XCTAssertNil(freshQuote.staleAlertLabel(now: now))
+
+        let undatedPriced = CatalogBrowseQuote(amount: 156.43, status: .priced, asOf: nil, source: .tcgCSV)
+        XCTAssertNil(undatedPriced.staleAlertLabel(now: now))
+
+        let failedRefreshRecent = CatalogBrowseQuote(amount: 156.43, status: .stale, asOf: freshDate, source: .tcgCSV)
+        XCTAssertEqual(failedRefreshRecent.staleAlertLabel(now: now), "Stale")
+
+        let staleOld = CatalogBrowseQuote(amount: 48.20, status: .stale, asOf: staleThreeDays, source: .tcgCSV)
+        XCTAssertEqual(staleOld.staleAlertLabel(now: now), "3d old")
+
+        let historical = CatalogBrowseQuote(amount: 12.00, status: .stale, asOf: historicalDate, source: .tcgCSV)
+        XCTAssertEqual(historical.staleAlertLabel(now: now), "30d+ old")
+
+        let unpricedFailed = CatalogBrowseQuote(amount: nil, status: .failed, asOf: staleThreeDays, source: .tcgCSV)
+        XCTAssertNil(unpricedFailed.staleAlertLabel(now: now))
+        XCTAssertNil(CatalogBrowseQuote.pending.staleAlertLabel(now: now))
+    }
+
+    func testFinishVisualStyleDistinguishesTreatmentsFoilsAndMatte() {
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .foil, treatmentLabel: "Surge Foil"),
+            .specialTreatment
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .foil, treatmentLabel: nil),
+            .foil
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .holo, treatmentLabel: nil),
+            .foil
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .etched, treatmentLabel: nil),
+            .etched
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .nonfoil, treatmentLabel: nil),
+            .matte
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .normal, treatmentLabel: nil),
+            .matte
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: nil, treatmentLabel: nil),
+            .matte
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .reverse, treatmentLabel: nil),
+            .reverse
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .pokeBall, treatmentLabel: nil),
+            .pokeBall
+        )
+        XCTAssertEqual(
+            CatalogFinishVisualStyle.resolve(variant: .masterBall, treatmentLabel: nil),
+            .masterBall
+        )
+    }
+
     func testChocoboTrackFoilUsesMatchingQuoteForFilterTileAndSort() throws {
         let fic = set("fic", game: .magic)
         let forest = card("482", set: fic, variant: nil, treatments: ["chocobotrackfoil"], finishes: ["foil", "nonfoil"])
@@ -613,5 +682,283 @@ final class BrowseFilterTests: XCTestCase {
         XCTAssertTrue(CatalogSearchFinishExpansion.needsExpansion(game: .pokemon, filters: CatalogBrowseFilters(variantIDs: ["holo"])))
         XCTAssertFalse(CatalogSearchFinishExpansion.needsExpansion(game: .pokemon, filters: .none))
         XCTAssertFalse(CatalogSearchFinishExpansion.needsExpansion(game: .magic, filters: CatalogBrowseFilters(variantIDs: ["foil"])))
+    }
+
+    func testDefaultSetDisplayRowExpandsFinishesAndSeparatesTreatmentFromNonfoilPrice() throws {
+        let fic = set("fic", game: .magic)
+        let forest = card("482", set: fic, variant: nil, treatments: ["chocobotrackfoil"], finishes: ["foil", "nonfoil"])
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: forest).first { $0.masterSetVariant == .foil })
+        let nonfoilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: forest).first { $0.masterSetVariant == .nonfoil })
+
+        let unexpandedGroup = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [forest]).first)
+        let quotes: [String: CatalogBrowseQuote] = [
+            forest.id: .init(amount: 90, status: .priced),
+            foilSlot.id: .init(amount: 17, status: .priced),
+            nonfoilSlot.id: .init(amount: 90, status: .priced)
+        ]
+
+        let row = CatalogBrowsePresentation.displayRow(
+            for: unexpandedGroup,
+            setDate: fic.releaseDate,
+            quotes: quotes,
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let items = CatalogFinishLedgerItem.rows(
+            for: row.group,
+            browseRow: row,
+            ownedCounts: [:]
+        )
+
+        XCTAssertEqual(items.map(\.label), ["Chocobo Track Foil", "Nonfoil"])
+        XCTAssertEqual(items.map(\.style), [.specialTreatment, .matte])
+        XCTAssertEqual(items.map(\.amount), [17, 90])
+    }
+
+    func testUnpricedOwnedFinishDoesNotRecoverCachedCatalogPrice() throws {
+        let neo = set("neo", game: .magic)
+        let printing = card("10", set: neo, variant: nil, finishes: ["foil", "nonfoil"])
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: printing).first { $0.masterSetVariant == .foil })
+        let ownedFoil = CollectedCard(
+            collectionKey: "neo-10#foil",
+            game: .magic,
+            providerID: printing.providerID,
+            name: printing.name,
+            setName: printing.setName,
+            setCode: printing.setCode,
+            cardNumber: "10",
+            rarity: nil,
+            imageURL: nil,
+            thumbnailURL: nil,
+            variant: .foil,
+            variantResolution: .userConfirmed
+        )
+        let ownership = CatalogOwnershipIndex([ownedFoil])
+        let group = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [foilSlot]).first)
+        let browseQuotes: [String: CatalogBrowseQuote] = [
+            foilSlot.id: .init(amount: 42.50, status: .priced)
+        ]
+
+        let row = CatalogBrowsePresentation.displayRow(
+            for: group,
+            setDate: neo.releaseDate,
+            quotes: browseQuotes,
+            ownership: ownership
+        )
+        let items = CatalogFinishLedgerItem.rows(
+            for: row.group,
+            browseRow: row,
+            fallbackPrices: [foilSlot.id: 42.50],
+            ownedCounts: [foilSlot.id: ownership.quantity(of: foilSlot)]
+        )
+
+        XCTAssertEqual(items.count, 1)
+        XCTAssertNil(items[0].amount)
+        XCTAssertEqual(items[0].statusLabel, "No quote")
+        XCTAssertEqual(items[0].ownedCount, 1)
+    }
+
+    func testPerFinishStaleAlertStaysAttachedToStaleFinishOnDefaultSetGrid() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let freshDate = now.addingTimeInterval(-3600)
+        let staleThreeDays = now.addingTimeInterval(-3 * 86_400 - 60)
+
+        let hoc = set("hoc", game: .magic)
+        let printing = card("44", set: hoc, variant: nil, finishes: ["foil", "nonfoil"])
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: printing).first { $0.masterSetVariant == .foil })
+        let nonfoilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: printing).first { $0.masterSetVariant == .nonfoil })
+        let group = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [printing]).first)
+        let quotes: [String: CatalogBrowseQuote] = [
+            foilSlot.id: .init(amount: 20, status: .priced, asOf: freshDate, source: .tcgCSV),
+            nonfoilSlot.id: .init(amount: 5, status: .stale, asOf: staleThreeDays, source: .tcgCSV)
+        ]
+
+        let row = CatalogBrowsePresentation.displayRow(
+            for: group,
+            setDate: hoc.releaseDate,
+            quotes: quotes,
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let items = CatalogFinishLedgerItem.rows(
+            for: row.group,
+            browseRow: row,
+            ownedCounts: [:],
+            now: now
+        )
+
+        XCTAssertEqual(items.map(\.label), ["Foil", "Nonfoil"])
+        XCTAssertNil(items[0].staleAlertLabel)
+        XCTAssertEqual(items[1].staleAlertLabel, "3d old")
+    }
+
+    func testSharedMagicTreatmentPreservesDistinctFinishLabels() throws {
+        let mh3 = set("mh3", game: .magic)
+        let sharedTreatment = card("100", set: mh3, variant: nil, treatments: ["ripplefoil"], finishes: ["foil", "etched"])
+        let sharedGroup = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [sharedTreatment]).first)
+        let sharedRow = CatalogBrowsePresentation.displayRow(
+            for: sharedGroup,
+            setDate: mh3.releaseDate,
+            quotes: [:],
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let sharedItems = CatalogFinishLedgerItem.rows(
+            for: sharedRow.group,
+            browseRow: sharedRow,
+            ownedCounts: [:]
+        )
+
+        XCTAssertEqual(sharedItems.map(\.label), ["Etched Foil · Ripple Foil", "Foil · Ripple Foil"])
+        XCTAssertEqual(sharedItems.map(\.style), [.specialTreatment, .specialTreatment])
+
+        let surgeCard = card("84", set: mh3, variant: nil, treatments: ["surgefoil"], finishes: ["foil"])
+        let surgeGroup = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [surgeCard]).first)
+        let surgeRow = CatalogBrowsePresentation.displayRow(
+            for: surgeGroup,
+            setDate: mh3.releaseDate,
+            quotes: [:],
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let surgeItems = CatalogFinishLedgerItem.rows(
+            for: surgeRow.group,
+            browseRow: surgeRow,
+            ownedCounts: [:]
+        )
+
+        XCTAssertEqual(surgeItems.map(\.label), ["Surge Foil"])
+        XCTAssertEqual(surgeItems.map(\.style), [.specialTreatment])
+    }
+
+    func testCardAccessibilityLabelMatchesRepresentativeFinishAndNeverPairsTreatmentWithOtherFinishPrice() throws {
+        let fic = set("fic", game: .magic)
+        let forest = card("482", set: fic, variant: nil, treatments: ["chocobotrackfoil"], finishes: ["foil", "nonfoil"])
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: forest).first { $0.masterSetVariant == .foil })
+        let nonfoilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: forest).first { $0.masterSetVariant == .nonfoil })
+
+        let unexpandedGroup = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [forest]).first)
+        let quotes: [String: CatalogBrowseQuote] = [
+            foilSlot.id: .init(amount: 17, status: .priced),
+            nonfoilSlot.id: .init(amount: 90, status: .priced)
+        ]
+        let row = CatalogBrowsePresentation.displayRow(
+            for: unexpandedGroup,
+            setDate: fic.releaseDate,
+            quotes: quotes,
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let nonfoilLabel = CatalogFinishLedgerItem.cardAccessibilityLabel(
+            for: row.group,
+            browseRow: row,
+            totalOwnedQuantity: 0
+        )
+
+        XCTAssertTrue(nonfoilLabel.contains("Nonfoil variation"), nonfoilLabel)
+        XCTAssertTrue(nonfoilLabel.contains("$90.00"), nonfoilLabel)
+        XCTAssertFalse(nonfoilLabel.contains("Chocobo Track Foil"), nonfoilLabel)
+        XCTAssertFalse(nonfoilLabel.contains("Foil variation"), nonfoilLabel)
+
+        let surgeCard = card("84", set: fic, variant: nil, treatments: ["surgefoil"], finishes: ["foil"])
+        let surgeFoilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: surgeCard).first)
+        let surgeGroup = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [surgeCard]).first)
+        let surgeRow = CatalogBrowsePresentation.displayRow(
+            for: surgeGroup,
+            setDate: fic.releaseDate,
+            quotes: [surgeFoilSlot.id: .init(amount: 381.83, status: .priced)],
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let surgeLabel = CatalogFinishLedgerItem.cardAccessibilityLabel(
+            for: surgeRow.group,
+            browseRow: surgeRow,
+            totalOwnedQuantity: 1
+        )
+
+        XCTAssertTrue(surgeLabel.contains("Foil variation"), surgeLabel)
+        XCTAssertTrue(surgeLabel.contains("Surge Foil treatment"), surgeLabel)
+        XCTAssertTrue(surgeLabel.contains("$381.83"), surgeLabel)
+        XCTAssertTrue(surgeLabel.contains("owned quantity 1"), surgeLabel)
+    }
+
+    func testDuplicateFinishIDsDoNotCrashDefaultSetDisplayRow() throws {
+        let neo = set("neo", game: .magic)
+        let duplicateFinishes = card("10", set: neo, variant: nil, finishes: ["foil", "foil"])
+        let slot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: duplicateFinishes).first)
+        XCTAssertEqual(CatalogBrowseFilters.explicitFinishes(of: duplicateFinishes).count, 1)
+
+        let duplicateGroup = try XCTUnwrap(
+            CatalogCardDisplayGroup(
+                identity: CatalogCardDisplayIdentity(
+                    game: .magic,
+                    setID: neo.catalogID,
+                    providerID: duplicateFinishes.providerID,
+                    collectorNumber: "10"
+                ),
+                summaries: [duplicateFinishes, duplicateFinishes]
+            )
+        )
+        let row = CatalogBrowsePresentation.displayRow(
+            for: duplicateGroup,
+            setDate: neo.releaseDate,
+            quotes: [slot.id: .init(amount: 12.50, status: .priced)],
+            ownership: CatalogOwnershipIndex(rows: [])
+        )
+        let items = CatalogFinishLedgerItem.rows(
+            for: row.group,
+            browseRow: row,
+            ownedCounts: [:]
+        )
+
+        XCTAssertEqual(items.map(\.label), ["Foil"])
+        XCTAssertEqual(items.map(\.amount), [12.50])
+    }
+
+    func testOwnedRecentQuoteRetainedAfterFailedRefreshSurfacesStaleAlert() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let twoHoursAgo = now.addingTimeInterval(-2 * 3600)
+        let neo = set("neo", game: .magic)
+        let printing = card("10", set: neo, variant: nil, finishes: ["foil", "nonfoil"])
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: printing).first { $0.masterSetVariant == .foil })
+        let ownedFoil = CollectedCard(
+            collectionKey: "neo-10#foil",
+            game: .magic,
+            providerID: printing.providerID,
+            name: printing.name,
+            setName: printing.setName,
+            setCode: printing.setCode,
+            cardNumber: "10",
+            rarity: nil,
+            imageURL: nil,
+            thumbnailURL: nil,
+            variant: .foil,
+            variantResolution: .userConfirmed
+        )
+        let snapshot = CatalogOwnershipCardSnapshot(
+            ownedFoil,
+            selectedPriceKey: ownedFoil.priceKey,
+            selectedPrice: PriceDisplay(
+                amount: 25,
+                source: .tcgCSV,
+                sourceUpdatedAt: twoHoursAgo,
+                fetchedAt: twoHoursAgo,
+                lastCheckedAt: now,
+                refreshFailed: true
+            )
+        )
+        let ownership = CatalogOwnershipIndex(rows: [snapshot])
+        let group = try XCTUnwrap(CatalogCardDisplayGrouping.groups(for: [printing]).first)
+        let row = CatalogBrowsePresentation.displayRow(
+            for: group,
+            setDate: neo.releaseDate,
+            quotes: [:],
+            ownership: ownership
+        )
+        let items = CatalogFinishLedgerItem.rows(
+            for: row.group,
+            browseRow: row,
+            ownedCounts: [foilSlot.id: ownership.quantity(of: foilSlot)],
+            now: now
+        )
+
+        XCTAssertEqual(row.quotes[foilSlot.id]?.status, .stale)
+        XCTAssertEqual(items.first?.amount, 25)
+        XCTAssertEqual(items.first?.staleAlertLabel, "Stale")
+        XCTAssertEqual(items.first?.ownedCount, 1)
     }
 }

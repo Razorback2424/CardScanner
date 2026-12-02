@@ -3202,9 +3202,6 @@ struct CatalogSetCardsView: View {
 
     var body: some View {
         let owned = projectionStore.snapshot?.ownership ?? CatalogOwnershipIndex(rows: [])
-        let browseRows = usesBrowsePresentation
-            ? visibleGroups.map { CatalogBrowsePresentation.row($0, setDate: set.releaseDate, quotes: browseQuotes, ownership: owned) }
-            : []
         return ScrollView {
             // Only the card grid needs lazy layout. Keep the header's identity
             // and origin stable when a short loading state becomes a long grid.
@@ -3243,7 +3240,15 @@ struct CatalogSetCardsView: View {
                             groups: visibleGroups,
                             catalog: catalog,
                             owned: owned,
-                            prices: displayPrices, browseRows: browseRows, showsReleaseDate: sort.browseSort.usesReleaseDate
+                            showsReleaseDate: sort.browseSort.usesReleaseDate,
+                            rowResolver: { group in
+                                CatalogBrowsePresentation.displayRow(
+                                    for: group,
+                                    setDate: set.releaseDate,
+                                    quotes: browseQuotes,
+                                    ownership: owned
+                                )
+                            }
                         )
                             .padding(12)
                             .contentWidthLimit(.wide)
@@ -3262,7 +3267,7 @@ struct CatalogSetCardsView: View {
         }
         .modifier(CatalogPaginationViewport(viewport: $viewport))
         .navigationTitle(set.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar(.visible, for: .navigationBar)
         .safeAreaPadding(.bottom, 24)
         .scrollDismissesKeyboard(.interactively)
@@ -3489,28 +3494,90 @@ struct CatalogSetCardsView: View {
     /// the set screen. Same header, without the Pokémon-only tier control.
     private var completionHeader: some View {
         let title = set.game == .pokemon ? "\(masterSetTier.label) Set Progress" : "Set Progress"
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .firstTextBaseline) {
+        let fraction = setProgress.fraction ?? 0
+        let ringTrim = max(fraction, setProgress.owned > 0 ? 0.03 : 0)
+        let metadataLine = [
+            set.code.isEmpty ? nil : set.code.uppercased(),
+            set.game.label
+        ].compactMap { $0 }.joined(separator: " · ")
+
+        return VStack(alignment: .leading, spacing: 11) {
+            HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title)
-                        .font(.headline)
-                    Text(setProgress.label)
-                        .font(.title2.bold())
-                        .foregroundStyle(setProgress.owned > 0 ? Color.green : Color.primary)
-                        .contentTransition(.numericText())
-                }
-                Spacer()
-                if let fraction = setProgress.fraction {
-                    Text(fraction, format: .percent.precision(.fractionLength(0)))
-                        .font(.headline.monospacedDigit())
+                    Text(title.uppercased())
+                        .font(.caption2.weight(.semibold))
+                        .tracking(0.8)
                         .foregroundStyle(.secondary)
+
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                        Text("\(setProgress.owned)")
+                            .font(.title2.bold().monospacedDigit())
+                            .foregroundStyle(.primary)
+                            .contentTransition(.numericText())
+
+                        Text(setProgress.total.map { "/ \($0) \(setProgress.unit)" } ?? "/ — \(setProgress.unit)")
+                            .font(.subheadline.weight(.medium).monospacedDigit())
+                            .foregroundStyle(.secondary)
+
+                        if let total = setProgress.total, total > setProgress.owned {
+                            Text("· \(total - setProgress.owned) left")
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(.tertiary)
+                                .lineLimit(1)
+                        }
+                    }
+
+                    if !metadataLine.isEmpty {
+                        Text(metadataLine)
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                if let percent = setProgress.fraction {
+                    ZStack {
+                        Circle()
+                            .stroke(Color.primary.opacity(0.10), lineWidth: 3.5)
+                        Circle()
+                            .trim(from: 0, to: ringTrim)
+                            .stroke(
+                                Color.green,
+                                style: StrokeStyle(lineWidth: 3.5, lineCap: .round)
+                            )
+                            .rotationEffect(.degrees(-90))
+                        Text(percent, format: .percent.precision(.fractionLength(0)))
+                            .font(.caption2.bold().monospacedDigit())
+                            .foregroundStyle(setProgress.owned > 0 ? Color.green : Color.secondary)
+                    }
+                    .frame(width: 44, height: 44)
+                    .accessibilityHidden(true)
                 }
             }
 
-            ProgressView(value: setProgress.fraction ?? 0)
-                .tint(.green)
-                .accessibilityLabel(title)
-                .accessibilityValue(setProgress.label)
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color.primary.opacity(0.09))
+                    if fraction > 0 || setProgress.owned > 0 {
+                        Capsule()
+                            .fill(
+                                LinearGradient(
+                                    colors: [.green, .mint],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .frame(width: max(proxy.size.width * fraction, setProgress.owned > 0 ? 6 : 0))
+                    }
+                }
+            }
+            .frame(height: 5)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(title)
+            .accessibilityValue(setProgress.label)
 
             // Grand Master is only a choice when it adds slots to this set's checklist.
             // Use the full loaded checklist so search and ownership filters cannot hide the choice.
@@ -3528,10 +3595,23 @@ struct CatalogSetCardsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(16)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background {
+            ZStack(alignment: .topTrailing) {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(.thinMaterial)
+                RadialGradient(
+                    colors: [Color.green.opacity(0.14), .clear],
+                    center: .topTrailing,
+                    startRadius: 8,
+                    endRadius: 180
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+        }
         .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .stroke(.quaternary, lineWidth: 1)
         }
         .accessibilityElement(children: .contain)
@@ -3822,11 +3902,12 @@ private struct CatalogCardGrid: View {
     let prices: [String: Double]
     let browseRows: [String: CatalogBrowsePresentation.Row]
     let showsReleaseDate: Bool
+    let rowResolver: ((CatalogCardDisplayGroup) -> CatalogBrowsePresentation.Row)?
     let onTileVisible: (CatalogCardDisplayGroup) -> Void
     /// Adaptive so the catalog gains columns with the window instead of stretching
-    /// two of them across a thirteen-inch iPad. The minimum matches the tile width
-    /// the two-column phone layout already produces.
-    private let columns = [GridItem(.adaptive(minimum: 160), spacing: 14)]
+    /// two of them across a thirteen-inch iPad. Top alignment locks neighboring
+    /// cards across each row regardless of title or finish-list height.
+    private let columns = [GridItem(.adaptive(minimum: 160), spacing: 12, alignment: .top)]
 
     init(
         groups: [CatalogCardDisplayGroup],
@@ -3835,29 +3916,33 @@ private struct CatalogCardGrid: View {
         prices: [String: Double] = [:],
         browseRows: [CatalogBrowsePresentation.Row] = [],
         showsReleaseDate: Bool = false,
+        rowResolver: ((CatalogCardDisplayGroup) -> CatalogBrowsePresentation.Row)? = nil,
         onTileVisible: @escaping (CatalogCardDisplayGroup) -> Void = { _ in }
     ) {
         self.groups = groups
         self.catalog = catalog
         self.owned = owned
         self.prices = prices
-        self.browseRows = Dictionary(uniqueKeysWithValues: browseRows.map { ($0.id, $0) })
+        self.browseRows = Dictionary(browseRows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.showsReleaseDate = showsReleaseDate
+        self.rowResolver = rowResolver
         self.onTileVisible = onTileVisible
     }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 20) {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
             ForEach(groups) { group in
+                let resolvedRow = browseRows[group.id] ?? rowResolver?(group)
+                let displayGroup = resolvedRow?.group ?? group
                 CatalogCardDisplayGroupTile(
-                    group: group,
+                    group: displayGroup,
                     catalog: catalog,
                     owned: owned,
                     prices: prices,
-                    browseRow: browseRows[group.id],
+                    browseRow: resolvedRow,
                     showsReleaseDate: showsReleaseDate
                 )
-                .onAppear { onTileVisible(group) }
+                .onAppear { onTileVisible(displayGroup) }
             }
         }
         .scrollTargetLayout()
@@ -3865,6 +3950,7 @@ private struct CatalogCardGrid: View {
 }
 
 private struct CatalogCardDisplayGroupTile: View {
+    @Environment(\.colorScheme) private var colorScheme
     let group: CatalogCardDisplayGroup
     let catalog: any BrowseCatalogProviding
     let owned: CatalogOwnershipIndex
@@ -3878,62 +3964,57 @@ private struct CatalogCardDisplayGroupTile: View {
         browseRow?.representative?.masterSetVariant ?? preferred.masterSetVariant
     }
 
-    private var treatmentLabel: String? {
-        guard let openingFinish else { return preferred.magicTreatmentDisplayLabel }
-        return MagicTreatmentEvidence(
-            treatments: preferred.magicTreatmentEvidence.applicableTreatments(for: openingFinish),
-            qualifiers: preferred.magicTreatmentQualifiers
-        ).displayLabel
-    }
-    private var showsVariantChips: Bool {
-        if browseRow != nil { return group.summaries.count > 1 }
-        return group.summaries.count > 1 || preferred.masterSetVariantLabel != nil
-    }
-
-    private var representativeQuote: CatalogBrowseQuote? {
-        guard let browseRow else { return nil }
-        return browseRow.quotes[(browseRow.representative ?? preferred).id]
-    }
-
-    private var browsePriceLabel: String? {
-        guard let quote = representativeQuote else { return nil }
-        guard let amount = quote.amount else { return quote.status.label }
-        let price = amount.formatted(.currency(code: "USD"))
-        let finish = browseRow?.representative?.masterSetVariant?.label
-        let freshness = quote.freshnessLabel
-        return [price, finish, freshness].compactMap { $0 }.joined(separator: " · ")
-    }
-
     private var releaseLabel: String? {
         guard showsReleaseDate, let browseRow else { return nil }
         guard let date = browseRow.releaseDate else { return "Release date unknown" }
         return "\(browseRow.usesSetDate ? "Set release" : "Released") \(CatalogBrowseSort.releaseDateLabel(date))"
     }
 
-    private var sharedPrice: Double? {
-        let values = group.summaries.compactMap { prices[$0.id] }
-        guard values.count == group.summaries.count,
-              let first = values.first,
-              values.allSatisfy({ $0 == first }) else { return nil }
-        return first
+    private var cardSurface: Color {
+        colorScheme == .dark
+            ? Color(red: 0.085, green: 0.09, blue: 0.11)
+            : Color(uiColor: .secondarySystemGroupedBackground)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let ownedCounts = Dictionary(
+            group.summaries.map { ($0.id, owned.quantity(of: $0)) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let totalOwned = ownedCounts.values.reduce(0, +)
+        let rows = CatalogFinishLedgerItem.rows(
+            for: group,
+            browseRow: browseRow,
+            fallbackPrices: prices,
+            ownedCounts: ownedCounts
+        )
+        return VStack(alignment: .leading, spacing: 0) {
             NavigationLink {
                 CatalogCardDetailView(summary: preferred, catalog: catalog, openingFinishID: openingFinish?.id)
             } label: {
-                cardMainContent
+                cardMainContent(totalOwnedQuantity: totalOwned)
             }
             .buttonStyle(.plain)
 
-            if showsVariantChips {
-                CatalogVariantChipWrap(horizontalSpacing: 6, verticalSpacing: 6) {
-                    ForEach(group.summaries) { summary in
+            if !rows.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(rows) { row in
                         NavigationLink {
-                            CatalogCardDetailView(summary: summary, catalog: catalog)
+                            CatalogCardDetailView(
+                                summary: row.summary,
+                                catalog: catalog,
+                                openingFinishID: row.summary.masterSetVariant?.id
+                            )
                         } label: {
-                            variantChip(summary)
+                            CatalogFinishLedgerRow(
+                                label: row.label,
+                                style: row.style,
+                                amount: row.amount,
+                                statusLabel: row.statusLabel,
+                                staleAlertLabel: row.staleAlertLabel,
+                                freshnessLabel: row.freshnessLabel,
+                                ownedCount: row.ownedCount
+                            )
                         }
                         .buttonStyle(.plain)
                     }
@@ -3941,135 +4022,258 @@ private struct CatalogCardDisplayGroupTile: View {
                 .accessibilityElement(children: .contain)
             }
         }
-        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(cardSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(.quaternary, lineWidth: 1)
         }
     }
 
-    private var cardMainContent: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            CatalogArtworkView(
-                thumbnailURL: preferred.thumbnailURL,
-                imageURL: preferred.imageURL,
-                game: preferred.game,
-                setCode: preferred.setCode,
-                collectorNumber: preferred.collectorNumber,
-                limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
-                providerID: preferred.providerID,
-                providerSetID: preferred.setID.providerID
-            )
-                .overlay(alignment: .topTrailing) {
-                    if group.summaries.contains(where: owned.owns) {
+    private func cardMainContent(totalOwnedQuantity: Int) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topTrailing) {
+                CatalogArtworkView(
+                    thumbnailURL: preferred.thumbnailURL,
+                    imageURL: preferred.imageURL,
+                    game: preferred.game,
+                    setCode: preferred.setCode,
+                    collectorNumber: preferred.collectorNumber,
+                    limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
+                    providerID: preferred.providerID,
+                    providerSetID: preferred.setID.providerID
+                )
+                .frame(maxWidth: .infinity)
+                .background(Color.black.opacity(colorScheme == .dark ? 0.35 : 0.04))
+
+                if totalOwnedQuantity > 0 {
+                    HStack(spacing: 3) {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.title2)
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(.white, .green)
-                            .padding(8)
-                            .accessibilityHidden(true)
-                    }
-                }
-
-            Text(preferred.displayName)
-                .font(.headline)
-                .lineLimit(2)
-
-            if let notice = preferred.collectionAvailabilityNotice {
-                Text(notice)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-            }
-
-            if let treatment = treatmentLabel {
-                CatalogTreatmentBadge(label: treatment)
-            }
-
-            if let browsePriceLabel {
-                Text(browsePriceLabel)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(representativeQuote?.amount == nil ? Color.secondary : Color.green)
-            } else if !showsVariantChips, let sharedPrice {
-                Text(sharedPrice, format: .currency(code: "USD"))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.green)
-                    .lineLimit(1)
-            }
-            if let releaseLabel {
-                Text(releaseLabel).font(.caption).foregroundStyle(.secondary)
-            }
-
-            HStack {
-                Text(preferred.setAndCollectorLabel)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                Spacer()
-                if !showsVariantChips {
-                    let count = ownedQuantity(preferred)
-                    if count > 0 {
-                        Text("Owned \(count)")
-                            .font(.caption.bold())
+                            .font(.caption2.weight(.bold))
                             .foregroundStyle(.green)
+                        Text("\(totalOwnedQuantity)")
+                            .font(.caption2.bold().monospacedDigit())
+                            .foregroundStyle(.primary)
                     }
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .overlay {
+                        Capsule()
+                            .stroke(Color.green.opacity(0.45), lineWidth: 1)
+                    }
+                    .padding(7)
+                    .accessibilityHidden(true)
                 }
             }
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Color.primary.opacity(0.08))
+                    .frame(height: 0.5)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(preferred.displayName)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let notice = preferred.collectionAvailabilityNotice {
+                    Text(notice)
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+
+                if let releaseLabel {
+                    Text(releaseLabel)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Text(preferred.setAndCollectorLabel)
+                    .font(.caption2.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, 10)
+            .padding(.top, 9)
+            .padding(.bottom, 8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel(preferred))
+        .accessibilityLabel(
+            CatalogFinishLedgerItem.cardAccessibilityLabel(
+                for: group,
+                browseRow: browseRow,
+                fallbackPrices: prices,
+                totalOwnedQuantity: totalOwnedQuantity,
+                releaseLabel: releaseLabel
+            )
+        )
+    }
+}
+
+private struct CatalogFinishLedgerRow: View {
+    let label: String
+    let style: CatalogFinishVisualStyle
+    let amount: Double?
+    let statusLabel: String?
+    let staleAlertLabel: String?
+    let freshnessLabel: String?
+    let ownedCount: Int
+
+    private var symbolName: String {
+        switch style {
+        case .specialTreatment, .foil: return "sparkles"
+        case .etched: return "diamond.fill"
+        case .reverse: return "sparkle"
+        case .pokeBall, .masterBall: return "circle.inset.filled"
+        case .matte: return "square"
+        }
     }
 
-    private func variantChip(_ summary: CatalogCardSummary) -> some View {
-        let count = ownedQuantity(summary)
-        let label = summary.masterSetVariantLabel ?? "Standard"
-        return HStack(spacing: 4) {
-            Text(label)
-                .font(.caption.weight(.semibold))
-                .lineLimit(1)
-            if count > 0 {
-                Image(systemName: "checkmark")
-                    .font(.caption2.weight(.bold))
-                Text("Owned")
-                    .font(.caption2.weight(.semibold))
+    private var accentColor: Color {
+        switch style {
+        case .specialTreatment: return .orange
+        case .foil: return .indigo
+        case .etched: return .teal
+        case .reverse: return .cyan
+        case .pokeBall: return .pink
+        case .masterBall: return .purple
+        case .matte: return .secondary
+        }
+    }
+
+    private var labelColor: Color {
+        switch style {
+        case .specialTreatment: return .orange
+        case .foil: return Color(red: 0.80, green: 0.76, blue: 1.0)
+        case .etched: return Color(red: 0.65, green: 0.94, blue: 0.90)
+        case .reverse: return Color(red: 0.70, green: 0.90, blue: 1.0)
+        case .pokeBall: return Color(red: 1.0, green: 0.78, blue: 0.84)
+        case .masterBall: return Color(red: 0.89, green: 0.76, blue: 1.0)
+        case .matte: return .secondary
+        }
+    }
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var effectiveLabelColor: Color {
+        guard colorScheme == .dark else {
+            return style.isMatte ? .secondary : accentColor
+        }
+        return labelColor
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(Color.primary.opacity(0.06))
+                .frame(height: 0.5)
+
+            HStack(spacing: 0) {
+                Rectangle()
+                    .fill(accentColor.opacity(style.isMatte ? 0.35 : 0.9))
+                    .frame(width: 2.5)
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    HStack(spacing: 6) {
+                        HStack(spacing: 4) {
+                            Image(systemName: symbolName)
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundStyle(accentColor.opacity(style.isMatte ? 0.75 : 1))
+                            Text(label)
+                                .font(.caption.weight(style.isMatte ? .medium : .semibold))
+                                .foregroundStyle(effectiveLabelColor)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.78)
+                                .allowsTightening(true)
+                        }
+
+                        Spacer(minLength: 4)
+
+                        if let amount {
+                            HStack(spacing: 2) {
+                                if ownedCount > 0 {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 9, weight: .bold))
+                                }
+                                Text(amount, format: .currency(code: "USD"))
+                                    .font(.caption.weight(.bold).monospacedDigit())
+                                    .lineLimit(1)
+                            }
+                            .foregroundStyle(ownedCount > 0 ? Color.green : (style.isMatte ? Color.primary.opacity(0.88) : Color.primary))
+                            .fixedSize(horizontal: true, vertical: false)
+                        } else if let statusLabel {
+                            HStack(spacing: 3) {
+                                if ownedCount > 0 {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 9, weight: .bold))
+                                        .foregroundStyle(.green)
+                                }
+                                Text(statusLabel)
+                                    .font(.caption2.weight(.medium))
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                            }
+                            .fixedSize(horizontal: true, vertical: false)
+                        } else if ownedCount > 0 {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 9.5, weight: .bold))
+                                .foregroundStyle(.green)
+                        }
+                    }
+
+                    if let staleAlertLabel {
+                        HStack(spacing: 3) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.system(size: 8.5, weight: .semibold))
+                            Text(staleAlertLabel)
+                                .font(.caption2.weight(.semibold))
+                                .lineLimit(1)
+                        }
+                        .foregroundStyle(.orange)
+                    }
+                }
+                .padding(.leading, 8)
+                .padding(.trailing, 10)
+                .padding(.vertical, 7)
             }
-            if let price = browseRow?.quotes[summary.id]?.amount ?? prices[summary.id] {
-                Text(price, format: .currency(code: "USD"))
-                    .font(.caption2.monospacedDigit())
-                    .lineLimit(1)
+            .background {
+                ZStack {
+                    if style.isMatte {
+                        Color.primary.opacity(0.015)
+                    } else {
+                        LinearGradient(
+                            colors: [accentColor.opacity(0.13), accentColor.opacity(0.015)],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    }
+                    if ownedCount > 0 {
+                        Color.green.opacity(0.07)
+                    }
+                }
             }
         }
-        .foregroundStyle(count > 0 ? Color.green : Color.primary)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .background(
-            (count > 0 ? Color.green : Color.accentColor).opacity(0.12),
-            in: Capsule()
-        )
+        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            "\(label)\(count > 0 ? ", Owned quantity \(count)" : ", Not owned")\((browseRow?.quotes[summary.id]?.amount ?? prices[summary.id]).map { ", price \($0.formatted(.currency(code: "USD")))" } ?? "")"
-        )
+        .accessibilityLabel(accessibilitySummary)
     }
 
-    private func ownedQuantity(_ summary: CatalogCardSummary) -> Int {
-        owned.quantity(of: summary)
-    }
-
-    private func accessibilityLabel(_ summary: CatalogCardSummary) -> String {
-        let ownedQuantity = ownedQuantity(summary)
-        let price = browsePriceLabel.map { ", \($0)" }
-            ?? prices[summary.id].map { ", price \($0.formatted(.currency(code: "USD")))" } ?? ""
-        let variant = summary.masterSetVariantLabel.map { ", \($0) variation" } ?? ""
-        let treatment = treatmentLabel.map { ", \($0) treatment" } ?? ""
-        let availability = summary.collectionAvailabilityNotice.map { ", \($0)" } ?? ""
-        let number = summary.printedCollectorNumber.map { "card \($0)" } ?? "unnumbered card"
-        let release = releaseLabel.map { ", \($0)" } ?? ""
-        let source = representativeQuote?.source.map { ", \($0.label)" } ?? ""
-        return "\(summary.displayName), \(summary.setName), \(number)\(variant)\(treatment)\(price)\(source)\(release)\(ownedQuantity > 0 ? ", owned quantity \(ownedQuantity)" : ", missing")\(availability)"
+    private var accessibilitySummary: String {
+        let ownership = ownedCount > 0 ? ", Owned quantity \(ownedCount)" : ", Not owned"
+        let price = amount.map { ", price \($0.formatted(.currency(code: "USD")))" }
+            ?? statusLabel.map { ", \($0)" } ?? ""
+        let freshness = freshnessLabel.map { ", \($0)" }
+            ?? staleAlertLabel.map { ", price alert \($0)" } ?? ""
+        return "\(label)\(ownership)\(price)\(freshness)"
     }
 }
 
@@ -4129,20 +4333,6 @@ struct CatalogVariantChipWrap: Layout {
             frames,
             CGSize(width: min(contentWidth, availableWidth), height: y + lineHeight)
         )
-    }
-}
-
-private struct CatalogTreatmentBadge: View {
-    let label: String
-
-    var body: some View {
-        Label(label, systemImage: "sparkles")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.orange)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(Color.orange.opacity(0.12), in: Capsule())
-            .lineLimit(1)
     }
 }
 
