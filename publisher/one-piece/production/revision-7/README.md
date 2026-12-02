@@ -52,8 +52,9 @@ outside the repository.
 
 ## Known limits
 
-- The signed envelope is about 47.6 MB, just under the 48 MB limit in
-  `scripts/prepare_one_piece_hosting.py`. Further growth needs a higher limit.
+- The signed envelope is about 47.6 MiB. The original 48 MiB hosting limit was
+  raised for revision 7. The current limits are 40 MiB for the payload and
+  64 MiB for the envelope. Run the release preflight on each new candidate.
 - Remaining holds are true exceptions: Bandai art with no matching marketplace
   product, ambiguous photos, finish conflicts, and owner decisions on premium
   reissues that share base art.
