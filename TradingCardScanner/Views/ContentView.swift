@@ -336,8 +336,14 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             PerformanceSignpost.emitEvent("App.scenePhase", "phase=\(String(describing: phase))")
             if phase == .background {
+                let hadActiveRefresh = refresh.isPassInFlight
                 foregroundPriceCatchUpTask?.cancel()
-                BackgroundPriceRefresh.schedule(hasOverduePrices: refresh.isPassInFlight)
+                // Stop an active foreground pass before iOS suspends open
+                // sockets and turns normal backgrounding into a false
+                // "catalog unreachable" error. Checkpointed cards stay saved
+                // and remaining overdue cards resume in background or on open.
+                refresh.cancelRefresh(onlyIfOwnedBy: .foreground)
+                BackgroundPriceRefresh.schedule(hasOverduePrices: hadActiveRefresh)
                 return
             }
             guard phase == .active else { return }

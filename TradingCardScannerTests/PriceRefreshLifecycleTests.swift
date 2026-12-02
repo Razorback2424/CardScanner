@@ -1154,6 +1154,102 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         XCTAssertFalse(controller.isPassInFlight)
     }
 
+    func testForegroundCancellationOnBackgroundingClearsToIdleWithoutUnreachableError() async throws {
+        let container = try makeContainer(withCard: true)
+        let controller = PriceRefreshController()
+        let gate = PriceRefreshTestGate()
+        controller.setPokemonFetchOverrideForTesting { printing in
+            try await gate.pauseUntilCancelled()
+            return .pokemon(Self.card(id: printing.printingID), setCode: "LIF")
+        }
+
+        let active = Task {
+            await controller.refresh(Self.request, container: container, owner: .foreground)
+        }
+        await gate.waitUntilStarted()
+        XCTAssertTrue(controller.cancelRefresh(onlyIfOwnedBy: .foreground))
+        let result = await active.value
+
+        XCTAssertFalse(result.didRun)
+        XCTAssertEqual(controller.status, .idle)
+        XCTAssertFalse(controller.isPassInFlight)
+    }
+
+    func testTCGdexFetchRetriesTransientServerErrorsAndDoesNotRetryNotFound() async throws {
+        final class RetryStubURLProtocol: URLProtocol, @unchecked Sendable {
+            private static let lock = NSLock()
+            nonisolated(unsafe) static var handler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
+
+            override class func canInit(with request: URLRequest) -> Bool { true }
+            override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+            override func startLoading() {
+                Self.lock.lock()
+                let handler = Self.handler
+                Self.lock.unlock()
+                do {
+                    guard let handler else { throw URLError(.badServerResponse) }
+                    let (response, data) = try handler(request)
+                    client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                    client?.urlProtocol(self, didLoad: data)
+                    client?.urlProtocolDidFinishLoading(self)
+                } catch {
+                    client?.urlProtocol(self, didFailWithError: error)
+                }
+            }
+
+            override func stopLoading() {}
+        }
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [RetryStubURLProtocol.self]
+        let session = URLSession(configuration: config)
+        defer {
+            session.invalidateAndCancel()
+            RetryStubURLProtocol.handler = nil
+        }
+
+        var transientAttempts = 0
+        let cardJSON = Data(
+            #"{"id":"sv01-001","localId":"001","name":"Sprigatito","set":{"id":"sv01","name":"Scarlet & Violet","cardCount":{"total":198,"official":198}}}"#.utf8
+        )
+        RetryStubURLProtocol.handler = { request in
+            transientAttempts += 1
+            let status = transientAttempts <= 2 ? 503 : 200
+            let response = HTTPURLResponse(
+                url: request.url!,
+                statusCode: status,
+                httpVersion: nil,
+                headerFields: nil
+            )!
+            return (response, status == 200 ? cardJSON : Data())
+        }
+
+        let service = TCGdexService(session: session)
+        let fetched = try await service.fetchCard(id: "sv01-001", ignoringCache: true, recoversArtwork: false)
+        XCTAssertEqual(fetched.id, "sv01-001")
+        XCTAssertEqual(transientAttempts, 3, "Transient 503 responses should retry before failing")
+
+        var notFoundAttempts = 0
+        RetryStubURLProtocol.handler = { request in
+            notFoundAttempts += 1
+            let response = HTTPURLResponse(
+                url: request.url!,
+                statusCode: 404,
+                httpVersion: nil,
+                headerFields: nil
+            )!
+            return (response, Data())
+        }
+
+        do {
+            _ = try await service.fetchCard(id: "sv01-missing", ignoringCache: true, recoversArtwork: false)
+            XCTFail("Expected cardNotFound")
+        } catch TCGdexError.cardNotFound {
+            XCTAssertEqual(notFoundAttempts, 1, "404 must not be retried")
+        }
+    }
+
     private static let request = PriceRefreshRequest(
         usesPriceFallback: false,
         includeImported: true,

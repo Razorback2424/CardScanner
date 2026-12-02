@@ -155,6 +155,20 @@ struct TCGdexService: TCGdexCatalogSource, Sendable {
                                ignoringCache: ignoringCache, timeout: timeout, recoversArtwork: recoversArtwork)
     }
 
+    private static let cardFetchRetryBackoff: [Duration] = [
+        .milliseconds(350),
+        .milliseconds(1_000)
+    ]
+
+    private static func isRetryableTransportError(_ error: URLError) -> Bool {
+        switch error.code {
+        case .timedOut, .networkConnectionLost, .cannotConnectToHost:
+            return true
+        default:
+            return false
+        }
+    }
+
     private func fetch(
         _ url: URL,
         expectedID: String,
@@ -172,17 +186,43 @@ struct TCGdexService: TCGdexCatalogSource, Sendable {
         // prices were checked means they were actually checked.
         request.cachePolicy = ignoringCache ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
 
-        let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse else {
-            throw TCGdexError.badResponse
-        }
+        let data: Data
+        var attempt = 0
+        while true {
+            do {
+                let (body, response) = try await session.data(for: request)
+                guard let http = response as? HTTPURLResponse else {
+                    throw TCGdexError.badResponse
+                }
 
-        if http.statusCode == 404 {
-            throw TCGdexError.cardNotFound
-        }
+                if http.statusCode == 404 {
+                    throw TCGdexError.cardNotFound
+                }
 
-        guard (200..<300).contains(http.statusCode) else {
-            throw TCGdexError.badResponse
+                if http.statusCode == 429 || (500..<600).contains(http.statusCode) {
+                    if attempt < Self.cardFetchRetryBackoff.count {
+                        let delay = Self.cardFetchRetryBackoff[attempt]
+                        attempt += 1
+                        try await Task.sleep(for: delay)
+                        continue
+                    }
+                    throw TCGdexError.badResponse
+                }
+
+                guard (200..<300).contains(http.statusCode) else {
+                    throw TCGdexError.badResponse
+                }
+                data = body
+                break
+            } catch let error as URLError where Self.isRetryableTransportError(error) {
+                if attempt < Self.cardFetchRetryBackoff.count, !Task.isCancelled {
+                    let delay = Self.cardFetchRetryBackoff[attempt]
+                    attempt += 1
+                    try await Task.sleep(for: delay)
+                    continue
+                }
+                throw error
+            }
         }
 
         let card = try JSONDecoder().decode(TCGdexCard.self, from: data)
