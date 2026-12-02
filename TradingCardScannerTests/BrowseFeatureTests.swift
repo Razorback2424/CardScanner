@@ -10581,6 +10581,160 @@ final class BrowsePaginationRenderTests: XCTestCase {
                                     window.safeAreaInsets.top + 44)
     }
 
+    func testSetViewRendersVisibleHeaderFullWidthArtworkAndCompactFinishRows() async throws {
+        let set = CatalogSet(
+            catalogID: .init(game: .magic, providerID: "hoc"),
+            name: "The Hobbit Eternal",
+            code: "HOC",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 158,
+            releaseDate: nil,
+            sortRank: 0
+        )
+        let ringSurge = CatalogCardSummary(
+            game: .magic,
+            providerID: "hoc-84",
+            setID: set.catalogID,
+            setName: set.name,
+            setCode: set.code,
+            name: "The One Ring",
+            collectorNumber: "84",
+            thumbnailURL: nil,
+            imageURL: nil,
+            masterSetVariant: nil,
+            magicTreatmentIDsRaw: ["surgefoil"],
+            magicFinishIDs: ["foil"]
+        )
+        let ringRegular = CatalogCardSummary(
+            game: .magic,
+            providerID: "hoc-44",
+            setID: set.catalogID,
+            setName: set.name,
+            setCode: set.code,
+            name: "The One Ring",
+            collectorNumber: "44",
+            thumbnailURL: nil,
+            imageURL: nil,
+            masterSetVariant: nil,
+            magicFinishIDs: ["foil", "nonfoil"]
+        )
+        let cards = [ringSurge, ringRegular]
+        let surgeSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: ringSurge).first)
+        let foilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: ringRegular).first { $0.masterSetVariant == .foil })
+        let nonfoilSlot = try XCTUnwrap(CatalogBrowseFilters.explicitFinishes(of: ringRegular).first { $0.masterSetVariant == .nonfoil })
+        let customPrices: [String: Double] = [
+            surgeSlot.id: 381.83,
+            foilSlot.id: 156.43,
+            nonfoilSlot.id: 137.92
+        ]
+        let catalog = RenderPagingCatalog(
+            sets: [set],
+            cardsPerPage: cards.count,
+            pageCount: 1,
+            customCards: cards,
+            customPrices: customPrices
+        )
+
+        let state = CatalogNavigationRenderState()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
+        window.overrideUserInterfaceStyle = .dark
+        let controller = UIHostingController(rootView:
+            CatalogNavigationRenderHarness(state: state, set: set, catalog: catalog)
+                .environment(\.horizontalSizeClass, .compact)
+                .environmentObject(CollectionProjectionStore())
+                .environmentObject(CatalogSetCompletionStore())
+        )
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil }
+
+        try await Task.sleep(for: .milliseconds(150))
+        state.tab = 1
+        try await Task.sleep(for: .milliseconds(250))
+        state.path = [1]
+        try await Task.sleep(for: .milliseconds(250))
+        state.path = [1, 2]
+        try await waitForRequests(1, catalog: catalog)
+
+        var renderedImage: UIImage?
+        var observations: [VNRecognizedTextObservation] = []
+        for _ in 0..<40 {
+            try await Task.sleep(for: .milliseconds(60))
+            controller.view.layoutIfNeeded()
+            let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
+            renderedImage = image
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage), options: [:]).perform([request])
+            let results = request.results ?? []
+            let joined = results.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")
+            if joined.localizedCaseInsensitiveContains("The Hobbit Eternal"),
+               joined.localizedCaseInsensitiveContains("Surge Foil"),
+               joined.localizedCaseInsensitiveContains("156.43"),
+               joined.localizedCaseInsensitiveContains("137.92") {
+                observations = results
+                break
+            }
+        }
+
+        let image = try XCTUnwrap(renderedImage)
+        if let snapshotPath = ProcessInfo.processInfo.environment["SET_VIEW_SNAPSHOT_PATH"],
+           !snapshotPath.isEmpty,
+           let data = image.pngData() {
+            try data.write(to: URL(fileURLWithPath: snapshotPath))
+        }
+
+        func uiRect(for observation: VNRecognizedTextObservation) -> CGRect {
+            let box = observation.boundingBox
+            return CGRect(
+                x: box.minX * window.bounds.width,
+                y: (1 - box.maxY) * window.bounds.height,
+                width: box.width * window.bounds.width,
+                height: box.height * window.bounds.height
+            )
+        }
+
+        func firstRect(containing query: String) -> CGRect? {
+            observations.first {
+                ($0.topCandidates(1).first?.string ?? "").localizedCaseInsensitiveContains(query)
+            }.map(uiRect)
+        }
+
+        let search = try XCTUnwrap(findTextField(in: window))
+        let searchFrame = search.convert(search.bounds, to: window)
+        let titleRect = try XCTUnwrap(firstRect(containing: "The Hobbit Eternal"), "Set title must be visibly rendered")
+        XCTAssertGreaterThanOrEqual(titleRect.minY, window.safeAreaInsets.top)
+        XCTAssertLessThanOrEqual(titleRect.maxY, searchFrame.minY)
+
+        let surgeRect = try XCTUnwrap(firstRect(containing: "Surge Foil"))
+        let surgePriceRect = try XCTUnwrap(firstRect(containing: "381.83"))
+        XCTAssertLessThan(abs(surgeRect.midY - surgePriceRect.midY), 10, "Surge Foil label and price must share one line")
+
+        let foilPriceRect = try XCTUnwrap(firstRect(containing: "156.43"))
+        let nonfoilPriceRect = try XCTUnwrap(firstRect(containing: "137.92"))
+        let rowPitch = nonfoilPriceRect.midY - foilPriceRect.midY
+        XCTAssertGreaterThan(rowPitch, 18)
+        XCTAssertLessThan(rowPitch, 48, "Finish rows must remain compact, got vertical pitch \(rowPitch)")
+
+        let cardTitleRects = observations.filter {
+            ($0.topCandidates(1).first?.string ?? "").localizedCaseInsensitiveContains("The One Ring")
+        }.map(uiRect)
+        XCTAssertEqual(cardTitleRects.count, 2)
+        // Below the Set Progress card, the card title must sit ~245pt below artwork top (not crushed to ~144pt).
+        let scroll = try XCTUnwrap(findScrollView(in: window))
+        XCTAssertGreaterThanOrEqual(scroll.convert(CGPoint.zero, to: window).y, searchFrame.maxY)
+        for rect in cardTitleRects {
+            XCTAssertGreaterThan(rect.minY - searchFrame.maxY, 260, "Tile artwork should fill tile width at 0.727 aspect ratio, title at \(rect)")
+        }
+    }
+
     func testGamePaginationWaitsUntilFooterIsScrolledIntoView() async throws {
         let set = fixtureSet("first")
         let catalog = RenderPagingCatalog(sets: [set], cardsPerPage: 40)
@@ -10906,6 +11060,8 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
     private let pageCount: Int
     private let holdsPrices: Bool
     private let mockPrice: Double?
+    private let customCards: [CatalogCardSummary]?
+    private let customPrices: [String: Double]?
     private var priceStarts = 0
     private var priceCancellations = 0
     private var firstPageGate: CheckedContinuation<Void, Never>?
@@ -10913,13 +11069,17 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
     private var searchIsEmpty: Bool
 
     init(sets: [CatalogSet], holdsFirstPage: Bool = false, cardsPerPage: Int = 1,
-         pageCount: Int = 3, holdsPrices: Bool = false, startsWithEmptySearch: Bool = false, mockPrice: Double? = nil) {
+         pageCount: Int = 3, holdsPrices: Bool = false, startsWithEmptySearch: Bool = false,
+         mockPrice: Double? = nil, customCards: [CatalogCardSummary]? = nil,
+         customPrices: [String: Double]? = nil) {
         directory = sets
         self.holdsFirstPage = holdsFirstPage
         self.cardsPerPage = cardsPerPage
         self.pageCount = pageCount
         self.holdsPrices = holdsPrices
         self.mockPrice = mockPrice
+        self.customCards = customCards
+        self.customPrices = customPrices
         searchIsEmpty = startsWithEmptySearch
     }
     func catalogUpdates() async -> AsyncStream<BrowseCatalogUpdate> {
@@ -10960,15 +11120,30 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
         }
         try? await Task.sleep(for: .milliseconds(20))
         let number = cursor.flatMap(Int.init) ?? 0
-        let cards = (0..<cardsPerPage).map { index in
-            CatalogCardSummary(game: .magic, providerID: "\(route)-\(number)-\(index)", setID: set.catalogID,
-                                      setName: set.name, setCode: set.code, name: "Fixture \(number)",
-                                      collectorNumber: String(number * cardsPerPage + index), thumbnailURL: nil, imageURL: nil)
+        let cards: [CatalogCardSummary]
+        if let customCards, number == 0 {
+            cards = customCards
+        } else {
+            cards = (0..<cardsPerPage).map { index in
+                CatalogCardSummary(game: .magic, providerID: "\(route)-\(number)-\(index)", setID: set.catalogID,
+                                          setName: set.name, setCode: set.code, name: "Fixture \(number)",
+                                          collectorNumber: String(number * cardsPerPage + index), thumbnailURL: nil, imageURL: nil)
+            }
         }
         return CatalogPage(items: cards, nextCursor: number + 1 < pageCount ? String(number + 1) : nil)
     }
     func details(for summary: CatalogCardSummary) async throws -> CatalogCardDetails { throw TestError.failed }
     nonisolated func sortPrices(for cards: [CatalogCardSummary]) -> AsyncStream<[String: Double]> {
+        if let customPrices {
+            return AsyncStream { continuation in
+                var resolved: [String: Double] = [:]
+                for card in cards {
+                    if let price = customPrices[card.id] { resolved[card.id] = price }
+                }
+                continuation.yield(resolved)
+                continuation.finish()
+            }
+        }
         if let mockPrice {
             return AsyncStream { continuation in
                 continuation.yield(Dictionary(uniqueKeysWithValues: cards.map { ($0.id, mockPrice) }))

@@ -3149,6 +3149,18 @@ struct CatalogSetCardsView: View {
     @State private var isLoadingAllCards = false
     @State private var priceReloadAfterCurrentLoad = false
     @State private var queuedPricePriority: TaskPriority = .utility
+    @State private var isScrolledPastTitle = false
+    @ScaledMetric(relativeTo: .title) private var setTitleSize: CGFloat = 26
+
+    private var headerSubtitle: String {
+        [
+            set.code.isEmpty ? nil : set.code.uppercased(),
+            setProgress.total.map { "\($0) \(setProgress.unit)" },
+            set.game.label
+        ]
+        .compactMap { $0 }
+        .joined(separator: " · ")
+    }
 
     private struct PriceScopeInputs: Equatable {
         let search: String
@@ -3266,13 +3278,51 @@ struct CatalogSetCardsView: View {
             }
         }
         .modifier(CatalogPaginationViewport(viewport: $viewport))
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, scrolledDistance in
+            if !isScrolledPastTitle, scrolledDistance > 56 {
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    isScrolledPastTitle = true
+                }
+            } else if isScrolledPastTitle, scrolledDistance <= 8 {
+                withAnimation(.easeInOut(duration: 0.18)) {
+                    isScrolledPastTitle = false
+                }
+            }
+        }
         .navigationTitle(set.name)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .safeAreaPadding(.bottom, 24)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
+                if !isScrolledPastTitle {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(set.name)
+                            .font(.system(size: setTitleSize, weight: .bold))
+                            .tracking(-0.3)
+                            .foregroundStyle(.primary)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.82)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !headerSubtitle.isEmpty {
+                            Text(headerSubtitle)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 2)
+                    .padding(.bottom, 4)
+                    .background(Color(uiColor: .systemBackground))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("catalog-set-header")
+                }
                 CatalogSearchField(text: $search, prompt: "Name or number")
                 if setFilters.isActive {
                     CatalogBrowseFilterChips(filters: $setFilters, sets: [set], finishOptions: finishOptions)
@@ -3284,6 +3334,13 @@ struct CatalogSetCardsView: View {
                 sets: [set], finishOptions: finishOptions,
                 treatmentOptions: CatalogBrowseFacets().treatmentOptions(for: set.game), allowsSetSelection: false)))
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text(set.name)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .opacity(isScrolledPastTitle ? 1 : 0)
+                    .accessibilityHidden(!isScrolledPastTitle)
+            }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     Picker("Sort", selection: $sort) {
@@ -3496,12 +3553,8 @@ struct CatalogSetCardsView: View {
         let title = set.game == .pokemon ? "\(masterSetTier.label) Set Progress" : "Set Progress"
         let fraction = setProgress.fraction ?? 0
         let ringTrim = max(fraction, setProgress.owned > 0 ? 0.03 : 0)
-        let metadataLine = [
-            set.code.isEmpty ? nil : set.code.uppercased(),
-            set.game.label
-        ].compactMap { $0 }.joined(separator: " · ")
 
-        return VStack(alignment: .leading, spacing: 11) {
+        return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title.uppercased())
@@ -3522,16 +3575,9 @@ struct CatalogSetCardsView: View {
                         if let total = setProgress.total, total > setProgress.owned {
                             Text("· \(total - setProgress.owned) left")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(.secondary.opacity(0.8))
                                 .lineLimit(1)
                         }
-                    }
-
-                    if !metadataLine.isEmpty {
-                        Text(metadataLine)
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(.tertiary)
-                            .lineLimit(1)
                     }
                 }
 
@@ -3596,7 +3642,7 @@ struct CatalogSetCardsView: View {
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.vertical, 11)
         .background {
             ZStack(alignment: .topTrailing) {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -4033,20 +4079,20 @@ private struct CatalogCardDisplayGroupTile: View {
 
     private func cardMainContent(totalOwnedQuantity: Int) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .topTrailing) {
-                CatalogArtworkView(
-                    thumbnailURL: preferred.thumbnailURL,
-                    imageURL: preferred.imageURL,
-                    game: preferred.game,
-                    setCode: preferred.setCode,
-                    collectorNumber: preferred.collectorNumber,
-                    limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
-                    providerID: preferred.providerID,
-                    providerSetID: preferred.setID.providerID
-                )
-                .frame(maxWidth: .infinity)
-                .background(Color.black.opacity(colorScheme == .dark ? 0.35 : 0.04))
-
+            CatalogArtworkView(
+                thumbnailURL: preferred.thumbnailURL,
+                imageURL: preferred.imageURL,
+                game: preferred.game,
+                setCode: preferred.setCode,
+                collectorNumber: preferred.collectorNumber,
+                limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
+                providerID: preferred.providerID,
+                providerSetID: preferred.setID.providerID
+            )
+            .frame(maxWidth: .infinity)
+            .aspectRatio(0.727, contentMode: .fit)
+            .background(Color.black.opacity(colorScheme == .dark ? 0.28 : 0.04))
+            .overlay(alignment: .topTrailing) {
                 if totalOwnedQuantity > 0 {
                     HStack(spacing: 3) {
                         Image(systemName: "checkmark.circle.fill")
@@ -4099,6 +4145,7 @@ private struct CatalogCardDisplayGroupTile: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10)
             .padding(.top, 9)
             .padding(.bottom, 8)
@@ -4106,6 +4153,7 @@ private struct CatalogCardDisplayGroupTile: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("catalog-card-tile-main")
         .accessibilityLabel(
             CatalogFinishLedgerItem.cardAccessibilityLabel(
                 for: group,
@@ -4163,6 +4211,13 @@ private struct CatalogFinishLedgerRow: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
+    private var effectiveAccentColor: Color {
+        if colorScheme == .dark, style == .foil {
+            return Color(red: 0.65, green: 0.55, blue: 0.98)
+        }
+        return accentColor
+    }
+
     private var effectiveLabelColor: Color {
         guard colorScheme == .dark else {
             return style.isMatte ? .secondary : accentColor
@@ -4176,82 +4231,77 @@ private struct CatalogFinishLedgerRow: View {
                 .fill(Color.primary.opacity(0.06))
                 .frame(height: 0.5)
 
-            HStack(spacing: 0) {
-                Rectangle()
-                    .fill(accentColor.opacity(style.isMatte ? 0.35 : 0.9))
-                    .frame(width: 2.5)
-
-                VStack(alignment: .trailing, spacing: 2) {
-                    HStack(spacing: 6) {
-                        HStack(spacing: 4) {
-                            Image(systemName: symbolName)
-                                .font(.system(size: 9.5, weight: .semibold))
-                                .foregroundStyle(accentColor.opacity(style.isMatte ? 0.75 : 1))
-                            Text(label)
-                                .font(.caption.weight(style.isMatte ? .medium : .semibold))
-                                .foregroundStyle(effectiveLabelColor)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.78)
-                                .allowsTightening(true)
-                        }
-
-                        Spacer(minLength: 4)
-
-                        if let amount {
-                            HStack(spacing: 2) {
-                                if ownedCount > 0 {
-                                    Image(systemName: "checkmark")
-                                        .font(.system(size: 9, weight: .bold))
-                                }
-                                Text(amount, format: .currency(code: "USD"))
-                                    .font(.caption.weight(.bold).monospacedDigit())
-                                    .lineLimit(1)
-                            }
-                            .foregroundStyle(ownedCount > 0 ? Color.green : (style.isMatte ? Color.primary.opacity(0.88) : Color.primary))
-                            .fixedSize(horizontal: true, vertical: false)
-                        } else if let statusLabel {
-                            HStack(spacing: 3) {
-                                if ownedCount > 0 {
-                                    Image(systemName: "checkmark")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundStyle(.green)
-                                }
-                                Text(statusLabel)
-                                    .font(.caption2.weight(.medium))
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.8)
-                            }
-                            .fixedSize(horizontal: true, vertical: false)
-                        } else if ownedCount > 0 {
-                            Image(systemName: "checkmark")
-                                .font(.system(size: 9.5, weight: .bold))
-                                .foregroundStyle(.green)
-                        }
+            VStack(alignment: .trailing, spacing: 2) {
+                HStack(spacing: 6) {
+                    HStack(spacing: 4) {
+                        Image(systemName: symbolName)
+                            .font(.system(size: 9.5, weight: .semibold))
+                            .foregroundStyle(effectiveAccentColor.opacity(style.isMatte ? 0.75 : 1))
+                        Text(label)
+                            .font(.caption.weight(style.isMatte ? .medium : .semibold))
+                            .foregroundStyle(effectiveLabelColor)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.78)
+                            .allowsTightening(true)
                     }
 
-                    if let staleAlertLabel {
-                        HStack(spacing: 3) {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 8.5, weight: .semibold))
-                            Text(staleAlertLabel)
-                                .font(.caption2.weight(.semibold))
+                    Spacer(minLength: 4)
+
+                    if let amount {
+                        HStack(spacing: 2) {
+                            if ownedCount > 0 {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 9, weight: .bold))
+                            }
+                            Text(amount, format: .currency(code: "USD"))
+                                .font(.caption.weight(.bold).monospacedDigit())
                                 .lineLimit(1)
                         }
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(ownedCount > 0 ? Color.green : (style.isMatte ? Color.primary.opacity(0.88) : Color.primary))
+                        .fixedSize(horizontal: true, vertical: false)
+                    } else if let statusLabel {
+                        HStack(spacing: 3) {
+                            if ownedCount > 0 {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .foregroundStyle(.green)
+                            }
+                            Text(statusLabel)
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
+                        .fixedSize(horizontal: true, vertical: false)
+                    } else if ownedCount > 0 {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 9.5, weight: .bold))
+                            .foregroundStyle(.green)
                     }
                 }
-                .padding(.leading, 8)
-                .padding(.trailing, 10)
-                .padding(.vertical, 7)
+
+                if let staleAlertLabel {
+                    HStack(spacing: 3) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.system(size: 8.5, weight: .semibold))
+                        Text(staleAlertLabel)
+                            .font(.caption2.weight(.semibold))
+                            .lineLimit(1)
+                    }
+                    .foregroundStyle(.orange)
+                }
             }
+            .padding(.leading, 10.5)
+            .padding(.trailing, 10)
+            .padding(.vertical, 7)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background {
                 ZStack {
                     if style.isMatte {
                         Color.primary.opacity(0.015)
                     } else {
                         LinearGradient(
-                            colors: [accentColor.opacity(0.13), accentColor.opacity(0.015)],
+                            colors: [effectiveAccentColor.opacity(0.13), effectiveAccentColor.opacity(0.015)],
                             startPoint: .leading,
                             endPoint: .trailing
                         )
@@ -4261,8 +4311,15 @@ private struct CatalogFinishLedgerRow: View {
                     }
                 }
             }
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(effectiveAccentColor.opacity(style.isMatte ? 0.35 : 0.9))
+                    .frame(width: 2.5)
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
+        .accessibilityIdentifier("catalog-finish-ledger-row")
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilitySummary)
     }
