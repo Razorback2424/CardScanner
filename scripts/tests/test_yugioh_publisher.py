@@ -175,11 +175,13 @@ class YuGiOhPublisherTests(unittest.TestCase):
         import yugioh_catalog_v2 as ygo_v2
 
         v2_root = self.root / "v2-site"
+        bundle_sha = hashlib.sha256(self.bundle.read_bytes()).hexdigest()
         manifest, shard_bytes_by_path = ygo_v2.build_yugioh_v2_from_v1(
             self.seed,
             revision=1,
             status="approved",
             review_id="v2-fixture-review-1",
+            legacy_v1_anchor_sha256=bundle_sha,
             strict=False,
         )
         catalog_sharding.write_sharded_tree(
@@ -197,6 +199,7 @@ class YuGiOhPublisherTests(unittest.TestCase):
             key_id="yugioh-fixture",
             private_key_file=self.private,
             site_root=v2_root,
+            bundle=self.bundle,
             published_at="2026-10-20T00:05:00Z",
         )
         self.assertEqual(sign_res.returncode, 0, sign_res.stderr)
@@ -204,6 +207,7 @@ class YuGiOhPublisherTests(unittest.TestCase):
 
         pointer_path = v2_root / "yugioh/v2/current.json"
         self.assertTrue(pointer_path.is_file())
+        pointer_payload_bytes = pointer_path.read_bytes()
         # Python structural validator accepts Swift-signed v2 pointer envelope.
         pointer_payload_raw = catalog_sharding.validate_signed_envelope_bytes(
             pointer_path.read_bytes(),
@@ -217,14 +221,63 @@ class YuGiOhPublisherTests(unittest.TestCase):
         self.assertTrue(manifest_file.is_file())
         self.assertEqual(catalog_sharding.sha256_hex(manifest_file.read_bytes()), pointer_payload["manifestSHA256"])
 
-        verify_res = self.run_tool("verify-v2", site_root=v2_root, expected_revision=1)
+        verify_res = self.run_tool("verify-v2", site_root=v2_root, expected_revision=1, bundle=self.bundle)
         self.assertEqual(verify_res.returncode, 0, verify_res.stderr)
         self.assertEqual(verify_res.stdout.strip(), "1")
+
+        # Approved verification and even an idempotent re-sign require a matching trusted reference.
+        self.assertNotEqual(self.run_tool("verify-v2", site_root=v2_root).returncode, 0)
+        wrong_reference = "f" * 64
+        self.assertNotEqual(self.run_tool("verify-v2", site_root=v2_root, legacy_v1_anchor=wrong_reference).returncode, 0)
+        self.assertNotEqual(self.run_tool(
+            "sign-v2", manifest=unsigned_manifest_path, key_id="yugioh-fixture",
+            private_key_file=self.private, site_root=v2_root, legacy_v1_anchor=wrong_reference,
+        ).returncode, 0)
+        self.assertEqual(pointer_path.read_bytes(), pointer_payload_bytes)
+
+        # --bundled-manifest enforces both ancestry and the bundled capturedAt floor.
+        bundled_manifest, _ = ygo_v2.build_yugioh_v2_from_v1(
+            self.seed,
+            revision=1,
+            status="bundled",
+            legacy_v1_anchor_sha256=bundle_sha,
+            strict=False,
+        )
+        bundled_manifest_path = self.root / "bundled-v2-manifest.json"
+        bundled_manifest_path.write_bytes(catalog_sharding.canonical_bytes(bundled_manifest))
+        self.assertEqual(
+            self.run_tool("verify-v2", site_root=v2_root, expected_revision=1, bundled_manifest=bundled_manifest_path).returncode,
+            0,
+        )
+        newer_seed = copy.deepcopy(self.seed)
+        newer_seed["capturedAt"] = "2026-10-25T00:00:00Z"
+        newer_bundled_manifest, _ = ygo_v2.build_yugioh_v2_from_v1(
+            newer_seed,
+            revision=1,
+            status="bundled",
+            legacy_v1_anchor_sha256=bundle_sha,
+            strict=False,
+        )
+        newer_bundled_path = self.root / "newer-bundled-v2-manifest.json"
+        newer_bundled_path.write_bytes(catalog_sharding.canonical_bytes(newer_bundled_manifest))
+        self.assertNotEqual(
+            self.run_tool("verify-v2", site_root=v2_root, expected_revision=1, bundled_manifest=newer_bundled_path).returncode,
+            0,
+        )
+        self.assertNotEqual(
+            self.run_tool(
+                "sign-v2", manifest=unsigned_manifest_path, key_id="yugioh-fixture",
+                private_key_file=self.private, site_root=v2_root, bundled_manifest=newer_bundled_path,
+            ).returncode,
+            0,
+        )
+        self.assertEqual(pointer_path.read_bytes(), pointer_payload_bytes)
 
         # Production key enforcement rejects non-production fixture keyID.
         prod_reject = self.run_tool(
             "verify-v2",
             site_root=v2_root,
+            bundle=self.bundle,
             require_production_key="true",
         )
         self.assertNotEqual(prod_reject.returncode, 0)
@@ -233,10 +286,240 @@ class YuGiOhPublisherTests(unittest.TestCase):
         shard_path = v2_root / manifest["shards"][0]["path"]
         original_shard = shard_path.read_bytes()
         shard_path.write_bytes(b"{}")
-        tampered_res = self.run_tool("verify-v2", site_root=v2_root)
+        tampered_res = self.run_tool("verify-v2", site_root=v2_root, bundle=self.bundle)
         self.assertNotEqual(tampered_res.returncode, 0)
         shard_path.write_bytes(original_shard)
-        self.assertEqual(self.run_tool("verify-v2", site_root=v2_root).returncode, 0)
+        self.assertEqual(self.run_tool("verify-v2", site_root=v2_root, bundle=self.bundle).returncode, 0)
+
+    def test_v2_sign_validates_shards_semantics_ancestry_and_monotonicity(self):
+        scripts_dir = Path(__file__).resolve().parents[1]
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import catalog_sharding
+        import yugioh_catalog_v2 as ygo_v2
+
+        v2_root = self.root / "v2-monotone-site"
+        bundle_sha = hashlib.sha256(self.bundle.read_bytes()).hexdigest()
+
+        def prepare_manifest(seed_doc, revision, label=None, **kwargs):
+            manifest, shard_bytes_by_path = ygo_v2.build_yugioh_v2_from_v1(
+                seed_doc,
+                revision=revision,
+                status="approved",
+                review_id=f"v2-review-{revision}",
+                strict=False,
+                **kwargs,
+            )
+            catalog_sharding.write_sharded_tree(
+                v2_root,
+                manifest=manifest,
+                shard_bytes_by_path=shard_bytes_by_path,
+                write_bundled_manifest=False,
+            )
+            tag = label or f"r{revision}"
+            manifest_path = self.root / f"unsigned-v2-{tag}.json"
+            manifest_path.write_bytes(catalog_sharding.canonical_bytes(manifest))
+            return manifest, manifest_path
+
+        # 1. Missing shard fails sign-v2 before creating current.json.
+        m1, m1_path = prepare_manifest(
+            copy.deepcopy(self.seed),
+            revision=1,
+            label="r1-valid",
+            legacy_v1_anchor_sha256=bundle_sha,
+        )
+        missing_shard = v2_root / m1["shards"][0]["path"]
+        saved_shard_bytes = missing_shard.read_bytes()
+        missing_shard.unlink()
+        missing_res = self.run_tool(
+            "sign-v2",
+            manifest=m1_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertNotEqual(missing_res.returncode, 0)
+        self.assertFalse((v2_root / "yugioh/v2/current.json").exists())
+        missing_shard.write_bytes(saved_shard_bytes)
+
+        # 1b. Unanchored rev 1 (no client anchor) and wrong-anchor rev 1 fail sign-v2 before creating current.json.
+        _, unanchored_path = prepare_manifest(copy.deepcopy(self.seed), revision=1, label="r1-unanchored")
+        unanchored_res = self.run_tool(
+            "sign-v2",
+            manifest=unanchored_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertNotEqual(unanchored_res.returncode, 0)
+        self.assertFalse((v2_root / "yugioh/v2/current.json").exists())
+
+        _, wrong_anchor_path = prepare_manifest(
+            copy.deepcopy(self.seed),
+            revision=1,
+            label="r1-wrong-anchor",
+            legacy_v1_anchor_sha256="f" * 64,
+        )
+        without_reference = self.run_tool(
+            "sign-v2", manifest=wrong_anchor_path, key_id="yugioh-fixture",
+            private_key_file=self.private, site_root=v2_root,
+        )
+        self.assertNotEqual(without_reference.returncode, 0)
+        self.assertFalse((v2_root / "yugioh/v2/current.json").exists())
+        wrong_anchor_res = self.run_tool(
+            "sign-v2",
+            manifest=wrong_anchor_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertNotEqual(wrong_anchor_res.returncode, 0)
+        self.assertFalse((v2_root / "yugioh/v2/current.json").exists())
+
+        # 2. Semantically invalid shard (m.s > capturedAt) fails sign-v2.
+        bad_seed = copy.deepcopy(self.seed)
+        bad_seed["generation"] = "yugioh-en-bad-stamp"
+        bad_seed["printings"][0]["m"][0]["s"] = "2026-10-21T00:00:00Z"
+        _, bad_path = prepare_manifest(
+            bad_seed,
+            revision=1,
+            label="r1-bad-sem",
+            legacy_v1_anchor_sha256=bundle_sha,
+        )
+        bad_sem_res = self.run_tool(
+            "sign-v2",
+            manifest=bad_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertNotEqual(bad_sem_res.returncode, 0)
+        self.assertFalse((v2_root / "yugioh/v2/current.json").exists())
+
+        # 3. Valid anchored rev 1 succeeds; idempotent re-sign succeeds; same-rev collision fails.
+        r1_sign = self.run_tool(
+            "sign-v2",
+            manifest=m1_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertEqual(r1_sign.returncode, 0, r1_sign.stderr)
+        pointer_path = v2_root / "yugioh/v2/current.json"
+        rev1_pointer_bytes = pointer_path.read_bytes()
+        rev1_payload = json.loads(catalog_sharding.validate_signed_envelope_bytes(
+            rev1_pointer_bytes,
+            game="yugioh",
+            require_production_key=False,
+            max_bytes=catalog_sharding.limits_for_game("yugioh").maximum_pointer_bytes,
+        ))
+        rev1_manifest_sha = rev1_payload["manifestSHA256"]
+
+        r1_resign = self.run_tool(
+            "sign-v2",
+            manifest=m1_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:05:00Z",
+        )
+        self.assertEqual(r1_resign.returncode, 0, r1_resign.stderr)
+
+        alt_r1_seed = copy.deepcopy(self.seed)
+        alt_r1_seed["generation"] = "yugioh-en-collision-r1"
+        _, alt_r1_path = prepare_manifest(
+            alt_r1_seed,
+            revision=1,
+            label="r1-collision",
+            legacy_v1_anchor_sha256=bundle_sha,
+        )
+        self.assertNotEqual(
+            self.run_tool(
+                "sign-v2",
+                manifest=alt_r1_path,
+                key_id="yugioh-fixture",
+                private_key_file=self.private,
+                site_root=v2_root,
+                bundle=self.bundle,
+                published_at="2026-10-20T00:05:00Z",
+            ).returncode,
+            0,
+        )
+        self.assertEqual(pointer_path.read_bytes(), rev1_pointer_bytes)
+
+        # 4. Rev 2 without matching parent ancestry fails without mutating current.json.
+        r2_seed = copy.deepcopy(self.seed)
+        r2_seed["generation"] = "yugioh-en-r2"
+        _, unlinked_r2_path = prepare_manifest(
+            r2_seed,
+            revision=2,
+            label="r2-unlinked",
+            legacy_v1_anchor_sha256=bundle_sha,
+        )
+        self.assertNotEqual(
+            self.run_tool(
+                "sign-v2",
+                manifest=unlinked_r2_path,
+                key_id="yugioh-fixture",
+                private_key_file=self.private,
+                site_root=v2_root,
+                bundle=self.bundle,
+                published_at="2026-10-20T00:06:00Z",
+            ).returncode,
+            0,
+        )
+        self.assertEqual(pointer_path.read_bytes(), rev1_pointer_bytes)
+
+        # 5. Valid same-snapshot rev 2 promotes cleanly, writes previous.json, passes verify-v2, and blocks rollback to rev 1.
+        _, linked_r2_path = prepare_manifest(
+            r2_seed,
+            revision=2,
+            label="r2-linked",
+            parent_revision=1,
+            parent_manifest_sha256=rev1_manifest_sha,
+            legacy_v1_anchor_sha256=bundle_sha,
+            ancestors={"1": rev1_manifest_sha},
+        )
+        r2_res = self.run_tool(
+            "sign-v2",
+            manifest=linked_r2_path,
+            key_id="yugioh-fixture",
+            private_key_file=self.private,
+            site_root=v2_root,
+            bundle=self.bundle,
+            published_at="2026-10-20T00:07:00Z",
+        )
+        self.assertEqual(r2_res.returncode, 0, r2_res.stderr)
+        self.assertEqual(r2_res.stdout.strip(), "2")
+        self.assertEqual((v2_root / "yugioh/v2/previous.json").read_bytes(), rev1_pointer_bytes)
+        self.assertEqual(self.run_tool("verify-v2", site_root=v2_root, expected_revision=2, bundle=self.bundle).returncode, 0)
+
+        # Rollback attempt fails and leaves current.json at rev 2.
+        rev2_pointer_bytes = pointer_path.read_bytes()
+        self.assertNotEqual(
+            self.run_tool(
+                "sign-v2",
+                manifest=m1_path,
+                key_id="yugioh-fixture",
+                private_key_file=self.private,
+                site_root=v2_root,
+                bundle=self.bundle,
+                published_at="2026-10-20T00:08:00Z",
+            ).returncode,
+            0,
+        )
+        self.assertEqual(pointer_path.read_bytes(), rev2_pointer_bytes)
 
 
 if __name__ == "__main__":

@@ -204,10 +204,86 @@ enum YuGiOhCatalogPublisher {
                 limits: limits
             )
             let siteRoot = try file("site-root")
+            let nextCatalog = try verifyShards(for: verifiedManifest, in: siteRoot, validateYuGiOh: game == "yugioh")
             let manifestDestination = siteRoot.appendingPathComponent(verifiedPointer.payload.manifestPath)
-            try immutable(signedManifestBytes, at: manifestDestination, limit: limits.maximumManifestBytes)
             let pointerDestination = siteRoot.appendingPathComponent("\(verifiedPointer.payload.game)/v2/current.json")
+            try verifyFreshInstallAncestry(
+                manifest: verifiedManifest, expectedState: expectedState, options: options,
+                limits: limits, game: game, nextCatalog: nextCatalog
+            )
+            let previousPointerBytes: Data?
+            if FileManager.default.fileExists(atPath: pointerDestination.path) {
+                let existingPointerBytes = try read(pointerDestination, limit: limits.maximumPointerBytes)
+                let existingPointer = try CatalogChannelWire.verifyPointerEnvelope(
+                    existingPointerBytes,
+                    expectedGame: game,
+                    keys: keys,
+                    expectedState: expectedState,
+                    requireProductionKey: requireProductionKey,
+                    limits: limits,
+                    now: now
+                )
+                let existingManifestURL = siteRoot.appendingPathComponent(existingPointer.payload.manifestPath)
+                let existingManifestBytes = try read(existingManifestURL, limit: limits.maximumManifestBytes)
+                let existingManifest = try CatalogChannelWire.verifyManifestEnvelope(
+                    existingManifestBytes,
+                    pointer: existingPointer.payload,
+                    expectedGame: game,
+                    keys: keys,
+                    expectedState: expectedState,
+                    requireProductionKey: requireProductionKey,
+                    limits: limits,
+                    now: now
+                )
+                if verifiedManifest.payload.revision == existingManifest.payload.revision {
+                    guard verifiedManifest.payload == existingManifest.payload else {
+                        throw Failure.immutable
+                    }
+                    print(existingManifest.payload.revision)
+                    return
+                }
+                guard verifiedManifest.payload.revision > existingManifest.payload.revision else {
+                    throw Failure.revision
+                }
+                guard CatalogChannelWire.canInstallFromAncestry(
+                    manifest: verifiedManifest,
+                    activeRevision: existingPointer.payload.revision,
+                    activeManifestSHA256: existingManifest.manifestEnvelopeSHA256,
+                    bundledAnchorSHA256: nil,
+                    legacyV1AnchorSHA256: nil
+                ) else {
+                    throw Failure.parent
+                }
+                if game == "yugioh", let nextCatalog {
+                    let previousCatalog = try verifyShards(for: existingManifest, in: siteRoot, validateYuGiOh: true)!
+                    try YuGiOhCatalog.validateTransition(
+                        from: previousCatalog,
+                        to: nextCatalog,
+                        reviewedSameSnapshot: expectedState == .approved
+                    )
+                }
+                previousPointerBytes = existingPointerBytes
+            } else {
+                previousPointerBytes = nil
+            }
+            try immutable(signedManifestBytes, at: manifestDestination, limit: limits.maximumManifestBytes)
+            let persistedManifestBytes = try read(manifestDestination, limit: limits.maximumManifestBytes)
+            guard persistedManifestBytes == signedManifestBytes else { throw Failure.immutable }
+            _ = try CatalogChannelWire.verifyManifestEnvelope(
+                persistedManifestBytes,
+                pointer: verifiedPointer.payload,
+                expectedGame: game,
+                keys: keys,
+                expectedState: expectedState,
+                requireProductionKey: requireProductionKey,
+                limits: limits,
+                now: now
+            )
             try FileManager.default.createDirectory(at: pointerDestination.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if let previousPointerBytes {
+                let previousDestination = siteRoot.appendingPathComponent("\(verifiedPointer.payload.game)/v2/previous.json")
+                try previousPointerBytes.write(to: previousDestination, options: .atomic)
+            }
             try signedPointerBytes.write(to: pointerDestination, options: .atomic)
             print(verifiedManifest.payload.revision)
         case "verify-v2":
@@ -241,20 +317,112 @@ enum YuGiOhCatalogPublisher {
                 requireProductionKey: requireProductionKey,
                 limits: limits
             )
-            for shard in verifiedManifest.payload.shards {
-                let shardURL = siteRoot.appendingPathComponent(shard.path)
-                let shardBytes = try read(shardURL, limit: shard.bytes)
-                guard shardBytes.count == shard.bytes,
-                      CatalogChannelWire.sha256Hex(shardBytes) == shard.sha256 else {
-                    throw Failure.immutable
-                }
-            }
+            let verifiedCatalog = try verifyShards(for: verifiedManifest, in: siteRoot, validateYuGiOh: game == "yugioh")
+            try verifyFreshInstallAncestry(
+                manifest: verifiedManifest,
+                expectedState: expectedState,
+                options: options,
+                limits: limits,
+                game: game,
+                nextCatalog: verifiedCatalog
+            )
             print(verifiedManifest.payload.revision)
         default: throw Failure.arguments
         }
     }
 
-    enum Failure: Error { case arguments, keys, revision, parent, immutable, catalog }
+    static func verifyFreshInstallAncestry(
+        manifest: VerifiedCatalogManifest,
+        expectedState: CatalogChannelPublicationState,
+        options: [String: String],
+        limits: CatalogV2Limits,
+        game: String,
+        nextCatalog: YuGiOhCatalog?
+    ) throws {
+        guard expectedState == .approved else { return }
+
+        var bundledAnchor: String?
+        var legacyAnchor: String?
+        var extraLegacyAnchors = Set<String>()
+
+        if let bundledManifestPath = options["--bundled-manifest"] {
+            let bundledBytes = try read(URL(fileURLWithPath: bundledManifestPath), limit: limits.maximumManifestBytes)
+            let bundledManifest = try CatalogChannelWire.verifyUnsignedManifest(
+                bundledBytes,
+                expectedGame: game,
+                expectedState: .bundled,
+                limits: limits
+            )
+            if let bundledCapturedAt = CatalogChannelWire.parseISOUTC(bundledManifest.payload.capturedAt),
+               let nextCapturedAt = CatalogChannelWire.parseISOUTC(manifest.payload.capturedAt),
+               nextCapturedAt < bundledCapturedAt {
+                throw Failure.catalog
+            }
+            bundledAnchor = bundledManifest.manifestEnvelopeSHA256
+            if let embeddedLegacy = bundledManifest.payload.legacyV1AnchorSHA256 {
+                legacyAnchor = embeddedLegacy
+            }
+        }
+        if let bundlePath = options["--bundle"] {
+            let bundleBytes = try read(URL(fileURLWithPath: bundlePath), limit: YuGiOhReleaseWire.maximumCatalogBytes)
+            let bundleHash = YuGiOhReleaseWire.hash(bundleBytes)
+            extraLegacyAnchors.insert(bundleHash)
+            if game == "yugioh", let nextCatalog {
+                let bundledCatalog = try YuGiOhCatalog(data: bundleBytes)
+                try YuGiOhCatalog.validateTransition(
+                    from: bundledCatalog,
+                    to: nextCatalog,
+                    reviewedSameSnapshot: expectedState == .approved
+                )
+            }
+        }
+        if let explicitBundled = options["--bundled-anchor"] {
+            guard explicitBundled.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else {
+                throw Failure.arguments
+            }
+            bundledAnchor = explicitBundled
+        }
+        if let explicitLegacy = options["--legacy-v1-anchor"] {
+            guard explicitLegacy.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else {
+                throw Failure.arguments
+            }
+            extraLegacyAnchors.insert(explicitLegacy)
+        }
+
+        guard bundledAnchor != nil || legacyAnchor != nil || !extraLegacyAnchors.isEmpty else {
+            throw Failure.missingTrustedAnchor
+        }
+        guard CatalogChannelWire.canInstallFromAncestry(
+            manifest: manifest, activeRevision: nil, activeManifestSHA256: nil,
+            bundledAnchorSHA256: bundledAnchor, legacyV1AnchorSHA256: legacyAnchor,
+            additionalLegacyV1Anchors: extraLegacyAnchors
+        ) else { throw Failure.parent }
+    }
+
+    static func verifyShards(for manifest: VerifiedCatalogManifest, in siteRoot: URL, validateYuGiOh: Bool) throws -> YuGiOhCatalog? {
+        var shardBytesByID: [String: Data] = [:]
+        shardBytesByID.reserveCapacity(manifest.payload.shards.count)
+        for shard in manifest.payload.shards {
+            let shardURL = siteRoot.appendingPathComponent(shard.path)
+            let shardBytes = try read(shardURL, limit: shard.bytes)
+            guard shardBytes.count == shard.bytes,
+                  CatalogChannelWire.sha256Hex(shardBytes) == shard.sha256 else {
+                throw Failure.immutable
+            }
+            shardBytesByID[shard.id] = shardBytes
+        }
+        guard validateYuGiOh else { return nil }
+        return try YuGiOhCatalog(
+            shardedManifest: manifest,
+            loadShard: { entry in
+                guard let bytes = shardBytesByID[entry.id] else { throw Failure.immutable }
+                return bytes
+            },
+            publicationRevision: manifest.payload.revision
+        )
+    }
+
+    enum Failure: Error { case arguments, keys, revision, parent, immutable, catalog, missingTrustedAnchor }
     static func publicationState(_ raw: String) throws -> CatalogChannelPublicationState {
         guard let state = CatalogChannelPublicationState(rawValue: raw) else { throw Failure.arguments }
         return state
