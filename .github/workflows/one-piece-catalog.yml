@@ -18,6 +18,9 @@ on:
       - "scripts/reconcile_one_piece_launch_products.py"
       - "scripts/review_one_piece_base_market_mappings.py"
       - "scripts/tests/test_one_piece_base_market_mappings.py"
+      - "scripts/prepare_one_piece_op18_market.py"
+      - "scripts/tests/test_one_piece_op18_market.py"
+      - "publisher/one-piece/production/revision-8/**"
       - "scripts/capture_one_piece_products.py"
       - "scripts/discover_one_piece_products.py"
       - "scripts/audit_one_piece_coverage.py"
@@ -167,7 +170,9 @@ jobs:
               -m unittest discover -s scripts/tests -p "$tests" -v
           done
       - name: Test exact base market mapping review
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_base_market_mappings.py -v
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_base_market_mappings.py -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_op18_market.py -v
       - name: Test app trust anchor export
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_pinned_keys.py -v
       - name: Test workflow verification and scheduling boundaries
