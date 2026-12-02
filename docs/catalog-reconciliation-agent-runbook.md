@@ -1,282 +1,441 @@
 # Catalog reconciliation: agent runbook
 
-This is the step-by-step procedure for a coding agent continuing catalog reconciliation (Pokémon finish certification, Lorcana promo distributions and Yu-Gi-Oh! correspondence). Read [the playbook](catalog-reconciliation-playbook.md) first for the method. This page covers how to apply it without making the catalog less accurate or less stable.
+**Status:** current procedure, restructured 2026-12-02 against `main` at
+`7d0696e5`. Each game section gives one current state with the date and
+evidence it was measured against. Earlier pass results are kept in the
+[pass log](#pass-log-historical).
 
-The tools it relies on are `scripts/catalog_exceptions.py` (ledger), `scripts/catalog_release_preflight.py` (size budgets) and `scripts/certify_pokemon_finish_coverage.py`, plus the Lorcana scripts it names.
+This is the step-by-step procedure for a coding agent continuing catalog
+reconciliation and certification in all five games. Read [the playbook](catalog-reconciliation-playbook.md)
+first for the method. This page covers how to apply it without making the
+catalog less accurate or less stable.
 
 ## Ground rules
 
-1. **Accuracy beats coverage.** A card that stays "Finishes not yet confirmed" (Pokémon) or "Browse only" (Lorcana) is honest. A wrong certificate, wrong printing or wrong price breaks user trust. If a rule would certify anything you cannot defend with evidence, do not ship it.
-2. **Decide edge cases with the owner's collector principle.** Research what collectors and the references (TCGplayer listings and groups, Bulbapedia or the game wiki, PriceCharting, PSA/CGC, Cardmarket) treat as a distinct printing or finish, and follow the consensus. Where they genuinely disagree, choose the option that gives the user more choice (selectable, projected) without presenting a guess as fact. Cite the sources in the rule file. Do not stop to ask the owner for card-by-card rulings.
-3. **Policy lives in reviewed rule files, never in per-card edits.**
-   - **Pokémon:** `publisher/pokemon-finish-conventions.json` (each convention needs `id`, `decision` and `sources`) and `publisher/pokemon-finish-coverage-groups.json`.
-   - **Lorcana:** `scripts/lorcana_promo_distributions.json`.
-   - Every decision is also recorded in prose with sources. Pokémon decisions go in [`research/pokemon-finish-coverage/collector-conventions.md`](research/pokemon-finish-coverage/collector-conventions.md).
-4. **Never loosen a gate to make a number go up.** A new rule may only add cited evidence that the existing checks (for Pokémon, the unchanged `certify()`) verify again. If a test guards consistency, replace it with an equal or stricter guard, never a weaker one.
-5. **Repository rules** (from `AGENTS.md`):
-   - Build output, DerivedData and captures go on the SSD, `/Volumes/Keller Family Photos/CodexBuilds/<Task>-<date>/`. Use scheme `TradingCardScanner-ProfileLocal`.
-   - Do not commit, push or merge unless the owner asked in chat. Approval relayed through another agent does not count.
+1. **Accuracy beats coverage.** A card that stays "Finishes not yet
+   confirmed" (Pokémon), "Browse only" (Lorcana) or uncertified (One Piece) is
+   honest. A wrong certificate, wrong printing or wrong price breaks user
+   trust. If a rule would certify anything you cannot defend with evidence, do
+   not ship it.
+2. **Decide edge cases with the owner's collector principle.** Research what
+   collectors and the references (TCGplayer listings and groups, Bulbapedia or
+   the game's wiki, PriceCharting, PSA/CGC, Cardmarket) treat as a distinct
+   printing or finish, and follow the consensus. Where they genuinely disagree,
+   choose the option that gives the user more choice (selectable, projected)
+   without presenting a guess as fact. Cite the sources in the rule file. Do
+   not stop to ask the owner for card-by-card rulings.
+3. **Policy lives in reviewed rule files, never in per-card edits.** Each
+   game's rule files are listed in its section below. Every decision is also
+   recorded in prose with its sources.
+4. **Never loosen a gate to make a number go up.** A new rule may only add
+   cited evidence that the existing checks verify again. If a test guards
+   consistency, replace it with an equal or stricter guard, never a weaker
+   one.
+5. **English only.** Every game supports English printings only. Never admit
+   or present another language as supported.
+6. **Repository rules** (from [`AGENTS.md`](../AGENTS.md)):
+   - Build output, DerivedData and captures go on the SSD,
+     `/Volumes/Keller Family Photos/CodexBuilds/<Task>-<date>/`. Use scheme
+     `TradingCardScanner-ProfileLocal`.
+   - Do not commit, push or merge unless the owner asked in chat. Approval
+     relayed through another agent does not count.
    - Never turn on CI auto-fix or auto-merge.
    - Simulator results are not device evidence.
-6. **Work in a worktree cut from `origin/main`.** The owner's main checkout may hold uncommitted edits; never touch them.
+7. **Work in a worktree cut from `origin/main`.** The owner's main checkout
+   may hold uncommitted edits; never touch them. Each game lands as its own
+   branch and PR.
 
-## The pass loop
+## The pass loop (every game)
 
-1. **Capture once.** Take one fresh TCGCSV snapshot for the game onto the SSD:
-   - Pokémon: `scripts/capture_pokemon_tcgcsv.py`.
-   - Lorcana: `scripts/capture_lorcana_tcgcsv.py`.
+1. **Capture once.** Take one fresh, hash-pinned source snapshot onto the
+   SSD. A TCGCSV snapshot cannot be extended after 24 hours, so iterate
+   offline against it and recapture for a later session.
+2. **Measure the baseline ledger.** Every open row gets one reason code in
+   the shared format of [`scripts/catalog_exceptions.py`](../scripts/catalog_exceptions.py):
+   `{game, set, identity, reason, detail, evidence}`. Number each ledger
+   (`ledger-0-before.json`, `ledger-1-…`) and keep all of them on the SSD.
+   - `python3 scripts/catalog_exceptions.py summarize <ledger>` ranks reasons.
+   - `python3 scripts/catalog_exceptions.py diff OLD NEW` shows what a pass
+     closed and opened.
+3. **Pick the next cause by the set it unblocks, not only by raw count.**
+   Many reasons are set-level blockers copied onto every card of the set.
+   Group rows by set and look for sets whose *only* remaining reason is one
+   structural blocker, or sets one or two items from certification. A bounded,
+   high-yield target is one root cause shared by several near-certified sets.
+4. **Inspect before you write a rule.** Print the target cause's remaining
+   rows with their `evidence`, then check how the app already treats that
+   case (for example `BrowseCatalog.swift` `isPackReversePattern` and
+   `rarityFinishAliasesHolo` for Pokémon). A convention must agree with app
+   behavior, or it must change both together.
+5. **Research the collector convention** and write the rule with its
+   decision and sources. Make it as narrow as possible: pin set IDs, group
+   IDs, exact names and lanes.
+6. **Add tests for both directions.** One test shows the rule resolves its
+   case. Another shows it refuses anything else: a different set, inexact
+   evidence, or a name or number shared with another set.
+7. **Apply and measure.** Rebuild offline, write the next ledger and diff it.
+   **Look at which items closed**, not just how many. A rule that closes items
+   you did not intend is wrong, even if the totals look good.
+8. **Verify.** Run the game's Python tests, then `xcodebuild -only-testing`
+   for the game's test classes if a bundled catalog file changed. Run
+   `python3 scripts/catalog_parity.py <game> --before A --after B` to confirm
+   that no printing ID, mapping or finish changed outside the rule's scope.
+   Run `python3 scripts/catalog_release_preflight.py --game <game> …` if a
+   signed or bundled payload changed.
+9. **Commit one cause per commit,** with the before and after numbers in the
+   message. Update the PR description with what closed and what stays open.
 
-   A snapshot is hash-pinned and cannot be extended after 24 hours, so iterate offline against it and recapture for a later session.
-2. **Measure the baseline ledger.**
-   - Pokémon: `python3 scripts/certify_pokemon_finish_coverage.py report-all --source <capture> --ledger <SSD>/ledger-N.json`. It writes nothing.
-   - Lorcana: `scripts/audit_catalog_coverage.py` writes `ledger.json`.
-   - Compare passes with `python3 scripts/catalog_exceptions.py diff OLD NEW`.
+## Where each game stands
 
-   Number each ledger (`ledger-0-before.json`, `ledger-1-…`) and keep all of them on the SSD.
-3. **Pick the next cause by the set it unblocks, not only by raw count.** Raw counts mislead. In Pokémon, many reasons are set-level blockers copied onto every card of the set. Group rows by set and look for:
-   - sets whose *only* remaining reason is one structural blocker;
-   - sets one or two items away from certification.
+| Game | Last measured | Open | Next target |
+| --- | --- | --- | --- |
+| [One Piece](#one-piece) | Revision 8 candidate, 2026-12-02 | 115 rows in the revision 8 ledger | Sign revision 8; verify the 75 OP-18 stamped singles |
+| [Pokémon](#pokémon) | Combined overlay, 2026-11-21 | 3,852 rows | Unified Minds (`sm11`) finish conflicts |
+| [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
+| [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
+| [Magic](#magic) | Never reconciled | No ledger yet | Build the first Magic ledger |
 
-   A bounded, high-yield target is one root cause shared by several near-certified sets.
-4. **Inspect before you write a rule.** Print the remaining rows of the target cause with their `evidence` (`required`, `market`, `productIDs`). Then check how the app already treats that case, for example `BrowseCatalog.swift` `isPackReversePattern` and `rarityFinishAliasesHolo`. A convention must agree with app behavior, or it must change both together.
-5. **Research the collector convention** and write the rule with `decision` and `sources`. Make it as narrow as possible: pin set IDs, group IDs, exact names and lanes.
-6. **Add tests for both directions.** One test shows the rule resolves its case. Another shows it refuses anything else: a different set, inexact evidence, or a name/number shared with another set. Follow the patterns in `scripts/tests/test_certify_pokemon_finish_coverage.py`.
-7. **Apply and measure.**
-   - Pokémon: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`. It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json` and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.
-   - Diff the ledgers. **Look at which items closed**, not just how many. A rule that closes items you did not intend is wrong, even if the totals look good.
-8. **Verify.**
-   - Python tests for the game: `python3 -m unittest discover -s scripts/tests -p 'test_*pokemon*.py'` or `'test_lorcana_*.py'`.
-   - If a bundled catalog file changed, run `xcodebuild -only-testing`. For Pokémon:
-     - `VariantResolverTests`, which includes `testCertifiedFinishCoverageIsCompleteAndConsistent`, the guard that checks every certificate difference against cited evidence;
-     - `PokemonCatalogSliceC/D/FTests`.
+## One Piece
 
-     For Lorcana, run the Lorcana test classes and `BrowseFeatureTests`.
-   - Run the release preflight if a signed payload changed.
-9. **Commit one cause per commit,** with the before/after numbers in the message. Update the PR description, saying what closed and what stays open.
+**Sources:** Bandai English card list and TCGCSV category 68.
+**Delivery:** signed remote catalog.
+**Tools:** `capture_one_piece_products.py`, the six `reconcile_one_piece_*.py`
+resolvers, `audit_one_piece_coverage.py`, `certify_one_piece_coverage.py`
+(`report` / `certify`), `catalog_release_preflight.py --game one-piece` and
+`publish_one_piece_local.py`. The commands and resolver rules are in the
+[publisher guide](../OnePieceCatalogCore/README.md).
+**Rule files:** [`event-stamp-products.json`](../publisher/one-piece/event-stamp-products.json)
+and the other reviewed files the publisher guide names.
+
+**Owner decisions already made:**
+- Reprints are their own printing under the reprinting product.
+- TCGplayer-only finish evidence counts.
+- Tiered promos are one printing per tier.
+- True gaps (no price, no photo) do not make a set partial.
+
+**State (2026-12-02):**
+- Revision 7 is live, with 2,670 of 2,969 cards certified and 173 true
+  exceptions. Its evidence is on the SSD in `OnePieceReprintCertify-20261118/`.
+- The [revision 8 candidate](../publisher/one-piece/production/revision-8/README.md)
+  is staged on `main` but not yet signed. It adds 119 exact OP-18 base
+  mappings from the post-release TCGCSV build, which replaces the earlier
+  presale data. Its [exception ledger](../publisher/one-piece/production/revision-8/exceptions.json)
+  has 115 rows:
+  - 75 `stampAndFinishNeedVerification`: stamped singles in TCGCSV group
+    `24834` whose only published image is the sealed pack.
+  - 40 `physicalPrintingNeedsVerification`: additional presentations,
+    including reprints, from Bandai's post-release checklist.
+
+**Next targets:**
+1. Sign and publish revision 8 through the protected workflow. Check the
+   payload against the 40 MiB cap with the preflight first.
+2. Find printing evidence for the 75 stamped OP-18 singles: a photo or
+   listing per stamp and finish.
+3. Classify the 40 new OP-18 presentations with the existing reprint and
+   tier resolvers.
+4. **Open owner decision:** whether premium-collection and anniversary
+   reissues that share base art are the same printing.
+
+## Pokémon
+
+**Sources:** TCGdex checklist and TCGCSV category 3.
+**Delivery:** signed set directory; finish coverage is bundled.
+**Rule files:** [`pokemon-finish-conventions.json`](../publisher/pokemon-finish-conventions.json)
+(each convention needs `id`, `decision` and `sources`) and
+[`pokemon-finish-coverage-groups.json`](../publisher/pokemon-finish-coverage-groups.json).
+Decisions in prose go in [collector conventions](research/pokemon-finish-coverage/collector-conventions.md).
+
+**Commands:**
+1. Capture: `python3 scripts/capture_pokemon_tcgcsv.py --root <SSD>/capture`.
+2. Measure (writes nothing):
+   `python3 scripts/certify_pokemon_finish_coverage.py report-all --source <capture> --ledger <SSD>/ledger-N.json`.
+3. Apply: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`.
+   It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
+   and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.
+4. Verify: `python3 -m unittest discover -s scripts/tests -p 'test_*pokemon*.py'`,
+   then `xcodebuild -only-testing` for `VariantResolverTests` (it includes
+   `testCertifiedFinishCoverageIsCompleteAndConsistent`, the guard that checks
+   every certificate difference against cited evidence) and
+   `PokemonCatalogSliceC/D/FTests`.
+
+**State (2026-11-21):** 22 certified sets. The combined ledger of the Shiny
+Vault, Delta Species and e-Card passes
+(`PokemonNextBatchReview-20261121/ledger-pokemon-combined.json`) has 3,852
+open rows. All three passes are merged to `main`.
+
+| Reason | Rows |
+| --- | ---: |
+| `multiplePrintRuns` | 848 |
+| `parallelFinishNotListed` | 767 |
+| `unmatchedMarketProduct` | 548 |
+| `unmatchedMarket` | 451 |
+| `finishConflict` | 409 |
+| `normalNeedsReview` | 304 |
+| `standardFinishNotListed` | 167 |
+| `artworkFamily` | 146 |
+| `ambiguousMarketGroup` | 103 |
+| `marketExtraLane` | 67 |
+| `noMarketGroup` | 42 |
+
+**Next targets:**
+1. **Unified Minds (`sm11`).** Review its 83 finish conflicts against the
+   publisher checklist and the set's exact market lanes. Check which cards have
+   real non-holo copies before proposing any rule for a Normal placeholder.
+   The publisher checklist and a candidate review are already on the SSD in
+   `PokemonNextBatchReview-20261121/`.
+2. **EX sets after the Delta Species pass.** Research the remaining standard
+   finish gaps and the exact championship and prerelease products. Keep rows
+   open where that evidence is missing.
+3. **Aquapolis Scizor `H21`.** Check its reverse evidence against the
+   separately numbered Aquapolis printings. Keep missing Holofoil lanes as
+   exceptions until an exact lane is captured.
+4. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
+   the TCGplayer group and exact title patterns that identify these finishes.
+
+**Blockers a convention cannot clear:**
+- **Signed Normal review** (`signedNormalNeedsReview`, for example sm4-63a,
+  xy3-55a and xy7-75a). The flag lives in the signed publisher catalog, and
+  `certify()` refuses any set with one open. Clearing it needs a reviewed
+  publisher catalog update, not a script change.
+- **`multiplePrintRuns`** (Base Set and other early sets, 848 rows). Schema 1
+  certificates are keyed by card ID, so 1st Edition and Unlimited cannot be
+  told apart. This needs a certificate schema change on both the app and the
+  script side.
+- **Event and deck stamps** (Player Rewards, League, Snowflake, World
+  Championship decks, GameStop/EB Games). No verified TCGplayer title rule
+  exists yet. Each needs its own research, and a rule may be added only after
+  its title pattern is confirmed against real listings.
+
+## Lorcana
+
+**Sources:** LorcanaJSON and TCGCSV category 71.
+**Delivery:** bundled seed.
+**Rule files:** [`lorcana_promo_distributions.json`](../scripts/lorcana_promo_distributions.json)
+and [`lorcana_product_evidence.json`](../scripts/lorcana_product_evidence.json).
+
+**Commands:**
+1. Capture: `python3 scripts/capture_lorcana_tcgcsv.py --output <SSD>/capture --selected <groups>`.
+2. Reconcile: `python3 scripts/reconcile_lorcana_promo_distributions.py --discovery … --market <capture>/market --output … --report …`,
+   then rebuild with `build_lorcana_discovery_catalog.py` and
+   `build_lorcana_market_catalog.py`.
+3. Measure: `python3 scripts/audit_catalog_coverage.py --output <SSD>/audit`
+   writes the ledger.
+4. Verify: `python3 -m unittest discover -s scripts/tests -p 'test_lorcana_*.py'`,
+   then the Lorcana test classes and `BrowseFeatureTests`.
+
+**State (2026-11-20):** the promo pass took Browse-only rows from 169 to 26.
+All 26 are documented in the rule file and wait on outside data:
+
+| Group | Rows | What clears it |
+| --- | ---: | --- |
+| Challenge and promo products with no confirmed printed footer | 10 | A photo or listing that shows the footer |
+| P2 promos numbered 15–17 | 3 | LorcanaJSON adding those entries |
+| C3 Challenge promos | 2 | LorcanaJSON adding C3 cards |
+| Quest components and oversized battleground cards | 8 | None: they have no standard collector number and stay `noFooter` |
+| Serialized Hades | 3 | None: held by existing policy |
+
+**Next target:** recapture and check whether LorcanaJSON has added the P2
+15–17 and C3 entries and whether footer photos now exist for the 10 products.
+Pick any test example from the current ledger: an earlier scanner test used
+a footer that later became a valid two-card choice.
 
 ## Yu-Gi-Oh!
 
+**Sources:** YGOPRODeck, TCGCSV category 2 and Konami release inventories.
+**Delivery:** bundled seed, packaged as the verified v2 sharded tree since
+Stage 3.6.
+**Rule files:** [`yugioh_correspondence_rules.json`](../scripts/yugioh_correspondence_rules.json),
+[`yugioh_printing_inventories.json`](../scripts/yugioh_printing_inventories.json)
+and the per-release inventory files beside it. Decisions are recorded in
+[rarity taxonomy](research/yugioh-catalog/rarity-taxonomy.md) and
+[release-name aliases](research/yugioh-catalog/release-name-aliases.md).
+
 **How "incomplete" works:**
-- `build_yugioh_catalog.py` marks a printed code incomplete when its TCGplayer products and its YGOPRODeck `card_sets` rows do not correspond exactly.
-- The reasons go to a `<report>.ledger.json` sidecar, never into the seed.
-- An incomplete code **only withholds automatic scan selection**. Every printing can still be chosen explicitly.
-- Automatic selection also needs a reviewed Konami release inventory (`scripts/yugioh_printing_inventories.json`). So clearing correspondence makes the ledger honest but does not make scanning faster by itself.
-- Do not show "Partial catalog" for incompleteness. Browse marks a set partial only when one of its own coded rows cannot be added.
+- `build_yugioh_catalog.py` marks a printed code incomplete when its
+  TCGplayer products and its YGOPRODeck `card_sets` rows do not correspond
+  exactly. The reasons go to a `<report>.ledger.json` sidecar, never into the
+  seed.
+- An incomplete code **only withholds automatic scan selection**. Every
+  printing can still be chosen explicitly.
+- Automatic selection also needs a reviewed Konami release inventory. So
+  clearing correspondence makes the ledger honest but does not make scanning
+  faster by itself.
+- Do not show "Partial catalog" for incompleteness. Browse marks a set partial
+  only when one of its own coded rows cannot be added.
 
-**Pass loop:**
-1. Capture onto the SSD by running the builder without `--offline` into a fresh `--cache-dir`. It takes about 40 minutes for 660 groups.
-2. Replay with `--offline` and `--price-receipt`. Pass a seed from a different
-   provider capture as `--previous-seed`. For a rule-only replay of the bundled
-   capture, use the earlier seed that generated that bundle as its parent.
+**Commands:**
+1. Capture by running the builder without `--offline` into a fresh
+   `--cache-dir` on the SSD. It takes about 40 minutes for 660 groups.
+2. Bind the capture to TCGCSV's snapshot marker before the next daily update
+   (about 20:00 UTC):
+   `python3 scripts/capture_yugioh_price_receipt.py <cache> --out <receipt>`.
+   Without a receipt every quote carries the local capture time instead of
+   TCGplayer's snapshot time. PR #52 shipped that way, and
+   `testRealListingOnlyPairAndBundledSnapshotNeverPretendLiveRefresh` caught it.
+3. Replay with `--offline --price-receipt <receipt> --previous-seed <seed>`.
+   Pass the last seed built from a *different* capture; a seed from the same
+   capture adds duplicate history entries. To replay the capture behind the
+   current bundle, pass the earlier seed used to generate it.
+4. Release-name aliases:
+   `python3 scripts/reconcile_yugioh_release_names.py <ledger> --refusals <file> [--write --reviewed-at YYYY-MM-DD]`.
+   Always regenerate from the pre-alias baseline ledger, because `--write`
+   replaces the whole list. Before writing, read every proposal sorted by name
+   similarity and review the refusals.
+5. Confirm the candidate changed only what the rule intended: compare
+   printing IDs and fields against the previous build, check that
+   `parentRegressions` is empty, and check that `autoEligibleCodes` is
+   unchanged unless you meant to change it.
+6. Copy the candidate over the bundled seed, then run every `YuGiOh*Tests`
+   class and `BrowseFeatureTests`.
 
-2. Replay with `--offline` and `--price-receipt`. Pass a seed from a
-   different provider capture as `--previous-seed`. To replay the capture
-   behind the current bundle, pass the earlier seed used to generate it.
+**State (2026-11-21):** four passes were measured separately against the same
+retained capture (4,883 open rows) and are all merged to `main`. Each opened
+zero rows and kept all 720 automatic scan codes.
 
-2. Replay with `--offline` and `--price-receipt`. Pass a seed from a
-   different provider capture as `--previous-seed`. To replay the capture
-   behind the current bundle, use the earlier seed used to generate it.
-3. Compare ledgers with `catalog_exceptions.py diff`.
-4. Confirm the candidate changed only what the rule intended: compare printing IDs and fields against the previous build, check that `parentRegressions` is empty, and check that `autoEligibleCodes` is unchanged unless you meant to change it.
-5. Copy the candidate over the bundled seed.
-6. Run every `YuGiOh*Tests` class and `BrowseFeatureTests`.
+| Pass | Rows closed |
+| --- | ---: |
+| Publisher rarity for placeholder rows | 252 |
+| Common and Short Print for the same code | 34 |
+| Gallery-backed English references | 860 |
+| Star Pack VRAINS Starfoil labels | 147 |
 
-**Release-name aliases (2026-11-19).**
-- Command: `python3 scripts/reconcile_yugioh_release_names.py <ledger> --refusals <file> [--write --reviewed-at YYYY-MM-DD]`.
-- It proposes `setNameAliases` per group and code prefix when the printed code and the card agree on exactly one YGOPRODeck set name.
-- The decision and its gates are in [`research/yugioh-catalog/release-name-aliases.md`](research/yugioh-catalog/release-name-aliases.md).
-- Result: open rows went from 24,204 to 8,671, and incomplete codes from 12,331 to 4,384, with 0 opened. Only the `correspondence` field changed, on 9,520 rows.
-- Before writing, read every proposal sorted by name similarity, and review the refusals.
+If none of the passes closed the same rows, about 3,590 rows remain. No
+combined ledger has been written on `main` since the merges. The fresh capture
+flags four changed canonical identities for `MAMO-EN013` products that the
+retained capture does not.
 
-**Pass 2 (2026-11-20).**
-- **Price receipts.** Replay with `--price-receipt`. `scripts/capture_yugioh_price_receipt.py <cache> --out <receipt>` binds a capture to TCGCSV's snapshot marker by fetching every group's prices again, before the next daily update (about 20:00 UTC), and comparing hashes. Without a receipt, every quote carries the local capture time instead of TCGplayer's snapshot time. PR #52 shipped that way, and `testRealListingOnlyPairAndBundledSnapshotNeverPretendLiveRefresh` caught it.
-- **Previous seed.** Pass the last seed built from a *different* capture as `--previous-seed`. Passing a seed from the same capture adds duplicate history entries.
-- **Code-level release-name aliases.** These cover groups that hold several sub-releases. Always regenerate from the pre-alias baseline ledger: `--write` replaces the whole list.
-- **Rarity taxonomy.** Prismatic rules for RA01, RA03, RA04 and RA05, plus Short Print and Super Short Print read as Common. See [`research/yugioh-catalog/rarity-taxonomy.md`](research/yugioh-catalog/rarity-taxonomy.md).
-- **Result:** open rows went from 8,671 to 5,211 and incomplete codes from 4,384 to 2,689, with 0 opened. `autoEligibleCodes` went from 262 to 274, from the PSV Short Prints that Konami's checklist lists as Common.
+**Next targets:**
+1. **Combined baseline.** Replay the merged rules on `main` and record one
+   ledger before starting new work.
+2. **Speed Duel code coverage.** The retained YGOPRODeck snapshot lacks exact
+   rows for 367 codes in Battle City Finals (`SBC2`), Midterm Destruction
+   (`SGX4`) and Tournament Pack 7 (`STP7`). Validate exact English printed
+   codes and alternates against the Konami checklists already in the SSD
+   pass's `konami/` directory, and preserve existing parent identities before
+   admitting a crosswalk. `TP7` and `OP07` are separate releases.
+3. **`MAMO-EN013` parent identity.** Validate YGOPRODeck's new canonical link
+   for Odd-Eyes Pendulum Dragon, Four Heavenly Dragons against the four
+   TCGplayer products. Preserve the parent identity through a reviewed linkage
+   before bundling a capture that contains the change.
+4. **Generation Force (`GENF`).** Review the distribution and card image of
+   the separately listed oversized Tiras, Keeper of Genesis (`GENF-EN044`)
+   before treating that code as complete.
+5. **Remaining identity gaps.** `MZTM-EN046` (YGOPRODeck attaches it to
+   Buzzsaw Shark; Konami and TCGplayer list Cutter Shark), `KC01-EN033` and
+   three `L5DD` tokens need exact numbered identity evidence. HAC1 still has
+   nine open codes with other identity, correspondence or printing gaps.
+6. **More reviewed Konami release inventories.** This is still the only way
+   to make more codes resolve automatically on scan. Prioritize releases with
+   clean correspondence and many single-print, single-art families.
 
-**Publisher rarity for placeholder rows (2026-11-21).** On its own branch from `467581b4`, the [reviewed rule](research/yugioh-catalog/rarity-taxonomy.md#publisher-confirmed-rarity-for-source-placeholders) closed 252 ledger rows across 126 codes. The retained bundle replay went from 4,883 to 4,631 open rows. The fresh capture went from 4,880 to 4,628. Both opened zero rows and kept 720 automatic codes. The retained replay had an empty `parentRegressions` map. The fresh baseline and replay both record the same four pre-existing `MAMO-EN013` printing identity changes.
+## Magic
 
-**Next Yu-Gi-Oh targets:**
-1. **Hidden Arsenal: Chapter 1 Duel Terminal parallels** (137 Common + 25 Ultra codes). These need a source confirming that TCGplayer's "Technology" names and YGOPRODeck's "Parallel Rare" names are the same finish.
-2. **Codes with no YGOPRODeck row** (the largest remaining pattern: about 390 Commons and 130 Super Rares, mostly Speed Duel sets). Check whether YGOPRODeck lists these under another code before treating them as gaps.
-3. **Reviewed Konami release inventories for more releases.** This is still the main way to make more codes auto-resolve on scan.
-4. **Remaining rarity and identity gaps.** `MZTM-EN046` needs an identity review because YGOPRODeck attaches its row to Buzzsaw Shark, while Konami and TCGplayer list Cutter Shark. `KC01-EN033` and the three `L5DD` tokens need exact numbered identity evidence. The larger deck clusters need exact title, artwork and bonus or misprint evidence before linking multiple products at the same printed code.
+**Sources:** Scryfall `default-cards` bulk file and `/sets`. TCGplayer
+product IDs come from Scryfall's `tcgplayer_id` and `tcgplayer_etched_id`.
+**Delivery today:** card data is live from Scryfall. The signed Magic catalog
+covers set descriptors only, and its publication is blocked on
+owner-controlled configuration (see the [key handling runbook](plans/magic_catalog_key_handling_runbook.md)).
+**Delivery planned:** Stage 4 of the [offline catalog delivery plan](plans/offline-catalog-delivery-plan.md)
+makes Magic a full offline catalog of English paper printings, with Scryfall
+still supplying prices.
 
-**Yu-Gi-Oh state (2026-11-21, candidate based on `origin/main@467581b4`).**
-- The HAC1 Duel Terminal Technology rule and 2025 Mega-Pack Tin inventory are
-  already on main. HAC1 still has nine open codes involving other identity,
-  correspondence or printing shortfalls.
-- The exact Common/Short Print rule cleared the last ledger exceptions for
-  `CRV`, `EXVC`, `MACR`, `OP07`, `RDS`, `RGBT`, `SOD` and `STOR`.
-  On the capture that reproduces the bundled catalog, open rows went from
-  4,883 to 4,849 and incomplete codes from 2,527 to 2,493. All 34 closed
-  rows were `printingShortfall`. The diff opened zero rows, reported empty
-  `parentRegressions`, and preserved all 720 automatic codes.
-  [Decision and exact scope](research/yugioh-catalog/rarity-taxonomy.md#common-and-short-print-rows-for-the-same-code-2026-11-21)
-- The fresh capture's price receipt bound all 660 groups to the
-  `2026-11-20T20:06:21+0000` provider snapshot. Replay closed exactly the
-  same 34 rows (4,880 to 4,846, zero opened). The fresh baseline and final
-  replay both report four changed canonical identities for `MAMO-EN013`.
-  The bundled candidate uses the retained capture to isolate the reviewed
-  rule from that provider change.
-- The source captures, numbered ledgers and machine-readable diffs are in
-  `/Volumes/Keller Family Photos/CodexBuilds/YuGiOhReconciliation-20261121/`.
+Magic has never had a reconciliation pass, because a live provider catalog
+had nothing to certify. Stage 4 changes that: once Magic ships its own
+printings, they need the same ledger and gates as the other games.
 
-**Next Yu-Gi-Oh targets**
+**Decisions already in force:**
+- A Scryfall card ID is the printing identity, including after selection.
+- Etched printings are separate marketplace products.
+- Legacy Magic "Normal" imports keep their nonfoil meaning.
+- A marketplace product is admitted only when Scryfall's ID, name, set and
+  full collector number agree, and the card is an English paper card with a
+  supported layout and declared finishes
+  ([set pricing audit](research/set-pricing-audit.md#direct-magic-printing-identity)).
 
-1. **Code coverage in Speed Duel sets.** Prioritize Battle City Finals
-   (`SBC2`), Midterm Destruction (`SGX4`) and Tournament Pack 7 (`STP7`).
-   Check for alternate numbering on the same card and validate any proposed
-   crosswalk against an English publisher checklist. The retained YGOPRODeck
-   capture has no exact rows for those prefixes. Its Tournament Pack 7
-   (`TP7`) and OTS Tournament Pack 7 (`OP07`) are separate releases.
-2. **Generation Force (`GENF`).** Its ledger has two Common/Short Print
-   pairs and one separately listed oversized Tiras, Keeper of Genesis
-   (`GENF-EN044`). Review the oversized printing's distribution and card
-   image before treating that code as complete.
-3. **Reviewed Konami release inventories.** Prioritize releases with clear
-   correspondence and many single-print, single-art families to improve
-   automatic scan selection.
-4. **`MAMO-EN013` parent identity.** Validate YGOPRODeck's new canonical
-   link for Odd-Eyes Pendulum Dragon, Four Heavenly Dragons against the
-   four existing TCGplayer products. Preserve the parent identity through
-   a reviewed linkage before bundling that provider capture.
+**Tools that exist:**
+- `catalog_exceptions.py` already accepts `magic` rows.
+- `catalog_parity.py magic` reads a retained Scryfall sets file and JSONL
+  directory. It is fixture-tested but not yet required in CI. The delivery
+  plan requires it before the Stage 4 migration.
+- `build_magic_printing_families.py --check` replays the scanner's ambiguous
+  footer families from pinned Scryfall inputs.
+- `audit_magic_set_products.py` and `audit_set_pricing.py` cover set-name
+  and product lookup.
+- `build_magic_catalog.py`, the Stage 4 builder, does not exist yet.
 
-**Yu-Gi-Oh state (2026-11-21, reference-gallery candidate on `467581b4`).**
-- Main already includes the HAC1 Duel Terminal taxonomy and the 2025 Mega-Pack
-  Tin inventory.
-- Gallery-backed references cleared 860 `printingCorrespondenceGap` rows
-  across 22 code prefixes. The replay that reproduces the bundle went from
-  4,883 to 4,023 open rows and 2,527 to 1,667 incomplete codes, with zero rows
-  opened. The candidate preserved all 720 automatic scan codes and had empty
-  `parentRegressions`.
-  [Decision and scope](research/yugioh-catalog/release-name-aliases.md#gallery-backed-english-reference-correspondence-2026-11-21)
-- The fresh capture reproduced the same 860 closures (4,880 to 4,020).
-  Both fresh builds flagged canonical identity changes for four
-  `MAMO-EN013` products. The bundled candidate uses the retained source
-  capture to isolate the gallery rule from that provider change. The numbered
-  ledgers and diffs are on the SSD in `YuGiOhReferenceReconciliation-20261121/`.
+**Known gaps (2026-10-24, [set pricing audit](research/set-pricing-audit.md)):**
+- 321 of 662 Browse set names resolve to a marketplace group, and 341 are
+  still in review. These are directory-name counts: an exact printing can
+  still resolve by product ID while its set name is unaliased.
+- The 58 sets with explicit source groups are only sample-verified
+  ([per-set dispositions](research/set-pricing-audit/2026-10-24/magic-product-dispositions.csv)).
+- Seven sets use long set codes that need special handling
+  ([list](research/catalog-variant-coverage-2026-10-15/magic-long-code-sets.csv)).
 
-**Next Yu-Gi-Oh targets**
-
-1. **Star Pack VRAINS (`SP18`).** Its 49 affected codes carry both
-   “Starfoil” and “Starfoil Rare” secondary labels. Verify exact single
-   Starfoil products and preserve the separate Common printings.
-   [Konami's distribution and finish counts](https://www.yugioh-card.com/en/products/star_vrains/)
-2. **Speed Duel source coverage.** The retained YGOPRODeck snapshot lacks
-   exact rows for 367 codes in `SBC2`, `SGX4` and `STP7`. The English
-   Konami release checklists are retained under the SSD pass's `konami/`
-   directory. Review exact printed codes and alternates, and resolve parent
-   canonical identity preservation before filling the secondary coverage.
-3. **Reviewed Konami release inventories.** Prioritize clean correspondence
-   and single-print, single-art families to improve scan selection.
-
-**Star Pack VRAINS pass (2026-11-21 on `467581b4`).**
-Main already includes the HAC1 Duel Terminal taxonomy and the 2025 Mega-Pack
-Tin inventory. The separate Star Pack VRAINS candidate clears 147 rows for
-49 codes. Its bundled-capture replay went from 4,883 to 4,736 open rows,
-with zero opened. The fresh replay closed the same rows, from 4,880 to
-4,733. The bundled candidate has empty `parentRegressions` and 720 identical
-automatic codes. The fresh replay separately flags four `MAMO-EN013` identity
-changes. Evidence is on the SSD in `YuGiOhStarfoilReconciliation-20261121/`.
-[Decision and scope](research/yugioh-catalog/rarity-taxonomy.md#star-pack-vrains-duplicate-starfoil-label-2026-11-21)
-
-**Next Yu-Gi-Oh targets**
-
-1. **Speed Duel source coverage.** The retained snapshot lacks exact
-   YGOPRODeck rows for 367 codes across `SBC2`, `SGX4` and `STP7`. Validate
-   exact English Konami printed codes and preserve existing parent canonical
-   identities before admitting a secondary crosswalk.
-2. **Reviewed Konami release inventories.** Prioritize clean correspondence
-   and single-print, single-art families to improve automatic scan selection.
+**First pass (proposed, not implemented):**
+1. Capture one day's `default-cards` bulk file and `/sets` response to the
+   SSD and record their hashes.
+2. Write a Magic ledger writer on `catalog_exceptions.row()`. Candidate
+   reason codes: a printing with no marketplace ID; a marketplace ID whose
+   product disagrees on name, set or number; an etched finish with no etched
+   product; a set name with no marketplace group; and out-of-scope printings
+   (non-English, digital, oversized), which are recorded but not counted as
+   gaps.
+3. Use the first ledger to choose rules by root cause, the same way as the
+   other games. The Stage 4 gate (parity against Scryfall's live sets and
+   printings for the same day) must pass before `legacy-live` is removed.
 
 ## Mistakes already made (do not repeat)
 
-- **"No product anywhere" true-gap rule: reverted.** It searched every TCGplayer group for the card's name plus collector number. It falsely marked 13 Celebrations Classic Collection cards as unsold: TCGplayer lists them under their *original* numbers, not `CCxx`. Matching on name alone would leave almost no gaps.
-  - Lesson: absence of evidence in one numbering scheme is not proof that a card is not sold.
-  - A true-gap claim needs a reviewed, per-case source. Model it on the Lorcana `noMarketPrintings` entries, not on a search heuristic.
-- **Refreshing the checklist from TCGdex does not fix missing reverses.** TCGdex itself omits them. Certificates record `slotChanges` instead, and the app test checks each change against market lanes or a cited resolution.
-- **A test example can go stale when the catalog improves.** The Lorcana scanner test used a footer that later became a valid two-card choice. Pick examples from the current ledger, and wait for asynchronous UI notes (`waitUntil`) rather than reading them right away.
-- **`progress.md` conflicts** when two game branches both add an entry at the top. Rebase before merging the second branch.
+- **"No product anywhere" true-gap rule (Pokémon): reverted.** It searched
+  every TCGplayer group for the card's name plus collector number and falsely
+  marked 13 Celebrations Classic Collection cards as unsold. TCGplayer lists
+  them under their *original* numbers, not `CCxx`. Absence of evidence in one
+  numbering scheme does not prove a card is not sold. A true-gap claim needs a
+  reviewed, per-case source, like the Lorcana `noMarketPrintings` entries.
+- **Refreshing the Pokémon checklist from TCGdex does not fix missing
+  reverses.** TCGdex itself omits them. Certificates record `slotChanges`
+  instead, and the app test checks each change against market lanes or a
+  cited resolution.
+- **A test example can go stale when the catalog improves.** Pick examples
+  from the current ledger, and wait for asynchronous UI notes (`waitUntil`)
+  rather than reading them right away.
+- **Yu-Gi-Oh! without a price receipt.** PR #52 shipped capture-time stamps;
+  always replay with `--price-receipt`.
+- **`progress.md` conflicts** when two game branches both add an entry at the
+  top. Rebase before merging the second branch.
 
-## Blockers you cannot clear with a convention
+## Pass log (historical)
 
-- **Signed Normal review** (`signedNormalNeedsReview`, for example sm4-63a, xy3-55a, xy7-75a). The flag lives in the signed publisher catalog, and `certify()` refuses any set with one open. Clearing it means a reviewed publisher catalog update, not a script change.
-- **`multiplePrintRuns`** (Base Set and other early sets). Schema 1 certificates are keyed by card ID, so 1st Edition and Unlimited cannot be told apart. This needs a certificate schema change on both the app and script sides.
-- **Event and deck stamps** (Player Rewards, League, Snowflake, World Championship decks, GameStop/EB Games). No verified TCGplayer title rule exists yet. Each needs its own research, and a rule may only be added once a title pattern is confirmed against real listings.
+These results were each measured on their own branch and are all merged.
+The current state is in each game's section above.
 
-## Pokémon state and next targets (2026-11-21)
+| Date | Game | Pass | Result |
+| --- | --- | --- | --- |
+| 2026-11-18 | One Piece | Root-cause reconciliation, revision 7 | 684 "Printing needs review" rows → 2,670 of 2,969 cards certified, 173 exceptions |
+| 2026-11-18 | Pokémon | Ledger and collector conventions ([PR #47](https://github.com/Razorback2424/CardScanner/pull/47)) | 1 set and 5 cards → 18 sets and 1,834 cards certified; open rows 10,640 → about 5,100 |
+| 2026-11-18 | Lorcana | Promo distributions ([PR #48](https://github.com/Razorback2424/CardScanner/pull/48)) | Browse-only rows 169 → 26 |
+| 2026-11-19 | Yu-Gi-Oh! | Release-name aliases | Open rows 24,204 → 8,671; incomplete codes 12,331 → 4,384 |
+| 2026-11-20 | Yu-Gi-Oh! | Price receipts, code-level aliases, Prismatic and Short Print rules | Open rows 8,671 → 5,211; automatic codes 262 → 274 |
+| 2026-11-21 | Yu-Gi-Oh! | Publisher rarity for placeholder rows | 4,883 → 4,631 (retained capture) |
+| 2026-11-21 | Yu-Gi-Oh! | Common and Short Print for the same code | 4,883 → 4,849 |
+| 2026-11-21 | Yu-Gi-Oh! | Gallery-backed English references | 4,883 → 4,023 |
+| 2026-11-21 | Yu-Gi-Oh! | Star Pack VRAINS Starfoil | 4,883 → 4,736 |
+| 2026-11-21 | Pokémon | Celebrations Classic Collection remap, Professor's Letter, Nidoran names | Merged before the passes below |
+| 2026-11-21 | Pokémon | Shining Fates Shiny Vault group | 4,485 → 4,290 (fresh capture); 122 cards certified |
+| 2026-11-21 | Pokémon | EX Delta Species title suffixes | 4,485 → 4,158 (fresh capture) |
+| 2026-11-21 | Pokémon | Aquapolis and Skyridge H-numbered titles | 4,485 → 4,374 (fresh capture) |
+| 2026-11-21 | Pokémon | Combined overlay of the three passes | 4,485 → 3,852 |
+| 2026-12-02 | One Piece | Revision 8 OP-18 pricing candidate (#120) | 119 OP-18 mappings; 115-row exception ledger |
 
-Main at `467581b4` includes the Celebrations Classic Collection number
-remap, Professor's Letter mapping and Nidoran name normalization. The
-isolated Delta Species title pass matched 169 cards across five EX sets.
-On the fresh capture, the ledger went from 4,485 to 4,158 open rows.
-The reason-level diff closed 338 old reasons and added 11 finish reasons
-for already-open identities. Zero new identities opened and the affected
-sets remain pending. The retained capture reproduced the same changes.
-[Decision and exact set scope](research/pokemon-finish-coverage/collector-conventions.md#ex-delta-species-title-suffixes-2026-11-21)
+## Evidence on the SSD
 
-1. **Unified Minds (`sm11`).** Review the 83 finish conflicts against the
-   official checklist and exact market lanes, including independently
-   documented non-holo printings.
-2. **EX sets after the Delta Species title pass.** Research the remaining
-   standard finish discrepancies and exact championship or prerelease
-   products and title conventions. Preserve open rows where that evidence
-   is missing.
-3. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
-   the TCGplayer group and exact title patterns that identify these finishes.
+All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 
-The numbered ledgers and publisher source are on the SSD in
-`PokemonDeltaReconciliation-20261121/`.
-
-## Pokémon e-Card holo title pass (2026-11-21)
-
-Main at `467581b4` includes the Celebrations Classic Collection number
-remap, Professor's Letter mapping and Nidoran name normalization. The
-isolated Aquapolis and Skyridge title pass matched 56 H-numbered products
-in the fresh replay and 55 in the older replay. Fresh open rows went from
-4,485 to 4,374. The older ledger went from 4,486 to 4,377. Both reclassified
-the already-open Scizor `H21` as a finish exception, and neither introduced
-a new identity. Both sets remain pending.
-[Rule and exact scope](research/pokemon-finish-coverage/collector-conventions.md#aquapolis-and-skyridge-h-numbered-titles-2026-11-21)
-
-Next, verify the Scizor reverse evidence against the separately numbered
-Aquapolis printings, and retain missing Holofoil lanes as exceptions until
-an exact lane is captured. For other sets, Unified Minds still needs review
-of its Normal placeholders against the publisher's finish inventory.
-
-The numbered ledgers and source captures are on the SSD in
-`PokemonECardHoloReconciliation-20261121/`.
-
-remap, the Professor's Letter alternate-art mapping, and Nidoran name
-normalization. In the Shining Fates Shiny Vault candidate, the dedicated
-TCGplayer group certifies 122 cards. The retained replay went from 4,486 to
-4,291 open rows, and the fresh capture from 4,485 to 4,290. Both closed the
-same 195 rows with zero opened. The bundle has 22 certified sets.
-[Shiny Vault decision](research/pokemon-finish-coverage/collector-conventions.md#shining-fates-shiny-vault-group-2026-11-21)
-
-1. **Unified Minds (`sm11`).** Review the 83 finish conflicts against the
-   publisher checklist and the same set's exact market lanes. Check which
-   cards have real non-holo copies before proposing any rule for a Normal
-   placeholder.
-2. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
-   the TCGplayer group and exact title patterns that identify these finishes.
-
-The new ledgers and sources are on the SSD in
-`PokemonReconciliation-20261121/`.
-
-## State this runbook was written against
-
-| | Pokémon ([PR #47](https://github.com/Razorback2424/CardScanner/pull/47)) | Lorcana ([PR #48](https://github.com/Razorback2424/CardScanner/pull/48)) |
-| --- | --- | --- |
-| Result | 18 sets and 1,834 cards finish-certified (from 1 set and 5 cards) | Browse-only rows 169 → 26 |
-| Ledger | Open rows 10,640 → about 5,100 | — |
-
-On the November 21 Pokémon capture, the combined offline overlay of the Shiny Vault, Delta Species, and e-Card passes has 3,852 open rows. Starting from 4,485, the overlay closed 645 unmatched-market rows and exposed 12 finish exceptions that remain open.
-
-Ledgers, captures and logs are on the SSD under:
-- `PokemonReconciliation-20261118/`
-- `LorcanaReconciliation-20261118/`
-- `PokemonNextBatchReview-20261121/ledger-pokemon-combined.json`
-- `YuGiOhRarityReconciliation-20261121/` (numbered ledgers and Konami evidence), with provider inputs under `YuGiOhReconciliation-20261121/`
+| Game | Folders |
+| --- | --- |
+| One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/` |
+| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist) |
+| Lorcana | `LorcanaReconciliation-20261118/` |
+| Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
+| Magic | None yet |
