@@ -3196,23 +3196,36 @@ final class JustTCGContractTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let ledger = JustTCGRequestLedger(defaults: defaults)
-        let pacer = JustTCGPacer()
-        try await pacer.wait(lane: .interactive, minimumInterval: 1)
+        let enteredPacing = expectation(description: "Request passed preflight and entered pacing")
+        let (releaseStream, release) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        defer { release.finish() }
+
         var settings = JustTCGTransport.Configuration()
         settings.baseURL = URL(string: "https://justtcg.test")!
-        settings.minimumRequestInterval = 1
+        settings.proxy = nil
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [RecordingURLProtocol.self]
         RecordingURLProtocol.reset(body: "{}")
         let session = URLSession(configuration: config)
         defer { session.invalidateAndCancel() }
         let transport = JustTCGTransport(configuration: settings, session: session, ledger: ledger,
-            pacer: pacer, apiKeyOverride: "fixture-key")
+            apiKeyOverride: "fixture-key", pacingWait: { _, _ in
+                enteredPacing.fulfill()
+                for await _ in releaseStream { break }
+                try Task.checkCancellation()
+            })
         let request = Task {
             try await transport.get("v1/cards", lane: .interactive, as: EmptyJustTCGResponse.self)
         }
-        try await Task.sleep(for: .milliseconds(30))
+        defer { request.cancel() }
+
+        // The timeout is a liveness assertion, not a scheduling assumption:
+        // the request cannot leave pacing until the test releases it.
+        await fulfillment(of: [enteredPacing], timeout: 10)
         for _ in 0..<JustTCGQuota.dailyHardLimit { XCTAssertEqual(ledger.reserve(lane: .interactive), .allowed) }
+        release.yield(())
+        release.finish()
+
         do { _ = try await request.value; XCTFail("Final reservation must reject newly exhausted quota") }
         catch JustTCGTransport.TransportError.budgetReached { }
         XCTAssertEqual(ledger.snapshot().usedToday, JustTCGQuota.dailyHardLimit)
@@ -3270,8 +3283,9 @@ final class JustTCGContractTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 
-        let deviceNow = Date.now
-        let serverClock = JustTCGServerClock()
+        // An integral second is exactly representable in the HTTP Date header.
+        let deviceNow = Date(timeIntervalSince1970: 1_800_000_000)
+        let serverClock = JustTCGServerClock(now: { deviceNow })
         RecordingURLProtocol.reset(
             headers: [
                 "Content-Type": "application/json",
@@ -3283,6 +3297,7 @@ final class JustTCGContractTests: XCTestCase {
         configuration.protocolClasses = [RecordingURLProtocol.self]
         var transportConfiguration = JustTCGTransport.Configuration()
         transportConfiguration.baseURL = URL(string: "https://justtcg.test")!
+        transportConfiguration.proxy = nil
         transportConfiguration.minimumRequestInterval = 0
         let transport = JustTCGTransport(
             configuration: transportConfiguration,
@@ -3300,7 +3315,7 @@ final class JustTCGContractTests: XCTestCase {
         )
 
         let observedOffset = try XCTUnwrap(serverClock.serverClockOffset)
-        XCTAssertEqual(observedOffset, 10 * 60, accuracy: 2)
+        XCTAssertEqual(observedOffset, 10 * 60)
 
         serverClock.observe(serverDateHeader: nil)
         XCTAssertEqual(serverClock.serverClockOffset, observedOffset)
