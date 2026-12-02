@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/audit_one_piece_live_artwork.py"
+      - "scripts/audit_one_piece_artwork_diagnostics.py"
+      - "scripts/tests/test_one_piece_artwork_diagnostics.py"
       - "scripts/audit_one_piece_coverage.py"
       - "scripts/tests/test_one_piece_live_artwork.py"
       - "scripts/tests/test_one_piece_coverage.py"
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   artwork-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +34,7 @@ jobs:
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_coverage.py -v
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_live_artwork.py -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_one_piece_artwork_diagnostics.py -v
       - name: Compare retained EB05 discovery aliases with live official and marketplace images
         run: |
           mkdir -p "$RUNNER_TEMP/one-piece-evidence"
@@ -43,6 +46,12 @@ jobs:
           python3 scripts/audit_one_piece_live_artwork.py \
             --series 569101 --group 3188 \
             --output "$RUNNER_TEMP/one-piece-evidence/op01-market-artwork.json"
+      - name: Diagnose OP01 image resolution and independent reference leads
+        timeout-minutes: 12
+        run: |
+          python3 scripts/audit_one_piece_artwork_diagnostics.py \
+            --baseline "$RUNNER_TEMP/one-piece-evidence/op01-market-artwork.json" \
+            --output "$RUNNER_TEMP/one-piece-evidence/op01-artwork-diagnostics.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
