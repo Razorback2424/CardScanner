@@ -150,7 +150,7 @@ struct PortfolioHistoryView: View {
             }
 
             ForEach(result.points) { point in
-                historyLine(point, result: result, selectionID: selectionID)
+                historyLine(point, result: result, floor: domain.lowerBound, selectionID: selectionID)
             }
         }
         .chartYScale(domain: domain)
@@ -202,14 +202,12 @@ struct PortfolioHistoryView: View {
     private func historyLine(
         _ point: PortfolioHistoryPoint,
         result: PortfolioHistoryResult,
+        floor: Double,
         selectionID: String?
     ) -> some ChartContent {
-        let periodStart = result.accounting?.anchorValue.doubleValue
-            ?? result.points.first?.value.doubleValue
-            ?? chartValue(point, in: result)
         AreaMark(
             x: .value("Date", point.instant),
-            yStart: .value("Period start", periodStart),
+            yStart: .value("Chart floor", floor),
             yEnd: .value("Market movement", chartValue(point, in: result))
         )
         .foregroundStyle(areaGradient(result))
@@ -244,27 +242,21 @@ struct PortfolioHistoryView: View {
         PortfolioPalette.direction(result.accounting?.market ?? .zero)
     }
 
-    /// The fill is densest against the plotted line and fades toward the
-    /// period-start baseline. On a losing period the band hangs *below* that
-    /// baseline, so the stops invert — otherwise the density would sit on the
-    /// baseline and the shading would look detached from the line it belongs to.
+    /// The fill always sits below the plotted line, densest against the line
+    /// and fading to transparent at the bottom of the plot. Anchoring to the
+    /// plot floor rather than the period-start baseline keeps the fill on one
+    /// side of the line even when the series dips below and recovers above its
+    /// starting value (or rallies above and drops below it) within the period.
     private func areaGradient(_ result: PortfolioHistoryResult) -> LinearGradient {
         let color = seriesColor(result)
         // 0 / 0.55 / 1 — the fade holds longer near the line than an even
         // three-stop ramp would.
-        let stops = [
-            Gradient.Stop(color: color.opacity(0.26), location: 0),
-            Gradient.Stop(color: color.opacity(0.09), location: 0.55),
-            Gradient.Stop(color: color.opacity(0), location: 1)
-        ]
-        let isLosing = (result.accounting?.market ?? .zero) < .zero
-        let ordered = isLosing
-            ? stops.reversed().enumerated().map { index, stop in
-                Gradient.Stop(color: stop.color, location: [0, 0.45, 1][index])
-            }
-            : stops
         return .linearGradient(
-            stops: ordered,
+            stops: [
+                Gradient.Stop(color: color.opacity(0.26), location: 0),
+                Gradient.Stop(color: color.opacity(0.09), location: 0.55),
+                Gradient.Stop(color: color.opacity(0), location: 1)
+            ],
             startPoint: .top,
             endPoint: .bottom
         )

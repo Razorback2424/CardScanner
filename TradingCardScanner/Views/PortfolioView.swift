@@ -60,7 +60,19 @@ func portfolioPriceRefreshMessage(_ result: PriceRefreshController.Summary) -> S
     } else if result.failed > 0 {
         baseMessage = "Prices updated with some issues"
     } else if finishText.isEmpty {
-        baseMessage = "Prices checked \(result.checkedAt.formatted(date: .omitted, time: .shortened))."
+        let checkedTime = result.checkedAt.formatted(date: .omitted, time: .shortened)
+        if result.foundNothingNewer,
+           let sourceUpdate = result.latestSourceUpdate,
+           !Calendar.autoupdatingCurrent.isDate(sourceUpdate, inSameDayAs: result.checkedAt) {
+            let marketDay = PriceDisplay.relativeMarketDay(
+                asOf: sourceUpdate,
+                now: result.checkedAt,
+                calendar: .autoupdatingCurrent
+            )
+            baseMessage = "Checked \(checkedTime) · Market data from \(marketDay)."
+        } else {
+            baseMessage = "Prices checked \(checkedTime)."
+        }
     } else {
         baseMessage = ""
     }
@@ -2514,11 +2526,11 @@ struct PriceRefreshActivityRow: View {
             HStack(spacing: 6) {
                 ProgressView()
                     .controlSize(.small)
-                Text("Checking \(completed) of \(total)")
+                Text(total > 0 ? "Checking \(completed) of \(total)" : "Checking prices…")
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
-            .accessibilityLabel("Checking prices \(completed) of \(total)")
+            .accessibilityLabel(total > 0 ? "Checking prices \(completed) of \(total)" : "Checking prices")
         case let .reconciling(completed, total):
             HStack(spacing: 6) {
                 ProgressView()

@@ -53,6 +53,7 @@ struct ContentView: View {
     /// collection before `PortfolioEpoch` has written its baseline.
     @State private var hasStartedPortfolio = false
     @State private var refreshStatusTask: Task<Void, Never>?
+    @State private var foregroundPriceCatchUpTask: Task<Void, Never>?
     /// Debug detail routes target the exact fixture they seed. Without this
     /// key, an existing fixture from a previous state can win the snapshot's
     /// sort order and make the screenshot appear to validate the wrong state.
@@ -335,14 +336,22 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             PerformanceSignpost.emitEvent("App.scenePhase", "phase=\(String(describing: phase))")
             if phase == .background {
-                BackgroundPriceRefresh.schedule()
+                foregroundPriceCatchUpTask?.cancel()
+                BackgroundPriceRefresh.schedule(hasOverduePrices: refresh.isPassInFlight)
                 return
             }
-            guard phase == .active, portfolio.needsRecomputeForNewDay() else { return }
-            portfolio.recompute(context: modelContext)
+            guard phase == .active else { return }
+            if portfolio.needsRecomputeForNewDay() {
+                portfolio.recompute(context: modelContext)
+            }
+            if hasStartedPortfolio,
+               let storageToken = CollectionStorageGeneration.shared.currentToken() {
+                scheduleForegroundPriceCatchUp(storageToken: storageToken)
+            }
         }
         .onDisappear {
             refreshStatusTask?.cancel()
+            foregroundPriceCatchUpTask?.cancel()
             // Real abandonment, which is the only thing that should stop a
             // pass. The `task(id:)` above deliberately does not: its identity
             // is derived from the price records the refresh itself writes.
@@ -480,41 +489,36 @@ struct ContentView: View {
         let storageGeneration = CollectionStorageGeneration.shared
         guard let storageToken = storageGeneration.currentToken() else { return .idle }
         let shouldContinue = storageGeneration.continuation(for: storageToken)
-        var wasQueuedDuringSuspension = false
-        guard let initialDidRefresh = await MagicTreatmentMigrationCoordinator.shared.withPriceRefresh(
+        guard let result = await MagicTreatmentMigrationCoordinator.shared.withPriceRefresh(
             in: modelContext,
+            runsNetworkMigration: false,
             storageToken: storageToken,
             shouldContinue: shouldContinue,
             operation: { permit in
-                guard shouldContinue() else { return false }
                 let request = PriceRefreshRequest(
                     usesPriceFallback: usesPriceFallback,
                     includeImported: true,
-                    forceUnsupportedRetry: true,
+                    forceUnsupportedRetry: false,
                     sortOldestFirst: false,
                     maximumTargetCount: nil,
                     markRecentlyCheckedIfEmpty: true,
                     gradedOnly: false,
                     intent: .manual
                 )
-                let result = await refresh.refresh(
+                return await refresh.refresh(
                     request,
                     container: modelContext.container,
                     shouldContinue: shouldContinue,
                     identityRewritePermit: permit
                 )
-                wasQueuedDuringSuspension = result.wasQueuedDuringSuspension
-                return result.didRun
             }
         ) else {
             return .idle
         }
         guard shouldContinue() else { return .idle }
 
-        var didRefresh = initialDidRefresh
-        if !didRefresh, wasQueuedDuringSuspension,
-           let queuedResult = await refresh.waitForQueuedRefreshesToFinish() {
-            didRefresh = queuedResult.didRun
+        if result.wasQueuedDuringSuspension {
+            _ = await refresh.waitForQueuedRefreshesToFinish()
         }
         guard shouldContinue() else { return .idle }
 
@@ -525,15 +529,7 @@ struct ContentView: View {
             status: refresh.status,
             fallbackStatus: refresh.fallbackStatus
         )
-        if didRefresh {
-            dismissRefreshStatusLater()
-        } else {
-            // An empty pass can still publish the transient "already checked"
-            // state, while a target-build failure must remain visible. Let the
-            // controller apply that distinction instead of discarding the
-            // result and unconditionally scheduling a dismissal.
-            refresh.dismissTransientSuccessSummary()
-        }
+        dismissRefreshStatusLater()
         return outcome
     }
 
@@ -604,9 +600,74 @@ struct ContentView: View {
             shouldContinue: storageGeneration.continuation(for: storageToken)
         )
         PerformanceSignpost.endInterval("Launch.magicLocal", magicInterval, "")
+        refresh.registerPortfolio(portfolio)
+        refresh.registerPriceSnapshotStore(priceSnapshot)
+        refresh.registerRevisionStore(revisionStore)
+        refresh.registerCompletionSignal(refreshCompletionSignal)
         portfolio.start(context: modelContext)
         hasStartedPortfolio = true
         await installDeferredPriceAuthorities(storageToken: storageToken)
+        scheduleForegroundPriceCatchUp(storageToken: storageToken)
+    }
+
+    /// Triggers an overdue foreground price check directly once storage and
+    /// pricing authorities are ready, without waiting for the revision monitor
+    /// debounce or full projection rebuild.
+    @MainActor
+    private func scheduleForegroundPriceCatchUp(storageToken: StorageGenerationToken) {
+        guard scenePhase == .active,
+              !writeCoordinator.isBulkWriteInFlight,
+              !refresh.isPassInFlight else { return }
+        let storageGeneration = CollectionStorageGeneration.shared
+        guard storageGeneration.isCurrent(storageToken) else { return }
+        foregroundPriceCatchUpTask?.cancel()
+        let container = modelContext.container
+        let usesFallback = usesPriceFallback
+        foregroundPriceCatchUpTask = Task { @MainActor in
+            guard let hasStaleTargets = await refresh.hasStaleTargets(
+                container: container,
+                usesPriceFallback: usesFallback
+            ), hasStaleTargets,
+                  !Task.isCancelled,
+                  scenePhase == .active,
+                  !writeCoordinator.isBulkWriteInFlight,
+                  !refresh.isPassInFlight,
+                  storageGeneration.isCurrent(storageToken) else { return }
+
+            let shouldContinue = storageGeneration.continuation(for: storageToken)
+            let result = await MagicTreatmentMigrationCoordinator.shared.withPriceRefresh(
+                in: modelContext,
+                runsNetworkMigration: false,
+                storageToken: storageToken,
+                shouldContinue: shouldContinue,
+                operation: { permit in
+                    guard self.scenePhase == .active,
+                          storageGeneration.isCurrent(storageToken),
+                          !Task.isCancelled else {
+                        return PriceRefreshResult(didRun: false, targetBuildFailed: false)
+                    }
+                    let request = PriceRefreshRequest(
+                        usesPriceFallback: usesFallback,
+                        includeImported: true,
+                        forceUnsupportedRetry: false,
+                        sortOldestFirst: true,
+                        maximumTargetCount: nil,
+                        markRecentlyCheckedIfEmpty: false,
+                        gradedOnly: false
+                    )
+                    return await refresh.refresh(
+                        request,
+                        container: container,
+                        shouldContinue: shouldContinue,
+                        owner: .foreground,
+                        identityRewritePermit: permit
+                    )
+                }
+            )
+            if let result, result.didRun, storageGeneration.isCurrent(storageToken) {
+                refresh.dismissTransientSuccessSummary()
+            }
+        }
     }
 
     /// The launch history backfill must finish before portfolio replay begins.

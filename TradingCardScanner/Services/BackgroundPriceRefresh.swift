@@ -1,5 +1,6 @@
 import BackgroundTasks
 import Foundation
+import OSLog
 import SwiftData
 import UIKit
 
@@ -9,9 +10,203 @@ import UIKit
 /// a charging-and-network window; the app refresh request is intentionally a
 /// small top-up for nights when the device is not charging.
 enum BackgroundPriceRefresh {
-    enum Kind {
+    enum Kind: String, Codable, Sendable, Equatable {
         case processing
         case appRefresh
+
+        var label: String {
+            switch self {
+            case .processing: return "Charging refresh"
+            case .appRefresh: return "Short refresh"
+            }
+        }
+    }
+
+    struct RunRecord: Codable, Sendable, Equatable, Identifiable {
+        enum Outcome: String, Codable, Sendable, Equatable {
+            case running
+            case completed
+            case noTargets
+            case expired
+            case preempted
+            case skippedForeground
+            case skippedUnavailableStore
+            case skippedUnverifiedStore
+            case failed
+
+            var label: String {
+                switch self {
+                case .running: return "In progress"
+                case .completed: return "Completed"
+                case .noTargets: return "Up to date"
+                case .expired: return "Expired"
+                case .preempted: return "Handed off to app"
+                case .skippedForeground: return "Skipped (app open)"
+                case .skippedUnavailableStore: return "Skipped (store unavailable)"
+                case .skippedUnverifiedStore: return "Skipped (awaiting verification)"
+                case .failed: return "Failed"
+                }
+            }
+        }
+
+        let id: UUID
+        let kind: Kind
+        let startedAt: Date
+        var finishedAt: Date?
+        var outcome: Outcome
+        var checkedCount: Int
+        var pricedCount: Int
+        var changedPrices: Bool
+        var failedCount: Int
+        var ranPortfolioHistory: Bool
+
+        var summaryText: String {
+            switch outcome {
+            case .completed:
+                if changedPrices {
+                    return "Checked \(checkedCount) · Updated prices"
+                }
+                if failedCount > 0 {
+                    return "Checked \(checkedCount) · \(failedCount) failed"
+                }
+                return "Checked \(checkedCount) · No newer prices"
+            case .noTargets:
+                return "All prices were already current"
+            default:
+                return outcome.label
+            }
+        }
+    }
+
+    /// Persistent on-device log of recent iOS background refresh launches so
+    /// overnight issues can be distinguished as missed wakes, expirations, or
+    /// completed checks with no newer provider quotes.
+    final class HistoryStore: @unchecked Sendable {
+        static let shared = HistoryStore()
+        static let defaultStorageKey = "backgroundPriceRefresh.history.v1"
+        private static let maximumRecords = 20
+
+        private let defaults: UserDefaults
+        private let key: String
+        private let lock = NSLock()
+
+        init(defaults: UserDefaults = .standard, key: String = defaultStorageKey) {
+            self.defaults = defaults
+            self.key = key
+        }
+
+        func records() -> [RunRecord] {
+            lock.lock()
+            defer { lock.unlock() }
+            return loadLocked()
+        }
+
+        func latestRecord() -> RunRecord? {
+            records().first
+        }
+
+        func latestCompletedProcessingDate() -> Date? {
+            records().first(where: {
+                $0.kind == .processing && ($0.outcome == .completed || $0.outcome == .noTargets)
+            }).map { $0.finishedAt ?? $0.startedAt }
+        }
+
+        func recordStart(id: UUID, kind: Kind, startedAt: Date = .now) {
+            lock.lock()
+            defer { lock.unlock() }
+            var current = loadLocked()
+            if current.contains(where: { $0.id == id }) { return }
+            let record = RunRecord(
+                id: id,
+                kind: kind,
+                startedAt: startedAt,
+                finishedAt: nil,
+                outcome: .running,
+                checkedCount: 0,
+                pricedCount: 0,
+                changedPrices: false,
+                failedCount: 0,
+                ranPortfolioHistory: false
+            )
+            current.insert(record, at: 0)
+            saveLocked(current)
+        }
+
+        func recordFinish(
+            id: UUID,
+            kind: Kind,
+            startedAt: Date,
+            finishedAt: Date = .now,
+            outcome: RunRecord.Outcome,
+            checkedCount: Int = 0,
+            pricedCount: Int = 0,
+            changedPrices: Bool = false,
+            failedCount: Int = 0,
+            ranPortfolioHistory: Bool = false
+        ) {
+            lock.lock()
+            defer { lock.unlock() }
+            var current = loadLocked()
+            if let index = current.firstIndex(where: { $0.id == id }) {
+                // Expiration is terminal; do not overwrite it with a late finish.
+                if current[index].outcome == .expired { return }
+                current[index].finishedAt = finishedAt
+                current[index].outcome = outcome
+                current[index].checkedCount = checkedCount
+                current[index].pricedCount = pricedCount
+                current[index].changedPrices = changedPrices
+                current[index].failedCount = failedCount
+                current[index].ranPortfolioHistory = ranPortfolioHistory
+            } else {
+                current.insert(
+                    RunRecord(
+                        id: id,
+                        kind: kind,
+                        startedAt: startedAt,
+                        finishedAt: finishedAt,
+                        outcome: outcome,
+                        checkedCount: checkedCount,
+                        pricedCount: pricedCount,
+                        changedPrices: changedPrices,
+                        failedCount: failedCount,
+                        ranPortfolioHistory: ranPortfolioHistory
+                    ),
+                    at: 0
+                )
+            }
+            saveLocked(current)
+        }
+
+        func markExpiredIfUnfinished(id: UUID, expiredAt: Date = .now) {
+            lock.lock()
+            defer { lock.unlock() }
+            var current = loadLocked()
+            guard let index = current.firstIndex(where: { $0.id == id }),
+                  current[index].outcome == .running else { return }
+            current[index].finishedAt = expiredAt
+            current[index].outcome = .expired
+            saveLocked(current)
+        }
+
+        func clear() {
+            lock.lock()
+            defer { lock.unlock() }
+            defaults.removeObject(forKey: key)
+        }
+
+        private func loadLocked() -> [RunRecord] {
+            guard let data = defaults.data(forKey: key),
+                  let decoded = try? JSONDecoder().decode([RunRecord].self, from: data) else {
+                return []
+            }
+            return decoded
+        }
+
+        private func saveLocked(_ records: [RunRecord]) {
+            let trimmed = Array(records.prefix(Self.maximumRecords))
+            guard let data = try? JSONEncoder().encode(trimmed) else { return }
+            defaults.set(data, forKey: key)
+        }
     }
 
     /// The one background-work setting a person can change. Scheduler errors
@@ -54,9 +249,13 @@ enum BackgroundPriceRefresh {
     static let processingIdentifier = "\(identifierPrefix).priceRefresh.processing"
     static let appRefreshIdentifier = "\(identifierPrefix).priceRefresh.appRefresh"
 
-    /// Three vendor fall-throughs fit comfortably within an opportunistic
-    /// app-refresh window even when each needs one paced identity request.
-    private static let appRefreshTargetLimit = 3
+    /// Bounded batch for opportunistic app-refresh windows (~30 s wall clock)
+    /// now that portfolio replay and history rebuild stay in `.processing` or
+    /// foreground launches.
+    private static let appRefreshTargetLimit = 10
+    static let overdueProcessingDelay: TimeInterval = 15 * 60
+    static let retryProcessingDelay: TimeInterval = 60 * 60
+    private static let logger = Logger(subsystem: identifierPrefix, category: "BackgroundPriceRefresh")
     private static var hasRegistered = false
     @MainActor private static var activeRun: (id: UUID, task: Task<Bool, Never>)?
 
@@ -116,17 +315,44 @@ enum BackgroundPriceRefresh {
         }
     }
 
-    /// A new request replaces an unexecuted request with the same identifier.
-    static func schedule() {
-        scheduleProcessing()
-        scheduleAppRefresh()
+    /// Preserve a pending request's eligibility when the app is opened and
+    /// closed again. Submitting the same identifier would reset its window,
+    /// except when an existing charging request is scheduled much later than
+    /// when prices are actually due.
+    static func schedule(
+        hasOverduePrices: Bool = false,
+        history: HistoryStore = .shared
+    ) {
+        let now = Date.now
+        let desiredProcessingDate = nextProcessingWindow(
+            now: now,
+            lastCompletedAt: history.latestCompletedProcessingDate(),
+            hasOverduePrices: hasOverduePrices
+        )
+        BGTaskScheduler.shared.getPendingTaskRequests { pending in
+            let existingProcessing = pending.first(where: { $0.identifier == processingIdentifier })
+            let shouldSubmitProcessing: Bool = if let existingDate = existingProcessing?.earliestBeginDate {
+                // Only replace a pending charging request if it is pushed
+                // materially later than the due window (e.g. a prior overnight
+                // schedule when prices are already due now).
+                existingDate.timeIntervalSince(desiredProcessingDate) > 60 * 60
+            } else {
+                existingProcessing == nil
+            }
+            if shouldSubmitProcessing {
+                scheduleProcessing(earliestBeginDate: desiredProcessingDate)
+            }
+            if !pending.contains(where: { $0.identifier == appRefreshIdentifier }) {
+                scheduleAppRefresh()
+            }
+        }
     }
 
-    private static func scheduleProcessing() {
+    private static func scheduleProcessing(earliestBeginDate: Date) {
         let request = BGProcessingTaskRequest(identifier: processingIdentifier)
         request.requiresNetworkConnectivity = true
         request.requiresExternalPower = true
-        request.earliestBeginDate = nextProcessingWindow()
+        request.earliestBeginDate = earliestBeginDate
         submit(request)
     }
 
@@ -142,37 +368,48 @@ enum BackgroundPriceRefresh {
         do {
             try BGTaskScheduler.shared.submit(request)
         } catch {
-            // A matching pending request is replaced rather than rejected.
-            // Failures here are instead conditions such as `.notPermitted`,
-            // `.unavailable`, or capacity. Settings exposes the common
-            // Background App Refresh block; background scheduling remains
-            // best-effort for the rest.
+            logger.notice("Could not schedule \(request.identifier, privacy: .public): \(error.localizedDescription, privacy: .public)")
         }
     }
 
-    private static func nextProcessingWindow(now: Date = .now) -> Date {
-        // Scheduling must never establish portfolio tracking. AppDelegate runs
-        // before the epoch owner and otherwise the first launch's current zone
-        // would become the permanent portfolio timezone merely because a
-        // background request was registered.
-        let timeZone = PortfolioCalendar.pinnedTimeZone() ?? .current
-        let calendar = PortfolioCalendar.calendar(in: timeZone)
-        let time = DateComponents(hour: 2, minute: 30)
-        return calendar.nextDate(
-            after: now,
-            matching: time,
-            matchingPolicy: .nextTime,
-            direction: .forward
-        ) ?? now.addingTimeInterval(24 * 60 * 60)
+    /// Computes when the charging-and-network task should next become eligible.
+    /// Instead of deferring until a fixed 2:30 a.m. slot, become eligible as
+    /// soon as prices are due so any charging window can catch up.
+    static func nextProcessingWindow(
+        now: Date = .now,
+        lastCompletedAt: Date? = nil,
+        hasOverduePrices: Bool = false
+    ) -> Date {
+        let soonest = now.addingTimeInterval(overdueProcessingDelay)
+        if hasOverduePrices || lastCompletedAt == nil {
+            return soonest
+        }
+        guard let lastCompletedAt else { return soonest }
+        let nextDue = lastCompletedAt.addingTimeInterval(PriceRefreshController.automaticRefreshInterval)
+        return max(soonest, nextDue)
     }
 
     private static func handle(_ task: BGTask, kind: Kind) {
-        // A task request does not repeat itself. Re-arm before doing any work.
-        schedule()
+        let runID = UUID()
+        let startedAt = Date.now
+        HistoryStore.shared.recordStart(id: runID, kind: kind, startedAt: startedAt)
+
+        // Re-arm the request iOS consumed without moving the other window.
+        // Use a conservative interval up front so a killed task is still armed
+        // without spinning back-to-back while charging.
+        switch kind {
+        case .processing:
+            scheduleProcessing(
+                earliestBeginDate: startedAt.addingTimeInterval(PriceRefreshController.automaticRefreshInterval)
+            )
+        case .appRefresh:
+            scheduleAppRefresh()
+        }
 
         let completion = TaskCompletion()
-        let runID = UUID()
-        let work = Task { @MainActor in await run(kind) }
+        let work = Task { @MainActor in
+            await run(kind, runID: runID, startedAt: startedAt, history: .shared)
+        }
         Task { @MainActor in
             activeRun = (runID, work)
             let success = await work.value
@@ -181,6 +418,10 @@ enum BackgroundPriceRefresh {
         }
         task.expirationHandler = {
             work.cancel()
+            HistoryStore.shared.markExpiredIfUnfinished(id: runID, expiredAt: .now)
+            if kind == .processing {
+                scheduleProcessing(earliestBeginDate: Date.now.addingTimeInterval(retryProcessingDelay))
+            }
             // Completion is time-sensitive. Finish synchronously before the
             // main-actor cancellation so an occupied refresh cannot make iOS
             // record this task as abandoned.
@@ -203,10 +444,37 @@ enum BackgroundPriceRefresh {
         prepareRuntimes: @Sendable () async -> CardGameRuntimeContainer = {
             await CardGameRuntimeContainer.preparedAppDefaults()
         },
-        refreshController: PriceRefreshController? = nil
+        refreshController: PriceRefreshController? = nil,
+        runID: UUID = UUID(),
+        startedAt: Date = .now,
+        history: HistoryStore = .shared
     ) async -> Bool {
+        func finish(
+            _ success: Bool,
+            outcome: RunRecord.Outcome,
+            checkedCount: Int = 0,
+            pricedCount: Int = 0,
+            changedPrices: Bool = false,
+            failedCount: Int = 0,
+            ranPortfolioHistory: Bool = false
+        ) -> Bool {
+            history.recordFinish(
+                id: runID,
+                kind: kind,
+                startedAt: startedAt,
+                finishedAt: .now,
+                outcome: outcome,
+                checkedCount: checkedCount,
+                pricedCount: pricedCount,
+                changedPrices: changedPrices,
+                failedCount: failedCount,
+                ranPortfolioHistory: ranPortfolioHistory
+            )
+            return success
+        }
+
         guard allowsForeground || UIApplication.shared.applicationState == .background else {
-            return true
+            return finish(true, outcome: .skippedForeground)
         }
         guard let storage = await CollectionStorageHeadlessPreflight.prepare(
             dependencies: storageDependencies ?? .production()
@@ -214,32 +482,40 @@ enum BackgroundPriceRefresh {
             // A fresh background process may not run the foreground bootstrap.
             // Without a previously proven manifest/checkpoint/store tuple, the
             // task must remain a no-op rather than minting or attaching data.
-            return true
+            logger.info("Skipped scheduled price refresh because the collection store was unavailable")
+            return finish(true, outcome: .skippedUnavailableStore)
         }
         guard storage.isAuthoritative else {
             // A cached populated checkpoint is last-known state only. It must
             // not authorize price writes or portfolio-close publication until
             // a fresh foreground restoration proof establishes current state.
-            return true
+            logger.info("Skipped scheduled price refresh while collection storage was awaiting verification")
+            return finish(true, outcome: .skippedUnverifiedStore)
         }
         let shouldContinue = storage.continuation
         let container = storage.container
         let context = container.mainContext
         let refreshController = refreshController ?? .shared
-        guard !Task.isCancelled, shouldContinue() else { return false }
+        guard !Task.isCancelled, shouldContinue() else {
+            return finish(false, outcome: .preempted)
+        }
         // A scheduler launch may never construct the foreground app root.
         // Bind the enabled modules to this proven store before building price
         // targets, including their catalog-owned quote authority.
         let runtimes = await prepareRuntimes()
-        guard !Task.isCancelled, shouldContinue() else { return false }
+        guard !Task.isCancelled, shouldContinue() else {
+            return finish(false, outcome: .preempted)
+        }
         do {
             let bound = try await runtimes.bound(to: container, configurePricing: false, isCurrent: {
                 !Task.isCancelled && shouldContinue()
             })
-            guard !Task.isCancelled, shouldContinue() else { return false }
+            guard !Task.isCancelled, shouldContinue() else {
+                return finish(false, outcome: .preempted)
+            }
             refreshController.configureGamePricing(bound.makePriceQuoteService())
         } catch {
-            return false
+            return finish(false, outcome: .failed)
         }
         let migration = MagicTreatmentMigrationCoordinator.shared
         // Background Tasks has a small, non-renewable budget, and a scheduled
@@ -281,35 +557,90 @@ enum BackgroundPriceRefresh {
                 )
             }
         )
-        guard let refreshResult else { return false }
+        guard let refreshResult else {
+            return finish(false, outcome: Task.isCancelled ? .preempted : .failed)
+        }
         guard !refreshResult.targetBuildFailed,
               !refreshResult.wasPreempted,
               !Task.isCancelled,
-              shouldContinue() else { return false }
-
-        // Do not call `start`: a background launch must never establish a new
-        // portfolio epoch. It may only publish a close from an epoch the person
-        // has already opened in the app.
-        let portfolio = PortfolioEngine(
-            launchSnapshots: .shared,
-            launchPresentations: .shared,
-            headlessSession: storage
-        )
-        await portfolio.recomputeAndWait(context: context)
-        guard !Task.isCancelled, shouldContinue() else { return false }
-        if let summary = portfolio.replaySummary, summary.isAuthoritative,
-           summary.defects.isEmpty, (summary.copyCount ?? 0) > 0 {
-            let history = PortfolioHistoryStore()
-            history.recompute(
-                context: context, summary: summary,
-                factors: portfolio.performanceFactors, contributions: portfolio.contributionIndex
+              shouldContinue() else {
+            let outcome: RunRecord.Outcome = refreshResult.wasPreempted || Task.isCancelled || !shouldContinue()
+                ? .preempted
+                : .failed
+            return finish(
+                false,
+                outcome: outcome,
+                checkedCount: refreshResult.checkedCount,
+                pricedCount: refreshResult.pricedCount,
+                changedPrices: refreshResult.changedPrices,
+                failedCount: refreshResult.failedCount
             )
-            await history.waitForPendingComputation()
-            guard !Task.isCancelled, shouldContinue() else { return false }
-            portfolio.recordLaunchPresentation(history: history.activeResult)
-            await PortfolioLaunchPresentationStore.shared.waitForPendingWrites()
         }
-        return !Task.isCancelled && shouldContinue()
+
+        // Keep short app-refresh wakes focused on fetching prices so they
+        // finish well inside iOS's ~30 s budget. Portfolio replay and history
+        // publication run in the charging window or when the app opens.
+        var ranPortfolioHistory = false
+        if kind == .processing {
+            // Do not call `start`: a background launch must never establish a new
+            // portfolio epoch. It may only publish a close from an epoch the person
+            // has already opened in the app.
+            let portfolio = PortfolioEngine(
+                launchSnapshots: .shared,
+                launchPresentations: .shared,
+                headlessSession: storage
+            )
+            await portfolio.recomputeAndWait(context: context)
+            guard !Task.isCancelled, shouldContinue() else {
+                return finish(
+                    false,
+                    outcome: .preempted,
+                    checkedCount: refreshResult.checkedCount,
+                    pricedCount: refreshResult.pricedCount,
+                    changedPrices: refreshResult.changedPrices,
+                    failedCount: refreshResult.failedCount
+                )
+            }
+            if let summary = portfolio.replaySummary, summary.isAuthoritative,
+               summary.defects.isEmpty, (summary.copyCount ?? 0) > 0 {
+                let historyStore = PortfolioHistoryStore()
+                historyStore.recompute(
+                    context: context, summary: summary,
+                    factors: portfolio.performanceFactors, contributions: portfolio.contributionIndex
+                )
+                await historyStore.waitForPendingComputation()
+                guard !Task.isCancelled, shouldContinue() else {
+                    return finish(
+                        false,
+                        outcome: .preempted,
+                        checkedCount: refreshResult.checkedCount,
+                        pricedCount: refreshResult.pricedCount,
+                        changedPrices: refreshResult.changedPrices,
+                        failedCount: refreshResult.failedCount
+                    )
+                }
+                portfolio.recordLaunchPresentation(history: historyStore.activeResult)
+                await PortfolioLaunchPresentationStore.shared.waitForPendingWrites()
+                ranPortfolioHistory = true
+            }
+        }
+        let succeeded = !Task.isCancelled && shouldContinue()
+        let outcome: RunRecord.Outcome = if !succeeded {
+            .preempted
+        } else if refreshResult.didRun {
+            .completed
+        } else {
+            .noTargets
+        }
+        return finish(
+            succeeded,
+            outcome: outcome,
+            checkedCount: refreshResult.checkedCount,
+            pricedCount: refreshResult.pricedCount,
+            changedPrices: refreshResult.changedPrices,
+            failedCount: refreshResult.failedCount,
+            ranPortfolioHistory: ranPortfolioHistory
+        )
     }
 }
 

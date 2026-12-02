@@ -2812,6 +2812,63 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
     }
 
     @MainActor
+    func testAutomaticCollectionRefreshRevalidatesOlderMirrorWithoutRewritingCapture() async throws {
+        let fixtures = try server().routes
+        let server = TCGCSVTestServer(routes: fixtures,
+            now: Date(timeIntervalSince1970: floor(Date.now.timeIntervalSince1970) - 9 * 3_600))
+        TCGCSVTestURLProtocol.server = server
+        defer { TCGCSVTestURLProtocol.server = nil }
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let service = makeService(server: server, root: root)
+        let snapshot = try await service.snapshot(setID: "30th-c")
+        let id = "30th-c-005"
+        let quote = try XCTUnwrap(snapshot.quote(cardID: id, variant: .holo, printRun: nil))
+        server.advance(9 * 3_600)
+
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let context = container.mainContext
+        let row = CollectedCard(collectionKey: "\(id)#holo", game: .pokemon, providerID: id,
+            name: "Misty", setName: "30th Classic Collection", setCode: "30C", cardNumber: "005",
+            rarity: nil, imageURL: nil, thumbnailURL: nil, variant: .holo, variantResolution: .userConfirmed)
+        context.insert(row)
+        XCTAssertTrue(PriceStore(context: context).store(quote, game: .pokemon,
+            printingID: id, variantID: "holo", at: snapshot.fetchedAt))
+        try context.save()
+        let coverage = try context.fetchCount(FetchDescriptor<PriceCheckDay>())
+
+        let worker = PriceRefreshModelActor(modelContainer: container)
+        await worker.setPokemonFetchOverrideForTesting { printing in
+            .pokemon(try Self.card(printing.printingID, priced: true, updated: "2000-01-01T00:00:00Z"), setCode: "30C")
+        }
+        await worker.setTCGCSVSourceForTesting(service)
+        let automatic = PriceRefreshRequest(usesPriceFallback: false, includeImported: true,
+            forceUnsupportedRetry: false, sortOldestFirst: true, maximumTargetCount: nil,
+            markRecentlyCheckedIfEmpty: false)
+        let started = Date.now
+        let first = await worker.run(automatic, progress: { _ in }, shouldContinue: nil)
+        guard case let .completed(report) = first else { return XCTFail("Expected the overdue check to run") }
+        XCTAssertEqual(report.failed, 0)
+        XCTAssertEqual(report.priced, 1)
+        XCTAssertEqual(server.requests.count, 4, "Revalidation needs only the publication marker")
+        let read = ModelContext(container)
+        let record = try XCTUnwrap(PriceStore(context: read).record(forKey: row.priceKey))
+        XCTAssertEqual(record.effectiveUnitMarketPriceUSD, quote.usablePrice?.unitMarketPriceUSD)
+        XCTAssertEqual(record.fetchedAt, snapshot.fetchedAt)
+        XCTAssertEqual(record.lastSuccessfulCheckAt, snapshot.fetchedAt)
+        XCTAssertGreaterThanOrEqual(try XCTUnwrap(record.lastCheckedAt), started)
+        XCTAssertEqual(try read.fetchCount(FetchDescriptor<PriceCheckDay>()), coverage)
+
+        let manual = PriceRefreshRequest(usesPriceFallback: false, includeImported: true,
+            forceUnsupportedRetry: false, sortOldestFirst: false, maximumTargetCount: nil,
+            markRecentlyCheckedIfEmpty: true, intent: .manual)
+        let second = await worker.run(manual, progress: { _ in }, shouldContinue: nil)
+        guard case .noTargets = second else { return XCTFail("The same capture was just revalidated") }
+        XCTAssertEqual(server.requests.count, 4)
+    }
+
+    @MainActor
     func testManualCollectionFeedFailurePreservesPriceAndRecordsFailedCheck() async throws {
         let container = try ModelContainer(for: CollectionStorageModelSchema.full,
             configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
@@ -2999,9 +3056,10 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
                                         cacheDirectory: root, now: { server.now }, spacing: 0)
     }
 
-    private static func card(_ id: String, priced: Bool = false) throws -> TCGdexCard {
+    private static func card(_ id: String, priced: Bool = false, updated: String? = nil) throws -> TCGdexCard {
         let setID = id.hasPrefix("30th-c-") ? "30th-c" : String(id.split(separator: "-").dropLast().joined(separator: "-"))
-        let pricing = priced ? #", "pricing":{"tcgplayer":{"holofoil":{"marketPrice":123}}}"# : #", "pricing":{"cardmarket":null,"tcgplayer":null}"#
+        let date = updated.map { "\"updated\":\"\($0)\"," } ?? ""
+        let pricing = priced ? #", "pricing":{"tcgplayer":{\#(date)"holofoil":{"marketPrice":123}}}"# : #", "pricing":{"cardmarket":null,"tcgplayer":null}"#
         return try JSONDecoder().decode(TCGdexCard.self, from: Data("""
         {"id":"\(id)","localId":"\(id.suffix(3))","name":"Pikachu", "set":{"id":"\(setID)","name":"Test Set","cardCount":{"total":30,"official":0}},
         "variants":{"normal":true,"holo":false,"reverse":false,"firstEdition":false},"variants_detailed":[{"type":"normal","variantId":"generated"}]\(pricing)}

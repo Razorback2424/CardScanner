@@ -380,7 +380,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         let targets: [PriceTarget]
         do {
             let allTargets = try PriceRefreshTargets.make(
-                context: modelContext,
+                context: ModelContext(modelContainer),
                 usesPriceFallback: request.usesPriceFallback,
                 includeImported: request.includeImported
             )
@@ -388,7 +388,6 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 from: allTargets,
                 usesPriceFallback: request.usesPriceFallback,
                 forceUnsupportedRetry: request.forceUnsupportedRetry,
-                intent: request.intent,
                 pricing: gamePricing
             )
             if request.gradedOnly {
@@ -431,8 +430,10 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             return .noTargets
         }
         let recheck = request.intent == .manual ? TCGCSVMirrorBuildMarker.Recheck() : nil
-        let result = await TCGCSVPriceMirror.$explicitBuildRecheck.withValue(recheck) {
-            await performRefresh(targets, request: request, store: store, progress: progress)
+        let result = await TCGCSVPriceMirror.$awaitsRevalidation.withValue(true) {
+            await TCGCSVPriceMirror.$explicitBuildRecheck.withValue(recheck) {
+                await performRefresh(targets, request: request, store: store, progress: progress)
+            }
         }
         runOutcome = switch result {
         case .noTargets: "no-targets"
@@ -657,7 +658,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 if case let .price(price) = lookup { amount = price.unitMarketPriceUSD }
                 else { amount = previous }
                 stage(store.store(lookup, game: target.game, printingID: target.printingID,
-                    variantID: target.variantID, at: .now), key: target.id,
+                    variantID: target.variantID, refreshCheckedAt: .now), key: target.id,
                     priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
             } catch PriceQuoteError.mappingUnavailable {
                 missingMappings += 1
@@ -738,12 +739,21 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 pokemonPrintRun: target.pokemonPrintRun,
                 at: now
             )
-            if needsFreshQuote(lookup),
+            if PriceRefreshController.needsFallback(lookup, identifiedCatalogCard: true)
+                || lookup.usablePrice?.isStale(now: now) == true,
                let marketPrices,
                let bulkQuote = try? await marketPrices.fallback(
                    cardID: card.providerID, game: target.game, variant: variant,
                    printRun: target.pokemonPrintRun
-               ) { lookup = bulkQuote }
+               ), bulkQuote.usablePrice?.retainedAfterRefreshFailure != true {
+                if let preferred = PokemonPriceSelection.preferred(
+                    embed: lookup.usablePrice, tcgCSV: bulkQuote.usablePrice, now: .now
+                ) {
+                    lookup = .price(preferred)
+                } else {
+                    lookup = bulkQuote
+                }
+            }
             guard storageContinuation?() ?? true, !Task.isCancelled else { return }
             if needsFreshQuote(lookup) {
                 fallbackSubjects.append(
@@ -775,10 +785,12 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             let accepted: Bool
             if owners.isEmpty {
                 accepted = store.store(lookup, game: target.game, printingID: target.printingID,
-                    variantID: target.variantID, at: now, treatmentIDs: target.magicTreatmentIDsRaw)
+                    variantID: target.variantID, at: now, treatmentIDs: target.magicTreatmentIDsRaw,
+                    refreshCheckedAt: now)
             } else {
                 accepted = owners.map { store.storeOwnedPrice(lookup, collectionKey: $0.collectionKey,
-                    fallback: (target.game, target.printingID, target.variantID, target.magicTreatmentIDsRaw), at: now) }
+                    fallback: (target.game, target.printingID, target.variantID, target.magicTreatmentIDsRaw),
+                    at: now, refreshCheckedAt: now) }
                     .allSatisfy { $0 }
             }
             stage(
@@ -1138,6 +1150,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         return .completed(
             PriceRefreshWorkResult(
                 checkedAt: .now,
+                checked: targets.count,
                 priced: priced,
                 failed: failed,
                 latestSourceUpdate: latest,
@@ -1475,6 +1488,10 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                         game: target.game, variant: target.variantID.map(PhysicalVariant.resolving),
                         printRun: target.pokemonPrintRun
                     )
+                    if csvQuote?.usablePrice?.retainedAfterRefreshFailure == true {
+                        csvQuote = nil
+                        throw PriceQuoteError.providerUnavailable
+                    }
                 } catch {
                     guard storageContinuation?() ?? true, !Task.isCancelled else { break }
                     csvFailures.insert(target.id)
@@ -1490,7 +1507,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 let previous = store.record(forKey: target.id)?.effectiveUnitMarketPriceUSD
                 if store.store(
                     quote, game: target.game, printingID: target.printingID,
-                    variantID: target.variantID, treatmentIDs: target.magicTreatmentIDsRaw
+                    variantID: target.variantID, treatmentIDs: target.magicTreatmentIDsRaw,
+                    refreshCheckedAt: .now
                 ) {
                     rememberPriceKey(target.id)
                     csvWriteCount += 1
@@ -2692,6 +2710,10 @@ struct PriceRefreshResult: Sendable, Equatable {
     let targetBuildFailed: Bool
     var wasPreempted: Bool = false
     var wasQueuedDuringSuspension: Bool = false
+    var checkedCount: Int = 0
+    var pricedCount: Int = 0
+    var changedPrices: Bool = false
+    var failedCount: Int = 0
 }
 
 enum PriceRefreshProgress: Sendable {
@@ -2770,6 +2792,7 @@ actor PriceRefreshProgressRelay {
 
 struct PriceRefreshWorkResult: Sendable {
     let checkedAt: Date
+    let checked: Int
     let priced: Int
     let failed: Int
     let latestSourceUpdate: Date?
@@ -2817,6 +2840,12 @@ final class PriceRefreshController: ObservableObject {
     static let shared = PriceRefreshController()
     private var gamePricing = PriceQuoteService()
     func configureGamePricing(_ service: PriceQuoteService) { gamePricing = service }
+
+    func hasStaleTargets(container: ModelContainer, usesPriceFallback: Bool) async -> Bool? {
+        let pricing = gamePricing
+        let actor = await PriceRefreshTargetModelActor.makeBackground(modelContainer: container)
+        return await actor.hasStaleTargets(usesPriceFallback: usesPriceFallback, pricing: pricing)
+    }
 
     enum Owner: Equatable, Sendable {
         case foreground
@@ -2910,7 +2939,7 @@ final class PriceRefreshController: ObservableObject {
         UserDefaults.standard.bool(forKey: "usesPriceFallback")
     }
 
-    /// Below this age an automatic refresh is skipped. TCGplayer itself only
+    /// Below this age a collection price check is skipped. TCGplayer itself only
     /// republishes every few hours at best, so asking more often buys nothing and
     /// costs the user's battery and the provider's bandwidth.
     nonisolated static let automaticRefreshInterval: TimeInterval = 8 * 60 * 60
@@ -3117,19 +3146,9 @@ final class PriceRefreshController: ObservableObject {
         now: Date = .now,
         usesPriceFallback: Bool = true,
         forceUnsupportedRetry: Bool = false,
-        intent: PriceRefreshRequest.Intent = .automatic,
         pricing: PriceQuoteService? = nil
     ) -> [PriceTarget] {
-        let primaryPricing = pricing ?? PriceQuoteService()
         return targets.filter { target in
-            // Explicit raw and graded refreshes can bypass the recent-check gate.
-            let manualPrimary = intent == .manual && target.itemKind == .rawCard
-                && primaryPricing.supportsPricing(for: target.game)
-            let manualGraded = intent == .manual && target.itemKind == .gradedCard
-                && target.canResolveGradedVariant
-            // A deliberate graded retry can supersede a recent coverage miss.
-            // It must never bypass the requirement for a known physical finish.
-            if manualGraded { return true }
             if target.itemKind == .gradedCard,
                target.lastFailureReasonRaw == PricingDiagnosticReason.gradedFinishUnresolved.rawValue {
                 return target.canResolveGradedVariant
@@ -3137,6 +3156,7 @@ final class PriceRefreshController: ObservableObject {
             // A recent legacy miss must not delay trying the newly available
             // source. Its shared cache/backoff bounds downloads independently.
             if target.game == .pokemon, target.itemKind == .rawCard, !target.hasPrice,
+               target.lastFailureAt == nil,
                target.lastPriceSource != .tcgCSV,
                PokemonTCGCSVMapping.byCardID[target.catalogPrintingID ?? target.printingID] != nil {
                 return true
@@ -3172,10 +3192,10 @@ final class PriceRefreshController: ObservableObject {
                 } ?? true
             }
             // A never-checked row needs an immediate first attempt. Later
-            // automatic passes respect the ordinary interval even if the
+            // passes respect the ordinary interval even if the
             // catalog has no quote or no artwork for this printing.
             if !target.hasPrice || target.needsArtwork {
-                if forceUnsupportedRetry || manualPrimary { return true }
+                if forceUnsupportedRetry { return true }
                 return target.lastCheckedAt.map {
                     now.timeIntervalSince($0) >= automaticRefreshInterval
                 } ?? true
@@ -3188,9 +3208,9 @@ final class PriceRefreshController: ObservableObject {
                 } == true
             if identityResolvedAfterFailure { return true }
 
-            let priceNeedsRefresh = manualPrimary || (target.lastCheckedAt.map {
+            let priceNeedsRefresh = target.lastCheckedAt.map {
                 now.timeIntervalSince($0) >= automaticRefreshInterval
-            } ?? true)
+            } ?? true
             guard target.importedIdentity != nil else { return priceNeedsRefresh }
             let metadataNeedsRefresh = target.catalogMetadataCheckedAt.map {
                 now.timeIntervalSince($0) >= automaticRefreshInterval
@@ -3605,11 +3625,19 @@ final class PriceRefreshController: ObservableObject {
         container: ModelContainer,
         shouldContinue: StorageGenerationContinuation?
     ) async -> PriceRefreshResult {
+        var totalChecked = 0
+        var totalPriced = 0
+        var anyChangedPrices = false
+        var totalFailed = 0
         func makeResult(didRun: Bool, targetBuildFailed: Bool) -> PriceRefreshResult {
             PriceRefreshResult(
                 didRun: didRun,
                 targetBuildFailed: targetBuildFailed,
-                wasPreempted: preemptedRefreshQueueIDs.contains(queueID)
+                wasPreempted: preemptedRefreshQueueIDs.contains(queueID),
+                checkedCount: totalChecked,
+                pricedCount: totalPriced,
+                changedPrices: anyChangedPrices,
+                failedCount: totalFailed
             )
         }
         var didBeginPortfolioRefresh = false
@@ -3731,6 +3759,10 @@ final class PriceRefreshController: ObservableObject {
             case let .completed(result):
                 requiresPortfolioReplay = true
                 didRun = true
+                totalChecked += result.checked
+                totalPriced += result.priced
+                anyChangedPrices = anyChangedPrices || result.changedPrices
+                totalFailed += result.failed
                 lastCompletedResult = result
                 guard shouldContinue?() ?? true else {
                     status = cancelledFinishSummary(from: result).map(Status.finished) ?? .idle
@@ -4314,6 +4346,7 @@ final class PriceRefreshController: ObservableObject {
 
     func markRecentlyChecked() {
         guard !isRefreshing else { return }
+        if case .finished = status, !Self.isTransientSuccessStatus(status) { return }
         status = .recentlyChecked
     }
 

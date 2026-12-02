@@ -88,12 +88,25 @@ final class CollectionStoreContinuityTests: XCTestCase {
             // A fresh controller starts with only the legacy pricing adapters.
             // A warmed shared controller cannot make this regression pass.
             let controller = PriceRefreshController()
+            let suiteName = "CollectionStoreContinuityTests.\(UUID().uuidString)"
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+            defer { defaults.removePersistentDomain(forName: suiteName) }
+            let history = BackgroundPriceRefresh.HistoryStore(defaults: defaults)
             let success = await BackgroundPriceRefresh.run(kind, allowsForeground: true,
                 storageDependencies: dependencies, prepareRuntimes: {
                     await probe.prepared()
                     return unbound
-                }, refreshController: controller)
+                }, refreshController: controller, history: history)
             XCTAssertTrue(success)
+            let record = try XCTUnwrap(history.latestRecord())
+            XCTAssertEqual(record.kind, kind)
+            XCTAssertEqual(record.outcome, .completed)
+            XCTAssertEqual(record.checkedCount, 3)
+            XCTAssertEqual(record.pricedCount, 3)
+            if kind == .appRefresh {
+                XCTAssertFalse(record.ranPortfolioHistory,
+                    "Short app-refresh wakes must skip portfolio history rebuild")
+            }
             XCTAssertEqual(opens, 1)
             let preparations = await probe.preparations
             XCTAssertEqual(preparations, 1)

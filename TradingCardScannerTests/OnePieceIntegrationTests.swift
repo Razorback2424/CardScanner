@@ -1777,9 +1777,14 @@ final class OnePieceIntegrationTests: XCTestCase {
         let originalSuccess = record.lastSuccessfulCheckAt
         let originalCoverage = try context.fetchCount(FetchDescriptor<PriceCheckDay>())
         await source.retainAfterFailure(capturedAt: originalCapture)
-        let retry = await worker.run(.init(usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: true,
-            sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false, intent: .manual),
-            progress: { _ in }, shouldContinue: nil)
+        let manual = PriceRefreshRequest(usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: false,
+            sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false, intent: .manual)
+        let recent = await worker.run(manual, progress: { _ in }, shouldContinue: nil)
+        guard case .noTargets = recent else { return XCTFail("Recently checked quote must be skipped") }
+
+        record.lastCheckedAt = Date.now.addingTimeInterval(-PriceRefreshController.automaticRefreshInterval - 1)
+        try context.save()
+        let retry = await worker.run(manual, progress: { _ in }, shouldContinue: nil)
         guard case let .completed(failedResult) = retry else { return XCTFail("Expected completed retry") }
         XCTAssertEqual(failedResult.failed, 1)
         XCTAssertEqual(failedResult.priced, 0)

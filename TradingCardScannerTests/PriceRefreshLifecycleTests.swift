@@ -252,7 +252,7 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         }
     }
 
-    func testManualIntentSurvivesAutomaticJoinAndPendingCoalescing() async throws {
+    func testManualRefreshQueuedBehindAutomaticPassSkipsRecentlyCheckedRows() async throws {
         let container = try makeContainer(withCard: true)
         try insertRecentlyPricedRawCard(in: container)
         let controller = PriceRefreshController()
@@ -273,11 +273,12 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         let results = [await automatic.value, await manual.value, await anotherAutomatic.value]
         XCTAssertTrue(results.allSatisfy { $0.didRun && !$0.targetBuildFailed })
         let count = await attempts.value()
-        XCTAssertEqual(count, 3, "The automatic pass checks one row; the coalesced manual pass checks both recent rows")
+        XCTAssertEqual(count, 1, "The trailing manual pass must reuse the automatic pass's checks")
+        XCTAssertEqual(controller.status, .recentlyChecked)
         try assertOldQuoteRemainsStale(in: container)
     }
 
-    func testSuspendedManualIntentSurvivesCoalescingAndResume() async throws {
+    func testSuspendedManualRefreshReportsRecentlyCheckedWhenResumed() async throws {
         let container = try makeContainer(withCard: false)
         try insertRecentlyPricedRawCard(in: container)
         let controller = PriceRefreshController()
@@ -294,10 +295,29 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         _ = await controller.refresh(Self.request, container: container)
         controller.resume(suspension)
         let drained = await controller.waitForQueuedRefreshesToFinish()
-        XCTAssertEqual(drained?.didRun, true)
+        XCTAssertEqual(drained?.didRun, false)
         let count = await attempts.value()
-        XCTAssertEqual(count, 1)
+        XCTAssertEqual(count, 0)
+        XCTAssertEqual(controller.status, .recentlyChecked)
         try assertOldQuoteRemainsStale(in: container)
+    }
+
+    func testSecondManualRefreshSkipsProviderAfterSuccessfulCheck() async throws {
+        let container = try makeContainer(withCard: true)
+        try insertRecentlyPricedRawCard(in: container)
+        let controller = PriceRefreshController()
+        let attempts = PriceRefreshAttemptCounter()
+        controller.setPokemonFetchOverrideForTesting { printing in
+            _ = await attempts.next()
+            return .pokemon(try Self.pricedCard(id: printing.printingID), setCode: "LIF")
+        }
+        let first = await controller.refresh(Self.manualRequest, container: container)
+        XCTAssertTrue(first.didRun)
+        let second = await controller.refresh(Self.manualRequest, container: container)
+        XCTAssertFalse(second.didRun)
+        let providerCalls = await attempts.value()
+        XCTAssertEqual(providerCalls, 1)
+        XCTAssertEqual(controller.status, .recentlyChecked)
     }
 
     private func insertRecentlyPricedRawCard(in container: ModelContainer) throws {
@@ -329,7 +349,7 @@ final class PriceRefreshLifecycleTests: XCTestCase {
     private static let oldSourceDate = Date(timeIntervalSince1970: 946684800)
     private static let manualRequest = PriceRefreshRequest(usesPriceFallback: false,
         includeImported: true, forceUnsupportedRetry: false, sortOldestFirst: true,
-        maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false, intent: .manual)
+        maximumTargetCount: nil, markRecentlyCheckedIfEmpty: true, intent: .manual)
 
     nonisolated private static func pricedCard(id: String) throws -> TCGdexCard {
         let json = """
@@ -507,7 +527,7 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         XCTAssertTrue(eligible(fallback: false, credentials: true))
     }
 
-    func testUnboundGradedFinishMustBeConfirmedBeforeLookupAndManualRetryOverridesRecentMiss() {
+    func testUnboundGradedFinishMustBeConfirmedBeforeLookupAndSettingsRetryOverridesRecentMiss() {
         var target = PriceTarget(
             game: .pokemon, printingID: "graded:review-psa10", catalogPrintingID: "sv10-085",
             setCode: "DRI", variantID: nil, importedIdentity: nil,
@@ -522,19 +542,18 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         target.grade = "10"
 
         XCTAssertFalse(target.canResolveGradedVariant)
-        XCTAssertTrue(PriceRefreshController.staleTargets(from: [target], intent: .manual).isEmpty)
+        XCTAssertTrue(PriceRefreshController.staleTargets(from: [target], forceUnsupportedRetry: true).isEmpty)
 
         target.variantID = PhysicalVariant.normal.id
         XCTAssertTrue(target.canResolveGradedVariant)
-        XCTAssertEqual(PriceRefreshController.staleTargets(from: [target], intent: .manual).count, 1)
         XCTAssertEqual(PriceRefreshController.staleTargets(from: [target]).count, 1,
             "Correcting the physical finish must unblock a previously unresolved slab")
 
         target.lastFailureReasonRaw = PricingDiagnosticReason.gradedGradeNotTracked.rawValue
         XCTAssertTrue(PriceRefreshController.staleTargets(from: [target]).isEmpty,
             "Automatic graded coverage retries remain weekly")
-        XCTAssertEqual(PriceRefreshController.staleTargets(from: [target], intent: .manual).count, 1,
-            "An explicit user retry should be allowed without waiting a week")
+        XCTAssertEqual(PriceRefreshController.staleTargets(from: [target], forceUnsupportedRetry: true).count, 1,
+            "Updating vendor credentials can retry without waiting a week")
     }
 
     func testEmptyAutomaticPassNotifiesObserversWhenQueueEndsWithoutStatusChange() async throws {

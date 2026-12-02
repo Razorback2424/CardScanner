@@ -123,12 +123,12 @@ actor PriceRefreshTargetModelActor: BackgroundModelActor {
         self.modelExecutor = modelExecutor
     }
 
-    func hasStaleTargets(usesPriceFallback: Bool, now: Date = .now) -> Bool? {
+    func hasStaleTargets(usesPriceFallback: Bool, pricing: PriceQuoteService? = nil, now: Date = .now) -> Bool? {
         guard let targets = try? PriceRefreshTargets.make(
             context: modelContext, usesPriceFallback: usesPriceFallback, includeImported: true
         ) else { return nil }
         return !PriceRefreshController.staleTargets(from: targets, now: now,
-                                                  usesPriceFallback: usesPriceFallback).isEmpty
+                                                  usesPriceFallback: usesPriceFallback, pricing: pricing).isEmpty
     }
 
     func pendingCount(

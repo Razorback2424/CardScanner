@@ -2958,7 +2958,7 @@ final class PricingTests: XCTestCase {
         )
     }
 
-    func testManualPrimaryRefreshBypassesOnlyTheRecentCheckGate() {
+    func testCollectionRefreshSkipsRecentlyCheckedRawCardsSealedProductsAndGradedCards() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         let raw = pricedTarget("synthetic-meditite-099", variantID: "normal", lastCheckedAt: now.addingTimeInterval(-60))
         var sealed = raw
@@ -2967,7 +2967,9 @@ final class PricingTests: XCTestCase {
         graded.itemKind = .gradedCard
         let targets = [raw, sealed, graded]
         XCTAssertTrue(PriceRefreshController.staleTargets(from: targets, now: now).isEmpty)
-        XCTAssertEqual(PriceRefreshController.staleTargets(from: targets, now: now, intent: .manual).map(\.itemKind), [.rawCard])
+        XCTAssertEqual(PriceRefreshController.staleTargets(from: targets,
+            now: now.addingTimeInterval(PriceRefreshController.automaticRefreshInterval)).map(\.itemKind),
+            [.rawCard, .sealedProduct, .gradedCard])
         XCTAssertTrue(PriceRefreshController.staleTargets(from: [raw], now: now, forceUnsupportedRetry: true).isEmpty,
             "Retrying unsupported work is not manual primary intent")
     }
@@ -3074,6 +3076,47 @@ final class PricingTests: XCTestCase {
             .hasPrefix("Updated yesterday · "))
         XCTAssertTrue(PriceDisplay.datedFreshnessLabel(asOf: now.addingTimeInterval(-3600), now: now, calendar: calendar)
             .hasPrefix("Updated today · "))
+    }
+
+    func testDatedLabelShowsRecentCheckAlongsideOlderMarketData() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 9, minute: 30))!
+        let yesterdayMarket = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 15))!
+
+        XCTAssertEqual(
+            PriceDisplay.datedFreshnessLabel(
+                asOf: yesterdayMarket,
+                checkedAt: now,
+                refreshFailed: false,
+                now: now,
+                calendar: calendar
+            ),
+            "Checked this morning · Market data from yesterday"
+        )
+        // A failed check must not claim the quote was successfully checked.
+        XCTAssertTrue(
+            PriceDisplay.datedFreshnessLabel(
+                asOf: yesterdayMarket,
+                checkedAt: now,
+                refreshFailed: true,
+                now: now,
+                calendar: calendar
+            ).hasPrefix("Updated yesterday · ")
+        )
+
+        let summary = PriceRefreshController.Summary(
+            checkedAt: now,
+            priced: 10,
+            failed: 0,
+            latestSourceUpdate: yesterdayMarket,
+            checkedUnstampedProvider: false,
+            changedPrices: false,
+            foundNothingNewer: true
+        )
+        let message = portfolioPriceRefreshMessage(summary)
+        XCTAssertTrue(message.contains("Checked "))
+        XCTAssertTrue(message.contains("Market data from "))
     }
 
     func testBrowseQuoteKeptAfterFailedRefreshStillSaysSo() {

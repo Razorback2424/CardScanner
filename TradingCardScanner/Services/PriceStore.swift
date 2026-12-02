@@ -849,7 +849,8 @@ struct PriceStore {
     @discardableResult
     func storeOwnedPrice(_ lookup: PriceLookup, collectionKey: String,
                          fallback: (game: CardGame, printingID: String, variantID: String?, treatmentIDs: [String])? = nil,
-                         at date: Date = .now, marketVariantID: String? = nil) -> Bool {
+                         at date: Date = .now, marketVariantID: String? = nil,
+                         refreshCheckedAt: Date? = nil) -> Bool {
         let card: CollectedCard?
         do {
             card = try context.fetch(FetchDescriptor<CollectedCard>(
@@ -861,12 +862,12 @@ struct PriceStore {
             guard let fallback else { return true }
             return store(lookup, game: fallback.game, printingID: fallback.printingID,
                 variantID: fallback.variantID, marketVariantID: marketVariantID,
-                at: date, treatmentIDs: fallback.treatmentIDs)
+                at: date, treatmentIDs: fallback.treatmentIDs, refreshCheckedAt: refreshCheckedAt)
         }
         let fallback = fallback ?? (card.cardGame, card.priceStorageID, card.variantID, card.priceTreatmentIDs)
         if enqueue(keys: card.priceLookupKeys, { fresh in
             guard fresh.storeOwnedPrice(lookup, collectionKey: collectionKey, fallback: fallback,
-                at: .now, marketVariantID: marketVariantID) else {
+                at: .now, marketVariantID: marketVariantID, refreshCheckedAt: refreshCheckedAt) else {
                 throw CheckpointError.writeFailed
             }
         }) { return true }
@@ -881,11 +882,11 @@ struct PriceStore {
                price.fetchedAt <= invalidatedAt { return true }
             return store(lookup, game: card.cardGame, printingID: selected.printingID,
                          variantID: selected.variantID, marketVariantID: marketVariantID,
-                         at: date, treatmentIDs: selected.magicTreatmentIDsRaw)
+                         at: date, treatmentIDs: selected.magicTreatmentIDsRaw, refreshCheckedAt: refreshCheckedAt)
         }
         return store(lookup, game: card.cardGame, printingID: card.priceStorageID,
                      variantID: card.variantID, marketVariantID: marketVariantID,
-                     at: date, treatmentIDs: card.priceTreatmentIDs)
+                     at: date, treatmentIDs: card.priceTreatmentIDs, refreshCheckedAt: refreshCheckedAt)
     }
 
     init(
@@ -1195,7 +1196,8 @@ struct PriceStore {
         variantID: String?,
         marketVariantID: String? = nil,
         at date: Date = .now,
-        treatmentIDs: [String] = []
+        treatmentIDs: [String] = [],
+        refreshCheckedAt: Date? = nil
     ) -> Bool {
         // `.unavailable(nil)` means the catalog identity was resolved without
         // asking any pricing provider. Treat it as a successful no-op so it
@@ -1222,7 +1224,8 @@ struct PriceStore {
             else { writeDate = date }
             let accepted = fresh.store(
                 lookup, game: game, printingID: printingID, variantID: variantID,
-                marketVariantID: marketVariantID, at: writeDate, treatmentIDs: treatmentIDs
+                marketVariantID: marketVariantID, at: writeDate, treatmentIDs: treatmentIDs,
+                refreshCheckedAt: refreshCheckedAt
             )
             guard !accepted else { return }
             if case let .price(price) = lookup {
@@ -1248,6 +1251,22 @@ struct PriceStore {
             variantID: variantID,
             treatmentIDs: treatmentIDs
         ) else { return false }
+
+        // The mirror can confirm an unchanged publication while returning the
+        // original quote capture. Keep the refresh cooldown without advancing
+        // quote provenance or writing another successful coverage observation.
+        let priorCheck = record.lastCheckedAt.flatMap { $0 <= date ? $0 : nil }
+        defer {
+            if let refreshCheckedAt, case let .price(price) = lookup,
+               price.source == .tcgCSV, price.retainedAfterRefreshFailure != true,
+               !record.isInvalidated, record.lastFailureAt == nil,
+               record.source == price.source, record.fetchedAt == price.fetchedAt,
+               record.sourceVariantID == price.sourceVariantID,
+               record.unitMarketPriceUSD == price.unitMarketPriceUSD {
+                record.lastCheckedAt = max(refreshCheckedAt, priorCheck ?? .distantPast,
+                                           record.lastCheckedAt ?? .distantPast)
+            }
+        }
 
         let coverageDate: Date
         let isClockRollbackRepair: Bool

@@ -434,6 +434,7 @@ struct StoreRevisionMonitor: View {
     private struct Observation: Equatable {
         let fullReadInputs: FullReadInputs
         let saveGeneration: UInt
+        let sceneIsActive: Bool
     }
 
     var body: some View {
@@ -445,7 +446,8 @@ struct StoreRevisionMonitor: View {
             bulkGeneration: bulkGeneration, storageToken: storageToken,
             refreshGeneration: completionSignal.generation, foregroundGeneration: foregroundGeneration
         )
-        let observation = Observation(fullReadInputs: fullReadInputs, saveGeneration: saveGeneration)
+        let observation = Observation(fullReadInputs: fullReadInputs, saveGeneration: saveGeneration,
+                                      sceneIsActive: scenePhase == .active)
 
         return Color.clear
             .onChange(of: scenePhase) { _, phase in
@@ -504,7 +506,7 @@ struct StoreRevisionMonitor: View {
                     pendingForcedFallbackRetry.cancel()
                 }
                 revisionStore.publish(fingerprint)
-                let reconsiderAge = pendingForegroundEligibility && !isRefreshInFlight
+                let reconsiderAge = observation.sceneIsActive && pendingForegroundEligibility && !isRefreshInFlight
                 let expectedApplyGeneration = applyGeneration &+ 1
                 await apply(
                     fingerprint,
@@ -815,7 +817,7 @@ struct StoreRevisionMonitor: View {
         forceUnsupportedRetry: Bool = false,
         reconsiderAge: Bool = false
     ) async {
-        guard fingerprint.cardCount > 0,
+        guard scenePhase == .active, fingerprint.cardCount > 0,
               storageGeneration.isCurrent(storageToken),
               !Task.isCancelled else { return }
         let shouldForceUnsupportedRetry = forceUnsupportedRetry
@@ -837,8 +839,9 @@ struct StoreRevisionMonitor: View {
             return
         }
         if reconsiderAge && !shouldForceUnsupportedRetry {
-            let actor = await PriceRefreshTargetModelActor.makeBackground(modelContainer: modelContext.container)
-            guard let hasStaleTargets = await actor.hasStaleTargets(usesPriceFallback: usesPriceFallback),
+            guard let hasStaleTargets = await refresh.hasStaleTargets(
+                container: modelContext.container, usesPriceFallback: usesPriceFallback
+            ), scenePhase == .active,
                   storageGeneration.isCurrent(storageToken), !Task.isCancelled else { return }
             if !hasStaleTargets {
                 pendingForegroundEligibility = false
@@ -857,10 +860,11 @@ struct StoreRevisionMonitor: View {
         }
         guard let result = await MagicTreatmentMigrationCoordinator.shared.withPriceRefresh(
             in: modelContext,
+            runsNetworkMigration: false,
             storageToken: storageToken,
             shouldContinue: storageGeneration.continuation(for: storageToken),
             operation: { permit in
-                guard self.storageGeneration.isCurrent(storageToken), !Task.isCancelled else {
+                guard self.scenePhase == .active, self.storageGeneration.isCurrent(storageToken), !Task.isCancelled else {
                     return PriceRefreshResult(didRun: false, targetBuildFailed: false)
                 }
                 if reconsiderAge { self.pendingForegroundEligibility = false }

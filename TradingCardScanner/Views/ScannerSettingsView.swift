@@ -1081,6 +1081,20 @@ struct PriceFallbackSettingsSection: View {
                 value: BackgroundPriceRefresh.availability.label
             )
 
+            if let latest = BackgroundPriceRefresh.HistoryStore.shared.latestRecord() {
+                VStack(alignment: .leading, spacing: 3) {
+                    LabeledContent(
+                        "Last Background Check",
+                        value: (latest.finishedAt ?? latest.startedAt).formatted(date: .abbreviated, time: .shortened)
+                    )
+                    Text("\(latest.kind.label) · \(latest.summaryText)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                LabeledContent("Last Background Check", value: "None recorded yet")
+            }
+
             if let detail = BackgroundPriceRefresh.availability.detail {
                 Text(detail)
                     .font(.footnote)
@@ -1089,7 +1103,7 @@ struct PriceFallbackSettingsSection: View {
         } header: {
             Text("Automatic Price Refresh")
         } footer: {
-            Text("Price updates run overnight when iOS permits background work.")
+            Text("Prices are checked automatically when you open the app and they’re due. iOS may also run checks while locked and charging.")
         }
     }
 

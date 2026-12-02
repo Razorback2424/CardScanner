@@ -231,11 +231,106 @@ final class BackgroundPriceRefreshSurfaceTests: XCTestCase {
         )
     }
 
-    func testForegroundGuardDoesNotStartHeadlessWork() async {
-        let processingSucceeded = await BackgroundPriceRefresh.run(.processing)
-        let appRefreshSucceeded = await BackgroundPriceRefresh.run(.appRefresh)
+    func testForegroundGuardDoesNotStartHeadlessWork() async throws {
+        let suiteName = "BackgroundPriceRefreshSurfaceTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let history = BackgroundPriceRefresh.HistoryStore(defaults: defaults)
+
+        let processingSucceeded = await BackgroundPriceRefresh.run(.processing, history: history)
+        let appRefreshSucceeded = await BackgroundPriceRefresh.run(.appRefresh, history: history)
         XCTAssertTrue(processingSucceeded)
         XCTAssertTrue(appRefreshSucceeded)
+        XCTAssertEqual(history.records().map(\.outcome), [.skippedForeground, .skippedForeground])
+    }
+
+    func testProcessingWindowBecomesEligibleWhenPricesAreDue() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+        // Never completed or overdue -> eligible after the short floor, not 2:30 a.m.
+        let neverRan = BackgroundPriceRefresh.nextProcessingWindow(
+            now: now,
+            lastCompletedAt: nil,
+            hasOverduePrices: false
+        )
+        XCTAssertEqual(neverRan, now.addingTimeInterval(BackgroundPriceRefresh.overdueProcessingDelay))
+
+        let overdue = BackgroundPriceRefresh.nextProcessingWindow(
+            now: now,
+            lastCompletedAt: now.addingTimeInterval(-3600),
+            hasOverduePrices: true
+        )
+        XCTAssertEqual(overdue, now.addingTimeInterval(BackgroundPriceRefresh.overdueProcessingDelay))
+
+        // Recently completed and not overdue -> wait for automaticRefreshInterval.
+        let recentCompletion = now.addingTimeInterval(-3600)
+        let nextDue = BackgroundPriceRefresh.nextProcessingWindow(
+            now: now,
+            lastCompletedAt: recentCompletion,
+            hasOverduePrices: false
+        )
+        XCTAssertEqual(
+            nextDue,
+            recentCompletion.addingTimeInterval(PriceRefreshController.automaticRefreshInterval)
+        )
+
+        // Completed more than automaticRefreshInterval ago -> eligible after short floor.
+        let staleCompletion = now.addingTimeInterval(-(PriceRefreshController.automaticRefreshInterval + 600))
+        let dueNow = BackgroundPriceRefresh.nextProcessingWindow(
+            now: now,
+            lastCompletedAt: staleCompletion,
+            hasOverduePrices: false
+        )
+        XCTAssertEqual(dueNow, now.addingTimeInterval(BackgroundPriceRefresh.overdueProcessingDelay))
+    }
+
+    func testHistoryStoreRecordsOutcomesAndPreservesExpiration() throws {
+        let suiteName = "BackgroundPriceRefreshHistory.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let history = BackgroundPriceRefresh.HistoryStore(defaults: defaults)
+
+        let expiredID = UUID()
+        let startedAt = Date(timeIntervalSince1970: 1_800_000_000)
+        history.recordStart(id: expiredID, kind: .appRefresh, startedAt: startedAt)
+        history.markExpiredIfUnfinished(id: expiredID, expiredAt: startedAt.addingTimeInterval(28))
+        // A late completion callback must not overwrite a recorded expiration.
+        history.recordFinish(
+            id: expiredID,
+            kind: .appRefresh,
+            startedAt: startedAt,
+            finishedAt: startedAt.addingTimeInterval(30),
+            outcome: .completed,
+            checkedCount: 3,
+            pricedCount: 3,
+            changedPrices: true
+        )
+
+        let expired = try XCTUnwrap(history.latestRecord())
+        XCTAssertEqual(expired.id, expiredID)
+        XCTAssertEqual(expired.outcome, .expired)
+        XCTAssertEqual(expired.summaryText, "Expired")
+        XCTAssertNil(history.latestCompletedProcessingDate())
+
+        let completedID = UUID()
+        let completedAt = startedAt.addingTimeInterval(3600)
+        history.recordFinish(
+            id: completedID,
+            kind: .processing,
+            startedAt: completedAt.addingTimeInterval(-12),
+            finishedAt: completedAt,
+            outcome: .completed,
+            checkedCount: 14,
+            pricedCount: 14,
+            changedPrices: false,
+            failedCount: 0,
+            ranPortfolioHistory: true
+        )
+        let latest = try XCTUnwrap(history.latestRecord())
+        XCTAssertEqual(latest.outcome, .completed)
+        XCTAssertEqual(latest.summaryText, "Checked 14 · No newer prices")
+        XCTAssertTrue(latest.ranPortfolioHistory)
+        XCTAssertEqual(history.latestCompletedProcessingDate(), completedAt)
     }
 }
 

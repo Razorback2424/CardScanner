@@ -1393,4 +1393,135 @@ final class PortfolioHistoryEngineTests: XCTestCase {
 
         XCTAssertEqual(baseline, shuffled)
     }
+
+    @MainActor
+    func testChartFillStaysBelowLineWhenSeriesCrossesPeriodStart() async throws {
+        let previousRange = UserDefaults.standard.object(forKey: "portfolioHistoryRange")
+        defer { UserDefaults.standard.set(previousRange, forKey: "portfolioHistoryRange") }
+
+        let winningSeries = [
+            close(1, value: 1000),
+            close(2, value: 960, market: -40),
+            close(3, value: 940, market: -20),
+            close(4, value: 900, market: -40),
+            close(5, value: 960, market: 60),
+            close(6, value: 930, market: -30),
+            close(7, value: 1050, market: 120)
+        ]
+        try await assertFillOnlyBelowLine(
+            closes: winningSeries,
+            currentValue: 1050,
+            expectPositive: true
+        )
+
+        let losingSeries = [
+            close(1, value: 1000),
+            close(2, value: 1040, market: 40),
+            close(3, value: 1060, market: 20),
+            close(4, value: 1100, market: 40),
+            close(5, value: 1040, market: -60),
+            close(6, value: 1070, market: 30),
+            close(7, value: 950, market: -120)
+        ]
+        try await assertFillOnlyBelowLine(
+            closes: losingSeries,
+            currentValue: 950,
+            expectPositive: false
+        )
+    }
+
+    @MainActor
+    private func assertFillOnlyBelowLine(
+        closes: [PortfolioPublishedClose],
+        currentValue: Int64,
+        expectPositive: Bool
+    ) async throws {
+        let result = PortfolioHistoryEngine.calculate(
+            input: PortfolioHistoryInput(
+                closes: closes,
+                summary: PortfolioSummary(currentValue: money(currentValue)),
+                epoch: date(1),
+                timeZoneIdentifier: "UTC",
+                now: date(8, hour: 12)
+            ),
+            range: .oneWeek
+        )
+        let market = try XCTUnwrap(result.accounting?.market)
+        if expectPositive {
+            XCTAssertGreaterThan(market, .zero)
+        } else {
+            XCTAssertLessThan(market, .zero)
+        }
+
+        let container = try ModelContainer(
+            for: PortfolioDailyClose.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let store = PortfolioHistoryStore(calculate: { _, _ in result })
+        store.range = .oneWeek
+        store.recompute(
+            context: container.mainContext,
+            summary: PortfolioSummary(currentValue: money(currentValue)),
+            factors: .init(),
+            contributions: .init(),
+            now: date(7, hour: 12)
+        )
+        await store.waitForPendingComputation()
+
+        let view = PortfolioHistoryView(
+            history: store,
+            selection: .constant(PortfolioHistoryScrubSelection())
+        )
+        .frame(width: 390)
+        .background(Color.black)
+        .environment(\.colorScheme, .dark)
+
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let cgImage = try XCTUnwrap(renderer.cgImage)
+        let width = cgImage.width
+        let height = cgImage.height
+        var rgba = [UInt8](repeating: 0, count: width * height * 4)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let context = try XCTUnwrap(CGContext(
+            data: &rgba,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: colorSpace,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+
+        // Sample across the chart (both below and above the period-start
+        // baseline) to verify the fill stays strictly below the line everywhere.
+        let sampleXs = [width / 4, width / 2, (width * 3) / 4, (width * 9) / 10]
+        var peakBelowChroma = 0
+        for sampleX in sampleXs {
+            func chroma(atY y: Int) -> Int {
+                let offset = (y * width + sampleX) * 4
+                let r = Int(rgba[offset])
+                let g = Int(rgba[offset + 1])
+                let b = Int(rgba[offset + 2])
+                return expectPositive ? (g - max(r, b)) : (r - max(g, b))
+            }
+
+            let lineY = try XCTUnwrap((0..<height).max { chroma(atY: $0) < chroma(atY: $1) })
+            XCTAssertGreaterThan(chroma(atY: lineY), 60, "Expected to locate the chart stroke at x=\(sampleX)")
+
+            let maxAbove = (0..<max(0, lineY - 6)).map(chroma(atY:)).max() ?? 0
+            let maxBelow = (min(height, lineY + 6)..<height).map(chroma(atY:)).max() ?? 0
+            XCTAssertLessThanOrEqual(
+                maxAbove, 2,
+                "Chart fill must not appear above the line at x=\(sampleX) (lineY=\(lineY), maxAbove=\(maxAbove))"
+            )
+            XCTAssertGreaterThanOrEqual(
+                maxBelow, 1,
+                "Chart fill must appear below the line at x=\(sampleX) (lineY=\(lineY), maxBelow=\(maxBelow))"
+            )
+            peakBelowChroma = max(peakBelowChroma, maxBelow)
+        }
+        XCTAssertGreaterThan(peakBelowChroma, 10, "Expected visible area fill below the line")
+    }
 }

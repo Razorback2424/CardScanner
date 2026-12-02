@@ -453,9 +453,42 @@ struct PriceDisplay: Equatable, Sendable {
         return String(localized: "\(label) · \(asOf.formatted(date: .abbreviated, time: .omitted))")
     }
 
+    static func datedFreshnessLabel(asOf: Date, checkedAt: Date?, refreshFailed: Bool = false,
+                                    now: Date = .now, calendar: Calendar = .current) -> String {
+        if !refreshFailed, let checkedAt, checkedAt > asOf,
+           calendar.isDate(checkedAt, inSameDayAs: now),
+           !calendar.isDate(asOf, inSameDayAs: now) {
+            let hour = calendar.component(.hour, from: checkedAt)
+            let checkedPhrase: String
+            if hour < 12 {
+                checkedPhrase = String(localized: "Checked this morning")
+            } else if hour < 17 {
+                checkedPhrase = String(localized: "Checked this afternoon")
+            } else {
+                checkedPhrase = String(localized: "Checked this evening")
+            }
+            let marketDay = relativeMarketDay(asOf: asOf, now: now, calendar: calendar)
+            return String(localized: "\(checkedPhrase) · Market data from \(marketDay)")
+        }
+        return datedFreshnessLabel(asOf: asOf, now: now, calendar: calendar)
+    }
+
+    static func relativeMarketDay(asOf: Date, now: Date = .now, calendar: Calendar = .current) -> String {
+        let startOfToday = calendar.startOfDay(for: now)
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: startOfToday),
+           calendar.isDate(asOf, inSameDayAs: yesterday) {
+            return String(localized: "yesterday")
+        }
+        return asOf.formatted(date: .abbreviated, time: .omitted)
+    }
+
     var datedFreshnessLabel: String? {
         guard amount != nil, let effectiveAsOf else { return nil }
-        return Self.datedFreshnessLabel(asOf: effectiveAsOf)
+        return Self.datedFreshnessLabel(
+            asOf: effectiveAsOf,
+            checkedAt: lastCheckedAt,
+            refreshFailed: refreshFailed
+        )
     }
 
     /// The moment the *market data* is current through, as far as this app can
