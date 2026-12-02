@@ -42,23 +42,97 @@ struct YuGiOhCatalog: Sendable {
         struct Membership: Hashable, Decodable, Sendable {
             let e: YuGiOhEdition; let t: String; let q: Double?; let h: String?; let s: String?; let st: String?
         }
-        let id: UUID; let code: String; let set: SetInfo; let card: Card
-        let isReference: Bool
-        let rarity: String; let artLabel: String?
-        let productID: Int?; let productName: String; let marketGroupID: Int?
-        let physicalRarity: String?
-        let officialName: String?
-        let officialProductName: String?
-        let editions: [YuGiOhEdition]; let coverageVerified: Bool; let editionEvidence: String?
-        let pricedEditions: [YuGiOhEdition]
-        let membership: [Membership]
-        let identityReason: String?
-        let canonicalLinkStatus: String?
-        let familyEvidence: FamilyEvidence?
+        // Indexes and temporary Browse groupings share a single immutable
+        // payload instead of copying every field into each dictionary/array.
+        // Keep value-based equality (including every persisted field) so
+        // parity and same-generation transition checks retain their meaning.
+        private struct Value: Hashable, Sendable {
+            let id: UUID
+            let code: String
+            let set: SetInfo
+            let card: Card
+            let isReference: Bool
+            let rarity: String
+            let artLabel: String?
+            let productID: Int?
+            let productName: String
+            let marketGroupID: Int?
+            let physicalRarity: String?
+            let officialName: String?
+            let officialProductName: String?
+            let editions: [YuGiOhEdition]
+            let coverageVerified: Bool
+            let editionEvidence: String?
+            let pricedEditions: [YuGiOhEdition]
+            let membership: [Membership]
+            let identityReason: String?
+            let canonicalLinkStatus: String?
+            let familyEvidence: FamilyEvidence?
+            let thumbnailURL: URL?
+            let imageURL: URL?
+        }
+
+        private final class Storage: Sendable {
+            let value: Value
+            init(_ value: Value) { self.value = value }
+        }
+
+        private let storage: Storage
+
+        init(
+            id: UUID, code: String, set: SetInfo, card: Card, isReference: Bool, rarity: String,
+            artLabel: String?, productID: Int?, productName: String, marketGroupID: Int?,
+            physicalRarity: String?, officialName: String?, officialProductName: String?,
+            editions: [YuGiOhEdition], coverageVerified: Bool, editionEvidence: String?,
+            pricedEditions: [YuGiOhEdition], membership: [Membership], identityReason: String?,
+            canonicalLinkStatus: String?, familyEvidence: FamilyEvidence?, thumbnailURL: URL?, imageURL: URL?
+        ) {
+            storage = Storage(Value(
+                id: id, code: code, set: set, card: card, isReference: isReference, rarity: rarity,
+                artLabel: artLabel, productID: productID, productName: productName,
+                marketGroupID: marketGroupID, physicalRarity: physicalRarity, officialName: officialName,
+                officialProductName: officialProductName, editions: editions,
+                coverageVerified: coverageVerified, editionEvidence: editionEvidence,
+                pricedEditions: pricedEditions, membership: membership, identityReason: identityReason,
+                canonicalLinkStatus: canonicalLinkStatus, familyEvidence: familyEvidence,
+                thumbnailURL: thumbnailURL, imageURL: imageURL
+            ))
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.storage === rhs.storage || lhs.storage.value == rhs.storage.value
+        }
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(storage.value)
+        }
+
+        var id: UUID { storage.value.id }
+        var code: String { storage.value.code }
+        var set: SetInfo { storage.value.set }
+        var card: Card { storage.value.card }
+        var isReference: Bool { storage.value.isReference }
+        var rarity: String { storage.value.rarity }
+        var artLabel: String? { storage.value.artLabel }
+        var productID: Int? { storage.value.productID }
+        var productName: String { storage.value.productName }
+        var marketGroupID: Int? { storage.value.marketGroupID }
+        var physicalRarity: String? { storage.value.physicalRarity }
+        var officialName: String? { storage.value.officialName }
+        var officialProductName: String? { storage.value.officialProductName }
+        var editions: [YuGiOhEdition] { storage.value.editions }
+        var coverageVerified: Bool { storage.value.coverageVerified }
+        var editionEvidence: String? { storage.value.editionEvidence }
+        var pricedEditions: [YuGiOhEdition] { storage.value.pricedEditions }
+        var membership: [Membership] { storage.value.membership }
+        var identityReason: String? { storage.value.identityReason }
+        var canonicalLinkStatus: String? { storage.value.canonicalLinkStatus }
+        var familyEvidence: FamilyEvidence? { storage.value.familyEvidence }
+        var thumbnailURL: URL? { storage.value.thumbnailURL }
+        var imageURL: URL? { storage.value.imageURL }
         var explicitSelectionSupported: Bool {
             identityReason == nil && !editions.isEmpty && (coverageVerified || !membership.isEmpty)
         }
-        let thumbnailURL: URL?; let imageURL: URL?
         var idString: String { id.uuidString.lowercased() }
         var cardName: String { officialName ?? card.name }
         var browseName: String { officialProductName ?? productName }
