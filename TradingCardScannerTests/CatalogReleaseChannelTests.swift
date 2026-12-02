@@ -532,7 +532,9 @@ final class CatalogReleaseChannelTests: XCTestCase {
         let authorizedSource = CollectionAuthorizedActivationSource(source: source, container: container)
         enum WriteInjectedError: Error { case simulatedSaveFailure }
         var shouldFailSave = true
+        var saveAttempts = 0
         authorizedSource.setBeforeSaveForTesting { _ in
+            saveAttempts += 1
             if shouldFailSave { throw WriteInjectedError.simulatedSaveFailure }
         }
 
@@ -592,9 +594,26 @@ final class CatalogReleaseChannelTests: XCTestCase {
         )
         try ctx.save()
 
+        let priceKey = PriceRecord.key(game: .yuGiOh, printingID: "legacy-removed", variantID: "unlimited")
+        // Read persisted state in a fresh context, not the writer's cached model.
+        func persistedPrice() throws -> (invalidated: Bool, amount: Double?) {
+            let reader = ModelContext(container)
+            let record = try XCTUnwrap(try reader.fetch(FetchDescriptor<PriceRecord>()).first { $0.key == priceKey })
+            return (record.isInvalidated, record.unitMarketPriceUSD)
+        }
+        let originalPrice = try persistedPrice()
+        XCTAssertFalse(originalPrice.invalidated)
+        XCTAssertEqual(originalPrice.amount, 5)
+        XCTAssertEqual(saveAttempts, 0)
+
         // First attempt: CollectionAuthorizedActivationSource save fails -> pendingActivation, NO ETag!
         let failedInstall = await channel.refresh()
         XCTAssertEqual(failedInstall, .pendingActivation(revision: 1))
+        XCTAssertGreaterThan(saveAttempts, 0, "The injected save failure must actually execute")
+        let failedPrice = try persistedPrice()
+        XCTAssertFalse(failedPrice.invalidated, "Failed acceptance must not persist a withdrawal")
+        XCTAssertEqual(failedPrice.amount, originalPrice.amount)
+        let failedSaveAttempts = saveAttempts
         let pendingAck = await channel.persistedActivationAck()
         XCTAssertNil(pendingAck)
         XCTAssertFalse(FileManager.default.fileExists(atPath: channelRoot.appendingPathComponent("pointer-etag.json").path))
@@ -603,6 +622,10 @@ final class CatalogReleaseChannelTests: XCTestCase {
         shouldFailSave = false
         let retriedInstall = await channel.refresh()
         XCTAssertEqual(retriedInstall, .activated(revision: 1, previousRevision: nil))
+        XCTAssertGreaterThan(saveAttempts, failedSaveAttempts, "Retry must commit the previously failed withdrawal")
+        let retriedPrice = try persistedPrice()
+        XCTAssertTrue(retriedPrice.invalidated)
+        XCTAssertNil(retriedPrice.amount)
         let committedAck = await channel.persistedActivationAck()
         XCTAssertEqual(committedAck?.revision, 1)
         let afterAck304 = await channel.refresh(force: true)

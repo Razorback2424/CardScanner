@@ -146,7 +146,7 @@ extension CardShareIdentity {
         guard card.cardGame == .onePiece,
               let id = card.underlyingPrintingID.flatMap(UUID.init(uuidString:)),
               let container = card.modelContext?.container,
-              let adapter = CollectionStore.activeCatalogAdapter(for: card.cardGame, in: container) as? OnePieceCatalogAdapter else {
+              let adapter = OnePieceCatalogAdapter.resolving(CollectionStore.activeCatalogAdapter(for: card.cardGame, in: container)) else {
             return nil
         }
         return adapter.printingLabels(for: id)

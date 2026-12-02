@@ -4243,6 +4243,7 @@ struct CatalogCachedImage: View {
     var showsPlaceholder = true
     var contentMode: ContentMode = .fit
     var onPhaseChange: ((CatalogImageLoadPhase) -> Void)? = nil
+    var finishOverlay: CardFinishOverlay? = nil
     private var recursionTier: Int = 0
     @StateObject private var loader = CatalogImageLoader()
     @Environment(\.displayScale) private var displayScale
@@ -4264,6 +4265,7 @@ struct CatalogCachedImage: View {
         showsPlaceholder: Bool = true,
         contentMode: ContentMode = .fit,
         onPhaseChange: ((CatalogImageLoadPhase) -> Void)? = nil,
+        finishOverlay: CardFinishOverlay? = nil,
         imageLoader: CatalogImageLoader? = nil
     ) {
         self.candidates = candidates
@@ -4274,6 +4276,7 @@ struct CatalogCachedImage: View {
         self.showsPlaceholder = showsPlaceholder
         self.contentMode = contentMode
         self.onPhaseChange = onPhaseChange
+        self.finishOverlay = finishOverlay
         self._loader = StateObject(wrappedValue: imageLoader ?? CatalogImageLoader())
     }
 
@@ -4289,7 +4292,8 @@ struct CatalogCachedImage: View {
         placeholderText: String? = nil,
         localAssetName: String? = nil,
         localFallbackAssetNames: [String] = [],
-        onPhaseChange: ((CatalogImageLoadPhase) -> Void)? = nil
+        onPhaseChange: ((CatalogImageLoadPhase) -> Void)? = nil,
+        finishOverlay: CardFinishOverlay? = nil
     ) {
         self.init(
             candidates: Self.legacyCandidates(
@@ -4302,7 +4306,8 @@ struct CatalogCachedImage: View {
             reloadToken: reloadToken,
             placeholderSymbol: placeholderSymbol,
             placeholderText: placeholderText,
-            onPhaseChange: onPhaseChange
+            onPhaseChange: onPhaseChange,
+            finishOverlay: finishOverlay
         )
     }
 
@@ -4315,6 +4320,7 @@ struct CatalogCachedImage: View {
         showsPlaceholder: Bool,
         contentMode: ContentMode,
         onPhaseChange: ((CatalogImageLoadPhase) -> Void)?,
+        finishOverlay: CardFinishOverlay?,
         recursionTier: Int
     ) {
         self.init(
@@ -4325,7 +4331,8 @@ struct CatalogCachedImage: View {
             placeholderText: placeholderText,
             showsPlaceholder: showsPlaceholder,
             contentMode: contentMode,
-            onPhaseChange: onPhaseChange
+            onPhaseChange: onPhaseChange,
+            finishOverlay: finishOverlay
         )
         self.recursionTier = recursionTier
     }
@@ -4336,6 +4343,7 @@ struct CatalogCachedImage: View {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
+                    .overlay { finishOverlay }
             } else if loader.matchesSource(remoteURL, reloadToken: reloadToken), loader.failed, hasRemainingCandidate {
                 CatalogCachedImage(
                     candidates: Array(resolvedCandidates.dropFirst()),
@@ -4346,12 +4354,14 @@ struct CatalogCachedImage: View {
                     showsPlaceholder: showsPlaceholder,
                     contentMode: contentMode,
                     onPhaseChange: onPhaseChange,
+                    finishOverlay: finishOverlay,
                     recursionTier: recursionTier + 1
                 )
             } else if let localAssetImage {
                 Image(uiImage: localAssetImage)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
+                    .overlay { finishOverlay }
             } else if let bundledLoadingImage {
                 Image(uiImage: bundledLoadingImage)
                     .resizable()

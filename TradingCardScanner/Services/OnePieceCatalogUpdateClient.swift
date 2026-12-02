@@ -3,13 +3,13 @@ import OnePieceCatalogCore
 
 protocol OnePieceCatalogUpdateFetching: Sendable {
     func fetch() async throws -> SignedCatalogFetchResult<OnePieceCatalogReleaseEnvelope>
-    func useVerifiedEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope?) async
+    func useVerifiedEnvelope(_ envelope: OnePieceCatalogEnvelopeIdentity?) async
     func rememberVerifiedEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope) async
     func resetConditionalState() async
 }
 
 extension OnePieceCatalogUpdateFetching {
-    func useVerifiedEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope?) async {}
+    func useVerifiedEnvelope(_ envelope: OnePieceCatalogEnvelopeIdentity?) async {}
     func rememberVerifiedEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope) async {}
 }
 
@@ -44,7 +44,7 @@ actor OnePieceCatalogUpdateClient: OnePieceCatalogUpdateFetching {
     }
     func fetch() async throws -> SignedCatalogFetchResult<OnePieceCatalogReleaseEnvelope> { try await transport.fetch() }
 
-    func useVerifiedEnvelope(_ envelope: OnePieceCatalogReleaseEnvelope?) async {
+    func useVerifiedEnvelope(_ envelope: OnePieceCatalogEnvelopeIdentity?) async {
         let validator = verifiedValidator.flatMap { cached in
             cached.endpoint == endpoint && cached.keyID == envelope?.keyID && cached.signature == envelope?.signature
                 ? cached : nil

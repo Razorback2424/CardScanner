@@ -183,7 +183,7 @@ struct CardMarketHistoryRequest: Hashable, Sendable {
         // discovery/sealed content. Both registrations have the same authority.
         let lorcanaCatalog = (catalog as? LorcanaCatalogAdapter)
             ?? (catalog as? LorcanaDiscoveryCatalog).map { LorcanaCatalogAdapter(registry: $0.registry) }
-        if let catalog = catalog as? OnePieceCatalogAdapter,
+        if let catalog = OnePieceCatalogAdapter.resolving(catalog),
            let printing = catalog.registry.printingByID[id], printing.status == .verified {
             let mappings = printing.marketMappings.filter {
                 $0.status == .exact && $0.provider == "tcgplayer" && $0.market == "us"

@@ -25,7 +25,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
     private let strictRevisionContent: Bool
     private let rejectLowerRevision: Bool
     private let validateRecovery: Bool
-    private let fallback: StoredRelease?
+    private var fallback: StoredRelease?
     private let revision: @Sendable (Release) -> Int
     private let encode: @Sendable (Envelope) throws -> Data
     private let sameRevisionContent: @Sendable (StoredRelease, StoredRelease) -> Bool
@@ -106,8 +106,13 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         }
     }
 
+    /// - Parameter encodedEnvelope: exact signed bytes for `next`, produced only
+    ///   after revision and transition checks pass. Domains whose retained
+    ///   `Envelope` is compact verified identity metadata supply the full
+    ///   signed wire bytes here instead of keeping the envelope in memory.
     func activate(
         _ next: StoredRelease,
+        encodedEnvelope: (@Sendable () throws -> Data)? = nil,
         canRetainCurrent: @Sendable (Release) -> Bool = { _ in true }
     ) throws -> SignedCatalogActivationResult {
         let comparison = revisionPolicy == .currentSlot ? current : activeRelease
@@ -124,7 +129,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         // Runs inside this actor's non-suspending transaction. A concurrent
         // activation cannot validate corrections against a stale predecessor.
         try validateTransition(activeRelease, next)
-        let nextBytes = try encode(next.envelope)
+        let nextBytes = try encodedEnvelope?() ?? encode(next.envelope)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         if let current, let currentBytes, canRetainCurrent(current.release) {
             // Copy known verified bytes; disk corruption or external cache
@@ -135,6 +140,20 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         try writeConfirmingCommit(nextBytes, to: url(.current))
         current = next; currentBytes = nextBytes
         return .activated(revision: nextRevision, previousRevision: previousRevision)
+    }
+
+    /// Releases in-memory decoded releases that cannot become active again in
+    /// this process: a loaded or activated current slot supersedes the bundled
+    /// fallback and the previous slot. Load-time recovery, rollback and
+    /// collision checks already ran against them, and both stay on disk, so the
+    /// next launch verifies and recovers from them exactly as before. Returns
+    /// whether a current release superseded them.
+    @discardableResult
+    func releaseSupersededReleases() -> Bool {
+        guard didLoad, current != nil else { return false }
+        fallback = nil
+        previous = nil
+        return true
     }
 
     func diskUsageBytes() -> Int {

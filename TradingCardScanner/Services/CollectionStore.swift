@@ -1359,8 +1359,8 @@ actor ScannerCollectionWriter: BackgroundModelActor {
             automaticIdentifier: candidate.identityResolution == .printedIdentifier ? candidate.acquisitionIdentifier : nil,
             in: context)
         if candidate.identifier.game == .onePiece {
-            guard let adapter = CollectionStoreSessionRegistry.shared
-                .mutationAuthority(for: .onePiece, container: context.container).adapter as? OnePieceCatalogAdapter else {
+            guard let adapter = OnePieceCatalogAdapter.resolving(CollectionStoreSessionRegistry.shared
+                .mutationAuthority(for: .onePiece, container: context.container).adapter) else {
                 throw CatalogLookupError.staleCatalog
             }
             try adapter.validateAcquisition(candidate)

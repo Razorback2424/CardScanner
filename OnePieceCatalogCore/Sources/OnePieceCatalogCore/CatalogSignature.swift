@@ -63,12 +63,26 @@ public enum OnePieceCatalogSignature {
         }
         guard payload.count <= maximumPayloadBytes else { throw OnePieceCatalogSignatureError.oversizedPayload }
         guard key.isValidSignature(signature, for: payload) else { throw OnePieceCatalogSignatureError.invalidSignature }
-        let release = try JSONDecoder().decode(OnePieceCatalogRelease.self, from: payload)
+        // Observations repeat source URLs; one decode-scoped table shares them.
+        let decoder = JSONDecoder()
+        decoder.userInfo[OnePieceSourceURLTable.userInfoKey] = OnePieceSourceURLTable()
+        let release = try decoder.decode(OnePieceCatalogRelease.self, from: payload)
         try OnePieceCatalogCandidateValidator.validate(release)
         if let minimumRevision, release.revision <= minimumRevision { throw OnePieceCatalogSignatureError.nonMonotonicRevision }
         guard let generatedAt = ISO8601DateFormatter().date(from: release.generatedAt),
               generatedAt <= now.addingTimeInterval(300) else { throw OnePieceCatalogSignatureError.futureRelease }
         return .init(release: release, payload: payload, verifiedAt: now)
+    }
+
+    /// SHA-256 of the canonical decoded payload bytes, or nil when the payload
+    /// is not canonical unpadded base64url. For an envelope `verify` accepts,
+    /// this equals `OnePieceVerifiedCatalogRelease.payloadFingerprint`, and
+    /// canonical decoding makes equal bytes imply equal payload text.
+    public static func payloadFingerprint(of envelope: OnePieceCatalogReleaseEnvelope,
+                                          maximumPayloadBytes: Int = OnePieceCatalogSignature.maximumPayloadBytes) -> String? {
+        guard envelope.payload.utf8.count / 4 * 3 <= maximumPayloadBytes,
+              let payload = decode(envelope.payload) else { return nil }
+        return OnePieceSourceObservation.sha256(payload)
     }
 
     private static func encode(_ data: Data) -> String {
