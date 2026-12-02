@@ -842,6 +842,416 @@ final class CatalogReleaseChannelTests: XCTestCase {
         let pendingStillTrue = await channel404.hasPendingActivation()
         XCTAssertTrue(pendingStillTrue)
     }
+
+    func testInterruptedNewerRevisionPreservesLastAcknowledgedPreviousRevisionAcrossRestartsAndRepeatedFailures() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let set1 = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":1}".utf8))
+        let set2 = ("set:2", CatalogShardKind.set, "2" as String?, Data("{\"set\":2}".utf8))
+        let set3 = ("set:3", CatalogShardKind.set, "3" as String?, Data("{\"set\":3}".utf8))
+
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, set1],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor
+        )
+        let rev2 = try ReleaseChannelFixture.buildRelease(
+            revision: 2,
+            shards: [meta, set2],
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: rev1.pointer.manifestSHA256,
+            checkpointBaseSHA256: bundledAnchor,
+            ancestors: ["1": rev1.pointer.manifestSHA256]
+        )
+        let rev3 = try ReleaseChannelFixture.buildRelease(
+            revision: 3,
+            shards: [meta, set3],
+            privateKey: priv,
+            parentRevision: 2,
+            parentManifestSHA256: rev2.pointer.manifestSHA256
+        )
+
+        let server = ChannelServer()
+        let cfg = makeConfiguration(server: server)
+        let channelRoot = root.appendingPathComponent("ack-fallback-channel")
+        let shardRoot = root.appendingPathComponent("ack-fallback-shards")
+
+        let gate1 = AckGate()
+        gate1.allowAck = true
+        let channel1 = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { self.baseNow },
+            onActivate: { gate1.record($0.pointer.payload.revision) }
+        )
+
+        await server.publish(rev1, etag: "\"r1\"")
+        let act1 = await channel1.refresh(force: true)
+        XCTAssertEqual(act1, .activated(revision: 1, previousRevision: nil))
+
+        // Rev 2 fails ack -> rev 1 ack stays intact in activation-ack.json and slots/previous.json.
+        gate1.allowAck = false
+        await server.publish(rev2, etag: "\"r2\"")
+        let act2 = await channel1.refresh(force: true)
+        XCTAssertEqual(act2, .pendingActivation(revision: 2))
+        let ackAfterRev2 = await channel1.persistedActivationAck()
+        XCTAssertEqual(ackAfterRev2?.revision, 1)
+
+        // Simulate the ack format from versions that only recorded pointer identity.
+        let ackURL = channelRoot.appendingPathComponent("activation-ack.json")
+        var legacyAck = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: ackURL)) as? [String: Any])
+        legacyAck.removeValue(forKey: "signedPointer")
+        try JSONSerialization.data(withJSONObject: legacyAck).write(to: ackURL, options: .atomic)
+
+        // Rev 3's signed parent is rev 2. Rev 1 must survive outside both ancestry slots.
+        await server.publish(rev3, etag: "\"r3\"")
+        let act3 = await channel1.refresh(force: true)
+        XCTAssertEqual(act3, .pendingActivation(revision: 3))
+        await channel1.shardStore.collectGarbage()
+        let rev1SetDigest = try XCTUnwrap(rev1.manifest.shards.first { $0.id == "set:1" }?.sha256)
+        let rev1SetURL = try await channel1.shardStore.shardFileURL(sha256: rev1SetDigest)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rev1SetURL.path))
+        let fallbackBeforeRestart = await channel1.lastAcknowledgedRelease()
+        XCTAssertEqual(fallbackBeforeRestart?.pointer.payload.revision, 1)
+        let ackAfterRev3 = await channel1.persistedActivationAck()
+        XCTAssertEqual(ackAfterRev3?.revision, 1)
+
+        // Restart offline -> lastAcknowledgedRelease serves rev 1, and reconcile activates rev 3 (previousRevision: 1).
+        await server.setPointerStatusOverride(503)
+        let gate2 = AckGate()
+        gate2.allowAck = true
+        let restarted = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { self.baseNow },
+            onActivate: { gate2.record($0.pointer.payload.revision) }
+        )
+        let lastAcked = await restarted.lastAcknowledgedRelease()
+        XCTAssertEqual(lastAcked?.pointer.payload.revision, 1)
+        let pending = await restarted.hasPendingActivation()
+        XCTAssertTrue(pending)
+        let reconciled = await restarted.reconcilePendingActivation()
+        XCTAssertEqual(reconciled, .activated(revision: 3, previousRevision: 1))
+        let finalAck = await restarted.persistedActivationAck()
+        XCTAssertEqual(finalAck?.revision, 3)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: rev1SetURL.path))
+
+        // Second offline restart recovers rev 3 cleanly with no pending activation.
+        let restartedAgain = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { self.baseNow }
+        )
+        let activeAfterSecondRestart = await restartedAgain.activeRelease()
+        XCTAssertEqual(activeAfterSecondRestart?.pointer.payload.revision, 3)
+        let ackedAfterSecondRestart = await restartedAgain.lastAcknowledgedRelease()
+        XCTAssertEqual(ackedAfterSecondRestart?.pointer.payload.revision, 3)
+        let pendingAfterSecondRestart = await restartedAgain.hasPendingActivation()
+        XCTAssertFalse(pendingAfterSecondRestart)
+    }
+
+    func testWithActiveReleaseReaderPinProtectsShardsAcrossSubsequentActivationsAndGC() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let set1Body = Data("{\"set\":1}".utf8)
+        let set1 = ("set:1", CatalogShardKind.set, "1" as String?, set1Body)
+        let set2 = ("set:2", CatalogShardKind.set, "2" as String?, Data("{\"set\":2}".utf8))
+        let set3 = ("set:3", CatalogShardKind.set, "3" as String?, Data("{\"set\":3}".utf8))
+
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, set1],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor
+        )
+        let rev2 = try ReleaseChannelFixture.buildRelease(
+            revision: 2,
+            shards: [meta, set2],
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: rev1.pointer.manifestSHA256,
+            ancestors: ["1": rev1.pointer.manifestSHA256]
+        )
+        let rev3 = try ReleaseChannelFixture.buildRelease(
+            revision: 3,
+            shards: [meta, set3],
+            privateKey: priv,
+            parentRevision: 2,
+            parentManifestSHA256: rev2.pointer.manifestSHA256,
+            ancestors: ["1": rev1.pointer.manifestSHA256, "2": rev2.pointer.manifestSHA256]
+        )
+
+        let server = ChannelServer()
+        let cfg = makeConfiguration(server: server)
+        let shardStore = CatalogShardStore(
+            rootURL: root.appendingPathComponent("pin-shards"),
+            safetyMarginBytes: 1_024,
+            freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }
+        )
+        let channel = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: root.appendingPathComponent("pin-channel"),
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: shardStore,
+            now: { self.baseNow }
+        )
+
+        await server.publish(rev1, etag: "\"r1\"")
+        let act1 = await channel.refresh(force: true)
+        XCTAssertEqual(act1, .activated(revision: 1, previousRevision: nil))
+
+        let rev1SetDigest = try XCTUnwrap(rev1.manifest.shards.first { $0.id == "set:1" }?.sha256)
+        let rev1SetURL = try await shardStore.shardFileURL(sha256: rev1SetDigest)
+
+        actor CoordinatorGate {
+            private var enteredContinuation: CheckedContinuation<Void, Never>?
+            private var releaseContinuation: CheckedContinuation<Void, Never>?
+            private var entered = false
+            private var released = false
+
+            func markEnteredAndWaitForRelease() async {
+                entered = true
+                enteredContinuation?.resume()
+                enteredContinuation = nil
+                if !released {
+                    await withCheckedContinuation { releaseContinuation = $0 }
+                }
+            }
+
+            func waitUntilEntered() async {
+                if !entered {
+                    await withCheckedContinuation { enteredContinuation = $0 }
+                }
+            }
+
+            func releaseReader() {
+                released = true
+                releaseContinuation?.resume()
+                releaseContinuation = nil
+            }
+        }
+
+        let gate = CoordinatorGate()
+        let readerTask = Task {
+            try await channel.withActiveRelease { release -> Data in
+                XCTAssertEqual(release.pointer.payload.revision, 1)
+                await gate.markEnteredAndWaitForRelease()
+                let url = try XCTUnwrap(release.shardURLsByID["set:1"])
+                return try Data(contentsOf: url)
+            }
+        }
+
+        await gate.waitUntilEntered()
+        // Advance rev 2 and rev 3 (both call collectGarbage), evicting rev 1 from current/previous slots.
+        await server.publish(rev2, etag: "\"r2\"")
+        let act2 = await channel.refresh(force: true)
+        XCTAssertEqual(act2, .activated(revision: 2, previousRevision: 1))
+        await server.publish(rev3, etag: "\"r3\"")
+        let act3 = await channel.refresh(force: true)
+        XCTAssertEqual(act3, .activated(revision: 3, previousRevision: 2))
+
+        // While reader holds pin, rev 1's unique shard is STILL present on disk!
+        XCTAssertTrue(FileManager.default.fileExists(atPath: rev1SetURL.path))
+        await gate.releaseReader()
+        let readBytes = try await readerTask.value
+        XCTAssertEqual(readBytes, set1Body)
+
+        // Once reader pin is released, GC reclaims rev 1's unpinned shard.
+        let gc = await shardStore.collectGarbage()
+        XCTAssertEqual(gc.removedShardCount, 1)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: rev1SetURL.path))
+    }
+
+    func testNewerBundledCapturedAtSupersedesOlderPersistedSlotAndRejectsOlderRemote() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let set1 = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":1}".utf8))
+        let set2 = ("set:2", CatalogShardKind.set, "2" as String?, Data("{\"set\":2}".utf8))
+
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, set1],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor,
+            timestamp: "2026-10-15T00:00:00Z"
+        )
+        let rev2 = try ReleaseChannelFixture.buildRelease(
+            revision: 2,
+            shards: [meta, set2],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor,
+            timestamp: "2026-11-10T00:00:00Z"
+        )
+
+        let server = ChannelServer()
+        await server.publish(rev1, etag: "\"r1\"")
+        let cfg = makeConfiguration(server: server)
+        let channelRoot = root.appendingPathComponent("seed-supersede-ch")
+        let shardRoot = root.appendingPathComponent("seed-supersede-shards")
+        let oldBundledDate = ISO8601DateFormatter().date(from: "2026-10-01T00:00:00Z")!
+        let newBundledDate = ISO8601DateFormatter().date(from: "2026-11-01T00:00:00Z")!
+        let novNow = ISO8601DateFormatter().date(from: "2026-11-11T00:00:00Z")!
+
+        let oldAppChannel = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            bundledCapturedAt: oldBundledDate,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { novNow }
+        )
+        let act1 = await oldAppChannel.refresh(force: true)
+        XCTAssertEqual(act1, .activated(revision: 1, previousRevision: nil))
+
+        // App upgrades to newer bundled seed (2026-11-01) -> persisted rev 1 (2026-10-15) is superseded.
+        let upgradedChannel = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            bundledCapturedAt: newBundledDate,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { novNow }
+        )
+        let activeAfterUpgrade = await upgradedChannel.activeRelease()
+        XCTAssertNil(activeAfterUpgrade)
+        let pendingAfterUpgrade = await upgradedChannel.hasPendingActivation()
+        XCTAssertFalse(pendingAfterUpgrade)
+
+        // Older remote rev 1 is rejected; newer remote rev 2 is accepted.
+        let rejectedOlder = await upgradedChannel.refresh(force: true)
+        if case .rejected = rejectedOlder {} else { XCTFail("Expected older remote release rejection, got \(rejectedOlder)") }
+        await server.publish(rev2, etag: "\"r2\"")
+        let act2 = await upgradedChannel.refresh(force: true)
+        XCTAssertEqual(act2, .activated(revision: 2, previousRevision: nil))
+    }
+
+    func testDirectParentRev3OverPendingRev2RecoversAcknowledgedRev3AfterOfflineRestart() async throws {
+        let (priv, pub) = try ReleaseChannelFixture.keys()
+        let meta = ("meta", CatalogShardKind.metadata, nil as String?, Data("{\"meta\":1}".utf8))
+        let set1 = ("set:1", CatalogShardKind.set, "1" as String?, Data("{\"set\":1}".utf8))
+        let set2 = ("set:2", CatalogShardKind.set, "2" as String?, Data("{\"set\":2}".utf8))
+        let set3 = ("set:3", CatalogShardKind.set, "3" as String?, Data("{\"set\":3}".utf8))
+
+        let rev1 = try ReleaseChannelFixture.buildRelease(
+            revision: 1,
+            shards: [meta, set1],
+            privateKey: priv,
+            checkpointBaseSHA256: bundledAnchor
+        )
+        let rev2 = try ReleaseChannelFixture.buildRelease(
+            revision: 2,
+            shards: [meta, set2],
+            privateKey: priv,
+            parentRevision: 1,
+            parentManifestSHA256: rev1.pointer.manifestSHA256
+        )
+        // Rev 3 links ONLY to rev 2 (no rev 1 in ancestors, no checkpointBaseSHA256).
+        let rev3 = try ReleaseChannelFixture.buildRelease(
+            revision: 3,
+            shards: [meta, set3],
+            privateKey: priv,
+            parentRevision: 2,
+            parentManifestSHA256: rev2.pointer.manifestSHA256
+        )
+
+        let server = ChannelServer()
+        let cfg = makeConfiguration(server: server)
+        let channelRoot = root.appendingPathComponent("direct-parent-ch")
+        let shardRoot = root.appendingPathComponent("direct-parent-shards")
+
+        let gate1 = AckGate()
+        gate1.allowAck = true
+        let channel1 = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { self.baseNow },
+            onActivate: { gate1.record($0.pointer.payload.revision) }
+        )
+
+        await server.publish(rev1, etag: "\"r1\"")
+        let act1 = await channel1.refresh(force: true)
+        XCTAssertEqual(act1, .activated(revision: 1, previousRevision: nil))
+
+        // Rev 2 fails ack -> slots/current = rev 2 (unacked), slots/previous = rev 1 (acked).
+        gate1.allowAck = false
+        await server.publish(rev2, etag: "\"r2\"")
+        let act2 = await channel1.refresh(force: true)
+        XCTAssertEqual(act2, .pendingActivation(revision: 2))
+
+        // Rev 3 links only to rev 2 and succeeds -> slots/previous must rotate to rev 2 so rev 3 recovers cleanly!
+        gate1.allowAck = true
+        await server.publish(rev3, etag: "\"r3\"")
+        let act3 = await channel1.refresh(force: true)
+        XCTAssertEqual(act3, .activated(revision: 3, previousRevision: 2))
+        let ack3 = await channel1.persistedActivationAck()
+        XCTAssertEqual(ack3?.revision, 3)
+
+        // Offline restart must recover rev 3 (both activeRelease and lastAcknowledgedRelease) with no pending ack.
+        await server.setPointerStatusOverride(503)
+        let restarted = CatalogReleaseChannel(
+            game: "yugioh",
+            rootURL: channelRoot,
+            endpoint: ReleaseChannelFixture.endpoint,
+            keys: ["yugioh-production-k1": pub],
+            rolloutMode: .remoteAuthority,
+            bundledAnchorSHA256: bundledAnchor,
+            cooldown: 0,
+            configuration: cfg,
+            shardStore: CatalogShardStore(rootURL: shardRoot, safetyMarginBytes: 1_024, freeDiskSpaceBytes: { _ in 50 * 1_024 * 1_024 }),
+            now: { self.baseNow }
+        )
+        let activeOnRestart = await restarted.activeRelease()
+        XCTAssertEqual(activeOnRestart?.pointer.payload.revision, 3)
+        let ackedOnRestart = await restarted.lastAcknowledgedRelease()
+        XCTAssertEqual(ackedOnRestart?.pointer.payload.revision, 3)
+        let pendingOnRestart = await restarted.hasPendingActivation()
+        XCTAssertFalse(pendingOnRestart)
+    }
 }
 
 private actor GameCatalogActivationSourceRegistryStub: GameCatalogActivationSource {

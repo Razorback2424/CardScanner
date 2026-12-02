@@ -467,7 +467,8 @@ enum CatalogChannelWire {
         activeRevision: Int?,
         activeManifestSHA256: String?,
         bundledAnchorSHA256: String?,
-        legacyV1AnchorSHA256: String? = nil
+        legacyV1AnchorSHA256: String? = nil,
+        additionalLegacyV1Anchors: Set<String> = []
     ) -> Bool {
         let payload = manifest.payload
         if activeRevision != nil || activeManifestSHA256 != nil {
@@ -490,7 +491,8 @@ enum CatalogChannelWire {
 
         // Fresh install or v1 -> v2 migration must prove ancestry against a
         // trusted client anchor; never accept an unanchored hosted release.
-        guard bundledAnchorSHA256 != nil || legacyV1AnchorSHA256 != nil else {
+        let legacyAnchors = additionalLegacyV1Anchors.union(legacyV1AnchorSHA256.map { [$0] } ?? [])
+        guard bundledAnchorSHA256 != nil || !legacyAnchors.isEmpty else {
             return false
         }
 
@@ -502,10 +504,10 @@ enum CatalogChannelWire {
                 return true
             }
         }
-        if let legacyV1AnchorSHA256 {
-            if payload.legacyV1AnchorSHA256 == legacyV1AnchorSHA256
-                || payload.checkpointBaseSHA256 == legacyV1AnchorSHA256
-                || (payload.parentRevision == nil && payload.parentManifestSHA256 == legacyV1AnchorSHA256) {
+        for anchor in legacyAnchors {
+            if payload.legacyV1AnchorSHA256 == anchor
+                || payload.checkpointBaseSHA256 == anchor
+                || (payload.parentRevision == nil && payload.parentManifestSHA256 == anchor) {
                 return true
             }
         }

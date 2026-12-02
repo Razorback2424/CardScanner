@@ -20,6 +20,8 @@ struct CatalogActivationAck: Codable, Equatable, Sendable {
     let pointerKeyID: String
     let pointerSignature: String
     let acknowledgedAt: Date
+    // Legacy acknowledgements locate their signed pointer in one of the two slots.
+    var signedPointer: CatalogSignedEnvelope?
 
     func matches(_ pointer: VerifiedCatalogPointer, manifest: VerifiedCatalogManifest) -> Bool {
         revision == pointer.payload.revision
@@ -48,10 +50,8 @@ enum CatalogChannelRefreshResult: Equatable, Sendable {
 /// - Same-revision retries reconcile pending activation or corrupt local shards rather than short-circuiting.
 /// - Startup/restart reconciliation detects unacknowledged active releases and omits `If-None-Match` until acked.
 actor CatalogReleaseChannel {
-    private struct ActiveReleaseRecord: Sendable {
-        let pointer: VerifiedCatalogPointer
-        let manifest: VerifiedCatalogManifest
-    }
+    private typealias Slot = SignedCatalogReleaseStore<CatalogSignedEnvelope, VerifiedCatalogPointer, VerifiedCatalogManifest>.StoredRelease
+    private var acknowledgedSlot: Slot?
 
     let game: String
     let rootURL: URL
@@ -65,6 +65,9 @@ actor CatalogReleaseChannel {
     private let limits: CatalogV2Limits
     private let bundledAnchorSHA256: String?
     private let legacyV1AnchorSHA256: String?
+    private let bundledCapturedAt: Date?
+    private let minimumBaselineRevision: (@Sendable () async -> Int?)?
+    private let additionalLegacyV1Anchors: (@Sendable () async -> Set<String>)?
     private let cooldown: TimeInterval
     private let configuration: URLSessionConfiguration
     private let now: @Sendable () -> Date
@@ -75,10 +78,10 @@ actor CatalogReleaseChannel {
     private let etagFileURL: URL
     private let ackFileURL: URL
 
-    private var didLoadPersisted = false
+    private var persistedLoad: Task<Void, Never>?
     private var didLaunchRefresh = false
     private var lastCheckedAt: Date?
-    private var inFlightRefresh: Task<CatalogChannelRefreshResult, Never>?
+    private var inFlightRefresh: (task: Task<CatalogChannelRefreshResult, Never>, localOnly: Bool)?
 
     init(
         game: String,
@@ -91,6 +94,9 @@ actor CatalogReleaseChannel {
         rolloutMode: CatalogChannelRolloutMode = .remoteAuthority,
         bundledAnchorSHA256: String? = nil,
         legacyV1AnchorSHA256: String? = nil,
+        bundledCapturedAt: Date? = nil,
+        minimumBaselineRevision: (@Sendable () async -> Int?)? = nil,
+        additionalLegacyV1Anchors: (@Sendable () async -> Set<String>)? = nil,
         cooldown: TimeInterval = 15 * 60,
         configuration: URLSessionConfiguration = .ephemeral,
         shardStore: CatalogShardStore? = nil,
@@ -108,6 +114,9 @@ actor CatalogReleaseChannel {
         self.rolloutMode = rolloutMode
         self.bundledAnchorSHA256 = bundledAnchorSHA256
         self.legacyV1AnchorSHA256 = legacyV1AnchorSHA256
+        self.bundledCapturedAt = bundledCapturedAt
+        self.minimumBaselineRevision = minimumBaselineRevision
+        self.additionalLegacyV1Anchors = additionalLegacyV1Anchors
         self.cooldown = cooldown
         self.configuration = configuration.copy() as! URLSessionConfiguration
         let resolvedShardStore = shardStore ?? CatalogShardStore(rootURL: rootURL)
@@ -158,54 +167,53 @@ actor CatalogReleaseChannel {
         )
     }
 
+    private func newestSlot() async -> Slot? {
+        let stored = await slotStore.activeRelease
+        guard let acknowledgedSlot else { return stored }
+        guard let stored, stored.release.payload.revision > acknowledgedSlot.release.payload.revision else {
+            return acknowledgedSlot
+        }
+        return stored
+    }
+
     func activeRelease() async -> CatalogActivatedRelease? {
+        await withActiveRelease { $0 }
+    }
+
+    func withActiveRelease<T: Sendable>(
+        _ body: @Sendable (CatalogActivatedRelease) async throws -> T
+    ) async rethrows -> T? {
         await loadPersistedStateIfNeeded()
-        guard let slot = await slotStore.activeRelease else { return nil }
+        guard let slot = await newestSlot() else { return nil }
+        return try await withPinnedSlot(slot, body)
+    }
+
+    func withLastAcknowledgedRelease<T: Sendable>(
+        _ body: @Sendable (CatalogActivatedRelease) async throws -> T
+    ) async rethrows -> T? {
+        await loadPersistedStateIfNeeded()
+        guard let acknowledgedSlot else { return nil }
+        return try await withPinnedSlot(acknowledgedSlot, body)
+    }
+
+    func lastAcknowledgedRelease() async -> CatalogActivatedRelease? {
+        await withLastAcknowledgedRelease { $0 }
+    }
+
+    private func withPinnedSlot<T: Sendable>(
+        _ slot: Slot,
+        _ body: @Sendable (CatalogActivatedRelease) async throws -> T
+    ) async rethrows -> T? {
         let pointer = slot.release
         let manifest = slot.registry
-        guard let shardURLs = await shardStore.verifyLocalArtifactsIntact(for: manifest),
-              let manifestURL = try? await shardStore.manifestFileURL(sha256: manifest.manifestEnvelopeSHA256) else {
-            return nil
-        }
-        return CatalogActivatedRelease(
-            pointer: pointer,
-            manifest: manifest,
-            manifestURL: manifestURL,
-            shardURLsByID: shardURLs
+        let readerToken = await shardStore.acquireReaderPin(
+            manifestSHA256: manifest.manifestEnvelopeSHA256,
+            shardSHA256s: Set(manifest.payload.shards.map(\.sha256))
         )
-    }
-
-    func activeRevision() async -> Int? {
-        await loadPersistedStateIfNeeded()
-        return await slotStore.activeRevision
-    }
-
-    func persistedActivationAck() -> CatalogActivationAck? {
-        Self.loadAck(from: ackFileURL)
-    }
-
-    func hasPendingActivation() async -> Bool {
-        await loadPersistedStateIfNeeded()
-        guard let slot = await slotStore.activeRelease else { return false }
-        let ack = Self.loadAck(from: ackFileURL)
-        return ack?.matches(slot.release, manifest: slot.registry) != true
-    }
-
-    @discardableResult
-    func reconcilePendingActivation() async -> CatalogChannelRefreshResult {
-        guard rolloutMode == .remoteAuthority else { return .disabled }
-        await loadPersistedStateIfNeeded()
-        guard let slot = await slotStore.activeRelease else { return .disabled }
-        let pointer = slot.release
-        let manifest = slot.registry
-        if Self.loadAck(from: ackFileURL)?.matches(pointer, manifest: manifest) == true {
-            return .alreadyCurrent(revision: pointer.payload.revision)
-        }
-        // An unacknowledged active slot must never keep an old conditional ETag.
-        clearPersistedETag()
         guard let shardURLs = await shardStore.verifyLocalArtifactsIntact(for: manifest),
               let manifestURL = try? await shardStore.manifestFileURL(sha256: manifest.manifestEnvelopeSHA256) else {
-            return .pendingActivation(revision: pointer.payload.revision)
+            await shardStore.releaseReaderPin(readerToken)
+            return nil
         }
         let activated = CatalogActivatedRelease(
             pointer: pointer,
@@ -214,13 +222,55 @@ actor CatalogReleaseChannel {
             shardURLsByID: shardURLs
         )
         do {
-            let acked = try await onActivate(activated)
-            if acked {
-                saveAck(pointer: pointer, manifest: manifest, at: now())
-                await syncActiveSlotPins()
-                return .activated(revision: pointer.payload.revision, previousRevision: nil)
-            }
-            return .pendingActivation(revision: pointer.payload.revision)
+            let result = try await body(activated)
+            await shardStore.releaseReaderPin(readerToken)
+            return result
+        } catch {
+            await shardStore.releaseReaderPin(readerToken)
+            throw error
+        }
+    }
+
+    func activeRevision() async -> Int? {
+        await loadPersistedStateIfNeeded()
+        return await newestSlot()?.release.payload.revision
+    }
+
+    func persistedActivationAck() -> CatalogActivationAck? {
+        Self.loadAck(from: ackFileURL)
+    }
+
+    func hasPendingActivation() async -> Bool {
+        await loadPersistedStateIfNeeded()
+        guard let slot = await newestSlot() else { return false }
+        let ack = Self.loadAck(from: ackFileURL)
+        return ack?.matches(slot.release, manifest: slot.registry) != true
+    }
+
+    @discardableResult
+    func reconcilePendingActivation() async -> CatalogChannelRefreshResult {
+        guard rolloutMode == .remoteAuthority else { return .disabled }
+        return await runRefresh(force: false, localOnly: true)
+    }
+
+    private func reconcileActiveSlot() async -> CatalogChannelRefreshResult {
+        await loadPersistedStateIfNeeded()
+        guard let slot = await newestSlot() else { return .disabled }
+        let pointer = slot.release
+        let manifest = slot.registry
+        if Self.loadAck(from: ackFileURL)?.matches(pointer, manifest: manifest) == true {
+            return .alreadyCurrent(revision: pointer.payload.revision)
+        }
+        // An unacknowledged active slot must never keep an old conditional ETag.
+        clearPersistedETag()
+        let previousRevision = acknowledgedSlot?.release.payload.revision
+        do {
+            let installed = try await withPinnedSlot(slot, onActivate)
+            guard installed == true else { return .pendingActivation(revision: pointer.payload.revision) }
+            try saveAck(pointer: pointer, manifest: manifest, at: now())
+            await syncActiveSlotPins()
+            await shardStore.collectGarbage()
+            return .activated(revision: pointer.payload.revision, previousRevision: previousRevision)
         } catch {
             return .pendingActivation(revision: pointer.payload.revision)
         }
@@ -240,16 +290,22 @@ actor CatalogReleaseChannel {
 
     func refresh(force: Bool = false) async -> CatalogChannelRefreshResult {
         guard rolloutMode != .disabled else { return .disabled }
+        return await runRefresh(force: force, localOnly: false)
+    }
+
+    private func runRefresh(force: Bool, localOnly: Bool) async -> CatalogChannelRefreshResult {
         if let inFlightRefresh {
-            return await inFlightRefresh.value
+            let result = await inFlightRefresh.task.value
+            if localOnly || !inFlightRefresh.localOnly { return result }
+            return await runRefresh(force: force, localOnly: false)
         }
         let task = Task {
-            await self.performRefresh(force: force)
+            let result = localOnly ? await reconcileActiveSlot() : await performRefresh(force: force)
+            inFlightRefresh = nil
+            return result
         }
-        inFlightRefresh = task
-        let result = await task.value
-        inFlightRefresh = nil
-        return result
+        inFlightRefresh = (task, localOnly)
+        return await task.value
     }
 
     // MARK: - Private workflow
@@ -268,12 +324,12 @@ actor CatalogReleaseChannel {
 
         guard let endpoint, let siteBaseURL, Self.isPermittedHTTPSURL(endpoint) else {
             if pendingAck {
-                return await reconcilePendingActivation()
+                return await reconcileActiveSlot()
             }
             return .disabled
         }
 
-        let activeSlot = await slotStore.activeRelease
+        let activeSlot = await newestSlot()
         let sentETag: String?
         if rolloutMode == .remoteAuthority,
            !pendingAck,
@@ -314,7 +370,7 @@ actor CatalogReleaseChannel {
             )
         } catch {
             if pendingAck {
-                return await reconcilePendingActivation()
+                return await reconcileActiveSlot()
             }
             return .rejected(String(describing: error))
         }
@@ -333,7 +389,7 @@ actor CatalogReleaseChannel {
             }
             guard (200..<300).contains(http.statusCode) else {
                 if pendingAck, http.statusCode == 429 || (500...599).contains(http.statusCode) {
-                    return await reconcilePendingActivation()
+                    return await reconcileActiveSlot()
                 }
                 return .rejected("pointer HTTP \(http.statusCode)")
             }
@@ -349,7 +405,14 @@ actor CatalogReleaseChannel {
                 now: currentTime
             )
 
-            if let activeSlot {
+            let baselineRev = await minimumBaselineRevision?()
+            if let baselineRev, verifiedPointer.payload.revision < baselineRev {
+                return .rejected("rollback blocked: \(verifiedPointer.payload.revision) < baseline \(baselineRev)")
+            }
+            let effectiveActiveSlot = activeSlot.flatMap { slot in
+                (baselineRev.map { slot.release.payload.revision >= $0 } ?? true) ? slot : nil
+            }
+            if let activeSlot = effectiveActiveSlot {
                 let activePointer = activeSlot.release
                 let activeManifest = activeSlot.registry
                 let activeRev = activePointer.payload.revision
@@ -362,11 +425,13 @@ actor CatalogReleaseChannel {
                     }
                     if rolloutMode == .shadowValidation {
                         let activeActivated = try await resolveActiveActivated(for: activeSlot, siteBaseURL: siteBaseURL)
-                        try await runShadowValidation(
-                            manifest: activeManifest,
-                            activeActivated: activeActivated,
-                            siteBaseURL: siteBaseURL
-                        )
+                        try await withPinnedActivatedIfPresent(activeActivated) {
+                            try await runShadowValidation(
+                                manifest: activeManifest,
+                                activeActivated: activeActivated,
+                                siteBaseURL: siteBaseURL
+                            )
+                        }
                         lastCheckedAt = now()
                         return .shadowValidated(revision: activeRev)
                     }
@@ -411,23 +476,34 @@ actor CatalogReleaseChannel {
                 now: currentTime
             )
 
+            if let bundledCapturedAt {
+                guard let capturedAt = CatalogChannelWire.parseISOUTC(verifiedManifest.payload.capturedAt),
+                      capturedAt >= bundledCapturedAt else {
+                    return .rejected("remote release is older than bundled seed")
+                }
+            }
+
+            let extraLegacyAnchors = await additionalLegacyV1Anchors?() ?? []
             guard CatalogChannelWire.canInstallFromAncestry(
                 manifest: verifiedManifest,
-                activeRevision: activeSlot?.release.payload.revision,
-                activeManifestSHA256: activeSlot?.registry.manifestEnvelopeSHA256,
+                activeRevision: effectiveActiveSlot?.release.payload.revision,
+                activeManifestSHA256: effectiveActiveSlot?.registry.manifestEnvelopeSHA256,
                 bundledAnchorSHA256: bundledAnchorSHA256,
-                legacyV1AnchorSHA256: legacyV1AnchorSHA256
+                legacyV1AnchorSHA256: legacyV1AnchorSHA256,
+                additionalLegacyV1Anchors: extraLegacyAnchors
             ) else {
                 return .rejected("untrusted release ancestry for revision \(verifiedManifest.payload.revision)")
             }
 
-            let activeActivated = try await resolveActiveActivated(for: activeSlot, siteBaseURL: siteBaseURL)
+            let activeActivated = try await resolveActiveActivated(for: effectiveActiveSlot, siteBaseURL: siteBaseURL)
             if rolloutMode == .shadowValidation {
-                try await runShadowValidation(
-                    manifest: verifiedManifest,
-                    activeActivated: activeActivated,
-                    siteBaseURL: siteBaseURL
-                )
+                try await withPinnedActivatedIfPresent(activeActivated) {
+                    try await runShadowValidation(
+                        manifest: verifiedManifest,
+                        activeActivated: activeActivated,
+                        siteBaseURL: siteBaseURL
+                    )
+                }
                 lastCheckedAt = now()
                 return .shadowValidated(revision: verifiedManifest.payload.revision)
             }
@@ -439,25 +515,38 @@ actor CatalogReleaseChannel {
             )
 
             do {
-                try await validateTransition?(activeActivated, staged)
+                try await withPinnedActivatedIfPresent(activeActivated) {
+                    try await validateTransition?(activeActivated, staged)
+                }
                 let stored = SignedCatalogReleaseStore<CatalogSignedEnvelope, VerifiedCatalogPointer, VerifiedCatalogManifest>.StoredRelease(
                     envelope: verifiedPointer.envelope,
                     release: verifiedPointer,
                     registry: verifiedManifest
                 )
+                // Persist the signed fallback from a legacy ack before rotating either slot.
+                if let acknowledgedSlot,
+                   let ack = Self.loadAck(from: ackFileURL),
+                   ack.signedPointer == nil,
+                   ack.matches(acknowledgedSlot.release, manifest: acknowledgedSlot.registry) {
+                    try saveAck(pointer: acknowledgedSlot.release, manifest: acknowledgedSlot.registry, at: ack.acknowledgedAt)
+                }
                 let previousRevision: Int?
                 switch try await slotStore.activate(stored) {
                 case let .activated(_, prev):
                     previousRevision = prev
                 case .alreadyCurrent:
-                    previousRevision = activeSlot?.release.payload.revision
+                    previousRevision = effectiveActiveSlot?.release.payload.revision
                 }
                 let updatedPins = await collectAllSlotPins()
                 await shardStore.commitStagedRelease(staged, activeReleases: updatedPins)
-                // Clear both ack and ETag before invoking onActivate so an interrupted
-                // ack never leaves an ETag that hides pending reconciliation on retry.
+                // Clear ETag before invoking onActivate so an interrupted ack
+                // never leaves an ETag that hides pending reconciliation on retry.
+                // Retain any prior revision's ack so offline fallback stays on it
+                // until this newer revision is acknowledged.
                 clearPersistedETag()
-                clearAck()
+                if Self.loadAck(from: ackFileURL)?.matches(verifiedPointer, manifest: verifiedManifest) == true {
+                    clearAck()
+                }
 
                 let activated = CatalogActivatedRelease(
                     pointer: verifiedPointer,
@@ -549,11 +638,12 @@ actor CatalogReleaseChannel {
                 manifestURL: manifestURL,
                 shardURLsByID: intactURLs
             )
+            let previousRevision = await slotStore.previousSlotRelease?.release.payload.revision
             return await finishActivation(
                 activated,
                 endpoint: endpoint,
                 candidateETag: candidateETag,
-                previousRevision: nil,
+                previousRevision: previousRevision,
                 at: currentTime
             )
         }
@@ -564,25 +654,40 @@ actor CatalogReleaseChannel {
             baseURL: siteBaseURL,
             configuration: configuration
         )
+        let pins = await collectAllSlotPins()
+        await shardStore.commitStagedRelease(staged, activeReleases: pins)
+        clearPersistedETag()
+        let activated = CatalogActivatedRelease(
+            pointer: pointer,
+            manifest: activeManifest,
+            manifestURL: staged.manifestURL,
+            shardURLsByID: staged.shardURLsByID
+        )
+        let previousRevision = await slotStore.previousSlotRelease?.release.payload.revision
+        return await finishActivation(
+            activated,
+            endpoint: endpoint,
+            candidateETag: candidateETag,
+            previousRevision: previousRevision,
+            at: currentTime
+        )
+    }
+
+    private func withPinnedActivatedIfPresent<T: Sendable>(
+        _ activated: CatalogActivatedRelease?,
+        _ body: () async throws -> T
+    ) async throws -> T {
+        guard let activated else { return try await body() }
+        let token = await shardStore.acquireReaderPin(
+            manifestSHA256: activated.manifest.manifestEnvelopeSHA256,
+            shardSHA256s: Set(activated.manifest.payload.shards.map(\.sha256))
+        )
         do {
-            let pins = await collectAllSlotPins()
-            await shardStore.commitStagedRelease(staged, activeReleases: pins)
-            clearPersistedETag()
-            let activated = CatalogActivatedRelease(
-                pointer: pointer,
-                manifest: activeManifest,
-                manifestURL: staged.manifestURL,
-                shardURLsByID: staged.shardURLsByID
-            )
-            return await finishActivation(
-                activated,
-                endpoint: endpoint,
-                candidateETag: candidateETag,
-                previousRevision: nil,
-                at: currentTime
-            )
+            let value = try await body()
+            await shardStore.releaseReaderPin(token)
+            return value
         } catch {
-            await shardStore.abandonStagedRelease(staged)
+            await shardStore.releaseReaderPin(token)
             throw error
         }
     }
@@ -595,18 +700,31 @@ actor CatalogReleaseChannel {
         at currentTime: Date
     ) async -> CatalogChannelRefreshResult {
         let rev = activated.pointer.payload.revision
+        let readerToken = await shardStore.acquireReaderPin(
+            manifestSHA256: activated.manifest.manifestEnvelopeSHA256,
+            shardSHA256s: Set(activated.manifest.payload.shards.map(\.sha256))
+        )
         let acknowledged: Bool
         do {
             acknowledged = try await onActivate(activated)
         } catch {
             acknowledged = false
         }
+        await shardStore.releaseReaderPin(readerToken)
         guard acknowledged else {
             clearPersistedETag()
-            clearAck()
+            if Self.loadAck(from: ackFileURL)?.matches(activated.pointer, manifest: activated.manifest) == true {
+                clearAck()
+            }
             return .pendingActivation(revision: rev)
         }
-        saveAck(pointer: activated.pointer, manifest: activated.manifest, at: currentTime)
+        do {
+            try saveAck(pointer: activated.pointer, manifest: activated.manifest, at: currentTime)
+        } catch {
+            clearPersistedETag()
+            return .pendingActivation(revision: rev)
+        }
+        await syncActiveSlotPins()
         if let candidateETag {
             saveETag(candidateETag, pointer: activated.pointer, endpoint: endpoint)
         }
@@ -616,8 +734,13 @@ actor CatalogReleaseChannel {
     }
 
     private func loadPersistedStateIfNeeded() async {
-        guard !didLoadPersisted else { return }
-        didLoadPersisted = true
+        if let persistedLoad { return await persistedLoad.value }
+        let task = Task { await self.loadPersistedState() }
+        persistedLoad = task
+        await task.value
+    }
+
+    private func loadPersistedState() async {
         try? FileManager.default.createDirectory(at: rootURL, withIntermediateDirectories: true)
         Self.excludeFromBackup(rootURL)
         try? await shardStore.prepareDirectories()
@@ -630,9 +753,11 @@ actor CatalogReleaseChannel {
         let clock = now
         let bundledAnchor = bundledAnchorSHA256
         let legacyAnchor = legacyV1AnchorSHA256
+        let extraLegacyAnchors = await additionalLegacyV1Anchors?() ?? []
+        let minimumBundledDate = bundledCapturedAt
+        let baselineRev = await minimumBaselineRevision?()
 
-        await slotStore.load(decodeAndVerify: { data in
-            let envelope = try JSONDecoder().decode(CatalogSignedEnvelope.self, from: data)
+        let decodeSlot: @Sendable (Data) throws -> Slot = { data in
             let verifiedPointer = try CatalogChannelWire.verifyPointerEnvelope(
                 data,
                 expectedGame: expectedGame,
@@ -657,17 +782,47 @@ actor CatalogReleaseChannel {
                 limits: configuredLimits,
                 now: clock()
             )
+            if let baselineRev, verifiedPointer.payload.revision < baselineRev {
+                throw CatalogChannelWireError.invalidManifest(
+                    "Persisted release revision \(verifiedPointer.payload.revision) is older than baseline \(baselineRev)"
+                )
+            }
+            if let minimumBundledDate {
+                guard let capturedAt = CatalogChannelWire.parseISOUTC(verifiedManifest.payload.capturedAt),
+                      capturedAt >= minimumBundledDate else {
+                    throw CatalogChannelWireError.invalidManifest("Persisted release is older than bundled seed")
+                }
+            }
             guard CatalogChannelWire.canInstallFromAncestry(
                 manifest: verifiedManifest,
                 activeRevision: nil,
                 activeManifestSHA256: nil,
                 bundledAnchorSHA256: bundledAnchor,
-                legacyV1AnchorSHA256: legacyAnchor
+                legacyV1AnchorSHA256: legacyAnchor,
+                additionalLegacyV1Anchors: extraLegacyAnchors
             ) || verifiedManifest.payload.parentRevision != nil || verifiedManifest.payload.ancestors != nil else {
                 throw CatalogChannelWireError.invalidManifest("Recovered release lacks trusted ancestry")
             }
-            return .init(envelope: envelope, release: verifiedPointer, registry: verifiedManifest)
-        })
+            return .init(envelope: verifiedPointer.envelope, release: verifiedPointer, registry: verifiedManifest)
+        }
+        await slotStore.load(decodeAndVerify: decodeSlot)
+        if let ack = Self.loadAck(from: ackFileURL) {
+            let current = await slotStore.currentSlotRelease
+            let previous = await slotStore.previousSlotRelease
+            if let slot = [current, previous].compactMap({ $0 }).first(where: { ack.matches($0.release, manifest: $0.registry) }) {
+                acknowledgedSlot = slot
+            } else if let envelope = ack.signedPointer,
+                      let bytes = try? CatalogChannelWire.canonicalJSONData(envelope),
+                      let slot = try? decodeSlot(bytes), ack.matches(slot.release, manifest: slot.registry) {
+                acknowledgedSlot = slot
+            } else {
+                clearAck()
+            }
+        }
+        if await slotStore.activeRelease == nil, acknowledgedSlot == nil {
+            clearPersistedETag()
+            clearAck()
+        }
         await syncActiveSlotPins()
     }
 
@@ -678,6 +833,9 @@ actor CatalogReleaseChannel {
         }
         if let previous = await slotStore.previousSlotRelease {
             pins[previous.registry.manifestEnvelopeSHA256] = Set(previous.registry.payload.shards.map(\.sha256))
+        }
+        if let acknowledgedSlot, pins[acknowledgedSlot.registry.manifestEnvelopeSHA256] == nil {
+            pins[acknowledgedSlot.registry.manifestEnvelopeSHA256] = Set(acknowledgedSlot.registry.payload.shards.map(\.sha256))
         }
         return pins
     }
@@ -701,30 +859,34 @@ actor CatalogReleaseChannel {
         try? FileManager.default.removeItem(at: etagFileURL)
     }
 
-    private func saveAck(pointer: VerifiedCatalogPointer, manifest: VerifiedCatalogManifest, at date: Date) {
+    private func saveAck(pointer: VerifiedCatalogPointer, manifest: VerifiedCatalogManifest, at date: Date) throws {
         let ack = CatalogActivationAck(
             revision: pointer.payload.revision,
             manifestSHA256: manifest.manifestEnvelopeSHA256,
             pointerKeyID: pointer.keyID,
             pointerSignature: pointer.envelope.signature,
-            acknowledgedAt: date
+            acknowledgedAt: date,
+            signedPointer: pointer.envelope
         )
-        guard let bytes = try? CatalogChannelWire.canonicalJSONData(ack) else { return }
-        try? FileManager.default.createDirectory(at: rootURL, withIntermediateDirectories: true)
+        let bytes = try CatalogChannelWire.canonicalJSONData(ack)
+        try FileManager.default.createDirectory(at: rootURL, withIntermediateDirectories: true)
         Self.excludeFromBackup(rootURL)
-        try? bytes.write(to: ackFileURL, options: .atomic)
+        try bytes.write(to: ackFileURL, options: .atomic)
+        acknowledgedSlot = .init(envelope: pointer.envelope, release: pointer, registry: manifest)
         Self.excludeFromBackup(ackFileURL)
     }
 
     private func clearAck() {
+        acknowledgedSlot = nil
         try? FileManager.default.removeItem(at: ackFileURL)
     }
 
     private static func loadAck(from url: URL) -> CatalogActivationAck? {
         guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? handle.close() }
-        guard let bytes = try? handle.read(upToCount: 8_193),
-              bytes.count <= 8_192,
+        let limit = CatalogChannelWire.maximumPointerBytes + 8_192
+        guard let bytes = try? handle.read(upToCount: limit + 1),
+              bytes.count <= limit,
               let ack = try? JSONDecoder().decode(CatalogActivationAck.self, from: bytes) else {
             return nil
         }
