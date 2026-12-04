@@ -1,0 +1,396 @@
+import CryptoKit
+import Foundation
+import XCTest
+@testable import TradingCardScanner
+
+private final class MagicDrillURLProtocol: URLProtocol {
+    nonisolated(unsafe) static var handler: (@Sendable (URLRequest) -> (Int, [String: String], Data))?
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        guard let handler = Self.handler else { return }
+        let (status, headers, body) = handler(request)
+        client?.urlProtocol(
+            self,
+            didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!,
+            cacheStoragePolicy: .notAllowed
+        )
+        client?.urlProtocol(self, didLoad: body)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
+/// Serves one hosted Magic revision and counts requests.
+private final class MagicDrillServer: @unchecked Sendable {
+    private let lock = NSLock()
+    private var files: [String: Data] = [:]
+    private var etag = "\"0\""
+    private var corruptPath: String?
+    private(set) var requestCount = 0
+    private var requestsByPath: [String: Int] = [:]
+    var offline = false
+
+    func requests(for path: String) -> Int { lock.withLock { requestsByPath[path, default: 0] } }
+
+    func publish(_ release: MagicDrillRelease) {
+        lock.withLock {
+            files = release.files
+            etag = "\"\(release.revision)\""
+            corruptPath = nil
+        }
+    }
+
+    func corrupt(_ path: String) { lock.withLock { corruptPath = path } }
+
+    func handle(_ request: URLRequest) -> (Int, [String: String], Data) {
+        lock.withLock {
+            requestCount += 1
+            guard !offline, let url = request.url else { return (503, [:], Data()) }
+            let path = String(url.path.dropFirst())
+            requestsByPath[path, default: 0] += 1
+            if path == "magic/v2/current.json", request.value(forHTTPHeaderField: "If-None-Match") == etag {
+                return (304, ["ETag": etag], Data())
+            }
+            guard let bytes = files[path] else { return (404, [:], Data()) }
+            if path == corruptPath { return (200, [:], Data("{\"tampered\":true}".utf8)) }
+            return (200, path.hasSuffix("current.json") ? ["ETag": etag] : [:], bytes)
+        }
+    }
+}
+
+private struct MagicDrillRelease {
+    let revision: Int
+    let manifestBytes: Data
+    let manifest: VerifiedCatalogManifest
+    let shards: [String: Data]
+    let files: [String: Data]
+
+    var manifestSHA256: String { CatalogChannelWire.sha256Hex(manifestBytes) }
+
+    func catalog() throws -> MagicCatalogV2 {
+        try MagicCatalogV2(manifest: manifest) { [shards] entry in
+            guard let data = shards[entry.id] else { throw MagicCatalogV2.LoadError.invalidShard(entry.id) }
+            return data
+        }
+    }
+}
+
+private enum MagicDrillFixture {
+    static let keyID = "magic-production-drill"
+    static let key = Curve25519.Signing.PrivateKey()
+    static let endpoint = URL(string: "https://catalog.invalid/magic/v2/current.json")!
+
+    static func base() throws -> (CatalogManifestPayload, [String: Data]) {
+        let url = try XCTUnwrap(Bundle(for: Stage4MagicDeliveryDrillTests.self).url(
+            forResource: "printing-baseline", withExtension: "json", subdirectory: "TradingCards/MagicDelivery"
+        ))
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let manifest = try JSONDecoder().decode(CatalogManifestPayload.self,
+            from: JSONSerialization.data(withJSONObject: XCTUnwrap(json["manifest"])))
+        let shards = try XCTUnwrap(json["shards"] as? [String: String]).mapValues { Data($0.utf8) }
+        return (manifest, shards)
+    }
+
+    /// Signs the fixture tree as an approved revision. `replacing` swaps whole
+    /// shards, which rebuilds their digests and paths.
+    static func release(
+        revision: Int,
+        parent: MagicDrillRelease? = nil,
+        ancestors: [String: String]? = nil,
+        parentRevision: Int? = nil,
+        parentManifestSHA256: String? = nil,
+        replacing: [String: Data] = [:]
+    ) throws -> MagicDrillRelease {
+        let parentRevision = parentRevision ?? parent?.revision
+        let parentManifestSHA256 = parentManifestSHA256 ?? parent?.manifestSHA256
+        let (base, baseShards) = try base()
+        var shards = baseShards
+        for (id, bytes) in replacing { shards[id] = bytes }
+        let entries = try base.shards.map { entry -> CatalogShardEntry in
+            let bytes = try XCTUnwrap(shards[entry.id])
+            let sha = CatalogChannelWire.sha256Hex(bytes)
+            return CatalogShardEntry(id: entry.id, kind: entry.kind, path: "magic/v2/shards/\(sha).json",
+                                     sha256: sha, bytes: bytes.count, partitionKey: entry.partitionKey)
+        }
+        let payload = CatalogManifestPayload(
+            schemaVersion: base.schemaVersion, game: "magic", revision: revision,
+            status: CatalogChannelPublicationState.approved.rawValue, generation: "magic-v2-\(revision)",
+            policyVersion: base.policyVersion, capturedAt: base.capturedAt,
+            totalShardBytes: entries.reduce(0) { $0 + $1.bytes }, summary: base.summary, shards: entries,
+            reviewID: "drill-\(revision)", parentRevision: parentRevision,
+            parentManifestSHA256: parentManifestSHA256, ancestors: ancestors
+        )
+        let manifestBytes = try CatalogChannelWire.signEnvelope(
+            payload: CatalogChannelWire.canonicalJSONData(payload), keyID: keyID, privateKey: key
+        )
+        let manifestSHA = CatalogChannelWire.sha256Hex(manifestBytes)
+        let manifestPath = "magic/v2/manifests/\(manifestSHA).json"
+        let pointer = CatalogPointerPayload(
+            schemaVersion: 2, game: "magic", revision: revision,
+            status: CatalogChannelPublicationState.approved.rawValue, generation: payload.generation,
+            policyVersion: payload.policyVersion, publishedAt: base.capturedAt, manifestPath: manifestPath,
+            manifestSHA256: manifestSHA, manifestBytes: manifestBytes.count,
+            parentRevision: parentRevision, parentManifestSHA256: parentManifestSHA256,
+            reviewID: payload.reviewID
+        )
+        let pointerBytes = try CatalogChannelWire.signEnvelope(
+            payload: CatalogChannelWire.canonicalJSONData(pointer), keyID: keyID, privateKey: key
+        )
+        var files = [manifestPath: manifestBytes, "magic/v2/current.json": pointerBytes]
+        for entry in entries { files[entry.path] = shards[entry.id] }
+        let verified = try CatalogChannelWire.verifyManifestEnvelope(
+            manifestBytes, expectedGame: "magic", keys: [keyID: key.publicKey], now: .distantFuture
+        )
+        return MagicDrillRelease(revision: revision, manifestBytes: manifestBytes, manifest: verified,
+                                 shards: Dictionary(uniqueKeysWithValues: entries.map { ($0.id, shards[$0.id]!) }),
+                                 files: files)
+    }
+}
+
+final class Stage4MagicDeliveryDrillTests: XCTestCase {
+    private var root: URL!
+    private var server: MagicDrillServer!
+    private var bundled: MagicDrillRelease!
+
+    override func setUpWithError() throws {
+        root = FileManager.default.temporaryDirectory.appendingPathComponent("Stage4MagicDrills-\(UUID())")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        server = MagicDrillServer()
+        let server = server!
+        MagicDrillURLProtocol.handler = { server.handle($0) }
+        bundled = try MagicDrillFixture.release(revision: 1)
+    }
+
+    override func tearDown() {
+        MagicDrillURLProtocol.handler = nil
+        try? FileManager.default.removeItem(at: root)
+        super.tearDown()
+    }
+
+    private func coordinator(
+        _ mode: MagicCatalogV2Coordinator.Mode, freeDiskBytes: Int64? = nil
+    ) throws -> MagicCatalogV2Coordinator {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MagicDrillURLProtocol.self]
+        let shardStore = freeDiskBytes.map { free in
+            CatalogShardStore(
+                rootURL: MagicCatalogV2Coordinator.channelRoot(root.appendingPathComponent("channel"), mode: mode),
+                safetyMarginBytes: 1_024 * 1_024, freeDiskSpaceBytes: { _ in free }
+            )
+        }
+        return MagicCatalogV2Coordinator(
+            rootURL: root.appendingPathComponent("channel"), endpoint: MagicDrillFixture.endpoint,
+            keys: [MagicDrillFixture.keyID: MagicDrillFixture.key.publicKey], mode: mode,
+            bundled: try bundled.catalog(), cooldown: 0, configuration: configuration, shardStore: shardStore
+        )
+    }
+
+    /// Hosted revisions name the bundled envelope in `ancestors`: the shared
+    /// ancestry rule counts a parent digest only when `parentRevision` is nil.
+    private func hosted(_ revision: Int, parent: MagicDrillRelease? = nil) throws -> MagicDrillRelease {
+        let parent = parent ?? bundled!
+        var ancestors = ["1": bundled.manifestSHA256]
+        ancestors[String(parent.revision)] = parent.manifestSHA256
+        return try MagicDrillFixture.release(revision: revision, parent: parent, ancestors: ancestors)
+    }
+
+    private func revision(_ coordinator: MagicCatalogV2Coordinator) async -> Int {
+        await coordinator.catalog().manifest.payload.revision
+    }
+
+    func testFreshInstallFollowsAHostedRevisionChainedToTheBundledEnvelope() async throws {
+        let source = try coordinator(.localShadow)
+        server.publish(try hosted(2))
+        let result = await source.refresh(force: true)
+        guard case .activated(revision: 2, _) = result else { return XCTFail("\(result)") }
+        let cards = try await source.catalog().cards(inSet: "lea")
+        let revision1 = await revision(source)
+        XCTAssertEqual(revision1, 2)
+        XCTAssertTrue(cards.contains { $0.name == "Black Lotus" })
+    }
+
+    func testAHostedRevisionThatDoesNotListTheBundledEnvelopeAsAncestorIsRejected() async throws {
+        let unrelated = try MagicDrillFixture.release(revision: 1, replacing: [
+            "supplement:printing-families": Data(#"{"families":{}}"#.utf8),
+        ])
+        for candidate in [
+            try MagicDrillFixture.release(revision: 2, parent: unrelated, ancestors: ["1": unrelated.manifestSHA256]),
+            // Naming the bundled envelope only as parent does not anchor a fresh install.
+            try MagicDrillFixture.release(revision: 2, parent: bundled),
+        ] {
+            let source = try coordinator(.localShadow)
+            server.publish(candidate)
+            let result = await source.refresh(force: true)
+            guard case .rejected = result else { return XCTFail("\(result)") }
+            let revision2 = await revision(source)
+            XCTAssertEqual(revision2, 1)
+        }
+    }
+
+    func testLocalAuthorityWaitsForTheCollectionBeforeActivating() async throws {
+        let source = try coordinator(.localAuthority)
+        server.publish(try hosted(2))
+        await source.refreshAtLaunch()
+        let early = await source.refresh(force: true)
+        let earlyReconcile = await source.reconcilePendingActivation()
+        XCTAssertEqual(early, .disabled)
+        XCTAssertEqual(earlyReconcile, .disabled)
+        XCTAssertEqual(server.requestCount, 0, "No download before the collection can accept a revision")
+
+        await source.bind { _ in false }
+        var result = await source.refresh(force: true)
+        XCTAssertEqual(result, .pendingActivation(revision: 2))
+        let revision3 = await revision(source)
+        XCTAssertEqual(revision3, 1)
+
+        let accepted = Locked<[Int]>([])
+        await source.bind { catalog in
+            accepted.mutate { $0.append(catalog.manifest.payload.revision) }
+            return true
+        }
+        result = await source.reconcilePendingActivation()
+        guard case .activated(revision: 2, _) = result else { return XCTFail("\(result)") }
+        XCTAssertEqual(accepted.value, [2])
+        let revision4 = await revision(source)
+        XCTAssertEqual(revision4, 2)
+    }
+
+    func testARevisionShadowActivatedIsNeverRestoredAsTheAuthorityCatalog() async throws {
+        do {
+            let shadow = try coordinator(.localShadow)
+            server.publish(try hosted(2))
+            let result = await shadow.refresh(force: true)
+            guard case .activated(revision: 2, _) = result else { return XCTFail("\(result)") }
+        }
+        server.offline = true
+        let authority = try coordinator(.localAuthority)
+        let accepted = Locked<[Int]>([])
+        await authority.bind { catalog in
+            accepted.mutate { $0.append(catalog.manifest.payload.revision) }
+            return true
+        }
+        let restored = await revision(authority)
+        XCTAssertEqual(restored, 1, "Authority starts from the bundled seed, not the shadow acknowledgement")
+
+        server.offline = false
+        let result = await authority.refresh(force: true)
+        guard case .activated(revision: 2, _) = result else { return XCTFail("\(result)") }
+        XCTAssertEqual(accepted.value, [2], "The collection accepts the revision itself")
+    }
+
+    func testRelaunchOfflineKeepsTheAcknowledgedRevisionAndRefusesRollback() async throws {
+        let second = try hosted(2)
+        let third = try hosted(3, parent: second)
+        do {
+            let source = try coordinator(.localShadow)
+            server.publish(third)
+            let result = await source.refresh(force: true)
+            guard case .activated(revision: 3, _) = result else { return XCTFail("\(result)") }
+        }
+        server.offline = true
+        let relaunched = try coordinator(.localShadow)
+        let revision5 = await revision(relaunched)
+        XCTAssertEqual(revision5, 3)
+        let cards = try await relaunched.catalog().cards(inSet: "lea")
+        XCTAssertFalse(cards.isEmpty, "Activated shards stay readable offline")
+
+        server.offline = false
+        server.publish(second)
+        _ = await relaunched.refresh(force: true)
+        let revision6 = await revision(relaunched)
+        XCTAssertEqual(revision6, 3)
+    }
+
+    func testACorruptHostedShardIsNeverActivated() async throws {
+        let source = try coordinator(.localShadow)
+        let next = try hosted(2)
+        server.publish(next)
+        let entry = try XCTUnwrap(next.manifest.payload.shards.first { $0.id == "set:lea" })
+        server.corrupt(entry.path)
+        let result = await source.refresh(force: true)
+        guard case .rejected = result else { return XCTFail("\(result)") }
+        let revision7 = await revision(source)
+        XCTAssertEqual(revision7, 1)
+    }
+
+    func testAnInstallSkipsRevisionsItNeverSaw() async throws {
+        let source = try coordinator(.localShadow)
+        let second = try hosted(2)
+        server.publish(second)
+        _ = await source.refresh(force: true)
+        // Revisions 3 and 4 were published while this device was away.
+        let missed = String(repeating: "a", count: 64)
+        let fifth = try MagicDrillFixture.release(
+            revision: 5, parent: nil, ancestors: ["1": bundled.manifestSHA256, "2": second.manifestSHA256, "4": missed],
+            parentRevision: 4, parentManifestSHA256: missed
+        )
+        server.publish(fifth)
+        let result = await source.refresh(force: true)
+        XCTAssertEqual(result, .activated(revision: 5, previousRevision: 2))
+        let revision = await revision(source)
+        XCTAssertEqual(revision, 5)
+    }
+
+    func testAnInterruptedUpdateReusesShardsItAlreadyHas() async throws {
+        let source = try coordinator(.localShadow)
+        let second = try hosted(2)
+        server.publish(second)
+        _ = await source.refresh(force: true)
+
+        let third = try MagicDrillFixture.release(
+            revision: 3, parent: second, ancestors: ["1": bundled.manifestSHA256, "2": second.manifestSHA256],
+            replacing: ["supplement:printing-families": Data(#"{"families":{}}"#.utf8)]
+        )
+        server.publish(third)
+        let changed = try XCTUnwrap(third.manifest.payload.shards.first { $0.id == "supplement:printing-families" })
+        server.corrupt(changed.path)
+        let interrupted = await source.refresh(force: true)
+        guard case .rejected = interrupted else { return XCTFail("\(interrupted)") }
+        let kept = await revision(source)
+        XCTAssertEqual(kept, 2)
+
+        let lea = try XCTUnwrap(third.manifest.payload.shards.first { $0.id == "set:lea" })
+        let fetchedBefore = server.requests(for: lea.path)
+        server.publish(third)
+        let resumed = await source.refresh(force: true)
+        XCTAssertEqual(resumed, .activated(revision: 3, previousRevision: 2))
+        XCTAssertEqual(server.requests(for: lea.path), fetchedBefore, "An installed shard is not downloaded again")
+    }
+
+    func testLowDiskSpaceRefusesAnUpdateBeforeChangingTheCatalog() async throws {
+        let source = try coordinator(.localShadow, freeDiskBytes: 1_024)
+        server.publish(try hosted(2))
+        let result = await source.refresh(force: true)
+        guard case .rejected = result else { return XCTFail("\(result)") }
+        let revision = await revision(source)
+        XCTAssertEqual(revision, 1)
+        let cards = try await source.catalog().cards(inSet: "lea")
+        XCTAssertFalse(cards.isEmpty, "The bundled catalog still answers")
+    }
+
+    func testARevisionMustKeepPublishedMigrationHistory() throws {
+        let migration = Data(#"{"migrations":{"00000000-0000-4000-8000-000000000999":{"strategy":"delete"}}}"#.utf8)
+        let withHistory = try MagicDrillFixture.release(revision: 2, parent: bundled,
+                                                        replacing: ["supplement:migrations": migration])
+        let dropped = try MagicDrillFixture.release(revision: 3, parent: withHistory)
+        XCTAssertNoThrow(try MagicCatalogV2Coordinator.validateTransition(
+            from: bundled.catalog(), to: withHistory.catalog()))
+        XCTAssertThrowsError(try MagicCatalogV2Coordinator.validateTransition(
+            from: withHistory.catalog(), to: dropped.catalog())) {
+            XCTAssertEqual($0 as? MagicCatalogV2Coordinator.TransitionError, .migrationHistoryDropped)
+        }
+        XCTAssertThrowsError(try MagicCatalogV2Coordinator.validateTransition(
+            from: withHistory.catalog(), to: bundled.catalog())) {
+            XCTAssertEqual($0 as? MagicCatalogV2Coordinator.TransitionError, .revisionNotNewer)
+        }
+    }
+}
+
+private final class Locked<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: Value
+    init(_ value: Value) { stored = value }
+    var value: Value { lock.withLock { stored } }
+    func mutate(_ body: (inout Value) -> Void) { lock.withLock { body(&stored) } }
+}
