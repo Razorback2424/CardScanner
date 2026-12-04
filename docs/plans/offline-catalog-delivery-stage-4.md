@@ -89,7 +89,7 @@ Yu-Gi-Oh! v2 holds 47,956 printings in about 36 MB. Magic has about 2.3 times as
     - The two tests that need the unsigned seed skip once a signed seed replaces it.
     - The seed's 9.0 MB in git history stands by owner decision.
   - Still open: card-page, search and scan-resolution comparisons have their surfaces but no callers yet. `not_found` migration follow-through waits for the price path to reach the local catalog.
-- **PR 4.7, 2026-12-04, uncommitted.** Simulator evidence only, on the unsigned test seed.
+- **PR 4.7, 2026-12-04, committed in `cf278704`.** Simulator evidence only, on the unsigned test seed.
   - With Magic v2 on, `remote-authority` is now local authority for Browse. Scan keeps the v1 registry until PR 4.8. Nothing installs until the collection binds, so Browse shows the bundled seed, and refresh never asks for the v1 release.
   - `MagicLocalBrowse` serves:
     - the Browse-eligible sets from `meta`, each with its tile hints, so the set grid never opens a set shard or searches Scryfall for artwork;
@@ -107,11 +107,18 @@ Yu-Gi-Oh! v2 holds 47,956 printings in about 36 MB. Magic has about 2.3 times as
   - The One Piece, Pokémon, Yu-Gi-Oh! and other Browse suites pass unchanged (588 tests in all).
   - Review fixes, 2026-12-04: an external review found the offline detail fallback sat in the shared detail path. It turned every Scryfall failure into an unpriced card, which replaced a cached priced detail, hid Retry and could start the paid fallback during a Scryfall outage. The fallback moved to the installed-detail path. The review also found that set pages sorted by parsing dates on every comparison and summarized the whole set for each page, that search pages could exceed 175, and that a failed seed left blank set artwork. All are fixed. 722 tests across the Browse, Magic, release-channel and Pokémon detail suites pass, with 6 skips from existing seed and environment guards.
   - Still open:
-    - Prices: local pages carry no price until PR 4.6 routes price reads and sort-by-price through the price store. Authority must not be turned on for users before then.
+    - Prices: local pages carry no embedded price. Sort-by-price and grid prices now batch through `/cards/collection` (PR 4.6, below); the rest of PR 4.6 must land before authority is turned on for users.
     - Activation: when the collection binds and a hosted revision activates, Browse must drop its cached set list; that wiring comes with the acceptance consumer.
     - Search: collector-number search is not built. A broad word such as "Island" still decodes many sets across later pages.
     - Correction picker: with local authority, a Magic correction saves the local printing, which has no price, so the owned copy waits for its first price check. PR 4.6 price-store reads close this.
     - Membership parity against live Scryfall for fixture sets rests on the build tooling's full-tree parity (every set and printing). No Browse-level live comparison has been run.
+- **PR 4.6, Browse batching and `not_found`, 2026-12-04, uncommitted.** Simulator evidence only.
+  - `ScryfallService.fetchCollection` decodes Scryfall's `not_found` list. `classifyMagicBatchResponse` now requires every requested ID to come back exactly once or be listed as not found. The whole batch is untrusted for a card nobody asked for, a card returned twice, a `not_found` entry nobody asked for or with no ID, a card in both lists, or an omitted card with no `not_found` list to account for it. A listed ID is `notFound`, which price refresh still records as a plain failure.
+  - In local authority, Browse sort-by-price and grid prices group Magic printings 75 at a time and price each group from one `/cards/collection` request, priced in memory as a detail fetch would be. Quotes from the price store still overlay first, and the new quotes are stored there. A failed request or a mismatched response leaves every printing unresolved, never unpriced; a not-found card stays unresolved. `legacy-live` and shadow are unchanged, because their live pages already carry prices.
+  - When every finish of a printing is priced together, a confirmed "no USD price" from a named source is now recorded in the price store, as it already was for a single finish, so an older saved quote is retired.
+  - Tests: 160 Alpha printings take 3 requests, with a `not_found` gap in the middle; a response with an unrequested card, one that omits a card without a `not_found` list, and a server error each price nothing; classifier cases for each refusal above. After a review of this slice, 872 tests across the Browse, Magic, price refresh, release-channel and Pokémon price suites pass.
+  - Batched cards do not seed the detail cache, so opening one after sorting still makes its own detail request.
+  - Still open in PR 4.6: following a `merge` migration to its new printing for display and pricing; the purchase-link rule for rows saved from a local card; the vendor ledger skip list; the outage drill (429, 5xx, timeout) and portfolio continuity tests; the correction picker saving an unpriced local printing.
 
 ## Entry prerequisites
 
