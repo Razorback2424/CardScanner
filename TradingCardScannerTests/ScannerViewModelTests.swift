@@ -1917,6 +1917,89 @@ final class ScannerViewModelTests: XCTestCase {
         XCTAssertEqual(try context().fetch(FetchDescriptor<InventoryEvent>()).count, eventCount)
     }
 
+    /// Stage 4, PR 4.6: in Magic local authority the correction picker hands
+    /// over the local printing, which has no embedded price. The saved or
+    /// corrected copy shows a dated quote the price store already holds,
+    /// checks Scryfall once, and never reads as "no USD price" or retires the
+    /// stored quote.
+    func testMagicCorrectionToALocalPrintingReadsTheStoredQuote() async throws {
+        func local(_ id: String, _ number: String) throws -> CatalogCardDetails {
+            let json = #"{"id":"\#(id)","name":"Fixture \#(number)","set":"tst","set_name":"Test Set","collector_number":"\#(number)","lang":"en","digital":false,"frame":"2015","released_at":"2026-02-06","finishes":["nonfoil"]}"#
+            let set = CatalogSet(catalogID: CatalogSetID(game: .magic, providerID: "tst"), name: "Test Set",
+                                 code: "TST", logoURL: nil, symbolURL: nil, cardCount: 10, releaseDate: nil, sortRank: 0)
+            return CatalogCardDetails(card: .magic(try JSONDecoder().decode(ScryfallCard.self, from: Data(json.utf8))),
+                                      set: set, retrievedAt: .distantPast)
+        }
+        let original = try local("3f0a1f52-0000-4000-8000-000000000001", "001")
+        let corrected = try local("3f0a1f52-0000-4000-8000-000000000002", "002")
+        let dated = Date.now.addingTimeInterval(-3 * 86_400)
+        let storedQuote = PriceLookup.price(NormalizedPrice(unitMarketPriceUSD: 2.00, currencyCode: "USD",
+            source: .scryfall, sourceVariantID: "usd", sourceUpdatedAt: nil, fetchedAt: dated))
+        let key = PriceRecord.key(game: .magic, printingID: corrected.card.providerID,
+                                  variantID: PhysicalVariant.nonfoil.id, treatmentIDs: [])
+
+        enum Network { case online, offline }
+        for (network, hasStoredQuote) in [(Network.online, true), (.offline, true), (.offline, false)] {
+            let label = "\(network), stored quote: \(hasStoredQuote)"
+            let checks = ScannerMagicPriceStub.Calls()
+            let stub = ScannerMagicPriceStub(calls: checks) { request in
+                guard network == .online else { throw URLError(.notConnectedToInternet) }
+                return .price(NormalizedPrice(unitMarketPriceUSD: request.identity.printingID == corrected.card.providerID
+                    ? 3.50 : 1.00, currencyCode: "USD", source: .scryfall, sourceVariantID: "usd",
+                    sourceUpdatedAt: nil, fetchedAt: .now))
+            }
+            let model = try makeModel(variants: [.normal], gradedOutcome: .unavailable, priceQuoteService:
+                PriceQuoteService(registry: .standard, adapters: try GamePriceAdapterRegistry(adapters: [stub])))
+            if hasStoredQuote {
+                let prices = PriceStore(context: context())
+                XCTAssertTrue(prices.store(storedQuote, game: .magic, printingID: corrected.card.providerID,
+                                           variantID: PhysicalVariant.nonfoil.id, treatmentIDs: []))
+                XCTAssertTrue(prices.store(.price(NormalizedPrice(unitMarketPriceUSD: 1.25, currencyCode: "USD",
+                    source: .scryfall, sourceVariantID: "usd", sourceUpdatedAt: nil, fetchedAt: dated)),
+                    game: .magic, printingID: original.card.providerID, variantID: PhysicalVariant.nonfoil.id,
+                    treatmentIDs: []))
+                try context().save()
+            }
+            // Saving from Needs attention reads the store the same way.
+            model.fileUnresolvedForTesting(ScanSubject(identifier: .magic(setCode: "TST", collectorNumber: "001",
+                                                                          language: "en")), reason: .noConfirmedMatch)
+            let row = try XCTUnwrap(model.unresolvedScans.first)
+            model.resolveUnresolved(id: row.id, choice: .catalog(original, printRun: nil, variant: .nonfoil))
+            await assertEventually { model.sessionScans.count == 1 && model.sessionScans.first?.isPricePending == false }
+            XCTAssertEqual(model.sessionScans.first?.price.usablePrice?.unitMarketPriceUSD,
+                           network == .online ? 1.00 : hasStoredQuote ? 1.25 : nil, "\(label): first save")
+            let scan = try XCTUnwrap(model.sessionScans.first)
+            let before = checks.count
+
+            let outcome = await model.replace(scanID: scan.id, with: corrected, variant: .nonfoil)
+            XCTAssertEqual(outcome, .saved, label)
+            await assertEventually { model.sessionScans.first?.isPricePending == false }
+            XCTAssertEqual(checks.count - before, 1, "\(label): one live check for the corrected printing")
+
+            let expected: PriceLookup? = switch (network, hasStoredQuote) {
+            case (.online, _): .price(NormalizedPrice(unitMarketPriceUSD: 3.50, currencyCode: "USD", source: .scryfall,
+                                                      sourceVariantID: "usd", sourceUpdatedAt: nil, fetchedAt: .now))
+            case (.offline, true): storedQuote
+            case (.offline, false): nil
+            }
+            let shown = try XCTUnwrap(model.sessionScans.first?.price)
+            if let expected {
+                XCTAssertEqual(shown.usablePrice?.unitMarketPriceUSD, expected.usablePrice?.unitMarketPriceUSD, label)
+                if network == .offline {
+                    XCTAssertEqual(shown.usablePrice?.fetchedAt, dated, "\(label): the stored quote keeps its date")
+                }
+            } else {
+                XCTAssertEqual(shown, .unavailable(nil), "\(label): not checked, never \"no USD price\"")
+            }
+            XCTAssertEqual(model.receipt?.price, model.sessionScans.first?.price, label)
+            let record = PriceStore(context: ModelContext(container!)).record(forKey: key)
+            XCTAssertEqual(record?.effectiveUnitMarketPriceUSD,
+                           network == .online ? 3.50 : hasStoredQuote ? 2.00 : nil, label)
+            XCTAssertNil(record?.lastFailureAt, "\(label): an offline check records no failure")
+            model.endSession()
+        }
+    }
+
     func testImpossibleGradedLabelPrintRunIsDroppedBeforePersistence() async throws {
         let model = try makeModel(
             variants: [.normal],
@@ -6247,5 +6330,27 @@ final class PokemonCatalogOutageClassificationTests: XCTestCase {
         XCTAssertTrue(UnresolvedReason.providerUnavailable.isCatalogLookupOutage)
         XCTAssertFalse(UnresolvedReason.interrupted.isCatalogLookupOutage)
         XCTAssertFalse(UnresolvedReason.saveFailed(inMemoryCandidateID: nil).isCatalogLookupOutage)
+    }
+}
+
+/// A Magic price adapter that answers each live check from a closure and
+/// counts the checks.
+private struct ScannerMagicPriceStub: GamePriceAdapter {
+    final class Calls: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stored = 0
+        var count: Int { lock.withLock { stored } }
+        func record() { lock.withLock { stored += 1 } }
+    }
+
+    let game: CardGame = .magic
+    let calls: Calls
+    let answer: @Sendable (GamePriceRequest) throws -> PriceLookup
+    var allowsProviderFallback: Bool { false }
+    var supportsStoredPrintingRefresh: Bool { true }
+
+    func refresh(_ request: GamePriceRequest) async throws -> PriceLookup {
+        calls.record()
+        return try answer(request)
     }
 }

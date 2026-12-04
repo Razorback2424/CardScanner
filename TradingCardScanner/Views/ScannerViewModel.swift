@@ -4250,7 +4250,10 @@ final class ScannerViewModel: ObservableObject {
             catalogRetrievedAt: scan.catalogRetrievedAt,
             options: scan.options,
             mutation: mutation,
-            price: correctionReceipt.retainedGradedQuote ?? correctedLookup,
+            price: correctionReceipt.retainedGradedQuote ?? (scan.subject.slab == nil
+                ? storedQuoteIfUnchecked(correctedLookup, for: scan.card, variant: variant,
+                                         pokemonPrintRun: scan.pokemonPrintRun)
+                : correctedLookup),
             isGradedPricePending: needsGradedLookup,
             isIdentityReplaced: scan.isIdentityReplaced
         )
@@ -4357,7 +4360,8 @@ final class ScannerViewModel: ObservableObject {
             catalogRetrievedAt: details.retrievedAt,
             options: VariantResolver.options(for: evidence),
             mutation: mutation,
-            price: lookup,
+            price: storedQuoteIfUnchecked(lookup, for: details.card, variant: variant,
+                                          pokemonPrintRun: pokemonPrintRun),
             isIdentityReplaced: true
         )
         if let index = sessionScans.firstIndex(where: { $0.id == scan.id }) {
@@ -5558,6 +5562,10 @@ final class ScannerViewModel: ObservableObject {
         mutation: CollectionMutation
     ) {
         dismissSlabConversionOffer()
+        let shownPrice = candidate.subject.slab == nil
+            ? storedQuoteIfUnchecked(candidate.price, for: candidate.card, variant: candidate.resolved.variant,
+                                     pokemonPrintRun: candidate.pokemonPrintRun)
+            : candidate.price
         let scan = RecentScan(
             subject: candidate.subject,
             card: candidate.card,
@@ -5566,7 +5574,7 @@ final class ScannerViewModel: ObservableObject {
             catalogRetrievedAt: candidate.catalogRetrievedAt,
             options: candidate.options,
             mutation: mutation,
-            price: candidate.price,
+            price: shownPrice,
             isGradedPricePending: candidate.isGradedPricePending
         )
         let committed = CommittedSessionScan(
@@ -5660,7 +5668,7 @@ final class ScannerViewModel: ObservableObject {
                     .joined(separator: " · "),
                 treatmentDiagnostics: candidate.card.magicTreatmentDiagnostics,
                 thumbnailURL: scan.thumbnailURL,
-                price: candidate.price,
+                price: shownPrice,
                 isGradedPricePending: candidate.isGradedPricePending,
                 isGraded: candidate.subject.slab != nil,
                 resolution: candidate.resolved.resolution
@@ -6232,6 +6240,24 @@ final class ScannerViewModel: ObservableObject {
         endOneCardScan(encounterID: candidate.encounterID, outcome: "catalog-acquisition-stale")
         show(ScanNote(text: "The catalog changed. Review this card again in Needs attention.", tone: .problem))
         feedback.problem()
+    }
+
+    /// A local Magic printing (Stage 4 local authority) carries no price, which
+    /// reads as not checked. Show the dated quote the price store already holds
+    /// for that printing, finish and treatment instead. This only reads: the
+    /// collection write and the queued live check still use the catalog lookup.
+    private func storedQuoteIfUnchecked(
+        _ catalogLookup: PriceLookup,
+        for card: IdentifiedCard,
+        variant: PhysicalVariant?,
+        pokemonPrintRun: PokemonPrintRun?
+    ) -> PriceLookup {
+        guard card.game == .magic, catalogLookup == .unavailable(nil),
+              let priceCheckCoordinator else { return catalogLookup }
+        let key = CatalogQuoteKey.make(game: card.game, providerID: card.providerID, printRun: pokemonPrintRun,
+                                       variantID: variant?.id,
+                                       treatmentIDs: card.magicTreatments(for: variant).map(\.id))
+        return priceCheckCoordinator.savedOwnedQuote(for: key).usablePrice.map(PriceLookup.price) ?? catalogLookup
     }
 
     /// Price metadata is secondary to a successful collection mutation. This
