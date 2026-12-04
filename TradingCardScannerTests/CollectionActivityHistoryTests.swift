@@ -67,6 +67,49 @@ final class CollectionActivityHistoryTests: XCTestCase {
         XCTAssertEqual(TCGplayerLinkBuilder.destination(for: updated)?.url.path, "/product/123456")
     }
 
+    /// Stage 4 (PR 4.6, D7): a local-catalog Magic printing carries no prices
+    /// and no Scryfall purchase link. Adding a copy from one must never clear
+    /// a link saved from a live response's `purchase_uris`, while a TCGplayer
+    /// ID it does carry still builds the exact product link.
+    func testLocalMagicCardNeverClearsASavedPurchaseLink() throws {
+        let context = try makeContext()
+        let store = CollectionStore(context: context)
+        func magic(_ extra: String) throws -> IdentifiedCard {
+            .magic(try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+            {"id":"00000000-0000-4000-8000-000000000d01","name":"Linked","set":"tst","set_name":"Test",\
+            "collector_number":"7","lang":"en","digital":false,"finishes":["nonfoil"]\(extra)}
+            """.utf8)))
+        }
+        let resolved = ResolvedVariant(variant: .nonfoil, resolution: .userConfirmed)
+        let live = try magic(#","prices":{"usd":"2.00"},"purchase_uris":{"tcgplayer":"https://www.tcgplayer.com/product/424242"}"#)
+        let key = try store.add(live, resolved: resolved).collectionKey
+        let saved = try XCTUnwrap(store.card(forKey: key))
+        XCTAssertEqual(saved.tcgplayerProductID, "424242", "Scryfall's product page also names the product")
+        XCTAssertEqual(saved.tcgplayerURL, "https://www.tcgplayer.com/product/424242")
+
+        // The local form of the same printing: no prices, no purchase link.
+        _ = try store.add(try magic(""), resolved: resolved)
+        let kept = try XCTUnwrap(store.card(forKey: key))
+        XCTAssertEqual(kept.quantity, 2)
+        XCTAssertEqual(kept.tcgplayerURL, "https://www.tcgplayer.com/product/424242")
+        XCTAssertEqual(kept.tcgplayerProductID, "424242")
+        XCTAssertEqual(TCGplayerLinkBuilder.destination(for: kept)?.url.path, "/product/424242")
+
+        // A local printing that carries a TCGplayer ID supplies the exact product.
+        _ = try store.add(try magic(#","tcgplayer_id":515151"#), resolved: resolved)
+        let upgraded = try XCTUnwrap(store.card(forKey: key))
+        XCTAssertEqual(upgraded.quantity, 3)
+        XCTAssertEqual(upgraded.tcgplayerProductID, "515151")
+        XCTAssertEqual(TCGplayerLinkBuilder.destination(for: upgraded)?.url.path, "/product/515151")
+
+        // A new row saved from a local card links only through its TCGplayer ID.
+        let other = try store.add(.magic(try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+        {"id":"00000000-0000-4000-8000-000000000d02","name":"Unlinked","set":"tst","set_name":"Test",\
+        "collector_number":"8","lang":"en","digital":false,"finishes":["nonfoil"]}
+        """.utf8))), resolved: resolved)
+        XCTAssertNil(try XCTUnwrap(store.card(forKey: other.collectionKey)).tcgplayerURL)
+    }
+
     func testHistoryReloadBuildsACompleteSnapshotFor1500OwnedCards() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
