@@ -1755,6 +1755,80 @@ final class PricingTests: XCTestCase {
         XCTAssertEqual(row.tcgplayerURL, "https://www.tcgplayer.com/product/680481")
     }
 
+    /// Stage 4, D9: a product the Magic reconciliation ledger holds for one
+    /// printing is never a vendor handle for it. Other printings, purchase
+    /// links and the saved product ID are unchanged.
+    @MainActor
+    func testMagicVendorLookupsSkipALedgerHeldProduct() throws {
+        func magic(_ id: String, product: Int) throws -> IdentifiedCard {
+            .magic(try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+            {"id":"\(id)","name":"Held","set":"tst","set_name":"Test","collector_number":"9","lang":"en",\
+            "digital":false,"finishes":["nonfoil"],"tcgplayer_id":\(product)}
+            """.utf8)))
+        }
+        let heldID = "00000000-0000-4000-8000-0000000000e1"
+        let held = try magic(heldID, product: 700)
+        let other = try magic("00000000-0000-4000-8000-0000000000e2", product: 700)
+        let row = CollectedCard(card: held, resolved: .init(variant: .nonfoil, resolution: .userConfirmed))
+        row.justTCGCardID = "cached-card"
+        row.justTCGVariantID = "cached-variant"
+        var target = PriceTarget(game: .magic, printingID: heldID, catalogPrintingID: heldID,
+            setCode: "TST", variantID: PhysicalVariant.nonfoil.id, importedIdentity: nil,
+            catalogMetadataCheckedAt: nil, lastFailureAt: nil, hasPrice: false, lastCheckedAt: nil, justTCGFetchedAt: nil)
+        target.tcgplayerProductID = "700"
+        target.justTCGCardID = "cached-card"
+
+        // Without a hold, every path uses the product as today.
+        XCTAssertEqual(row.tcgplayerProductID, "700")
+        XCTAssertEqual(PriceFallbackQuoteResolver.directLookups(card: held, variant: .nonfoil), [.tcgplayerID("700")])
+        XCTAssertEqual(PriceRefreshController.FallbackCandidate(target: target, card: held).externalLookups,
+                       [.tcgplayerID("700")])
+
+        MagicVendorHolds.$overrideForTesting.withValue([heldID: ["700"]]) {
+            XCTAssertNil(CardPricing.tcgplayerProductID(for: held, variant: .nonfoil, printRun: nil))
+            XCTAssertTrue(PriceFallbackQuoteResolver.directLookups(card: held, variant: .nonfoil).isEmpty)
+            XCTAssertEqual(CardPricing.tcgplayerProductID(for: other, variant: .nonfoil, printRun: nil), 700,
+                           "The hold names a printing and product pair, not the product alone")
+            XCTAssertEqual(TCGplayerLinkBuilder.url(for: held, variant: .nonfoil)?.path, "/product/700",
+                           "Purchase links are unchanged")
+
+            let stored = PriceFallbackCardInput(card: row, variant: .nonfoil, pokemonPrintRun: nil)
+            XCTAssertTrue(stored.lookupCandidates.isEmpty)
+            XCTAssertNil(stored.exactPhysicalProductID)
+            XCTAssertNil(stored.marketVariantID)
+
+            let history = CardMarketHistoryRequest(card: row)
+            XCTAssertNil(history.exactProductID)
+            XCTAssertNil(history.marketVariantID)
+            XCTAssertTrue(history.lookups.isEmpty)
+            // A slab's history needs the variant its graded picker selected.
+            row.itemKindRaw = CollectionItemKind.gradedCard.rawValue
+            XCTAssertEqual(CardMarketHistoryRequest(card: row).marketVariantID, "cached-variant")
+            row.itemKindRaw = CollectionItemKind.rawCard.rawValue
+            XCTAssertTrue(CardMarketHistoryRequest(card: held, variant: .nonfoil, printRun: nil).lookups.isEmpty)
+
+            let candidate = PriceRefreshController.FallbackCandidate(target: target, card: held)
+            XCTAssertTrue(candidate.hasVendorHold)
+            XCTAssertFalse(candidate.permitsStoredHandles)
+            XCTAssertTrue(candidate.externalLookups.isEmpty, "Refresh searches instead")
+            XCTAssertNil(candidate.exactPhysicalProductID)
+            // An imported row with only its saved handles is held the same way.
+            XCTAssertTrue(PriceRefreshController.FallbackCandidate(target: target, card: nil).externalLookups.isEmpty)
+            // A row merged into an unheld printing still ignores the handles
+            // cached under its own held printing.
+            let merged = PriceRefreshController.FallbackCandidate(target: target, card: other)
+            XCTAssertTrue(merged.hasVendorHold)
+            XCTAssertFalse(merged.permitsStoredHandles)
+        }
+
+        // A hold on another product leaves this printing's product in use.
+        MagicVendorHolds.$overrideForTesting.withValue([heldID: ["701"]]) {
+            XCTAssertEqual(PriceFallbackQuoteResolver.directLookups(card: held, variant: .nonfoil), [.tcgplayerID("700")])
+            XCTAssertEqual(PriceFallbackCardInput(card: row, variant: .nonfoil, pokemonPrintRun: nil).marketVariantID,
+                           nil, "A printing with any hold ignores its cached vendor handles")
+        }
+    }
+
     func testReviewedChecklistRegenerationUsesRecordedEvidence() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("reviewed-checklist-\(UUID())")
         let store = PokemonChecklistStore(root: root)

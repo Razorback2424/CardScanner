@@ -334,12 +334,15 @@ enum CardPricing {
 
     /// Exact provider product handles can recover a USD quote without a name
     /// search. Unreviewed edition handles cannot be borrowed from Unlimited.
+    /// A Magic product the reconciliation ledger holds for this printing is
+    /// never a vendor handle (D9).
     static func tcgplayerProductID(
         for card: IdentifiedCard, variant: PhysicalVariant?, printRun: PokemonPrintRun?
     ) -> Int? {
         if case let .magic(magic) = card.legacyIdentity {
-            guard printRun == nil else { return nil }
-            return magic.tcgplayerProductID(for: variant)
+            guard printRun == nil, let productID = magic.tcgplayerProductID(for: variant),
+                  !MagicVendorHolds.isHeld(printingID: magic.id, productID: String(productID)) else { return nil }
+            return productID
         }
         guard case let .pokemon(pokemon, _) = card.legacyIdentity, let variant,
               printRun != .shadowless else { return nil }

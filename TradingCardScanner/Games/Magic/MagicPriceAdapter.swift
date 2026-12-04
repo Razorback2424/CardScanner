@@ -50,3 +50,40 @@ struct MagicPriceAdapter: GamePriceAdapter {
         }
     }
 }
+
+/// Stage 4, D9: the Scryfall printing and TCGplayer product pairs the Magic
+/// reconciliation ledger marks as disagreeing (`marketplaceProductDisagrees`).
+/// The table is generated from the newest checked-in ledger by
+/// `scripts/write_magic_vendor_holds.py`.
+///
+/// The paid vendor fallback never looks a held product up for its printing,
+/// and ignores vendor handles cached for a printing with a hold, because they
+/// may have been resolved through that product. The identity-validated search
+/// still runs. Scryfall prices, purchase links and the product ID saved on a
+/// row are unchanged, and every other printing is untouched.
+enum MagicVendorHolds {
+    /// Lets a test supply holds without touching the generated table.
+    @TaskLocal static var overrideForTesting: [String: Set<String>]?
+
+    private static var table: [String: Set<String>] { overrideForTesting ?? ledgerProductsByPrinting }
+
+    static func isHeld(printingID: String?, productID: String?) -> Bool {
+        guard let printingID, let productID else { return false }
+        return table[printingID.lowercased()]?
+            .contains(productID.trimmingCharacters(in: .whitespacesAndNewlines)) == true
+    }
+
+    static func hasHold(printingID: String?) -> Bool {
+        guard let printingID else { return false }
+        return table[printingID.lowercased()]?.isEmpty == false
+    }
+
+    /// Drops held product lookups. Lookups of other kinds stay as they are.
+    static func filtering(_ lookups: [JustTCGBatchLookup], printingID: String?) -> [JustTCGBatchLookup] {
+        guard hasHold(printingID: printingID) else { return lookups }
+        return lookups.filter { lookup in
+            guard case let .tcgplayerID(id) = lookup else { return true }
+            return !isHeld(printingID: printingID, productID: id)
+        }
+    }
+}

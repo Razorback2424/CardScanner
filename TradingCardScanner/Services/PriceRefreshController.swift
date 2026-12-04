@@ -2002,7 +2002,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             let cachedVariant = candidate.permitsStoredHandles && candidate.exactPhysicalProductID == nil
                 ? (candidate.target.marketVariantID ?? identities.cachedVariantID(forKey: key, using: identityIndex))
                 : nil
-            let cachedCard = identities.cachedCardID(forKey: key, using: identityIndex)
+            let cachedCard = candidate.hasVendorHold ? nil : identities.cachedCardID(forKey: key, using: identityIndex)
             let external = candidate.externalLookups
             guard identities.fallbackCheckIsDue(
                 forKey: key,
@@ -2014,7 +2014,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 await publishFallbackProgress()
                 continue
             }
-            if cachedVariant == nil, cachedCard == nil, external.isEmpty,
+            if cachedVariant == nil, cachedCard == nil, external.isEmpty, !candidate.hasVendorHold,
                !identities.needsResolution(forKey: key, using: identityIndex) {
                 completed += 1
                 await publishFallbackProgress()
@@ -2134,8 +2134,9 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 variantID: candidate.target.variantID,
                 treatmentIDs: candidate.target.magicTreatmentIDsRaw
             )
-            let cached = identities.cachedCardID(forKey: key, using: identityIndex)
-            if cached == nil, !identities.needsResolution(forKey: key, using: identityIndex) {
+            // A held printing ignores its cached handle and searches again.
+            let cached = candidate.hasVendorHold ? nil : identities.cachedCardID(forKey: key, using: identityIndex)
+            if cached == nil, !candidate.hasVendorHold, !identities.needsResolution(forKey: key, using: identityIndex) {
                 completed += 1
                 await publishFallbackProgress()
                 continue
@@ -4317,7 +4318,18 @@ final class PriceRefreshController: ObservableObject {
             return ids.count == 1 ? ids.first : nil
         }
 
+        /// D9: the Magic reconciliation ledger holds a product for this
+        /// printing. Held products are never looked up, and a handle saved or
+        /// cached for the printing may have been resolved through one.
+        /// A merged row checks both the printing it merged into and its own
+        /// saved printing, under which its handles were cached.
+        var hasVendorHold: Bool {
+            target.game == .magic && (MagicVendorHolds.hasHold(printingID: card?.providerID)
+                || MagicVendorHolds.hasHold(printingID: target.catalogPrintingID ?? target.printingID))
+        }
+
         var permitsStoredHandles: Bool {
+            if hasVendorHold { return false }
             if let fresh = exactPhysicalProductID { return target.tcgplayerProductID == fresh }
             if target.game == .pokemon,
                let id = target.variantID,
