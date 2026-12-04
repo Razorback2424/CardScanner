@@ -266,12 +266,22 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         return cfg
     }
 
+    func testStagingOriginRequiresLocalConfiguration() throws {
+        let staging = "https://catalog-staging.scan-stash.com"
+        XCTAssertEqual(try YuGiOhCatalogV2Bootstrap.originBase(staging, allowsStaging: true).absoluteString, staging)
+        XCTAssertThrowsError(try YuGiOhCatalogV2Bootstrap.originBase(staging, allowsStaging: false))
+        XCTAssertThrowsError(try YuGiOhCatalogV2Bootstrap.originBase(staging + "/surprise", allowsStaging: true))
+        XCTAssertEqual(try YuGiOhCatalogV2Bootstrap.originBase("https://catalog.scan-stash.com", allowsStaging: false).host,
+                       "catalog.scan-stash.com")
+    }
+
     @MainActor
     private func bindAuthority(
         coordinator: YuGiOhCatalogV2Coordinator,
-        bundled: YuGiOhCatalog
+        bundled: YuGiOhCatalog,
+        existingContainer: ModelContainer? = nil
     ) async throws -> (ModelContainer, CardGameRuntimeContainer) {
-        let container = try ModelContainer(
+        let container = try existingContainer ?? ModelContainer(
             for: CollectionStorageModelSchema.full,
             configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)]
         )
@@ -291,6 +301,103 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         }
         _ = try XCTUnwrap(bound.runtime(for: .yuGiOh))
         return (container, bound)
+    }
+
+    @MainActor
+    func testExistingCollectionSurvivesAuthorityCutoverAndOfflineRelaunch() async throws {
+        var legacyObject = YuGiOhFixture.providerSupportedObject()
+        legacyObject["capturedAt"] = "2026-10-20T21:00:00Z"
+        let legacyBytes = try JSONSerialization.data(withJSONObject: legacyObject, options: [.sortedKeys])
+        let legacyCatalog = try YuGiOhCatalog(data: legacyBytes)
+        let printingID = try XCTUnwrap(legacyCatalog.printingByID.keys.first)
+        let oldPrinting = try YuGiOhCatalogAdapter(catalog: legacyCatalog).resolutionForExistingHolding(printingID).card
+        let physical = try XCTUnwrap(legacyCatalog.printingByID[printingID])
+        let finish = PhysicalVariant.yugiohFirstEdition
+        let oldKey = oldPrinting.collectionKey(variant: finish)
+        let oldPriceHandle = try XCTUnwrap(oldPrinting.marketProductIDsByVariant[finish.id])
+        let storeURL = root.appendingPathComponent("collection.store")
+        let schema = CollectionStorageModelSchema.full
+        func openCollection() throws -> ModelContainer {
+            try ModelContainer(for: schema, configurations: [
+                ModelConfiguration(schema: schema, url: storeURL, cloudKitDatabase: .none)
+            ])
+        }
+        do {
+            let legacyStore = try openCollection()
+            legacyStore.mainContext.insert(CollectedCard(
+                collectionKey: oldKey, game: .yuGiOh, providerID: oldPrinting.providerID,
+                name: oldPrinting.name, setName: oldPrinting.setName, setCode: oldPrinting.setCode,
+                cardNumber: oldPrinting.cardNumber, rarity: oldPrinting.rarity,
+                imageURL: oldPrinting.storedImageURL, thumbnailURL: oldPrinting.thumbnailImageURL?.absoluteString,
+                variant: finish, variantResolution: .imported, quantity: 3
+            ))
+            let managedPrice = PriceRecord(
+                key: PriceRecord.key(game: .yuGiOh, printingID: oldPrinting.providerID, variantID: finish.id),
+                game: .yuGiOh, printingID: oldPrinting.providerID, variantID: finish.id
+            )
+            XCTAssertTrue(managedPrice.apply(NormalizedPrice(
+                unitMarketPriceUSD: 5, currencyCode: "USD", source: .tcgCSV,
+                sourceVariantID: "tcgplayer:\(oldPriceHandle):1st Edition",
+                sourceUpdatedAt: legacyCatalog.capturedAt, fetchedAt: legacyCatalog.capturedAt,
+                catalogIdentity: YuGiOhPriceAdapter.mappingIdentity(physical, .first)
+            )))
+            legacyStore.mainContext.insert(managedPrice)
+            try legacyStore.mainContext.save()
+        }
+
+        let anchor = DrillFixture.shaHex(legacyBytes)
+        let (priv, pub) = try DrillFixture.keys()
+        var nextObject = legacyObject
+        nextObject["generation"] = "yugioh-en-cutover"
+        nextObject["capturedAt"] = "2026-10-21T21:00:00Z"
+        let release = try DrillFixture.buildYuGiOhV2(
+            baseObject: nextObject, revision: 1, privateKey: priv, legacyV1AnchorSHA256: anchor
+        )
+        let server = DrillServer()
+        let configuration = makeSessionConfig(server: server)
+        let channel = root.appendingPathComponent("cutover")
+        func coordinator(_ configuration: URLSessionConfiguration) -> YuGiOhCatalogV2Coordinator {
+            YuGiOhCatalogV2Coordinator(rootURL: channel, endpoint: DrillFixture.endpoint,
+                keys: [DrillFixture.keyID: pub], rolloutMode: .remoteAuthority, bundledFallback: legacyCatalog,
+                legacyV1AnchorSHA256: anchor, configuration: configuration)
+        }
+        await server.publish(release, etag: "\"cutover\"")
+        do {
+            let source = coordinator(configuration)
+            let collection = try openCollection()
+            let bound = try await bindAuthority(coordinator: source, bundled: legacyCatalog, existingContainer: collection)
+            defer { _ = bound }
+            var result = await source.refresh(force: true)
+            let deadline = ContinuousClock.now + .seconds(15)
+            while result == .pendingActivation(revision: 1), ContinuousClock.now < deadline {
+                try await Task.sleep(for: .milliseconds(100))
+                result = await source.reconcilePendingActivation()
+            }
+            XCTAssertEqual(result, .activated(revision: 1, previousRevision: nil))
+            let active = await source.catalog()
+            let resolved = try YuGiOhCatalogAdapter(catalog: active).resolutionForExistingHolding(printingID).card
+            XCTAssertEqual(resolved.collectionKey(variant: finish), oldKey)
+            XCTAssertEqual(resolved.marketProductIDsByVariant[finish.id], oldPriceHandle)
+        }
+
+        DrillURLProtocol.handler = { _ in (503, [:], []) }
+        let reopened = coordinator(configuration)
+        let collection = try openCollection()
+        let bound = try await bindAuthority(coordinator: reopened, bundled: legacyCatalog, existingContainer: collection)
+        defer { _ = bound }
+        let current = await reopened.catalog()
+        XCTAssertEqual(current.generation, "yugioh-en-cutover")
+        XCTAssertEqual(current.publicationRevision, 1)
+        let rows = try collection.mainContext.fetch(FetchDescriptor<CollectedCard>())
+        XCTAssertEqual(rows.count, 1)
+        let original = try XCTUnwrap(rows.first)
+        XCTAssertEqual(original.collectionKey, oldKey)
+        XCTAssertEqual(original.providerID, oldPrinting.providerID)
+        XCTAssertEqual(original.variantID, finish.id)
+        XCTAssertEqual(original.quantity, 3)
+        let quote = try XCTUnwrap(collection.mainContext.fetch(FetchDescriptor<PriceRecord>()).first)
+        XCTAssertEqual(quote.unitMarketPriceUSD, 5)
+        XCTAssertNil(quote.invalidatedAt)
     }
 
     func testDrill1And2FreshOfflineInstallAndSkippedRevisionCheckpointUpgrade() async throws {

@@ -893,27 +893,29 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
             let boundContainer = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
             let authSource = try XCTUnwrap(boundContainer.runtime(for: .yuGiOh)?.activationSource as? CollectionAuthorizedActivationSource)
 
-            // Seed a managed price record after initial bind so rev 1 withdrawal triggers SwiftData context.save().
-            let priceStore = PriceStore(context: container.mainContext)
-            XCTAssertTrue(priceStore.store(
-                .price(NormalizedPrice(
-                    unitMarketPriceUSD: 5,
-                    currencyCode: "USD",
-                    source: .tcgCSV,
-                    sourceVariantID: "tcgplayer:1:1st Edition",
-                    sourceUpdatedAt: v1Catalog.capturedAt,
-                    fetchedAt: v1Catalog.capturedAt,
-                    catalogIdentity: nil
-                )),
-                game: .yuGiOh,
-                printingID: "legacy-removed",
-                variantID: YuGiOhEdition.first.rawValue,
-                at: v1Catalog.capturedAt
-            ))
-            XCTAssertTrue(priceStore.save())
+            // Simulate an older writer leaving a stale managed record on disk
+            // after the initial bind. The active PriceStore checks authority.
+            let printingID = "legacy-removed"
+            let variantID = YuGiOhEdition.first.rawValue
+            let staleRecord = PriceRecord(
+                key: PriceRecord.key(game: .yuGiOh, printingID: printingID, variantID: variantID),
+                game: .yuGiOh, printingID: printingID, variantID: variantID
+            )
+            XCTAssertTrue(staleRecord.apply(NormalizedPrice(
+                unitMarketPriceUSD: 5, currencyCode: "USD", source: .tcgCSV,
+                sourceVariantID: "tcgplayer:1:1st Edition", sourceUpdatedAt: v1Catalog.capturedAt,
+                fetchedAt: v1Catalog.capturedAt, catalogIdentity: nil
+            )))
+            container.mainContext.insert(staleRecord)
+            try container.mainContext.save()
 
-            authSource.setBeforeSaveForTesting { _ in throw SaveFault.injected }
+            var exercisedSaveFault = false
+            authSource.setBeforeSaveForTesting { _ in
+                exercisedSaveFault = true
+                throw SaveFault.injected
+            }
             let failedBoundReconcile = await unboundRestarted.reconcilePendingActivation()
+            XCTAssertTrue(exercisedSaveFault)
             XCTAssertEqual(failedBoundReconcile, .pendingActivation(revision: 1))
             let catalogAfterSaveFailure = await unboundRestarted.catalog()
             XCTAssertEqual(catalogAfterSaveFailure.generation, v1Catalog.generation)
@@ -1186,7 +1188,8 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
                 activationSourceOverride: coord1,
                 catalogProvider: { await coord1.catalog() }
             ).runtime
-            _ = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+            let bound = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
+            defer { _ = bound }
             let res1 = await coord1.refresh(force: true)
             XCTAssertEqual(res1, .activated(revision: 1, previousRevision: nil))
 
