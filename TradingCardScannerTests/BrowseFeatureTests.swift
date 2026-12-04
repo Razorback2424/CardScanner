@@ -109,7 +109,7 @@ final class BrowseLoadingRefinementTests: XCTestCase {
             let coordinator = MagicCatalogCoordinator(
                 store: MagicCatalogReleaseStore(root: shadowRoot.appendingPathComponent("v1")),
                 keys: [], rolloutMode: .remoteValidationOnly,
-                localShadow: usesLocalCatalog ? makeShadow : nil
+                localCatalog: usesLocalCatalog ? makeShadow : nil
             )
             let catalog = BrowseCatalog(cache: CatalogCacheStore(root: shadowRoot.appendingPathComponent("cache")),
                                         magicCatalogCoordinator: coordinator, magicSession: session)
@@ -129,6 +129,197 @@ final class BrowseLoadingRefinementTests: XCTestCase {
             session.invalidateAndCancel()
             BrowseRefinementURLProtocol.setHandler(nil)
         }
+    }
+
+    /// Local authority over the bundled test seed, with every live request
+    /// failing as if offline and counted.
+    private func offlineLocalAuthorityBrowse(root: URL) throws
+        -> (BrowseCatalog, MagicCatalogV2, BrowseRefinementRequestCount, URLSession) {
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
+                      || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
+                      "Runs only while the unsigned test seed is the bundled Magic v2 seed")
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        let requests = BrowseRefinementRequestCount()
+        BrowseRefinementURLProtocol.setHandler { loader in
+            requests.increment()
+            loader.client?.urlProtocol(loader, didFailWithError: URLError(.notConnectedToInternet))
+        }
+        let session = session()
+        let bundled: MagicCatalogV2 = seed.catalog
+        let channelRoot = root.appendingPathComponent("v2")
+        let makeLocal: @Sendable () -> MagicCatalogV2Coordinator? = {
+            MagicCatalogV2Coordinator(rootURL: channelRoot, endpoint: nil, keys: [:], mode: .localAuthority,
+                                      bundled: bundled)
+        }
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: makeLocal
+        )
+        XCTAssertTrue(coordinator.usesLocalAuthority)
+        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+                                    magicCatalogCoordinator: coordinator, magicSession: session)
+        return (catalog, bundled, requests, session)
+    }
+
+    func testMagicLocalAuthorityWithAFailedSeedKeepsTheV1SetDirectory() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let requests = BrowseRefinementRequestCount()
+        BrowseRefinementURLProtocol.setHandler { loader in
+            requests.increment()
+            loader.client?.urlProtocol(loader, didFailWithError: URLError(.notConnectedToInternet))
+        }
+        let session = session()
+        defer { session.invalidateAndCancel() }
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { nil }
+        )
+        XCTAssertTrue(coordinator.usesLocalAuthority)
+        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+                                    magicCatalogCoordinator: coordinator, magicSession: session)
+
+        let sets = try await catalog.sets(for: .magic)
+        let registry = await coordinator.registry
+        XCTAssertFalse(sets.isEmpty)
+        XCTAssertEqual(sets, registry.browseSets, "A failed v2 seed keeps the v1 directory, as before PR 4.7")
+        XCTAssertEqual(requests.value, 0, "The set list never falls through to live Scryfall")
+    }
+
+    func testMagicLocalAuthorityBrowsesSetsAndArtworkOfflineWithoutOpeningASetShard() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, local, requests, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+
+        let sets = try await catalog.sets(for: .magic)
+        XCTAssertEqual(sets.map(\.catalogID), local.registry.browseSets.map(\.catalogID))
+        XCTAssertGreaterThan(sets.count, 600)
+        XCTAssertGreaterThan(sets.filter { !($0.artworkFallbackURLs ?? []).isEmpty }.count, 600)
+        for set in sets {
+            let artwork = try await catalog.artwork(for: set)
+            XCTAssertEqual(artwork.illustrationURLs, set.artworkFallbackURLs ?? [])
+            XCTAssertTrue(artwork.illustrationURLs.allSatisfy { $0.host == "cards.scryfall.io" })
+        }
+        XCTAssertEqual(requests.value, 0, "The set grid never asks Scryfall for sets or artwork")
+        let decoded = await local.decodedSetCount
+        XCTAssertEqual(decoded, 0, "Scrolling the set grid opens no set shard")
+    }
+
+    func testMagicLocalAuthorityPagesASetInLocalOrderAndOpensItOffline() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, _, requests, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+
+        let sets = try await catalog.sets(for: .magic)
+        let alpha = try XCTUnwrap(sets.first { $0.providerID == "lea" })
+        var cursor: String?
+        var pages: [[CatalogCardSummary]] = []
+        repeat {
+            let page = try await catalog.cards(in: alpha, cursor: cursor)
+            XCTAssertLessThanOrEqual(page.items.count, MagicLocalBrowse.pageSize)
+            pages.append(page.items)
+            cursor = page.nextCursor
+        } while cursor != nil
+        let completeCards = try await catalog.completeLocalCards(in: alpha)
+        let complete = try XCTUnwrap(completeCards)
+        XCTAssertGreaterThan(pages.count, 1)
+        XCTAssertEqual(pages.flatMap { $0 }, complete)
+        XCTAssertEqual(Set(complete.map(\.providerID)).count, complete.count)
+        let numbers = complete.map(\.collectorNumber)
+        XCTAssertEqual(numbers, numbers.sorted { $0.compare($1, options: [.numeric]) == .orderedAscending })
+
+        let lotus = try XCTUnwrap(complete.first { $0.name == "Black Lotus" })
+        let installed = await catalog.installedDetails(for: lotus)
+        let details = try XCTUnwrap(installed)
+        XCTAssertEqual(details.card.name, "Black Lotus")
+        XCTAssertEqual(details.set.catalogID, alpha.catalogID)
+        XCTAssertEqual(details.retrievedAt, .distantPast, "A local detail is never fresh")
+        guard case .magic(let card) = details.card.legacyIdentity else { return XCTFail("Not a Magic card") }
+        XCTAssertNil(card.prices, "A local printing has no price until Scryfall is checked")
+        XCTAssertEqual(requests.value, 0, "The local printing opens with no request")
+
+        // The live detail still fails, so the price check offers Retry instead
+        // of reading as unverified, and no paid fallback runs on an outage.
+        // The attempt trips the shared Scryfall breaker; reopen it so later
+        // tests reach their stubbed provider.
+        do {
+            _ = try await catalog.details(for: lotus)
+            await TCGdexCircuitBreaker.scryfallShared.recordSuccess()
+            XCTFail("A failed live detail is not replaced by the local printing")
+        } catch {
+            await TCGdexCircuitBreaker.scryfallShared.recordSuccess()
+            XCTAssertFalse(error is CancellationError)
+            XCTAssertTrue(CatalogDetailPriceCheck(error: error).canRetry, "Got \(error)")
+        }
+        XCTAssertEqual(requests.value, 1, "Only the live detail tried Scryfall")
+
+        let firstAlphaPage = try await catalog.cards(in: alpha, cursor: nil)
+        let alphaCursor = try XCTUnwrap(firstAlphaPage.nextCursor)
+        let beta = try XCTUnwrap(sets.first { $0.providerID == "leb" })
+        do {
+            _ = try await catalog.cards(in: beta, cursor: alphaCursor)
+            XCTFail("A cursor from another set is refused")
+        } catch CatalogLookupError.staleCatalog {
+        } catch {
+            XCTFail("Expected a stale cursor, got \(error)")
+        }
+    }
+
+    func testMagicLocalAuthoritySearchesCardAndFaceNamesOffline() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, _, requests, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+        let sets = try await catalog.sets(for: .magic)
+        let alpha = try XCTUnwrap(sets.first { $0.providerID == "lea" })
+
+        let lotus = try await catalog.searchCards(named: "Black Lotus", game: .magic, setIDs: [], cursor: nil)
+        XCTAssertTrue(lotus.items.contains { $0.setID == alpha.catalogID && $0.name == "Black Lotus" })
+        XCTAssertTrue(lotus.items.allSatisfy { CardNameSearch.normalize($0.name).contains("black lotus") })
+
+        let inAlpha = try await catalog.searchCards(named: "lotus", game: .magic, setIDs: [alpha.catalogID], cursor: nil)
+        XCTAssertEqual(inAlpha.items.map(\.name), ["Black Lotus"])
+
+        // A transforming card is found by its back face name.
+        let back = try await catalog.searchCards(named: "Insectile Aberration", game: .magic, setIDs: [], cursor: nil)
+        XCTAssertFalse(back.items.isEmpty)
+        XCTAssertTrue(back.items.allSatisfy { $0.name.contains("Delver of Secrets") })
+
+        // A common word pages through every match with no duplicates, and a
+        // page never exceeds the page size, even inside one card's printings.
+        var cursor: String?
+        var seen: [String] = []
+        repeat {
+            let page = try await catalog.searchCards(named: "dragon", game: .magic, setIDs: [], cursor: cursor)
+            XCTAssertLessThanOrEqual(page.items.count, MagicLocalBrowse.pageSize)
+            seen += page.items.map(\.id)
+            cursor = page.nextCursor
+        } while cursor != nil && seen.count < 2_000
+        XCTAssertGreaterThan(seen.count, MagicLocalBrowse.pageSize)
+        XCTAssertEqual(Set(seen).count, seen.count)
+
+        // Basic lands have many printings per set, so pages split inside one
+        // card's printings and resume there.
+        cursor = nil
+        var islands: [String] = []
+        repeat {
+            let page = try await catalog.searchCards(named: "island", game: .magic, setIDs: [], cursor: cursor)
+            XCTAssertLessThanOrEqual(page.items.count, MagicLocalBrowse.pageSize)
+            islands += page.items.map(\.id)
+            cursor = page.nextCursor
+        } while cursor != nil && islands.count < 1_000
+        XCTAssertGreaterThan(islands.count, MagicLocalBrowse.pageSize)
+        XCTAssertEqual(Set(islands).count, islands.count)
+        let alphaCards = try await catalog.completeLocalCards(in: alpha)
+        let alphaIslands = try XCTUnwrap(alphaCards).filter { CardNameSearch.normalize($0.name).contains("island") }
+        let alphaSearch = try await catalog.searchCards(named: "island", game: .magic, setIDs: [alpha.catalogID],
+                                                        cursor: nil)
+        XCTAssertFalse(alphaIslands.isEmpty)
+        XCTAssertEqual(Set(alphaSearch.items.map(\.id)), Set(alphaIslands.map(\.id)))
+        XCTAssertEqual(alphaSearch.items.count, alphaIslands.count)
+        XCTAssertEqual(requests.value, 0, "Search never asks Scryfall")
     }
 
     func testMagicBrowseCanFindCollectibleEditionBySetAndByName() async throws {

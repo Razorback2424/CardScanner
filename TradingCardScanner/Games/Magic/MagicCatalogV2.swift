@@ -151,6 +151,20 @@ actor MagicCatalogV2 {
     private var recent: [String] = []
     /// Normalized card and face titles to Oracle keys, built on first name search.
     private var titleIndex: [String: [String]]?
+    /// Browse search text for every Oracle card, ordered by name, built on
+    /// first Browse search.
+    private var browseSearchIndex: [BrowseSearchRow]?
+
+    /// An Oracle card whose card or face name holds a Browse query.
+    struct BrowseSearchHit: Sendable, Equatable {
+        let oracleID: String
+        let setCodes: [String]
+    }
+
+    private struct BrowseSearchRow: Sendable {
+        let oracleID: String
+        let text: String
+    }
 
     init(
         manifest: VerifiedCatalogManifest,
@@ -198,6 +212,14 @@ actor MagicCatalogV2 {
     /// Every published ID this revision records as merged or deleted. A later
     /// revision must keep that history so saved rows keep resolving.
     nonisolated var migratedPublishedIDs: Set<String> { Set(migrations.keys) }
+
+    /// How many set shards are decoded right now (tests and diagnostics).
+    var decodedSetCount: Int { cache.count }
+
+    /// Tile artwork for every set, keyed by lowercased set code.
+    func artworkBySet() -> [String: [URL]] {
+        sets.mapValues { $0.artwork.compactMap(\.url) }
+    }
 
     func artwork(forSet code: String) -> [URL] {
         sets[code.lowercased()]?.artwork.compactMap(\.url) ?? []
@@ -250,6 +272,35 @@ actor MagicCatalogV2 {
             guard let contents = try contents(for: code) else { return [ScryfallCard]() }
             return wanted.flatMap { contents.byOracle[$0] ?? [] }
         }
+    }
+
+    /// Oracle cards whose card or face name contains `query`, by name. The
+    /// query must already be `CardNameSearch`-normalized. No set shard opens.
+    func browseSearch(_ query: String) -> [BrowseSearchHit] {
+        guard !query.isEmpty else { return [] }
+        let index = browseSearchIndex ?? buildBrowseSearchIndex()
+        return index.compactMap { row in
+            guard row.text.contains(query), let oracle = oracles[row.oracleID] else { return nil }
+            return BrowseSearchHit(oracleID: oracle.id, setCodes: oracle.setCodes)
+        }
+    }
+
+    /// The printings of one Oracle card in one set.
+    func cards(inSet code: String, oracleID: String) throws -> [ScryfallCard] {
+        try contents(for: code.lowercased())?.byOracle[oracleID] ?? []
+    }
+
+    private func buildBrowseSearchIndex() -> [BrowseSearchRow] {
+        let rows = oracles.values
+            .sorted { ($0.name, $0.id) < ($1.name, $1.id) }
+            .map { oracle in
+                // A normalized query never holds "|", so it never matches
+                // across the end of one face name and the start of the next.
+                BrowseSearchRow(oracleID: oracle.id, text: ([oracle.name] + (oracle.faceNames ?? []))
+                    .map(CardNameSearch.normalize).joined(separator: " | "))
+            }
+        browseSearchIndex = rows
+        return rows
     }
 
     private func buildTitleIndex() -> [String: [String]] {

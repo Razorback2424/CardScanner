@@ -8,8 +8,9 @@ import OSLog
 /// Off unless `MAGIC_CATALOG_V2_ENABLED` is set. With it on,
 /// `remote-validation-only` becomes local shadow: the local catalog follows
 /// hosted revisions and is compared with live Scryfall, which stays
-/// authoritative. Local authority waits for Browse and scan to read the local
-/// catalog (PRs 4.7 and 4.8), so `remote-authority` keeps its v1 behavior here.
+/// authoritative. `remote-authority` becomes local authority for Browse
+/// (PR 4.7); scan keeps the v1 registry until PR 4.8, and no revision installs
+/// until the collection binds.
 enum MagicCatalogV2Bootstrap {
     static let enabledKey = "MAGIC_CATALOG_V2_ENABLED"
     /// The signed, approved envelope of a published revision (PR 4.4).
@@ -81,13 +82,19 @@ enum MagicCatalogV2Bootstrap {
         base.appendingPathComponent("magic/v2/current.json", isDirectory: false)
     }
 
-    static func localShadow(
+    static func localCatalog(
         rolloutMode: MagicCatalogRolloutMode,
         bundle: Bundle = .main,
         pinnedKeys: [MagicCatalogSignatureVerifier.PinnedKey] = MagicCatalogSignatureVerifier.pinnedKeys,
         applicationSupportURL: URL? = nil
     ) -> MagicCatalogV2Coordinator? {
-        guard isEnabled(bundle: bundle), rolloutMode == .remoteValidationOnly else { return nil }
+        let mode: MagicCatalogV2Coordinator.Mode
+        switch rolloutMode {
+        case .remoteValidationOnly: mode = .localShadow
+        case .remoteAuthority: mode = .localAuthority
+        case .legacyLive: return nil
+        }
+        guard isEnabled(bundle: bundle) else { return nil }
         let keys = keys(pinnedKeys)
         let seed: Seed
         do {
@@ -105,20 +112,20 @@ enum MagicCatalogV2Bootstrap {
                 ?? CatalogShardStore.defaultRoot(game: "magic"),
             endpoint: seed.isSigned ? pointerURL(base: originBase(bundle: bundle)) : nil,
             keys: keys,
-            mode: .localShadow,
+            mode: mode,
             bundled: seed.catalog
         )
     }
 
-    /// The Magic coordinator the app runs. The local shadow is built on first
+    /// The Magic coordinator the app runs. The local catalog is built on first
     /// use, so a flagged launch does not inflate the seed before Portfolio.
     static func configuredCoordinator(bundle: Bundle = .main) -> MagicCatalogCoordinator {
         let mode = MagicCatalogRolloutMode.configured
-        guard isEnabled(bundle: bundle), mode == .remoteValidationOnly else {
+        guard isEnabled(bundle: bundle), mode != .legacyLive else {
             return MagicCatalogCoordinator(rolloutMode: mode)
         }
-        return MagicCatalogCoordinator(rolloutMode: mode, localShadow: {
-            localShadow(rolloutMode: mode, bundle: bundle)
+        return MagicCatalogCoordinator(rolloutMode: mode, localCatalog: {
+            localCatalog(rolloutMode: mode, bundle: bundle)
         })
     }
 

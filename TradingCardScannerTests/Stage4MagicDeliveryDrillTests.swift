@@ -379,7 +379,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertGreaterThan(seed.catalog.registry.browseSets.count, 600)
         let alpha = try await seed.catalog.cards(inSet: "lea")
         XCTAssertTrue(alpha.contains { $0.name == "Black Lotus" })
-        let shadow = MagicCatalogV2Bootstrap.localShadow(
+        let shadow = MagicCatalogV2Bootstrap.localCatalog(
             rolloutMode: .remoteValidationOnly, applicationSupportURL: root
         )
         XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")

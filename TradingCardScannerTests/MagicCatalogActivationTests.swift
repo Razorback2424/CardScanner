@@ -94,7 +94,7 @@ final class MagicCatalogActivationTests: XCTestCase {
             store: MagicCatalogReleaseStore(root: root),
             client: MagicCatalogUpdateClient(session: session),
             keys: [], rolloutMode: .remoteValidationOnly,
-            localShadow: { builds.increment(); return nil }
+            localCatalog: { builds.increment(); return nil }
         )
         XCTAssertTrue(coordinator.isLocalShadowConfigured)
         async let first = coordinator.localShadow()
@@ -109,9 +109,24 @@ final class MagicCatalogActivationTests: XCTestCase {
 
         let legacy = MagicCatalogCoordinator(
             store: MagicCatalogReleaseStore(root: root), keys: [], rolloutMode: .legacyLive,
-            localShadow: { builds.increment(); return nil }
+            localCatalog: { builds.increment(); return nil }
         )
-        XCTAssertFalse(legacy.isLocalShadowConfigured, "Only shadow mode builds a local catalog")
+        XCTAssertFalse(legacy.isLocalShadowConfigured)
+        XCTAssertFalse(legacy.usesLocalAuthority, "Legacy live never builds a local catalog")
+        XCTAssertFalse(coordinator.usesLocalAuthority)
+
+        let authority = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root), client: MagicCatalogUpdateClient(session: session),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { builds.increment(); return nil }
+        )
+        XCTAssertTrue(authority.usesLocalAuthority)
+        XCTAssertFalse(authority.isLocalShadowConfigured)
+        let shadowInAuthority = await authority.localShadow()
+        XCTAssertNil(shadowInAuthority)
+        let authorityCatalog = await authority.localAuthorityCatalog()
+        XCTAssertNil(authorityCatalog)
+        guard case .notModified = await authority.refresh() else { return XCTFail("A failed seed is not a v1 fetch") }
+        XCTAssertEqual(requests, 0, "Authority with Magic v2 on never asks for the v1 release")
     }
 
     func testFailedActivationRefetchesWithoutValidators() async throws {
