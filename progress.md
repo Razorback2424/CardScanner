@@ -1,3 +1,7 @@
+# 2026-12-04 — Magic Stage 4 Browse on the local catalog
+
+With Magic v2 on, authority mode now browses Magic from the local catalog: set list, tile artwork, set pages and name search all work offline, with no requests to Scryfall. Offline, the detail view opens the local printing and leaves its price unchecked. Online, prices still come from Scryfall in the detail view. A review then moved the offline fallback so a failed Scryfall request still offers Retry and never starts the paid fallback, capped search pages at 175 and kept the v1 set list if the local seed fails. Scan, price reads through the price store, and binding the collection remain open, so authority stays off for users. 722 focused simulator tests pass. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
+
 # 2026-12-04 — Magic Stage 4 shadow wiring review fixes
 
 A review of the local shadow wiring found four valid issues, each now fixed with a test. The local catalog no longer inflates on the Magic coordinator's actor. A seed that failed to load no longer falls back to the never-hosted v1 release or to extra Browse requests. Local-signing builds can point the v2 pointer at staging. A Release build can no longer load the unsigned seed. 347 focused simulator tests pass, and a Release simulator build bundles only the v1 Magic seed. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)

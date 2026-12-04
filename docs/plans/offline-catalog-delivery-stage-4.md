@@ -88,7 +88,30 @@ Yu-Gi-Oh! v2 holds 47,956 printings in about 36 MB. Magic has about 2.3 times as
     - Channel state lives under `CatalogShardStore.defaultRoot(game: "magic")`.
     - The two tests that need the unsigned seed skip once a signed seed replaces it.
     - The seed's 9.0 MB in git history stands by owner decision.
-  - Still open: `remote-authority` keeps its v1 behavior until Browse and scan read the local catalog (PRs 4.7 and 4.8), which is also when collection acceptance gets a consumer. Card-page, search and scan-resolution comparisons have their surfaces but no callers yet. `not_found` migration follow-through waits for the price path to reach the local catalog.
+  - Still open: card-page, search and scan-resolution comparisons have their surfaces but no callers yet. `not_found` migration follow-through waits for the price path to reach the local catalog.
+- **PR 4.7, 2026-12-04, uncommitted.** Simulator evidence only, on the unsigned test seed.
+  - With Magic v2 on, `remote-authority` is now local authority for Browse. Scan keeps the v1 registry until PR 4.8. Nothing installs until the collection binds, so Browse shows the bundled seed, and refresh never asks for the v1 release.
+  - `MagicLocalBrowse` serves:
+    - the Browse-eligible sets from `meta`, each with its tile hints, so the set grid never opens a set shard or searches Scryfall for artwork;
+    - set pages of 175 from `set:<code>` shards, in the documented local order (release date, newest first, then natural collector number, then Scryfall ID);
+    - name search over card and face names, ordered by Oracle name, then set release date, newest first. A page holds at most 175 cards, splitting inside one card's printings when needed, and opens only the sets it shows.
+  - Cursors are tied to the revision and query, so a cursor from another set, query or revision is refused as stale. The cached set list is tagged with the local revision it came from.
+  - The detail view first shows the local printing, as Pokémon does with its installed checklist. It has no price, which reads as not checked, and it is never cached or fresh. The live Scryfall request still runs. If it fails, the error reaches the price check, which offers Retry, keeps any earlier priced detail, and does not start the paid fallback.
+  - If the v2 seed fails to load in authority mode, Browse keeps the v1 set directory, as before PR 4.7, with live set artwork.
+  - The live page cache stays for `legacy-live` and shadow.
+  - Tests:
+    - the full set list and every tile's artwork, offline, with zero requests and no set shard decoded;
+    - Alpha paged in local order, its local printing opened with no request, and the live detail failure passed through;
+    - search by name, by set and by a back-face name, and paging "dragon" and "island" without duplicates or a page over 175;
+    - a failed v2 seed in authority mode serving the v1 set directory with no live request.
+  - The One Piece, Pokémon, Yu-Gi-Oh! and other Browse suites pass unchanged (588 tests in all).
+  - Review fixes, 2026-12-04: an external review found the offline detail fallback sat in the shared detail path. It turned every Scryfall failure into an unpriced card, which replaced a cached priced detail, hid Retry and could start the paid fallback during a Scryfall outage. The fallback moved to the installed-detail path. The review also found that set pages sorted by parsing dates on every comparison and summarized the whole set for each page, that search pages could exceed 175, and that a failed seed left blank set artwork. All are fixed. 722 tests across the Browse, Magic, release-channel and Pokémon detail suites pass, with 6 skips from existing seed and environment guards.
+  - Still open:
+    - Prices: local pages carry no price until PR 4.6 routes price reads and sort-by-price through the price store. Authority must not be turned on for users before then.
+    - Activation: when the collection binds and a hosted revision activates, Browse must drop its cached set list; that wiring comes with the acceptance consumer.
+    - Search: collector-number search is not built. A broad word such as "Island" still decodes many sets across later pages.
+    - Correction picker: with local authority, a Magic correction saves the local printing, which has no price, so the owned copy waits for its first price check. PR 4.6 price-store reads close this.
+    - Membership parity against live Scryfall for fixture sets rests on the build tooling's full-tree parity (every set and printing). No Browse-level live comparison has been run.
 
 ## Entry prerequisites
 
