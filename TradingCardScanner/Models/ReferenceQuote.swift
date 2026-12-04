@@ -77,7 +77,26 @@ final class ReferenceQuote {
     }
 
     func hasConfirmedMiss(for price: NormalizedPrice) -> Bool {
-        source == price.source && lastConfirmedMissAt.map { $0 > price.fetchedAt } == true
+        guard source == price.source else { return false }
+        if let incomingIdentity = price.catalogIdentity,
+           catalogPriceIdentity != incomingIdentity {
+            return false
+        }
+        return lastConfirmedMissAt.map { $0 > price.fetchedAt } == true
+    }
+
+    private func replacesWithdrawnCatalogMapping(_ price: NormalizedPrice, at date: Date) -> Bool {
+        guard let invalidatedAt,
+              source == .tcgCSV,
+              date > invalidatedAt,
+              price.source == .tcgCSV,
+              price.retainedAfterRefreshFailure != true,
+              price.isUsableUSD,
+              let incomingIdentity = price.catalogIdentity,
+              catalogPriceIdentity != incomingIdentity else {
+            return false
+        }
+        return PriceDisplay.freshness(asOf: price.fetchedAt, now: date) == .current
     }
 
     init(
@@ -137,12 +156,21 @@ final class ReferenceQuote {
     }
 
     func apply(_ lookup: PriceLookup, at date: Date, isReplay: Bool = false) {
-        if case let .price(price) = lookup, let invalidatedAt, price.fetchedAt <= invalidatedAt { return }
+        let replacesWithdrawn: Bool
+        if !isReplay, case let .price(price) = lookup {
+            replacesWithdrawn = replacesWithdrawnCatalogMapping(price, at: date)
+        } else {
+            replacesWithdrawn = false
+        }
+        if case let .price(price) = lookup, !replacesWithdrawn,
+           let invalidatedAt, price.fetchedAt <= invalidatedAt { return }
         // Cached catalog responses can finish after a newer lookup. Their
         // arrival time must not replace the newer price or its freshness.
-        if case let .price(price) = lookup, let retrievedAt, price.fetchedAt < retrievedAt {
+        if case let .price(price) = lookup, !replacesWithdrawn, let retrievedAt, price.fetchedAt < retrievedAt {
+            let parsedGame = CardGame(rawValue: game)
             guard let previous = normalizedPrice,
-                  QuoteEvidenceOrdering.isNewer(price, than: previous, game: CardGame(rawValue: game)) else { return }
+                  (!isReplay && QuoteEvidenceOrdering.adoptsPrimaryMirror(price, over: previous, game: parsedGame, checkedAt: date))
+                    || QuoteEvidenceOrdering.isNewer(price, than: previous, game: parsedGame, now: date) else { return }
         }
 
         switch lookup {
@@ -152,9 +180,11 @@ final class ReferenceQuote {
                 if !isReplay { recordFailure(at: date) }
                 return
             }
-            // A confirmed miss belongs to the source that reported it. Newer
-            // evidence, or evidence from another source, supersedes it.
-            if let miss = lastConfirmedMissAt, price.source != source || price.fetchedAt > miss {
+            // A confirmed miss belongs to the source and mapping that reported it.
+            // Newer evidence, another source, or a changed catalog identity supersedes it.
+            if let miss = lastConfirmedMissAt,
+               price.source != source || price.fetchedAt > miss
+                || (price.catalogIdentity != nil && price.catalogIdentity != catalogPriceIdentity) {
                 lastConfirmedMissAt = nil
             }
             amount = price.unitMarketPriceUSD

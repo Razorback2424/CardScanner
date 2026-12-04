@@ -1131,7 +1131,7 @@ struct ScanPriceValue: View {
                     .foregroundStyle(style == .receipt ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Unit price \(formatted)\(stale ? ", last known price" : "")")
-            case let .unavailable(source):
+            case let .unavailable(source, _):
                 Text(source == nil ? "Couldn’t check price" : "Price unavailable")
                     .font(style == .review ? .subheadline.weight(.semibold) : .caption.weight(.semibold))
                     .multilineTextAlignment(.trailing)

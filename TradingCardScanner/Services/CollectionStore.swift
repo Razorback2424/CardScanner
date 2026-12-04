@@ -712,6 +712,7 @@ actor ScannerCollectionWriter: BackgroundModelActor {
 
     func reconcileOwnedPrice(_ lookup: PriceLookup, collectionKey: String,
                              expectedSelectedKey: String? = nil, expectedRowCount: Int? = nil,
+                             at checkedAt: Date = .now,
                              shouldContinue: StorageGenerationContinuation) throws -> OwnedPriceReconciliation {
         try performOwnershipWrite { context in
             try Task.checkCancellation()
@@ -732,17 +733,26 @@ actor ScannerCollectionWriter: BackgroundModelActor {
                           return (try prices.selectedRecord(for: row)?.key ?? row.priceKey) == expectedSelectedKey
                       }) else { throw CollectionStoreError.staleQuantity }
             }
+            let selectedBefore = try prices.selectedRecord(for: card)
+            let selectedKey = selectedBefore?.key ?? expectedSelectedKey ?? card.priceKey
+            let authorityKey = (selectedKey == card.priceKey ? card.resolvedCatalogPriceKey : nil) ?? selectedKey
             // Every caller crossed a network await. A catalog activation in that
             // window can replace this instrument's mapping, and an owner with no
             // prior price left activation nothing to withdraw. Check the quote
             // against the live authority for the key it would be written under.
-            if let price = lookup.usablePrice,
-               !CollectionStore.acceptsCatalogPrice(price, game: card.cardGame,
-                   key: expectedSelectedKey ?? card.priceKey, in: context.container) {
+            if !CollectionStore.acceptsCatalogLookup(lookup, game: card.cardGame,
+                   key: authorityKey, in: context.container) {
                 throw PriceQuoteError.identityMismatch
             }
-            let reason = PriceStore.ownedPriceRetentionReason(existing: try prices.selectedRecord(for: card), incoming: lookup)
-            guard prices.storeOwnedPrice(lookup, collectionKey: collectionKey), prices.save() else {
+            let reason = PriceStore.ownedPriceRetentionReason(
+                existing: selectedBefore,
+                incoming: lookup,
+                now: checkedAt,
+                checkedAt: checkedAt
+            )
+            guard prices.storeOwnedPrice(lookup, collectionKey: collectionKey,
+                                         at: checkedAt, refreshCheckedAt: checkedAt),
+                  prices.save() else {
                 context.rollback()
                 throw PriceStore.CheckpointWriteError()
             }
@@ -1855,8 +1865,26 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
         return true
     }
 
+    func installPriceAuthority(
+        _ authority: GameCatalogPriceAuthority?,
+        for game: CardGame,
+        container: ModelContainer
+    ) {
+        _ = session(for: container)
+        lock.lock()
+        defer { lock.unlock() }
+        entries[ObjectIdentifier(container)]?.priceAuthorities[game] = authority
+    }
+
+    private func liveEntry(for container: ModelContainer) -> Entry? {
+        guard let entry = entries[ObjectIdentifier(container)], entry.container === container else { return nil }
+        return entry
+    }
+
     func priceAuthority(for game: CardGame, container: ModelContainer) -> GameCatalogPriceAuthority? {
-        lock.withLock { entries[ObjectIdentifier(container)]?.priceAuthorities[game] }
+        lock.withLock {
+            liveEntry(for: container)?.priceAuthorities[game]
+        }
     }
 
     func canInstallCatalogAdapter(_ adapter: any GameCatalogAdapter, revision: Int,
@@ -1864,7 +1892,7 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         guard revision >= 0 else { return false }
-        guard let entry = entries[ObjectIdentifier(container)] else { return true }
+        guard let entry = liveEntry(for: container) else { return true }
         let installedRevision = entry.catalogRevisions[adapter.game, default: -1]
         return revision > installedRevision || (revision == installedRevision
             && entry.catalogAdapters?.adapter(for: adapter.game)?.generation == adapter.generation)
@@ -1876,7 +1904,7 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
     ) -> (adapter: (any GameCatalogAdapter)?, allowsLegacyCorrection: Bool) {
         lock.lock()
         defer { lock.unlock() }
-        guard let entry = entries[ObjectIdentifier(container)] else {
+        guard let entry = liveEntry(for: container) else {
             return (nil, CardGameRegistry.standard.supports(game, .collectionWrite))
         }
         if entry.hasCatalogAuthority {
@@ -1890,18 +1918,18 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
     func mutationAuthority(for game: CardGame, container: ModelContainer)
         -> (adapter: (any GameCatalogAdapter)?, requiresCatalog: Bool) {
         lock.lock(); defer { lock.unlock() }
-        guard let entry = entries[ObjectIdentifier(container)], entry.hasCatalogAuthority else { return (nil, false) }
+        guard let entry = liveEntry(for: container), entry.hasCatalogAuthority else { return (nil, false) }
         return (entry.catalogAdapters?.adapter(for: game), !entry.legacyCorrectionGames.contains(game))
     }
 
     func pokemonCatalogCoordinator(for container: ModelContainer) -> PokemonCatalogCoordinator? {
-        lock.withLock { entries[ObjectIdentifier(container)]?.pokemonCatalogCoordinator }
+        lock.withLock { liveEntry(for: container)?.pokemonCatalogCoordinator }
     }
 
     func gameRegistry(for container: ModelContainer, fallback: CardGameRegistry = .standard) -> CardGameRegistry {
         lock.lock()
         defer { lock.unlock() }
-        return entries[ObjectIdentifier(container)]?.gameRegistry ?? fallback
+        return liveEntry(for: container)?.gameRegistry ?? fallback
     }
 
     func session(for container: ModelContainer) -> CollectionStoreSession {
@@ -1910,7 +1938,7 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
 
         entries = entries.filter { $0.value.container != nil }
         let identifier = ObjectIdentifier(container)
-        if let entry = entries[identifier], entry.container != nil {
+        if let entry = entries[identifier], entry.container === container {
             return entry.session
         }
 
@@ -2218,11 +2246,48 @@ struct CollectionStore {
             priceAuthority: priceAuthority, for: container)
     }
 
+    static func installPriceAuthority(
+        _ authority: GameCatalogPriceAuthority?,
+        for game: CardGame,
+        in container: ModelContainer
+    ) {
+        CollectionStoreSessionRegistry.shared.installPriceAuthority(authority, for: game, container: container)
+    }
+
+    static func currentPriceAuthority(
+        for game: CardGame,
+        in container: ModelContainer
+    ) -> GameCatalogPriceAuthority? {
+        CollectionStoreSessionRegistry.shared.priceAuthority(for: game, container: container)
+    }
+
     static func acceptsCatalogPrice(_ price: NormalizedPrice, game: CardGame, key: String,
                                     in container: ModelContainer) -> Bool {
+        acceptsCatalogSource(price.source, catalogIdentity: price.catalogIdentity, game: game, key: key, in: container)
+    }
+
+    static func acceptsCatalogLookup(_ lookup: PriceLookup, game: CardGame, key: String,
+                                     in container: ModelContainer) -> Bool {
+        switch lookup {
+        case let .price(price):
+            return acceptsCatalogPrice(price, game: game, key: key, in: container)
+        case let .unavailable(source?, identity):
+            return acceptsCatalogSource(source, catalogIdentity: identity, game: game, key: key, in: container)
+        case .unavailable(nil, _):
+            return true
+        }
+    }
+
+    private static func acceptsCatalogSource(
+        _ source: PriceSource,
+        catalogIdentity: String?,
+        game: CardGame,
+        key: String,
+        in container: ModelContainer
+    ) -> Bool {
         guard let authority = CollectionStoreSessionRegistry.shared.priceAuthority(for: game, container: container),
-              authority.managedSources.contains(price.source) else { return true }
-        return authority.identityByPriceKey[key].map { $0 == price.catalogIdentity } ?? false
+              authority.managedSources.contains(source) else { return true }
+        return authority.identityByPriceKey[key].map { $0 == catalogIdentity } ?? false
     }
 
     static func canInstallCatalogAdapter(_ adapter: any GameCatalogAdapter, revision: Int,

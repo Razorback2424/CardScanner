@@ -231,6 +231,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
     private var magicCatalogEventTask: Task<Void, Never>?
     private var catalogRegistry = PokemonCatalogRegistry.bundledSeed
     private var catalogRevision: Int?
+    private var catalogMarketMappings = PokemonMarketMappingTable.empty
     private var magicCatalogRegistry = MagicCatalogRegistry.bundledSeed
     private var magicCatalogRevision: Int?
     private var updateContinuations: [UUID: AsyncStream<BrowseCatalogUpdate>.Continuation] = [:]
@@ -303,7 +304,13 @@ actor BrowseCatalog: BrowseCatalogProviding {
             ?? (pokemonTransport is TCGdexBrowseTransport ? PokemonTCGCSVPriceService.shared : nil)
         self.pokemonReviewedPrices = (pokemonProductPriceSource
             ?? (pokemonTransport is TCGdexBrowseTransport ? TCGCSVProductPriceSource.shared : nil))
-            .map { PokemonMarketPriceResolver(productSource: $0) }
+            .map {
+                PokemonMarketPriceResolver(
+                    source: tcgCSVSource ?? PokemonTCGCSVPriceService.shared,
+                    productSource: $0,
+                    catalogCoordinator: catalogCoordinator
+                )
+            }
         self.pokemonSecondarySetSource = pokemonSecondarySetSource
             ?? (effectivePriceSource as? any PokemonSecondarySetSource)
         self.checklistStore = checklistStore
@@ -552,10 +559,31 @@ actor BrowseCatalog: BrowseCatalogProviding {
         catalogEventTask = Task { [weak self] in
             for await event in events {
                 guard !Task.isCancelled else { return }
-                await self?.applyCatalogRegistry(event.registry, revision: event.revision)
+                await self?.applyCatalogEvent(event)
                 await self?.startTargetedReconciliationIfNeeded()
             }
         }
+    }
+
+    private func applyCatalogEvent(_ event: PokemonCatalogCoordinator.ActivationEvent) {
+        applyCatalogSnapshot(event.registry, revision: event.revision, marketMappings: event.marketMappings)
+    }
+
+    private func resetPokemonSortPriceCache() {
+        let prefix = CardGame.pokemon.rawValue + ":"
+        for request in Array(activeSortPriceSlots.keys) {
+            activeSortPriceSlots[request] = activeSortPriceSlots[request]?.filter { !$0.hasPrefix(prefix) }
+        }
+        sortPriceCache = sortPriceCache.filter { !$0.key.hasPrefix(prefix) }
+        sortPriceCheckedAt = sortPriceCheckedAt.filter { !$0.key.hasPrefix(prefix) }
+        sortPriceSources = sortPriceSources.filter { !$0.key.hasPrefix(prefix) }
+        sortPriceEvidence = sortPriceEvidence.filter { !$0.key.hasPrefix(prefix) }
+        resolvedSortPrices = resolvedSortPrices.filter { !$0.hasPrefix(prefix) }
+        unresolvedSortPrices = unresolvedSortPrices.filter { !$0.hasPrefix(prefix) }
+        missingMappingSortPrices = missingMappingSortPrices.filter { !$0.hasPrefix(prefix) }
+        printingReviewSortPrices = printingReviewSortPrices.filter { !$0.hasPrefix(prefix) }
+        sortPriceRetries = sortPriceRetries.filter { !$0.hasPrefix(prefix) }
+        sortPriceRetryChecks = sortPriceRetryChecks.filter { !$0.key.hasPrefix(prefix) }
     }
 
     private func startMagicCatalogEventListenerIfNeeded(
@@ -609,7 +637,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         guard let coordinator = catalogCoordinator else { return }
         await coordinator.loadPersistedOrBundled()
         let active = await coordinator.activeCatalog
-        applyCatalogRegistry(active.registry, revision: active.revision)
+        applyCatalogSnapshot(active.registry, revision: active.revision, marketMappings: active.marketMappings)
     }
 
     private func usesRemoteMagicAuthority() async -> Bool {
@@ -625,16 +653,24 @@ actor BrowseCatalog: BrowseCatalogProviding {
         applyMagicCatalogRegistry(nextRegistry, revision: nextRevision)
     }
 
-    private func applyCatalogRegistry(
+    private func applyCatalogSnapshot(
         _ registry: PokemonCatalogRegistry,
-        revision: Int?
+        revision: Int?,
+        marketMappings: PokemonMarketMappingTable
     ) {
         if let catalogRevision, (revision ?? 0) < catalogRevision { return }
-        guard catalogRevision != revision
-            || catalogRegistry.descriptors != registry.descriptors else { return }
+        let registryChanged = catalogRevision != revision || catalogRegistry.descriptors != registry.descriptors
+        let mappingsChanged = catalogMarketMappings.digest != marketMappings.digest
+            || catalogMarketMappings.entries != marketMappings.entries
+        guard registryChanged || mappingsChanged else { return }
         catalogRegistry = registry
         catalogRevision = revision
-        resetPokemonSnapshotCache()
+        catalogMarketMappings = marketMappings
+        if registryChanged { resetPokemonSnapshotCache() }
+        if mappingsChanged {
+            if !registryChanged { detailCache.removeAll { key, _ in key.hasPrefix(CardGame.pokemon.rawValue + ":") } }
+            resetPokemonSortPriceCache()
+        }
         yieldUpdate(game: .pokemon, revision: revision, providerSetID: nil)
     }
 
@@ -1494,11 +1530,54 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
     private func resolvePrice(for summary: CatalogCardSummary, variant: PhysicalVariant, catalogHealthCheck: Bool,
                               refreshingPrices: Bool) async throws -> PriceLookup {
-        if let product = PokemonReviewedMarketProduct.entry(for: summary, variantID: variant.id), product.variant.id == variant.id {
+        let bundledProduct = PokemonReviewedMarketProduct.entry(for: summary, variantID: variant.id)
+        if !catalogHealthCheck, summary.game == .pokemon, pokemonReviewedPrices != nil {
+            await synchronizeCatalogAuthority()
+        }
+        if !catalogHealthCheck, summary.game == .pokemon,
+           let mirrorResolver = pokemonReviewedPrices,
+           let signedEntry = catalogMarketMappings.mapping(cardID: summary.providerID,
+               variantID: variant.id, printRun: summary.pokemonPrintRun) {
+            if bundledProduct != nil || summary.setID == PokemonM26Catalog.catalogSetID {
+                _ = try await authorizedPokemonDetailSet(for: summary)
+            }
+            let resolvedMapping = PokemonResolvedMarketMapping.signed(signedEntry)
+            let revision = catalogRevision
+            return try await PokemonLivePriceSelection.resolve(
+                cardID: summary.providerID,
+                variant: variant,
+                printRun: summary.pokemonPrintRun,
+                now: now(),
+                stillCurrent: {
+                    self.catalogRevision == revision && self.catalogCoordinator?.marketMappingsSnapshot.mapping(
+                        cardID: summary.providerID, variantID: variant.id, printRun: summary.pokemonPrintRun
+                    ) == signedEntry
+                },
+                fetchMirror: {
+                    try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(refreshingPrices) {
+                        try await mirrorResolver.quote(
+                            for: resolvedMapping,
+                            cardID: summary.providerID,
+                            variant: variant,
+                            printRun: summary.pokemonPrintRun,
+                            allowsStaleFallback: !refreshingPrices,
+                            retry: refreshingPrices
+                        )
+                    }
+                },
+                fetchTCGdex: {
+                    try await self.resolveUncachedPokemonTCGdexPrice(
+                        for: summary, variant: variant, refreshingPrices: refreshingPrices,
+                        checksMirrorSupplement: false
+                    )
+                }
+            )
+        }
+        if let product = bundledProduct, product.variant.id == variant.id {
             await synchronizeCatalogAuthority()
             _ = try await authorizedPokemonDetailSet(for: summary)
             let revision = catalogRevision
-            let quote = try await pokemonReviewedPrices?.quote(for: product,
+            let quote = try await pokemonReviewedPrices?.quote(for: product, cardID: summary.providerID,
                 allowsStaleFallback: !refreshingPrices) ?? .unavailable(nil)
             try Task.checkCancellation()
             guard revision == catalogRevision else { throw CatalogLookupError.staleCatalog }
@@ -1511,8 +1590,61 @@ actor BrowseCatalog: BrowseCatalogProviding {
             guard promo.printings.contains(where: { $0.variant.id == variant.id }) else { throw PriceQuoteError.identityMismatch }
             return .unavailable(nil)
         }
+        if !catalogHealthCheck, summary.game == .pokemon,
+           let mirrorResolver = pokemonReviewedPrices,
+           let resolvedMapping = mirrorResolver.resolvedMapping(
+               cardID: summary.providerID,
+               game: .pokemon,
+               variant: variant,
+               printRun: summary.pokemonPrintRun
+           ) {
+            await synchronizeCatalogAuthority()
+            let revision = catalogRevision
+            return try await PokemonLivePriceSelection.resolve(
+                cardID: summary.providerID,
+                variant: variant,
+                printRun: summary.pokemonPrintRun,
+                now: now(),
+                stillCurrent: { self.catalogRevision == revision },
+                fetchMirror: {
+                    try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(refreshingPrices) {
+                        try await mirrorResolver.quote(
+                            for: resolvedMapping,
+                            cardID: summary.providerID,
+                            variant: variant,
+                            printRun: summary.pokemonPrintRun,
+                            allowsStaleFallback: !refreshingPrices,
+                            retry: refreshingPrices
+                        )
+                    }
+                },
+                fetchTCGdex: {
+                    try await self.resolveUncachedPokemonTCGdexPrice(
+                        for: summary, variant: variant, refreshingPrices: refreshingPrices,
+                        checksMirrorSupplement: false
+                    )
+                }
+            )
+        }
+        return try await resolveUncachedPokemonTCGdexPrice(
+            for: summary,
+            variant: variant,
+            catalogHealthCheck: catalogHealthCheck,
+            refreshingPrices: refreshingPrices
+        )
+    }
+
+    private func resolveUncachedPokemonTCGdexPrice(
+        for summary: CatalogCardSummary,
+        variant: PhysicalVariant,
+        catalogHealthCheck: Bool = false,
+        refreshingPrices: Bool,
+        checksMirrorSupplement: Bool = true
+    ) async throws -> PriceLookup {
         let baseDetails = try await details(for: summary)
-        let checksSupplement = variant == .holo && (summary.pokemonPrintRun == nil || summary.pokemonPrintRun == .unlimited)
+        let checksSupplement = checksMirrorSupplement
+            && variant == .holo
+            && (summary.pokemonPrintRun == nil || summary.pokemonPrintRun == .unlimited)
         let details: CatalogCardDetails
         if catalogHealthCheck || refreshingPrices {
             let checkedAt = now()
@@ -1738,12 +1870,17 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
         for game in Set(cards.map(\.game)) {
             await synchronizeGameBrowseAuthority(for: game)
+            if game == .pokemon, let catalogCoordinator {
+                await startCatalogEventListenerIfNeeded(catalogCoordinator)
+                await synchronizeCatalogAuthority()
+            }
         }
         guard !Task.isCancelled else { return }
         let cards = cards.filter { summary in
             gameBrowseAdapters.adapter(for: summary.game).map { $0.generation == summary.catalogGeneration } ?? true
         }
         guard !cards.isEmpty else { return }
+        let signedIDs = Set(cards.filter { !signedSortVariants(for: $0).isEmpty }.map(\.id))
         let request = UUID()
         activeSortPriceSlots[request] = Set(cards.map(\.id))
         defer { activeSortPriceSlots[request] = nil }
@@ -1781,7 +1918,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                priceQuoteService.supportsStoredPrintingRefresh(for: game) { continue }
             guard let cached = await cache.sortPrices(for: setID) else { continue }
             let currentIDs = Set(setCards.map(\.id))
-            for (id, hint) in cached.value where currentIDs.contains(id) && isCurrent(id) {
+            for (id, hint) in cached.value where currentIDs.contains(id) && isCurrent(id) && !signedIDs.contains(id) {
                 guard TCGCSVPriceMirror.hasValidCapture(source: hint.source, capturedAt: hint.checkedAt, now: now) else { continue }
                 // A newer provider check may have disproved a persisted price.
                 // Do not resurrect that old ordering hint on this screen.
@@ -1811,7 +1948,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         let store = await referenceQuoteStore()
         guard !Task.isCancelled else { return }
         if let store {
-            let keysByCard = cards.map { ($0, CatalogQuoteKey.gridKeys(for: $0)) }
+            let keysByCard = cards.filter { !signedIDs.contains($0.id) }.map { ($0, CatalogQuoteKey.gridKeys(for: $0)) }
             // A quote its own source later disproved stays last-known evidence
             // elsewhere, but is not promoted to a current sort price here.
             let quotes = await store.quotes(forKeys: Array(Set(keysByCard.flatMap { $0.1.map(\.rawValue) })), now: now,
@@ -1889,7 +2026,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
                         switch slot.resolution {
                         case let .priced(price, asOf, source):
                             missingMappingSortPrices.remove(slot.id)
-                            let exact = slot.quotes.values.max { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }
+                            let exact = slot.quotes.values.first {
+                                $0.unitMarketPriceUSD == price && $0.fetchedAt == asOf && $0.source == source
+                            }
                             let retained: NormalizedPrice? = sortPriceEvidence[slot.id].flatMap { previous in
                                 guard let exact, slot.quotes.count == 1, CatalogQuoteKey.gridKeys(for: summary).count == 1,
                                       !QuoteEvidenceOrdering.isNewer(exact, than: previous, game: summary.game, now: now) else { return nil }
@@ -1995,7 +2134,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
             guard setCards.contains(where: { refreshedIDs.contains($0.id) }) else { continue }
             var prices: [String: SortPriceHint] = [:]
             var withdrawals: [String: Date] = [:]
-            for card in setCards where refreshedIDs.contains(card.id) && isCurrent(card.id) {
+            for card in setCards where refreshedIDs.contains(card.id) && isCurrent(card.id) && !signedIDs.contains(card.id) {
                 guard let date = sortPriceCheckedAt[card.id] else { continue }
                 if let price = sortPriceCache[card.id] {
                     prices[card.id] = SortPriceHint(price: price, checkedAt: date, source: sortPriceSources[card.id])
@@ -2022,8 +2161,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
     /// Only an exact answer naming its source confirms absence. A network
     /// failure or an unattributed gap leaves saved evidence untouched.
     private static func confirmedMiss(_ lookup: PriceLookup, checkedAt: Date) -> ConfirmedQuoteMiss? {
-        guard case let .unavailable(source?) = lookup else { return nil }
-        return ConfirmedQuoteMiss(source: source, checkedAt: checkedAt)
+        guard case let .unavailable(source?, identity) = lookup else { return nil }
+        return ConfirmedQuoteMiss(source: source, checkedAt: checkedAt, catalogIdentity: identity)
     }
 
     private func setSortPrice(_ price: NormalizedPrice, for id: String) {
@@ -2145,6 +2284,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
         var regular: [CatalogCardSummary] = []
         var slots: [SortPriceSlot] = []
         for summary in summaries {
+            if !signedSortVariants(for: summary).isEmpty {
+                regular.append(summary)
+                continue
+            }
             guard let product = PokemonReviewedMarketProduct.entry(for: summary),
                   let variant = summary.masterSetVariant ?? (setID == PokemonM26Catalog.setID ? product.variant : nil),
                   product.variant.id == variant.id else {
@@ -2163,18 +2306,118 @@ actor BrowseCatalog: BrowseCatalogProviding {
         return SortPriceGroupResult(slots: slots)
     }
 
+    private func signedSortVariants(for summary: CatalogCardSummary) -> [PhysicalVariant] {
+        guard summary.game == .pokemon, pokemonReviewedPrices != nil else { return [] }
+        let ids = catalogMarketMappings.variantIDs(cardID: summary.providerID, printRun: summary.pokemonPrintRun)
+        if let explicit = summary.masterSetVariant { return ids.contains(explicit.id) ? [explicit] : [] }
+        return ids.map(PhysicalVariant.resolving)
+    }
+
+    private func sortMappedPokemonPrinting(
+        _ summary: CatalogCardSummary, signedVariants: [PhysicalVariant]
+    ) async -> SortPriceSlot {
+        let bulk = summary.pokemonPrintRun == nil ? pokemonBulkPriceCache[summary.setID.providerID.lowercased()] : nil
+        let corrections = catalogRegistry.descriptor(forProviderSetID: summary.setID.providerID)?.additionalVariants ?? []
+        let hasExtraVariants = corrections.contains(where: { $0.providerCardID == summary.providerID })
+            || PokemonReviewedArtworkCatalog.printingLabel(for: summary.providerID, setID: summary.setID.providerID) != nil
+            || PokemonReviewedEnergyCatalog.card(providerID: summary.providerID) != nil
+        let ordinary: [PhysicalVariant]
+        var ordinaryDiscoveryFailed = false
+        if summary.masterSetVariant != nil {
+            ordinary = []
+        } else if let advertised = summary.verifiedBrowseFinishes {
+            ordinary = advertised
+        } else if let cached = detailCache[detailCacheKey(for: summary)] {
+            ordinary = cached.card.variantEvidence.catalogVariants
+        } else if !hasExtraVariants, let bulk, bulk.isFresh, bulk.value.covers(providerID: summary.providerID, variant: nil) {
+            ordinary = [.normal, .holo, .reverse].filter { bulk.value.price(for: summary.providerID, variant: $0) != nil }
+        } else if let detail = try? await details(for: summary) {
+            ordinary = detail.card.variantEvidence.catalogVariants
+        } else {
+            ordinary = []
+            ordinaryDiscoveryFailed = true
+        }
+
+        let signedIDs = Set(signedVariants.map(\.id))
+        var lookups: [PriceLookup] = []
+        var quotes: [CatalogQuoteKey: NormalizedPrice] = [:]
+        var misses: [CatalogQuoteKey: ConfirmedQuoteMiss] = [:]
+        for variant in signedVariants + ordinary.filter({ !signedIDs.contains($0.id) }) {
+            guard !Task.isCancelled else { return .init(id: summary.id, resolution: .unresolved) }
+            if !signedIDs.contains(variant.id), let quote = catalogHealthBulkQuote(for: summary, variant: variant) {
+                lookups.append(.price(quote))
+                continue
+            }
+            let lookup = (try? await price(for: summary, variant: variant, catalogHealthCheck: false)) ?? .unavailable(nil)
+            lookups.append(lookup)
+            let key = CatalogQuoteKey.make(for: summary, variant: variant)
+            quotes[key] = lookup.usablePrice
+            misses[key] = Self.confirmedMiss(lookup, checkedAt: now())
+        }
+        if ordinaryDiscoveryFailed {
+            lookups.append(.unavailable(nil))
+        }
+        return .init(id: summary.id, resolution: .aggregate(lookups), quotes: quotes, misses: misses)
+    }
+
     private func sortPokemonCatalogPriceGroup(
         for summaries: [CatalogCardSummary]
     ) async -> SortPriceGroupResult {
+        var signedSlots: [SortPriceSlot] = []
+        var remaining: [CatalogCardSummary] = summaries
+        if pokemonReviewedPrices != nil {
+            await synchronizeCatalogAuthority()
+            remaining = []
+            remaining.reserveCapacity(summaries.count)
+            var signedWork: [(summary: CatalogCardSummary, signedVariants: [PhysicalVariant])] = []
+            for summary in summaries {
+                let signedVariants = signedSortVariants(for: summary)
+                if signedVariants.isEmpty {
+                    remaining.append(summary)
+                } else {
+                    signedWork.append((summary, signedVariants))
+                }
+            }
+            if signedWork.count <= 1 {
+                if let item = signedWork.first {
+                    signedSlots.append(await sortMappedPokemonPrinting(item.summary, signedVariants: item.signedVariants))
+                }
+            } else {
+                var cursor = 0
+                let concurrency = min(6, signedWork.count)
+                await withTaskGroup(of: SortPriceSlot.self) { group in
+                    func enqueueNext() {
+                        guard cursor < signedWork.count, !Task.isCancelled else { return }
+                        let item = signedWork[cursor]
+                        cursor += 1
+                        group.addTask { await self.sortMappedPokemonPrinting(item.summary, signedVariants: item.signedVariants) }
+                    }
+                    for _ in 0..<concurrency {
+                        enqueueNext()
+                    }
+                    while let slot = await group.next() {
+                        signedSlots.append(slot)
+                        if Task.isCancelled {
+                            group.cancelAll()
+                            break
+                        }
+                        enqueueNext()
+                    }
+                }
+            }
+        }
+        guard !remaining.isEmpty else {
+            return SortPriceGroupResult(slots: signedSlots)
+        }
         if let source = tcgCSVSource,
-           let setID = summaries.first?.setID.providerID.lowercased(),
+           let setID = remaining.first?.setID.providerID.lowercased(),
            PokemonTCGCSVMapping.groupID(for: setID) != nil {
             do {
                 let retry = tcgCSVRetrySetIDs.remove(setID) != nil
                 let snapshot = try await source.snapshot(setID: setID, retry: retry)
                 try Task.checkCancellation()
                 let checkedAt = now()
-                return SortPriceGroupResult(slots: summaries.map { summary in
+                let legacySlots = remaining.map { summary in
                     let variant = summary.masterSetVariant ?? .holo
                     let mirror = snapshot.quote(cardID: summary.providerID, variant: variant,
                         printRun: summary.pokemonPrintRun, now: checkedAt)
@@ -2190,33 +2433,39 @@ actor BrowseCatalog: BrowseCatalogProviding {
                         lookup = mirror ?? .unavailable(nil)
                     }
                     return Self.exactSortPrice(lookup, for: summary, variant: variant, checkedAt: evidenceAt)
-                })
+                }
+                return SortPriceGroupResult(slots: signedSlots + legacySlots)
             } catch {
-                return SortPriceGroupResult(slots: summaries.map {
+                let unresolvedSlots = remaining.map {
                     SortPriceSlot(id: $0.id, resolution: .unresolved)
-                })
+                }
+                return SortPriceGroupResult(slots: signedSlots + unresolvedSlots)
             }
         }
         guard pokemonPriceSource != nil,
-              let setID = summaries.first?.setID.providerID,
+              let setID = remaining.first?.setID.providerID,
               let cachedBulk = pokemonBulkPriceCache[setID.lowercased()] else {
-            let fallback = await fallbackSortPriceGroup(for: summaries)
+            let fallback = await fallbackSortPriceGroup(for: remaining)
             // A TCGdex-only miss is not proof that the set-wide USD source
             // lacks a quote, especially for a release absent from its catalog.
-            guard pokemonPriceSource != nil else { return fallback }
-            return SortPriceGroupResult(slots: fallback.slots.map { slot in
+            guard pokemonPriceSource != nil else {
+                return SortPriceGroupResult(slots: signedSlots + fallback.slots)
+            }
+            let mapped = fallback.slots.map { slot in
                 SortPriceSlot(
                     id: slot.id,
                     resolution: slot.resolution == .noUSDQuote ? .unresolved : slot.resolution,
-                    quotes: slot.quotes
+                    quotes: slot.quotes,
+                    misses: slot.misses
                 )
-            })
+            }
+            return SortPriceGroupResult(slots: signedSlots + mapped)
         }
 
-        var slots: [SortPriceSlot] = []
-        slots.reserveCapacity(summaries.count)
+        var slots: [SortPriceSlot] = signedSlots
+        slots.reserveCapacity(signedSlots.count + remaining.count)
         let bulk = cachedBulk.value
-        for summary in summaries {
+        for summary in remaining {
             // Virtual print runs are deliberately not allowed to inherit a
             // normal-set quote. They remain resolved-but-unpriced unless the
             // exact card path already has a run-specific answer.
@@ -2242,7 +2491,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
                             variant: summary.masterSetVariant
                         ))
                         ? .unresolved : fallback.resolution,
-                    quotes: fallback.quotes
+                    quotes: fallback.quotes,
+                    misses: fallback.misses
                 ))
             }
         }
@@ -2254,6 +2504,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
     /// every uncovered card to use an independent fallback slot.
     func preparePokemonBulkPrices(for cards: [CatalogCardSummary]) async {
         guard let source = pokemonPriceSource else { return }
+        if pokemonReviewedPrices != nil {
+            await synchronizeCatalogAuthority()
+        }
         let cardsBySet = Dictionary(
             grouping: cards.filter { $0.game == .pokemon },
             by: { $0.setID.providerID.lowercased() }
@@ -2263,6 +2516,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
             guard let summary = summaries.first else { continue }
             if tcgCSVSource != nil,
                PokemonTCGCSVMapping.groupID(for: summary.setID.providerID) != nil { continue }
+            if summaries.allSatisfy({
+                ($0.masterSetVariant != nil || $0.pokemonPrintRun != nil) && !signedSortVariants(for: $0).isEmpty
+            }) {
+                continue
+            }
             do {
                 guard let secondarySetID = try await resolvedPokemonSecondarySetID(
                     for: summary

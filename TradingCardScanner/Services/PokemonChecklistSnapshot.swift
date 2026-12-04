@@ -1135,7 +1135,9 @@ actor PokemonChecklistStore {
     private var projectedEntryCache: [String: (source: PokemonChecklistSnapshotEntry, projected: PokemonChecklistSnapshotEntry)] = [:]
     private var signedDirectory: URL?
     private var signedEntries: [PokemonChecklistSnapshotEntry] = []
+    private var signedMarketMappings: [PokemonCatalogMarketMapping] = []
     private var signedRevision: Int?
+    private static let signedMarketMappingsFile = "market-mappings.json"
 
     // These caches are deliberately per set. The production catalog only needs
     // the set currently being displayed, while the legacy snapshot methods
@@ -1855,16 +1857,52 @@ actor PokemonChecklistStore {
         return manifest.entries
     }
 
-    nonisolated func hasStagedSignedSnapshot(for release: PokemonCatalogRelease) -> Bool {
-        stagedSignedEntries(for: release) != nil
+    nonisolated func stagedSignedMarketMappings(for release: PokemonCatalogRelease) -> [PokemonCatalogMarketMapping]? {
+        guard let expectedDigest = release.marketMappingsSHA256 else { return [] }
+        guard let directory = signedDirectory(revision: release.revision, digest: release.checklistInputSHA256),
+              let data = try? Data(contentsOf: directory.appendingPathComponent(Self.signedMarketMappingsFile), options: .mappedIfSafe),
+              let decoded = try? PokemonCatalogJSON.decode([PokemonCatalogMarketMapping].self, from: data),
+              !decoded.isEmpty else { return nil }
+        let validSetIDs = Set(release.sets.map { $0.providerSetID.lowercased() })
+        guard (try? PokemonCatalogReleaseValidator.validateMarketMappings(decoded, validSetIDs: validSetIDs)) != nil,
+              let canonical = try? PokemonCatalogMarketMappings.encodeCanonical(decoded),
+              canonical == data,
+              (try? PokemonCatalogMarketMappings.digest(decoded)) == expectedDigest else {
+            return nil
+        }
+        return decoded
     }
 
-    func stageSignedSnapshot(_ snapshot: PokemonChecklistSnapshot, for release: PokemonCatalogRelease) throws {
+
+    nonisolated func hasStagedSignedSnapshot(for release: PokemonCatalogRelease) -> Bool {
+        stagedSignedEntries(for: release) != nil && stagedSignedMarketMappings(for: release) != nil
+    }
+
+    func stageSignedSnapshot(
+        _ snapshot: PokemonChecklistSnapshot,
+        marketMappings: [PokemonCatalogMarketMapping] = [],
+        for release: PokemonCatalogRelease
+    ) throws {
         guard let directory = signedDirectory(revision: release.revision, digest: release.checklistInputSHA256), snapshot.manifest.isSupported,
               !snapshot.manifest.entries.isEmpty else { throw PokemonChecklistError.malformedSnapshot }
+        let canonicalMappings: Data?
+        if let expectedDigest = release.marketMappingsSHA256 {
+            guard !marketMappings.isEmpty else { throw PokemonChecklistError.malformedSnapshot }
+            let validSetIDs = Set(release.sets.map { $0.providerSetID.lowercased() })
+            try PokemonCatalogReleaseValidator.validateMarketMappings(marketMappings, validSetIDs: validSetIDs)
+            let data = try PokemonCatalogMarketMappings.encodeCanonical(marketMappings)
+            guard (try? PokemonCatalogMarketMappings.digest(marketMappings)) == expectedDigest else {
+                throw PokemonChecklistError.malformedSnapshot
+            }
+            canonicalMappings = data
+        } else {
+            guard marketMappings.isEmpty else { throw PokemonChecklistError.malformedSnapshot }
+            canonicalMappings = nil
+        }
         if hasStagedSignedSnapshot(for: release) { return }
         try Task.checkCancellation()
-        try writeResources(snapshot, to: directory, manifest: snapshot.manifest, includeDigests: true)
+        try writeResources(snapshot, to: directory, manifest: snapshot.manifest,
+                           marketMappingsData: canonicalMappings, includeDigests: true)
     }
 
     func removeStagedRevisions(olderThan revision: Int) {
@@ -1878,27 +1916,48 @@ actor PokemonChecklistStore {
         }
     }
 
-    /// The signed release store is the durable pointer. An uncommitted stage
-    /// has a distinct directory and cannot displace the active checklist.
-    func activateSignedSnapshot(for release: PokemonCatalogRelease) -> Bool {
-        guard release.revision >= (signedRevision ?? -1) else { return false }
+    struct StagedActivation: Sendable {
+        let revision: Int
+        let directory: URL?
+        let entries: [PokemonChecklistSnapshotEntry]
+        let marketMappings: [PokemonCatalogMarketMapping]
+    }
+
+    nonisolated func prepareSignedActivation(for release: PokemonCatalogRelease) -> StagedActivation? {
         let entries: [PokemonChecklistSnapshotEntry]
         if release.checklistInputSHA256 != nil {
-            guard let staged = stagedSignedEntries(for: release) else { return false }
+            guard let staged = stagedSignedEntries(for: release) else { return nil }
             entries = staged
         } else {
             entries = []
         }
-        let directory = signedDirectory(revision: release.revision, digest: release.checklistInputSHA256)
-        if signedRevision == release.revision, signedDirectory == directory { return true }
-        signedDirectory = directory
-        signedEntries = entries
-        signedRevision = release.revision
+        guard let mappings = stagedSignedMarketMappings(for: release) else { return nil }
+        return StagedActivation(revision: release.revision,
+            directory: signedDirectory(revision: release.revision, digest: release.checklistInputSHA256),
+            entries: entries, marketMappings: mappings)
+    }
+
+    /// The release file is the durable pointer. Publish the resources that were
+    /// verified before committing it without reopening their files at this boundary.
+    func publishSignedActivation(_ activation: StagedActivation) {
+        guard activation.revision >= (signedRevision ?? -1) else { return }
+        if signedRevision == activation.revision, signedDirectory == activation.directory,
+           signedMarketMappings == activation.marketMappings { return }
+        signedDirectory = activation.directory
+        signedEntries = activation.entries
+        signedMarketMappings = activation.marketMappings
+        signedRevision = activation.revision
         projectedEntryCache.removeAll()
         searchGeneration &+= 1
         searchResetGeneration = searchGeneration
         searchPublicationBySet.removeAll()
         discardDecodedChecklists()
+    }
+
+    func activateSignedSnapshot(for release: PokemonCatalogRelease) -> Bool {
+        guard release.revision >= (signedRevision ?? -1),
+              let activation = prepareSignedActivation(for: release) else { return false }
+        publishSignedActivation(activation)
         return true
     }
 
@@ -1907,7 +1966,9 @@ actor PokemonChecklistStore {
     }
 
     private func writeResources(_ snapshot: PokemonChecklistSnapshot, to directory: URL,
-                                manifest: PokemonChecklistSnapshotManifest, includeDigests: Bool = false) throws {
+                                manifest: PokemonChecklistSnapshotManifest,
+                                marketMappingsData: Data? = nil,
+                                includeDigests: Bool = false) throws {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         var storedManifest = manifest
@@ -1919,6 +1980,11 @@ actor PokemonChecklistStore {
             let bytes = try encoder.encode(cards)
             try bytes.write(to: file, options: .atomic)
             if includeDigests { digests[entry.resource] = Self.resourceDigest(bytes) }
+        }
+        if let marketMappingsData {
+            let mappingsURL = directory.appendingPathComponent(Self.signedMarketMappingsFile)
+            try FileManager.default.createDirectory(at: mappingsURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try marketMappingsData.write(to: mappingsURL, options: .atomic)
         }
         if includeDigests { storedManifest.resourceSHA256 = digests }
         try encoder.encode(storedManifest).write(to: directory.appendingPathComponent("manifest.json"), options: .atomic)

@@ -476,6 +476,11 @@ actor TCGCSVProductPriceSource {
         // An upgrade can keep dated positive quotes from an older set cache.
         // It has no complete provider response or evidence of absence.
         var legacyPositiveOnly: Bool? = nil
+        var retainedAfterRefreshFailure: Bool? = nil
+
+        enum CodingKeys: String, CodingKey {
+            case products, prices, fetchedAt, sourceBuild, validatedAt, verifiedBuildID, legacyPositiveOnly
+        }
 
         func isNewer(than other: Self) -> Bool {
             // A complete provider response always outranks a positive-only
@@ -533,11 +538,13 @@ actor TCGCSVProductPriceSource {
     /// Test and diagnostics hook: how many decoded groups are resident.
     var residentGroupCount: Int { snapshots.count }
     private struct PendingSnapshot {
-        let task: Task<Snapshot, Error>
+        let task: Task<(value: Snapshot, freshlyDownloaded: Bool), Error>
         let forced: Bool
+        let forcedDownload: Bool
     }
     private var pending: [CacheKey: PendingSnapshot] = [:]
     private var failures: [CacheKey: Date] = [:]
+    private var v1GroupRechecks = BoundedCache<GroupKey, (sourceBuild: String?, checkedAt: Date)>(capacity: 256)
     private var nextRequestAt = Date.distantPast
     init(baseURL: URL? = TCGCSVPriceMirror.baseURL,
          session: URLSession = TCGCSVPriceMirror.session,
@@ -576,43 +583,157 @@ actor TCGCSVProductPriceSource {
         // before builds were recorded cannot stand in for one.
         let rechecking = retry || TCGCSVPriceMirror.explicitBuildRecheck != nil
         let result = try await snapshot(group: key, minimumFetchedAt: nil, forceRefresh: rechecking,
-                                          waitForKnownBuild: true) { !rechecking && $0.sourceBuild != nil }
+                                          waitForKnownBuild: true) {
+            (!rechecking || TCGCSVPriceMirror.awaitsRevalidation) && $0.sourceBuild != nil
+        }
         let received = result.value
-        return snapshots[key].flatMap { $0.sourceBuild != nil && $0.verifiedBuildID == received.verifiedBuildID && $0.isNewer(than: received) ? $0 : nil } ?? received
+        var selected = snapshots[key].flatMap {
+            $0.sourceBuild != nil && $0.verifiedBuildID == received.verifiedBuildID && $0.isNewer(than: received) ? $0 : nil
+        } ?? received
+        if TCGCSVPriceMirror.awaitsRevalidation && result.revalidationFailed {
+            selected.retainedAfterRefreshFailure = true
+        }
+        return selected
     }
+
+    private static let allowedLanes: Set<String> = [
+        "Normal", "Foil", "Cold Foil", "Holofoil", "Reverse Holofoil",
+        "1st Edition", "Unlimited", "Limited",
+        "1st Edition Holofoil", "Unlimited Holofoil",
+    ]
 
     func quote(category: Int, group: Int, productID: Int, name: String, number: String?,
                lane: String, minimumFetchedAt: Date?, allowsMissingNumber: Bool = false,
                allowsStaleFallback: Bool = true) async throws -> PriceLookup {
-        guard category > 0, group > 0, productID > 0, !name.isEmpty, number != "",
-              ["Normal", "Foil", "Cold Foil", "Holofoil", "Reverse Holofoil", "1st Edition", "Unlimited", "Limited"]
-                .contains(lane) else { throw PriceQuoteError.identityMismatch }
-        let groupKey = GroupKey(category: category, group: group)
-        func matchesProduct(_ snapshot: Snapshot) -> Bool {
+        guard !name.isEmpty, number != "" else { throw PriceQuoteError.identityMismatch }
+        return try await resolveLaneQuote(
+            category: category,
+            group: group,
+            productID: productID,
+            lane: lane,
+            minimumFetchedAt: minimumFetchedAt,
+            allowsStaleFallback: allowsStaleFallback,
+            requiresExistingLaneRow: false,
+            productAbsenceThrowsUnavailable: false
+        ) { snapshot in
             guard let product = snapshot.products.first(where: { $0.productId == productID }),
                   product.categoryId == category, product.groupId == group, product.name == name else { return false }
             let numbers = product.extendedData.filter { $0.name == "Number" }.map(\.value)
             return numbers == (number.map { [$0] } ?? []) || (allowsMissingNumber && numbers.isEmpty)
         }
+    }
+
+    /// Quotes a publisher-reviewed market mapping by exact `(category, group, productID, lane)`.
+    /// Missing group/product/lane returns `.providerUnavailable` rather than an identity mismatch
+    /// or confirmed null quote so catalog-ahead-of-price lag falls back safely.
+    func quoteReviewedProduct(
+        category: Int,
+        group: Int,
+        productID: Int,
+        lane: String,
+        minimumFetchedAt: Date?,
+        allowsStaleFallback: Bool = true
+    ) async throws -> PriceLookup {
+        try await resolveLaneQuote(
+            category: category,
+            group: group,
+            productID: productID,
+            lane: lane,
+            minimumFetchedAt: minimumFetchedAt,
+            allowsStaleFallback: allowsStaleFallback,
+            requiresExistingLaneRow: true,
+            productAbsenceThrowsUnavailable: true
+        ) { snapshot in
+            guard let product = snapshot.products.first(where: { $0.productId == productID }) else {
+                return false
+            }
+            return product.categoryId == category && product.groupId == group
+        }
+    }
+
+    private func resolveLaneQuote(
+        category: Int,
+        group: Int,
+        productID: Int,
+        lane: String,
+        minimumFetchedAt: Date?,
+        allowsStaleFallback: Bool,
+        requiresExistingLaneRow: Bool,
+        productAbsenceThrowsUnavailable: Bool,
+        matchesProduct: @Sendable (Snapshot) -> Bool
+    ) async throws -> PriceLookup {
+        guard category > 0, group > 0, productID > 0, Self.allowedLanes.contains(lane) else {
+            throw PriceQuoteError.identityMismatch
+        }
+        let groupKey = GroupKey(category: category, group: group)
         let rechecking = TCGCSVPriceMirror.explicitBuildRecheck != nil
         // Browse keeps the last displayed amount on a failed check. Collection
         // may also recover a saved amount, attaching its existing failure flag.
         let canRetainQuote = allowsStaleFallback && (!rechecking || TCGCSVPriceMirror.awaitsRevalidation)
-        let result = try await snapshot(group: groupKey, minimumFetchedAt: minimumFetchedAt,
+        var result = try await snapshot(group: groupKey, minimumFetchedAt: minimumFetchedAt,
                                         forceRefresh: rechecking) { cached in
             canRetainQuote && cached.legacyPositiveOnly != true && matchesProduct(cached) && cached.prices.contains {
                 $0.productId == productID && $0.subTypeName == lane && $0.marketPrice != nil
             }
         }
         try Task.checkCancellation()
+        if (requiresExistingLaneRow || productAbsenceThrowsUnavailable),
+           !result.revalidationFailed,
+           !result.freshlyDownloaded,
+           result.value.verifiedBuildID == nil,
+           (!matchesProduct(result.value) || !result.value.prices.contains(where: { $0.productId == productID && $0.subTypeName == lane })) {
+            let previousCheck = v1GroupRechecks[groupKey]
+            let pendingDownload = pending[CacheKey(group: groupKey, minimumFetchedAt: minimumFetchedAt)]?.forcedDownload == true
+            let shouldRecheckV1 = rechecking
+                || pendingDownload
+                || previousCheck?.sourceBuild != result.value.sourceBuild
+                || (previousCheck.map { !TCGCSVPriceMirror.isWithinAge($0.checkedAt, now: now(), maxAge: 900) } ?? true)
+            if shouldRecheckV1 {
+                let pendingStamp = (sourceBuild: result.value.sourceBuild, checkedAt: now())
+                v1GroupRechecks[groupKey] = pendingStamp
+                do {
+                    result = try await snapshot(
+                       group: groupKey,
+                       minimumFetchedAt: minimumFetchedAt,
+                       forceRefresh: true,
+                       forceDownload: true,
+                       canUseFallback: { cached in
+                           canRetainQuote && cached.legacyPositiveOnly != true && matchesProduct(cached) && cached.prices.contains {
+                               $0.productId == productID && $0.subTypeName == lane && $0.marketPrice != nil
+                           }
+                       }
+                    )
+                    v1GroupRechecks[groupKey] = (result.value.sourceBuild, now())
+                } catch {
+                    if (error is CancellationError || error is URLError),
+                       v1GroupRechecks[groupKey]?.checkedAt == pendingStamp.checkedAt,
+                       v1GroupRechecks[groupKey]?.sourceBuild == pendingStamp.sourceBuild {
+                        v1GroupRechecks[groupKey] = previousCheck
+                    }
+                    throw error
+                }
+            }
+        }
         let fetched = result.value
         let snapshot = snapshots[groupKey].flatMap { $0.verifiedBuildID == fetched.verifiedBuildID && $0.isNewer(than: fetched) ? $0 : nil } ?? fetched
         guard snapshot.legacyPositiveOnly != true, isServable(snapshot) else { throw PriceQuoteError.providerUnavailable }
         let hasCurrentCapture = PriceDisplay.freshness(asOf: snapshot.fetchedAt, now: now()) == .current
-        guard matchesProduct(snapshot) else { throw PriceQuoteError.identityMismatch }
+        guard matchesProduct(snapshot) else {
+            if productAbsenceThrowsUnavailable, !snapshot.products.contains(where: { $0.productId == productID }) {
+                throw PriceQuoteError.providerUnavailable
+            }
+            throw PriceQuoteError.identityMismatch
+        }
         let rows = snapshot.prices.filter { $0.productId == productID && $0.subTypeName == lane }
         guard rows.count <= 1 else { throw PriceQuoteError.identityMismatch }
-        guard let amount = rows.first?.marketPrice else {
+        let row: Price?
+        if requiresExistingLaneRow {
+            guard let explicitRow = rows.first else { throw PriceQuoteError.providerUnavailable }
+            row = explicitRow
+        } else {
+            row = rows.first
+        }
+        guard let amount = row?.marketPrice else {
             guard hasCurrentCapture, !result.revalidationFailed else { throw PriceQuoteError.providerUnavailable }
             return .unavailable(.tcgCSV)
         }
@@ -626,9 +747,10 @@ actor TCGCSVProductPriceSource {
         files.read(name, maxBytes: 16 * 1_024 * 1_024) { (try? validate($0, group: group)) != nil }
     }
 
-    private typealias SnapshotResult = (value: Snapshot, revalidationFailed: Bool)
+    private typealias SnapshotResult = (value: Snapshot, revalidationFailed: Bool, freshlyDownloaded: Bool)
 
     private func snapshot(group: GroupKey, minimumFetchedAt: Date?, forceRefresh: Bool = false,
+                          forceDownload: Bool = false,
                           waitForKnownBuild: Bool = false,
                           canUseFallback: (Snapshot) -> Bool) async throws -> SnapshotResult {
         let knownBuild = await marker.lastKnownPublication()
@@ -643,12 +765,12 @@ actor TCGCSVProductPriceSource {
             (minimumFetchedAt.map { value.fetchedAt > $0 } ?? true)
                 ? value : nil
         }
-        if !forceRefresh, let cached, cached.legacyPositiveOnly != true, let sourceBuild = cached.sourceBuild,
+        if !forceRefresh, !forceDownload, let cached, cached.legacyPositiveOnly != true, let sourceBuild = cached.sourceBuild,
            TCGCSVPriceMirror.isWithinAge(cached.validatedAt ?? cached.fetchedAt, now: now(),
                maxAge: TCGCSVPriceMirror.refreshAfter), isServable(cached),
            (canUseFallback(cached) || isWithinDownloadAge(cached)),
            knownBuild.map({ $0.matches(sourceBuild: sourceBuild, verifiedBuildID: cached.verifiedBuildID) })
-                ?? (baseURL?.path != "/market-prices/v2" || cached.verifiedBuildID != nil) { return (cached, false) }
+                ?? (baseURL?.path != "/market-prices/v2" || cached.verifiedBuildID != nil) { return (cached, false, false) }
         let servable = cached.flatMap { isServable($0) && canUseFallback($0) ? $0 : nil }
         // Answering before the check is only for a copy that is still current.
         // An older one would be shown as stale while its replacement downloads;
@@ -656,26 +778,27 @@ actor TCGCSVProductPriceSource {
         let currentServable = servable.flatMap {
             PriceDisplay.freshness(asOf: $0.fetchedAt, now: now()) == .current ? $0 : nil
         }
-        let immediateFallback = minimumFetchedAt == nil && !forceRefresh
+        let immediateFallback = minimumFetchedAt == nil && !forceRefresh && !forceDownload
             && !TCGCSVPriceMirror.awaitsRevalidation && (!waitForKnownBuild
             || knownBuild == nil || knownBuild?.matches(sourceBuild: cached?.sourceBuild, verifiedBuildID: cached?.verifiedBuildID) == true
             || cached.map({ !TCGCSVPriceMirror.isWithinAge($0.validatedAt ?? $0.fetchedAt,
                 now: now(), maxAge: TCGCSVPriceMirror.refreshAfter) }) == true)
         if let request = pending[key] {
-            if forceRefresh && !request.forced {
+            if (forceRefresh && !request.forced) || (forceDownload && !request.forcedDownload) {
                 _ = try? await request.task.valueForCurrentWaiter()
                 try Task.checkCancellation()
                 return try await snapshot(group: group, minimumFetchedAt: minimumFetchedAt, forceRefresh: true,
+                                          forceDownload: forceDownload,
                                           waitForKnownBuild: waitForKnownBuild, canUseFallback: canUseFallback)
             }
-            if immediateFallback, let currentServable { return (currentServable, false) }
+            if immediateFallback, let currentServable { return (currentServable, false, false) }
             return try await waitForSnapshot(request.task, key: key, canUseFallback: canUseFallback)
         }
-        if !forceRefresh, let failure = failures[key], TCGCSVPriceMirror.isWithinAge(failure, now: now(), maxAge: 900) {
-            if let servable { return (servable, true) }
+        if !forceRefresh, !forceDownload, let failure = failures[key], TCGCSVPriceMirror.isWithinAge(failure, now: now(), maxAge: 900) {
+            if let servable { return (servable, true, false) }
             throw PriceQuoteError.providerUnavailable
         }
-        let task = Task<Snapshot, Error> {
+        let task = Task<(value: Snapshot, freshlyDownloaded: Bool), Error> {
             defer { self.pending[key] = nil }
             let value: Snapshot
             do {
@@ -685,12 +808,12 @@ actor TCGCSVProductPriceSource {
                 } else {
                     build = try await self.marker.currentPublication(forceRefresh: forceRefresh)
                 }
-                if var cached, cached.legacyPositiveOnly != true,
+                if !forceDownload, var cached, cached.legacyPositiveOnly != true,
                    build.matches(sourceBuild: cached.sourceBuild, verifiedBuildID: cached.verifiedBuildID),
                    self.isWithinDownloadAge(cached) {
                     try await self.requireCurrentV2(build)
                     if let latest = self.snapshots[group], latest.verifiedBuildID == cached.verifiedBuildID,
-                       latest.isNewer(than: cached) { return latest }
+                       latest.isNewer(than: cached) { return (latest, false) }
                     if self.snapshots[group]?.fetchedAt == cached.fetchedAt,
                        self.snapshots[group]?.sourceBuild == cached.sourceBuild,
                        self.snapshots[group]?.verifiedBuildID == cached.verifiedBuildID {
@@ -698,7 +821,7 @@ actor TCGCSVProductPriceSource {
                         self.snapshots[group] = cached
                     }
                     self.failures[key] = nil
-                    return cached
+                    return (cached, false)
                 }
                 value = try await self.download(group: group, build: build)
                 if let active = await self.marker.lastKnownPublication(), active.manifest != nil,
@@ -717,16 +840,16 @@ actor TCGCSVProductPriceSource {
             self.failures[key] = nil
             // A slower, older request must not replace a newer observation.
             if let latest = self.snapshots[group], latest.verifiedBuildID == value.verifiedBuildID,
-               latest.isNewer(than: value) { return latest }
+               latest.isNewer(than: value) { return (latest, true) }
             self.snapshots[group] = value
             if let bytes = try? JSONEncoder().encode(value) {
                 self.files.save(bytes, as: name)
             }
-            return value
+            return (value, true)
         }
-        pending[key] = PendingSnapshot(task: task, forced: forceRefresh)
+        pending[key] = PendingSnapshot(task: task, forced: forceRefresh, forcedDownload: forceDownload)
         // The unstructured task owns the revalidation even if no caller waits.
-        if immediateFallback, let currentServable { return (currentServable, false) }
+        if immediateFallback, let currentServable { return (currentServable, false, false) }
         return try await waitForSnapshot(task, key: key, canUseFallback: canUseFallback)
     }
 
@@ -789,10 +912,11 @@ actor TCGCSVProductPriceSource {
         TCGCSVPriceMirror.isWithinAge(snapshot.fetchedAt, now: now(), maxAge: TCGCSVPriceMirror.maxDownloadAge)
     }
 
-    private func waitForSnapshot(_ task: Task<Snapshot, Error>, key: CacheKey,
+    private func waitForSnapshot(_ task: Task<(value: Snapshot, freshlyDownloaded: Bool), Error>, key: CacheKey,
                                  canUseFallback: (Snapshot) -> Bool) async throws -> SnapshotResult {
         do {
-            return (try await task.valueForCurrentWaiter(), false)
+            let outcome = try await task.valueForCurrentWaiter()
+            return (outcome.value, false, outcome.freshlyDownloaded)
         } catch {
             try Task.checkCancellation()
             // Another cohort may have replaced or withdrawn the lane while
@@ -800,7 +924,7 @@ actor TCGCSVProductPriceSource {
             if !(error is CancellationError), (error as? URLError)?.code != .cancelled,
                let fallback = snapshots[key.group], isServable(fallback),
                key.minimumFetchedAt.map({ fallback.fetchedAt > $0 }) ?? true, canUseFallback(fallback) {
-                return (fallback, true)
+                return (fallback, true, false)
             }
             throw error
         }

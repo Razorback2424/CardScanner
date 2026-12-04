@@ -195,7 +195,16 @@ actor PokemonCatalogUpdateClient {
         )
     }
 
+    struct PokemonVerifiedSnapshotPayload: Sendable {
+        let checklistInputs: [String: PokemonCatalogChecklistInput]
+        let marketMappings: [PokemonCatalogMarketMapping]
+    }
+
     func fetchChecklistInputs(for release: PokemonCatalogRelease) async throws -> [String: PokemonCatalogChecklistInput] {
+        try await fetchSnapshotPayload(for: release).checklistInputs
+    }
+
+    func fetchSnapshotPayload(for release: PokemonCatalogRelease) async throws -> PokemonVerifiedSnapshotPayload {
         let url = baseURL.appendingPathComponent("v1/releases/\(release.revision)/pokemon-catalog-snapshot.json")
         var request = URLRequest(url: url)
         request.timeoutInterval = 30
@@ -207,18 +216,28 @@ actor PokemonCatalogUpdateClient {
             throw UpdateError.badResponse(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0)
         }
         try Task.checkCancellation()
-        return try Self.checklistInputs(from: data, for: release)
+        return try Self.snapshotPayload(from: data, for: release)
     }
 
     /// Decodes a published checklist snapshot and checks it against the
     /// release's signed digest. Downloaded and bundled snapshots share this.
     static func checklistInputs(from data: Data,
                                 for release: PokemonCatalogRelease) throws -> [String: PokemonCatalogChecklistInput] {
+        try snapshotPayload(from: data, for: release).checklistInputs
+    }
+
+    static func snapshotPayload(from data: Data,
+                                for release: PokemonCatalogRelease) throws -> PokemonVerifiedSnapshotPayload {
         guard data.count <= PokemonCatalogCore.PokemonCatalogSnapshot.maximumPublishedBytes else {
             throw UpdateError.payloadTooLarge(bytes: data.count)
         }
-        return try PokemonCatalogJSON.decode(PokemonCatalogCore.PokemonCatalogSnapshot.self, from: data)
-            .verifiedChecklistInputsWithRarity(for: release)
+        let snapshot = try PokemonCatalogJSON.decode(PokemonCatalogCore.PokemonCatalogSnapshot.self, from: data)
+        let checklistInputs = try snapshot.verifiedChecklistInputsWithRarity(for: release)
+        let marketMappings = try snapshot.verifiedMarketMappings(for: release)
+        return PokemonVerifiedSnapshotPayload(
+            checklistInputs: checklistInputs,
+            marketMappings: marketMappings
+        )
     }
 
     func resetConditionalState() {

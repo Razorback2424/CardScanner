@@ -313,7 +313,7 @@ struct ScanReviewSheet: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                case let .unavailable(source):
+                case let .unavailable(source, _):
                     Text(source == nil
                         ? "Your card is saved. A price check could not be completed."
                         : "No price was returned for this printing and finish.")

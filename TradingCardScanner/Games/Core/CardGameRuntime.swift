@@ -193,6 +193,16 @@ struct CardGameRuntimeContainer: Sendable {
                 continue
             }
             let pricing: (any GamePriceAdapter)?
+            if let coordinator = runtime.legacyCatalogBindings.pokemon {
+                let authority = await coordinator.bindPriceAuthority(
+                    to: container,
+                    installImmediately: !deferringPriceAuthorityInstall,
+                    isCurrent: shouldContinue
+                )
+                if deferringPriceAuthorityInstall {
+                    deferred.append(authority)
+                }
+            }
             if let adapter = runtime.pricing, source != nil || runtime.priceAuthority != nil {
                 pricing = ActivatedGamePriceAdapter(adapter: adapter, source: source, container: container)
             } else { pricing = runtime.pricing }

@@ -312,7 +312,16 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     }
 
     private var gamePricing = PriceQuoteService()
-    func configureGamePricing(_ service: PriceQuoteService) { gamePricing = service }
+    func configureGamePricing(_ service: PriceQuoteService) {
+        gamePricing = service
+        if let existing = marketPrices {
+            marketPrices = PokemonMarketPriceResolver(
+                source: existing.source,
+                productSource: existing.productSource,
+                catalogCoordinator: service.pokemonCatalogCoordinator
+            )
+        }
+    }
     private var tcgdex = TCGdexService()
     private let scryfall = ScryfallService()
     private let importedResolver = ImportedCardResolver()
@@ -345,7 +354,22 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     }
 
     func setTCGCSVSourceForTesting(_ source: any PokemonTCGCSVPriceSource) {
-        marketPrices = PokemonMarketPriceResolver(source: source)
+        marketPrices = PokemonMarketPriceResolver(
+            source: source,
+            catalogCoordinator: gamePricing.pokemonCatalogCoordinator
+        )
+    }
+
+    func setProductPriceSourceForTesting(
+        _ productSource: TCGCSVProductPriceSource,
+        tcgCSVSource: any PokemonTCGCSVPriceSource = PokemonTCGCSVPriceService.shared,
+        catalogCoordinator: PokemonCatalogCoordinator? = nil
+    ) {
+        marketPrices = PokemonMarketPriceResolver(
+            source: tcgCSVSource,
+            productSource: productSource,
+            catalogCoordinator: catalogCoordinator ?? gamePricing.pokemonCatalogCoordinator
+        )
     }
 
     func setTCGdexForTesting(_ service: TCGdexService) {
@@ -657,9 +681,19 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 if lookup.hasObservation { checkedUnstampedProvider = true }
                 if case let .price(price) = lookup { amount = price.unitMarketPriceUSD }
                 else { amount = previous }
-                stage(store.store(lookup, game: target.game, printingID: target.printingID,
-                    variantID: target.variantID, refreshCheckedAt: .now), key: target.id,
-                    priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
+                let accepted = store.store(lookup, game: target.game, printingID: target.printingID,
+                    variantID: target.variantID, refreshCheckedAt: .now)
+                if accepted {
+                    guard CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: target.id, in: modelContainer) else {
+                        if checkpointIsDue() { _ = await commitStaged() }
+                        continue
+                    }
+                    stage(accepted, key: target.id,
+                        priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
+                } else if CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: target.id, in: modelContainer) {
+                    stage(accepted, key: target.id,
+                        priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
+                }
             } catch PriceQuoteError.mappingUnavailable {
                 missingMappings += 1
                 stage(store.recordMissingMapping(game: target.game, printingID: target.printingID,
@@ -699,7 +733,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         }
 
         let previousLatest = latestKnownSourceUpdate(in: store)
-        let rowIdentitiesByPriceKey = order.isEmpty ? [:]
+        let rowIdentitiesByPriceKey = catalogTargets.isEmpty ? [:]
             : PriceRefreshController.rowIdentitiesByPriceKey(in: modelContext)
         let importedRowIdentitiesByProviderID = Dictionary(
             grouping: rowIdentitiesByPriceKey.values.flatMap { $0 }
@@ -715,11 +749,208 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         var deferredCatalogRepairs: [(repair: PokemonFinishReconciliation.Repair, card: IdentifiedCard)] = []
         var deferredPriceTargets: [String: (target: PriceTarget, card: IdentifiedCard)] = [:]
         var pricedTargetIDs = Set<String>()
+        var pokemonMirrorResults: [String: PokemonLivePriceSelection.MirrorOutcome] = [:]
         var catalogAvailability = PriceRefreshController.CatalogAvailability()
         var skippedCatalogRequests = false
 
+        let initialPrintingCount = order.count
+
         func publishCatalogProgress() async {
-            await progress(.catalog(completed: completed, total: order.count))
+            await progress(.catalog(completed: completed, total: initialPrintingCount))
+        }
+
+        func persistLookup(_ lookup: PriceLookup, for target: PriceTarget, key: String, at now: Date) {
+            let previousAmount = store.record(forKey: key)?.effectiveUnitMarketPriceUSD
+            let newAmount: Double?
+            switch lookup {
+            case let .price(price): newAmount = price.unitMarketPriceUSD
+            case .unavailable: newAmount = previousAmount
+            }
+            let owners = rowIdentitiesByPriceKey[key] ?? []
+            if owners.isEmpty {
+                guard CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: key, in: modelContainer) else {
+                    return
+                }
+                let accepted = store.store(lookup, game: target.game, printingID: target.printingID,
+                    variantID: target.variantID, at: now, treatmentIDs: target.magicTreatmentIDsRaw,
+                    refreshCheckedAt: now)
+                if !accepted, !CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: key, in: modelContainer) {
+                    return
+                }
+                stage(
+                    accepted,
+                    key: key,
+                    priced: {
+                        if case .price = lookup { return true }
+                        return false
+                    }(),
+                    changed: previousAmount != newAmount
+                )
+            } else {
+                func authorityKey(forCollectionKey collectionKey: String) -> String {
+                    guard let card = try? modelContext.fetch(FetchDescriptor<CollectedCard>(
+                        predicate: #Predicate { $0.collectionKey == collectionKey }
+                    )).first else {
+                        return key
+                    }
+                    let selectedKey = (try? store.selectedRecord(for: card)?.key) ?? card.priceKey
+                    return (selectedKey == card.priceKey ? card.resolvedCatalogPriceKey : nil) ?? selectedKey
+                }
+                var anyAccepted = false
+                var anyFailed = false
+                for owner in owners {
+                    let authKey = authorityKey(forCollectionKey: owner.collectionKey)
+                    guard CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: authKey, in: modelContainer) else {
+                        continue
+                    }
+                    if store.storeOwnedPrice(lookup, collectionKey: owner.collectionKey,
+                        fallback: (target.game, target.printingID, target.variantID, target.magicTreatmentIDsRaw),
+                        at: now, refreshCheckedAt: now) {
+                        anyAccepted = true
+                    } else if CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: authKey, in: modelContainer) {
+                        anyFailed = true
+                    }
+                }
+                guard anyAccepted || anyFailed else { return }
+                let isPrice: Bool
+                if case .price = lookup { isPrice = true } else { isPrice = false }
+                stage(!anyFailed, key: key, priced: anyAccepted && isPrice, changed: anyAccepted && previousAmount != newAmount)
+            }
+        }
+
+        func recordFailureOnTarget(_ target: PriceTarget, at now: Date) {
+            stage(store.recordFailure(
+                game: target.game,
+                printingID: target.printingID,
+                variantID: target.variantID,
+                at: now,
+                treatmentIDs: target.magicTreatmentIDsRaw
+            ), key: target.id)
+        }
+
+        // Mirror-primary pre-catalog pass for mapped raw Pokémon cards.
+        if let activeMarketPrices = marketPrices {
+            let isManualRefresh = request.intent == .manual
+            let refreshMarketPrices = activeMarketPrices.forRefresh(retry: isManualRefresh)
+            var mirrorCandidates: [(target: PriceTarget, cardID: String, variant: PhysicalVariant?, resolved: PokemonResolvedMarketMapping)] = []
+            for target in catalogTargets where !target.isVendorNative
+                && target.game == .pokemon
+                && target.itemKind == .rawCard
+                && target.importedIdentity == nil {
+                let cardID = target.catalogPrintingID ?? target.printingID
+                let variant = target.variantID.map(PhysicalVariant.resolving)
+                guard let resolved = refreshMarketPrices.resolvedMapping(
+                    cardID: cardID,
+                    game: .pokemon,
+                    variant: variant,
+                    printRun: target.pokemonPrintRun
+                ) else { continue }
+                mirrorCandidates.append((target, cardID, variant, resolved))
+            }
+
+            if !mirrorCandidates.isEmpty {
+                var excludedTargetIDs = Set<String>()
+                var excludedByPrinting: [PriceTarget.Printing: Set<String>] = [:]
+                var mirrorCursor = 0
+                let mirrorConcurrency = min(PriceRefreshController.maxConcurrentRequests, mirrorCandidates.count)
+                await withTaskGroup(of: (target: PriceTarget, cardID: String, variant: PhysicalVariant?,
+                                         outcome: PokemonLivePriceSelection.MirrorOutcome,
+                                         cancelled: Bool, checkedAt: Date).self) { group in
+                    func enqueueNext() {
+                        guard mirrorCursor < mirrorCandidates.count, !wasCancelled, !Task.isCancelled else { return }
+                        let item = mirrorCandidates[mirrorCursor]
+                        mirrorCursor += 1
+                        group.addTask {
+                            let checkedAt = Date.now
+                            do {
+                                let mirrorLookup = try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(true) {
+                                    try await refreshMarketPrices.quote(
+                                        for: item.resolved,
+                                        cardID: item.cardID,
+                                        variant: item.variant,
+                                        printRun: item.target.pokemonPrintRun,
+                                        allowsStaleFallback: true,
+                                        retry: isManualRefresh
+                                    )
+                                }
+                                return (item.target, item.cardID, item.variant,
+                                        PokemonLivePriceSelection.classifyMirror(mirrorLookup, now: checkedAt),
+                                        false, checkedAt)
+                            } catch is CancellationError {
+                                return (item.target, item.cardID, item.variant, .failed, true, checkedAt)
+                            } catch let error as URLError where error.code == .cancelled {
+                                return (item.target, item.cardID, item.variant, .failed, true, checkedAt)
+                            } catch {
+                                return (item.target, item.cardID, item.variant, .failed, false, checkedAt)
+                            }
+                        }
+                    }
+
+                    for _ in 0..<mirrorConcurrency {
+                        enqueueNext()
+                    }
+                    mirrorLoop: while let entry = await group.next() {
+                        guard storageContinuation?() ?? true, !Task.isCancelled, !entry.cancelled else {
+                            wasCancelled = true
+                            group.cancelAll()
+                            break mirrorLoop
+                        }
+                        let target = entry.target
+                        pokemonMirrorResults[target.id] = entry.outcome
+                        var didExclude = false
+                        switch entry.outcome {
+                        case let .liveCurrent(price) where !target.needsPokemonCatalogPass:
+                            if !PokemonReviewedPhysicalObjects.requiresReview(priceKey: target.id) {
+                                persistLookup(.price(price), for: target, key: target.id, at: entry.checkedAt)
+                                checkedUnstampedProvider = true
+                            }
+                            pricedTargetIDs.insert(target.id)
+                            didExclude = true
+                        case let .verifiedUnavailable(miss) where !target.needsPokemonCatalogPass
+                            && !PokemonLivePriceSelection.allowsTCGdexFallback(
+                                cardID: entry.cardID,
+                                variant: entry.variant,
+                                printRun: target.pokemonPrintRun
+                            ):
+                            persistLookup(miss, for: target, key: target.id, at: entry.checkedAt)
+                            checkedUnstampedProvider = true
+                            pricedTargetIDs.insert(target.id)
+                            didExclude = true
+                        default:
+                            break
+                        }
+                        if didExclude {
+                            excludedTargetIDs.insert(target.id)
+                            excludedByPrinting[target.printing, default: []].insert(target.id)
+                            if let allForPrinting = byPrinting[target.printing],
+                               excludedByPrinting[target.printing]?.count == allForPrinting.count {
+                                completed += 1
+                                await publishCatalogProgress()
+                            }
+                            if checkpointIsDue() {
+                                guard storageContinuation?() ?? true, !Task.isCancelled else {
+                                    wasCancelled = true
+                                    group.cancelAll()
+                                    break mirrorLoop
+                                }
+                                _ = await commitStaged()
+                            }
+                        }
+                        enqueueNext()
+                    }
+                }
+                if !excludedTargetIDs.isEmpty {
+                    order.removeAll { printing in
+                        let remaining = (byPrinting[printing] ?? []).filter { !excludedTargetIDs.contains($0.id) }
+                        if remaining.isEmpty {
+                            byPrinting.removeValue(forKey: printing)
+                            return true
+                        }
+                        byPrinting[printing] = remaining
+                        return false
+                    }
+                }
+            }
         }
 
         func needsFreshQuote(_ lookup: PriceLookup) -> Bool {
@@ -728,10 +959,108 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             return false
         }
 
+        func handleMirrorOrFallbackOutcome(
+            for target: PriceTarget,
+            card: IdentifiedCard?,
+            mirrorOutcome: PokemonLivePriceSelection.MirrorOutcome,
+            tcgdex: Result<PriceLookup, Error>?,
+            at now: Date
+        ) {
+            switch PokemonLivePriceSelection.select(mirror: mirrorOutcome, tcgdex: tcgdex, now: now) {
+            case let .resolved(selected):
+                if needsFreshQuote(selected) {
+                    fallbackSubjects.append(
+                        PriceRefreshController.FallbackCandidate(target: target, card: card)
+                    )
+                }
+                if case let .price(price) = selected {
+                    if let updated = price.sourceUpdatedAt,
+                       updated > (latestSourceUpdate ?? .distantPast) {
+                        latestSourceUpdate = updated
+                    } else if price.sourceUpdatedAt == nil {
+                        checkedUnstampedProvider = true
+                    }
+                }
+                persistLookup(selected, for: target, key: target.id, at: now)
+            case .failed:
+                failed += 1
+                if case let .retainedAfterFailure(retained) = mirrorOutcome,
+                   store.record(forKey: target.id)?.effectiveUnitMarketPriceUSD == nil {
+                    persistLookup(.price(retained), for: target, key: target.id, at: now)
+                }
+                recordFailureOnTarget(target, at: now)
+                fallbackSubjects.append(
+                    PriceRefreshController.FallbackCandidate(target: target, card: card)
+                )
+            }
+        }
+
         func priceTarget(_ target: PriceTarget, card: IdentifiedCard, at now: Date) async {
             guard pricedTargetIDs.insert(target.id).inserted else { return }
             let card = await gamePricing.applyingCatalogSupplements(to: card)
             let variant = target.variantID.map(PhysicalVariant.resolving)
+
+            if target.game == .pokemon, target.importedIdentity == nil,
+               let activeMarketPrices = marketPrices {
+                var mirrorOutcome = pokemonMirrorResults[target.id]
+                if mirrorOutcome == nil,
+                   let resolved = activeMarketPrices.resolvedMapping(
+                       cardID: card.providerID,
+                       game: .pokemon,
+                       variant: variant,
+                       printRun: target.pokemonPrintRun
+                   ) {
+                    do {
+                        let mirrorQuote = try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(true) {
+                            try await activeMarketPrices.forRefresh(retry: request.intent == .manual).quote(
+                                for: resolved,
+                                cardID: card.providerID,
+                                variant: variant,
+                                printRun: target.pokemonPrintRun,
+                                allowsStaleFallback: true,
+                                retry: request.intent == .manual
+                            )
+                        }
+                        let classified = PokemonLivePriceSelection.classifyMirror(mirrorQuote, now: now)
+                        pokemonMirrorResults[target.id] = classified
+                        mirrorOutcome = classified
+                    } catch {
+                        pokemonMirrorResults[target.id] = .failed
+                        mirrorOutcome = .failed
+                    }
+                }
+
+                if let mirrorOutcome {
+                    guard storageContinuation?() ?? true, !Task.isCancelled else { return }
+                    let embedResult: Result<PriceLookup, Error>?
+                    if case .liveCurrent = mirrorOutcome {
+                        embedResult = nil
+                    } else if PokemonLivePriceSelection.allowsTCGdexFallback(
+                        cardID: card.providerID,
+                        variant: variant,
+                        printRun: target.pokemonPrintRun
+                    ) {
+                        embedResult = .success(CardPricing.price(
+                            for: card,
+                            variant: variant,
+                            magicTreatments: card.magicTreatments(for: variant),
+                            pokemonPrintRun: target.pokemonPrintRun,
+                            at: now
+                        ))
+                    } else {
+                        embedResult = nil
+                    }
+                    handleMirrorOrFallbackOutcome(
+                        for: target,
+                        card: card,
+                        mirrorOutcome: mirrorOutcome,
+                        tcgdex: embedResult,
+                        at: now
+                    )
+                    return
+                }
+            }
+
             var lookup = CardPricing.price(
                 for: card,
                 variant: variant,
@@ -769,71 +1098,115 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 }
             }
 
-            let key = PriceRecord.key(
-                game: target.game,
-                printingID: target.printingID,
-                variantID: target.variantID,
-                treatmentIDs: target.magicTreatmentIDsRaw
-            )
-            let previousAmount = store.record(forKey: key)?.effectiveUnitMarketPriceUSD
-            let newAmount: Double?
-            switch lookup {
-            case let .price(price): newAmount = price.unitMarketPriceUSD
-            case .unavailable: newAmount = previousAmount
+            persistLookup(lookup, for: target, key: target.id, at: now)
+        }
+
+        func handleCatalogFetchMiss(for printing: PriceTarget.Printing, recordFailureFlag: Bool, at now: Date) async {
+            let targetsForPrinting = byPrinting[printing] ?? []
+            // Legacy 30th / 30th-c / mee printings retain local finish repair when
+            // TCGdex is offline and the mirror succeeded for the printing.
+            if let activeMarketPrices = marketPrices, printing.game == .pokemon, printing.importedIdentity == nil,
+               let mapping = PokemonTCGCSVMapping.byCardID[printing.printingID],
+               !targetsForPrinting.isEmpty,
+               let identity = targetsForPrinting.first?.fallbackIdentity,
+               !targetsForPrinting.contains(where: { target in
+                   switch pokemonMirrorResults[target.id] {
+                   case .failed, .retainedAfterFailure: return true
+                   default: return false
+                   }
+               }) {
+                var mirrorSucceeded = targetsForPrinting.contains(where: { target in
+                    switch pokemonMirrorResults[target.id] {
+                    case .liveCurrent, .revalidatedStale, .verifiedUnavailable: return true
+                    default: return false
+                    }
+                })
+                if !mirrorSucceeded {
+                    mirrorSucceeded = (try? await activeMarketPrices.forRefresh(retry: request.intent == .manual)
+                        .source.snapshot(setID: mapping.setID, retry: request.intent == .manual)) != nil
+                }
+                if mirrorSucceeded {
+                    let synthetic = TCGdexCard(
+                        id: mapping.cardID, localId: String(mapping.cardID.suffix(3)),
+                        name: identity.name, image: nil, rarity: nil,
+                        set: TCGdexSetBrief(id: mapping.setID, name: identity.setName,
+                                            cardCount: TCGdexCardCount(total: mapping.setID == "30th" ? 158 : 30,
+                                                                      official: mapping.setID == "30th" ? 128 : 0)),
+                        variants: nil, pricing: nil, variantsDetailed: nil
+                    )
+                    let card: IdentifiedCard = .pokemon(synthetic, setCode: printing.setCode)
+                    for target in targetsForPrinting {
+                        var assessment = PokemonFinishReconciliation.Assessment(repairs: [], changedPendingRows: 0)
+                        if target.itemKind == .rawCard, target.importedIdentity == nil {
+                            let rows = (try? PriceRefreshController.liveRows(
+                                collectionKeys: (rowIdentitiesByPriceKey[target.id] ?? []).map(\.collectionKey),
+                                in: modelContext
+                            )) ?? []
+                            assessment = PokemonFinishReconciliation.assess(
+                                targets: [target], card: card, rows: rows, refreshID: refreshID, at: now
+                            )
+                        }
+                        if assessment.changedPendingRows > 0 {
+                            pendingRowPatches.append(contentsOf: assessment.pendingPatches)
+                            for patch in assessment.pendingPatches { stage(true, key: patch.expectedPriceKey) }
+                        }
+                        if assessment.repairs.isEmpty {
+                            await priceTarget(target, card: card, at: now)
+                        } else {
+                            deferredPriceTargets[target.id] = (target, card)
+                            deferredCatalogRepairs.append(contentsOf: assessment.repairs.map { ($0, card) })
+                        }
+                    }
+                    return
+                }
             }
-            let owners = rowIdentitiesByPriceKey[key] ?? []
-            let accepted: Bool
-            if owners.isEmpty {
-                accepted = store.store(lookup, game: target.game, printingID: target.printingID,
-                    variantID: target.variantID, at: now, treatmentIDs: target.magicTreatmentIDsRaw,
-                    refreshCheckedAt: now)
-            } else {
-                accepted = owners.map { store.storeOwnedPrice(lookup, collectionKey: $0.collectionKey,
-                    fallback: (target.game, target.printingID, target.variantID, target.magicTreatmentIDsRaw),
-                    at: now, refreshCheckedAt: now) }
-                    .allSatisfy { $0 }
+
+            var recordedAnyFailure = false
+            for target in targetsForPrinting {
+                if let mirrorOutcome = pokemonMirrorResults[target.id] {
+                    let canPriceFromMirror = target.variantID != nil
+                        && !PokemonReviewedPhysicalObjects.requiresReview(priceKey: target.id)
+                    switch mirrorOutcome {
+                    case .liveCurrent where canPriceFromMirror,
+                         .revalidatedStale where canPriceFromMirror,
+                         .verifiedUnavailable where canPriceFromMirror:
+                        guard pricedTargetIDs.insert(target.id).inserted else { continue }
+                        handleMirrorOrFallbackOutcome(
+                            for: target,
+                            card: nil,
+                            mirrorOutcome: mirrorOutcome,
+                            tcgdex: .failure(PriceQuoteError.providerUnavailable),
+                            at: now
+                        )
+                    case let .retainedAfterFailure(retained):
+                        recordedAnyFailure = true
+                        if store.record(forKey: target.id)?.effectiveUnitMarketPriceUSD == nil {
+                            persistLookup(.price(retained), for: target, key: target.id, at: now)
+                        }
+                        if recordFailureFlag { recordFailureOnTarget(target, at: now) }
+                        fallbackSubjects.append(PriceRefreshController.FallbackCandidate(target: target, card: nil))
+                    default:
+                        recordedAnyFailure = true
+                        if recordFailureFlag { recordFailureOnTarget(target, at: now) }
+                        fallbackSubjects.append(PriceRefreshController.FallbackCandidate(target: target, card: nil))
+                    }
+                } else {
+                    recordedAnyFailure = true
+                    if recordFailureFlag { recordFailureOnTarget(target, at: now) }
+                    fallbackSubjects.append(PriceRefreshController.FallbackCandidate(target: target, card: nil))
+                }
             }
-            stage(
-                accepted,
-                key: key,
-                priced: {
-                    if case .price = lookup { return true }
-                    return false
-                }(),
-                changed: previousAmount != newAmount
-            )
+            if recordFailureFlag, recordedAnyFailure { failed += 1 }
         }
 
         await publishCatalogProgress()
 
-        // A stored exact identity with no USD quote can use the reviewed local
-        // product/finish evidence immediately. No per-card catalog request is
-        // needed to rediscover the generated Normal flags known to be wrong.
-        let reviewedOutcomes: [PriceFetchOutcome] = order.compactMap { printing in
-            guard marketPrices != nil, printing.game == .pokemon,
-                  printing.importedIdentity == nil,
-                  let mapping = PokemonTCGCSVMapping.byCardID[printing.printingID],
-                  let targets = byPrinting[printing], !targets.isEmpty,
-                  targets.allSatisfy({ $0.itemKind == .rawCard && !$0.hasPrice }),
-                  let identity = targets.first?.fallbackIdentity else { return nil }
-            let card = TCGdexCard(
-                id: mapping.cardID, localId: String(mapping.cardID.suffix(3)),
-                name: identity.name, image: nil, rarity: nil,
-                set: TCGdexSetBrief(id: mapping.setID, name: identity.setName,
-                                    cardCount: TCGdexCardCount(total: mapping.setID == "30th" ? 158 : 30,
-                                                             official: mapping.setID == "30th" ? 128 : 0)),
-                variants: nil, pricing: nil, variantsDetailed: nil
-            )
-            return PriceFetchOutcome(printing: printing, result: .card(.pokemon(card, setCode: printing.setCode)))
-        }
-        let reviewedPrintings = Set(reviewedOutcomes.map(\.printing))
-        let requestBatches = PriceRefreshController.catalogRequestBatches(
-            order.filter { !reviewedPrintings.contains($0) }
-        )
+        let requestBatches = (wasCancelled || Task.isCancelled)
+            ? []
+            : PriceRefreshController.catalogRequestBatches(order)
 
         var cursor = 0
         await withTaskGroup(of: [PriceFetchOutcome].self) { group in
-            if !reviewedOutcomes.isEmpty { group.addTask { reviewedOutcomes } }
             let initial = min(PriceRefreshController.maxConcurrentRequests, requestBatches.count)
             for _ in 0..<initial {
                 let batch = requestBatches[cursor]
@@ -938,24 +1311,10 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                         }
 
                     case .failed:
-                        failed += 1
-                        for target in byPrinting[printing] ?? [] {
-                            stage(store.recordFailure(
-                                game: target.game,
-                                printingID: target.printingID,
-                                variantID: target.variantID,
-                                at: now,
-                                treatmentIDs: target.magicTreatmentIDsRaw
-                            ), key: target.id)
-                            fallbackSubjects.append(
-                                PriceRefreshController.FallbackCandidate(target: target, card: nil)
-                            )
-                        }
+                        await handleCatalogFetchMiss(for: printing, recordFailureFlag: true, at: now)
 
                     case .unreachable:
-                        fallbackSubjects.append(contentsOf: (byPrinting[printing] ?? []).map {
-                            PriceRefreshController.FallbackCandidate(target: $0, card: nil)
-                        })
+                        await handleCatalogFetchMiss(for: printing, recordFailureFlag: false, at: now)
 
                     case .cancelled:
                         wasCancelled = true
@@ -978,9 +1337,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                       catalogAvailability.isUnavailable(game) {
                     skippedCatalogRequests = true
                     for pending in requestBatches[cursor] {
-                        fallbackSubjects.append(contentsOf: (byPrinting[pending] ?? []).map {
-                            PriceRefreshController.FallbackCandidate(target: $0, card: nil)
-                        })
+                        await handleCatalogFetchMiss(for: pending, recordFailureFlag: false, at: Date.now)
                     }
                     cursor += 1
                 }
@@ -1104,6 +1461,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             fallbackSubjects,
             usesPriceFallback: request.usesPriceFallback,
             marketPrices: marketPrices,
+            alreadyAttemptedMirrorIDs: Set(pokemonMirrorResults.keys),
             intent: request.intent,
             progress: progress,
             store: store
@@ -1443,6 +1801,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         _ candidates: [PriceRefreshController.FallbackCandidate],
         usesPriceFallback: Bool,
         marketPrices: PokemonMarketPriceResolver?,
+        alreadyAttemptedMirrorIDs: Set<String> = [],
         intent: PriceRefreshRequest.Intent,
         progress: @escaping @Sendable (PriceRefreshProgress) async -> Void,
         store: PriceStore
@@ -1481,7 +1840,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             guard storageContinuation?() ?? true, !Task.isCancelled else { break }
             let target = candidate.target
             var csvQuote: PriceLookup?
-            if target.itemKind == .rawCard, target.importedIdentity == nil, let marketPrices {
+            if target.itemKind == .rawCard, target.importedIdentity == nil,
+               !alreadyAttemptedMirrorIDs.contains(target.id), let marketPrices {
                 do {
                     csvQuote = try await marketPrices.fallback(
                         cardID: candidate.card?.providerID ?? target.catalogPrintingID ?? target.printingID,
@@ -2186,6 +2546,9 @@ struct PriceTarget: Hashable, Identifiable, Sendable {
     /// The vendor's variant handle already stored on the row, from the sealed or
     /// graded catalogue it was added out of.
     var marketVariantID: String? = nil
+    /// Set by `PriceRefreshTargets.make` once every row in the position has a
+    /// confirmed/settled finish and settled artwork/marketplace metadata.
+    var needsPokemonCatalogPass: Bool = true
     /// The vendor's card handle already stored on the row. This is useful when a
     /// corrected raw-card finish must be resolved again but the card itself is
     /// already known.

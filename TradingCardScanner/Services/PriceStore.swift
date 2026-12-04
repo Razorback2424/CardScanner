@@ -826,12 +826,51 @@ struct PriceStore {
             } == true
     }
 
+    static func adoptsMirrorOverOtherSource(
+        existing record: PriceRecord,
+        incoming price: NormalizedPrice,
+        checkedAt: Date
+    ) -> Bool {
+        price.source == .tcgCSV
+            && price.retainedAfterRefreshFailure != true
+            && price.isUsableUSD
+            && !record.isInvalidated
+            && record.unitMarketPriceUSD != nil
+            && record.source != nil
+            && record.source != .tcgCSV
+            && checkedAt >= (record.fetchedAt ?? .distantPast)
+            && PriceDisplay.freshness(asOf: price.fetchedAt, now: checkedAt) == .current
+    }
+
+    static func replacesWithdrawnCatalogMapping(
+        existing: PriceRecord,
+        incoming price: NormalizedPrice,
+        checkedAt: Date?
+    ) -> Bool {
+        guard let invalidatedAt = existing.invalidatedAt,
+              existing.source == .tcgCSV,
+              let checkedAt, checkedAt > invalidatedAt,
+              price.source == .tcgCSV,
+              price.retainedAfterRefreshFailure != true,
+              price.isUsableUSD,
+              let incomingIdentity = price.catalogIdentity,
+              existing.catalogPriceIdentity != incomingIdentity else {
+            return false
+        }
+        return PriceDisplay.freshness(asOf: price.fetchedAt, now: checkedAt) == .current
+    }
+
     static func ownedPriceRetentionReason(existing: PriceRecord?, incoming: PriceLookup,
-                                          now: Date = .now) -> OwnedPriceRetentionReason? {
+                                          now: Date = .now, checkedAt: Date? = nil) -> OwnedPriceRetentionReason? {
         guard case let .price(price) = incoming else { return .unavailable }
         guard let existing else { return nil }
-        if let invalidatedAt = existing.invalidatedAt, price.fetchedAt <= invalidatedAt { return .invalidated }
-        if !existing.isInvalidated, existing.isStale(price, now: now) { return .laterReceipt }
+        if let invalidatedAt = existing.invalidatedAt,
+           price.fetchedAt <= invalidatedAt,
+           !replacesWithdrawnCatalogMapping(existing: existing, incoming: price, checkedAt: checkedAt) {
+            return .invalidated
+        }
+        if !adoptsMirrorOverOtherSource(existing: existing, incoming: price, checkedAt: checkedAt ?? now),
+           !existing.isInvalidated, existing.isStale(price, now: now) { return .laterReceipt }
         guard retainsNewerMarketData(existing: existing, incoming: price, now: now) else { return nil }
         guard let date = price.sourceUpdatedAt else { return .missingSourceDate(price.source) }
         return .olderSourceDate(price.source, date)
@@ -866,27 +905,63 @@ struct PriceStore {
         }
         let fallback = fallback ?? (card.cardGame, card.priceStorageID, card.variantID, card.priceTreatmentIDs)
         if enqueue(keys: card.priceLookupKeys, { fresh in
-            guard fresh.storeOwnedPrice(lookup, collectionKey: collectionKey, fallback: fallback,
-                at: .now, marketVariantID: marketVariantID, refreshCheckedAt: refreshCheckedAt) else {
-                throw CheckpointError.writeFailed
+            if fresh.storeOwnedPrice(lookup, collectionKey: collectionKey, fallback: fallback,
+                at: .now, marketVariantID: marketVariantID, refreshCheckedAt: refreshCheckedAt) {
+                return
             }
+            let authKey: String
+            if let owner = try? fresh.context.fetch(FetchDescriptor<CollectedCard>(
+                predicate: #Predicate { $0.collectionKey == collectionKey }
+            )).first {
+                let selectedKey = (try? fresh.selectedRecord(for: owner)?.key) ?? owner.priceKey
+                authKey = (selectedKey == owner.priceKey ? owner.resolvedCatalogPriceKey : nil) ?? selectedKey
+                if !CollectionStore.acceptsCatalogLookup(lookup, game: owner.cardGame, key: authKey, in: fresh.context.container) {
+                    return
+                }
+            } else {
+                let fbKey = PriceRecord.key(game: fallback.game, printingID: fallback.printingID,
+                    variantID: fallback.variantID, treatmentIDs: fallback.treatmentIDs)
+                if !CollectionStore.acceptsCatalogLookup(lookup, game: fallback.game, key: fbKey, in: fresh.context.container) {
+                    return
+                }
+            }
+            throw CheckpointError.writeFailed
         }) { return true }
         guard !PokemonReviewedPhysicalObjects.requiresReview(card) else { return true }
         let selected: PriceRecord?
         do { selected = try selectedRecord(for: card) }
         catch { return false }
-        if let selected, Self.ownedPriceRetentionReason(existing: selected, incoming: lookup, now: date) != nil {
+        let selectedKey = selected?.key ?? card.priceKey
+        let selectedAuthorityKey = (selectedKey == card.priceKey ? card.resolvedCatalogPriceKey : nil) ?? selectedKey
+        if !CollectionStore.acceptsCatalogLookup(lookup, game: card.cardGame, key: selectedAuthorityKey, in: context.container) {
+            return false
+        }
+        let adoptionCheckedAt = refreshCheckedAt ?? date
+        let targetPrintingID: String
+        let targetVariantID: String?
+        let targetTreatmentIDs: [String]
+        let targetKey: String
+        if let selected, Self.ownedPriceRetentionReason(existing: selected, incoming: lookup,
+                                                        now: date, checkedAt: adoptionCheckedAt) != nil {
             // Reject delayed pre-correction evidence without creating another
             // key that lacks the correction's invalidation watermark.
             if case let .price(price) = lookup, let invalidatedAt = selected.invalidatedAt,
                price.fetchedAt <= invalidatedAt { return true }
-            return store(lookup, game: card.cardGame, printingID: selected.printingID,
-                         variantID: selected.variantID, marketVariantID: marketVariantID,
-                         at: date, treatmentIDs: selected.magicTreatmentIDsRaw, refreshCheckedAt: refreshCheckedAt)
+            targetPrintingID = selected.printingID
+            targetVariantID = selected.variantID
+            targetTreatmentIDs = selected.magicTreatmentIDsRaw
+            targetKey = selected.key
+        } else {
+            targetPrintingID = card.priceStorageID
+            targetVariantID = card.variantID
+            targetTreatmentIDs = card.priceTreatmentIDs
+            targetKey = card.priceKey
         }
-        return store(lookup, game: card.cardGame, printingID: card.priceStorageID,
-                     variantID: card.variantID, marketVariantID: marketVariantID,
-                     at: date, treatmentIDs: card.priceTreatmentIDs, refreshCheckedAt: refreshCheckedAt)
+        let authorityKey = (targetKey == card.priceKey ? card.resolvedCatalogPriceKey : nil) ?? targetKey
+        return store(lookup, game: card.cardGame, printingID: targetPrintingID,
+                     variantID: targetVariantID, marketVariantID: marketVariantID,
+                     at: date, treatmentIDs: targetTreatmentIDs,
+                     refreshCheckedAt: refreshCheckedAt, authorityKey: authorityKey)
     }
 
     init(
@@ -1197,7 +1272,8 @@ struct PriceStore {
         marketVariantID: String? = nil,
         at date: Date = .now,
         treatmentIDs: [String] = [],
-        refreshCheckedAt: Date? = nil
+        refreshCheckedAt: Date? = nil,
+        authorityKey: String? = nil
     ) -> Bool {
         // `.unavailable(nil)` means the catalog identity was resolved without
         // asking any pricing provider. Treat it as a successful no-op so it
@@ -1209,11 +1285,11 @@ struct PriceStore {
             variantID: variantID,
             treatmentIDs: treatmentIDs
         )
+        let resolvedAuthorityKey = authorityKey ?? key
         if enqueue(keys: [key], { fresh in
             // Catalog activation can replace the mapping before a staged
             // receipt commits, even if there was no previous price to withdraw.
-            if case let .price(price) = lookup,
-               !CollectionStore.acceptsCatalogPrice(price, game: game, key: key, in: fresh.context.container) {
+            if !CollectionStore.acceptsCatalogLookup(lookup, game: game, key: resolvedAuthorityKey, in: fresh.context.container) {
                 return
             }
             // Quote provenance stays in fetchedAt. At a delayed checkpoint,
@@ -1225,9 +1301,12 @@ struct PriceStore {
             let accepted = fresh.store(
                 lookup, game: game, printingID: printingID, variantID: variantID,
                 marketVariantID: marketVariantID, at: writeDate, treatmentIDs: treatmentIDs,
-                refreshCheckedAt: refreshCheckedAt
+                refreshCheckedAt: refreshCheckedAt, authorityKey: authorityKey
             )
             guard !accepted else { return }
+            if !CollectionStore.acceptsCatalogLookup(lookup, game: game, key: resolvedAuthorityKey, in: fresh.context.container) {
+                return
+            }
             if case let .price(price) = lookup {
                 // Rejected provider amounts retain their failure diagnosis;
                 // an intervening invalidation intentionally rejects old data.
@@ -1243,6 +1322,9 @@ struct PriceStore {
                 return price.unitMarketPriceUSD >= 0 && Money(rounding: price.unitMarketPriceUSD) != nil
             }
             return true
+        }
+        if !CollectionStore.acceptsCatalogLookup(lookup, game: game, key: resolvedAuthorityKey, in: context.container) {
+            return false
         }
         guard let record = recordForWrite(
             key: key,
@@ -1268,6 +1350,11 @@ struct PriceStore {
             }
         }
 
+        let log = PriceObservationLog(context: context, index: index)
+        let adoptionCheckedAt = refreshCheckedAt ?? date
+        let adoptsMirror: Bool
+        let replacesWithdrawnMapping: Bool
+        let observationReceivedAt: Date?
         let coverageDate: Date
         let isClockRollbackRepair: Bool
         if case let .price(price) = lookup {
@@ -1279,9 +1366,38 @@ struct PriceStore {
             // Existing amounts and explicit invalidations keep their guards.
             let fillsCachedTCGCSVGap = price.source == .tcgCSV
                 && record.unitMarketPriceUSD == nil
-            if !record.isInvalidated, !fillsCachedTCGCSVGap,
+            adoptsMirror = refreshCheckedAt.map {
+                Self.adoptsMirrorOverOtherSource(
+                    existing: record,
+                    incoming: price,
+                    checkedAt: $0
+                )
+            } ?? false
+            replacesWithdrawnMapping = refreshCheckedAt.map {
+                Self.replacesWithdrawnCatalogMapping(
+                    existing: record,
+                    incoming: price,
+                    checkedAt: $0
+                )
+            } ?? false
+            if !record.isInvalidated, !fillsCachedTCGCSVGap, !adoptsMirror,
                record.isStale(price, now: date) { return true }
             coverageDate = price.fetchedAt
+            if adoptsMirror || replacesWithdrawnMapping {
+                observationReceivedAt = adoptionCheckedAt
+            } else if price.source == .tcgCSV,
+                      price.retainedAfterRefreshFailure != true,
+                      !record.isInvalidated,
+                      record.source == .tcgCSV,
+                      record.fetchedAt.map({ price.fetchedAt >= $0 }) ?? false,
+                      let newest = log.newestObservation(instrumentKey: key),
+                      newest.amount != nil,
+                      newest.receivedAt > price.fetchedAt,
+                      adoptionCheckedAt >= newest.receivedAt {
+                observationReceivedAt = adoptionCheckedAt
+            } else {
+                observationReceivedAt = nil
+            }
             isClockRollbackRepair = !record.isInvalidated
                 && record.fetchedAt.map { $0 > date.addingTimeInterval(5 * 60) } == true
             // TCGdex can freshly download an older upstream snapshot. Keep the
@@ -1290,7 +1406,7 @@ struct PriceStore {
             // clock repairs and exact vendor bindings retain their own rules.
             if Self.retainsNewerMarketData(existing: record, incoming: price, now: date) {
                 if record.lastCheckedAt.map({ coverageDate >= $0 }) ?? true {
-                    PriceObservationLog(context: context, index: index).recordSuccessfulCheck(
+                    log.recordSuccessfulCheck(
                         instrumentKey: key, source: price.source, at: coverageDate
                     )
                     record.lastCheckedAt = coverageDate
@@ -1302,16 +1418,19 @@ struct PriceStore {
             }
         } else {
             if let checkedAt = record.lastCheckedAt, checkedAt > date { return true }
+            adoptsMirror = false
+            replacesWithdrawnMapping = false
+            observationReceivedAt = nil
             coverageDate = date
             isClockRollbackRepair = false
         }
 
-        let log = PriceObservationLog(context: context, index: index)
         log.recordElapsedEligibility(for: record, at: coverageDate)
         let observationDecision = log.ingest(
             lookup,
             instrumentKey: key,
             marketVariantID: marketVariantID ?? record.marketVariantID,
+            observationReceivedAt: observationReceivedAt,
             at: coverageDate
         )
 
@@ -1341,10 +1460,16 @@ struct PriceStore {
 
         switch lookup {
         case let .price(price):
-            guard record.apply(price) else { return false }
+            guard record.apply(price, allowingWithdrawnCatalogReplacement: replacesWithdrawnMapping) else {
+                return false
+            }
+            if adoptsMirror || observationReceivedAt != nil {
+                record.lastCheckedAt = max(adoptionCheckedAt, record.lastCheckedAt ?? .distantPast)
+                record.lastSuccessfulCheckAt = max(adoptionCheckedAt, record.lastSuccessfulCheckAt ?? .distantPast)
+            }
             record.lastFailureReasonRaw = nil
-        case let .unavailable(source):
-            record.applyUnavailable(source: source, at: date)
+        case let .unavailable(source, identity):
+            record.applyUnavailable(source: source, catalogIdentity: identity, at: date)
             // A real amount clears every prior diagnosis. "The provider had
             // nothing for this variant" does not: it is the same answer the
             // capability stamp already records, and the scanner writes it on

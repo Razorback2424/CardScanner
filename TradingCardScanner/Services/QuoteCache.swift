@@ -23,6 +23,21 @@ enum QuoteEvidenceOrdering {
         return candidate.fetchedAt > previous.fetchedAt
     }
 
+    static func adoptsPrimaryMirror(
+        _ candidate: NormalizedPrice,
+        over previous: NormalizedPrice,
+        game: CardGame,
+        checkedAt: Date
+    ) -> Bool {
+        game == .pokemon
+            && candidate.source == .tcgCSV
+            && candidate.retainedAfterRefreshFailure != true
+            && candidate.isUsableUSD
+            && previous.source != .tcgCSV
+            && checkedAt >= previous.fetchedAt
+            && PriceDisplay.freshness(asOf: candidate.fetchedAt, now: checkedAt) == .current
+    }
+
     static func isNewer(_ candidate: NormalizedPrice, thanHintCheckedAt checkedAt: Date, game: CardGame) -> Bool {
         (game == .pokemon ? candidate.effectiveAsOf : candidate.fetchedAt) > checkedAt
     }
@@ -32,6 +47,7 @@ enum QuoteEvidenceOrdering {
 struct ConfirmedQuoteMiss: Equatable, Sendable {
     let source: PriceSource
     let checkedAt: Date
+    var catalogIdentity: String? = nil
 }
 
 /// Persistence boundary for non-collection price knowledge.
@@ -111,7 +127,9 @@ struct QuoteCache {
         let previous = quote(game: key.game, printingID: key.printingID,
             variantID: key.variantID, treatmentIDs: key.treatmentIDs)?.normalizedPrice
         guard price.isUsableUSD, !price.sourceVariantID.isEmpty else { return previous }
-        if let previous, !QuoteEvidenceOrdering.isNewer(price, than: previous, game: key.game) {
+        if let previous,
+           !QuoteEvidenceOrdering.adoptsPrimaryMirror(price, over: previous, game: key.game, checkedAt: successfulCheckAt),
+           !QuoteEvidenceOrdering.isNewer(price, than: previous, game: key.game, now: successfulCheckAt) {
             return previous
         }
         return store(.price(price), game: key.game, printingID: key.printingID, variantID: key.variantID,
@@ -127,6 +145,9 @@ struct QuoteCache {
               record.source == miss.source,
               miss.checkedAt > (record.retrievedAt ?? .distantPast),
               record.lastConfirmedMissAt.map({ miss.checkedAt > $0 }) ?? true else { return }
+        if let existingIdentity = record.catalogPriceIdentity {
+            guard miss.catalogIdentity == existingIdentity else { return }
+        }
         record.lastConfirmedMissAt = miss.checkedAt
     }
 
@@ -271,13 +292,15 @@ actor ReferenceQuoteStore: BackgroundModelActor {
     func recordPriceCheck(_ lookup: PriceLookup, key: CatalogQuoteKey, at date: Date,
                           isReplay: Bool, successfulCheckAt: Date?) async {
         await writePriceCheck { cache in
-            if let price = lookup.usablePrice,
-               !CollectionStore.acceptsCatalogPrice(price, game: key.game, key: key.rawValue, in: modelContainer) { return }
+            guard CollectionStore.acceptsCatalogLookup(lookup, game: key.game, key: key.rawValue, in: modelContainer) else {
+                return
+            }
             var selected = lookup
             if let candidate = lookup.usablePrice,
                let previous = cache.quote(game: key.game, printingID: key.printingID,
                    variantID: key.variantID, treatmentIDs: key.treatmentIDs)?.normalizedPrice,
-               !QuoteEvidenceOrdering.isNewer(candidate, than: previous, game: key.game) {
+               !( !isReplay && QuoteEvidenceOrdering.adoptsPrimaryMirror(candidate, over: previous, game: key.game, checkedAt: date) ),
+               !QuoteEvidenceOrdering.isNewer(candidate, than: previous, game: key.game, now: date) {
                 selected = .price(previous)
             }
             cache.store(selected, game: key.game, printingID: key.printingID, variantID: key.variantID,

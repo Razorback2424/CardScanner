@@ -169,12 +169,12 @@ final class LivePriceCheckRefreshProvider: PriceCheckRefreshProvider {
                 return .quote(catalogQuote)
             }
             guard quoteService.allowsProviderFallback(for: card.game) else { return .quote(catalogQuote) }
+            let alternate = await fallback(card: card, variant: variant, pokemonPrintRun: pokemonPrintRun)
+            if case .failed = alternate, case .unavailable(.tcgCSV, _?) = catalogQuote {
+                return .quote(catalogQuote)
+            }
             markFallback()
-            return await fallback(
-                card: card,
-                variant: variant,
-                pokemonPrintRun: pokemonPrintRun
-            )
+            return alternate
         } catch is CancellationError {
             return .cancelled
         } catch let error as URLError where error.code == .cancelled {
@@ -456,7 +456,7 @@ final class PriceCheckCoordinator {
         // immediately and schedules the one permitted background refresh.
         let source: PriceSource?
         switch catalogQuote {
-        case let .unavailable(provider): source = provider
+        case let .unavailable(provider, _): source = provider
         case let .price(price): source = price.source
         }
         return PriceCheckResult(
@@ -543,12 +543,12 @@ final class PriceCheckCoordinator {
         if case let .price(price)? = lookup, !price.isUsableUSD {
             return .failed(.providerUnavailable)
         }
-        if case .unavailable(nil)? = lookup {
+        if case .unavailable(nil, _)? = lookup {
             return .failed(.providerUnavailable)
         }
         let key = quoteKey(for: result.resolvedScan)
         let cached = cachedQuote(for: key)
-        if let price = lookup?.usablePrice, !acceptsStoredPrice(price, for: key) {
+        if let lookup, !acceptsStoredLookup(lookup, for: key) {
             // The card was identified; only the price failed the collection's
             // current mapping authority (for example mid catalog update).
             return .failed(.providerUnavailable)
@@ -561,7 +561,10 @@ final class PriceCheckCoordinator {
         }
         if case let .price(candidate)? = lookup,
            case let .price(previous) = result.quote, previous.isUsableUSD {
+            let adoptsPrimary = providerResult.origin == .primary
+                && QuoteEvidenceOrdering.adoptsPrimaryMirror(candidate, over: previous, game: result.card.game, checkedAt: now())
             if candidate != previous,
+               !adoptsPrimary,
                !QuoteEvidenceOrdering.isNewer(candidate, than: previous, game: result.card.game, now: now()),
                acceptsStoredPrice(previous, for: key) {
                 // A successful check can still return older upstream data.
@@ -592,7 +595,13 @@ final class PriceCheckCoordinator {
                 recordReferenceFailure(for: key, at: completedAt)
             }
         }
-        if case .quote(.unavailable) = outcome {
+        if case let .quote(.unavailable(source?, identity)) = outcome {
+            let completedAt = now()
+            enqueueReferenceWrite { store in
+                await store.recordConfirmedMisses([key: .init(
+                    source: source, checkedAt: completedAt, catalogIdentity: identity
+                )])
+            }
             return .failed(.noExactPrice)
         }
         return outcome
@@ -752,6 +761,13 @@ final class PriceCheckCoordinator {
     private func acceptsStoredPrice(_ price: NormalizedPrice, for key: QuoteKey) -> Bool {
         TCGCSVPriceMirror.hasValidCapture(source: price.source, capturedAt: price.fetchedAt, now: now())
             && CollectionStore.acceptsCatalogPrice(price, game: key.game, key: key.rawValue, in: container)
+    }
+
+    private func acceptsStoredLookup(_ lookup: PriceLookup, for key: QuoteKey) -> Bool {
+        if case let .price(price) = lookup {
+            return acceptsStoredPrice(price, for: key)
+        }
+        return CollectionStore.acceptsCatalogLookup(lookup, game: key.game, key: key.rawValue, in: container)
     }
 
     private static func evidence(from record: PriceRecord) -> LocalEvidence? {

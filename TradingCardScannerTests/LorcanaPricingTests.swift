@@ -226,7 +226,7 @@ final class LorcanaPricingTests: XCTestCase {
                     XCTAssertEqual(price.currencyCode, "USD")
                     XCTAssertEqual(price.sourceVariantID, "tcgplayer:\(mapping.productID):\(mapping.providerVariantID)")
                 } else {
-                    guard case .unavailable(.tcgCSV) = result else { XCTFail("Null price must remain unavailable"); continue }
+                    guard case .unavailable(.tcgCSV, _) = result else { XCTFail("Null price must remain unavailable"); continue }
                 }
                 checked += 1
             }
@@ -1483,7 +1483,7 @@ final class LorcanaPricingTests: XCTestCase {
                     observation["amountUSD"] = price.unitMarketPriceUSD
                     observation["fetchedAt"] = formatter.string(from: price.fetchedAt)
                     priced += 1
-                case let .unavailable(provider):
+                case let .unavailable(provider, _):
                     XCTAssertEqual(provider, .tcgCSV)
                     observation["unavailable"] = true
                     unavailable += 1

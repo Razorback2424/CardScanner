@@ -23,6 +23,10 @@ enum PriceRefreshTargets {
         let projection = LogicalCollection.project(cards: cards) { card in
             keySelection.priceStorageKey(for: card)
         }
+        let cardsByPriceKey = Dictionary(
+            grouping: cards.filter { !$0.isUnverified && $0.quantity > 0 },
+            by: \.priceKey
+        )
         var seen = Set<String>()
         var result: [PriceTarget] = []
 
@@ -88,6 +92,19 @@ enum PriceRefreshTargets {
             target.justTCGCardID = card.justTCGCardID
             target.lastPriceSource = record?.source
             target.tcgplayerProductID = card.tcgplayerProductID
+            if card.cardGame == .pokemon, card.itemKind == .rawCard, target.importedIdentity == nil {
+                let rowsForTarget = cardsByPriceKey[card.priceKey] ?? [card]
+                target.needsPokemonCatalogPass = !rowsForTarget.allSatisfy { row in
+                    row.variantID != nil
+                        && row.pendingCatalogFinishID == nil
+                        && (row.variantResolution?.isAutomatic != true
+                            || row.pokemonPrintRun == .firstEdition
+                            || row.pokemonPrintRun == .shadowless)
+                        && !(row.imageURL ?? "").isEmpty
+                        && !(row.tcgplayerURL ?? "").isEmpty
+                        && row.tcgplayerProductID != nil
+                }
+            }
             result.append(target)
         }
         return result

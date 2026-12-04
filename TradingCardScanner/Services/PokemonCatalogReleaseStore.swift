@@ -42,8 +42,9 @@ actor PokemonCatalogReleaseStore {
     }
 
     func activate(envelope: PokemonCatalogReleaseEnvelope, release: PokemonCatalogRelease,
-                  registry: PokemonCatalogRegistry, checklistStore: PokemonChecklistStore = .shared) async throws -> ActivationResult {
-        try await core.activate(.init(envelope: envelope, release: release, registry: registry)) { current in
+                  registry: PokemonCatalogRegistry, checklistStore: PokemonChecklistStore = .shared,
+                  commit: @escaping @Sendable (_ persist: () throws -> Void) throws -> Void = { try $0() }) async throws -> ActivationResult {
+        try await core.activate(.init(envelope: envelope, release: release, registry: registry), commit: commit) { current in
             current.checklistInputSHA256 == nil || checklistStore.hasStagedSignedSnapshot(for: current)
         }
     }

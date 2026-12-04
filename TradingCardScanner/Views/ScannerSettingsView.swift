@@ -1546,7 +1546,7 @@ enum ActiveCatalogHealthCSV {
                 return ("stale", quote.unitMarketPriceUSD)
             }
             return ("priced", quote.unitMarketPriceUSD)
-        case let .unavailable(source):
+        case let .unavailable(source, _):
             guard let source else {
                 evidence.issue("PRICE_CHECK_NOT_COMPLETED", "No provider reported a result for this exact finish.", "Check exact finish coverage and retry")
                 return ("not_checked", nil)
@@ -2082,7 +2082,7 @@ enum ActiveCatalogHealthCSV {
                                             } else {
                                                 lookup = try await browse.price(for: summary, variant: finish)
                                             }
-                                            if game == .pokemon, case .unavailable(.tcgplayer) = lookup {
+                                            if game == .pokemon, case .unavailable(.tcgplayer, _) = lookup {
                                                 // TCGdex can return this for a blocked or absent exact lane.
                                                 // Only a source that confirms the finish can establish no quote.
                                                 lookup = .unavailable(nil)

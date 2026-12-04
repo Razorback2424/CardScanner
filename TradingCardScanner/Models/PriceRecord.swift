@@ -244,14 +244,16 @@ final class PriceRecord {
     }
 
     @discardableResult
-    func apply(_ price: NormalizedPrice) -> Bool {
+    func apply(_ price: NormalizedPrice, allowingWithdrawnCatalogReplacement: Bool = false) -> Bool {
         guard price.unitMarketPriceUSD.isFinite, price.unitMarketPriceUSD >= 0 else {
             return false
         }
         // A response learned before an invalidation is stale evidence. It may
         // still be useful in the append-only history, but it must not restore
         // the mutable record's value or clear the invalidation watermark.
-        if let invalidatedAt, price.fetchedAt <= invalidatedAt { return false }
+        if !allowingWithdrawnCatalogReplacement, let invalidatedAt, price.fetchedAt <= invalidatedAt {
+            return false
+        }
 
         unitMarketPriceUSD = price.unitMarketPriceUSD
         currencyCode = price.currencyCode
@@ -343,7 +345,7 @@ final class PriceRecord {
 
     /// The provider answered and had nothing for this variant. That is a real,
     /// current answer — "unavailable" — not a failure.
-    func applyUnavailable(source: PriceSource?, at date: Date) {
+    func applyUnavailable(source: PriceSource?, catalogIdentity: String? = nil, at date: Date) {
         // A provider lacking this exact variant does not invalidate an existing
         // provider observation, including legacy Cardmarket EUR provenance.
         if unitMarketPriceUSD == nil {
@@ -352,6 +354,7 @@ final class PriceRecord {
             sourceVariantID = nil
             sourceUpdatedAt = nil
             fetchedAt = date
+            catalogPriceIdentity = catalogIdentity
         }
         lastCheckedAt = date
         lastSuccessfulCheckAt = date

@@ -127,7 +127,7 @@ final class PriceFallbackQuoteResolver {
         identifiedCatalogCard: Bool = false
     ) -> Bool {
         switch lookup {
-        case let .unavailable(source):
+        case let .unavailable(source, _):
             // `unavailable(nil)` is deliberately not a persistable provider
             // observation, but an identified catalog card with no pricing
             // payload may still be quoted by the configured fallback vendor.

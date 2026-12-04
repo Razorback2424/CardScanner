@@ -47,7 +47,10 @@ final class QuoteCacheTests: XCTestCase {
         let now = Date.now
         let original = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
             sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(-60))
-        await store.store([key: original], successfulCheckAt: original.fetchedAt)
+        // Seed the isolated database before exercising contention. Browse's
+        // best-effort batch writer can skip a write while another test's app work runs.
+        QuoteCache(context: context).store(.price(original), game: key.game, printingID: key.printingID,
+            variantID: key.variantID, at: original.fetchedAt, successfulCheckAt: original.fetchedAt)
         let seeded = await store.quotes(forKeys: [key.rawValue], now: now)
         XCTAssertEqual(seeded[key.rawValue]?.unitMarketPriceUSD, 42)
 

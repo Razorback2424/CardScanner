@@ -833,6 +833,7 @@ final class YuGiOhPricingTests: XCTestCase {
         amount = nil
         let absent = try await adapter.refreshStoredPrinting(printing.idString, variant: .yugiohUnlimited, minimumFetchedAt: .now)
         XCTAssertEqual(absent, .unavailable(.tcgCSV), "A fresh null lane cannot borrow another edition or an older bundle")
+        XCTAssertEqual(absent.catalogIdentity, YuGiOhPriceAdapter.mappingIdentity(printing, .unlimited))
 
         let offline = YuGiOhPriceAdapter(catalog: catalog, source: YuGiOhDailyPriceSource(transport:
             .init(baseURL: nil, session: session, cacheDirectory: root.appendingPathComponent("offline"))))
@@ -986,7 +987,7 @@ final class YuGiOhPricingTests: XCTestCase {
         for next in 0...2 {
             mode = next
             let quote = try await transport.quote(category: 2, group: 23416, productID: 1, name: "Fixture Card 1", number: "RA02-EN037", lane: "Unlimited", minimumFetchedAt: watermark)
-            if next < 2 { guard case .unavailable(.tcgCSV) = quote else { return XCTFail() } }
+            if next < 2 { guard case .unavailable(.tcgCSV, _) = quote else { return XCTFail() } }
             else { guard case let .price(price) = quote else { return XCTFail() }; XCTAssertEqual(price.unitMarketPriceUSD, 42) }
             watermark = .now
         }

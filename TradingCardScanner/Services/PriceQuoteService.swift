@@ -15,16 +15,25 @@ struct PriceQuoteService: Sendable {
     private let registry: CardGameRegistry
     private let adapters: GamePriceAdapterRegistry
     private let catalogRefreshOverride: (@Sendable (IdentifiedCard, PhysicalVariant?, PokemonPrintRun?) async throws -> PriceLookup)?
-    private let pokemonCatalogCoordinator: PokemonCatalogCoordinator?
+    let pokemonCatalogCoordinator: PokemonCatalogCoordinator?
 
     init(
         tcgCSVSource: any PokemonTCGCSVPriceSource = PokemonTCGCSVPriceService.shared,
-        catalogRefreshOverride: (@Sendable (IdentifiedCard, PhysicalVariant?, PokemonPrintRun?) async throws -> PriceLookup)? = nil
+        productPriceSource: TCGCSVProductPriceSource = .shared,
+        catalogRefreshOverride: (@Sendable (IdentifiedCard, PhysicalVariant?, PokemonPrintRun?) async throws -> PriceLookup)? = nil,
+        pokemonCatalogCoordinator: PokemonCatalogCoordinator? = nil
     ) {
         registry = .standard
-        adapters = try! GamePriceAdapterRegistry(adapters: [PokemonPriceAdapter(tcgCSVSource: tcgCSVSource), MagicPriceAdapter()])
+        adapters = try! GamePriceAdapterRegistry(adapters: [
+            PokemonPriceAdapter(
+                tcgCSVSource: tcgCSVSource,
+                productPriceSource: productPriceSource,
+                catalogCoordinator: pokemonCatalogCoordinator
+            ),
+            MagicPriceAdapter(),
+        ])
         self.catalogRefreshOverride = catalogRefreshOverride
-        pokemonCatalogCoordinator = nil
+        self.pokemonCatalogCoordinator = pokemonCatalogCoordinator
     }
 
     init(registry: CardGameRegistry, adapters: GamePriceAdapterRegistry,

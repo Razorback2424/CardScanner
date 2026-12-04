@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import PokemonCatalogCore
 import SwiftData
 import XCTest
 @testable import TradingCardScanner
@@ -180,12 +181,12 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         let store = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main)
         let transport = UnavailablePokemonTransport()
         let key = Curve25519.Signing.PrivateKey()
-        let pinned = PokemonCatalogSignatureVerifier.PinnedKey(id: "m26-test", publicKey: key.publicKey)
+        let pinned = TradingCardScanner.PokemonCatalogSignatureVerifier.PinnedKey(id: "m26-test", publicKey: key.publicKey)
         let releaseRoot = root.appendingPathComponent("releases")
         let coordinator = PokemonCatalogCoordinator(store: .init(root: releaseRoot),
             checklistStore: store, keys: [pinned], rolloutMode: .remoteAuthority)
         let mega = try XCTUnwrap(PokemonCatalogRegistry.bundledSeed.expansion(forPrintedCode: "MEG"))
-        let envelope = try PokemonCatalogSignatureVerifier.sign(
+        let envelope = try TradingCardScanner.PokemonCatalogSignatureVerifier.sign(
             release: .init(revision: 24, generatedAt: .now, sets: [mega]), privateKey: key, keyID: pinned.id)
         guard case let .activated(event) = await coordinator.activateEnvelope(envelope) else {
             return XCTFail("Expected the signed catalog to activate")
@@ -828,6 +829,126 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertNil(price.sourceUpdatedAt)
         XCTAssertEqual(price.fetchedAt, date)
         XCTAssertFalse(price.source.publishesSourceTimestamp)
+    }
+
+    func testPerEntryLanesProjectAndQuoteExactFinishAndPrintRun() throws {
+        let entries = [
+            PokemonTCGCSVMapping.Entry(cardID: "30th-c-norm", groupID: 24837, productID: 900001,
+                                       printedNumber: "001/100", productName: "Bulbasaur", lane: "Normal"),
+            PokemonTCGCSVMapping.Entry(cardID: "30th-c-rev", groupID: 24837, productID: 900002,
+                                       printedNumber: "002/100", productName: "Ivysaur", lane: "Reverse Holofoil"),
+            PokemonTCGCSVMapping.Entry(cardID: "30th-c-1ed", groupID: 24837, productID: 900003,
+                                       printedNumber: "003/100", productName: "Venusaur", lane: "1st Edition Holofoil"),
+        ]
+        let products = entries.map {
+            TCGCSVProductPriceSource.Product(
+                productId: $0.productID,
+                categoryId: 3,
+                groupId: $0.groupID,
+                name: $0.productName,
+                extendedData: [.init(name: "Number", value: $0.printedNumber)]
+            )
+        }
+        let prices: [TCGCSVProductPriceSource.Price] = [
+            // Decoy Holofoil / Unlimited lanes must never bleed into Normal, Reverse, or 1st Edition.
+            .init(productId: 900001, subTypeName: "Holofoil", marketPrice: 99.0),
+            .init(productId: 900001, subTypeName: "Normal", marketPrice: 1.25),
+            .init(productId: 900002, subTypeName: "Holofoil", marketPrice: 88.0),
+            .init(productId: 900002, subTypeName: "Reverse Holofoil", marketPrice: 2.50),
+            .init(productId: 900003, subTypeName: "Unlimited Holofoil", marketPrice: 40.0),
+            .init(productId: 900003, subTypeName: "1st Edition Holofoil", marketPrice: 150.0),
+        ]
+
+        let snapshot = try PokemonTCGCSVPriceService.project(
+            products: products,
+            prices: prices,
+            entries: entries,
+            setID: "30th-c",
+            groupID: 24837,
+            feedBuild: "test-build",
+            fetchedAt: date
+        )
+        XCTAssertEqual(snapshot.valuesByCardID["30th-c-norm"], 1.25)
+        XCTAssertEqual(snapshot.valuesByCardID["30th-c-rev"], 2.50)
+        XCTAssertEqual(snapshot.valuesByCardID["30th-c-1ed"], 150.0)
+
+        guard case let .price(normalPrice)? = snapshot.quote(for: entries[0], variant: .normal, printRun: nil, now: date),
+              case let .price(reversePrice)? = snapshot.quote(for: entries[1], variant: .reverse, printRun: nil, now: date),
+              case let .price(firstEdPrice)? = snapshot.quote(for: entries[2], variant: .holo, printRun: .firstEdition, now: date) else {
+            return XCTFail("Expected exact quotes for Normal, Reverse Holofoil, and 1st Edition Holofoil")
+        }
+        XCTAssertEqual(normalPrice.unitMarketPriceUSD, 1.25)
+        XCTAssertEqual(normalPrice.sourceVariantID, "normal")
+        XCTAssertEqual(reversePrice.unitMarketPriceUSD, 2.50)
+        XCTAssertEqual(reversePrice.sourceVariantID, "reverse-holofoil")
+        XCTAssertEqual(firstEdPrice.unitMarketPriceUSD, 150.0)
+        XCTAssertEqual(firstEdPrice.sourceVariantID, "1st-edition-holofoil")
+
+        // Mismatched finishes or print runs must never cross-quote.
+        XCTAssertNil(snapshot.quote(for: entries[0], variant: .holo, printRun: nil, now: date))
+        XCTAssertNil(snapshot.quote(for: entries[0], variant: .normal, printRun: .firstEdition, now: date))
+        XCTAssertNil(snapshot.quote(for: entries[1], variant: .holo, printRun: nil, now: date))
+        XCTAssertNil(snapshot.quote(for: entries[2], variant: .holo, printRun: .unlimited, now: date))
+        XCTAssertNil(snapshot.quote(for: entries[2], variant: .holo, printRun: .shadowless, now: date))
+        XCTAssertNil(snapshot.quote(for: entries[2], variant: .normal, printRun: .firstEdition, now: date))
+
+        // Multi-lane entries sharing the same cardID and productID keep distinct prices and unavailability.
+        let sharedNormal = PokemonTCGCSVMapping.Entry(cardID: "30th-c-shared", groupID: 24837, productID: 900010,
+                                                      printedNumber: "010/100", productName: "Charmander", lane: "Normal")
+        let sharedReverse = PokemonTCGCSVMapping.Entry(cardID: "30th-c-shared", groupID: 24837, productID: 900010,
+                                                       printedNumber: "010/100", productName: "Charmander", lane: "Reverse Holofoil")
+        let sharedHolo = PokemonTCGCSVMapping.Entry(cardID: "30th-c-shared", groupID: 24837, productID: 900010,
+                                                    printedNumber: "010/100", productName: "Charmander", lane: "Holofoil")
+        let multiLaneProduct = TCGCSVProductPriceSource.Product(
+            productId: 900010, categoryId: 3, groupId: 24837, name: "Charmander",
+            extendedData: [.init(name: "Number", value: "010/100")]
+        )
+        let multiLaneSnapshot = try PokemonTCGCSVPriceService.project(
+            products: [multiLaneProduct],
+            prices: [
+                .init(productId: 900010, subTypeName: "Normal", marketPrice: 1.25),
+                .init(productId: 900010, subTypeName: "Reverse Holofoil", marketPrice: 4.75),
+                .init(productId: 900010, subTypeName: "Holofoil", marketPrice: 12.00),
+            ],
+            entries: [sharedNormal, sharedReverse, sharedHolo],
+            setID: "30th-c",
+            groupID: 24837,
+            feedBuild: "test-build",
+            fetchedAt: date
+        )
+        guard case let .price(sharedNormalPrice)? = multiLaneSnapshot.quote(for: sharedNormal, variant: .normal, printRun: nil, now: date),
+              case let .price(sharedReversePrice)? = multiLaneSnapshot.quote(for: sharedReverse, variant: .reverse, printRun: nil, now: date),
+              case let .price(sharedHoloPrice)? = multiLaneSnapshot.quote(for: sharedHolo, variant: .holo, printRun: nil, now: date) else {
+            return XCTFail("Expected distinct quotes for all lanes of shared cardID")
+        }
+        XCTAssertEqual(sharedNormalPrice.unitMarketPriceUSD, 1.25)
+        XCTAssertEqual(sharedReversePrice.unitMarketPriceUSD, 4.75)
+        XCTAssertEqual(sharedHoloPrice.unitMarketPriceUSD, 12.00)
+
+        let partialMissingSnapshot = try PokemonTCGCSVPriceService.project(
+            products: [multiLaneProduct],
+            prices: [
+                .init(productId: 900010, subTypeName: "Normal", marketPrice: 1.25),
+                .init(productId: 900010, subTypeName: "Reverse Holofoil", marketPrice: nil),
+            ],
+            entries: [sharedNormal, sharedReverse],
+            setID: "30th-c",
+            groupID: 24837,
+            feedBuild: "test-build",
+            fetchedAt: date
+        )
+        XCTAssertEqual(partialMissingSnapshot.quote(for: sharedNormal, variant: .normal, printRun: nil, now: date)?.usablePrice?.unitMarketPriceUSD, 1.25)
+        XCTAssertEqual(partialMissingSnapshot.quote(for: sharedReverse, variant: .reverse, printRun: nil, now: date), .unavailable(.tcgCSV))
+
+        // Legacy v1 snapshots (without valuesByProductLane) must only serve Holofoil entries.
+        let legacySnapshot = PokemonTCGCSVSnapshot(
+            schemaVersion: 1, setID: "30th-c", feedBuild: "legacy-build",
+            fetchedAt: date, validatedAt: date,
+            valuesByCardID: ["30th-c-shared": 9.99]
+        )
+        XCTAssertNil(legacySnapshot.quote(for: sharedNormal, variant: .normal, printRun: nil, now: date))
+        XCTAssertNil(legacySnapshot.quote(for: sharedReverse, variant: .reverse, printRun: nil, now: date))
+        XCTAssertEqual(legacySnapshot.quote(for: sharedHolo, variant: .holo, printRun: nil, now: date)?.usablePrice?.unitMarketPriceUSD, 9.99)
     }
 
     func testWrongGroupNumberNameOrDuplicateProductFailsClosed() throws {
@@ -3143,6 +3264,2298 @@ private struct UnavailablePokemonTransport: PokemonBrowseTransport, PokemonCardS
     func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { throw URLError(.notConnectedToInternet) }
 }
 
+extension PokemonTCGCSVPriceTests {
+    private static func makeStep3Clock(_ date: Date) -> Step3TestClock { Step3TestClock(date) }
+
+    private static func buildStep3V2ManifestAndBodies(
+        build: String,
+        capture: Date,
+        groupPayloads: [(category: Int, group: Int, products: [[String: Any]], prices: [[String: Any]])]
+    ) throws -> (pointerRaw: Data, buildID: String, routes: [String: Data], v1Routes: [String: Data]) {
+        var v1Routes: [String: Data] = ["/last-updated.txt": Data((build + "\n").utf8)]
+        var v2Bodies: [String: Data] = [
+            "index.json": Data("{}".utf8),
+            "last-updated.txt": Data((build + "\n").utf8),
+            "scopes/one-piece.json": Data("{}".utf8),
+            "scopes/yugioh.json": Data("{}".utf8),
+        ]
+        for group in groupPayloads {
+            let productsRaw = try JSONSerialization.data(withJSONObject: [
+                "success": true, "errors": [], "results": group.products,
+            ])
+            let pricesRaw = try JSONSerialization.data(withJSONObject: [
+                "success": true, "errors": [], "results": group.prices,
+            ])
+            let prodPath = "tcgplayer/\(group.category)/\(group.group)/products"
+            let pricePath = "tcgplayer/\(group.category)/\(group.group)/prices"
+            v1Routes["/" + prodPath] = productsRaw
+            v1Routes["/" + pricePath] = pricesRaw
+            v2Bodies[prodPath] = MarketMirrorFixture.stamped(productsRaw, capturedAt: capture, build: build)
+            v2Bodies[pricePath] = MarketMirrorFixture.stamped(pricesRaw, capturedAt: capture, build: build)
+        }
+        let entries: [[String: Any]] = v2Bodies.keys.sorted().map { path in
+            let raw = v2Bodies[path]!
+            return [
+                "path": path,
+                "sha256": SHA256.hash(data: raw).map { String(format: "%02x", $0) }.joined(),
+                "byteCount": raw.count,
+            ]
+        }
+        var pointer: [String: Any] = ["schemaVersion": 2, "sourceBuild": build, "files": entries]
+        var canonical = try JSONSerialization.data(withJSONObject: pointer, options: [.sortedKeys, .withoutEscapingSlashes])
+        canonical.append(10)
+        let buildID = SHA256.hash(data: canonical).map { String(format: "%02x", $0) }.joined()
+        pointer["build"] = buildID
+        var pointerRaw = try JSONSerialization.data(withJSONObject: pointer, options: [.sortedKeys, .withoutEscapingSlashes])
+        pointerRaw.append(10)
+        var routes: [String: Data] = ["/market-prices/v2/latest.json": pointerRaw]
+        for (path, body) in v2Bodies {
+            routes["/market-prices/v2/builds/\(buildID)/\(path)"] = body
+        }
+        return (pointerRaw, buildID, routes, v1Routes)
+    }
+
+    @MainActor
+    func testStep3SignedSnapshotActivationAndTamperedMarketMappingsRejected() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Signed-\(UUID().uuidString)")
+        defer { if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) } }
+
+        let keyID = "step3-test-key"
+        let privateKey = Curve25519.Signing.PrivateKey()
+        let pinnedKey = TradingCardScanner.PokemonCatalogSignatureVerifier.PinnedKey(id: keyID, publicKey: privateKey.publicKey)
+
+        let cards: [PokemonCatalogProviderCard] = [
+            .init(id: "me06-001", localID: "001", name: "Heracross", setID: "me06",
+                  variants: .init(firstEdition: false, holo: false, normal: true, reverse: true))
+        ]
+        let providerSet = PokemonCatalogProviderSet(
+            id: "me06",
+            name: "Delta Reign",
+            cards: [.init(id: "me06-001", localID: "001", name: "Heracross")],
+            cardCount: .init(total: 1, official: 103)
+        )
+        let fingerprint = try XCTUnwrap(PokemonCatalogProviderFingerprint.v1(
+            providerSet: providerSet,
+            cardDetails: Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+        ))
+        let inputs = ["me06": PokemonCatalogChecklistInput(providerSet: providerSet, cards: cards)]
+        let mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001",
+            variantID: "normal",
+            printRun: nil,
+            tcgplayerGroupID: 24325,
+            tcgplayerProductID: 610001,
+            lane: "Normal"
+        )
+        let mappings = [mapping]
+        let generatedAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let rev10Release = PokemonCatalogCore.PokemonCatalogRelease(
+            schemaVersion: PokemonCatalogCore.PokemonCatalogRelease.currentSchemaVersion,
+            revision: 10,
+            generatedAt: generatedAt,
+            sets: [
+                PokemonCatalogCore.PokemonCatalogSetDescriptor(
+                    providerSetID: "me06", displayName: "Delta Reign", releaseDate: "2026-01-01",
+                    releaseOrder: 99, recognitionKind: .expansion, printedCode: "DLR",
+                    officialCount: 103, printedPrefix: nil, catalogLocalIDPrefix: nil,
+                    localIDPadWidth: nil, scanEnabled: true, logoURL: nil, symbolURL: nil,
+                    providerFingerprint: fingerprint, rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules
+                ),
+            ],
+            checklistInputSHA256: try PokemonCatalogChecklistInput.digest(inputs),
+            marketMappingsSHA256: try PokemonCatalogCore.PokemonCatalogMarketMappings.digest(mappings)
+        )
+        let entry = PokemonCatalogSnapshotEntry(
+            providerSetID: "me06", displayName: "Delta Reign", printedCode: "DLR",
+            officialCount: 103, releaseOrder: 99, providerFingerprint: fingerprint, cardCount: 1,
+            resource: "sets/me06-\(fingerprint).json"
+        )
+        let snapshotData = try PokemonCatalogJSON.encode(PokemonCatalogCore.PokemonCatalogSnapshot(
+            generatedAt: generatedAt,
+            directoryFingerprint: "step3-fixture",
+            entries: [entry],
+            checklists: ["me06": [PokemonCatalogCardSummary(providerCardID: "me06-001", localID: "001", name: "Heracross", imageURL: nil)]],
+            checklistInputs: inputs,
+            marketMappings: mappings
+        ))
+
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [Step3CatalogMockURLProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel(); Step3CatalogMockURLProtocol.handler = nil }
+
+        let client = PokemonCatalogUpdateClient(session: session)
+        let releaseRoot = root.appendingPathComponent("releases")
+        let checklistRoot = root.appendingPathComponent("checklists")
+        let store = PokemonChecklistStore(root: checklistRoot, bundle: nil)
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: releaseRoot),
+            checklistStore: store,
+            client: client,
+            keys: [pinnedKey],
+            rolloutMode: .remoteAuthority
+        )
+
+        let baselineRelease = PokemonCatalogCore.PokemonCatalogRelease(
+            schemaVersion: PokemonCatalogCore.PokemonCatalogRelease.currentSchemaVersion,
+            revision: 9,
+            generatedAt: generatedAt,
+            sets: rev10Release.sets
+        )
+        let baselineEnvelope = try PokemonCatalogCore.PokemonCatalogSignatureVerifier.sign(
+            release: baselineRelease, privateKey: privateKey, keyID: keyID
+        )
+        guard case .activated = await coordinator.activateEnvelope(baselineEnvelope) else {
+            return XCTFail("Expected baseline rev 9 activation")
+        }
+        // Without marketMappingsSHA256, signed table is empty and bundled mappings remain valid.
+        XCTAssertTrue(coordinator.marketMappingsSnapshot.entries.isEmpty)
+        let bundledAuthority = PokemonPriceAdapter.priceAuthority(signedMappings: coordinator.marketMappingsSnapshot)
+        XCTAssertNotNil(bundledAuthority.identityByPriceKey["pokemon:30th-c-014:holo"])
+
+        let rev10Envelope = try PokemonCatalogCore.PokemonCatalogSignatureVerifier.sign(
+            release: rev10Release, privateKey: privateKey, keyID: keyID
+        )
+        Step3CatalogMockURLProtocol.handler = { request in
+            let url = try XCTUnwrap(request.url)
+            XCTAssertEqual(url.path, "/v1/releases/10/pokemon-catalog-snapshot.json")
+            let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+            return (response, snapshotData)
+        }
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        _ = await coordinator.bindPriceAuthority(to: container)
+        let oldMapping = PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal",
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610000, lane: "Normal")
+        try await coordinator.installMarketMappingsForTesting([oldMapping], revision: 9)
+        let oldIdentity = PokemonResolvedMarketMapping.signed(oldMapping).catalogIdentity
+        let oldPrice = NormalizedPrice(unitMarketPriceUSD: 12, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610000:Normal", sourceUpdatedAt: nil, fetchedAt: .now,
+            catalogIdentity: oldIdentity)
+        let prices = PriceStore(context: container.mainContext)
+        XCTAssertTrue(prices.store(.price(oldPrice), game: .pokemon, printingID: "me06-001", variantID: "normal"))
+        try container.mainContext.save()
+        let instrumentKey = PriceRecord.key(game: .pokemon, printingID: "me06-001", variantID: "normal")
+        let currentFile = releaseRoot.appendingPathComponent(PokemonCatalogReleaseStore.Slot.current.rawValue)
+        let priorBytes = try Data(contentsOf: currentFile)
+        try FileManager.default.removeItem(at: currentFile)
+        try FileManager.default.createDirectory(at: currentFile, withIntermediateDirectories: false)
+        try Data([1]).write(to: currentFile.appendingPathComponent("occupied"))
+        guard case .rejected = await coordinator.activateEnvelope(rev10Envelope) else {
+            return XCTFail("Expected the release file write to fail")
+        }
+        let freshContext = ModelContext(container)
+        XCTAssertEqual(PriceStore(context: freshContext).record(forKey: instrumentKey)?.effectiveUnitMarketPriceUSD, 12)
+        XCTAssertEqual(PriceObservationLog(context: freshContext).observations(instrumentKey: instrumentKey).count, 1)
+        XCTAssertTrue(CollectionStore.acceptsCatalogPrice(oldPrice, game: .pokemon, key: instrumentKey, in: container))
+        XCTAssertEqual(coordinator.marketMappingsSnapshot.entries, [oldMapping])
+        try FileManager.default.removeItem(at: currentFile)
+        try priorBytes.write(to: currentFile, options: .atomic)
+
+        guard case .activated(let event) = await coordinator.activateEnvelope(rev10Envelope) else {
+            return XCTFail("Expected rev 10 activation")
+        }
+        XCTAssertTrue(event.marketMappingsChanged)
+        XCTAssertEqual(coordinator.marketMappingsSnapshot.entries, mappings)
+
+        // Corrupt persisted market-mappings.json; relaunch must reject rev 10 and fall back to rev 9.
+        let digest = try XCTUnwrap(rev10Release.checklistInputSHA256)
+        let mappingsFile = checklistRoot.appendingPathComponent("signed-checklists/10-\(digest)/market-mappings.json")
+        let tampered = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 999999, lane: "Normal"
+        )
+        try PokemonCatalogCore.PokemonCatalogMarketMappings.encodeCanonical([tampered]).write(to: mappingsFile, options: .atomic)
+        let reopenedStore = PokemonChecklistStore(root: checklistRoot, bundle: nil)
+        let reopenedCoordinator = PokemonCatalogCoordinator(
+            store: .init(root: releaseRoot),
+            checklistStore: reopenedStore,
+            client: client,
+            keys: [pinnedKey],
+            rolloutMode: .remoteAuthority
+        )
+        await reopenedCoordinator.loadPersistedOrBundled()
+        let reopenedRevision = await reopenedCoordinator.revision
+        XCTAssertEqual(reopenedRevision, 9)
+        XCTAssertTrue(reopenedCoordinator.marketMappingsSnapshot.entries.isEmpty)
+    }
+
+    @MainActor
+    func testStep3RemapBetweenLookupAndCommitRejectsAllWritePathsAndBackfillsLegacy() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Remap-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let context = container.mainContext
+        let oldTime = Date(timeIntervalSince1970: 1_750_000_000)
+
+        // Pre-Step-3 legacy .tcgCSV PriceRecord & ReferenceQuote (matching sourceVariantID "holofoil", nil catalogIdentity)
+        // plus a mismatched legacy PriceRecord ("Reverse Holofoil" for holo slot) that must be withdrawn.
+        let legacyValid = PriceRecord(key: "pokemon:30th-c-014:holo", game: .pokemon, printingID: "30th-c-014", variantID: "holo")
+        legacyValid.unitMarketPriceUSD = 11.25
+        legacyValid.sourceRaw = PriceSource.tcgCSV.rawValue
+        legacyValid.sourceVariantID = "holofoil"
+        legacyValid.fetchedAt = oldTime
+        legacyValid.lastCheckedAt = oldTime
+        legacyValid.lastSuccessfulCheckAt = oldTime
+        context.insert(legacyValid)
+
+        let legacyRef = ReferenceQuote(key: "pokemon:30th-c-014:holo", game: .pokemon, printingID: "30th-c-014", variantID: "holo")
+        legacyRef.amount = 11.25
+        legacyRef.sourceRaw = PriceSource.tcgCSV.rawValue
+        legacyRef.sourceVariantID = "holofoil"
+        legacyRef.retrievedAt = oldTime
+        context.insert(legacyRef)
+
+        let legacyMismatch = PriceRecord(key: "pokemon:30th-c-005:holo", game: .pokemon, printingID: "30th-c-005", variantID: "holo")
+        legacyMismatch.unitMarketPriceUSD = 99.0
+        legacyMismatch.sourceRaw = PriceSource.tcgCSV.rawValue
+        legacyMismatch.sourceVariantID = "Reverse Holofoil"
+        legacyMismatch.fetchedAt = oldTime
+        legacyMismatch.lastCheckedAt = oldTime
+        legacyMismatch.lastSuccessfulCheckAt = oldTime
+        context.insert(legacyMismatch)
+
+        let rev1Mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"
+        )
+        let rev1FirstEd = PokemonCatalogMarketMapping(
+            providerCardID: "base1-4", variantID: "holo", printRun: "firstEdition",
+            tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "1st Edition Holofoil"
+        )
+        let rev1Shadowless = PokemonCatalogMarketMapping(
+            providerCardID: "base1-4", variantID: "holo", printRun: "shadowless",
+            tcgplayerGroupID: 1663, tcgplayerProductID: 106999, lane: "Holofoil"
+        )
+
+        let ownedCard = CollectedCard(
+            collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+            name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+            rarity: nil, imageURL: "https://img.example/1.jpg", thumbnailURL: "https://img.example/1t.jpg",
+            variant: .normal, variantResolution: .userConfirmed
+        )
+        let csvCard = CollectedCard(
+            collectionKey: "csv:row-1#normal", game: .pokemon, providerID: "csv:row-1",
+            name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+            rarity: nil, imageURL: nil, thumbnailURL: nil,
+            variant: .normal, variantResolution: .userConfirmed
+        )
+        csvCard.catalogProviderID = "me06-001"
+        let firstEdCard = CollectedCard(
+            collectionKey: "base1-4@firstEdition#holo", game: .pokemon, providerID: "base1-4",
+            name: "Charizard", setName: "Base Set", setCode: "BS", cardNumber: "4",
+            rarity: nil, imageURL: nil, thumbnailURL: nil,
+            variant: .holo, variantResolution: .userConfirmed
+        )
+        firstEdCard.pokemonPrintRunRaw = PokemonPrintRun.firstEdition.rawValue
+        let shadowlessCard = CollectedCard(
+            collectionKey: "base1-4@shadowless#holo", game: .pokemon, providerID: "base1-4",
+            name: "Charizard", setName: "Base Set", setCode: "BS", cardNumber: "4",
+            rarity: nil, imageURL: nil, thumbnailURL: nil,
+            variant: .holo, variantResolution: .userConfirmed
+        )
+        shadowlessCard.pokemonPrintRunRaw = PokemonPrintRun.shadowless.rawValue
+        for row in [ownedCard, csvCard, firstEdCard, shadowlessCard] { context.insert(row) }
+        try context.save()
+
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        _ = await coordinator.bindPriceAuthority(to: container)
+        try await coordinator.installMarketMappingsForTesting([rev1Mapping, rev1FirstEd, rev1Shadowless], revision: 1)
+
+        // Legacy 30th-c-014 backfilled in place without invalidation; mismatched 30th-c-005 withdrawn.
+        let checkContext = ModelContext(container)
+        let checkStore = PriceStore(context: checkContext)
+        let validRec = try XCTUnwrap(checkStore.record(forKey: "pokemon:30th-c-014:holo"))
+        XCTAssertFalse(validRec.isInvalidated)
+        XCTAssertEqual(validRec.effectiveUnitMarketPriceUSD, 11.25)
+        XCTAssertNotNil(validRec.catalogPriceIdentity)
+        let validQuote = try XCTUnwrap(QuoteCache(context: checkContext).quote(
+            game: .pokemon, printingID: "30th-c-014", variantID: "holo"))
+        XCTAssertNil(validQuote.invalidatedAt)
+        XCTAssertEqual(validQuote.catalogPriceIdentity, validRec.catalogPriceIdentity)
+        let mismatchRec = try XCTUnwrap(checkStore.record(forKey: "pokemon:30th-c-005:holo"))
+        XCTAssertTrue(mismatchRec.isInvalidated)
+        XCTAssertNil(mismatchRec.effectiveUnitMarketPriceUSD)
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [
+                (category: 3, group: 24325,
+                 products: [
+                    ["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross A", "extendedData": []],
+                    ["productId": 610002, "categoryId": 3, "groupId": 24325, "name": "Heracross B", "extendedData": []],
+                 ],
+                 prices: [
+                    ["productId": 610001, "subTypeName": "Normal", "marketPrice": 20.0],
+                    ["productId": 610002, "subTypeName": "Normal", "marketPrice": 35.0],
+                 ]),
+                (category: 3, group: 604,
+                 products: [["productId": 42382, "categoryId": 3, "groupId": 604, "name": "Charizard 1st", "extendedData": []]],
+                 prices: [["productId": 42382, "subTypeName": "1st Edition Holofoil", "marketPrice": 5000.0]]),
+                (category: 3, group: 1663,
+                 products: [["productId": 106999, "categoryId": 3, "groupId": 1663, "name": "Charizard Shadowless", "extendedData": []]],
+                 prices: [["productId": 106999, "subTypeName": "Holofoil", "marketPrice": 950.0]]),
+            ]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"), now: { server.now }, spacing: 0
+        )
+        let resolver = PokemonMarketPriceResolver(productSource: productSource, catalogCoordinator: coordinator)
+
+        // Fetch Rev 1 quotes while Rev 1 is active, then store them on owned + normalized CSV + reference quotes.
+        let fetchedRev1 = try await resolver.fallback(cardID: "me06-001", game: .pokemon, variant: .normal, printRun: nil)
+        let rev1Quote = try XCTUnwrap(fetchedRev1)
+        let fetchedRev1FirstEd = try await resolver.fallback(cardID: "base1-4", game: .pokemon, variant: .holo, printRun: .firstEdition)
+        let rev1FirstEdQuote = try XCTUnwrap(fetchedRev1FirstEd)
+        let fetchedRev1Shadow = try await resolver.fallback(cardID: "base1-4", game: .pokemon, variant: .holo, printRun: .shadowless)
+        let rev1ShadowQuote = try XCTUnwrap(fetchedRev1Shadow)
+        let writer = ScannerCollectionWriter(modelContainer: container)
+        _ = try await writer.reconcileOwnedPrice(rev1Quote, collectionKey: ownedCard.collectionKey, at: now, shouldContinue: { true })
+        _ = try await writer.reconcileOwnedPrice(rev1Quote, collectionKey: csvCard.collectionKey, at: now, shouldContinue: { true })
+        _ = try await writer.reconcileOwnedPrice(rev1FirstEdQuote, collectionKey: firstEdCard.collectionKey, at: now, shouldContinue: { true })
+        _ = try await writer.reconcileOwnedPrice(rev1ShadowQuote, collectionKey: shadowlessCard.collectionKey, at: now, shouldContinue: { true })
+        QuoteCache(context: ModelContext(container)).store(rev1Quote, game: .pokemon, printingID: "me06-001", variantID: "normal", at: now)
+
+        // Rev 2: remap me06-001 to 610002, withdraw base1-4@firstEdition, keep base1-4@shadowless.
+        let rev2Mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([rev2Mapping, rev1Shadowless], revision: 2)
+
+        let postContext = ModelContext(container)
+        let postStore = PriceStore(context: postContext)
+        XCTAssertTrue(try XCTUnwrap(postStore.record(forKey: ownedCard.priceKey)).isInvalidated)
+        XCTAssertTrue(try XCTUnwrap(postStore.record(forKey: csvCard.priceKey)).isInvalidated)
+        XCTAssertTrue(try XCTUnwrap(postStore.record(forKey: firstEdCard.priceKey)).isInvalidated)
+        XCTAssertFalse(try XCTUnwrap(postStore.record(forKey: shadowlessCard.priceKey)).isInvalidated,
+                       "Print-run isolation must keep Shadowless quote valid")
+        XCTAssertNotNil(try XCTUnwrap(QuoteCache(context: postContext).quote(
+            game: .pokemon, printingID: "me06-001", variantID: "normal")).invalidatedAt)
+        let log = PriceObservationLog(context: postContext)
+        XCTAssertEqual(log.newestObservation(instrumentKey: ownedCard.priceKey)?.kind, .explicitInvalidation)
+        XCTAssertEqual(log.newestObservation(instrumentKey: csvCard.priceKey)?.kind, .explicitInvalidation)
+
+        // All three commit paths MUST reject stale Rev 1 quotes after Rev 2 activation:
+        let afterRev2 = Date().addingTimeInterval(10)
+        XCTAssertFalse(postStore.store(rev1Quote, game: .pokemon, printingID: "me06-001", variantID: "normal", at: afterRev2, refreshCheckedAt: afterRev2))
+        XCTAssertFalse(postStore.storeOwnedPrice(rev1Quote, collectionKey: ownedCard.collectionKey, at: afterRev2, refreshCheckedAt: afterRev2))
+        XCTAssertFalse(postStore.storeOwnedPrice(rev1Quote, collectionKey: csvCard.collectionKey, at: afterRev2, refreshCheckedAt: afterRev2))
+        do {
+            _ = try await writer.reconcileOwnedPrice(rev1Quote, collectionKey: ownedCard.collectionKey, at: afterRev2, shouldContinue: { true })
+            XCTFail("Expected reconcileOwnedPrice to reject stale Rev 1 quote on native card")
+        } catch PriceQuoteError.identityMismatch {}
+        do {
+            _ = try await writer.reconcileOwnedPrice(rev1Quote, collectionKey: csvCard.collectionKey, at: afterRev2, shouldContinue: { true })
+            XCTFail("Expected reconcileOwnedPrice to reject stale Rev 1 quote on normalized CSV card")
+        } catch PriceQuoteError.identityMismatch {}
+
+        // Rev 2 quote commits cleanly for both owned and CSV cards, even when fetched from today's earlier mirror build.
+        let fetchedRev2 = try await resolver.fallback(cardID: "me06-001", game: .pokemon, variant: .normal, printRun: nil)
+        let rev2Quote = try XCTUnwrap(fetchedRev2)
+        let recRev2 = try await writer.reconcileOwnedPrice(rev2Quote, collectionKey: ownedCard.collectionKey, at: afterRev2.addingTimeInterval(10), shouldContinue: { true })
+        XCTAssertEqual(recRev2.display.amount, 35.0)
+        let csvRev2 = try await writer.reconcileOwnedPrice(rev2Quote, collectionKey: csvCard.collectionKey, at: afterRev2.addingTimeInterval(10), shouldContinue: { true })
+        XCTAssertEqual(csvRev2.display.amount, 35.0)
+    }
+
+    @MainActor
+    func testStep3MissingLaneVsNullRowAndMissingGroupAcrossV1AndV2AndEditionLanes() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Lanes-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let build = ISO8601DateFormatter().string(from: now)
+        let manifests = try Self.buildStep3V2ManifestAndBodies(
+            build: build,
+            capture: now,
+            groupPayloads: [
+                (category: 3, group: 604,
+                 products: [
+                    ["productId": 42382, "categoryId": 3, "groupId": 604, "name": "Charizard", "extendedData": []],
+                 ],
+                 prices: [
+                    ["productId": 42382, "subTypeName": "1st Edition Holofoil", "marketPrice": 4200.0],
+                    ["productId": 42382, "subTypeName": "Unlimited Holofoil", "marketPrice": 350.0],
+                    ["productId": 42382, "subTypeName": "Reverse Holofoil", "marketPrice": NSNull()],
+                    // Notice: "Normal" lane is intentionally OMITTED (catalog-ahead-of-price lag).
+                 ]),
+                (category: 3, group: 1663,
+                 products: [
+                    ["productId": 106999, "categoryId": 3, "groupId": 1663, "name": "Charizard Shadowless", "extendedData": []],
+                 ],
+                 prices: [
+                    ["productId": 106999, "subTypeName": "Holofoil", "marketPrice": NSNull()],
+                 ]),
+            ]
+        )
+        let server = TCGCSVTestServer(routes: manifests.v1Routes, now: now)
+        for (path, body) in manifests.routes { server.setRawRoute(path, body) }
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        try await coordinator.installMarketMappingsForTesting([
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "holo", printRun: "firstEdition",
+                tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "1st Edition Holofoil"),
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "holo", printRun: "unlimited",
+                tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "Unlimited Holofoil"),
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "normal", printRun: nil,
+                tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "Normal"),
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "reverse", printRun: nil,
+                tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "Reverse Holofoil"),
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "holo", printRun: "shadowless",
+                tcgplayerGroupID: 1663, tcgplayerProductID: 106999, lane: "Holofoil"),
+            // Group 999999 is missing from both v1 (HTTP 404) and v2 (omitted from manifest).
+            PokemonCatalogMarketMapping(providerCardID: "sv08-001", variantID: "holo", printRun: nil,
+                tcgplayerGroupID: 999999, tcgplayerProductID: 777001, lane: "Holofoil"),
+        ], revision: 1)
+
+        for (label, baseURL) in [
+            ("v1", URL(string: "https://catalog.scan-stash.com/market-prices/v1")!),
+            ("v2", URL(string: "https://catalog.scan-stash.com/market-prices/v2")!),
+        ] {
+            let source = TCGCSVProductPriceSource(
+                baseURL: baseURL, session: session,
+                cacheDirectory: root.appendingPathComponent("cache-\(label)"),
+                now: { server.now }, spacing: 0
+            )
+            // 1. Both 1st Edition Holofoil and Unlimited Holofoil quote cleanly.
+            let adapter = PokemonPriceAdapter(productPriceSource: source, catalogCoordinator: coordinator)
+            let identity = GamePriceIdentity(game: .pokemon, printingID: "base1-4", setID: "base1",
+                                             displaySetCode: "BS", cardNumber: "4", language: "en")
+            let firstEd = try await adapter.refresh(.init(
+                identity: identity, variant: .holo, pokemonPrintRun: .firstEdition,
+                catalogRefreshOverride: { XCTFail("Live mirror should skip TCGdex"); return .unavailable(nil) }
+            ))
+            XCTAssertEqual(firstEd.usablePrice?.unitMarketPriceUSD, 4200.0, label)
+            XCTAssertEqual(firstEd.usablePrice?.sourceVariantID, "tcgplayer:42382:1st Edition Holofoil", label)
+
+            let unlimited = try await adapter.refresh(.init(
+                identity: identity, variant: .holo, pokemonPrintRun: .unlimited,
+                catalogRefreshOverride: { XCTFail("Live mirror should skip TCGdex"); return .unavailable(nil) }
+            ))
+            XCTAssertEqual(unlimited.usablePrice?.unitMarketPriceUSD, 350.0, label)
+
+            // 2. Omitted lane row ("Normal") throws providerUnavailable in quoteReviewedProduct and falls back to TCGdex.
+            do {
+                _ = try await source.quoteReviewedProduct(category: 3, group: 604, productID: 42382,
+                    lane: "Normal", minimumFetchedAt: nil)
+                XCTFail("Missing lane row must not return confirmed null quote on \(label)")
+            } catch PriceQuoteError.providerUnavailable {}
+
+            let tcgdexFallback = NormalizedPrice(unitMarketPriceUSD: 14.5, currencyCode: "USD",
+                source: .tcgplayer, sourceVariantID: "normal", sourceUpdatedAt: now, fetchedAt: now)
+            let missingLaneResult = try await adapter.refresh(.init(
+                identity: identity, variant: .normal, pokemonPrintRun: nil,
+                catalogRefreshOverride: { .price(tcgdexFallback) }
+            ))
+            XCTAssertEqual(missingLaneResult.usablePrice?.unitMarketPriceUSD, 14.5, label)
+            XCTAssertEqual(missingLaneResult.usablePrice?.source, .tcgplayer, label)
+
+            // 3. Explicit null row ("Reverse Holofoil") returns .unavailable(.tcgCSV) directly, and falls back to TCGdex for ordinary finish.
+            let directNull = try await source.quoteReviewedProduct(category: 3, group: 604, productID: 42382,
+                lane: "Reverse Holofoil", minimumFetchedAt: nil)
+            XCTAssertEqual(directNull, .unavailable(.tcgCSV), label)
+
+            // 4. Shadowless explicit null row does NOT fall back to TCGdex Unlimited!
+            let shadowlessResult = try await adapter.refresh(.init(
+                identity: identity, variant: .holo, pokemonPrintRun: .shadowless,
+                catalogRefreshOverride: {
+                    XCTFail("Shadowless must never fall back to TCGdex Unlimited on \(label)")
+                    return .price(tcgdexFallback)
+                }
+            ))
+            XCTAssertEqual(shadowlessResult, .unavailable(.tcgCSV), label)
+            XCTAssertNotNil(shadowlessResult.catalogIdentity, label)
+
+            // 5. Missing group (404 on v1, absent from manifest on v2) throws .providerUnavailable and falls back to TCGdex.
+            let missingGroupIdentity = GamePriceIdentity(game: .pokemon, printingID: "sv08-001", setID: "sv08",
+                                                         displaySetCode: "SSP", cardNumber: "001", language: "en")
+            let missingGroupResult = try await adapter.refresh(.init(
+                identity: missingGroupIdentity, variant: .holo, pokemonPrintRun: nil,
+                catalogRefreshOverride: { .price(tcgdexFallback) }
+            ))
+            XCTAssertEqual(missingGroupResult.usablePrice?.unitMarketPriceUSD, 14.5, label)
+        }
+    }
+
+    @MainActor
+    func testStep3SourceAdoptionThroughBothCollectionRefreshAndPriceCheck() async throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let baseDay = calendar.startOfDay(for: Date())
+        let at08 = baseDay.addingTimeInterval(8 * 3600)
+        let at09 = baseDay.addingTimeInterval(9 * 3600)
+        let at10 = baseDay.addingTimeInterval(10 * 3600)
+        let at11 = baseDay.addingTimeInterval(11 * 3600)
+        let at12 = baseDay.addingTimeInterval(12 * 3600)
+        let at13 = baseDay.addingTimeInterval(13 * 3600)
+        let at14 = baseDay.addingTimeInterval(14 * 3600)
+
+        let clock = Self.makeStep3Clock(at12)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Adopt-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let v1_08 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: at08),
+            capture: at08,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 12.0]])]
+        )
+        let server = TCGCSVTestServer(routes: v1_08.v1Routes, now: at08)
+        server.captureDate = at08
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        let mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([mapping], revision: 1)
+
+        // Part A: Price Check path (10:00 TCGdex $10 -> 12:00 PriceCheck refresh gets 08:00 mirror $12 -> reconcileOwnedPrice at 12:00)
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            _ = await coordinator.bindPriceAuthority(to: container)
+            let context = container.mainContext
+            let owned = CollectedCard(
+                collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+                name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+                rarity: nil, imageURL: "https://img.example/1.jpg", thumbnailURL: "https://img.example/1t.jpg",
+                variant: .normal, variantResolution: .userConfirmed
+            )
+            context.insert(owned)
+            XCTAssertTrue(PriceStore(context: context).store(.price(NormalizedPrice(
+                unitMarketPriceUSD: 10.0, currencyCode: "USD", source: .tcgplayer,
+                sourceVariantID: "normal", sourceUpdatedAt: at10, fetchedAt: at10
+            )), game: .pokemon, printingID: owned.priceStorageID, variantID: "normal", at: at10))
+            try context.save()
+
+            let productSource = TCGCSVProductPriceSource(
+                baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+                session: session, cacheDirectory: root.appendingPathComponent("pc-cache"),
+                now: { clock.date }, spacing: 0
+            )
+            let quoteService = PriceQuoteService(productPriceSource: productSource, pokemonCatalogCoordinator: coordinator)
+            let priceCheck = PriceCheckCoordinator(context: context, quoteService: quoteService, now: { clock.date })
+            let card = try JSONDecoder().decode(TCGdexCard.self, from: Data("""
+            {"id":"me06-001","localId":"001","name":"Heracross",
+             "set":{"id":"me06","name":"Delta Reign","cardCount":{"total":103,"official":103}},
+             "variants":{"firstEdition":false,"normal":true,"holo":false,"reverse":true}}
+            """.utf8))
+            let setDef = PokemonSetDefinition(printedCode: "DLR", tcgdexSetID: "me06", officialCount: 103, releaseIndex: 99)
+            let resolvedScan = ResolvedScan(
+                request: ScanRequest(
+                    subject: ScanSubject(identifier: .pokemon(setCode: "DLR", cardNumber: "001", printedTotal: 103, setDefinition: setDef)),
+                    purpose: .priceCheck,
+                    generation: 1
+                ),
+                card: .pokemon(card, setCode: "DLR"),
+                resolved: ResolvedVariant(variant: .normal, resolution: .userConfirmed),
+                pokemonPrintRun: nil,
+                options: [.normal, .reverse],
+                catalogRetrievedAt: at10
+            )
+            let initial = priceCheck.present(resolvedScan, usesOwnedPrice: true)
+            let refreshOutcome = await priceCheck.refresh(initial)
+            guard case let .quote(newLookup) = refreshOutcome,
+                  case let .price(newQuote) = newLookup else {
+                return XCTFail("Expected Price Check to adopt 08:00 mirror over 10:00 TCGdex, got \(refreshOutcome)")
+            }
+            XCTAssertEqual(newQuote.source, .tcgCSV)
+            XCTAssertEqual(newQuote.unitMarketPriceUSD, 12.0)
+            XCTAssertEqual(newQuote.fetchedAt, at08)
+
+            let writer = ScannerCollectionWriter(modelContainer: container)
+            let reconciled = try await writer.reconcileOwnedPrice(
+                newLookup, collectionKey: owned.collectionKey,
+                expectedSelectedKey: owned.priceKey, expectedRowCount: 1,
+                at: at12, shouldContinue: { true }
+            )
+            XCTAssertNil(reconciled.retainedReason)
+            XCTAssertEqual(reconciled.display.amount, 12.0)
+            XCTAssertEqual(reconciled.display.source, .tcgCSV)
+            XCTAssertEqual(reconciled.display.fetchedAt, at08)
+
+            let verifyContext = ModelContext(container)
+            let rec = try XCTUnwrap(PriceStore(context: verifyContext).record(forKey: owned.priceKey))
+            XCTAssertEqual(rec.lastCheckedAt, at12)
+            XCTAssertEqual(rec.lastSuccessfulCheckAt, at12)
+            let observations = PriceObservationLog(context: verifyContext).observations(instrumentKey: owned.priceKey)
+            XCTAssertEqual(observations.count, 2)
+            XCTAssertEqual(observations.last?.kind, .sourceTransition)
+            XCTAssertEqual(observations.last?.receivedAt, at12)
+            XCTAssertEqual(observations.last?.effectiveAt, at12)
+            XCTAssertEqual(observations.last?.amount, Money(rounding: 12.0))
+        }
+
+        // Part B: Direct PriceStore / Collection Refresh adoption (08:00 mirror / 10:00 TCGdex / 12:00 adopt / 13:00 idempotent / 14:00 09:00 build + 11:00 invalidation guard)
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            _ = await coordinator.bindPriceAuthority(to: container)
+            let context = container.mainContext
+            let owned = CollectedCard(
+                collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+                name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+                rarity: nil, imageURL: "https://img.example/1.jpg", thumbnailURL: "https://img.example/1t.jpg",
+                variant: .normal, variantResolution: .userConfirmed
+            )
+            context.insert(owned)
+            let store = PriceStore(context: context)
+            XCTAssertTrue(store.store(.price(NormalizedPrice(
+                unitMarketPriceUSD: 10.0, currencyCode: "USD", source: .tcgplayer,
+                sourceVariantID: "normal", sourceUpdatedAt: at10, fetchedAt: at10
+            )), game: .pokemon, printingID: owned.priceStorageID, variantID: "normal", at: at10))
+            try context.save()
+
+            let mirrorResolver = PokemonMarketPriceResolver(
+                productSource: TCGCSVProductPriceSource(
+                    baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+                    session: session, cacheDirectory: root.appendingPathComponent("col-cache"),
+                    now: { at12 }, spacing: 0
+                ),
+                catalogCoordinator: coordinator
+            )
+            let fetchedMirror08 = try await mirrorResolver.fallback(cardID: "me06-001", game: .pokemon, variant: .normal, printRun: nil)
+            let mirror08 = try XCTUnwrap(fetchedMirror08)
+            // 12:00 check adopts 08:00 mirror.
+            XCTAssertTrue(store.storeOwnedPrice(mirror08, collectionKey: owned.collectionKey, at: at12, refreshCheckedAt: at12))
+            XCTAssertTrue(store.save())
+            var rec = try XCTUnwrap(store.record(forKey: owned.priceKey))
+            XCTAssertEqual(rec.source, .tcgCSV)
+            XCTAssertEqual(rec.effectiveUnitMarketPriceUSD, 12.0)
+            XCTAssertEqual(rec.fetchedAt, at08)
+            XCTAssertEqual(rec.lastCheckedAt, at12)
+
+            // 13:00 repeat with same 08:00 mirror advances lastCheckedAt without appending an observation.
+            XCTAssertTrue(store.storeOwnedPrice(mirror08, collectionKey: owned.collectionKey, at: at13, refreshCheckedAt: at13))
+            XCTAssertTrue(store.save())
+            rec = try XCTUnwrap(store.record(forKey: owned.priceKey))
+            XCTAssertEqual(rec.fetchedAt, at08)
+            XCTAssertEqual(rec.lastCheckedAt, at13)
+            var obs = PriceObservationLog(context: context).observations(instrumentKey: owned.priceKey)
+            XCTAssertEqual(obs.count, 2)
+            XCTAssertEqual(obs[1].kind, .sourceTransition)
+            XCTAssertEqual(obs[1].receivedAt, at12)
+            XCTAssertEqual(obs[1].effectiveAt, at12)
+
+            // 14:00 newer 09:00 mirror capture ($15) updates monotonically at receivedAt=14:00, effectiveAt=14:00, and fetchedAt=09:00.
+            let v1_09 = try Self.buildStep3V2ManifestAndBodies(
+                build: ISO8601DateFormatter().string(from: at09),
+                capture: at09,
+                groupPayloads: [(category: 3, group: 24325,
+                    products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross", "extendedData": []]],
+                    prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 15.0]])]
+            )
+            let server09 = TCGCSVTestServer(routes: v1_09.v1Routes, now: at09)
+            server09.captureDate = at09
+            TCGCSVTestURLProtocol.server = server09
+            let resolver09 = PokemonMarketPriceResolver(
+                productSource: TCGCSVProductPriceSource(
+                    baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+                    session: session, cacheDirectory: root.appendingPathComponent("col-cache-09"),
+                    now: { at14 }, spacing: 0
+                ),
+                catalogCoordinator: coordinator
+            )
+            let fetchedMirror09 = try await resolver09.fallback(cardID: "me06-001", game: .pokemon, variant: .normal, printRun: nil)
+            let mirror09 = try XCTUnwrap(fetchedMirror09)
+            XCTAssertTrue(store.storeOwnedPrice(mirror09, collectionKey: owned.collectionKey, at: at14, refreshCheckedAt: at14))
+            XCTAssertTrue(store.save())
+            XCTAssertEqual(store.record(forKey: owned.priceKey)?.fetchedAt, at09)
+            obs = PriceObservationLog(context: context).observations(instrumentKey: owned.priceKey)
+            XCTAssertEqual(obs.count, 3)
+            XCTAssertEqual(obs[2].kind, .marketUpdate)
+            XCTAssertEqual(obs[2].receivedAt, at14)
+            XCTAssertEqual(obs[2].effectiveAt, at14)
+            XCTAssertEqual(obs[2].amount, Money(rounding: 15.0))
+
+            // Verify PortfolioReplay keeps the 10:00 -> 12:00 jump as a pricingAdjustment (sourceTransition), not market gain.
+            let ledgerOutcome = InventoryLedger(context: context).record(
+                owned,
+                kind: .acquire,
+                source: .scan,
+                deltaQuantity: 1,
+                occurredAt: baseDay.addingTimeInterval(6 * 3600)
+            )
+            XCTAssertNotNil(ledgerOutcome.event)
+            try context.save()
+            let replay = PortfolioReplayEngine.replay(
+                PortfolioReplayInput(
+                    events: try context.fetch(FetchDescriptor<InventoryEvent>()).map(PortfolioEngine.entry(from:)),
+                    observations: obs.map(PortfolioEngine.observationEntry(from:)),
+                    coverage: PortfolioCoverageIndex(),
+                    epoch: baseDay,
+                    through: at14.addingTimeInterval(3600),
+                    timeZoneIdentifier: calendar.timeZone.identifier
+                )
+            )
+            let live = try XCTUnwrap(replay.live)
+            XCTAssertEqual(live.attribution.currentValue, Money(rounding: 15.0))
+            XCTAssertEqual(live.attribution.pricingAdjustment, Money(rounding: 2.0),
+                           "The $10 -> $12 switch from TCGdex to mirror must attribute +$2 to pricing adjustment, not market gain")
+            XCTAssertEqual(live.attribution.market, Money(rounding: 3.0),
+                           "Only the $12 -> $15 same-source move counts as market change")
+
+            // 11:00 explicit invalidation MUST still block an 08:00 mirror capture at 12:00.
+            let invContainer = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            _ = await coordinator.bindPriceAuthority(to: invContainer)
+            let invCtx = invContainer.mainContext
+            let invCard = CollectedCard(
+                collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+                name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+                rarity: nil, imageURL: nil, thumbnailURL: nil, variant: .normal, variantResolution: .userConfirmed
+            )
+            invCtx.insert(invCard)
+            let invStore = PriceStore(context: invCtx)
+            XCTAssertTrue(invStore.store(.price(NormalizedPrice(
+                unitMarketPriceUSD: 10.0, currencyCode: "USD", source: .tcgplayer,
+                sourceVariantID: "normal", sourceUpdatedAt: at10, fetchedAt: at10
+            )), game: .pokemon, printingID: invCard.priceStorageID, variantID: "normal", at: at10))
+            XCTAssertNotNil(PriceObservationLog(context: invCtx).recordInvalidation(
+                instrumentKey: invCard.priceKey, source: .tcgplayer, at: at11
+            ))
+            try invCtx.save()
+            XCTAssertEqual(PriceStore.ownedPriceRetentionReason(
+                existing: invStore.record(forKey: invCard.priceKey),
+                incoming: mirror08, now: at12, checkedAt: at12
+            ), .invalidated)
+            XCTAssertFalse(invStore.store(mirror08, game: .pokemon, printingID: invCard.priceStorageID,
+                                          variantID: "normal", at: at12, refreshCheckedAt: at12))
+            XCTAssertTrue(try XCTUnwrap(invStore.record(forKey: invCard.priceKey)).isInvalidated)
+        }
+    }
+
+    @MainActor
+    func testStep3RevalidatedStaleMirrorAndRetainedFailureLoseToLiveTCGdex() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3StaleMirror-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let threeDaysAgo = now.addingTimeInterval(-3 * 86_400)
+        let staleBuild = ISO8601DateFormatter().string(from: threeDaysAgo)
+        let staleV1 = try Self.buildStep3V2ManifestAndBodies(
+            build: staleBuild,
+            capture: threeDaysAgo,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Exeggcute", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 11.0]])]
+        )
+        let server = TCGCSVTestServer(routes: staleV1.v1Routes, now: now)
+        server.captureDate = threeDaysAgo
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        let mapping = PokemonCatalogMarketMapping(
+            providerCardID: "sv08-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([mapping], revision: 1)
+
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { now }, spacing: 0
+        )
+        let liveTCGdexPrice = NormalizedPrice(
+            unitMarketPriceUSD: 18.0, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: now, fetchedAt: now
+        )
+        // Warm cache, then revalidate cleanly (returns stale 3-day-old quote with retainedAfterRefreshFailure == nil).
+        let adapter = PokemonPriceAdapter(productPriceSource: productSource, catalogCoordinator: coordinator)
+        let identity = GamePriceIdentity(game: .pokemon, printingID: "sv08-001", setID: "sv08",
+                                         displaySetCode: "SSP", cardNumber: "001", language: "en")
+        let adapterResult = try await adapter.refresh(.init(
+            identity: identity, variant: .normal, pokemonPrintRun: nil,
+            catalogRefreshOverride: { .price(liveTCGdexPrice) }
+        ))
+        XCTAssertEqual(adapterResult.usablePrice?.unitMarketPriceUSD, 18.0,
+                       "Current live TCGdex quote must beat a successfully revalidated 3-day-old mirror build")
+        XCTAssertEqual(adapterResult.usablePrice?.source, .tcgplayer)
+
+        // BrowseCatalog also prefers current live TCGdex over a revalidated 3-day-old mirror build.
+        let isoNow = ISO8601DateFormatter().string(from: now)
+        let card = try JSONDecoder().decode(TCGdexCard.self, from: Data("""
+        {"id":"sv08-001","localId":"001","name":"Exeggcute",
+         "set":{"id":"sv08","name":"Surging Sparks","cardCount":{"total":191,"official":191}},
+         "variants":{"firstEdition":false,"normal":true,"holo":false,"reverse":true},
+         "pricing":{"tcgplayer":{"updated":"\(isoNow)","normal":{"marketPrice":18.0}}}}
+        """.utf8))
+        let setCatalog = try JSONDecoder().decode(TCGdexSetCatalog.self, from: Data("""
+        {"id":"sv08","name":"Surging Sparks","cards":[{"id":"sv08-001","localId":"001","name":"Exeggcute"}],
+         "cardCount":{"total":191,"official":191}}
+        """.utf8))
+        let summary = CatalogCardSummary(
+            game: .pokemon, providerID: "sv08-001",
+            setID: CatalogSetID(game: .pokemon, providerID: "sv08"),
+            setName: "Surging Sparks", setCode: "SSP", name: "Exeggcute",
+            collectorNumber: "001", thumbnailURL: nil, imageURL: nil
+        )
+        let browse = BrowseCatalog(
+            cache: CatalogCacheStore(root: root.appendingPathComponent("browse")),
+            pokemonTransport: Step3BrowseTransport(set: setCatalog, card: card),
+            pokemonProductPriceSource: productSource,
+            catalogCoordinator: coordinator,
+            now: { now }
+        )
+        let browseResult = try await browse.price(for: summary, variant: .normal)
+        XCTAssertEqual(browseResult.usablePrice?.unitMarketPriceUSD, 18.0)
+        XCTAssertEqual(browseResult.usablePrice?.source, .tcgplayer)
+
+        // Retained-after-failure mirror quote MUST lose to live TCGdex!
+        let retainedQuote = NormalizedPrice(
+            unitMarketPriceUSD: 11.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610001:Normal", sourceUpdatedAt: nil,
+            fetchedAt: now, retainedAfterRefreshFailure: true
+        )
+        let selection = PokemonLivePriceSelection.select(
+            mirror: PokemonLivePriceSelection.classifyMirror(.price(retainedQuote), now: now),
+            tcgdex: .success(.price(liveTCGdexPrice)),
+            now: now
+        )
+        guard case let .resolved(winning) = selection else { return XCTFail("Expected TCGdex to beat retained mirror") }
+        XCTAssertEqual(winning.usablePrice?.source, .tcgplayer)
+        XCTAssertEqual(winning.usablePrice?.unitMarketPriceUSD, 18.0)
+    }
+
+    @MainActor
+    func testStep3CollectionMirrorFirstAndCaseBArtworkOutageAndBrowseCacheInvalidation() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Collection-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [
+                    ["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Settled Card", "extendedData": []],
+                    ["productId": 610002, "categoryId": 3, "groupId": 24325, "name": "MissingArt Card", "extendedData": []],
+                ],
+                prices: [
+                    ["productId": 610001, "subTypeName": "Normal", "marketPrice": 22.5],
+                    ["productId": 610002, "subTypeName": "Normal", "marketPrice": 44.0],
+                    ["productId": 610002, "subTypeName": "Holofoil", "marketPrice": 44.0],
+                ])]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        try await coordinator.installMarketMappingsForTesting([
+            PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal", printRun: nil,
+                tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"),
+            PokemonCatalogMarketMapping(providerCardID: "me06-002", variantID: "holo", printRun: nil,
+                tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Holofoil"),
+        ], revision: 1)
+
+        // Subtest 1: Case A settled explicit finish -> 0 TCGdex fetches!
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            _ = await coordinator.bindPriceAuthority(to: container)
+            let context = container.mainContext
+            let settled = CollectedCard(
+                collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+                name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+                rarity: nil, imageURL: "https://img.example/1.jpg", thumbnailURL: "https://img.example/1t.jpg",
+                variant: .normal, variantResolution: .userConfirmed
+            )
+            settled.tcgplayerURL = "https://www.tcgplayer.com/product/610001"
+            settled.tcgplayerProductID = "610001"
+            context.insert(settled)
+            try context.save()
+
+            let targets = try PriceRefreshTargets.make(context: context, usesPriceFallback: false, includeImported: true)
+            XCTAssertEqual(targets.count, 1)
+            XCTAssertFalse(targets[0].needsPokemonCatalogPass)
+
+            let actor = PriceRefreshModelActor(modelContainer: container)
+            await actor.setPokemonFetchOverrideForTesting { _ in
+                XCTFail("Case A settled card must not call TCGdex")
+                throw URLError(.badURL)
+            }
+            await actor.setProductPriceSourceForTesting(productSource, catalogCoordinator: coordinator)
+            let result = await actor.run(PriceRefreshRequest(
+                usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: false,
+                sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false
+            ), progress: { _ in }, shouldContinue: nil)
+            guard case let .completed(report) = result else { return XCTFail("Expected completed") }
+            XCTAssertEqual(report.priced, 1)
+            XCTAssertEqual(report.failed, 0)
+            let rec = try XCTUnwrap(PriceStore(context: ModelContext(container)).record(forKey: settled.priceKey))
+            XCTAssertEqual(rec.effectiveUnitMarketPriceUSD, 22.5)
+            XCTAssertEqual(rec.source, .tcgCSV)
+        }
+
+        // Subtest 2: Case B missing artwork + TCGdex outage -> consumes saved live mirror quote, 0 price failure, imageURL stays nil.
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            _ = await coordinator.bindPriceAuthority(to: container)
+            let context = container.mainContext
+            let missingArt = CollectedCard(
+                collectionKey: "me06-002#holo", game: .pokemon, providerID: "me06-002",
+                name: "MissingArt", setName: "Delta Reign", setCode: "DLR", cardNumber: "002",
+                rarity: nil, imageURL: nil, thumbnailURL: nil,
+                variant: .holo, variantResolution: .userConfirmed
+            )
+            context.insert(missingArt)
+            try context.save()
+
+            let targets = try PriceRefreshTargets.make(context: context, usesPriceFallback: false, includeImported: true)
+            XCTAssertEqual(targets.count, 1)
+            XCTAssertTrue(targets[0].needsPokemonCatalogPass)
+
+            let actor = PriceRefreshModelActor(modelContainer: container)
+            let counter = Step3AttemptCounter()
+            await actor.setPokemonFetchOverrideForTesting { _ in
+                await counter.increment()
+                throw URLError(.notConnectedToInternet)
+            }
+            await actor.setProductPriceSourceForTesting(productSource, catalogCoordinator: coordinator)
+            let result = await actor.run(PriceRefreshRequest(
+                usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: false,
+                sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false
+            ), progress: { _ in }, shouldContinue: nil)
+            guard case let .completed(report) = result else { return XCTFail("Expected completed") }
+            let fetches = await counter.value
+            XCTAssertEqual(fetches, 1, "Case B should still attempt TCGdex for artwork backfill")
+            XCTAssertEqual(report.priced, 1)
+            XCTAssertEqual(report.failed, 0)
+            let readCtx = ModelContext(container)
+            let rec = try XCTUnwrap(PriceStore(context: readCtx).record(forKey: missingArt.priceKey))
+            XCTAssertEqual(rec.effectiveUnitMarketPriceUSD, 44.0)
+            XCTAssertEqual(rec.source, .tcgCSV)
+            XCTAssertNil(rec.lastFailureAt)
+            let reloadedCard = try XCTUnwrap(readCtx.fetch(FetchDescriptor<CollectedCard>()).first)
+            XCTAssertNil(reloadedCard.imageURL, "Artwork stays nil for the next successful catalog check")
+        }
+
+        // Subtest 3: Unpriced legacy 30th-c card during mirror outage MUST reach TCGdex (not blocked by synthetic shortcut).
+        do {
+            let container = try ModelContainer(
+                for: CollectionStorageModelSchema.full,
+                configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+            )
+            let context = container.mainContext
+            let legacy = CollectedCard(
+                collectionKey: "30th-c-014#holo", game: .pokemon, providerID: "30th-c-014",
+                name: "Pikachu", setName: "30th Classic Collection", setCode: "30C", cardNumber: "58/102",
+                rarity: nil, imageURL: nil, thumbnailURL: nil,
+                variant: .holo, variantResolution: .userConfirmed
+            )
+            context.insert(legacy)
+            try context.save()
+
+            let counter = Step3AttemptCounter()
+            let actor = PriceRefreshModelActor(modelContainer: container)
+            await actor.setPokemonFetchOverrideForTesting { printing in
+                await counter.increment()
+                let isoNow = ISO8601DateFormatter().string(from: now)
+                let card = try JSONDecoder().decode(TCGdexCard.self, from: Data("""
+                {"id":"\(printing.printingID)","localId":"014","name":"Pikachu",
+                 "set":{"id":"30th-c","name":"30th Classic Collection","cardCount":{"total":30,"official":30}},
+                 "variants":{"firstEdition":false,"normal":false,"holo":true,"reverse":false},
+                 "pricing":{"tcgplayer":{"updated":"\(isoNow)","holofoil":{"marketPrice":6.25}}}}
+                """.utf8))
+                return .pokemon(card, setCode: "30C")
+            }
+            let failingServer = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+            failingServer.fail = true
+            TCGCSVTestURLProtocol.server = failingServer
+            let failingService = makeService(server: failingServer, root: root.appendingPathComponent("failing-legacy"))
+            await actor.setTCGCSVSourceForTesting(failingService)
+
+            let result = await actor.run(PriceRefreshRequest(
+                usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: true,
+                sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false, intent: .manual
+            ), progress: { _ in }, shouldContinue: nil)
+            guard case let .completed(report) = result else { return XCTFail("Expected completed") }
+            let tcgdexCalls = await counter.value
+            XCTAssertEqual(tcgdexCalls, 1, "Unpriced 30th-c card during mirror outage must fall through to live TCGdex")
+            XCTAssertEqual(report.priced, 1)
+            let rec = try XCTUnwrap(PriceStore(context: ModelContext(container)).record(forKey: legacy.priceKey))
+            XCTAssertEqual(rec.effectiveUnitMarketPriceUSD, 6.25)
+            XCTAssertEqual(rec.source, .tcgplayer)
+        }
+
+        // Subtest 4: BrowseCatalog uses signed mirror first (0 TCGdex detail fetches) and invalidates when mappings change.
+        do {
+            TCGCSVTestURLProtocol.server = server
+            let browse = BrowseCatalog(
+                cache: CatalogCacheStore(root: root.appendingPathComponent("browse-signed")),
+                pokemonTransport: UnavailablePokemonTransport(),
+                pokemonProductPriceSource: productSource,
+                catalogCoordinator: coordinator,
+                now: { now }
+            )
+            let summary = CatalogCardSummary(
+                game: .pokemon, providerID: "me06-001",
+                setID: CatalogSetID(game: .pokemon, providerID: "me06"),
+                setName: "Delta Reign", setCode: "DLR", name: "Heracross",
+                collectorNumber: "001", thumbnailURL: nil, imageURL: nil
+            )
+            let first = try await browse.price(for: summary, variant: .normal)
+            XCTAssertEqual(first.usablePrice?.unitMarketPriceUSD, 22.5)
+            XCTAssertEqual(first.usablePrice?.source, .tcgCSV)
+
+            // Remap me06-001 to 610002 ($44 on Normal / new product) -> Browse receives update and serves new price.
+            var updates = await browse.catalogUpdates().makeAsyncIterator()
+            try await coordinator.installMarketMappingsForTesting([
+                PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal", printRun: nil,
+                    tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"),
+            ], revision: 2)
+            _ = updates
+            let updated = try await browse.price(for: summary, variant: .normal, refreshingPrices: true)
+            XCTAssertEqual(updated.usablePrice?.unitMarketPriceUSD, 44.0)
+        }
+    }
+
+    // MARK: - Review Findings 1-9 Regression Tests
+
+    @MainActor
+    func testStep3ReviewFinding1And2ContradictoryMappingAndSignedRemapOverBundledProduct() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev12-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        // Finding 1: contradictory table entries are filtered out and fail runtime validation.
+        let badMapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: "firstEdition",
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Unlimited Holofoil"
+        )
+        let filteredTable = PokemonMarketMappingTable(revision: 1, digest: nil, entries: [badMapping])
+        XCTAssertTrue(filteredTable.entries.isEmpty)
+        XCTAssertNil(filteredTable.mapping(cardID: "me06-001", variantID: "normal", printRun: .firstEdition))
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [
+                // Bundled group 1840 has old product 732417 ($5.0), new group 99925 has remapped product 888021 ($19.75).
+                (category: 3, group: 1840,
+                 products: [["productId": 732417, "categoryId": 3, "groupId": 1840, "name": "Magmortar - 021/103",
+                             "extendedData": [["name": "Number", "value": "021/103"]]]],
+                 prices: [["productId": 732417, "subTypeName": "Normal", "marketPrice": 5.0]]),
+                (category: 3, group: 99925,
+                 products: [["productId": 888021, "categoryId": 3, "groupId": 99925, "name": "Magmortar Remapped", "extendedData": []]],
+                 prices: [["productId": 888021, "subTypeName": "Normal", "marketPrice": 19.75]]),
+            ]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        let checklistStore = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil)
+        let delta = CatalogSet(catalogID: .init(game: .pokemon, providerID: "me06"), name: "Delta Reign", code: "DLR",
+                               logoURL: nil, symbolURL: nil, cardCount: 103, releaseDate: nil, sortRank: 29)
+        let descriptor = PokemonCatalogSetDescriptor(
+            providerSetID: "me06", displayName: "Delta Reign", releaseDate: nil,
+            releaseOrder: 29, recognitionKind: .expansion, printedCode: "DLR", officialCount: 103,
+            printedPrefix: nil, catalogLocalIDPrefix: nil, localIDPadWidth: nil, scanEnabled: true,
+            logoURL: nil, symbolURL: nil
+        )
+        let registry = PokemonCatalogRegistry(release: .init(revision: 1, generatedAt: now, sets: [descriptor]))
+        let summary = CatalogCardSummary(
+            game: .pokemon, providerID: "me06-021",
+            setID: delta.catalogID,
+            setName: delta.name, setCode: delta.code, name: "Magmortar",
+            collectorNumber: "021", thumbnailURL: nil, imageURL: nil
+        )
+        try await checklistStore.replace(.init(
+            manifest: .init(schemaVersion: 1, rulesVersion: 1, generatedAt: now,
+                            directoryFingerprint: "delta-reign-test", entries: [
+                                .init(set: delta, providerID: "me06", officialCount: 103, standardSlotCount: 1,
+                                      expandedSlotCount: 1, resource: "sets/me06.json")
+                            ]),
+            checklists: [delta.id: [summary]]
+        ))
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: checklistStore,
+            rolloutMode: .bundledValidationOnly
+        )
+        await coordinator.overrideRegistry(registry, revision: 1)
+        // Finding 2a: signed remap changes product + group on bundled reviewed product me06-021.
+        let remapped = PokemonCatalogMarketMapping(
+            providerCardID: "me06-021", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 99925, tcgplayerProductID: 888021, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([remapped], revision: 1)
+
+        let adapter = PokemonPriceAdapter(productPriceSource: productSource, catalogCoordinator: coordinator)
+        let identity = GamePriceIdentity(game: .pokemon, printingID: "me06-021", setID: "me06",
+                                         displaySetCode: "DLR", cardNumber: "021/103", language: "en")
+        let adapterQuote = try await adapter.refresh(.init(
+            identity: identity,
+            variant: .normal,
+            pokemonPrintRun: nil,
+            catalogRefreshOverride: nil
+        ))
+        XCTAssertEqual(adapterQuote.usablePrice?.unitMarketPriceUSD, 19.75)
+
+        let browse = BrowseCatalog(
+            cache: CatalogCacheStore(root: root.appendingPathComponent("browse")),
+            pokemonTransport: UnavailablePokemonTransport(),
+            pokemonProductPriceSource: productSource,
+            checklistStore: checklistStore,
+            catalogCoordinator: coordinator,
+            now: { now }
+        )
+        let browseQuote = try await browse.price(for: summary, variant: .normal)
+        XCTAssertEqual(browseQuote.usablePrice?.unitMarketPriceUSD, 19.75)
+
+        // Finding 2b: group-only remap on direct resolver.quote(for: bundledProduct) rejects old group instead of restamping it.
+        let groupOnlyRemap = PokemonCatalogMarketMapping(
+            providerCardID: "me06-021", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 99925, tcgplayerProductID: 732417, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([groupOnlyRemap], revision: 2)
+        let bundled = try XCTUnwrap(PokemonReviewedMarketProduct.entry(for: summary, variantID: PhysicalVariant.normal.id))
+        let resolver = PokemonMarketPriceResolver(productSource: productSource, catalogCoordinator: coordinator)
+        do {
+            _ = try await resolver.quote(for: bundled, cardID: "me06-021")
+            XCTFail("Expected group-only remap to reject bundled product quote")
+        } catch PriceQuoteError.identityMismatch {}
+    }
+
+    @MainActor
+    func testStep3ReviewFinding3ActivationBusyDoesNotPersistNewReleaseOnDisk() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev3-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+        }
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let keyID = "step3-f3-key"
+        let privateKey = Curve25519.Signing.PrivateKey()
+        let pinnedKey = TradingCardScanner.PokemonCatalogSignatureVerifier.PinnedKey(id: keyID, publicKey: privateKey.publicKey)
+        let releaseRoot = root.appendingPathComponent("releases")
+        let checklistRoot = root.appendingPathComponent("checklists")
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: releaseRoot),
+            checklistStore: PokemonChecklistStore(root: checklistRoot, bundle: nil),
+            keys: [pinnedKey],
+            rolloutMode: .remoteAuthority
+        )
+        _ = await coordinator.bindPriceAuthority(to: container)
+
+        let sv08 = try XCTUnwrap(PokemonCatalogRegistry.bundledSeed.descriptor(forProviderSetID: "sv08"))
+        let env9 = try TradingCardScanner.PokemonCatalogSignatureVerifier.sign(
+            release: PokemonCatalogCore.PokemonCatalogRelease(revision: 9, generatedAt: Date(timeIntervalSince1970: 1_700_000_000), sets: [sv08]),
+            privateKey: privateKey, keyID: keyID
+        )
+        guard case .activated = await coordinator.activateEnvelope(env9) else {
+            return XCTFail("Expected rev 9 to activate")
+        }
+
+        let env10 = try TradingCardScanner.PokemonCatalogSignatureVerifier.sign(
+            release: PokemonCatalogCore.PokemonCatalogRelease(revision: 10, generatedAt: Date(timeIntervalSince1970: 1_700_001_000), sets: [sv08]),
+            privateKey: privateKey, keyID: keyID
+        )
+        let token = try CollectionWriteSerializer.beginExclusive(timeout: .mainThread)
+        let rejected = await coordinator.activateEnvelope(env10)
+        CollectionWriteSerializer.endExclusive(token)
+        guard case let .rejected(error) = rejected else {
+            return XCTFail("Expected busy exclusive lock to reject rev 10 activation")
+        }
+        XCTAssertEqual(error as? CollectionStoreError, .collectionBusy)
+        let activeRev = await coordinator.revision
+        XCTAssertEqual(activeRev, 9)
+
+        // Restarting a fresh coordinator from disk MUST reload rev 9, never partial rev 10.
+        let reloaded = PokemonCatalogCoordinator(
+            store: .init(root: releaseRoot),
+            checklistStore: PokemonChecklistStore(root: checklistRoot, bundle: nil),
+            keys: [pinnedKey],
+            rolloutMode: .remoteAuthority
+        )
+        await reloaded.loadPersistedOrBundled()
+        let reloadedRev = await reloaded.revision
+        XCTAssertEqual(reloadedRev, 9)
+    }
+
+    @MainActor
+    func testStep3ReviewFinding4DeferredLaunchCleanupRechecksLiveAuthority() async throws {
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let context = container.mainContext
+        let owned = CollectedCard(
+            collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+            name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+            rarity: nil, imageURL: nil, thumbnailURL: nil, variant: .normal, variantResolution: .userConfirmed
+        )
+        context.insert(owned)
+        try context.save()
+
+        let rev1Authority = GameCatalogPriceAuthority(
+            game: .pokemon,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: ["pokemon:me06-001:normal": "id-rev1"],
+            legacySourceVariantIDsByPriceKey: [:]
+        )
+        let rev2Authority = GameCatalogPriceAuthority(
+            game: .pokemon,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: ["pokemon:me06-001:normal": "id-rev2"],
+            legacySourceVariantIDsByPriceKey: [:]
+        )
+        CollectionStore.installPriceAuthority(rev2Authority, for: .pokemon, in: container)
+        let now = Date()
+        XCTAssertTrue(PriceStore(context: context).store(.price(NormalizedPrice(
+            unitMarketPriceUSD: 25.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610002:Normal", sourceUpdatedAt: nil, fetchedAt: now, catalogIdentity: "id-rev2"
+        )), game: .pokemon, printingID: "me06-001", variantID: "normal", at: now))
+        try context.save()
+
+        let installer = await CatalogPriceAuthorityInstaller.makeBackground(modelContainer: container)
+        _ = try await installer.install([rev1Authority], shouldContinue: { true })
+
+        let rec = try XCTUnwrap(PriceStore(context: ModelContext(container)).record(forKey: owned.priceKey))
+        XCTAssertFalse(rec.isInvalidated, "Deferred launch cleanup must use live rev2 authority, not stale rev1")
+        XCTAssertEqual(rec.effectiveUnitMarketPriceUSD, 25.0)
+    }
+
+    @MainActor
+    func testStep3ReviewFinding5And6ReferenceQuoteMissAndUnavailableCatalogIdentityGuards() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev56-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+        }
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        _ = await coordinator.bindPriceAuthority(to: container)
+        let rev1 = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([rev1], revision: 1)
+        let rev1Identity = PokemonResolvedMarketMapping.signed(rev1).catalogIdentity
+
+        let morning = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 3600)
+        let midday = Date()
+        let missTime = morning.addingTimeInterval(600)
+
+        // Finding 5: ReferenceQuote retains Rev 1 miss/invalidation against Rev 1, but accepts same-day Rev 2 replacement.
+        let refContext = container.mainContext
+        let refCache = QuoteCache(context: refContext)
+        let quoteKey = CatalogQuoteKey.make(game: .pokemon, providerID: "me06-001",
+                                            printRun: nil, variantID: "normal", treatmentIDs: [])
+        _ = refCache.store(.price(NormalizedPrice(
+            unitMarketPriceUSD: 12.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610001:Normal", sourceUpdatedAt: nil, fetchedAt: morning, catalogIdentity: rev1Identity
+        )), game: .pokemon, printingID: "me06-001", variantID: "normal", at: morning, successfulCheckAt: morning)
+        refCache.recordConfirmedMiss(.init(source: .tcgCSV, checkedAt: missTime, catalogIdentity: rev1Identity), key: quoteKey)
+        try refContext.save()
+
+        let rev2 = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal", printRun: nil,
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"
+        )
+        try await coordinator.installMarketMappingsForTesting([rev2], revision: 2)
+        let rev2Identity = PokemonResolvedMarketMapping.signed(rev2).catalogIdentity
+
+        let afterWithdrawal = Date().addingTimeInterval(5)
+        let rev2Quote = NormalizedPrice(
+            unitMarketPriceUSD: 35.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610002:Normal", sourceUpdatedAt: nil, fetchedAt: morning, catalogIdentity: rev2Identity
+        )
+        let refRow = try XCTUnwrap(QuoteCache(context: ModelContext(container)).quote(
+            game: .pokemon, printingID: "me06-001", variantID: "normal"))
+        XCTAssertTrue(refRow.hasConfirmedMiss(for: NormalizedPrice(
+            unitMarketPriceUSD: 12.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610001:Normal", sourceUpdatedAt: nil, fetchedAt: morning, catalogIdentity: rev1Identity)))
+        XCTAssertFalse(refRow.hasConfirmedMiss(for: rev2Quote))
+        refRow.apply(.price(rev2Quote), at: afterWithdrawal)
+        XCTAssertEqual(refRow.effectiveAmount, 35.0)
+        XCTAssertNil(refRow.lastConfirmedMissAt)
+
+        // Finding 6: in-flight .unavailable(.tcgCSV, catalogIdentity: rev1Identity) is rejected after Rev 2 on all boundaries.
+        let card = CollectedCard(
+            collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+            name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+            rarity: nil, imageURL: nil, thumbnailURL: nil, variant: .normal, variantResolution: .userConfirmed
+        )
+        container.mainContext.insert(card)
+        try container.mainContext.save()
+        let staleNull = PriceLookup.unavailable(.tcgCSV, catalogIdentity: rev1Identity)
+        let pStore = PriceStore(context: container.mainContext)
+        XCTAssertFalse(pStore.store(staleNull, game: .pokemon, printingID: "me06-001", variantID: "normal",
+                                    at: afterWithdrawal, refreshCheckedAt: afterWithdrawal))
+        XCTAssertFalse(pStore.storeOwnedPrice(staleNull, collectionKey: card.collectionKey,
+                                              at: afterWithdrawal, refreshCheckedAt: afterWithdrawal))
+        XCTAssertTrue(PriceObservationLog(context: container.mainContext).observations(instrumentKey: card.priceKey).isEmpty)
+        let writer = ScannerCollectionWriter(modelContainer: container)
+        do {
+            _ = try await writer.reconcileOwnedPrice(staleNull, collectionKey: card.collectionKey, at: afterWithdrawal, shouldContinue: { true })
+            XCTFail("Expected superseded null lookup to throw identityMismatch")
+        } catch PriceQuoteError.identityMismatch {}
+        let quoteService = PriceQuoteService(catalogRefreshOverride: { _, _, _ in staleNull },
+                                             pokemonCatalogCoordinator: coordinator)
+        let checkCoordinator = PriceCheckCoordinator(
+            context: container.mainContext,
+            refreshProvider: Step3FixedRefreshProvider(outcome: .quote(staleNull)),
+            quoteService: quoteService,
+            now: { midday }
+        )
+        let tcgdexCard = try JSONDecoder().decode(TCGdexCard.self, from: Data("""
+        {"id":"me06-001","localId":"001","name":"Heracross",
+         "set":{"id":"me06","name":"Delta Reign","cardCount":{"total":103,"official":103}},
+         "variants":{"firstEdition":false,"normal":true,"holo":false,"reverse":true}}
+        """.utf8))
+        let setDef = PokemonSetDefinition(printedCode: "DLR", tcgdexSetID: "me06", officialCount: 103, releaseIndex: 99)
+        let scan = ResolvedScan(
+            request: ScanRequest(subject: ScanSubject(identifier: .pokemon(setCode: "DLR", cardNumber: "001", printedTotal: 103, setDefinition: setDef)),
+                                 purpose: .priceCheck, generation: 1),
+            card: .pokemon(tcgdexCard, setCode: "DLR"),
+            resolved: ResolvedVariant(variant: .normal, resolution: .userConfirmed),
+            pokemonPrintRun: nil, options: [.normal], catalogRetrievedAt: midday
+        )
+        let outcome = await checkCoordinator.refresh(checkCoordinator.present(scan, usesOwnedPrice: true))
+        XCTAssertEqual(outcome, .failed(.providerUnavailable))
+    }
+
+    @MainActor
+    func testStep3ReviewFinding7BrowseSortingConsultsSignedMappingsForVirtualPrintRuns() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev7-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [
+                (category: 3, group: 604,
+                 products: [["productId": 42382, "categoryId": 3, "groupId": 604, "name": "Charizard", "extendedData": []]],
+                 prices: [["productId": 42382, "subTypeName": "1st Edition Holofoil", "marketPrice": 4200.0]]),
+                (category: 3, group: 1663,
+                 products: [["productId": 106999, "categoryId": 3, "groupId": 1663, "name": "Charizard Shadowless", "extendedData": []]],
+                 prices: [["productId": 106999, "subTypeName": "Holofoil", "marketPrice": 950.0]]),
+                (category: 3, group: 24325,
+                 products: [
+                    ["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross", "extendedData": []],
+                    ["productId": 610002, "categoryId": 3, "groupId": 24325, "name": "Heracross Corrected", "extendedData": []],
+                 ],
+                 prices: [
+                    ["productId": 610001, "subTypeName": "Normal", "marketPrice": 2.0],
+                    ["productId": 610002, "subTypeName": "Normal", "marketPrice": 45.0],
+                 ]),
+            ]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        try await coordinator.installMarketMappingsForTesting([
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "holo", printRun: "firstEdition",
+                tcgplayerGroupID: 604, tcgplayerProductID: 42382, lane: "1st Edition Holofoil"),
+            PokemonCatalogMarketMapping(providerCardID: "base1-4", variantID: "holo", printRun: "shadowless",
+                tcgplayerGroupID: 1663, tcgplayerProductID: 106999, lane: "Holofoil"),
+            PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal",
+                tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"),
+        ], revision: 1)
+
+        let browseCache = CatalogCacheStore(root: root.appendingPathComponent("browse"))
+        let browse = BrowseCatalog(
+            cache: browseCache,
+            pokemonTransport: UnavailablePokemonTransport(),
+            pokemonPriceSource: Step3SortBulkSource(),
+            pokemonProductPriceSource: productSource,
+            catalogCoordinator: coordinator,
+            now: { now }
+        )
+        let firstEd = CatalogCardSummary(
+            game: .pokemon, providerID: "base1-4",
+            setID: CatalogSetID(game: .pokemon, providerID: "base1", pokemonPrintRun: .firstEdition),
+            setName: "Base Set", setCode: "BS", name: "Charizard",
+            collectorNumber: "4", thumbnailURL: nil, imageURL: nil,
+            masterSetVariant: .holo
+        )
+        let shadowless = CatalogCardSummary(
+            game: .pokemon, providerID: "base1-4",
+            setID: CatalogSetID(game: .pokemon, providerID: "base1", pokemonPrintRun: .shadowless),
+            setName: "Base Set", setCode: "BS", name: "Charizard",
+            collectorNumber: "4", thumbnailURL: nil, imageURL: nil,
+            masterSetVariant: .holo
+        )
+        await browseCache.storeSortPrices([firstEd.id: .init(price: 1, checkedAt: now, source: .tcgCSV)],
+            for: firstEd.setID.id)
+        let aggregate = CatalogCardSummary(
+            game: .pokemon, providerID: "me06-001",
+            setID: CatalogSetID(game: .pokemon, providerID: "me06"),
+            setName: "Delta Reign", setCode: "DLR", name: "Heracross",
+            collectorNumber: "001", thumbnailURL: nil, imageURL: nil
+        )
+        var prices: [String: Double] = [:]
+        for await batch in browse.sortPrices(for: [firstEd, shadowless, aggregate]) {
+            prices = batch
+        }
+        XCTAssertEqual(prices[firstEd.id], 4200.0)
+        XCTAssertEqual(prices[shadowless.id], 950.0)
+        XCTAssertEqual(prices[aggregate.id], 30.0, "The unsigned Reverse slot can outrank the signed Normal")
+
+        try await coordinator.installMarketMappingsForTesting([
+            PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal",
+                tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"),
+        ], revision: 2)
+        for await batch in browse.sortPrices(for: [aggregate]) {
+            XCTAssertNotEqual(batch[aggregate.id], 30.0, "An earlier mapping's sort result must not be shown")
+            prices = batch
+        }
+        XCTAssertEqual(prices[aggregate.id], 45.0)
+    }
+
+    @MainActor
+    func testStep3ReviewFinding8V1RefetchesWhenProductOrLaneWasAddedUnderSameMarker() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev8-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let build = ISO8601DateFormatter().string(from: now)
+        let initial = try Self.buildStep3V2ManifestAndBodies(
+            build: build, capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Card 1", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 10.0]])]
+        )
+        let server = TCGCSVTestServer(routes: initial.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let source = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        let first = try await source.quoteReviewedProduct(category: 3, group: 24325, productID: 610001, lane: "Normal", minimumFetchedAt: nil)
+        XCTAssertEqual(first.usablePrice?.unitMarketPriceUSD, 10.0)
+
+        // Publisher expands group 24325 to include Reverse Holofoil under the SAME last-updated.txt marker.
+        let expanded = try Self.buildStep3V2ManifestAndBodies(
+            build: build, capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Card 1", "extendedData": []]],
+                prices: [
+                    ["productId": 610001, "subTypeName": "Normal", "marketPrice": 10.0],
+                    ["productId": 610001, "subTypeName": "Reverse Holofoil", "marketPrice": 14.25],
+                ])]
+        )
+        for (path, body) in expanded.v1Routes {
+            server.setRawRoute(path, body)
+        }
+        let newlyPublishedLane = try await source.quoteReviewedProduct(
+            category: 3, group: 24325, productID: 610001, lane: "Reverse Holofoil", minimumFetchedAt: nil
+        )
+        XCTAssertEqual(newlyPublishedLane.usablePrice?.unitMarketPriceUSD, 14.25)
+
+        let requestsBeforeMisses = server.requests.count
+        for lane in ["Holofoil", "Unlimited", "Holofoil"] {
+            do {
+                _ = try await source.quoteReviewedProduct(
+                    category: 3, group: 24325, productID: 610001, lane: lane, minimumFetchedAt: nil
+                )
+                XCTFail("Expected a missing lane")
+            } catch PriceQuoteError.providerUnavailable {}
+        }
+        XCTAssertEqual(server.requests.count, requestsBeforeMisses, "The same group was already refetched")
+    }
+
+    @MainActor
+    func testStep3ReviewFinding9LegacyRevalidationFailureMarksRetainedQuoteOnOutage() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Step3Rev9-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let routes = try server().routes
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 7 * 3600)
+        let server = TCGCSVTestServer(routes: routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let service = makeService(server: server, root: root.appendingPathComponent("prices"))
+        _ = try await service.snapshot(setID: "30th-c")
+
+        // Advance past 6h refresh threshold (still < 24h) and fail revalidation while awaitsRevalidation == true.
+        server.advance(7 * 3600)
+        server.fail = true
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        let adapter = PokemonPriceAdapter(tcgCSVSource: service, catalogCoordinator: coordinator)
+        let liveTCGdex = NormalizedPrice(unitMarketPriceUSD: 8.5, currencyCode: "USD", source: .tcgplayer,
+                                         sourceVariantID: "holofoil", sourceUpdatedAt: server.now, fetchedAt: server.now)
+        let identity = GamePriceIdentity(game: .pokemon, printingID: "30th-c-014", setID: "30th-c",
+                                         displaySetCode: "30C", cardNumber: "014", language: "en")
+        let result = try await adapter.refresh(.init(
+            identity: identity, variant: .holo, pokemonPrintRun: nil,
+            catalogRefreshOverride: { .price(liveTCGdex) }
+        ))
+        XCTAssertEqual(result.usablePrice?.source, .tcgplayer)
+        XCTAssertEqual(result.usablePrice?.unitMarketPriceUSD, 8.5)
+    }
+
+    @MainActor
+    func testReview2Fix1LegacySnapshotQuoteStampsCatalogIdentityAndPassesAuthority() throws {
+        let pricedEntry = try XCTUnwrap(PokemonTCGCSVMapping.byCardID["30th-c-005"])
+        let unpricedEntry = try XCTUnwrap(PokemonTCGCSVMapping.byCardID["30th-c-014"])
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let snapshot = PokemonTCGCSVSnapshot(
+            schemaVersion: 1,
+            setID: "30th-c",
+            feedBuild: "2026-09-29",
+            fetchedAt: now,
+            validatedAt: now,
+            valuesByCardID: [:],
+            valuesByProductLane: [
+                PokemonTCGCSVSnapshot.productLaneKey(productID: pricedEntry.productID, lane: pricedEntry.lane): 42.5,
+            ]
+        )
+        let pricedLookup = try XCTUnwrap(snapshot.quote(for: pricedEntry, variant: .holo, printRun: nil, now: now))
+        let unpricedLookup = try XCTUnwrap(snapshot.quote(for: unpricedEntry, variant: .holo, printRun: nil, now: now))
+
+        let expectedPricedID = PokemonResolvedMarketMapping.legacySet(pricedEntry).catalogIdentity
+        let expectedUnpricedID = PokemonResolvedMarketMapping.legacySet(unpricedEntry).catalogIdentity
+        XCTAssertEqual(pricedLookup.catalogIdentity, expectedPricedID)
+        XCTAssertEqual(unpricedLookup, .unavailable(.tcgCSV))
+        XCTAssertEqual(unpricedLookup.catalogIdentity, expectedUnpricedID)
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let authority = PokemonPriceAdapter.priceAuthority(signedMappings: .empty)
+        CollectionStore.installPriceAuthority(authority, for: .pokemon, in: container)
+
+        let pricedKey = PriceRecord.key(game: .pokemon, printingID: pricedEntry.cardID, variantID: PhysicalVariant.holo.id)
+        let unpricedKey = PriceRecord.key(game: .pokemon, printingID: unpricedEntry.cardID, variantID: PhysicalVariant.holo.id)
+        XCTAssertTrue(CollectionStore.acceptsCatalogLookup(pricedLookup, game: .pokemon, key: pricedKey, in: container))
+        XCTAssertTrue(CollectionStore.acceptsCatalogLookup(unpricedLookup, game: .pokemon, key: unpricedKey, in: container))
+        XCTAssertTrue(PriceStore(context: container.mainContext).store(
+            unpricedLookup, game: .pokemon, printingID: unpricedEntry.cardID,
+            variantID: PhysicalVariant.holo.id, at: now, refreshCheckedAt: now
+        ))
+    }
+
+    @MainActor
+    func testReview2Fix2CoordinatorBindPriceAuthorityDoesNotBlockDuringSnapshotDownload() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Rev2Bind-\(UUID().uuidString)")
+        defer { if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) } }
+
+        let keyID = "rev2-bind-key"
+        let privateKey = Curve25519.Signing.PrivateKey()
+        let pinnedKey = TradingCardScanner.PokemonCatalogSignatureVerifier.PinnedKey(id: keyID, publicKey: privateKey.publicKey)
+
+        let cards: [PokemonCatalogProviderCard] = [
+            .init(id: "me06-001", localID: "001", name: "Heracross", setID: "me06",
+                  variants: .init(firstEdition: false, holo: false, normal: true, reverse: true))
+        ]
+        let providerSet = PokemonCatalogProviderSet(
+            id: "me06",
+            name: "Delta Reign",
+            cards: [.init(id: "me06-001", localID: "001", name: "Heracross")],
+            cardCount: .init(total: 1, official: 103)
+        )
+        let fingerprint = try XCTUnwrap(PokemonCatalogProviderFingerprint.v1(
+            providerSet: providerSet,
+            cardDetails: Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+        ))
+        let inputs = ["me06": PokemonCatalogChecklistInput(providerSet: providerSet, cards: cards)]
+        let mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001",
+            variantID: "normal",
+            printRun: nil,
+            tcgplayerGroupID: 24325,
+            tcgplayerProductID: 610001,
+            lane: "Normal"
+        )
+        let generatedAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let rev10Release = PokemonCatalogCore.PokemonCatalogRelease(
+            schemaVersion: PokemonCatalogCore.PokemonCatalogRelease.currentSchemaVersion,
+            revision: 10,
+            generatedAt: generatedAt,
+            sets: [
+                PokemonCatalogCore.PokemonCatalogSetDescriptor(
+                    providerSetID: "me06", displayName: "Delta Reign", releaseDate: "2026-01-01",
+                    releaseOrder: 99, recognitionKind: .expansion, printedCode: "DLR",
+                    officialCount: 103, printedPrefix: nil, catalogLocalIDPrefix: nil,
+                    localIDPadWidth: nil, scanEnabled: true, logoURL: nil, symbolURL: nil,
+                    providerFingerprint: fingerprint, rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules
+                ),
+            ],
+            checklistInputSHA256: try PokemonCatalogChecklistInput.digest(inputs),
+            marketMappingsSHA256: try PokemonCatalogCore.PokemonCatalogMarketMappings.digest([mapping])
+        )
+        let entry = PokemonCatalogSnapshotEntry(
+            providerSetID: "me06", displayName: "Delta Reign", printedCode: "DLR",
+            officialCount: 103, releaseOrder: 99, providerFingerprint: fingerprint, cardCount: 1,
+            resource: "sets/me06-\(fingerprint).json"
+        )
+        let snapshotData = try PokemonCatalogJSON.encode(PokemonCatalogCore.PokemonCatalogSnapshot(
+            generatedAt: generatedAt,
+            directoryFingerprint: "rev2-bind-fixture",
+            entries: [entry],
+            checklists: ["me06": [PokemonCatalogCardSummary(providerCardID: "me06-001", localID: "001", name: "Heracross", imageURL: nil)]],
+            checklistInputs: inputs,
+            marketMappings: [mapping]
+        ))
+
+        let requestStarted = Review2AsyncSignal()
+        let allowResponse = Review2AsyncSignal()
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [Step3CatalogMockURLProtocol.self]
+        let session = URLSession(configuration: config)
+        defer {
+            session.invalidateAndCancel()
+            Step3CatalogMockURLProtocol.asyncHandler = nil
+        }
+        Step3CatalogMockURLProtocol.asyncHandler = { request in
+            let url = try XCTUnwrap(request.url)
+            await requestStarted.signal()
+            await allowResponse.wait()
+            let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+            return (response, snapshotData)
+        }
+
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            client: PokemonCatalogUpdateClient(session: session),
+            keys: [pinnedKey],
+            rolloutMode: .remoteAuthority
+        )
+        let envelope = try PokemonCatalogCore.PokemonCatalogSignatureVerifier.sign(
+            release: rev10Release, privateKey: privateKey, keyID: keyID
+        )
+        let activationTask = Task { await coordinator.activateEnvelope(envelope) }
+        await requestStarted.wait()
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        // Must complete without waiting for the snapshot download to unblock.
+        _ = await coordinator.bindPriceAuthority(to: container)
+        await allowResponse.signal()
+
+        guard case .activated = await activationTask.value else {
+            return XCTFail("Expected deferred activation to succeed after bind")
+        }
+        let instrumentKey = PriceRecord.key(game: .pokemon, printingID: "me06-001", variantID: "normal")
+        let liveAuthority = try XCTUnwrap(CollectionStore.currentPriceAuthority(for: .pokemon, in: container))
+        XCTAssertEqual(liveAuthority.identityByPriceKey[instrumentKey],
+                       PokemonResolvedMarketMapping.signed(mapping).catalogIdentity)
+    }
+
+    @MainActor
+    func testReview2Fix3ActivatedGamePriceAdapterRejectsSupersededManagedUnavailable() async throws {
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let key = PriceRecord.key(game: .onePiece, printingID: "op01-001", variantID: PhysicalVariant.normal.id)
+        let authority = GameCatalogPriceAuthority(
+            game: .onePiece,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: [key: "current"]
+        )
+        let snapshot = GameCatalogSnapshot(
+            revision: 1,
+            catalog: PokemonCatalogAdapter(),
+            recognizer: PokemonRecognitionAdapter(profile: .bundledSeed),
+            variantPolicy: PokemonVariantPolicy(),
+            priceAuthority: authority
+        )
+        let source = Review2ActivationSourceStub(game: .onePiece, snapshot: snapshot)
+        let identity = GamePriceIdentity(
+            game: .onePiece, printingID: "op01-001", setID: "op01",
+            displaySetCode: "OP01", cardNumber: "001", language: "en"
+        )
+
+        let superseded = ActivatedGamePriceAdapter(
+            adapter: Review2FixedAdapterStub(
+                game: .onePiece,
+                lookup: .unavailable(.tcgCSV, catalogIdentity: "old")
+            ),
+            source: source,
+            container: container
+        )
+        do {
+            _ = try await superseded.refresh(.init(
+                identity: identity, variant: .normal, pokemonPrintRun: nil, catalogRefreshOverride: nil
+            ))
+            XCTFail("Expected superseded .unavailable(.tcgCSV) to fail identity validation")
+        } catch PriceQuoteError.identityMismatch {}
+
+        let matching = ActivatedGamePriceAdapter(
+            adapter: Review2FixedAdapterStub(
+                game: .onePiece,
+                lookup: .unavailable(.tcgCSV, catalogIdentity: "current")
+            ),
+            source: source,
+            container: container
+        )
+        let validMiss = try await matching.refresh(.init(
+            identity: identity, variant: .normal, pokemonPrintRun: nil, catalogRefreshOverride: nil
+        ))
+        XCTAssertEqual(validMiss, .unavailable(.tcgCSV))
+        XCTAssertEqual(validMiss.catalogIdentity, "current")
+    }
+
+    @MainActor
+    func testReview2Fix4V1CooldownDoesNotStickOnTransientDownloadFailure() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Rev2Cooldown-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let build = ISO8601DateFormatter().string(from: now)
+        let initial = try Self.buildStep3V2ManifestAndBodies(
+            build: build, capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Card 1", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 10.0]])]
+        )
+        let server = TCGCSVTestServer(routes: initial.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let source = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        _ = try await source.quoteReviewedProduct(category: 3, group: 24325, productID: 610001, lane: "Normal", minimumFetchedAt: nil)
+
+        // Expand the group under the same v1 build marker, but inject a transient URLError on the forced download.
+        let expanded = try Self.buildStep3V2ManifestAndBodies(
+            build: build, capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Card 1", "extendedData": []]],
+                prices: [
+                    ["productId": 610001, "subTypeName": "Normal", "marketPrice": 10.0],
+                    ["productId": 610001, "subTypeName": "Reverse Holofoil", "marketPrice": 14.25],
+                ])]
+        )
+        for (path, body) in expanded.v1Routes { server.setRawRoute(path, body) }
+        server.queueTransportError(URLError(.timedOut))
+
+        do {
+            _ = try await source.quoteReviewedProduct(
+                category: 3, group: 24325, productID: 610001, lane: "Reverse Holofoil", minimumFetchedAt: nil
+            )
+            XCTFail("Expected injected transient URLError")
+        } catch is URLError {}
+
+        // Immediate retry (within 15m) must refetch instead of being suppressed by cooldown.
+        let recovered = try await source.quoteReviewedProduct(
+            category: 3, group: 24325, productID: 610001, lane: "Reverse Holofoil", minimumFetchedAt: nil
+        )
+        XCTAssertEqual(recovered.usablePrice?.unitMarketPriceUSD, 14.25)
+    }
+
+    @MainActor
+    func testReview2Fix6BrowseSortMappedPrintingOfflineDiscoveryRemainsUnresolved() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Rev2Browse-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": NSNull()]])]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        try await coordinator.installMarketMappingsForTesting([
+            PokemonCatalogMarketMapping(providerCardID: "me06-001", variantID: "normal",
+                tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"),
+        ], revision: 1)
+
+        let browse = BrowseCatalog(
+            cache: CatalogCacheStore(root: root.appendingPathComponent("browse")),
+            pokemonTransport: UnavailablePokemonTransport(),
+            pokemonProductPriceSource: productSource,
+            catalogCoordinator: coordinator,
+            now: { now }
+        )
+        let summary = CatalogCardSummary(
+            game: .pokemon, providerID: "me06-001",
+            setID: CatalogSetID(game: .pokemon, providerID: "me06"),
+            setName: "Delta Reign", setCode: "DLR", name: "Heracross",
+            collectorNumber: "001", thumbnailURL: nil, imageURL: nil
+        )
+        var lastUpdate: CatalogPriceUpdate?
+        for await update in browse.sortPriceUpdates(for: [summary]) {
+            lastUpdate = update
+        }
+        let update = try XCTUnwrap(lastUpdate)
+        XCTAssertTrue(update.unresolvedIDs.contains(summary.id),
+                      "Signed miss with offline ordinary-finish discovery must stay unresolved")
+    }
+
+    @MainActor
+    func testReview3Fix1AuthorityRejectedQuoteDoesNotFlagPersistenceFailedInRefresh() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("Rev3AuthReject-\(UUID().uuidString)")
+        defer {
+            if FileManager.default.fileExists(atPath: root.path) { try? FileManager.default.removeItem(at: root) }
+            TCGCSVTestURLProtocol.server = nil
+        }
+
+        let now = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 60)
+        let v1 = try Self.buildStep3V2ManifestAndBodies(
+            build: ISO8601DateFormatter().string(from: now),
+            capture: now,
+            groupPayloads: [(category: 3, group: 24325,
+                products: [["productId": 610001, "categoryId": 3, "groupId": 24325, "name": "Heracross", "extendedData": []]],
+                prices: [["productId": 610001, "subTypeName": "Normal", "marketPrice": 12.0]])]
+        )
+        let server = TCGCSVTestServer(routes: v1.v1Routes, now: now)
+        server.captureDate = now
+        TCGCSVTestURLProtocol.server = server
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: cfg)
+        defer { session.invalidateAndCancel() }
+        let productSource = TCGCSVProductPriceSource(
+            baseURL: URL(string: "https://catalog.scan-stash.com/market-prices/v1")!,
+            session: session, cacheDirectory: root.appendingPathComponent("prices"),
+            now: { server.now }, spacing: 0
+        )
+
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let context = container.mainContext
+        let row = CollectedCard(
+            collectionKey: "me06-001#normal", game: .pokemon, providerID: "me06-001",
+            name: "Heracross", setName: "Delta Reign", setCode: "DLR", cardNumber: "001",
+            rarity: nil, imageURL: "https://img.example/1.jpg", thumbnailURL: "https://img.example/1t.jpg",
+            variant: .normal, variantResolution: .userConfirmed
+        )
+        row.tcgplayerURL = "https://www.tcgplayer.com/product/610002"
+        row.tcgplayerProductID = "610002"
+        context.insert(row)
+        try context.save()
+
+        let rev1Mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal",
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610001, lane: "Normal"
+        )
+        let rev2Mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal",
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"
+        )
+        let coordinator = PokemonCatalogCoordinator(
+            store: .init(root: root.appendingPathComponent("releases")),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil),
+            rolloutMode: .bundledValidationOnly
+        )
+        // Simulate mid-refresh race: container authority already moved to rev2 while coordinator snapshot still holds rev1.
+        try await coordinator.installMarketMappingsForTesting([rev1Mapping], revision: 1)
+        CollectionStore.installPriceAuthority(
+            PokemonPriceAdapter.priceAuthority(signedMappings: .init(revision: 2, digest: nil, entries: [rev2Mapping])),
+            for: .pokemon,
+            in: container
+        )
+
+        let worker = PriceRefreshModelActor(modelContainer: container)
+        await worker.setProductPriceSourceForTesting(productSource, catalogCoordinator: coordinator)
+
+        let result = await worker.run(PriceRefreshRequest(
+            usesPriceFallback: false, includeImported: true, forceUnsupportedRetry: true,
+            sortOldestFirst: false, maximumTargetCount: nil, markRecentlyCheckedIfEmpty: false, intent: .manual
+        ), progress: { _ in }, shouldContinue: nil)
+        guard case let .completed(report) = result else { return XCTFail("Expected completed") }
+        XCTAssertFalse(report.persistenceFailed, "Authority-rejected quote must not show save failure banner")
+        XCTAssertEqual(report.priced, 0)
+        XCTAssertNil(PriceStore(context: ModelContext(container)).record(forKey: row.priceKey))
+    }
+
+    func testReview3Fix2PokemonTCGCSVMappingEntryMatchesVariantAndPrintRunSafely() {
+        let first = PokemonTCGCSVMapping.entries.first!
+        XCTAssertNotNil(PokemonTCGCSVMapping.byCardID[first.cardID])
+        XCTAssertEqual(
+            PokemonTCGCSVMapping.entry(cardID: first.cardID, variant: PhysicalVariant.resolving(first.variantID!),
+                                       printRun: first.acceptedPrintRuns.first ?? nil),
+            first
+        )
+        XCTAssertNil(PokemonTCGCSVMapping.entry(cardID: first.cardID, variant: .reverse, printRun: .firstEdition))
+    }
+
+    @MainActor
+    func testReview3Fix5PreMigrationWithdrawnRecordAcceptsSameDayReplacement() throws {
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let context = container.mainContext
+        let morning = Date(timeIntervalSince1970: floor(Date().timeIntervalSince1970) - 3600)
+        let invalidatedAt = morning.addingTimeInterval(1800)
+        let checkedAt = invalidatedAt.addingTimeInterval(60)
+        let mapping = PokemonCatalogMarketMapping(
+            providerCardID: "me06-001", variantID: "normal",
+            tcgplayerGroupID: 24325, tcgplayerProductID: 610002, lane: "Normal"
+        )
+        CollectionStore.installPriceAuthority(
+            PokemonPriceAdapter.priceAuthority(signedMappings: .init(revision: 2, digest: nil, entries: [mapping])),
+            for: .pokemon,
+            in: container
+        )
+
+        // Legacy PriceRecord & ReferenceQuote with nil catalogPriceIdentity and invalidatedAt after morning mirror capture.
+        let record = PriceRecord(key: "pokemon:me06-001:normal", game: .pokemon, printingID: "me06-001", variantID: "normal")
+        record.unitMarketPriceUSD = 10.0
+        record.currencyCode = "USD"
+        record.sourceRaw = PriceSource.tcgCSV.rawValue
+        record.fetchedAt = morning
+        record.invalidatedAt = invalidatedAt
+        context.insert(record)
+
+        let quote = ReferenceQuote(key: "pokemon:me06-001:normal", game: .pokemon, printingID: "me06-001", variantID: "normal")
+        quote.amount = 10.0
+        quote.currencyCode = "USD"
+        quote.sourceRaw = PriceSource.tcgCSV.rawValue
+        quote.retrievedAt = morning
+        quote.invalidatedAt = invalidatedAt
+        context.insert(quote)
+        try context.save()
+
+        let replacement = NormalizedPrice(
+            unitMarketPriceUSD: 28.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:610002:Normal", sourceUpdatedAt: nil,
+            fetchedAt: morning, catalogIdentity: PokemonResolvedMarketMapping.signed(mapping).catalogIdentity
+        )
+        XCTAssertTrue(PriceStore(context: context).store(
+            .price(replacement), game: .pokemon, printingID: "me06-001",
+            variantID: "normal", at: checkedAt, refreshCheckedAt: checkedAt
+        ))
+        XCTAssertEqual(record.effectiveUnitMarketPriceUSD, 28.0)
+
+        quote.apply(.price(replacement), at: checkedAt)
+        XCTAssertEqual(quote.effectiveAmount, 28.0)
+    }
+
+    func testReview3Fix6StaleTCGdexDoesNotOverrideVerifiedUnavailableOrNewerRetainedMirror() {
+        let now = Date()
+        let oldTCGdex = NormalizedPrice(
+            unitMarketPriceUSD: 15.0, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: now.addingTimeInterval(-36 * 3600),
+            fetchedAt: now.addingTimeInterval(-36 * 3600)
+        )
+        let freshTCGdex = NormalizedPrice(
+            unitMarketPriceUSD: 16.0, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: now.addingTimeInterval(-1 * 3600),
+            fetchedAt: now.addingTimeInterval(-1 * 3600)
+        )
+        let miss = PriceLookup.unavailable(.tcgCSV, catalogIdentity: "id")
+        if case let .resolved(lookup) = PokemonLivePriceSelection.select(
+            mirror: .verifiedUnavailable(miss), tcgdex: .success(.price(oldTCGdex)), now: now
+        ) {
+            XCTAssertEqual(lookup, miss)
+        } else {
+            XCTFail("Stale TCGdex must not override verified mirror miss")
+        }
+        if case let .resolved(.price(price)) = PokemonLivePriceSelection.select(
+            mirror: .verifiedUnavailable(miss), tcgdex: .success(.price(freshTCGdex)), now: now
+        ) {
+            XCTAssertEqual(price.unitMarketPriceUSD, 16.0)
+        } else {
+            XCTFail("Fresh TCGdex should override verified mirror miss")
+        }
+
+        let newerRetained = NormalizedPrice(
+            unitMarketPriceUSD: 20.0, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "tcgplayer:1:Normal", sourceUpdatedAt: nil,
+            fetchedAt: now.addingTimeInterval(-26 * 3600), retainedAfterRefreshFailure: true
+        )
+        if case .failed = PokemonLivePriceSelection.select(
+            mirror: .retainedAfterFailure(newerRetained), tcgdex: .success(.price(oldTCGdex)), now: now
+        ) {} else {
+            XCTFail("Older stale TCGdex must not override newer retained mirror")
+        }
+        if case let .resolved(.price(selected)) = PokemonLivePriceSelection.select(
+            mirror: .retainedAfterFailure(newerRetained), tcgdex: .success(.price(freshTCGdex)), now: now
+        ) {
+            XCTAssertEqual(selected.unitMarketPriceUSD, 16.0)
+        } else {
+            XCTFail("Fresh TCGdex should resolve over retained mirror")
+        }
+    }
+}
+
+private final class Step3TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: Date
+    init(_ initial: Date) { self.current = initial }
+    var date: Date { lock.withLock { current } }
+    func set(_ next: Date) { lock.withLock { current = next } }
+}
+
+private actor Step3AttemptCounter {
+    private(set) var value = 0
+    func increment() { value += 1 }
+}
+
+private final class Step3BrowseTransport: PokemonBrowseTransport, @unchecked Sendable {
+    let set: TCGdexSetCatalog
+    let card: TCGdexCard
+    init(set: TCGdexSetCatalog, card: TCGdexCard) {
+        self.set = set
+        self.card = card
+    }
+    func fetchSetDirectory() async throws -> [TCGdexBrowseSet] { [] }
+    func fetchSet(id: String) async throws -> TCGdexSetCatalog { set }
+    func fetchCard(id: String) async throws -> TCGdexCard { card }
+    func fetchCard(id: String, ignoringCache: Bool) async throws -> TCGdexCard { card }
+}
+
+private final class Step3CatalogMockURLProtocol: URLProtocol, @unchecked Sendable {
+    nonisolated(unsafe) static var handler: (@Sendable (URLRequest) throws -> (HTTPURLResponse, Data))?
+    nonisolated(unsafe) static var asyncHandler: (@Sendable (URLRequest) async throws -> (HTTPURLResponse, Data))?
+    private var asyncTask: Task<Void, Never>?
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        if let asyncHandler = Self.asyncHandler {
+            let request = self.request
+            asyncTask = Task {
+                do {
+                    let (response, data) = try await asyncHandler(request)
+                    guard !Task.isCancelled else { return }
+                    self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                    self.client?.urlProtocol(self, didLoad: data)
+                    self.client?.urlProtocolDidFinishLoading(self)
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    self.client?.urlProtocol(self, didFailWithError: error)
+                }
+            }
+            return
+        }
+        guard let handler = Self.handler else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
+            return
+        }
+        do {
+            let (response, data) = try handler(request)
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+        } catch {
+            client?.urlProtocol(self, didFailWithError: error)
+        }
+    }
+    override func stopLoading() {
+        asyncTask?.cancel()
+    }
+}
+
+private actor Review2AsyncSignal {
+    private var signaled = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    func signal() {
+        signaled = true
+        let pending = waiters
+        waiters.removeAll()
+        pending.forEach { $0.resume() }
+    }
+    func wait() async {
+        guard !signaled else { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+}
+
+private actor Review2ActivationSourceStub: GameCatalogActivationSource {
+    nonisolated let game: CardGame
+    private let snapshot: GameCatalogSnapshot?
+    init(game: CardGame, snapshot: GameCatalogSnapshot?) {
+        self.game = game
+        self.snapshot = snapshot
+    }
+    func currentSnapshot() async -> GameCatalogSnapshot? { snapshot }
+    func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot> {
+        AsyncStream { $0.finish() }
+    }
+}
+
+private struct Review2FixedAdapterStub: GamePriceAdapter {
+    let game: CardGame
+    let lookup: PriceLookup
+    var allowsProviderFallback: Bool { false }
+    var supportsStoredPrintingRefresh: Bool { true }
+    func refresh(_ request: GamePriceRequest) async throws -> PriceLookup { lookup }
+}
+
+private struct Step3SortBulkSource: PokemonBulkPriceSource {
+    func fetchBulkPrices(tcgdexSetID: String, secondarySetID: String) async throws -> PokemonBulkPriceMap {
+        .init(valuesByCardID: ["me06-001": ["normal": 100, "reverseHolofoil": 30]])
+    }
+}
+
 private final class TCGCSVTestServer: @unchecked Sendable {
     private let lock = NSLock()
     private var routeData: [String: Data]
@@ -3150,6 +5563,7 @@ private final class TCGCSVTestServer: @unchecked Sendable {
     private var capturedAt: Date?
     private var recorded: [URLRequest] = []
     private var shouldFail = false
+    private var queuedTransportError: Error?
     private var requestDelay: TimeInterval = 0
     private var nextResponseAdvance: TimeInterval = 0
     init(routes: [String: Data], now: Date) { routeData = routes; clock = now }
@@ -3167,6 +5581,14 @@ private final class TCGCSVTestServer: @unchecked Sendable {
     var delay: TimeInterval {
         get { lock.withLock { requestDelay } }
         set { lock.withLock { requestDelay = newValue } }
+    }
+    func queueTransportError(_ error: Error) { lock.withLock { queuedTransportError = error } }
+    func consumeTransportError() -> Error? {
+        lock.withLock {
+            let err = queuedTransportError
+            queuedTransportError = nil
+            return err
+        }
     }
     func advance(_ seconds: TimeInterval) { lock.withLock { clock.addTimeInterval(seconds) } }
     func advanceOnNextResponse(_ seconds: TimeInterval) {
@@ -3231,6 +5653,10 @@ private final class TCGCSVTestURLProtocol: URLProtocol, @unchecked Sendable {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         guard let server = Self.server else { return client!.urlProtocol(self, didFailWithError: URLError(.badServerResponse)) }
+        if let err = server.consumeTransportError() {
+            client?.urlProtocol(self, didFailWithError: err)
+            return
+        }
         let (status, data, headers) = server.response(request)
         if server.delay > 0 { Thread.sleep(forTimeInterval: server.delay) }
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status,
@@ -3239,4 +5665,16 @@ private final class TCGCSVTestURLProtocol: URLProtocol, @unchecked Sendable {
         client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
+}
+
+@MainActor
+private struct Step3FixedRefreshProvider: PriceCheckRefreshProvider {
+    let outcome: PriceCheckRefreshOutcome
+    func refresh(
+        card: IdentifiedCard,
+        variant: PhysicalVariant?,
+        pokemonPrintRun: PokemonPrintRun?
+    ) async -> PriceCheckRefreshOutcome {
+        outcome
+    }
 }

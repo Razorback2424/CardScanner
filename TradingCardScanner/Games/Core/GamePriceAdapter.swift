@@ -85,10 +85,19 @@ struct ActivatedGamePriceAdapter: GamePriceAdapter {
     private func validate(_ quote: PriceLookup, printingID: String, variant: PhysicalVariant?) async throws {
         guard let source else { return }
         guard let snapshot = await source.currentSnapshot() else { throw PriceQuoteError.providerUnavailable }
-        if case let .price(price) = quote, let authority = snapshot.priceAuthority,
-           authority.managedSources.contains(price.source) {
+        let managedSource: PriceSource?
+        switch quote {
+        case let .price(price):
+            managedSource = price.source
+        case let .unavailable(provider?, _):
+            managedSource = provider
+        case .unavailable(nil, _):
+            managedSource = nil
+        }
+        if let managedSource, let authority = snapshot.priceAuthority,
+           authority.managedSources.contains(managedSource) {
             let key = PriceRecord.key(game: game, printingID: printingID, variantID: variant?.id)
-            guard let expected = authority.identityByPriceKey[key], price.catalogIdentity == expected else {
+            guard let expected = authority.identityByPriceKey[key], quote.catalogIdentity == expected else {
                 throw PriceQuoteError.identityMismatch
             }
         }

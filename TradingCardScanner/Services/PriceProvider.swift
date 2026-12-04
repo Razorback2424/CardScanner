@@ -36,11 +36,46 @@ enum PriceLookup: Equatable, Sendable {
     case price(NormalizedPrice)
     /// A non-nil source means that provider was consulted and had no quote for
     /// this exact physical variant. `nil` means no pricing source was queried.
-    case unavailable(PriceSource?)
+    case unavailable(PriceSource?, catalogIdentity: String? = nil)
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs, rhs) {
+        case let (.price(left), .price(right)):
+            return left == right
+        case let (.unavailable(leftSource, _), .unavailable(rightSource, _)):
+            return leftSource == rightSource
+        default:
+            return false
+        }
+    }
 
     var usablePrice: NormalizedPrice? {
         guard case let .price(price) = self, price.isUsableUSD else { return nil }
         return price
+    }
+
+    var unavailableSource: PriceSource? {
+        guard case let .unavailable(source, _) = self else { return nil }
+        return source
+    }
+
+    var catalogIdentity: String? {
+        switch self {
+        case let .price(price): return price.catalogIdentity
+        case let .unavailable(_, identity): return identity
+        }
+    }
+
+    func withCatalogIdentity(_ identity: String) -> Self {
+        switch self {
+        case var .price(price):
+            price.catalogIdentity = identity
+            return .price(price)
+        case let .unavailable(source?, _):
+            return .unavailable(source, catalogIdentity: identity)
+        case .unavailable(nil, _):
+            return self
+        }
     }
 
     /// Whether this lookup contains an observation worth persisting.
@@ -48,7 +83,7 @@ enum PriceLookup: Equatable, Sendable {
         switch self {
         case .price:
             return true
-        case let .unavailable(source):
+        case let .unavailable(source, _):
             return source != nil
         }
     }
@@ -64,6 +99,154 @@ enum PokemonPriceSelection {
         guard embed.isStale(now: now) else { return embed }
         guard tcgCSV.isStale(now: now) else { return tcgCSV }
         return tcgCSV.effectiveAsOf > embed.effectiveAsOf ? tcgCSV : embed
+    }
+}
+
+/// Live-refresh precedence for mirror-primary Pokémon routing, kept separate from
+/// pure `CardPricing.price` and historical `PokemonPriceSelection.preferred`.
+enum PokemonLivePriceSelection {
+    enum MirrorOutcome: Sendable, Equatable {
+        case liveCurrent(NormalizedPrice)
+        case revalidatedStale(NormalizedPrice)
+        case verifiedUnavailable(PriceLookup)
+        case retainedAfterFailure(NormalizedPrice)
+        case failed
+    }
+
+    enum SelectionResult {
+        case resolved(PriceLookup)
+        case failed(Error?)
+    }
+
+    static func isLiveCurrentMirror(_ price: NormalizedPrice, now: Date = .now) -> Bool {
+        price.source == .tcgCSV
+            && price.isUsableUSD
+            && price.retainedAfterRefreshFailure != true
+            && PriceDisplay.freshness(asOf: price.fetchedAt, now: now) == .current
+    }
+
+    static func allowsTCGdexFallback(
+        cardID: String,
+        variant: PhysicalVariant?,
+        printRun: PokemonPrintRun?
+    ) -> Bool {
+        if printRun == .shadowless {
+            // TCGdex exposes only flat Unlimited listings, never Shadowless.
+            return false
+        }
+        if let variant, PokemonVariantRules.requiresPhysicalReview(cardID: cardID, variant: variant) {
+            return false
+        }
+        return true
+    }
+
+    static func classifyMirror(_ lookup: PriceLookup?, now: Date = .now) -> MirrorOutcome {
+        guard let lookup else { return .failed }
+        switch lookup {
+        case let .price(price):
+            guard price.isUsableUSD else { return .failed }
+            if price.retainedAfterRefreshFailure == true {
+                return .retainedAfterFailure(price)
+            }
+            if PriceDisplay.freshness(asOf: price.fetchedAt, now: now) == .current {
+                return .liveCurrent(price)
+            }
+            return .revalidatedStale(price)
+        case .unavailable(.tcgCSV, _):
+            return .verifiedUnavailable(lookup)
+        case .unavailable:
+            return .failed
+        }
+    }
+
+    static func select(
+        mirror: MirrorOutcome,
+        tcgdex: Result<PriceLookup, Error>?,
+        now: Date = .now
+    ) -> SelectionResult {
+        switch mirror {
+        case let .liveCurrent(price):
+            return .resolved(.price(price))
+
+        case let .revalidatedStale(stalePrice):
+            if let tcgdex, case let .success(.price(live)) = tcgdex, live.isUsableUSD {
+                if !live.isStale(now: now) || live.effectiveAsOf > stalePrice.effectiveAsOf {
+                    return .resolved(.price(live))
+                }
+            }
+            return .resolved(.price(stalePrice))
+
+        case let .verifiedUnavailable(miss):
+            if let tcgdex, case let .success(.price(live)) = tcgdex,
+               live.isUsableUSD, !live.isStale(now: now) {
+                return .resolved(.price(live))
+            }
+            return .resolved(miss)
+
+        case let .retainedAfterFailure(retained):
+            if let tcgdex, case let .success(.price(live)) = tcgdex, live.isUsableUSD {
+                if !live.isStale(now: now) || live.effectiveAsOf > retained.effectiveAsOf {
+                    return .resolved(.price(live))
+                }
+            }
+            if let tcgdex, case let .failure(error) = tcgdex {
+                return .failed(error)
+            }
+            return .failed(nil)
+
+        case .failed:
+            if let tcgdex, case let .success(.price(live)) = tcgdex, live.isUsableUSD {
+                return .resolved(.price(live))
+            }
+            if let tcgdex, case let .failure(error) = tcgdex {
+                return .failed(error)
+            }
+            return .failed(nil)
+        }
+    }
+
+    static func resolve(
+        cardID: String,
+        variant: PhysicalVariant?,
+        printRun: PokemonPrintRun?,
+        now: Date = .now,
+        stillCurrent: () async -> Bool = { true },
+        fetchMirror: () async throws -> PriceLookup?,
+        fetchTCGdex: () async throws -> PriceLookup
+    ) async throws -> PriceLookup {
+        let mirrorOutcome: MirrorOutcome
+        do {
+            mirrorOutcome = classifyMirror(try await fetchMirror(), now: now)
+        } catch {
+            if error is CancellationError || Task.isCancelled { throw CancellationError() }
+            if case PriceQuoteError.identityMismatch = error { throw error }
+            mirrorOutcome = .failed
+        }
+        try Task.checkCancellation()
+        guard await stillCurrent() else { throw CatalogLookupError.staleCatalog }
+        if case let .liveCurrent(price) = mirrorOutcome {
+            return .price(price)
+        }
+        let tcgdexResult: Result<PriceLookup, Error>?
+        if allowsTCGdexFallback(cardID: cardID, variant: variant, printRun: printRun) {
+            do {
+                tcgdexResult = .success(try await fetchTCGdex())
+            } catch {
+                if error is CancellationError || Task.isCancelled { throw CancellationError() }
+                if case PriceQuoteError.identityMismatch = error { throw error }
+                tcgdexResult = .failure(error)
+            }
+        } else {
+            tcgdexResult = nil
+        }
+        try Task.checkCancellation()
+        guard await stillCurrent() else { throw CatalogLookupError.staleCatalog }
+        switch select(mirror: mirrorOutcome, tcgdex: tcgdexResult, now: now) {
+        case let .resolved(lookup):
+            return lookup
+        case let .failed(error):
+            throw error ?? PriceQuoteError.providerUnavailable
+        }
     }
 }
 
@@ -89,7 +272,7 @@ enum CatalogSortPriceResolution: Equatable, Sendable {
                 return .noUSDQuote
             }
             return .priced(price.unitMarketPriceUSD, asOf: price.fetchedAt, source: price.source)
-        case let .unavailable(source):
+        case let .unavailable(source, _):
             return source == nil ? .unresolved : .noUSDQuote
         }
     }
@@ -368,7 +551,7 @@ enum CardPricing {
             if let preferred = PokemonPriceSelection.preferred(
                 embed: catalog.usablePrice, tcgCSV: supplemental?.usablePrice, now: now
             ) { return .price(preferred) }
-            if case .unavailable(.tcgCSV)? = supplemental { return .unavailable(.tcgCSV) }
+            if case .unavailable(.tcgCSV, _)? = supplemental { return supplemental ?? .unavailable(.tcgCSV) }
         }
         if case let .price(price) = catalog, !price.isUsableUSD { return .unavailable(price.source) }
         return catalog
@@ -525,7 +708,7 @@ enum CardPricing {
             ) {
             case let .price(price):
                 availability = .published(price.unitMarketPriceUSD)
-            case let .unavailable(source):
+            case let .unavailable(source, _):
                 availability = .noUSDQuote(source)
                 PriceCoverageGapLog.shared.record(
                     game: card.game,

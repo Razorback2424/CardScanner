@@ -3,13 +3,91 @@ import Foundation
 /// Reviewed 2026-09-30 against TCGdex identities and TCGplayer product records.
 /// Pricing/finish evidence only: this table grants no scanner authority.
 enum PokemonTCGCSVMapping {
-    struct Entry: Sendable {
+    struct Entry: Sendable, Equatable {
         let cardID: String
         let groupID: Int
         let productID: Int
         let printedNumber: String
         let productName: String
+        let lane: String
+
+        init(
+            cardID: String,
+            groupID: Int,
+            productID: Int,
+            printedNumber: String,
+            productName: String,
+            lane: String = "Holofoil"
+        ) {
+            self.cardID = cardID
+            self.groupID = groupID
+            self.productID = productID
+            self.printedNumber = printedNumber
+            self.productName = productName
+            self.lane = lane
+        }
+
         var setID: String { groupID == 24461 ? "mee" : (groupID == 24722 ? "30th" : "30th-c") }
+
+        var variantID: String? {
+            switch lane {
+            case "Normal", "1st Edition", "Unlimited":
+                return PhysicalVariant.normal.id
+            case "Holofoil", "1st Edition Holofoil", "Unlimited Holofoil":
+                return PhysicalVariant.holo.id
+            case "Reverse Holofoil":
+                return PhysicalVariant.reverse.id
+            default:
+                return nil
+            }
+        }
+
+        var acceptedPrintRuns: [PokemonPrintRun?] {
+            switch lane {
+            case "Normal", "Holofoil", "Reverse Holofoil":
+                return [nil, .unlimited]
+            case "1st Edition", "1st Edition Holofoil":
+                return [.firstEdition]
+            case "Unlimited", "Unlimited Holofoil":
+                return [.unlimited]
+            default:
+                return []
+            }
+        }
+
+        var sourceVariantID: String {
+            switch lane {
+            case "Normal": return "normal"
+            case "Holofoil": return "holofoil"
+            case "Reverse Holofoil": return "reverse-holofoil"
+            case "1st Edition": return "1st-edition"
+            case "Unlimited": return "unlimited"
+            case "1st Edition Holofoil": return "1st-edition-holofoil"
+            case "Unlimited Holofoil": return "unlimited-holofoil"
+            default: return lane.lowercased().replacingOccurrences(of: " ", with: "-")
+            }
+        }
+
+        func matches(variant: PhysicalVariant?, printRun: PokemonPrintRun?) -> Bool {
+            switch lane {
+            case "Normal":
+                return variant == .normal && (printRun == nil || printRun == .unlimited)
+            case "Holofoil":
+                return variant == .holo && (printRun == nil || printRun == .unlimited)
+            case "Reverse Holofoil":
+                return variant == .reverse && (printRun == nil || printRun == .unlimited)
+            case "1st Edition":
+                return variant == .normal && printRun == .firstEdition
+            case "Unlimited":
+                return variant == .normal && printRun == .unlimited
+            case "1st Edition Holofoil":
+                return variant == .holo && printRun == .firstEdition
+            case "Unlimited Holofoil":
+                return variant == .holo && printRun == .unlimited
+            default:
+                return false
+            }
+        }
 
         /// Provider-local numbering can differ from the physical reprint's
         /// original fraction (Genesect is internal 004, printed 11/101).
@@ -223,7 +301,11 @@ enum PokemonTCGCSVMapping {
         Entry(cardID: "30th-c-030", groupID: 24837, productID: 716210, printedNumber: "203/193", productName: "Magikarp"),
     ]
 
-    static let byCardID = Dictionary(uniqueKeysWithValues: entries.map { ($0.cardID, $0) })
+    static let entriesByCardID = Dictionary(grouping: entries, by: \.cardID)
+    static let byCardID = Dictionary(entries.map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
+    static func entry(cardID: String, variant: PhysicalVariant?, printRun: PokemonPrintRun?) -> Entry? {
+        entriesByCardID[cardID]?.first { $0.matches(variant: variant, printRun: printRun) }
+    }
     static func groupID(for setID: String) -> Int? {
         switch setID.lowercased() {
         case "30th": return 24722

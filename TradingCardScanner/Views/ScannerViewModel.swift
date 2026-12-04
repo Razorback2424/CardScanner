@@ -652,7 +652,7 @@ struct PriceCheckResult: Identifiable {
                 lastCheckedAt: checkedAt,
                 refreshFailed: refreshFailed
             )
-        case let .unavailable(source):
+        case let .unavailable(source, _):
             return PriceDisplay(
                 source: source,
                 fetchedAt: checkedAt,

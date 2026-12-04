@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import os
 
 /// The signed release packaged with the app and its published checklist.
@@ -30,6 +31,8 @@ actor PokemonCatalogCoordinator {
         let revision: Int
         let previousRevision: Int?
         let registry: PokemonCatalogRegistry
+        let marketMappings: PokemonMarketMappingTable
+        let marketMappingsChanged: Bool
         let changedOfficialCountSetIDs: Set<String>
         let contentChangedProviderSetIDs: Set<String>
     }
@@ -47,11 +50,33 @@ actor PokemonCatalogCoordinator {
 
     // MARK: - State
 
-    private nonisolated let registrySnapshot = OSAllocatedUnfairLock(initialState: PokemonCatalogRegistry.bundledSeed)
-    private var activeRegistry: PokemonCatalogRegistry {
-        get { registrySnapshot.withLock { $0 } }
-        set { registrySnapshot.withLock { $0 = newValue } }
+    private struct CatalogSnapshotState: Sendable {
+        var registry: PokemonCatalogRegistry
+        var marketMappings: PokemonMarketMappingTable
     }
+
+    private final class AuthorityBinding: @unchecked Sendable {
+        weak var container: ModelContainer?
+        let isCurrent: @Sendable () -> Bool
+
+        init(container: ModelContainer, isCurrent: @escaping @Sendable () -> Bool) {
+            self.container = container
+            self.isCurrent = isCurrent
+        }
+    }
+
+    private nonisolated let registrySnapshot = OSAllocatedUnfairLock(
+        initialState: CatalogSnapshotState(registry: .bundledSeed, marketMappings: .empty)
+    )
+    private var activeRegistry: PokemonCatalogRegistry {
+        registrySnapshot.withLock { $0.registry }
+    }
+    nonisolated var marketMappingsSnapshot: PokemonMarketMappingTable {
+        registrySnapshot.withLock { $0.marketMappings }
+    }
+    private var authorityBinding: AuthorityBinding?
+    private var isPublishing = false
+    private var publicationWaiters: [CheckedContinuation<Void, Never>] = []
     private var activeRevision: Int?
     private var continuations: [UUID: AsyncStream<ActivationEvent>.Continuation] = [:]
     private var didPerformInitialLoad = false
@@ -86,14 +111,68 @@ actor PokemonCatalogCoordinator {
     // MARK: - Public interface
 
     var registry: PokemonCatalogRegistry { activeRegistry }
-    var activeCatalog: (registry: PokemonCatalogRegistry, revision: Int?) { (activeRegistry, activeRevision) }
+    var marketMappings: PokemonMarketMappingTable { marketMappingsSnapshot }
+    var activeCatalog: (registry: PokemonCatalogRegistry, revision: Int?, marketMappings: PokemonMarketMappingTable) {
+        (activeRegistry, activeRevision, marketMappingsSnapshot)
+    }
     /// The active registry's revision, readable inside a serialized collection
     /// write. Unverified reports are stamped and re-checked against it.
-    nonisolated var activeRevisionSnapshot: Int { registrySnapshot.withLock { $0.revision } }
+    nonisolated var activeRevisionSnapshot: Int { registrySnapshot.withLock { $0.registry.revision } }
+
+    private func setActiveSnapshot(registry: PokemonCatalogRegistry, marketMappings: PokemonMarketMappingTable) {
+        registrySnapshot.withLock {
+            $0 = CatalogSnapshotState(registry: registry, marketMappings: marketMappings)
+        }
+    }
+
+    @discardableResult
+    func bindPriceAuthority(
+        to container: ModelContainer,
+        installImmediately: Bool = true,
+        isCurrent: @escaping @Sendable () -> Bool = { true }
+    ) async -> GameCatalogPriceAuthority {
+        await loadPersistedOrBundled()
+        await beginPublication()
+        defer { endPublication() }
+        let authority = Self.buildPriceAuthority(for: marketMappingsSnapshot)
+        if isCurrent() {
+            authorityBinding = AuthorityBinding(container: container, isCurrent: isCurrent)
+            CollectionStore.installPriceAuthority(authority, for: .pokemon, in: container)
+            if installImmediately {
+                do {
+                    try Self.installPriceAuthority(authority, on: container, isCurrent: isCurrent)
+                } catch {
+                    Self.logger.error("Failed to install Pokémon price authority on bind: \(error)")
+                }
+            }
+        }
+        return authority
+    }
+
+    private func beginPublication() async {
+        while isPublishing {
+            await withCheckedContinuation { publicationWaiters.append($0) }
+        }
+        isPublishing = true
+    }
+
+    private func endPublication() {
+        isPublishing = false
+        let waiters = publicationWaiters
+        publicationWaiters.removeAll()
+        for waiter in waiters { waiter.resume() }
+    }
+
+    nonisolated static func buildPriceAuthority(
+        for signedMappings: PokemonMarketMappingTable
+    ) -> GameCatalogPriceAuthority {
+        PokemonPriceAdapter.priceAuthority(signedMappings: signedMappings)
+    }
 
     nonisolated func acceptsAcquisition(_ card: TCGdexCard, automaticIdentifier: ScanIdentifier?) -> Bool {
         guard let captured = card.acquisitionCatalog else { return false }
-        return registrySnapshot.withLock { registry in
+        return registrySnapshot.withLock { snapshot in
+            let registry = snapshot.registry
             let descriptor = registry.descriptor(forProviderSetID: card.set.id)
             guard descriptor == captured.descriptor(forProviderSetID: card.set.id),
                   registry.resolvedCardCacheFingerprint(forProviderSetID: card.set.id)
@@ -165,7 +244,7 @@ actor PokemonCatalogCoordinator {
         // an install that was previously used with staging must still have
         // deterministic production behavior.
         guard rolloutMode == .remoteAuthority else {
-            activeRegistry = store.recoverFromBundledSeed()
+            setActiveSnapshot(registry: store.recoverFromBundledSeed(), marketMappings: .empty)
             activeRevision = nil
             await diagnostics.recordLaunchLoad(
                 mode: rolloutMode,
@@ -181,16 +260,21 @@ actor PokemonCatalogCoordinator {
         let previous = await store.previousRelease
         var usedPersistedRelease = false
         for stored in [current, previous].compactMap({ $0 }) {
-            if stored.release.checklistInputSHA256 != nil,
-               !(await checklistStore.activateSignedSnapshot(for: stored.release)) { continue }
-            activeRegistry = stored.registry
+            guard let staged = checklistStore.prepareSignedActivation(for: stored.release) else { continue }
+            await checklistStore.publishSignedActivation(staged)
+            let loadedMappings = PokemonMarketMappingTable(
+                revision: stored.release.revision,
+                digest: stored.release.marketMappingsSHA256,
+                entries: staged.marketMappings
+            )
+            setActiveSnapshot(registry: stored.registry, marketMappings: loadedMappings)
             activeRevision = stored.release.revision
             usedPersistedRelease = true
             Self.logger.info("Loaded persisted registry revision \(self.activeRevision ?? 0)")
             break
         }
         if !usedPersistedRelease {
-            activeRegistry = store.recoverFromBundledSeed()
+            setActiveSnapshot(registry: store.recoverFromBundledSeed(), marketMappings: .empty)
             activeRevision = nil
             Self.logger.info("Using bundled seed registry")
         }
@@ -214,7 +298,7 @@ actor PokemonCatalogCoordinator {
             let checklistURL = bundledRelease.checklistURL
             let result = await activate(envelope: envelope, verified: verified) { release in
                 guard let checklistURL else { throw PokemonChecklistError.malformedSnapshot }
-                return try PokemonCatalogUpdateClient.checklistInputs(from: Data(contentsOf: checklistURL), for: release)
+                return try PokemonCatalogUpdateClient.snapshotPayload(from: Data(contentsOf: checklistURL), for: release)
             }
             if case .rejected(let error) = result {
                 Self.logger.warning("Bundled catalog release was not installed: \(error)")
@@ -323,94 +407,149 @@ actor PokemonCatalogCoordinator {
         }
         let client = client
         return await activate(envelope: envelope, verified: verified) { release in
-            try await client.fetchChecklistInputs(for: release)
+            try await client.fetchSnapshotPayload(for: release)
         }
     }
 
-    private func activate(
+    private func checkRevisionMonotonicity(
         envelope: PokemonCatalogReleaseEnvelope,
-        verified: (release: PokemonCatalogRelease, registry: PokemonCatalogRegistry),
-        checklistInputs: @Sendable (PokemonCatalogRelease) async throws -> [String: PokemonCatalogChecklistInput]
-    ) async -> RefreshResult {
-        let activationStart = Date()
-        let release = verified.release
-        let newRegistry = verified.registry
-
-        if let currentRevision = activeRevision {
-            if release.revision < currentRevision {
+        release: PokemonCatalogRelease
+    ) async -> RefreshResult? {
+        guard let currentRevision = activeRevision else { return nil }
+        if release.revision < currentRevision {
+            let error = PokemonCatalogSignatureVerifier.VerificationError
+                .revisionNotMonotonic(
+                    received: release.revision,
+                    current: currentRevision
+                )
+            await diagnostics.recordRejection(error)
+            Self.logger.warning("Catalog verification failed: \(error)")
+            return .rejected(error)
+        }
+        if release.revision == currentRevision {
+            guard let stored = await store.activeRelease,
+                  stored.envelope == envelope else {
                 let error = PokemonCatalogSignatureVerifier.VerificationError
                     .revisionNotMonotonic(
                         received: release.revision,
                         current: currentRevision
                     )
                 await diagnostics.recordRejection(error)
-                Self.logger.warning("Catalog verification failed: \(error)")
+                Self.logger.warning(
+                    "Catalog revision \(release.revision) conflicts with the persisted current revision"
+                )
                 return .rejected(error)
             }
 
-            if release.revision == currentRevision {
-                guard let stored = await store.activeRelease,
-                      stored.envelope == envelope else {
-                    let error = PokemonCatalogSignatureVerifier.VerificationError
-                        .revisionNotMonotonic(
-                            received: release.revision,
-                            current: currentRevision
-                        )
-                    await diagnostics.recordRejection(error)
-                    Self.logger.warning(
-                        "Catalog revision \(release.revision) conflicts with the persisted current revision"
-                    )
-                    return .rejected(error)
-                }
+            await diagnostics.recordNotModified()
+            Self.logger.info("Catalog revision \(release.revision) is already current")
+            return .notModified
+        }
+        return nil
+    }
 
-                await diagnostics.recordNotModified()
-                Self.logger.info("Catalog revision \(release.revision) is already current")
-                return .notModified
-            }
+    private func activate(
+        envelope: PokemonCatalogReleaseEnvelope,
+        verified: (release: PokemonCatalogRelease, registry: PokemonCatalogRegistry),
+        snapshotPayload: @Sendable (PokemonCatalogRelease) async throws -> PokemonCatalogUpdateClient.PokemonVerifiedSnapshotPayload
+    ) async -> RefreshResult {
+        let activationStart = Date()
+        let release = verified.release
+        let newRegistry = verified.registry
+        if let early = await checkRevisionMonotonicity(envelope: envelope, release: release) {
+            return early
         }
 
-        let result: PokemonCatalogReleaseStore.ActivationResult
         do {
-            if release.checklistInputSHA256 != nil,
-               !checklistStore.hasStagedSignedSnapshot(for: release) {
-                let inputs = try await checklistInputs(release)
-                let snapshot = try PokemonMasterSetChecklistBuilder.buildSigned(
-                    inputs, registry: newRegistry, generatedAt: release.generatedAt)
-                try await checklistStore.stageSignedSnapshot(snapshot, for: release)
+            if release.checklistInputSHA256 != nil {
+                if !checklistStore.hasStagedSignedSnapshot(for: release) {
+                    let payload = try await snapshotPayload(release)
+                    let snapshot = try PokemonMasterSetChecklistBuilder.buildSigned(
+                        payload.checklistInputs, registry: newRegistry, generatedAt: release.generatedAt)
+                    try await checklistStore.stageSignedSnapshot(
+                        snapshot,
+                        marketMappings: payload.marketMappings,
+                        for: release
+                    )
+                }
+            } else if release.marketMappingsSHA256 != nil {
+                throw PokemonChecklistError.malformedSnapshot
             }
             try Task.checkCancellation()
+        } catch {
+            await diagnostics.recordRejection(error)
+            Self.logger.error("Failed to stage catalog snapshot for revision \(release.revision): \(error)")
+            return .rejected(error)
+        }
+
+        await beginPublication()
+        defer { endPublication() }
+
+        if let raced = await checkRevisionMonotonicity(envelope: envelope, release: release) {
+            return raced
+        }
+
+        guard let staged = checklistStore.prepareSignedActivation(for: release) else {
+            let error = PokemonChecklistError.malformedSnapshot
+            await diagnostics.recordRejection(error)
+            Self.logger.error("Missing staged snapshot resources for revision \(release.revision)")
+            return .rejected(error)
+        }
+        if Task.isCancelled {
+            let error = CancellationError()
+            await diagnostics.recordRejection(error)
+            return .rejected(error)
+        }
+
+        let rev = release.revision
+        let previousMappings = marketMappingsSnapshot
+        let nextMappings = PokemonMarketMappingTable(
+            revision: rev,
+            digest: release.marketMappingsSHA256,
+            entries: staged.marketMappings
+        )
+        let nextAuthority = Self.buildPriceAuthority(for: nextMappings)
+        let binding = authorityBinding
+        let result: PokemonCatalogReleaseStore.ActivationResult
+        do {
             result = try await store.activate(
                 envelope: envelope,
                 release: release,
                 registry: newRegistry,
                 checklistStore: checklistStore
-            )
+            ) { persist in
+                try Task.checkCancellation()
+                if let binding, let container = binding.container, binding.isCurrent() {
+                    try Self.installPriceAuthority(nextAuthority, on: container,
+                        isCurrent: binding.isCurrent, persist: persist)
+                } else {
+                    try persist()
+                }
+            }
         } catch {
             await diagnostics.recordRejection(error)
-            Self.logger.error("Failed to persist catalog release: \(error)")
+            Self.logger.error("Failed to commit catalog release and price authority: \(error)")
             return .rejected(error)
         }
 
         if case .alreadyCurrent = result {
-            let persisted = await store.activeRelease
-            if activeRevision == release.revision || persisted?.envelope != envelope {
+            guard await store.activeRelease?.envelope == envelope else {
                 await diagnostics.recordNotModified()
                 return .notModified
+            }
+            // Launch may have fallen back while this release's resources were missing.
+            do {
+                if let binding, let container = binding.container, binding.isCurrent() {
+                    try Self.installPriceAuthority(nextAuthority, on: container, isCurrent: binding.isCurrent)
+                }
+            } catch {
+                await diagnostics.recordRejection(error)
+                return .rejected(error)
             }
         }
 
         do {
-            // Actor reentrancy allows a newer activation to publish while the
-            // store is awaited. Never reinstall an older registry afterward.
-            let rev = release.revision
-            guard activeRevision.map({ rev > $0 }) ?? true else { return .notModified }
-            if release.checklistInputSHA256 != nil || activeRegistry.checklistInputSHA256 != nil {
-                guard await checklistStore.activateSignedSnapshot(for: release) else {
-                    if let activeRevision, activeRevision > rev { return .notModified }
-                    return .rejected(PokemonChecklistError.malformedSnapshot)
-                }
-            }
-            guard activeRevision.map({ rev > $0 }) ?? true else { return .notModified }
+            await checklistStore.publishSignedActivation(staged)
             let prev = activeRevision
             let changedCounts = officialCountChanges(
                 from: activeRegistry,
@@ -421,12 +560,16 @@ actor PokemonCatalogCoordinator {
                 from: activeRegistry,
                 release: release
             )
-            activeRegistry = newRegistry
+            let mappingsChanged = previousMappings.digest != nextMappings.digest
+                || previousMappings.entries != nextMappings.entries
+            setActiveSnapshot(registry: newRegistry, marketMappings: nextMappings)
             activeRevision = rev
             let event = ActivationEvent(
                 revision: rev,
                 previousRevision: prev,
                 registry: newRegistry,
+                marketMappings: nextMappings,
+                marketMappingsChanged: mappingsChanged,
                 changedOfficialCountSetIDs: changedCounts,
                 contentChangedProviderSetIDs: changedContent
             )
@@ -563,13 +706,68 @@ actor PokemonCatalogCoordinator {
         return changed
     }
 
+    private nonisolated static func installPriceAuthority(
+        _ authority: GameCatalogPriceAuthority,
+        on container: ModelContainer,
+        isCurrent: @Sendable () -> Bool,
+        persist: () throws -> Void = {}
+    ) throws {
+        try CollectionWriteSerializer.perform(container: container, timeout: .wait) { context in
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            try authority.withdraw(in: context, at: .now)
+            try Task.checkCancellation()
+            guard isCurrent() else { throw CancellationError() }
+            // File failure rolls back these staged withdrawals. If the database
+            // save fails after the file commit, the release store restores its head.
+            try persist()
+            if context.hasChanges { try context.save() }
+            CollectionStore.installPriceAuthority(authority, for: .pokemon, in: container)
+        }
+    }
+
     // MARK: - Testing
 
     #if DEBUG
-    func overrideRegistry(_ registry: PokemonCatalogRegistry, revision: Int?) {
-        activeRegistry = registry
+    func overrideRegistry(
+        _ registry: PokemonCatalogRegistry,
+        marketMappings: PokemonMarketMappingTable = .empty,
+        revision: Int?
+    ) {
+        setActiveSnapshot(registry: registry, marketMappings: marketMappings)
         activeRevision = revision
         didPerformInitialLoad = true
+    }
+
+    func installMarketMappingsForTesting(
+        _ entries: [PokemonCatalogMarketMapping],
+        digest: String? = nil,
+        revision: Int
+    ) async throws {
+        await beginPublication()
+        defer { endPublication() }
+        let nextMappings = PokemonMarketMappingTable(revision: revision, digest: digest, entries: entries)
+        let authority = Self.buildPriceAuthority(for: nextMappings)
+        if let binding = authorityBinding, let container = binding.container, binding.isCurrent() {
+            try Self.installPriceAuthority(authority, on: container, isCurrent: binding.isCurrent)
+        }
+        let previousMappings = marketMappingsSnapshot
+        let prev = activeRevision
+        setActiveSnapshot(registry: activeRegistry, marketMappings: nextMappings)
+        activeRevision = revision
+        didPerformInitialLoad = true
+        let event = ActivationEvent(
+            revision: revision,
+            previousRevision: prev,
+            registry: activeRegistry,
+            marketMappings: nextMappings,
+            marketMappingsChanged: previousMappings != nextMappings,
+            changedOfficialCountSetIDs: [],
+            contentChangedProviderSetIDs: []
+        )
+        for (_, continuation) in continuations {
+            continuation.yield(event)
+        }
     }
     #endif
 }

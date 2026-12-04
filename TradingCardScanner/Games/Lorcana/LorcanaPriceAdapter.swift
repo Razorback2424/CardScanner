@@ -93,13 +93,11 @@ struct LorcanaPriceAdapter: GamePriceAdapter {
               latest.physicalCatalog?.printingByID[id]?.marketMappings?.contains(mapping) == true else {
             throw PriceQuoteError.identityMismatch
         }
-        if case var .price(price) = quote {
+        if case let .price(price) = quote {
             guard price.source == .tcgCSV, price.currencyCode == "USD",
                   price.unitMarketPriceUSD.isFinite, price.unitMarketPriceUSD >= 0,
                   request.minimumFetchedAt.map({ price.fetchedAt > $0 }) ?? true else { throw PriceQuoteError.providerUnavailable }
-            price.catalogIdentity = Self.mappingIdentity(mapping)
-            return .price(price)
         }
-        return quote
+        return quote.withCatalogIdentity(Self.mappingIdentity(mapping))
     }
 }

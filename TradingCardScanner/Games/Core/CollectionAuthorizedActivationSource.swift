@@ -4,24 +4,47 @@ import SwiftData
 /// An adapter's exact market mappings, indexed by the existing persisted price key.
 /// Absence withdraws managed-provider quotes, never user-entered prices.
 struct GameCatalogPriceAuthority: Sendable {
+    struct Descriptors: Sendable {
+        let identityByPriceKey: [String: String]
+        let legacySourceVariantIDsByPriceKey: [String: Set<String>]
+    }
+
     let game: CardGame
     let managedSources: Set<PriceSource>
-    private let identities: LoadOnce<[String: String]>
+    private let descriptors: LoadOnce<Descriptors>
     /// A deferred authority builds this on first read, so binding a game at
     /// launch does not decode the catalog the mappings come from.
-    var identityByPriceKey: [String: String] { identities.get() }
+    var identityByPriceKey: [String: String] { descriptors.get().identityByPriceKey }
+    var legacySourceVariantIDsByPriceKey: [String: Set<String>] { descriptors.get().legacySourceVariantIDsByPriceKey }
 
-    init(game: CardGame, managedSources: Set<PriceSource>, identityByPriceKey: [String: String]) {
+    init(
+        game: CardGame,
+        managedSources: Set<PriceSource>,
+        identityByPriceKey: [String: String],
+        legacySourceVariantIDsByPriceKey: [String: Set<String>] = [:]
+    ) {
         self.game = game
         self.managedSources = managedSources
-        identities = LoadOnce(value: identityByPriceKey)
+        descriptors = LoadOnce(value: Descriptors(
+            identityByPriceKey: identityByPriceKey,
+            legacySourceVariantIDsByPriceKey: legacySourceVariantIDsByPriceKey
+        ))
     }
 
     init(game: CardGame, managedSources: Set<PriceSource>,
          deferredIdentities: @escaping @Sendable () -> [String: String]) {
         self.game = game
         self.managedSources = managedSources
-        identities = LoadOnce(deferredIdentities)
+        descriptors = LoadOnce {
+            Descriptors(identityByPriceKey: deferredIdentities(), legacySourceVariantIDsByPriceKey: [:])
+        }
+    }
+
+    init(game: CardGame, managedSources: Set<PriceSource>,
+         deferredDescriptors: @escaping @Sendable () -> Descriptors) {
+        self.game = game
+        self.managedSources = managedSources
+        descriptors = LoadOnce(deferredDescriptors)
     }
 
     func install(in container: ModelContainer, at date: Date = .now) throws {
@@ -45,8 +68,8 @@ struct GameCatalogPriceAuthority: Sendable {
 
     /// The caller owns the serializer through price withdrawal and catalog
     /// publication. Never release it between these two authority changes.
-    fileprivate func install(in context: ModelContext, at date: Date = .now,
-                             beforeSave: ((ModelContext) throws -> Void)? = nil) throws {
+    func install(in context: ModelContext, at date: Date = .now,
+                 beforeSave: ((ModelContext) throws -> Void)? = nil) throws {
             try withdraw(in: context, at: date)
             if context.hasChanges {
                 try beforeSave?(context)
@@ -56,7 +79,7 @@ struct GameCatalogPriceAuthority: Sendable {
 
     /// Marks managed prices this authority no longer vouches for, without
     /// saving, so several authorities can share one transaction.
-    fileprivate func withdraw(in context: ModelContext, at date: Date) throws {
+    func withdraw(in context: ModelContext, at date: Date) throws {
             precondition(CollectionWriteSerializer.isHeldByCurrentThread)
             let gameID = game.rawValue
             let records = try context.fetch(FetchDescriptor<PriceRecord>(predicate: #Predicate { $0.game == gameID }))
@@ -66,19 +89,50 @@ struct GameCatalogPriceAuthority: Sendable {
             // Nothing managed to check: leave a deferred authority unbuilt, so a
             // game the collection has no prices for is never decoded for this.
             guard !records.isEmpty || !quotes.isEmpty else { return }
-            let identityByPriceKey = self.identityByPriceKey
+            let descriptors = self.descriptors.get()
+            let identityByPriceKey = descriptors.identityByPriceKey
+            let legacySourceVariantIDs = descriptors.legacySourceVariantIDsByPriceKey
+            let ownedCSVRows = try context.fetch(
+                FetchDescriptor<CollectedCard>(predicate: #Predicate { $0.game == gameID })
+            )
+            var aliasToCanonicalKey: [String: String] = [:]
+            for row in ownedCSVRows where row.providerID.hasPrefix("csv:") {
+                if let resolvedKey = row.resolvedCatalogPriceKey {
+                    aliasToCanonicalKey[row.priceKey] = resolvedKey
+                }
+            }
             let log = PriceObservationLog(context: context)
             for record in records {
-                guard let source = record.source, managedSources.contains(source), !record.isInvalidated,
-                      identityByPriceKey[record.key] == nil || record.catalogPriceIdentity != identityByPriceKey[record.key] else { continue }
+                guard let source = record.source, managedSources.contains(source), !record.isInvalidated else { continue }
+                let authorityKey = aliasToCanonicalKey[record.key] ?? record.key
+                let expected = identityByPriceKey[authorityKey]
+                if record.catalogPriceIdentity == nil,
+                   let expected,
+                   let allowedLegacyIDs = legacySourceVariantIDs[authorityKey],
+                   let sourceVariantID = record.sourceVariantID,
+                   allowedLegacyIDs.contains(sourceVariantID) {
+                    record.catalogPriceIdentity = expected
+                    continue
+                }
+                guard expected == nil || record.catalogPriceIdentity != expected else { continue }
                 let watermark = max(date, record.fetchedAt ?? .distantPast)
                 _ = log.recordInvalidation(instrumentKey: record.key, source: source, at: watermark)
                 // Also withdraw a checked-but-null record with no prior value/log row.
                 _ = record.invalidate(at: watermark)
             }
             for quote in quotes {
-                guard let source = quote.source, managedSources.contains(source), quote.invalidatedAt == nil,
-                      identityByPriceKey[quote.key] == nil || quote.catalogPriceIdentity != identityByPriceKey[quote.key] else { continue }
+                guard let source = quote.source, managedSources.contains(source), quote.invalidatedAt == nil else { continue }
+                let authorityKey = aliasToCanonicalKey[quote.key] ?? quote.key
+                let expected = identityByPriceKey[authorityKey]
+                if quote.catalogPriceIdentity == nil,
+                   let expected,
+                   let allowedLegacyIDs = legacySourceVariantIDs[authorityKey],
+                   let sourceVariantID = quote.sourceVariantID,
+                   allowedLegacyIDs.contains(sourceVariantID) {
+                    quote.catalogPriceIdentity = expected
+                    continue
+                }
+                guard expected == nil || quote.catalogPriceIdentity != expected else { continue }
                 quote.invalidatedAt = max(date, quote.retrievedAt ?? .distantPast)
             }
     }
@@ -127,7 +181,8 @@ actor CatalogPriceAuthorityInstaller: BackgroundModelActor {
             guard shouldContinue() else { throw CancellationError() }
             let date = Date.now
             for authority in authorities {
-                try authority.withdraw(in: context, at: date)
+                let liveAuthority = CollectionStore.currentPriceAuthority(for: authority.game, in: modelContainer) ?? authority
+                try liveAuthority.withdraw(in: context, at: date)
             }
             guard context.hasChanges else { return false }
             try Task.checkCancellation()

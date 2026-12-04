@@ -228,6 +228,7 @@ struct PriceObservationLog {
         instrumentKey: String,
         marketVariantID: String?,
         recordsCoverage: Bool = true,
+        observationReceivedAt: Date? = nil,
         at date: Date
     ) -> PriceObservationRules.Decision {
         let decision: PriceObservationRules.Decision
@@ -250,7 +251,7 @@ struct PriceObservationLog {
                 ),
                 source: price.source,
                 sourceUpdatedAt: price.sourceUpdatedAt,
-                receivedAt: price.fetchedAt
+                receivedAt: observationReceivedAt ?? price.fetchedAt
             )
             decision = PriceObservationRules.decide(
                 candidate: candidate,
@@ -261,7 +262,7 @@ struct PriceObservationLog {
             }
             source = price.source
 
-        case let .unavailable(unavailableSource):
+        case let .unavailable(unavailableSource, _):
             // No row. The prior value carries forward and goes stale, which is
             // exactly what `PriceRecord.applyUnavailable` already does on
             // purpose. Writing a `nil` observation here would make `nil` mean

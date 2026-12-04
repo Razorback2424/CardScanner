@@ -163,12 +163,10 @@ struct YuGiOhPriceAdapter: GamePriceAdapter {
                 minimumFetchedAt: request.minimumFetchedAt, allowsHistoricalFallback: request.allowsHistoricalFallback)
         }
         try Task.checkCancellation()
-        if case var .price(price) = quote {
+        if case let .price(price) = quote {
             guard price.source == .tcgCSV, price.currencyCode == "USD", price.unitMarketPriceUSD.isFinite,
                   price.unitMarketPriceUSD >= 0, request.minimumFetchedAt.map({ price.fetchedAt > $0 }) ?? true else { throw PriceQuoteError.providerUnavailable }
-            price.catalogIdentity = mapping
-            return .price(price)
         }
-        return quote
+        return quote.withCatalogIdentity(mapping)
     }
 }

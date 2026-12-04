@@ -1786,8 +1786,8 @@ enum CatalogDetailPriceCheck: Equatable {
     init(lookup: PriceLookup) {
         switch lookup {
         case .price: self = .priced
-        case .unavailable(let source?): self = .noQuote(source)
-        case .unavailable(nil): self = .unverified
+        case .unavailable(let source?, _): self = .noQuote(source)
+        case .unavailable(nil, _): self = .unverified
         }
     }
 

@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 enum PokemonTCGCSVError: Error {
@@ -11,18 +12,44 @@ struct PokemonTCGCSVSnapshot: Codable, Sendable {
     let fetchedAt: Date
     var validatedAt: Date
     let valuesByCardID: [String: Double]
+    var valuesByProductLane: [String: Double]? = nil
     var legacyPositiveOnly: Bool? = nil
+    var retainedAfterRefreshFailure: Bool? = nil
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion, setID, feedBuild, fetchedAt, validatedAt, valuesByCardID, valuesByProductLane, legacyPositiveOnly
+    }
+
+    static func productLaneKey(productID: Int, lane: String) -> String { "\(productID)|\(lane)" }
 
     func quote(cardID: String, variant: PhysicalVariant?, printRun: PokemonPrintRun?, now: Date = .now) -> PriceLookup? {
-        guard PokemonTCGCSVMapping.byCardID[cardID]?.setID == setID,
-              variant == .holo, printRun == nil || printRun == .unlimited, fetchedAt <= now else { return nil }
-        guard let amount = valuesByCardID[cardID] else {
-            return legacyPositiveOnly != true && PriceDisplay.freshness(asOf: fetchedAt, now: now) == .current
-                ? .unavailable(.tcgCSV) : nil
+        guard let mapping = PokemonTCGCSVMapping.entry(cardID: cardID, variant: variant, printRun: printRun) else { return nil }
+        return quote(for: mapping, variant: variant, printRun: printRun, now: now)
+    }
+
+    func quote(for mapping: PokemonTCGCSVMapping.Entry, variant: PhysicalVariant?,
+               printRun: PokemonPrintRun?, now: Date = .now) -> PriceLookup? {
+        guard mapping.setID == setID,
+              mapping.matches(variant: variant, printRun: printRun),
+              fetchedAt <= now else { return nil }
+        let amount: Double?
+        if let valuesByProductLane {
+            amount = valuesByProductLane[Self.productLaneKey(productID: mapping.productID, lane: mapping.lane)]
+        } else {
+            // Legacy v1 snapshots only recorded Holofoil amounts keyed by card ID.
+            guard mapping.lane == "Holofoil" else { return nil }
+            amount = valuesByCardID[mapping.cardID]
+        }
+        let identity = PokemonResolvedMarketMapping.legacySet(mapping).catalogIdentity
+        guard let amount else {
+            return retainedAfterRefreshFailure != true && legacyPositiveOnly != true && PriceDisplay.freshness(asOf: fetchedAt, now: now) == .current
+                ? .unavailable(.tcgCSV, catalogIdentity: identity) : nil
         }
         return .price(NormalizedPrice(
             unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgCSV,
-            sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: fetchedAt
+            sourceVariantID: mapping.sourceVariantID, sourceUpdatedAt: nil, fetchedAt: fetchedAt,
+            catalogIdentity: identity,
+            retainedAfterRefreshFailure: retainedAfterRefreshFailure
         ))
     }
 }
@@ -71,6 +98,7 @@ struct PokemonTCGCSVPriceService: PokemonTCGCSVPriceSource {
                                       feedBuild: build, fetchedAt: raw.fetchedAt)
         result.validatedAt = raw.validatedAt ?? raw.fetchedAt
         result.legacyPositiveOnly = raw.legacyPositiveOnly
+        result.retainedAfterRefreshFailure = raw.retainedAfterRefreshFailure
         return result
     }
 
@@ -78,18 +106,22 @@ struct PokemonTCGCSVPriceService: PokemonTCGCSVPriceSource {
         guard let saved: PokemonTCGCSVSnapshot = legacyFiles.read(name, maxBytes: 8 * 1_024 * 1_024, validating: {
             $0.schemaVersion == 1 && $0.setID == setID && TCGCSVPriceMirror.timestamp($0.feedBuild) != nil
                 && $0.valuesByCardID.allSatisfy { cardID, amount in
-                    PokemonTCGCSVMapping.byCardID[cardID]?.groupID == groupID && amount >= 0 && Money(rounding: amount) != nil
+                    PokemonTCGCSVMapping.entries.contains {
+                        $0.cardID == cardID && $0.groupID == groupID && $0.lane == "Holofoil"
+                    } && amount >= 0 && Money(rounding: amount) != nil
                 }
         }) else { return nil }
-        // The released v1 set reader admitted these fixed product and finish
-        // bindings. Only its positive observations are portable to the shared cache.
+        // The released v1 set reader admitted these fixed Holofoil product bindings.
+        // Only its positive Holofoil observations are portable to the shared cache.
         let mappings = PokemonTCGCSVMapping.entries.filter { $0.setID == setID }
-        let products = mappings.map {
-            TCGCSVProductPriceSource.Product(productId: $0.productID, categoryId: 3, groupId: groupID,
-                                            name: $0.productName, extendedData: [.init(name: "Number", value: $0.printedNumber)])
+        var productIDs = Set<Int>()
+        let products = mappings.compactMap { mapping -> TCGCSVProductPriceSource.Product? in
+            guard productIDs.insert(mapping.productID).inserted else { return nil }
+            return .init(productId: mapping.productID, categoryId: 3, groupId: groupID,
+                         name: mapping.productName, extendedData: [.init(name: "Number", value: mapping.printedNumber)])
         }
         let prices = mappings.compactMap { mapping -> TCGCSVProductPriceSource.Price? in
-            guard let amount = saved.valuesByCardID[mapping.cardID] else { return nil }
+            guard mapping.lane == "Holofoil", let amount = saved.valuesByCardID[mapping.cardID] else { return nil }
             return .init(productId: mapping.productID, subTypeName: "Holofoil", marketPrice: amount)
         }
         return .init(products: products, prices: prices, fetchedAt: saved.fetchedAt,
@@ -116,10 +148,27 @@ struct PokemonTCGCSVPriceService: PokemonTCGCSVPriceSource {
 
     private static func project(products: [TCGCSVProductPriceSource.Product], prices: [TCGCSVProductPriceSource.Price],
                                 setID: String, groupID: Int, feedBuild: String, fetchedAt: Date) throws -> PokemonTCGCSVSnapshot {
+        try project(
+            products: products,
+            prices: prices,
+            entries: PokemonTCGCSVMapping.entries.filter { $0.setID == setID },
+            setID: setID,
+            groupID: groupID,
+            feedBuild: feedBuild,
+            fetchedAt: fetchedAt
+        )
+    }
+
+    static func project(products: [TCGCSVProductPriceSource.Product], prices: [TCGCSVProductPriceSource.Price],
+                        entries: [PokemonTCGCSVMapping.Entry], setID: String, groupID: Int,
+                        feedBuild: String, fetchedAt: Date) throws -> PokemonTCGCSVSnapshot {
         let productsByID = Dictionary(grouping: products, by: \.productId)
         let pricesByID = Dictionary(grouping: prices, by: \.productId)
+        let matchingEntries = entries.filter { $0.setID == setID }
+        let entryCountsByCardID = Dictionary(matchingEntries.map { ($0.cardID, 1) }, uniquingKeysWith: +)
         var values: [String: Double] = [:]
-        for mapping in PokemonTCGCSVMapping.entries where mapping.setID == setID {
+        var laneValues: [String: Double] = [:]
+        for mapping in matchingEntries {
             guard let matched = productsByID[mapping.productID], matched.count == 1,
                   let product = matched.first, product.categoryId == 3, product.groupId == groupID,
                   matchesProductName(product.name, mapping: mapping),
@@ -128,16 +177,20 @@ struct PokemonTCGCSVPriceService: PokemonTCGCSVPriceSource {
                   normalizedNumber(number) == normalizedNumber(mapping.printedNumber) else {
                 throw PokemonTCGCSVError.identityMismatch
             }
-            let rows = (pricesByID[mapping.productID] ?? []).filter { $0.subTypeName == "Holofoil" }
+            let rows = (pricesByID[mapping.productID] ?? []).filter { $0.subTypeName == mapping.lane }
             guard rows.count <= 1 else { throw PokemonTCGCSVError.invalidResponse }
             if let amount = rows.first?.marketPrice {
                 guard amount.isFinite, amount >= 0 else { throw PokemonTCGCSVError.invalidResponse }
-                values[mapping.cardID] = amount
+                laneValues[PokemonTCGCSVSnapshot.productLaneKey(productID: mapping.productID, lane: mapping.lane)] = amount
+                if mapping.lane == "Holofoil" || entryCountsByCardID[mapping.cardID] == 1 {
+                    values[mapping.cardID] = amount
+                }
             }
         }
         return PokemonTCGCSVSnapshot(
             schemaVersion: 1, setID: setID, feedBuild: feedBuild,
-            fetchedAt: fetchedAt, validatedAt: fetchedAt, valuesByCardID: values
+            fetchedAt: fetchedAt, validatedAt: fetchedAt,
+            valuesByCardID: values, valuesByProductLane: laneValues
         )
     }
 
@@ -167,7 +220,7 @@ struct PokemonTCGCSVPriceService: PokemonTCGCSVPriceSource {
 }
 
 /// Exact TCGplayer bindings from the bundled Pokémon product catalogs.
-struct PokemonReviewedMarketProduct: Sendable {
+struct PokemonReviewedMarketProduct: Sendable, Equatable {
     let setID: String
     let groupID: Int
     let productID: Int
@@ -266,6 +319,29 @@ struct PokemonReviewedMarketProduct: Sendable {
             ?? PokemonBattleDeckFinishCatalog.entry(productID: productID, variantID: variantID)?.printing.rawValue
     }
 
+    static let allBundledEntries: [(cardID: String, product: Self)] = {
+        var result: [(cardID: String, product: Self)] = []
+        for (cardID, entries) in prizePacks {
+            for product in entries {
+                result.append((cardID, product))
+            }
+        }
+        for entry in PokemonM26Catalog.entries {
+            result.append((entry.cardID, Self(entry)))
+        }
+        for card in PokemonDeltaReignCatalog.cards {
+            for printing in card.printings {
+                if let product = Self(card, variantID: printing.variant.id) {
+                    result.append((card.cardID, product))
+                }
+            }
+        }
+        for entry in PokemonBattleDeckFinishCatalog.entries + PokemonBattleDeckFinishCatalog.normalEntries {
+            result.append((entry.cardID, Self(entry)))
+        }
+        return result
+    }()
+
     func matches(name: String, number: String) -> Bool {
         CatalogIdentityNormalization.canonicalText(name) == CatalogIdentityNormalization.canonicalText(cardName)
             && ProductCatalogIdentity.numbersMatch(self.number, number)
@@ -322,44 +398,338 @@ struct PokemonReviewedMarketProduct: Sendable {
     }
 }
 
+struct PokemonMarketMappingTable: Sendable, Equatable {
+    private struct PrintingKey: Hashable, Sendable {
+        let cardID: String
+        let printRun: PokemonPrintRun?
+    }
+
+    static let empty = Self(revision: nil, digest: nil, entries: [])
+
+    let revision: Int?
+    let digest: String?
+    let entries: [PokemonCatalogMarketMapping]
+    private let byPrinting: [PrintingKey: [String: PokemonCatalogMarketMapping]]
+    private let identityByEntry: [PokemonCatalogMarketMapping: String]
+
+    init(revision: Int?, digest: String?, entries: [PokemonCatalogMarketMapping]) {
+        self.revision = revision
+        self.digest = digest
+        let compatible = entries.filter(\.hasCompatibleFinishAndEdition)
+        self.entries = compatible
+        var indexed: [PrintingKey: [String: PokemonCatalogMarketMapping]] = [:]
+        var identities: [PokemonCatalogMarketMapping: String] = [:]
+        identities.reserveCapacity(compatible.count)
+        for entry in compatible {
+            let printRun = entry.printRun.flatMap(PokemonPrintRun.init(rawValue:))
+            let key = PrintingKey(cardID: entry.providerCardID.lowercased(), printRun: printRun)
+            indexed[key, default: [:]][entry.variantID] = entry
+            identities[entry] = PokemonResolvedMarketMapping.signed(entry).catalogIdentity
+        }
+        self.byPrinting = indexed
+        self.identityByEntry = identities
+    }
+
+    func catalogIdentity(for entry: PokemonCatalogMarketMapping) -> String {
+        identityByEntry[entry] ?? PokemonResolvedMarketMapping.signed(entry).catalogIdentity
+    }
+
+    func mapping(cardID: String, variantID: String?, printRun: PokemonPrintRun?) -> PokemonCatalogMarketMapping? {
+        guard let variantID else { return nil }
+        return byPrinting[PrintingKey(cardID: cardID.lowercased(), printRun: printRun)]?[variantID]
+    }
+
+    func variantIDs(cardID: String, printRun: PokemonPrintRun?) -> [String] {
+        byPrinting[PrintingKey(cardID: cardID.lowercased(), printRun: printRun)]?.keys.sorted() ?? []
+    }
+}
+
+enum PokemonResolvedMarketMapping: Sendable, Equatable {
+    case signed(PokemonCatalogMarketMapping)
+    case reviewedProduct(cardID: String, product: PokemonReviewedMarketProduct)
+    case legacySet(PokemonTCGCSVMapping.Entry)
+
+    private struct IdentityDigestPayload: Encodable {
+        let kind: String
+        let cardID: String
+        let variantID: String
+        let printRun: String
+        let groupID: Int
+        let productID: Int
+        let lane: String
+        let marketName: String?
+        let number: String?
+    }
+
+    var groupID: Int {
+        switch self {
+        case let .signed(mapping): return mapping.tcgplayerGroupID
+        case let .reviewedProduct(_, product): return product.groupID
+        case let .legacySet(entry): return entry.groupID
+        }
+    }
+
+    var productID: Int {
+        switch self {
+        case let .signed(mapping): return mapping.tcgplayerProductID
+        case let .reviewedProduct(_, product): return product.productID
+        case let .legacySet(entry): return entry.productID
+        }
+    }
+
+    var lane: String {
+        switch self {
+        case let .signed(mapping): return mapping.lane
+        case let .reviewedProduct(_, product): return product.printing
+        case let .legacySet(entry): return entry.lane
+        }
+    }
+
+    var catalogIdentity: String {
+        let payload: IdentityDigestPayload
+        switch self {
+        case let .signed(mapping):
+            payload = IdentityDigestPayload(
+                kind: "signed",
+                cardID: mapping.providerCardID.lowercased(),
+                variantID: mapping.variantID,
+                printRun: mapping.printRun ?? "",
+                groupID: mapping.tcgplayerGroupID,
+                productID: mapping.tcgplayerProductID,
+                lane: mapping.lane,
+                marketName: nil,
+                number: nil
+            )
+        case let .reviewedProduct(cardID, product):
+            payload = IdentityDigestPayload(
+                kind: "reviewed",
+                cardID: cardID.lowercased(),
+                variantID: product.variant.id,
+                printRun: "",
+                groupID: product.groupID,
+                productID: product.productID,
+                lane: product.printing,
+                marketName: product.marketName,
+                number: product.number
+            )
+        case let .legacySet(entry):
+            payload = IdentityDigestPayload(
+                kind: "legacy",
+                cardID: entry.cardID.lowercased(),
+                variantID: entry.sourceVariantID,
+                printRun: "",
+                groupID: entry.groupID,
+                productID: entry.productID,
+                lane: entry.lane,
+                marketName: entry.productName,
+                number: entry.printedNumber
+            )
+        }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        let data = try! encoder.encode(payload)
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func resolve(
+        cardID: String,
+        variant: PhysicalVariant?,
+        printRun: PokemonPrintRun?,
+        signedMappings: PokemonMarketMappingTable
+    ) -> Self? {
+        if let signed = signedMappings.mapping(cardID: cardID, variantID: variant?.id, printRun: printRun) {
+            return .signed(signed)
+        }
+        if printRun == nil, let product = PokemonReviewedMarketProduct.entry(cardID: cardID, variantID: variant?.id) {
+            return .reviewedProduct(cardID: cardID, product: product)
+        }
+        if let legacy = PokemonTCGCSVMapping.entry(cardID: cardID, variant: variant, printRun: printRun) {
+            return .legacySet(legacy)
+        }
+        return nil
+    }
+
+    static func authorityDescriptors(
+        signedMappings: PokemonMarketMappingTable
+    ) -> (identityByPriceKey: [String: String], legacySourceVariantIDsByPriceKey: [String: Set<String>]) {
+        var identities: [String: String] = [:]
+        var legacySourceVariantIDs: [String: Set<String>] = [:]
+        var bundledProductLaneByKey: [String: (productID: Int, lane: String, sourceVariantIDs: Set<String>)] = [:]
+
+        for entry in PokemonTCGCSVMapping.entries {
+            guard let variantID = entry.variantID else { continue }
+            let resolvedIdentity = Self.legacySet(entry).catalogIdentity
+            let svids: Set<String> = [entry.sourceVariantID, "tcgplayer:\(entry.productID):\(entry.lane)"]
+            for printRun in entry.acceptedPrintRuns {
+                let storageID = PriceFallbackQuoteResolver.printingID(for: entry.cardID, pokemonPrintRun: printRun)
+                let key = PriceRecord.key(game: .pokemon, printingID: storageID, variantID: variantID)
+                identities[key] = resolvedIdentity
+                legacySourceVariantIDs[key, default: []].formUnion(svids)
+                bundledProductLaneByKey[key] = (entry.productID, entry.lane, svids)
+            }
+        }
+
+        for item in PokemonReviewedMarketProduct.allBundledEntries {
+            let key = PriceRecord.key(game: .pokemon, printingID: item.cardID, variantID: item.product.variant.id)
+            let resolved = Self.reviewedProduct(cardID: item.cardID, product: item.product)
+            identities[key] = resolved.catalogIdentity
+            let svids: Set<String> = ["tcgplayer:\(item.product.productID):\(item.product.printing)"]
+            legacySourceVariantIDs[key, default: []].formUnion(svids)
+            bundledProductLaneByKey[key] = (item.product.productID, item.product.printing, svids)
+        }
+
+        for entry in signedMappings.entries {
+            let printRun = entry.printRun.flatMap(PokemonPrintRun.init(rawValue:))
+            let storageID = PriceFallbackQuoteResolver.printingID(for: entry.providerCardID, pokemonPrintRun: printRun)
+            let key = PriceRecord.key(game: .pokemon, printingID: storageID, variantID: entry.variantID)
+            identities[key] = signedMappings.catalogIdentity(for: entry)
+            if let bundled = bundledProductLaneByKey[key] {
+                if bundled.productID == entry.tcgplayerProductID && bundled.lane == entry.lane {
+                    legacySourceVariantIDs[key, default: []].formUnion(bundled.sourceVariantIDs)
+                } else {
+                    legacySourceVariantIDs.removeValue(forKey: key)
+                }
+            }
+        }
+
+        return (identities, legacySourceVariantIDs)
+    }
+}
+
 /// Exact-identity fallback policy shared by all price surfaces. No recognition work.
 struct PokemonMarketPriceResolver: Sendable {
     let source: any PokemonTCGCSVPriceSource
-    private let productSource: TCGCSVProductPriceSource
+    let productSource: TCGCSVProductPriceSource
+    private let marketMappings: @Sendable () -> PokemonMarketMappingTable
 
     init(source: any PokemonTCGCSVPriceSource = PokemonTCGCSVPriceService.shared,
-         productSource: TCGCSVProductPriceSource = .shared) {
+         productSource: TCGCSVProductPriceSource = .shared,
+         catalogCoordinator: PokemonCatalogCoordinator? = nil,
+         marketMappings: (@Sendable () -> PokemonMarketMappingTable)? = nil) {
         self.source = source
         self.productSource = productSource
+        if let marketMappings {
+            self.marketMappings = marketMappings
+        } else if let catalogCoordinator {
+            self.marketMappings = { catalogCoordinator.marketMappingsSnapshot }
+        } else {
+            self.marketMappings = { .empty }
+        }
     }
 
     /// Share one publication check per set for the whole collection pass,
     /// including a second attempt through its fallback lane.
     func forRefresh(retry: Bool) -> Self {
-        Self(source: PokemonTCGCSVRefreshSource(source: source, retry: retry), productSource: productSource)
+        Self(
+            source: PokemonTCGCSVRefreshSource(source: source, retry: retry),
+            productSource: productSource,
+            marketMappings: marketMappings
+        )
+    }
+
+    func resolvedMapping(
+        cardID: String,
+        game: CardGame,
+        variant: PhysicalVariant?,
+        printRun: PokemonPrintRun?
+    ) -> PokemonResolvedMarketMapping? {
+        guard game == .pokemon else { return nil }
+        return PokemonResolvedMarketMapping.resolve(
+            cardID: cardID,
+            variant: variant,
+            printRun: printRun,
+            signedMappings: marketMappings()
+        )
+    }
+
+    func quote(
+        for resolved: PokemonResolvedMarketMapping,
+        cardID: String,
+        variant: PhysicalVariant?,
+        printRun: PokemonPrintRun?,
+        minimumFetchedAt: Date? = nil,
+        allowsStaleFallback: Bool = true,
+        retry: Bool = false
+    ) async throws -> PriceLookup? {
+        let lookup: PriceLookup?
+        switch resolved {
+        case let .signed(mapping):
+            guard mapping.hasCompatibleFinishAndEdition else { throw PriceQuoteError.identityMismatch }
+            lookup = try await productSource.quoteReviewedProduct(
+                category: 3,
+                group: mapping.tcgplayerGroupID,
+                productID: mapping.tcgplayerProductID,
+                lane: mapping.lane,
+                minimumFetchedAt: minimumFetchedAt,
+                allowsStaleFallback: allowsStaleFallback
+            )
+        case let .reviewedProduct(_, product):
+            lookup = try await productSource.quote(
+                category: 3,
+                group: product.groupID,
+                productID: product.productID,
+                name: product.marketName,
+                number: product.number,
+                lane: product.printing,
+                minimumFetchedAt: minimumFetchedAt,
+                allowsMissingNumber: product.allowsMissingMarketNumber,
+                allowsStaleFallback: allowsStaleFallback
+            )
+        case let .legacySet(mapping):
+            let snapshot = try await source.snapshot(setID: mapping.setID, retry: retry)
+            try Task.checkCancellation()
+            lookup = snapshot.quote(for: mapping, variant: variant, printRun: printRun)
+        }
+        try Task.checkCancellation()
+        guard resolvedMapping(cardID: cardID, game: .pokemon, variant: variant, printRun: printRun) == resolved else {
+            throw PriceQuoteError.identityMismatch
+        }
+        guard let lookup else { return nil }
+        return lookup.withCatalogIdentity(resolved.catalogIdentity)
     }
 
     func fallback(
         cardID: String, game: CardGame, variant: PhysicalVariant?, printRun: PokemonPrintRun?,
-        retry: Bool = false
+        retry: Bool = false, minimumFetchedAt: Date? = nil, allowsStaleFallback: Bool = true
     ) async throws -> PriceLookup? {
-        guard game == .pokemon else { return nil }
-        if printRun == nil, let product = PokemonReviewedMarketProduct.entry(cardID: cardID, variantID: variant?.id) {
-            return try await quote(for: product)
+        guard let resolved = resolvedMapping(cardID: cardID, game: game, variant: variant, printRun: printRun) else {
+            return nil
         }
-        guard variant == .holo, printRun == nil || printRun == .unlimited,
-              let mapping = PokemonTCGCSVMapping.byCardID[cardID] else { return nil }
-        let snapshot = try await source.snapshot(setID: mapping.setID, retry: retry)
-        try Task.checkCancellation()
-        return snapshot.quote(cardID: cardID, variant: variant, printRun: printRun)
+        return try await quote(
+            for: resolved,
+            cardID: cardID,
+            variant: variant,
+            printRun: printRun,
+            minimumFetchedAt: minimumFetchedAt,
+            allowsStaleFallback: allowsStaleFallback,
+            retry: retry
+        )
     }
 
-    func quote(for product: PokemonReviewedMarketProduct, minimumFetchedAt: Date? = nil,
-               allowsStaleFallback: Bool = true) async throws -> PriceLookup {
-        try await productSource.quote(category: 3, group: product.groupID, productID: product.productID,
+    func quote(for product: PokemonReviewedMarketProduct, cardID: String? = nil,
+               minimumFetchedAt: Date? = nil, allowsStaleFallback: Bool = true) async throws -> PriceLookup {
+        let raw = try await productSource.quote(category: 3, group: product.groupID, productID: product.productID,
             name: product.marketName, number: product.number, lane: product.printing,
             minimumFetchedAt: minimumFetchedAt, allowsMissingNumber: product.allowsMissingMarketNumber,
             allowsStaleFallback: allowsStaleFallback)
+        try Task.checkCancellation()
+        guard let resolvedCardID = cardID ?? PokemonReviewedMarketProduct.allBundledEntries.first(where: {
+            $0.product == product
+        })?.cardID else {
+            return raw
+        }
+        let resolved = resolvedMapping(cardID: resolvedCardID, game: .pokemon, variant: product.variant, printRun: nil)
+        if let active = resolved, active != .reviewedProduct(cardID: resolvedCardID, product: product) {
+            // If a signed mapping replaced this reviewed product mid-flight, let the signed authority win cleanly.
+            guard active.groupID == product.groupID,
+                  active.productID == product.productID,
+                  active.lane == product.printing else {
+                throw PriceQuoteError.identityMismatch
+            }
+            return raw.withCatalogIdentity(active.catalogIdentity)
+        }
+        let expected = resolved ?? .reviewedProduct(cardID: resolvedCardID, product: product)
+        return raw.withCatalogIdentity(expected.catalogIdentity)
     }
 
     func price(for card: IdentifiedCard, variant: PhysicalVariant?, printRun: PokemonPrintRun?) async -> PriceLookup {

@@ -16,8 +16,22 @@ struct PokemonPriceAdapter: GamePriceAdapter {
         productPriceSource: TCGCSVProductPriceSource = .shared,
         catalogCoordinator: PokemonCatalogCoordinator? = nil
     ) {
-        marketPrices = PokemonMarketPriceResolver(source: tcgCSVSource, productSource: productPriceSource)
+        marketPrices = PokemonMarketPriceResolver(
+            source: tcgCSVSource,
+            productSource: productPriceSource,
+            catalogCoordinator: catalogCoordinator
+        )
         self.catalogCoordinator = catalogCoordinator
+    }
+
+    static func priceAuthority(signedMappings: PokemonMarketMappingTable) -> GameCatalogPriceAuthority {
+        let descriptors = PokemonResolvedMarketMapping.authorityDescriptors(signedMappings: signedMappings)
+        return GameCatalogPriceAuthority(
+            game: .pokemon,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: descriptors.identityByPriceKey,
+            legacySourceVariantIDsByPriceKey: descriptors.legacySourceVariantIDsByPriceKey
+        )
     }
 
     func refresh(_ request: GamePriceRequest) async throws -> PriceLookup {
@@ -25,20 +39,70 @@ struct PokemonPriceAdapter: GamePriceAdapter {
         let variant = request.variant
         let pokemonPrintRun = request.pokemonPrintRun
         guard card.game == game else { throw PriceQuoteError.identityMismatch }
-        if let product = PokemonReviewedMarketProduct.entry(cardID: card.printingID, variantID: variant?.id) {
-            guard pokemonPrintRun == nil, card.language == "en", card.setID == product.setID,
-                  ProductCatalogIdentity.numbersMatch(product.number, card.cardNumber) else {
+        let signedMapping = marketPrices.resolvedMapping(
+            cardID: card.printingID,
+            game: card.game,
+            variant: variant,
+            printRun: pokemonPrintRun
+        )
+        let bundledProduct = pokemonPrintRun == nil
+            ? PokemonReviewedMarketProduct.entry(cardID: card.printingID, variantID: variant?.id)
+            : nil
+        if let bundledProduct {
+            guard card.language == "en", card.setID == bundledProduct.setID,
+                  ProductCatalogIdentity.numbersMatch(bundledProduct.number, card.cardNumber) else {
                 throw PriceQuoteError.identityMismatch
             }
-            return try await marketPrices.quote(for: product, minimumFetchedAt: request.minimumFetchedAt,
-                allowsStaleFallback: request.allowsHistoricalFallback)
         }
-        if PokemonReviewedMarketProduct.usesReviewedVariantsOnly(cardID: card.printingID, setID: card.setID) {
-            if let promo = PokemonDeltaReignCatalog.card(card.printingID), promo.isPromo, pokemonPrintRun == nil,
-               card.language == "en", promo.setID == card.setID,
-               ProductCatalogIdentity.numbersMatch(promo.number, card.cardNumber),
-               promo.printings.contains(where: { $0.variant.id == variant?.id }) { return .unavailable(nil) }
-            throw PriceQuoteError.identityMismatch
+        if case .signed = signedMapping {
+            if PokemonReviewedMarketProduct.usesReviewedVariantsOnly(cardID: card.printingID, setID: card.setID),
+               bundledProduct == nil {
+                guard card.language == "en" else { throw PriceQuoteError.identityMismatch }
+            }
+        } else {
+            if let product = bundledProduct {
+                return try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(true) {
+                    try await marketPrices.quote(
+                        for: product,
+                        cardID: card.printingID,
+                        minimumFetchedAt: request.minimumFetchedAt,
+                        allowsStaleFallback: request.allowsHistoricalFallback
+                    )
+                }
+            }
+            if PokemonReviewedMarketProduct.usesReviewedVariantsOnly(cardID: card.printingID, setID: card.setID) {
+                if let promo = PokemonDeltaReignCatalog.card(card.printingID), promo.isPromo, pokemonPrintRun == nil,
+                   card.language == "en", promo.setID == card.setID,
+                   ProductCatalogIdentity.numbersMatch(promo.number, card.cardNumber),
+                   promo.printings.contains(where: { $0.variant.id == variant?.id }) { return .unavailable(nil) }
+                throw PriceQuoteError.identityMismatch
+            }
+        }
+        if let resolvedMapping = signedMapping {
+            return try await PokemonLivePriceSelection.resolve(
+                cardID: card.printingID,
+                variant: variant,
+                printRun: pokemonPrintRun,
+                fetchMirror: {
+                    try await TCGCSVPriceMirror.$awaitsRevalidation.withValue(true) {
+                        try await marketPrices.quote(
+                            for: resolvedMapping,
+                            cardID: card.printingID,
+                            variant: variant,
+                            printRun: pokemonPrintRun,
+                            minimumFetchedAt: request.minimumFetchedAt,
+                            allowsStaleFallback: request.allowsHistoricalFallback,
+                            retry: !request.allowsHistoricalFallback
+                        )
+                    }
+                },
+                fetchTCGdex: {
+                    if let catalogRefreshOverride = request.catalogRefreshOverride {
+                        return try await catalogRefreshOverride()
+                    }
+                    return try await refreshCatalog(card: card, variant: variant, pokemonPrintRun: pokemonPrintRun)
+                }
+            )
         }
         let catalog: PriceLookup
         do {

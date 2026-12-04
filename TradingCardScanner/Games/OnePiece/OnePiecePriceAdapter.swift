@@ -110,10 +110,6 @@ struct OnePiecePriceAdapter: GamePriceAdapter {
               latest.printingByID[id]?.marketMappings.contains(mapping) == true else {
             throw PriceQuoteError.identityMismatch
         }
-        if case var .price(price) = quote {
-            price.catalogIdentity = Self.mappingIdentity(mapping)
-            return .price(price)
-        }
-        return quote
+        return quote.withCatalogIdentity(Self.mappingIdentity(mapping))
     }
 }
