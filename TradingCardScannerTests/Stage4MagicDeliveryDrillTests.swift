@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SwiftData
 import XCTest
 @testable import TradingCardScanner
 
@@ -448,6 +449,151 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
             _ = try await MagicPriceAdapter(scryfall: scryfall).refresh(request)
             XCTFail("Without the local catalog a missing card is not found")
         } catch ScryfallError.cardNotFound {}
+    }
+
+    /// Stage 4, PR 4.6: owned copies saved from local printings keep their
+    /// collection key, price key, Browse quote key, stored quote and portfolio
+    /// value when the collection accepts a newer revision in local authority.
+    /// A refresh that finds the same Scryfall prices then changes nothing.
+    @MainActor
+    func testPortfolioCarriesAcrossAnAcceptedRevisionWithNoPriceChange() async throws {
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let context = container.mainContext
+        let source = try coordinator(.localAuthority)
+        let accepted = Locked<[Int]>([])
+        await source.bind { catalog in
+            accepted.mutate { $0.append(catalog.manifest.payload.revision) }
+            return true
+        }
+        // Four owned copies across sets, finishes and treatments: Alpha
+        // nonfoil, a foil reprint, an etched Commander Legends card with frame
+        // effects, and a showcase nonfoil.
+        let picks: [(set: String, id: String, finish: PhysicalVariant, usd: String)] = [
+            ("lea", "b0faa7f2-b547-42c4-a810-839da50dadfe", .nonfoil, "2.00"),
+            ("2x2", "bd35664f-b99d-46b6-988e-8f2814b0a854", .foil, "15.25"),
+            ("cmr", "006d1cf4-bdf2-4ed3-8583-38309807ce93", .etched, "40.50"),
+            ("soa", "009bad41-5e96-4bb3-9f5e-66500fb8af29", .nonfoil, "0.35"),
+        ]
+        let revision1 = await source.catalog()
+        var owned: [ScryfallCard] = []
+        for pick in picks {
+            let found = try await revision1.card(id: pick.id, inSet: pick.set)
+            owned.append(try XCTUnwrap(found, pick.id))
+        }
+        @Sendable func liveJSON(_ card: ScryfallCard, _ finish: PhysicalVariant, _ usd: String) -> String {
+            func list(_ values: [String]?) -> String {
+                "[" + (values ?? []).map { "\"\($0)\"" }.joined(separator: ",") + "]"
+            }
+            let priceField = finish == .etched ? "usd_etched" : finish == .foil ? "usd_foil" : "usd"
+            return """
+            {"id":"\(card.id)","name":"\(card.name)","set":"\(card.setCode.lowercased())",\
+            "set_name":"\(card.setName)","collector_number":"\(card.collectorNumber)","lang":"en",\
+            "digital":false,"finishes":\(list(card.finishes)),"frame_effects":\(list(card.frameEffects)),\
+            "promo_types":\(list(card.promoTypes)),"prices":{"\(priceField)":"\(usd)"}}
+            """
+        }
+
+        // Save each copy from its local printing, as Browse does in authority,
+        // and give it a dated Scryfall quote.
+        let store = CollectionStore(context: context)
+        let dated = Date.now.addingTimeInterval(-2 * 86_400)
+        var rows: [(collectionKey: String, priceKey: String)] = []
+        for (card, pick) in zip(owned, picks) {
+            let key = try store.add(.magic(card), resolved: .init(variant: pick.finish, resolution: .userConfirmed))
+                .collectionKey
+            let row = try XCTUnwrap(context.fetch(FetchDescriptor<CollectedCard>(
+                predicate: #Predicate { $0.collectionKey == key })).first)
+            let live = IdentifiedCard.magic(try JSONDecoder().decode(ScryfallCard.self,
+                from: Data(liveJSON(card, pick.finish, pick.usd).utf8)))
+            XCTAssertTrue(PriceStore(context: context).storeOwnedPrice(
+                CardPricing.price(for: live, variant: pick.finish,
+                                  magicTreatments: live.magicTreatments(for: pick.finish), at: dated),
+                collectionKey: row.collectionKey, at: dated, refreshCheckedAt: dated), pick.id)
+            rows.append((row.collectionKey, row.priceKey))
+        }
+        try context.save()
+        let epoch = dated.addingTimeInterval(-86_400)
+        func portfolio() -> (Money, Int) {
+            let computed = PortfolioReplaySnapshotBuilder.compute(context: ModelContext(container), epoch: epoch,
+                                                                  through: .now, timeZone: .current)
+            return (computed.valuation.value, computed.valuation.unpricedCount)
+        }
+        func quotes() throws -> [Double?] {
+            let prices = PriceStore(context: ModelContext(container))
+            return try rows.map { try XCTUnwrap(prices.record(forKey: $0.priceKey)).effectiveUnitMarketPriceUSD }
+        }
+        let valueBefore = portfolio()
+        XCTAssertEqual(valueBefore.0, try XCTUnwrap(Money(rounding: 58.10)))
+        XCTAssertEqual(valueBefore.1, 0)
+        XCTAssertEqual(try quotes(), [2.0, 15.25, 40.5, 0.35])
+
+        // Revision 2 changes the catalog: an unowned printing merges into the
+        // first owned one. The collection accepts it.
+        let unowned = "00000000-0000-4000-8000-000000000b01"
+        server.publish(try MagicDrillFixture.release(
+            revision: 2, parent: bundled, ancestors: ["1": bundled.manifestSHA256],
+            replacing: ["supplement:migrations": Data("""
+            {"migrations":{"\(unowned)":{"strategy":"merge","target":"\(owned[0].id)"}}}
+            """.utf8)]))
+        let result = await source.refresh(force: true)
+        guard case .activated(revision: 2, _) = result else { return XCTFail("\(result)") }
+        XCTAssertEqual(accepted.value, [2])
+        let revision2 = await source.catalog()
+        XCTAssertEqual(try revision2.migratedID(for: unowned), owned[0].id)
+
+        for ((card, pick), row) in zip(zip(owned, picks), rows) {
+            XCTAssertEqual(try revision2.migratedID(for: card.id), card.id, "An owned printing is not migrated")
+            let found = try await revision2.card(id: card.id, inSet: pick.set)
+            let current = try XCTUnwrap(found, pick.id)
+            XCTAssertEqual(IdentifiedCard.magic(current).collectionKey(variant: pick.finish), row.collectionKey)
+            let set = CatalogSet(catalogID: .init(game: .magic, providerID: pick.set), name: current.setName,
+                                 code: current.setCode, logoURL: nil, symbolURL: nil, cardCount: nil,
+                                 releaseDate: nil, sortRank: 0)
+            XCTAssertEqual(CatalogQuoteKey.make(for: BrowseCatalog.magicSummary(current, in: set),
+                                                variant: pick.finish).rawValue, row.priceKey, pick.id)
+        }
+        XCTAssertEqual(try quotes(), [2.0, 15.25, 40.5, 0.35], "Accepting a revision moves no stored quote")
+        XCTAssertEqual(portfolio().0, valueBefore.0)
+
+        // A full refresh through the authority catalog finds the same prices.
+        let collectionRequests = Locked(0)
+        MagicDrillURLProtocol.handler = { request in
+            guard request.url?.path == "/cards/collection" else { return (404, [:], Data()) }
+            collectionRequests.mutate { $0 += 1 }
+            let cards = zip(owned, picks).map { liveJSON($0, $1.finish, $1.usd) }.joined(separator: ",")
+            return (200, ["Content-Type": "application/json"],
+                    Data(#"{"object":"list","not_found":[],"data":["# .utf8) + Data(cards.utf8) + Data("]}".utf8))
+        }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MagicDrillURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session,
+                                       pacer: ScryfallRequestPacer(searchSpacing: .zero, generalSpacing: .zero))
+        let root = self.root!
+        let magic = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
+            rolloutMode: .remoteAuthority, localCatalog: { source })
+        let worker = PriceRefreshModelActor(modelContainer: container)
+        await worker.configureGamePricing(PriceQuoteService(registry: .standard, adapters: try GamePriceAdapterRegistry(
+            adapters: [MagicPriceAdapter(catalogCoordinator: magic, scryfall: scryfall)])))
+        await worker.setScryfallServiceForTesting(scryfall)
+        let outcome = await worker.run(.init(usesPriceFallback: false, includeImported: true,
+            forceUnsupportedRetry: true, sortOldestFirst: false, maximumTargetCount: nil,
+            markRecentlyCheckedIfEmpty: false, intent: .manual), progress: { _ in }, shouldContinue: nil)
+        guard case let .completed(refresh) = outcome else { return XCTFail("\(outcome)") }
+        XCTAssertEqual(collectionRequests.value, 1, "One batch prices every owned copy")
+        XCTAssertEqual(refresh.priced, 4)
+        XCTAssertEqual(refresh.failed, 0)
+        XCTAssertFalse(refresh.changedPrices, "The same prices are no change")
+        XCTAssertFalse(refresh.providerUnreachable)
+        XCTAssertEqual(try quotes(), [2.0, 15.25, 40.5, 0.35])
+        let valueAfter = portfolio()
+        XCTAssertEqual(valueAfter.0, valueBefore.0)
+        XCTAssertEqual(valueAfter.1, 0)
+        let keys = try ModelContext(container).fetch(FetchDescriptor<CollectedCard>()).map(\.collectionKey)
+        XCTAssertEqual(Set(keys), Set(rows.map(\.collectionKey)), "No row is added, removed or rekeyed")
     }
 
     func testARevisionMustKeepPublishedMigrationHistory() throws {
