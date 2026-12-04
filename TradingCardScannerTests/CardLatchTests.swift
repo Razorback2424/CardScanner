@@ -1977,6 +1977,248 @@ final class CardLatchTests: XCTestCase {
         )
     }
 
+    func testReengageSuppressedPreservesDuplicateGuardAndEnablesHeldRepeat() {
+        var latch = CardLatch()
+        let card = subject(pokemon(223))
+        latch.engage(on: card, at: 0)
+
+        for step in 1...4 {
+            XCTAssertEqual(
+                latch.observeSubject(nil, cardPresent: false, at: Double(step) * 0.25),
+                .forwardSubject(nil)
+            )
+        }
+        XCTAssertNil(latch.latched)
+        XCTAssertFalse(latch.admits(card))
+
+        let reengaged = latch.reengageSuppressed(matching: card)
+        XCTAssertEqual(reengaged, card)
+        XCTAssertEqual(latch.latched, card)
+        XCTAssertFalse(latch.admits(card))
+        XCTAssertGreaterThanOrEqual(latch.heldMatchCount, 1)
+
+        latch.authorizeHeldRepeat(for: card.suppressionKey)
+        XCTAssertEqual(
+            latch.observeSubject(card, at: 1.25),
+            .forwardAuthorizedSubject(card)
+        )
+    }
+
+    func testBriefAbsenceReentryReengagesLatchAndAnnouncesHoldWithOriginalEncounterID() async {
+        let scanner = CardScanner()
+        let card = subject(pokemon(223))
+        var confirmedEncounters: [UUID] = []
+        var heldAnnouncements: [(ScanSubject, UUID?)] = []
+        scanner.onConfirmedSubjectCandidate = { _, encounterID, _, _ in
+            confirmedEncounters.append(encounterID)
+        }
+        scanner.onLatchHolding = { subject, encounterID in
+            heldAnnouncements.append((subject, encounterID))
+        }
+
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 0)
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 0.25)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(confirmedEncounters.count, 1)
+        let originalEncounterID = confirmedEncounters[0]
+
+        for offset in [0.5, 0.75, 1.0, 1.25] {
+            scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: offset)
+        }
+        await flushCameraCallbacks(scanner)
+        XCTAssertNil(scanner.latchedSubjectForTesting)
+
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 1.5)
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 1.75)
+        await flushCameraCallbacks(scanner)
+
+        XCTAssertEqual(confirmedEncounters.count, 1, "brief absence must not admit as a new scan")
+        XCTAssertEqual(scanner.latchedSubjectForTesting, card)
+        XCTAssertEqual(scanner.latchEncounterIDForTesting, originalEncounterID)
+        XCTAssertEqual(scanner.uiState.bandActivity, .duplicateHeld)
+        XCTAssertEqual(heldAnnouncements.count, 1)
+        XCTAssertEqual(heldAnnouncements.first?.0, card)
+        XCTAssertEqual(heldAnnouncements.first?.1, originalEncounterID)
+    }
+
+    func testSuppressedCertifiedSlabDoesNotOfferAddAnotherOnCertificateLessRead() async {
+        let scanner = CardScanner()
+        scanner.setSubjectMode(.slab)
+        scanner.drainVisionQueueForTesting()
+        let cardID = pokemon(223)
+        let certified = ScanSubject(identifier: cardID, slab: slabEvidence(certificate: "12345678"))
+        let withoutCert = ScanSubject(identifier: cardID, slab: slabEvidence(certificate: nil))
+        var confirmedEncounters: [UUID] = []
+        var heldAnnouncements: [(ScanSubject, UUID?)] = []
+        scanner.onConfirmedSubjectCandidate = { _, encounterID, _, _ in
+            confirmedEncounters.append(encounterID)
+        }
+        scanner.onLatchHolding = { subject, encounterID in
+            heldAnnouncements.append((subject, encounterID))
+        }
+
+        scanner.receiveFooterOutcomeForTesting(.identified(certified), at: 0)
+        scanner.receiveFooterOutcomeForTesting(.identified(certified), at: 0.25)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(confirmedEncounters.count, 1)
+
+        // Release latch cleanly within duplicate suppression window without leaving band.
+        for offset in [0.5, 0.75, 1.0, 1.25] {
+            scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: offset)
+        }
+        await flushCameraCallbacks(scanner)
+        XCTAssertNil(scanner.latchedSubjectForTesting)
+
+        // Re-read the same slab without reading the certificate: keeps suppression active,
+        // does not emit an unsatisfiable "Add another" hold offer.
+        scanner.receiveFooterOutcomeForTesting(.identified(withoutCert), at: 1.5)
+        scanner.receiveFooterOutcomeForTesting(.identified(withoutCert), at: 1.75)
+        await flushCameraCallbacks(scanner)
+
+        XCTAssertEqual(confirmedEncounters.count, 1)
+        XCTAssertEqual(scanner.latchedSubjectForTesting, certified)
+        XCTAssertEqual(scanner.uiState.bandActivity, .duplicateHeld)
+        XCTAssertTrue(heldAnnouncements.isEmpty,
+                      "Certificate-less read cannot satisfy the certified slab held-repeat permit")
+    }
+
+    func testVisibleCertifiedSlabOfferIsWithdrawnWhenCertificateIsLost() async {
+        let scanner = CardScanner()
+        scanner.setSubjectMode(.slab)
+        scanner.drainVisionQueueForTesting()
+        let cardID = pokemon(223)
+        let certified = ScanSubject(identifier: cardID, slab: slabEvidence(certificate: "12345678"))
+        let partial = ScanSubject(identifier: cardID, slab: slabEvidence(certificate: nil))
+        var offerKey: ScanSuppressionKey?
+        scanner.onLatchHolding = { subject, _ in offerKey = subject.suppressionKey }
+        scanner.onLatchReleased = { _, key in
+            if offerKey == key { offerKey = nil }
+        }
+        for frame in 0..<5 {
+            scanner.receiveFooterOutcomeForTesting(.identified(certified), at: Double(frame) * 0.25)
+        }
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(offerKey, certified.suppressionKey)
+
+        scanner.receiveFooterOutcomeForTesting(.identified(partial), at: 1.25)
+        scanner.receiveFooterOutcomeForTesting(.identified(partial), at: 1.50)
+        await flushCameraCallbacks(scanner)
+        XCTAssertNil(offerKey)
+        XCTAssertEqual(scanner.latchedSubjectForTesting, certified)
+
+        for frame in 0..<3 {
+            scanner.receiveFooterOutcomeForTesting(.identified(certified), at: 1.75 + Double(frame) * 0.25)
+        }
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(offerKey, certified.suppressionKey)
+    }
+
+    func testInterveningCardWithinSixSecondsReengagesSuppressedCardAndReleasesPrevious() async {
+        let scanner = CardScanner()
+        let cardA = subject(pokemon(223))
+        let cardB = subject(pokemon(204, code: "PAL"))
+        var confirmedEncounters: [UUID] = []
+        var releasedKeys: [ScanSuppressionKey] = []
+        var heldAnnouncements: [(ScanSubject, UUID?)] = []
+        scanner.onConfirmedSubjectCandidate = { _, encounterID, _, _ in
+            confirmedEncounters.append(encounterID)
+        }
+        scanner.onLatchReleased = { _, key in
+            releasedKeys.append(key)
+        }
+        scanner.onLatchHolding = { subject, encounterID in
+            heldAnnouncements.append((subject, encounterID))
+        }
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0.25)
+        await flushCameraCallbacks(scanner)
+        let encounterA = confirmedEncounters[0]
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardB), at: 0.5)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardB), at: 0.75)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.latchedSubjectForTesting, cardB)
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 1.0)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 1.25)
+        await flushCameraCallbacks(scanner)
+
+        XCTAssertEqual(confirmedEncounters.count, 2)
+        XCTAssertTrue(releasedKeys.contains(cardB.suppressionKey))
+        XCTAssertEqual(scanner.latchedSubjectForTesting, cardA)
+        XCTAssertEqual(scanner.latchEncounterIDForTesting, encounterA)
+        XCTAssertEqual(scanner.uiState.bandActivity, .duplicateHeld)
+        XCTAssertEqual(heldAnnouncements.last?.0, cardA)
+        XCTAssertEqual(heldAnnouncements.last?.1, encounterA)
+    }
+
+    func testHeldDuplicateHintFiresAfterThreeMatchesAndSkipsCatalogMiss() async {
+        let scanner = CardScanner()
+        let cardA = subject(pokemon(223))
+        let cardB = subject(pokemon(204, code: "PAL"))
+        var heldAnnouncements: [ScanSubject] = []
+        scanner.onLatchHolding = { subject, _ in
+            heldAnnouncements.append(subject)
+        }
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0.25)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0.5)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 0.75)
+        await flushCameraCallbacks(scanner)
+        XCTAssertTrue(heldAnnouncements.isEmpty, "2 held matches must not fire yet")
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardA), at: 1.0)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(heldAnnouncements, [cardA], "3rd held match must fire hold offer")
+
+        scanner.receiveFooterOutcomeForTesting(.identified(cardB), at: 2.0)
+        scanner.receiveFooterOutcomeForTesting(.identified(cardB), at: 2.25)
+        scanner.updateCatalogMissSuppressionKey(cardB.suppressionKey)
+        scanner.drainVisionQueueForTesting()
+
+        for offset in [2.5, 2.75, 3.0, 3.25] {
+            scanner.receiveFooterOutcomeForTesting(.identified(cardB), at: offset)
+        }
+        await flushCameraCallbacks(scanner)
+
+        XCTAssertEqual(heldAnnouncements, [cardA], "catalog miss must never publish duplicate offer")
+        XCTAssertEqual(scanner.uiState.bandActivity, .ready)
+    }
+
+    func testBandActivityTransitionsAndEmptyFrameHysteresis() async {
+        let scanner = CardScanner()
+        let card = subject(pokemon(223))
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .ready)
+
+        scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: true, at: 0)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .reading)
+
+        scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: 0.25)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .reading, "1 empty frame keeps reading via hysteresis")
+
+        scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: 0.5)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .ready)
+
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 0.75)
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 1.0)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .reading)
+
+        scanner.receiveFooterOutcomeForTesting(.identified(card), at: 1.25)
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .duplicateHeld)
+
+        scanner.pauseRecognition()
+        await flushCameraCallbacks(scanner)
+        XCTAssertEqual(scanner.uiState.bandActivity, .ready)
+    }
+
     private func committedSessionScan(identity: String) -> CommittedSessionScan {
         CommittedSessionScan(
             id: UUID(),

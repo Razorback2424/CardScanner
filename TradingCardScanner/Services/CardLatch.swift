@@ -82,6 +82,10 @@ struct CardLatch: Equatable {
     /// physical presentation exited.
     private var heldRepeatAuthorizationKey: ScanSuppressionKey?
 
+    var consumedKeys: Set<ScanSuppressionKey> {
+        Set(consumed.map(\.key))
+    }
+
     /// One printing that has already been counted, and what is known about
     /// whether it is still in front of the camera.
     private struct ConsumedPrinting: Equatable {
@@ -235,6 +239,23 @@ struct CardLatch: Equatable {
             !$0.hasLeft && ($0.key == confirmed.suppressionKey
                 || $0.subject.matchesKnownSlabIdentity(of: confirmed))
         }
+    }
+
+    /// Re-engages `latched` on an already-consumed printing whose suppression
+    /// memory has not left, without altering `consumed` or `hasLeft`.
+    @discardableResult
+    mutating func reengageSuppressed(matching confirmed: ScanSubject) -> ScanSubject? {
+        guard let matched = consumed.first(where: {
+            !$0.hasLeft && ($0.key == confirmed.suppressionKey
+                || $0.subject.matchesKnownSlabIdentity(of: confirmed))
+        }) else {
+            return nil
+        }
+        heldRepeatAuthorizationKey = nil
+        latched = matched.subject
+        heldMatchCount = max(heldMatchCount, 1)
+        consecutiveAbsences = 0
+        return matched.subject
     }
 
     mutating func engage(on identifier: ScanSubject, at now: CFAbsoluteTime) {

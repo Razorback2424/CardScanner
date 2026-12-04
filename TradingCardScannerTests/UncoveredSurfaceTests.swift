@@ -1174,6 +1174,67 @@ final class CameraPreviewSurfaceTests: XCTestCase {
         view.syncRecognitionCount(0)
         XCTAssertNil(scanRegionLayer.animation(forKey: "recognitionBorderFlash"))
     }
+
+    func testBandVisualStateResolutionPriority() {
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .scanned, camera: .duplicateHeld),
+            .scanned
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .issue, camera: .reading),
+            .issue
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .duplicateHeld, camera: .ready),
+            .duplicateHeld
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .resolving, camera: .duplicateHeld),
+            .reading
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .idle, camera: .ready),
+            .ready
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .idle, camera: .reading),
+            .reading
+        )
+        XCTAssertEqual(
+            ScannerBandVisualState.resolve(workflow: .idle, camera: .duplicateHeld),
+            .duplicateHeld
+        )
+    }
+
+    func testPreviewViewUpdatesBandStylingAcrossAllFiveStates() throws {
+        let view = PreviewView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
+        view.layoutIfNeeded()
+        let scanRegionLayer = try XCTUnwrap(view.previewLayer.sublayers?.last)
+        let dashLayer = try XCTUnwrap(scanRegionLayer.sublayers?.first)
+
+        XCTAssertEqual(view.visualState, .ready)
+        XCTAssertTrue(dashLayer.isHidden)
+        XCTAssertGreaterThan(scanRegionLayer.borderWidth, 0)
+
+        for state in [
+            ScannerBandVisualState.reading,
+            .scanned,
+            .duplicateHeld,
+            .issue,
+            .ready
+        ] {
+            view.setVisualState(state, animated: true)
+            XCTAssertEqual(view.visualState, state)
+            XCTAssertIdentical(view.previewLayer.sublayers?.last, scanRegionLayer)
+            if state == .duplicateHeld {
+                XCTAssertFalse(dashLayer.isHidden)
+                XCTAssertEqual(scanRegionLayer.borderWidth, 0)
+            } else {
+                XCTAssertTrue(dashLayer.isHidden)
+                XCTAssertGreaterThan(scanRegionLayer.borderWidth, 0)
+            }
+        }
+    }
 }
 
 @MainActor
