@@ -252,6 +252,9 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
         "one-piece/v1/releases/7/catalog-release.json": ("application/json", immutable, r2.IMMUTABLE),
         "yugioh/v1/releases/1/catalog-release.json": ("application/json", immutable, r2.IMMUTABLE),
         "yugioh/v1/releases/1/catalog.json": ("application/json", immutable, r2.IMMUTABLE),
+        # Content-addressed v2 sharded catalogs
+        **{f"{namespace}/{kind}/{'a' * 64}.json": ("application/json", immutable, r2.IMMUTABLE)
+           for namespace in ("yugioh/v2", "magic/v2") for kind in ("manifests", "shards")},
         # Immutable v2 price builds (including extensionless files & verified-build receipts)
         "market-prices/v2/builds/abc123/index.json": (json_utf8, immutable, r2.IMMUTABLE),
         "market-prices/v2/builds/abc123/tcgplayer/3/1/products": (json_utf8, immutable, r2.IMMUTABLE),
@@ -265,6 +268,8 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
         "magic/v1/current.json": ("application/json", "no-cache", r2.POINTER),
         "one-piece/v1/current.json": ("application/json", "no-cache", r2.POINTER),
         "yugioh/v1/current.json": ("application/json", "no-cache", r2.POINTER),
+        "yugioh/v2/current.json": ("application/json", "no-cache", r2.POINTER),
+        "magic/v2/current.json": ("application/json", "no-cache", r2.POINTER),
         "one-piece/v1/market-price-scope.json": ("application/json", "no-cache", r2.CATALOG_SCOPE),
         "yugioh/v1/market-price-scope.json": ("application/json", "no-cache", r2.CATALOG_SCOPE),
         # Mutable pricing metadata
@@ -322,6 +327,10 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/magic/v1/releases/1/catalog-release.json",
             "/one-piece/v1/releases/7/catalog-release.json",
             "/yugioh/v1/releases/1/catalog.json",
+            f"/yugioh/v2/manifests/{'a' * 64}.json",
+            f"/yugioh/v2/shards/{'b' * 64}.json",
+            f"/magic/v2/manifests/{'c' * 64}.json",
+            f"/magic/v2/shards/{'d' * 64}.json",
             "/market-prices/v2/builds/aabbcc/tcgplayer/3/1/prices",
             "/market-prices/v2/builds/aabbcc/index.json",
             "/market-prices/v2/builds/aabbcc/last-updated.txt",
@@ -346,6 +355,8 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/magic/v1/current.json",
             "/one-piece/v1/current.json",
             "/yugioh/v1/current.json",
+            "/yugioh/v2/current.json",
+            "/magic/v2/current.json",
             "/one-piece/v1/market-price-scope.json",
             "/yugioh/v1/market-price-scope.json",
             "/market-prices/v2/latest.json",
@@ -363,6 +374,8 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/market-prices/v1/index.json",
             "/market-prices/v1/tcgplayer/3/1/products",
             "/v1/current.json",
+            f"/magic/v2/shards/{'d' * 64}.json",
+            "/yugioh/v2/current.json",
         ):
             for query in (
                 "r2v=deadbeef",

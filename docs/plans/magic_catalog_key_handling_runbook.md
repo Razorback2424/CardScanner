@@ -62,7 +62,7 @@ reports, artifacts, logs, shell history, or documentation.
 
 The key ID must use the form:
 
-    magic-catalog-production-YYYY-MM-DD-01
+    magic-production-YYYY-MM-DD-01
 
 The repository needs only the non-secret key ID and the base64url public key.
 Owner input is still required for this pin:

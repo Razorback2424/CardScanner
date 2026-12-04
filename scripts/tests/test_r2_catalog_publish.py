@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import r2_catalog_publish as r2
+from catalog_sharding import build_manifest_payload, build_pointer_payload, canonical_bytes, encode_url, sha256_hex
 import market_price_feeds as feeds
 import market_price_v2 as v2
 
@@ -84,10 +85,16 @@ class FakeBucket:
         if item is None:
             return None
         return {"sha256": item["sha256"], "content_type": item["content_type"],
-                "cache_control": item["cache_control"]}
+                "cache_control": item["cache_control"], "etag": item["sha256"]}
 
-    def put(self, item):
+    def put(self, item, *conditions):
         with self.lock:
+            existing = self.objects.get(item["key"])
+            if conditions == ("--if-none-match", "*") and existing is not None:
+                raise r2.PublishError("R2 rejected a concurrent create")
+            if conditions and conditions[0] == "--if-match" and (
+                    existing is None or existing["sha256"] != conditions[1]):
+                raise r2.PublishError("R2 rejected a concurrent replacement")
             self.puts.append(item["key"])
             self.objects[item["key"]] = {"body": item["path"].read_bytes(), "sha256": item["sha256"],
                                          "content_type": item["content_type"],
@@ -656,6 +663,82 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         self.rules = r2.HostingRules.load(ROOT / "firebase.json")
         self.bucket = FakeBucket()
 
+    def stage_sharded_catalog(self, revision, predecessor=None):
+        site = self.root / f"sharded-{revision}"
+        namespace = "yugioh/v2"
+        timestamp = "2026-12-03T00:00:00Z"
+
+        def envelope(payload):
+            # The transport tests exercise the verified artifact's structure.
+            # Signature verification is exercised by the native publisher.
+            return canonical_bytes({"keyID": "yugioh-production-fixture",
+                                    "payload": encode_url(canonical_bytes(payload)),
+                                    "signature": encode_url(bytes(64))})
+
+        previous_path = predecessor / namespace / "current.json" if predecessor else None
+        previous_manifest = next((predecessor / namespace / "manifests").glob("*.json")).stem if predecessor else None
+        shard_data = canonical_bytes({"fixtureRevision": revision})
+        shard_hash = sha256_hex(shard_data)
+        shard = f"{namespace}/shards/{shard_hash}.json"
+        manifest = build_manifest_payload(
+            game="yugioh", revision=revision, status="approved", generation=f"fixture-{revision}",
+            policy_version="fixture", captured_at=timestamp, review_id="fixture",
+            parent_revision=revision - 1 if predecessor else None, parent_manifest_sha256=previous_manifest,
+            summary={"printingCount": 1},
+            shard_entries=[{"id": "meta", "kind": "metadata", "path": shard,
+                            "sha256": shard_hash, "bytes": len(shard_data)}],
+        )
+        signed_manifest = envelope(manifest)
+        pointer = build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest, published_at=timestamp)
+        files = {shard: shard_data, pointer["manifestPath"]: signed_manifest,
+                 f"{namespace}/current.json": envelope(pointer)}
+        for key, data in files.items():
+            path = site / key
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        return site, r2.build_catalog_metadata(
+            site, namespace, revision, previous_revision=revision - 1 if predecessor else None,
+            previous_pointer_path=previous_path, rules=self.rules,
+        )
+
+    def test_sharded_catalog_verifies_all_references_and_writes_pointer_last(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        self.publish_catalog(first, metadata)
+        pointer = "yugioh/v2/current.json"
+        self.assertEqual(self.bucket.puts[-1], pointer)
+        self.assertEqual(self.bucket.objects[pointer]["cache_control"], "no-cache")
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        shard = next((second / "yugioh/v2/shards").glob("*.json"))
+        data = shard.read_bytes()
+        shard.write_bytes(b"corrupt")
+        with self.assertRaisesRegex(r2.PublishError, "content hash or size"):
+            self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (first / pointer).read_bytes())
+        shard.write_bytes(data)
+        self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.puts[-1], pointer)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (second / pointer).read_bytes())
+        for key in metadata["immutableFiles"]:
+            self.assertIn(key, self.bucket.objects)
+        self.assertEqual(self.publish_catalog(second, next_metadata)["uploaded"], 0)
+
+    def test_sharded_catalog_concurrent_pointer_change_refuses_stale_activation(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        self.publish_catalog(first, metadata)
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        pointer = "yugioh/v2/current.json"
+        put = self.bucket.put
+
+        def simulate_concurrent_change(item, *conditions):
+            if item["key"] == pointer:
+                self.bucket.objects[pointer]["sha256"] = "new-pointer-etag"
+            put(item, *conditions)
+
+        self.bucket.put = simulate_concurrent_change
+        with self.assertRaisesRegex(r2.PublishError, "concurrent replacement"):
+            self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (first / pointer).read_bytes())
+
     def stage_catalog(self, name, namespace, revision, payload, *, previous_revision=None, previous_pointer=None,
                       extra_files=(), scope_groups=None):
         site = self.root / name / "site"
@@ -860,6 +943,60 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
             "magic/v1/releases/1/catalog-payload.json",
             "magic/v1/releases/1/catalog-release.json",
         ])
+
+
+
+class ShardedAnchorArgumentTests(unittest.TestCase):
+    def test_yugioh_anchors_to_its_v1_seed_and_magic_to_its_bundled_manifest(self):
+        seed = Path("/seed.json")
+        self.assertEqual(r2.sharded_anchor_arguments("yugioh", seed, None, False, 4), ["--bundle", str(seed)])
+        self.assertEqual(r2.sharded_anchor_arguments("magic", None, "a" * 64, False, 3),
+                         ["--bundled-anchor", "a" * 64])
+        self.assertEqual(r2.sharded_anchor_arguments("magic", None, None, True, 1), ["--genesis", "true"])
+
+    def test_rejects_missing_mixed_or_late_genesis_anchors(self):
+        for arguments in (("yugioh", None, None, False, 4), ("yugioh", Path("/s"), None, True, 4),
+                          ("magic", None, None, False, 2), ("magic", None, "a" * 64, True, 1),
+                          ("magic", Path("/s"), "a" * 64, False, 2), ("magic", None, None, True, 2),
+                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2)):
+            with self.subTest(arguments=arguments), self.assertRaises(r2.PublishError):
+                r2.sharded_anchor_arguments(*arguments)
+
+
+class ShardedContentValidationTests(unittest.TestCase):
+    def stage(self, site, *, summary=None):
+        import test_build_magic_catalog as builder_fixture
+        from build_magic_catalog import build_magic_v2
+        fixture = builder_fixture.MagicV2BuilderTests()
+        fixture.setUp()
+        source = site.parent / f"{site.name}-source"
+        builder_fixture.capture(source, fixture.sets, fixture.cards)
+        manifest, shards, _ = build_magic_v2(source, fixture.descriptors, fixture.families)
+        if summary:
+            manifest = {**manifest, "summary": {**manifest["summary"], **summary}}
+
+        def envelope(payload):
+            return canonical_bytes({"keyID": "magic-production-fixture",
+                                    "payload": encode_url(canonical_bytes(payload)),
+                                    "signature": encode_url(bytes(64))})
+
+        signed_manifest = envelope(manifest)
+        pointer = build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
+                                        published_at="2026-12-03T00:00:00Z")
+        for key, data in {**shards, pointer["manifestPath"]: signed_manifest,
+                          "magic/v2/current.json": envelope(pointer)}.items():
+            (site / key).parent.mkdir(parents=True, exist_ok=True)
+            (site / key).write_bytes(data)
+
+    def test_a_signed_magic_tree_must_also_hold_a_consistent_catalog(self):
+        with tempfile.TemporaryDirectory() as folder:
+            valid, invalid = Path(folder) / "valid", Path(folder) / "invalid"
+            self.stage(valid)
+            self.stage(invalid, summary={"printingCount": 1})
+            r2.validate_sharded_catalog_content(valid, "magic/v2")
+            r2.validate_sharded_catalog_content(invalid, "yugioh/v2")
+            with self.assertRaisesRegex(r2.PublishError, "summary"):
+                r2.validate_sharded_catalog_content(invalid, "magic/v2")
 
 
 if __name__ == "__main__":
