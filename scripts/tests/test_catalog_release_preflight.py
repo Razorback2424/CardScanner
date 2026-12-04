@@ -26,6 +26,29 @@ class PreflightTests(unittest.TestCase):
         with self.assertRaises(preflight.PreflightError):
             preflight.budget("pokemon", "envelope")
 
+    def test_magic_v2_budgets_match_the_swift_limits_switch(self):
+        import re
+        text = (preflight.ROOT / "TradingCardScanner/Services/CatalogChannelWire.swift").read_text()
+        block = re.search(r'case "magic":\s*return CatalogV2Limits\((.*?)\)\n', text, re.DOTALL).group(1)
+        swift = {name: eval(value.replace("_", "")) for name, value in
+                 re.findall(r"(\w+): ([\d_ *]+)", block)}
+        self.assertEqual(swift, {"maximumManifestBytes": 8 * MIB, "maximumShardBytes": 16 * MIB,
+                                 "maximumTotalCatalogBytes": 256 * MIB})
+        self.assertEqual(preflight.budget("magic-v2", "manifest"), swift["maximumManifestBytes"])
+        self.assertEqual(preflight.budget("magic-v2", "shard"), swift["maximumShardBytes"])
+        self.assertEqual(preflight.budget("magic-v2", "total"), swift["maximumTotalCatalogBytes"])
+        self.assertEqual(preflight.budget("magic-v2", "pointer"), 16 * 1024)
+        with self.assertRaises(preflight.PreflightError):
+            preflight.budget("magic-v2", "payload")
+
+    def test_tree_check_reports_manifest_largest_shard_and_total(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tree = Path(directory)
+            (tree / "manifest.json").write_text(json.dumps({"shards": [{"bytes": 15 * MIB}, {"bytes": 2}]}))
+            self.assertEqual(preflight.main(["--game", "magic-v2", "--tree", str(tree)]), 0)
+            (tree / "manifest.json").write_text(json.dumps({"shards": [{"bytes": 16 * MIB}]}))
+            self.assertEqual(preflight.main(["--game", "magic-v2", "--tree", str(tree)]), 1)
+
     def test_parses_underscored_and_unspaced_factors(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

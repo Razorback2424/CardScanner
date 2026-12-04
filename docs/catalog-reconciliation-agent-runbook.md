@@ -339,9 +339,9 @@ owner-controlled configuration (see the [key handling runbook](plans/magic_catal
 makes Magic a full offline catalog of English paper printings, with Scryfall
 still supplying prices.
 
-Magic has never had a reconciliation pass, because a live provider catalog
-had nothing to certify. Stage 4 changes that: once Magic ships its own
-printings, they need the same ledger and gates as the other games.
+Magic's first Stage 4 reconciliation pass used December 3 Scryfall and TCGCSV
+captures. The local catalog and signed delivery remain subject to the
+[Stage 4 gates](plans/offline-catalog-delivery-stage-4.md#gates).
 
 **Decisions already in force:**
 - A Scryfall card ID is the printing identity, including after selection.
@@ -354,14 +354,16 @@ printings, they need the same ledger and gates as the other games.
 
 **Tools that exist:**
 - `catalog_exceptions.py` already accepts `magic` rows.
-- `catalog_parity.py magic` reads a retained Scryfall sets file and JSONL
-  directory. It is fixture-tested but not yet required in CI. The delivery
-  plan requires it before the Stage 4 migration.
+- `catalog_parity.py magic` compares retained Scryfall captures or a capture
+  and its v2 projection. Catalog coverage CI runs the fixture with the Swift
+  set-directory builder.
 - `build_magic_printing_families.py --check` replays the scanner's ambiguous
   footer families from pinned Scryfall inputs.
 - `audit_magic_set_products.py` and `audit_set_pricing.py` cover set-name
   and product lookup.
-- `build_magic_catalog.py`, the Stage 4 builder, does not exist yet.
+- `capture_magic_source.py`, `build_magic_catalog.py`, and
+  `reconcile_magic_catalog.py` produce the retained input receipt, local tree,
+  and reason-coded ledger.
 
 **Known gaps (2026-10-24, [set pricing audit](research/set-pricing-audit.md)):**
 - 321 of 662 Browse set names resolve to a marketplace group, and 341 are
@@ -372,18 +374,14 @@ printings, they need the same ledger and gates as the other games.
 - Seven sets use long set codes that need special handling
   ([list](research/catalog-variant-coverage-2026-10-15/magic-long-code-sets.csv)).
 
-**First pass (proposed, not implemented):**
-1. Capture one day's `default-cards` bulk file and `/sets` response to the
-   SSD and record their hashes.
-2. Write a Magic ledger writer on `catalog_exceptions.row()`. Candidate
-   reason codes: a printing with no marketplace ID; a marketplace ID whose
-   product disagrees on name, set or number; an etched finish with no etched
-   product; a set name with no marketplace group; and out-of-scope printings
-   (non-English, digital, oversized), which are recorded but not counted as
-   gaps.
-3. Use the first ledger to choose rules by root cause, the same way as the
-   other games. The Stage 4 gate (parity against Scryfall's live sets and
-   printings for the same day) must pass before `legacy-live` is removed.
+**First pass, December 3:** The [exception ledger](research/magic-catalog/exceptions-2026-12-03.json.gz)
+records 8,556 open rows (5,476 without a marketplace ID, 2,476 product
+pairs that need review, 604 without a marketplace group). Use
+`catalog_exceptions.py summarize` to inspect the counts. Common vendor number
+conventions and alternate titles need independent evidence before they can
+establish a mismatch. Hold fallback only for a conflicting printing–product
+pair identified by the ledger. Out-of-scope counts are separate from the open
+rows. The catalog retains English paper oversized printings for stored identity.
 
 ## Mistakes already made (do not repeat)
 
