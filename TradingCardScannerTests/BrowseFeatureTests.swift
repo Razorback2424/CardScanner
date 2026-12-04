@@ -267,6 +267,112 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         }
     }
 
+    /// The IDs in a `/cards/collection` request body.
+    private static func requestedCollectionIDs(_ loader: BrowseRefinementURLProtocol) -> [String] {
+        guard let body = loader.bodyData,
+              let object = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
+              let identifiers = object["identifiers"] as? [[String: Any]] else { return [] }
+        return identifiers.compactMap { $0["id"] as? String }
+    }
+
+    /// A live Scryfall card for a local summary, priced at `usd`.
+    private static func liveCardJSON(_ summary: CatalogCardSummary, usd: String) -> [String: Any] {
+        ["id": summary.providerID, "name": summary.name, "set": summary.setID.providerID,
+         "set_name": "Limited Edition Alpha", "collector_number": summary.collectorNumber, "lang": "en",
+         "digital": false, "finishes": ["nonfoil"], "prices": ["usd": usd]]
+    }
+
+    private func finalSortUpdate(_ catalog: BrowseCatalog, _ cards: [CatalogCardSummary]) async -> CatalogPriceUpdate? {
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: cards) { last = update }
+        return last
+    }
+
+    func testMagicLocalAuthoritySortPricesBatchThroughCardsCollection() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, _, _, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+        let directory = try await catalog.sets(for: .magic)
+        let alpha = try XCTUnwrap(directory.first { $0.providerID == "lea" })
+        let completeCards = try await catalog.completeLocalCards(in: alpha)
+        let visible = Array(try XCTUnwrap(completeCards).prefix(160))
+        let byID = Dictionary(visible.map { ($0.providerID.lowercased(), $0) }, uniquingKeysWith: { first, _ in first })
+        let gone = visible[3].providerID.lowercased()
+        let paths = BrowseRefinementPaths()
+        let batchSizes = BrowseRefinementPaths()
+        BrowseRefinementURLProtocol.setHandler { loader in
+            paths.append(loader.request.url?.path ?? "")
+            let ids = Self.requestedCollectionIDs(loader)
+            batchSizes.append(String(ids.count))
+            let found = ids.filter { $0.lowercased() != gone }.compactMap { byID[$0.lowercased()] }
+            let body: [String: Any] = [
+                "object": "list",
+                "not_found": ids.filter { $0.lowercased() == gone }.map { ["id": $0] },
+                "data": found.map { Self.liveCardJSON($0, usd: "\($0.collectorNumber).25") }
+            ]
+            loader.respond(try! JSONSerialization.data(withJSONObject: body))
+        }
+
+        let finalUpdate = await finalSortUpdate(catalog, visible)
+        let update = try XCTUnwrap(finalUpdate)
+        XCTAssertEqual(Set(paths.values), ["/cards/collection"], "No per-card detail request")
+        XCTAssertEqual(paths.values.count, 3, "160 printings take ⌈160/75⌉ requests")
+        XCTAssertTrue(batchSizes.values.allSatisfy { (Int($0) ?? 0) <= 75 })
+        for card in visible where card.providerID.lowercased() != gone {
+            XCTAssertEqual(update.prices[card.id], Double("\(card.collectorNumber).25"), card.name)
+        }
+        let missing = visible[3].id
+        XCTAssertNil(update.prices[missing], "A card Scryfall no longer has is not priced")
+        XCTAssertFalse(update.resolvedIDs.contains(missing), "Nor confirmed as unpriced")
+    }
+
+    func testMagicLocalAuthoritySortPricesRefuseAMismatchedOrFailedBatch() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, _, _, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+        let directory = try await catalog.sets(for: .magic)
+        let alpha = try XCTUnwrap(directory.first { $0.providerID == "lea" })
+        let completeCards = try await catalog.completeLocalCards(in: alpha)
+        let visible = Array(try XCTUnwrap(completeCards).prefix(10))
+        let byID = Dictionary(visible.map { ($0.providerID.lowercased(), $0) }, uniquingKeysWith: { first, _ in first })
+
+        // A card nobody asked for: no card in the batch is accepted.
+        BrowseRefinementURLProtocol.setHandler { loader in
+            let found = Self.requestedCollectionIDs(loader).compactMap { byID[$0.lowercased()] }
+            var data = found.map { Self.liveCardJSON($0, usd: "1.00") }
+            var stranger = data[0]
+            stranger["id"] = "00000000-0000-4000-8000-0000000000ff"
+            data.append(stranger)
+            let body: [String: Any] = ["object": "list", "not_found": [], "data": data]
+            loader.respond(try! JSONSerialization.data(withJSONObject: body))
+        }
+        let mismatchedUpdate = await finalSortUpdate(catalog, visible)
+        let mismatched = try XCTUnwrap(mismatchedUpdate)
+        XCTAssertTrue(mismatched.prices.isEmpty)
+        XCTAssertTrue(mismatched.resolvedIDs.isEmpty, "A mismatched batch confirms nothing")
+
+        // A response that omits a card with no `not_found` list to account
+        // for it is refused too.
+        BrowseRefinementURLProtocol.setHandler { loader in
+            let found = Self.requestedCollectionIDs(loader).dropFirst().compactMap { byID[$0.lowercased()] }
+            let body: [String: Any] = ["object": "list", "data": found.map { Self.liveCardJSON($0, usd: "1.00") }]
+            loader.respond(try! JSONSerialization.data(withJSONObject: body))
+        }
+        let unaccountedUpdate = await finalSortUpdate(catalog, visible)
+        let unaccounted = try XCTUnwrap(unaccountedUpdate)
+        XCTAssertTrue(unaccounted.prices.isEmpty)
+        XCTAssertTrue(unaccounted.resolvedIDs.isEmpty)
+
+        // A server error leaves every printing unresolved, not unpriced.
+        BrowseRefinementURLProtocol.setHandler { loader in loader.respond(Data("{}".utf8), statusCode: 500) }
+        let failed = await finalSortUpdate(catalog, visible)
+        await TCGdexCircuitBreaker.scryfallShared.recordSuccess()
+        XCTAssertTrue(failed?.prices.isEmpty ?? true)
+        XCTAssertTrue(failed?.resolvedIDs.isEmpty ?? true)
+    }
+
     func testMagicLocalAuthoritySearchesCardAndFaceNamesOffline() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
@@ -822,6 +928,13 @@ private final class BrowseRefinementRequestCount: @unchecked Sendable {
     var value: Int { lock.lock(); defer { lock.unlock() }; return count }
 }
 
+private final class BrowseRefinementPaths: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [String] = []
+    func append(_ value: String) { lock.lock(); defer { lock.unlock() }; items.append(value) }
+    var values: [String] { lock.lock(); defer { lock.unlock() }; return items }
+}
+
 private final class BrowseRefinementClock: @unchecked Sendable {
     private let lock = NSLock()
     private var instant = Date.now
@@ -847,6 +960,22 @@ private final class BrowseRefinementURLProtocol: URLProtocol, @unchecked Sendabl
         else { client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse)) }
     }
     override func stopLoading() {}
+
+    /// The request body; URLSession hands a protocol a body stream.
+    var bodyData: Data? {
+        if let body = request.httpBody { return body }
+        guard let stream = request.httpBodyStream else { return nil }
+        stream.open()
+        defer { stream.close() }
+        var data = Data()
+        var buffer = [UInt8](repeating: 0, count: 4_096)
+        while stream.hasBytesAvailable {
+            let count = stream.read(&buffer, maxLength: buffer.count)
+            guard count > 0 else { break }
+            data.append(buffer, count: count)
+        }
+        return data
+    }
 
     func respond(_ data: Data, statusCode: Int = 200) {
         guard let url = request.url,

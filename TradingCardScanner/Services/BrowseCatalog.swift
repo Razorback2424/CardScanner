@@ -2041,7 +2041,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
             if overlaidQuote { emit() }
         }
 
-        let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) })
+        let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) },
+                                     batchingMagic: await localMagicBrowse() != nil)
         let checkStartedAt = self.now()
         await preparePokemonBulkPrices(for: pending.flatMap { $0 })
         guard !Task.isCancelled else { return }
@@ -2230,7 +2231,37 @@ actor BrowseCatalog: BrowseCatalogProviding {
         sortPriceEvidence[id] = price
     }
 
-    private func providerGroups(from cards: [CatalogCardSummary]) -> [[CatalogCardSummary]] {
+    /// Scryfall's `/cards/collection` limit.
+    static let magicCollectionBatchSize = 75
+
+    /// Work groups for sort prices, one printing per group. With
+    /// `batchingMagic` (local authority, whose pages carry no prices), Magic
+    /// printings are grouped up to 75 at a time, so a visible range costs one
+    /// `/cards/collection` request per 75 printings instead of one each.
+    private func providerGroups(from cards: [CatalogCardSummary], batchingMagic: Bool = false) -> [[CatalogCardSummary]] {
+        let groups = printingGroups(from: cards)
+        guard batchingMagic else { return groups }
+        var result: [[CatalogCardSummary]] = []
+        var batchIndex: Int?
+        var batchPrintings = 0
+        for group in groups {
+            guard group.first?.game == .magic else {
+                result.append(group)
+                continue
+            }
+            if let index = batchIndex, batchPrintings < Self.magicCollectionBatchSize {
+                result[index] += group
+            } else {
+                batchIndex = result.count
+                batchPrintings = 0
+                result.append(group)
+            }
+            batchPrintings += 1
+        }
+        return result
+    }
+
+    private func printingGroups(from cards: [CatalogCardSummary]) -> [[CatalogCardSummary]] {
         var groups: [[CatalogCardSummary]] = []
         var indexes: [String: Int] = [:]
         for card in cards {
@@ -2291,6 +2322,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
         if summaries.first?.game == .pokemon {
             return await sortPokemonPriceGroup(for: summaries)
         }
+        if summaries.first?.game == .magic, let local = await localMagicBrowse() {
+            return try await sortMagicCollectionGroup(for: summaries, local: local)
+        }
         guard let representative = summaries.first(where: { $0.pokemonPrintRun == nil }) else {
             return SortPriceGroupResult(
                 slots: summaries.map {
@@ -2330,6 +2364,51 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 }
             )
         }
+    }
+
+    /// Prices local Magic printings from one `/cards/collection` request. The
+    /// live cards are priced in memory, as a detail fetch would be. A failed
+    /// request, or a response that does not match its requests, leaves every
+    /// printing unresolved, so nothing is shown as unpriced; a card Scryfall
+    /// lists as not found is unresolved too.
+    private func sortMagicCollectionGroup(
+        for summaries: [CatalogCardSummary], local: MagicLocalBrowse
+    ) async throws -> SortPriceGroupResult {
+        let unresolved = SortPriceGroupResult(slots: summaries.map { .init(id: $0.id, resolution: .unresolved) })
+        var ids: [String] = []
+        var seen: Set<String> = []
+        for summary in summaries where seen.insert(summary.providerID.lowercased()).inserted {
+            ids.append(summary.providerID)
+        }
+        guard !ids.isEmpty, ids.count <= Self.magicCollectionBatchSize else { return unresolved }
+        let collection: ScryfallCollectionResult
+        do {
+            collection = try await scryfall.fetchCollection(identifiers: ids.map { ScryfallCardIdentifier(id: $0) })
+        } catch {
+            if error is CancellationError || Task.isCancelled { throw CancellationError() }
+            return unresolved
+        }
+        try Task.checkCancellation()
+        let cardsByID = Dictionary(collection.cards.map { ($0.id.lowercased(), $0) },
+                                   uniquingKeysWith: { first, _ in first })
+        let classifications = PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ids, returnedIDs: collection.cards.map(\.id), notFoundIDs: collection.notFoundIDs)
+        guard !classifications.contains(.untrusted) else { return unresolved }
+        let matched = Set(zip(ids, classifications).filter { $0.1 == .matched }.map { $0.0.lowercased() })
+        let checkedAt = now()
+        var slots: [SortPriceSlot] = []
+        slots.reserveCapacity(summaries.count)
+        for summary in summaries {
+            let id = summary.providerID.lowercased()
+            guard matched.contains(id), let card = cardsByID[id],
+                  let set = local.browseSet(summary.setID.providerID) else {
+                slots.append(.init(id: summary.id, resolution: .unresolved))
+                continue
+            }
+            let details = CatalogCardDetails(card: .magic(card), set: set, retrievedAt: checkedAt)
+            slots.append(await sortPrice(for: summary, details: details))
+        }
+        return SortPriceGroupResult(slots: slots)
     }
 
     private func sortPokemonPriceGroup(
@@ -2854,6 +2933,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         // the highest current USD quote without changing their identities.
         var lookups: [PriceLookup] = []
         var quotes: [CatalogQuoteKey: NormalizedPrice] = [:]
+        var misses: [CatalogQuoteKey: ConfirmedQuoteMiss] = [:]
         for variant in details.card.variantEvidence.catalogVariants {
             let lookup = CardPricing.price(
                 for: details.card,
@@ -2863,12 +2943,17 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 at: details.retrievedAt
             )
             lookups.append(lookup)
-            quotes[CatalogQuoteKey.make(for: summary, variant: variant)] = lookup.usablePrice
+            let key = CatalogQuoteKey.make(for: summary, variant: variant)
+            quotes[key] = lookup.usablePrice
+            // As for a single finish: a named source's confirmed absence
+            // retires an older saved quote for that finish.
+            misses[key] = Self.confirmedMiss(lookup, checkedAt: details.retrievedAt)
         }
         return SortPriceSlot(
             id: summary.id,
             resolution: CatalogSortPriceResolution.aggregate(lookups),
-            quotes: quotes
+            quotes: quotes,
+            misses: misses
         )
     }
 

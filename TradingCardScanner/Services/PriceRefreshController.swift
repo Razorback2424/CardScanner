@@ -4886,26 +4886,28 @@ final class PriceRefreshController: ObservableObject {
 
         do {
             batchOutcome = "magic-batch"
-            let cards = try await scryfall.fetchCards(
+            let collection = try await scryfall.fetchCollection(
                 identifiers: printings.map { ScryfallCardIdentifier(id: $0.printingID) }
             )
             let cardsByID = Dictionary(
-                cards.map { ($0.id.lowercased(), $0) },
+                collection.cards.map { ($0.id.lowercased(), $0) },
                 uniquingKeysWith: { first, _ in first }
             )
             let classifications = classifyMagicBatchResponse(
                 requestedIDs: printings.map(\.printingID),
-                returnedIDs: Set(cardsByID.keys)
+                returnedIDs: collection.cards.map(\.id),
+                notFoundIDs: collection.notFoundIDs
             )
             if classifications.contains(.untrusted) {
                 batchOutcome = "untrusted"
                 return printings.map { PriceFetchOutcome(printing: $0, result: .unreachable) }
             }
             return zip(printings, classifications).map { printing, classification in
-                // Scryfall omits `not_found` identifiers from `data`. An
-                // omitted requested id is a provider data miss, never a
-                // network outage: it must be `.failed` so it cannot trip the
-                // unreachable diversion threshold.
+                // Scryfall lists an ID it no longer has in `not_found`. That
+                // is a provider data miss, never a network outage: it must be
+                // `.failed` so it cannot trip the unreachable diversion
+                // threshold. Following a merge to its new printing is open
+                // Stage 4 work.
                 guard classification == .matched,
                       let card = cardsByID[printing.printingID.lowercased()],
                       card.id.caseInsensitiveCompare(printing.printingID) == .orderedSame else {
@@ -4944,23 +4946,36 @@ final class PriceRefreshController: ObservableObject {
     enum MagicBatchClassification: Equatable, Sendable {
         case matched
         case failed
+        /// Scryfall listed the ID in `not_found`: it no longer has that card,
+        /// which removed and merged printings handle, not an outage.
+        case notFound
         /// The response cannot be matched to requests. Like an outage, it
         /// says nothing about any one card, so no card is stamped as failed.
         case untrusted
     }
 
+    /// Matches a `/cards/collection` answer to its requests. Every requested
+    /// ID must come back exactly once or be listed in `not_found`. A card
+    /// nobody asked for, a card returned twice, a `not_found` entry nobody
+    /// asked for, or an omitted card with no `not_found` list to account for
+    /// it means the response does not match its requests, so no card in the
+    /// batch is accepted.
     nonisolated static func classifyMagicBatchResponse(
         requestedIDs: [String],
-        returnedIDs: Set<String>
+        returnedIDs: [String],
+        notFoundIDs: [String]? = nil
     ) -> [MagicBatchClassification] {
-        let normalizedReturnedIDs = Set(returnedIDs.map { $0.lowercased() })
-        // A card nobody asked for means the response cannot be trusted to
-        // match cards to requests, so no card in the batch is accepted.
-        guard normalizedReturnedIDs.isSubset(of: Set(requestedIDs.map { $0.lowercased() })) else {
-            return requestedIDs.map { _ in .untrusted }
-        }
+        let untrusted = requestedIDs.map { _ in MagicBatchClassification.untrusted }
+        let returned = Set(returnedIDs.map { $0.lowercased() })
+        let requested = Set(requestedIDs.map { $0.lowercased() })
+        let notFound = Set((notFoundIDs ?? []).map { $0.lowercased() })
+        guard returned.count == returnedIDs.count, returned.isSubset(of: requested),
+              notFound.count == (notFoundIDs ?? []).count, notFound.isSubset(of: requested),
+              notFound.isDisjoint(with: returned),
+              notFoundIDs != nil || returned == requested,
+              requested.isSubset(of: returned.union(notFound)) else { return untrusted }
         return requestedIDs.map { id in
-            normalizedReturnedIDs.contains(id.lowercased()) ? .matched : .failed
+            returned.contains(id.lowercased()) ? .matched : .notFound
         }
     }
 

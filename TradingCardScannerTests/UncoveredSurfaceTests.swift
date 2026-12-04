@@ -2066,12 +2066,48 @@ final class PriceRefreshSnapshotSliceTests: XCTestCase {
         XCTAssertEqual(store.snapshot?.rows, [])
     }
 
-    func testMagicBatchMissingIDsAreFailedDataMisses() {
+    func testMagicBatchOmittedCardWithoutANotFoundListAcceptsNoCard() {
+        // Scryfall always lists unmatched IDs; a response that omits a card
+        // and the list cannot say what happened to it.
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["present", "missing"], returnedIDs: ["present"]
+        ), [.untrusted, .untrusted])
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["present", "ALSO"], returnedIDs: ["present", "also"]
+        ), [.matched, .matched], "A complete response needs no list")
+    }
+
+    func testMagicBatchWithADuplicateOrStrayNotFoundEntryAcceptsNoCard() {
+        let refused: [PriceRefreshController.MagicBatchClassification] = [.untrusted, .untrusted]
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["first", "second"], returnedIDs: ["first", "first", "second"], notFoundIDs: []
+        ), refused, "A card returned twice")
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["first", "gone"], returnedIDs: ["first"], notFoundIDs: ["gone", "stranger"]
+        ), refused, "A not-found entry nobody asked for")
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["first", "gone"], returnedIDs: ["first"], notFoundIDs: ["gone", ""]
+        ), refused, "A not-found entry with no ID")
+    }
+
+    func testMagicBatchNotFoundGapInTheMiddleKeepsTheOtherMatches() {
         let classifications = PriceRefreshController.classifyMagicBatchResponse(
-            requestedIDs: ["present", "missing"],
-            returnedIDs: ["present"]
+            requestedIDs: ["first", "GONE", "last"],
+            returnedIDs: ["first", "last"],
+            notFoundIDs: ["gone"]
         )
-        XCTAssertEqual(classifications, [.matched, .failed])
+        XCTAssertEqual(classifications, [.matched, .notFound, .matched])
+    }
+
+    func testMagicBatchWithAnUnaccountedCardAcceptsNoCard() {
+        // With a `not_found` list, a requested card in neither list means the
+        // response does not match its requests.
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["present", "silent"], returnedIDs: ["present"], notFoundIDs: []
+        ), [.untrusted, .untrusted])
+        XCTAssertEqual(PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["present", "both"], returnedIDs: ["present", "both"], notFoundIDs: ["both"]
+        ), [.untrusted, .untrusted])
     }
 
     func testMagicBatchWithAnUnrequestedCardAcceptsNoCard() {
