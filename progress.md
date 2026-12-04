@@ -1,3 +1,7 @@
+# 2026-12-04 — Magic Stage 4 local cards keep saved purchase links
+
+A source trace confirmed that a local-catalog Magic printing, which has no prices and no Scryfall purchase link, cannot clear a saved TCGplayer link. Refresh and import normalization write links only from live Scryfall responses. Adding a copy changes the link only when the card names an exact TCGplayer product. A new test locks this in: the saved link survives a local copy, and a local TCGplayer ID upgrades it to the exact product. No app code changed. 141 focused simulator tests pass. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
+
 # 2026-12-04 — Magic Stage 4 merged printings keep their prices
 
 With the local Magic catalog in authority, price refresh now follows Scryfall merges. When Scryfall reports a saved card's ID as not found and the catalog records it as merged, the refresh prices the row through the printing it merged into, with one more batched request, and the row keeps its stored ID. A one-card refresh and a single price check follow merges too. A deleted printing stays a plain miss. A failed follow-up request is handled like a failed first batch: no card is marked failed, but the paid fallback still runs. A merged card's detail screen still shows the saved copy; showing the merged printing there needs a decision. 597 focused simulator tests pass, with 1 skipped. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
