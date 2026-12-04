@@ -1,13 +1,33 @@
 # Offline catalog delivery · Stage 4 implementation plan (Magic)
 
-**Status** · draft implementation plan, 2026-12-03. **Not approved.** Written against `main` at `55779a92` plus the uncommitted price-refresh and price-authority work reviewed on 2026-12-03. That work's focused simulator suites passed on 2026-12-03 (291 executed, 8 live-network tests skipped, 0 failures); the full suite has not been rerun here. Revise this plan if the Stage 3 exit changes the assumptions below. Parent plan: [five-stage delivery plan](offline-catalog-delivery-plan.md#stage-4-offline-magic-catalog-scryfall-prices-stay). Reconciliation method: [agent runbook, Magic section](../catalog-reconciliation-agent-runbook.md#magic). How each claim below was checked: [verification log](#verification-log).
+**Status** · implementation in progress, 2026-12-03. The owner approved D1–D9 and directed completion of the Stage 2 and Stage 3 cutover prerequisites before Magic rollout work continues. This checkout is based on `008160be` on `integration/pokemon-price-authority-and-scanner-band`, ahead of `main` at `55779a92`. See the [parent delivery plan](offline-catalog-delivery-plan.md#stage-4-offline-magic-catalog-scryfall-prices-stay), [Magic reconciliation runbook](../catalog-reconciliation-agent-runbook.md#magic), and [verification log](#verification-log).
+
+## Implementation evidence before cutover work
+
+- Capture, full-tree parity, Swift set descriptors, the lazy Swift reader, and the raw-DEFLATE seed tools are implemented. The fresh Scryfall bulk capture at `2026-12-03T22:06:58.044Z` matched 108,459 English paper printings and 1,008 set descriptors. Of those sets, 975 have in-scope printings. The decoded shards total 44,860,625 bytes, including a 4,798,056-byte Oracle index.
+- The packed unsigned test seed verified at 8,989,806 bytes. Compared with a 272,975,855-byte ReleaseLocal simulator app, the projected increment is 3.29%. A paired packaged build and cold-launch measurement are still open. The staging and shipping seed flow requires an authentic published Magic envelope.
+- The focused ProfileLocal suite passed 95 simulator tests, including Swift/Python fixture parity, card treatment and purchase-link parity, a synthetic legacy-mode store reopening, and signed-seed lazy readback. A store upgrade under the active Magic v2 runtime remains part of the cutover gate.
+- A first public TCGCSV reconciliation captured 459 groups and 121,651 products. The [exception ledger](../research/magic-catalog/exceptions-2026-12-03.json.gz) records 5,476 printings without a marketplace ID, 604 sets needing a marketplace-group match, and 2,476 printings needing product evidence review. Out-of-scope counts are tracked separately. The first pass recorded zero confirmed vendor holds. The first draft flagged 16,683 printings for review; 14,207 of those differed from the vendor only by a `★`/`†`/letter suffix, a The List `SET-` prefix, a printed set size or zero padding, with matching name and group. `numbers_compatible` now accepts those, and the rows were re-derived from the recorded evidence because the source captures are no longer on the SSD. The remaining number-only rows (867) are real numbering differences such as art variants, Unknown Event cards and spreadsheet-mangled vendor numbers. Source captures are on the external SSD.
+- **Second implementation pass, 2026-12-03, uncommitted.** Simulator and offline evidence only; nothing was uploaded or signed with a production key.
+  - PR 4.1: a published printing that disappears without a Scryfall migration fails the build unless `--approved-removals` gives it a reason. An approved removal stays in `unresolvedPublishedIDs`, so it needs approval once.
+  - PR 4.3: number lookup tries the provider form first, then the OCR-corrected reading. Name search uses a lazily built title index.
+  - PR 4.5, partial: `MagicCatalogV2Coordinator` runs the shared channel with the bundled envelope as anchor. Local shadow activates hosted revisions without collection approval. Local authority waits for an acceptance callback before acknowledging. A transition must raise the revision and keep migration history. `Stage4MagicDeliveryDrillTests` (6 tests) covers fresh-install ancestry, parent-only rejection, deferred acceptance, offline relaunch with rollback refusal, a corrupt hosted shard, and migration history. Not yet done: runtime and `Info.plist` wiring, mismatch counts, interrupted-activation and low-disk drills.
+  - PR 4.6, partial: a `/cards/collection` response containing an unrequested card accepts no card from that batch. Automatic refresh waits 24 hours for priced Magic rows through `GamePriceAdapter.automaticRefreshInterval`; manual refresh and other games keep 8 hours. Not yet done: `not_found` decoding with migration follow-through, price-store reads for local cards, Browse sort batching, the ledger skip list.
+  - PR 4.9, partial: `classify_magic_catalog_change.py` reports `none`, `auto` or `review` per D5. `catalog_release_preflight.py --game magic-v2 --tree` checks manifest, largest shard and total against limits pinned to the Swift switch. `r2_catalog_publish.py` and `cloudflare_cache.py` accept `magic/v2`, guard the single-pointer conditional write, and anchor Magic through `--sharded-genesis` or `--sharded-bundled-anchor` (the Swift `verify-v2 --genesis` accepts only a parentless Magic revision 1). `Config/Cloudflare/catalog-cache-rules.json` now covers `yugioh/v2` and `magic/v2`; the live staging rules must be re-applied by the owner before either namespace is published. Not yet done: the `magic-catalog.yml` workflow, and checking R2's response to conditional writes against staging.
+- **Review fixes, 2026-12-04, uncommitted.** Simulator and offline evidence only.
+  - PR 4.1: a Scryfall ID that was migrated in an earlier revision and returns as a printing stops the build. The build report moved to a required `--report` path outside the tree.
+  - PR 4.5: shadow and authority keep separate channel state (`local-shadow/`, `local-authority/`), so a revision shadow acknowledged never restores as the authority catalog. Before `bind`, local authority's `refresh` and `reconcilePendingActivation` return `.disabled` and download nothing. Two drills were added.
+  - PR 4.6: a batch response with an unrequested card counts as an unreachable provider, so no card in it is stamped as failed. As with an outage, the batch still goes to the paid fallback when that is on. The 24-hour automatic cadence now also covers unpriced rows, rows that need artwork, imported metadata, the foreground stale check and the pending-fallback count.
+  - PR 4.9: the classifier reports mixed days under separate change names (`oracleAddedNeedsReview`, `oracleSetCodesNeedsReview`) instead of raising. v2 manifests and shards get `public,max-age=31536000,immutable`, the header the live verifier expects, and `verify_hosting_cache.py --static` now checks the v2 paths. `r2_catalog_publish.py` also validates Magic shard contents after the Swift verifier, which checks Magic signatures and digests only.
+  - Open from the review: a consumer that keeps a catalog through two later activations can lose its unpinned set shards, because readers take shards lazily. Name search opens every set that holds the title. Tile artwork order and the vendor number rule's prefix handling were left as they are.
+  - Follow-ups for PR 4.7 and 4.8: revisit shard lifetime once Browse and scan keep `MagicCatalogV2` references. Have the historical scan path skip sets released after the pre-modern cutoff before it opens shards, so reprinted staples stay cheap. At authority cutover, delete `local-shadow/`. Refresh only through the coordinator: its transition check uses the catalog the collection accepted, not the channel's pending release.
 
 ## Goal
 
 Magic becomes a local, signed catalog of English paper printings that Browse and scan read without a network connection. Scryfall remains the price provider and the image host. The `legacy-live` path stays available until the local catalog's coverage is equal or better and the gates below pass.
 
 **Done means:**
-- A fresh install with no network can browse every Browse-eligible Magic set, open any printing, and resolve a scanned modern footer (set code + collector number) to the correct Scryfall printing.
+- A fresh install with no network can browse every Browse-eligible Magic set and open every cataloged printing. Modern footers resolve to an exact printing or an explicit choice when ambiguous. Pre-modern titles offer a printing choice. Artwork appears when cached or when Scryfall is reachable.
 - An existing install upgrades without losing, re-identifying or orphaning any Magic collection row.
 - Prices come from Scryfall through the shared price store and freshness model, checked against the requested Scryfall ID. Prices shown offline carry their age and are never presented as current.
 - Catalog updates arrive through the shared v2 channel (signed pointer, signed manifest, content-addressed per-set shards) with a dedicated Magic signing key.
@@ -19,11 +39,15 @@ Magic becomes a local, signed catalog of English paper printings that Browse and
 | --- | --- | --- |
 | Set directory | `legacy-live`: live Scryfall `/sets`, filtered by `MagicCatalogPolicy`. A signed v1 set-descriptor release (`MagicCatalogRelease`, schema 1) and a bundled set seed exist, but no Magic release has ever been hosted (pointer 404 on 2026-10-25; absent from the 2026-11-26 origin inventory). | [`BrowseCatalog.magicSets`](../../TradingCardScanner/Services/BrowseCatalog.swift), [`MagicCatalogCoordinator`](../../TradingCardScanner/Services/MagicCatalogCoordinator.swift), [`MagicCatalogCore`](../../MagicCatalogCore/Sources/MagicCatalogCore/CatalogContract.swift) |
 | Browse pages and search | Live `/cards/search` with `unique=prints`, `include_variations=true`, `order=released`, `dir=desc`, through `ScryfallRequestPacer`. Each loaded page is cached by set and cursor. Page prices come from the search response. | [`BrowseRequestBuilder.scryfallSearchURL`, `loadMagicPage`, `magicCards`](../../TradingCardScanner/Services/BrowseCatalog.swift) |
-| Scan resolution | Live lookup by set, collector number and language. Ambiguous footers use bundled printing families (`MagicCatalogSeed/printing-families.json`), then fetch each family member live. Pre-modern frames use the bundled historical index. Resolved cards persist in `ResolvedMagicCardCache`. | [`MagicCatalogAdapter`](../../TradingCardScanner/Games/Magic/MagicCatalogAdapter.swift), [`MagicPrintingFamily`](../../TradingCardScanner/Services/MagicCatalogRegistry.swift), [`MagicHistoricalIndex`](../../TradingCardScanner/Services/MagicHistoricalIndex.swift) |
-| Prices | `MagicPriceAdapter` and collection refresh fetch one card per `/cards/:id` request. A paid-vendor fallback exists for rows Scryfall cannot price, keyed by vendor handles, not by catalog mappings. No catalog price authority is installed for Magic. | [`MagicPriceAdapter`](../../TradingCardScanner/Games/Magic/MagicPriceAdapter.swift), [`PriceRefreshController`](../../TradingCardScanner/Services/PriceRefreshController.swift), [`PriceFallbackQuoteResolver`](../../TradingCardScanner/Services/PriceFallbackQuoteResolver.swift) |
+| Set artwork | Each Browse set tile without artwork hints runs one live `/cards/search` for its set (`loadMagicSetArtwork`), preferring `art_crop` images, and caches the result. | [`BrowseCatalog.artwork(for:)`](../../TradingCardScanner/Services/BrowseCatalog.swift) |
+| Scan resolution | Modern footers: live lookup by set, collector number and language. Ambiguous footers use bundled printing families (`MagicCatalogSeed/printing-families.json`), then fetch each family member live. A resolved footer is kept in `ResolvedMagicCardCache`: at most 512 entries in purgeable `Caches/`, keyed by request URL, fresh for 24 h and reused when stale only during an outage. **Pre-modern frames** use `historical-live`: OCR reads the title, then an exact-name Scryfall search (`lang:en game:paper date<2014-07-18`) lists the printings, and the chosen one is fetched again by ID. The bundled `MagicHistoricalIndex` path is a pilot that is off in production (`historicalEnabled = false`). | [`MagicCatalogAdapter`](../../TradingCardScanner/Games/Magic/MagicCatalogAdapter.swift), [`MagicPrintingFamily`](../../TradingCardScanner/Services/MagicCatalogRegistry.swift), [`ScryfallService.historicalPrintings`](../../TradingCardScanner/Services/TCGdexService.swift), [`CardScanner`](../../TradingCardScanner/Services/CardScanner.swift) |
+| Prices | Collection refresh already batches up to 75 Magic printings per `/cards/collection` request and matches results by ID (`catalogRequestBatches`, `fetchBatch`). It does not decode `not_found` and silently ignores returned IDs it did not ask for. A single price check (`MagicPriceAdapter`) and Browse sort-by-price (`sortPriceGroup` → `details(for:)`) fetch one card per request. Automatic refresh runs every 8 h for every game; Browse rechecks a missing price after 6 h and a priced one after 24 h. | [`PriceRefreshController`](../../TradingCardScanner/Services/PriceRefreshController.swift), [`MagicPriceAdapter`](../../TradingCardScanner/Games/Magic/MagicPriceAdapter.swift), [`BrowseCatalog`](../../TradingCardScanner/Services/BrowseCatalog.swift) |
+| Vendor fallback and links | The paid-vendor fallback looks up a Magic printing by its TCGplayer product ID, which comes from Scryfall's `tcgplayer_id` / `tcgplayer_etched_id` (`CardPricing.tcgplayerProductID` → `PriceFallbackQuoteResolver.directLookups`). Refresh also saves that ID to `CollectedCard.tcgplayerProductID`. TCGplayer links are built from the same ID; Scryfall's `purchase_uris.tcgplayer` is only a fallback and is accepted only when it is a `tcgplayer.com/product/<id>` page. No catalog price authority is installed for Magic. | [`PriceFallbackQuoteResolver`](../../TradingCardScanner/Services/PriceFallbackQuoteResolver.swift), [`TCGplayerLinkBuilder`](../../TradingCardScanner/Services/TCGplayerLink.swift) |
 | Pacing | `ScryfallRequestPacer` already spaces the 2-per-second endpoints (`/cards/search`, `/cards/named`, `/cards/random`, `/cards/collection`) at 600 ms and others at above 100 ms, and locks out for 30 s after a 429. | [`ScryfallRequestPacer`](../../TradingCardScanner/Services/ScryfallRequestPacer.swift) |
-| Signing | Production pins the temporary Pokémon public key. Magic publication is blocked on owner-controlled setup. | [`MagicCatalogProduction.xcconfig`](../../Config/MagicCatalogProduction.xcconfig), [key handling runbook](magic_catalog_key_handling_runbook.md) |
-| Gate tooling | `catalog_parity.py magic` reads a Scryfall `/sets` file and a `default-cards` JSONL; fixture-tested, not in `catalog-coverage-tests.yml`. `catalog_sharding.py` already defines Magic v2 limits (8 MiB manifest, 16 MiB shard, 256 MiB total). `CollectionPrintingBaselineTests` does not cover Magic. No reconciliation ledger. | [`catalog_parity.py`](../../scripts/catalog_parity.py), [`catalog_sharding.py`](../../scripts/catalog_sharding.py), [`CollectionPrintingBaselineTests`](../../TradingCardScannerTests/CollectionPrintingBaselineTests.swift) |
+| Shadow parity | In `remote-validation-only`, each `magicSets()` call makes two extra live requests (`fetchSupportedSets`, `fetchChildSets`). `recordLegacyParity` keeps only the latest mismatch for each set-directory surface (scanner, Browse, routing), with no counts. | [`BrowseCatalog.magicSets`](../../TradingCardScanner/Services/BrowseCatalog.swift), [`MagicCatalogCoordinator`](../../TradingCardScanner/Services/MagicCatalogCoordinator.swift) |
+| Signing | Production pins the temporary Pokémon public key. Magic publication is blocked on owner-controlled setup. The v2 channel accepts a production key only if its ID starts with `magic-production-`; the key handling runbook currently prescribes `magic-catalog-production-…`, which the channel would reject. | [`MagicCatalogProduction.xcconfig`](../../Config/MagicCatalogProduction.xcconfig), [key handling runbook](magic_catalog_key_handling_runbook.md), `CatalogChannelWire`, `catalog_sharding.py` |
+| Publishing | `magic-catalog.yml` classifies a candidate by set-descriptor fields only: `none` skips publishing and `contentOnly` publishes through `magic-catalog-production-auto` without review. `r2_catalog_publish.py` and the `firebase.json` cache rules know only v1 catalog paths; `catalog_release_preflight.py` has v2 budgets only for `yugioh-v2`. No game publishes a v2 catalog to production yet. | [`magic-catalog.yml`](../../.github/workflows/magic-catalog.yml), [`r2_catalog_publish.py`](../../scripts/r2_catalog_publish.py), [`catalog_release_preflight.py`](../../scripts/catalog_release_preflight.py) |
+| Gate tooling | `catalog_parity.py magic` reads a Scryfall `/sets` file and a `default-cards` JSONL and compares raw set objects, printings, finishes, `tcgplayer_id` / `tcgplayer_etched_id` / `cardmarket_id`, and which price lanes are filled. It is fixture-tested and not in `catalog-coverage-tests.yml`. `catalog_sharding.py` already defines Magic v2 limits (8 MiB manifest, 16 MiB shard, 256 MiB total). `CollectionPrintingBaselineTests` does not cover Magic. No reconciliation ledger. | [`catalog_parity.py`](../../scripts/catalog_parity.py), [`catalog_sharding.py`](../../scripts/catalog_sharding.py), [`CollectionPrintingBaselineTests`](../../TradingCardScannerTests/CollectionPrintingBaselineTests.swift) |
 
 ## Size and data estimate
 
@@ -34,6 +58,7 @@ Measured on a retained 2026-11-11 `default-cards` capture (81 MB gzip; Scryfall 
 | Bulk rows | 120,054 |
 | English paper printings (after excluding 9,162 digital and 2,660 non-English) | 108,232 |
 | Sets with at least one English paper printing / sets in `/sets` | 971 / 1,067 |
+| Set descriptors in the bundled v1 seed (policy-admitted sets only) | 910 |
 | Finishes: nonfoil / foil / etched | 95,054 / 64,635 / 1,148 |
 | Printings with no TCGplayer ID / with an etched TCGplayer ID | 5,415 / 1,155 |
 | Multi-face printings / with per-face images | 5,164 / 4,138 |
@@ -49,6 +74,22 @@ The Stage 3.6 `ReleaseLocal` app measured about 270 MB, so the 5% per-stage bund
 
 Yu-Gi-Oh! v2 holds 47,956 printings in about 36 MB. Magic has about 2.3 times as many printings, so lazy per-set loading is required from the start. The owner's 2026-11-30 rule applies: no catalog restructuring solely for memory, but the physical-device stability protocol must pass.
 
+- **PR 4.5 continued, 2026-12-04, uncommitted.** Simulator evidence only.
+  - `Stage4MagicDeliveryDrillTests` now has 10 drills. New: a skipped-revision catch-up through `ancestors`, an interrupted update that reuses installed shards, and a low-disk refusal that keeps the bundled catalog answering. The seed clock-skew case is covered by `testMagicSeedChecksSignatureAndInflatesShardsOnDemand`, which loads a manifest captured in 2099.
+  - Mismatch recording: `MagicCatalogParityLedger` keeps per-surface comparison and mismatch counts with up to eight recent distinct examples, replacing the single overwritten mismatch. It adds `card-pages`, `search` and `scan-resolution` surfaces. `recordLegacyParity(_:comparing:)` counts only the surfaces a caller compared.
+  - Owner decision, 2026-12-04: an unsigned, local-only test seed may be committed behind a build flag that is off by default, so runtime wiring can proceed before P2 and P3. It can never anchor a hosted update and must never ship; the signed published seed replaces it in PR 4.4.
+  - Test seed: `TradingCardScanner/MagicCatalogV2TestSeed/`, packed from a Scryfall capture updated 2026-12-04T10:06:28Z: 108,459 printings, 38,605 Oracle cards, 1,008 sets, 8,989,595 bytes in 981 files. Source-to-tree parity matched every set and printing, and `catalog_release_preflight.py --game magic-v2 --tree` passed (manifest 0.20 MiB, largest shard 4.58 MiB, total 42.78 MiB). The Release and DebugProduction configurations exclude the folder through `EXCLUDED_SOURCE_FILE_NAMES`, as they already do for the owner-only One Piece catalog. The capture and build are on the external SSD.
+  - Runtime wiring, shadow only: `MAGIC_CATALOG_V2_ENABLED` (`Info.plist`, empty by default) turns on `MagicCatalogV2Bootstrap`. With it on, `remote-validation-only` builds the local catalog on first use rather than at launch. Refresh follows the v2 channel instead of the never-hosted v1 set release, and the scanner, routing and Browse comparisons use the local catalog's registry. Browse compares the set list it just loaded and no longer makes the two extra live `/sets` requests (tested). A signed seed gets the production pointer; the unsigned test seed gets no endpoint, so it never downloads.
+  - Shadow wiring review fixes, 2026-12-04:
+    - The local catalog is built off the Magic coordinator's actor in one shared task, so inflating the seed does not hold up scan or Browse.
+    - With Magic v2 on and a seed that failed to load, refresh returns not-modified instead of requesting the never-hosted v1 release. Browse compares against the bundled v1 registry without extra live requests.
+    - Local-signing builds may point the v2 pointer at `catalog-staging.scan-stash.com`, as Yu-Gi-Oh! does; everything else uses production.
+    - Only `DEBUG` or `LOCAL_ONLY_SIGNING` builds can load the unsigned test seed.
+    - Channel state lives under `CatalogShardStore.defaultRoot(game: "magic")`.
+    - The two tests that need the unsigned seed skip once a signed seed replaces it.
+    - The seed's 9.0 MB in git history stands by owner decision.
+  - Still open: `remote-authority` keeps its v1 behavior until Browse and scan read the local catalog (PRs 4.7 and 4.8), which is also when collection acceptance gets a consumer. Card-page, search and scan-resolution comparisons have their surfaces but no callers yet. `not_found` migration follow-through waits for the price path to reach the local catalog.
+
 ## Entry prerequisites
 
 PRs 4.0–4.4 build tools, formats and readers behind flags and can start now. PRs 4.5 onward need all of the following.
@@ -57,46 +98,50 @@ PRs 4.0–4.4 build tools, formats and readers behind flags and can start now. P
 | --- | --- | --- |
 | P1 | Stage 3 pilot exit: PR 3.7 (Yu-Gi-Oh! offline → authority cutover and collection-migration upgrade test) merged, with Yu-Gi-Oh! device acceptance recorded | Magic reuses `CatalogReleaseChannel`, `CatalogShardStore` and the activation acknowledgement. They must be proven in production on one game first. |
 | P2 | Stage 2 R2 production cutover complete | Magic v2 objects publish to R2 only. No new Firebase-hosted catalog paths. |
-| P3 | Dedicated Magic Ed25519 key provisioned in the Magic publication environments and the Pokémon pin replaced (key handling runbook, signing-key steps; its Firebase secret steps no longer apply after P2) | A catalog that carries card identity must not be signed under another game's key. |
+| P3 | Provision a dedicated Magic Ed25519 key in the Magic publication environments and replace the Pokémon pin. The [key handling runbook](magic_catalog_key_handling_runbook.md) now specifies `magic-production-YYYY-MM-DD-01`. Its Firebase secret steps expire after P2. | `CatalogChannelWire` and `catalog_sharding.py` enforce the game's production key ID prefix. The same dedicated key ID also works with the v1 verifier. |
 | P4 | 2026-12-03 price-refresh review fixes merged | Stage 4 changes the Magic branch of the same refresh code. |
 | P5 | Owner review of Scryfall's published data rules for this use: the data must not be paywalled, must not be "simply" repackaged or republished, and the software must add value for users. The image rules (no cropping of copyright or artist lines, no watermarks) are unchanged by Stage 4. | Stage 4 republishes Scryfall-derived card data inside our signed catalog. Whether that is acceptable is an owner judgment, not an engineering one. The no-paywall rule also bears on any Magic card data placed behind Collector Tools. |
 
-## Owner decisions needed
+## Owner decisions
+
+The owner approved D1–D9 on 2026-12-03 and directed work to complete the Stage 2 and Stage 3 cutover prerequisites first. The Stage 2 observation window closed early by owner decision on the same date. The remaining entry prerequisites above still govern Magic rollout.
 
 | ID | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
 | D1 | How the offline seed ships | (a) bundle all shards deflate-compressed (≈ 7.4 MB); (b) bundle set descriptors plus a recent-set subset and download the rest on first online launch; (c) bundle nothing and download on first launch | **(a).** Within the 5% budget, and the only option that works at a card show with no reception on a fresh install. Compression is a property of the bundled copy only; see [Data format](#data-format). |
 | D2 | How prices reach the app | (a) keep live Scryfall prices fetched by the app, batched through `/cards/collection` (75 IDs per request); (b) republish daily bulk prices through the R2 price feed | **(a).** Scryfall's rules bar simply republishing its data, and (b) would add that question. Note that Scryfall asks apps that need to "rapidly look up" many prices to use bulk files; (a) stays within that only if the app avoids whole-set price sweeps (see PR 4.6). |
-| D3 | Catalog scope | English paper printings only, or also oversized, tokens, art cards and emblems | Include every English paper printing (tokens and art cards are already routed by `routingKind`; 720 printings are oversized). Keep Browse and scan eligibility as per-set flags, as today. Non-English stays out. |
-| D4 | Images | Store each printing's Scryfall image URL, or rebuild it | Scryfall does not document URL derivation, and its image URLs carry a version query that changes when an image is replaced (for example from low-resolution to a full scan). Store a per-printing **image stamp** (that query value) and a per-face flag. The builder rebuilds every URL from ID + stamp and **fails the build** on any printing whose bulk `image_uris` differ from the rebuilt form, so the derivation is checked on every build. The 162 printings without images show the existing placeholder. |
-| D5 | Publish cadence | Every Scryfall bulk refresh (Scryfall collects bulk every 12–24 hours), or less often | Check daily and publish only when the change classifier reports a catalog change. Price-only changes never publish, because shards carry no prices. Image-stamp changes do publish, but only the affected set shards change. |
+| D3 | Catalog scope | (a) every English paper printing, including sets the current policy keeps out of Browse, scan and routing; (b) only policy-admitted sets (910 descriptors in the bundled v1 seed, out of 971 sets with English paper printings) | **(a).** Owned rows from the 61 or so excluded sets (non-Art-Series memorabilia, minigame and `art_series` sets, and token or art sets with no parent) still need local display and identity. Those sets get descriptors with Browse, scan and routing all off, so what Browse and scan show does not change; see PR 4.1. Non-English stays out. |
+| D4 | Images | Store each printing's Scryfall image URLs, or rebuild them | Scryfall does not document URL derivation, and its image URLs carry a version query that changes when an image is replaced (for example from low-resolution to a full scan). Store the **image stamp** (that query value): one per printing, or one per face when a multi-face printing's faces differ. The builder rebuilds every `image_uris` URL the app reads (`small`, `normal`, `large`, `art_crop`, top level and per face) from ID, face and stamp. It **fails the build** on any printing whose bulk URLs differ from the rebuilt ones, so the derivation is checked on every build. The 162 printings without images show the existing placeholder. |
+| D5 | Publish cadence and review | Every Scryfall bulk refresh (Scryfall collects bulk every 12–24 hours), or less often; which change classes publish without review | Check daily and publish only when the v2 change classifier (PR 4.9) reports a catalog change. Price-only changes never publish, because shards carry no prices. **Owner-approved 2026-12-03.** **Auto-publish** (`magic-catalog-production-auto`): image-stamp changes; set display-text changes (`displayName`, `releaseDate`, `cardCount`, `iconSVGURL`); and printings added to an existing set, provided `supplement:printing-families` is unchanged. **Review** (`magic-catalog-production`): new sets, removals, migrations, eligibility or routing changes, any change to `supplement:printing-families` (it decides how ambiguous footers resolve), and any change to an existing printing's identity, finishes or TCGplayer IDs. A release containing any review-class change needs review as a whole. An added printing's TCGplayer IDs are accepted as Scryfall supplies them until the next ledger pass, the same trust the app gives live Scryfall data today; D9 covers changes after that. Owner's reason: Scryfall adds printings to approved sets almost daily around releases, so gating additions would delay scanning new cards, while every destructive or identity-changing edit stays reviewed. |
 | D6 | Search offline | Local name / set / collector-number search only, or keep the Scryfall query syntax online | Local search is authoritative and works offline. Online Scryfall query syntax is out of scope for Stage 4. |
-| D7 | TCGplayer purchase links | Today `tcgplayerPurchaseURI` returns Scryfall's `purchase_uris.tcgplayer`, which shards will not carry. (a) build the link from the TCGplayer product ID; (b) take Scryfall's link from the price batch response and cache it with the price | **(b)**: the price batch already returns it at no extra request, and it keeps Scryfall's link as today. Offline, a link cached with an earlier price is used; with none cached, no link is shown. |
-| D8 | Rollout mode names | Add two new modes next to the three existing ones, or repoint the existing `remote-validation-only` and `remote-authority` modes from the never-hosted v1 set release to the v2 local catalog | **Repoint.** No client has ever activated a hosted v1 Magic release, so nothing depends on their old meaning, and five modes would be harder to reason about than three. The v1 code itself is removed in Stage 5, per the parent plan's removal rule. |
+| D7 | TCGplayer purchase links | (a) keep today's primary path, which builds the link from the TCGplayer product ID that shards carry; (b) also capture Scryfall's `purchase_uris.tcgplayer` from price responses and store it | **(a).** It is current behavior and needs no new storage. Today's fallback to Scryfall's link only accepts a `tcgplayer.com/product/<id>` page, so dropping it can lose a link only for a printing with no TCGplayer ID; how often that happens is not measured. |
+| D8 | Rollout mode names | Add two new modes next to the three existing ones, or repoint the existing `remote-validation-only` and `remote-authority` modes from the never-hosted v1 set release to the v2 local catalog | **Repoint.** No client has ever activated a hosted v1 Magic release, so nothing depends on their old meaning, and five modes would be harder to reason about than three. Repointing also removes the two extra live `/sets` requests that shadow mode makes today. The v1 code itself is removed in Stage 5, per the parent plan's removal rule. |
+| D9 | Catalog TCGplayer IDs and the vendor fallback | Once shards supply `tcgplayer_id` / `tcgplayer_etched_id`, the catalog supplies the vendor fallback's lookup handle and the ID refresh saves to the row. (a) no Magic price authority; any change to an existing printing's TCGplayer IDs is a review-class change (D5), and vendor lookups skip IDs the PR 4.2 ledger marks as disagreeing; (b) a Magic `GameCatalogPriceAuthority` that withdraws vendor quotes when a mapping changes | **(a), owner-approved 2026-12-03.** No Magic `GameCatalogPriceAuthority` in Stage 4. Shard IDs are copies of the Scryfall field the app already uses live, so their meaning does not change, and review plus the ledger filter make this stricter than `legacy-live`. Magic's primary prices come from Scryfall by Scryfall ID, so (b) would only guard the optional vendor fallback. Its cost would be a mapping index over every printing and a withdrawal pass over owned Magic prices on each catalog update. **Revisit** if the PR 4.2 ledger or operations show meaningful TCGplayer ID churn on owned cards, or if Magic primary pricing ever moves off Scryfall. |
 
 ## Data format
 
-Reuse the Stage 3 v2 contract in [`catalog_sharding.py`](../../scripts/catalog_sharding.py) and `CatalogChannelWire` **unchanged**, using the Magic limits already defined there.
+Reuse the Stage 3 v2 wire format and its verifiers in [`catalog_sharding.py`](../../scripts/catalog_sharding.py) and `CatalogChannelWire` without changing them, using the Magic limits already defined there. Two things are new and belong to Magic: inflating the compressed bundled copy, and the classifier and publishing work in PR 4.9.
 
-- **Pointer** `magic/v2/current.json`: Ed25519-signed with the Magic key; names `revision`, `generation`, `policyVersion`, and the manifest digest and size.
+- **Pointer** `magic/v2/current.json`: Ed25519-signed with the Magic key (key ID `magic-production-…`, P3); names `revision`, `generation`, `policyVersion`, and the manifest digest and size.
 - **Manifest** `magic/v2/manifests/<sha256>.json`: signed; bounded ancestry; lists shards with their digest and size.
 - **Shards** `magic/v2/shards/<sha256>.json`:
-  - `meta` (kind `metadata`): contract and rules versions, the Scryfall bulk `updated_at`, the source hashes, and the set descriptors. The descriptors keep the v1 `MagicCatalogSetDescriptor` fields (`scryfallSetID`, `code`, `displayName`, `releaseDate`, `setType`, `printedSize`, `cardCount`, `iconSVGURL`, `parentSetCode`, `routingKind`, `scanEnabled`, `browseEnabled`).
+  - `meta` (kind `metadata`): contract and rules versions, the Scryfall bulk `updated_at`, the source hashes, and the set descriptors. The descriptors keep the v1 `MagicCatalogSetDescriptor` fields (`scryfallSetID`, `code`, `displayName`, `releaseDate`, `setType`, `printedSize`, `cardCount`, `iconSVGURL`, `parentSetCode`, `routingKind`, `scanEnabled`, `browseEnabled`). Sets outside the current policy (D3) have `routingKind`, `parentSetCode`, `scanEnabled` and `browseEnabled` all empty or off, which the v1 release validator already accepts. Each Browse-eligible set also carries up to three **tile artwork hints** (printing ID, face and image stamp), about 2,000 entries in all, so the set grid never opens a set shard (PR 4.7).
   - `cards`: one row per Oracle card: Oracle ID, name, face names, layout, and the set codes it is printed in. This shard is the offline name-search index; the set codes let a search open only the sets it needs. A `reversible_card` printing has no top-level Oracle ID (87 printings), so it is keyed by its sorted face Oracle IDs.
-  - `set:<code>` (kind `set`): one shard per set. Rows are sorted by Scryfall ID. Each row holds the printing-level fields Browse, scan, treatments and links read today from `ScryfallCard`: `id`, Oracle key, `set`, `collector_number`, `rarity`, `frame`, `frame_effects`, `promo_types`, `variation`, `variation_of`, `finishes`, `released_at`, `oversized`, `tcgplayer_id`, `tcgplayer_etched_id`, the image stamp and per-face image flag (D4).
+  - `set:<code>` (kind `set`): one shard per set. Rows are sorted by Scryfall ID. Each row holds the printing-level fields Browse, scan, historical validation, treatments and links read today from `ScryfallCard`: `id`, Oracle key, `set`, `collector_number`, `layout`, `rarity`, `frame`, `frame_effects`, `promo_types`, `variation`, `variation_of`, `finishes`, `released_at`, `oversized`, `tcgplayer_id`, `tcgplayer_etched_id`, and the image stamps (D4). The reader fills `set_id` from the set descriptor's `scryfallSetID`. It sets `lang` to `en`, `digital` to false and `games` to `["paper"]`, because only such rows are in the catalog. `cardmarket_id` is not stored: no Magic app path reads it.
   - `supplement:printing-families` and `supplement:migrations` (kind `supplement`): the footer families now bundled as `printing-families.json`, so they update with the catalog; and Scryfall card migrations affecting any ID the catalog ever published (see [Removed and merged printings](#removed-and-merged-printings)).
-- **Not in shards:** prices and purchase links. Every app path that reads them from a `ScryfallCard` gets them from the price store instead (PR 4.6).
+- **Not in shards:** prices and Scryfall's purchase links. Every app path that reads prices from a `ScryfallCard` gets them from the price store instead (PR 4.6). Links are built from the TCGplayer IDs (D7).
 - **Identity.** The canonical card ID (`cid`) **is the Scryfall card UUID**, which is already the collection row's provider ID. No ID mapping table is introduced.
-- **Determinism.** No prices and no build times inside shards. Image stamps and source hashes are data: they change only when Scryfall's data changes. An unchanged set produces a byte-identical shard across rebuilds.
-- **Bundled compression (D1).** Digests and sizes in the manifest always describe the **decoded** shard bytes, exactly as for other games. The bundled copy stores each shard deflate-compressed; the loader inflates it with the manifest's size as a hard limit, then verifies the digest. Network downloads use ordinary HTTP compression, so the signed wire format and Yu-Gi-Oh!'s reader are untouched. Confirm in PR 4.9 that R2 serves these objects compressed; if not, a full first sync is about 36 MB, while routine updates download only changed sets.
+- **Determinism.** Shards carry no prices or local build times. An unchanged set produces a byte-identical shard across rebuilds. The metadata shard records capture provenance, which can change on a price-only day. The classifier ignores that provenance when determining whether to publish.
+- **Bundled compression (D1).** Digests and sizes in the manifest always describe the **decoded** shard bytes, exactly as for other games. The bundled copy stores each shard as raw DEFLATE (RFC 1951, no zlib or gzip header): Python's `zlib` with `wbits=-15`, and Apple's `COMPRESSION_ZLIB` on the app side. Each file is named `<sha256>.json.deflate`, where the digest is of the decoded bytes. The Swift seed loader inflates with the manifest's size as a hard limit, then verifies the digest. `catalog_sharding.verify_sharded_tree` reads files as they are, so CI inflates the bundled tree into a temporary directory and verifies that copy; the script itself is unchanged. Network downloads use ordinary HTTP compression, so the signed wire format and Yu-Gi-Oh!'s reader are untouched. Confirm in PR 4.9 that R2 serves these objects compressed; if not, a full first sync is about 36 MB, while routine updates download only changed sets.
+- **Bundled manifest.** The app bundle carries the **signed `approved` manifest envelope** of a published revision, not an unsigned `bundled`-status manifest. Yu-Gi-Oh! can anchor an unsigned seed because its hosted manifests carry `legacyV1AnchorSHA256`, a digest of its v1 full catalog. Magic has no v1 card catalog, so the only anchor a hosted update can name is the published envelope's digest. It must appear in the hosted manifest's `ancestors`: `canInstallFromAncestry` accepts a parent digest as a fresh-install anchor only when `parentRevision` is empty, and the manifest validator requires `ancestors[parentRevision]` to equal `parentManifestSHA256`. Revision 1 is published without an anchor (`--sharded-genesis`) and becomes the bundled revision. The loader verifies the envelope with `CatalogChannelWire.verifyManifestEnvelope` against the pinned Magic key and passes its `manifestEnvelopeSHA256` as `bundledAnchorSHA256`. That verifier rejects a manifest whose `capturedAt` is more than 5 minutes after `now`, and its `now` is not optional, unlike `verifyUnsignedManifest`. So the seed loader passes `now: .distantFuture`: a bundled, already-published revision must load on a device whose clock is behind.
 
 ## Removed and merged printings
 
 Scryfall publishes [card migrations](https://scryfall.com/docs/api/migrations): `merge` (an old ID is replaced by a new one) and `delete` (an ID is discarded without replacement). Recent entries are mostly non-English printings, which are out of scope, but the catalog must handle both:
 
-- The builder reads `/migrations` and records every migration whose old ID the catalog has ever published.
+- The builder reads `/migrations` and retains published-ID migration history and required merge-chain links. An explicitly approved removal without a migration keeps its ID in the supplement so a future feed can supply the missing migration.
 - A collection row is **never rewritten** by a catalog update. For a `merge`, the app resolves the old ID through the migration to the new printing for display and pricing, and the row keeps its stored ID. Any change of stored identity would be a separate, user-visible repair with its own design.
-- For a `delete`, or any row whose ID is absent from the catalog (for example a pre-Stage-4 import of an out-of-scope printing), the row keeps displaying from its stored fields and `ResolvedMagicCardCache`, is still priced by ID online, and is counted in a diagnostic.
+- For a `delete`, or any row whose ID is absent from the catalog (for example a pre-Stage-4 import of an out-of-scope printing), the row keeps displaying from its own stored fields (name, set, number, finish, image and thumbnail URLs), is still priced by ID online, and is counted in a diagnostic. `ResolvedMagicCardCache` cannot help here: it is keyed by lookup URL, holds 512 purgeable entries, and is never read for saved rows.
 - Parity against the previous revision treats a printing that disappeared without a migration as a failure unless it is allowlisted with a reason.
 
 ## PR sequence
@@ -110,7 +155,14 @@ Each PR leaves `main` releasable, keeps `legacy-live` as the production default 
   - Sends an accurate `User-Agent` and an `Accept` header, which Scryfall requires on every API request.
   - Records SHA-256 hashes and `updated_at` in a receipt.
   - Writes to a caller-supplied directory: the SSD locally, a workflow artifact in CI, never the repository.
-- **Parity in CI.** Add Magic to the `compare` list in `catalog-coverage-tests.yml`, run on a small checked-in fixture on every PR. The full capture runs in the publish workflow. Extend the reader so it can compare a v2 tree against Scryfall input, not only Scryfall against Scryfall.
+- **Key ID.** Correct the key handling runbook to the `magic-production-YYYY-MM-DD-01` form (P3) before the owner provisions the key.
+- **Parity in CI.** Add Magic to the `compare` list in `catalog-coverage-tests.yml`, run on a small checked-in fixture on every PR. The full capture runs in the publish workflow. Extend the reader so it can compare a v2 tree against Scryfall input, not only Scryfall against Scryfall. A v2 tree holds less than a Scryfall capture, so the v2-to-Scryfall comparison uses a fixed projection:
+  - sets by Scryfall set ID and code, with the descriptor fields in `meta`, not raw `/sets` objects;
+  - printings by ID, set, number and Oracle key, with their finishes;
+  - `tcgplayer_id` and `tcgplayer_etched_id`;
+  - `cardmarket_id` and filled price lanes are skipped, because the v2 tree has none by design.
+
+  The existing Scryfall-to-Scryfall comparison is unchanged.
 - **Collection safety.**
   - Extend `CollectionPrintingBaselineTests` with a Magic fixture. It is a pinned list of Scryfall IDs covering:
     - every finish, every `routingKind`, multi-face, reversible, variations and etched printings;
@@ -125,16 +177,18 @@ Each PR leaves `main` releasable, keeps `legacy-live` as the production default 
 ### PR 4.1 · Builder: `scripts/build_magic_catalog.py`
 
 - Stream the gzip JSONL line by line, as `catalog_parity.magic` does; never load the whole file.
-- **Do not port `MagicCatalogPolicy` to Python.** Take the set descriptors, including eligibility and `routingKind`, from the existing Swift `magic-catalog-publisher` output. The Python builder only adds printings to those sets, so there is one policy implementation.
+- **Do not port `MagicCatalogPolicy` to Python.** Take the set descriptors, including eligibility and `routingKind`, from the Swift `magic-catalog-publisher`. Its builder drops every set the policy does not admit (`makeDescriptor` returns nil, and routing children with no parent are excluded). So add an all-paper-sets mode to `MagicCatalogBuilder` that also emits a descriptor, with routing, scan and Browse off, for every non-digital set the policy drops (D3). The policy still decides every flag; the Python builder only adds printings to those sets. A build fails on a printing whose set has no descriptor.
 - Emit the v2 tree through `catalog_sharding.build_manifest_payload` and `build_pointer_payload`. Add `validate_magic_v2_assembled` and `load_and_reassemble_magic_v2`, mirroring `yugioh_catalog_v2.py`.
 - Build-time checks:
-  - Every printing's rebuilt image URL equals its bulk `image_uris` (D4).
+  - Every rebuilt image URL, top level and per face, equals its bulk value (D4).
   - The builder rejects unknown `object` values and missing required keys.
 - Emit a build report: per-set counts, excluded rows by reason, and printings with no marketplace ID.
 - **Tests:**
   - A determinism test: build twice and require byte-identical output.
-  - A round trip: build, reassemble, then `catalog_parity.py` against the Scryfall input with zero unexplained differences.
-  - Fixtures for multi-face and reversible cards, variations, etched printings, tokens, art cards, five-character set codes, non-alphanumeric collector numbers, printings without images, and a merge and a delete migration.
+  - A round trip: build, reassemble, then `catalog_parity.py` (PR 4.0 projection) against the Scryfall input with zero unexplained differences.
+  - The all-paper-sets mode leaves every policy-admitted descriptor byte-identical to the current publisher output.
+  - The `meta` tile hints rebuild to the same URLs as the set shard's rows.
+  - Fixtures for multi-face and reversible cards (including faces with different image stamps), variations, etched printings, tokens, art cards, a policy-excluded set (for example a minigame set) and a parentless token set, five-character set codes, non-alphanumeric collector numbers, printings without images, and a merge and a delete migration.
 - **Exit:** a full build from a fresh capture passes strict validation, parity and the image check. Record its size and the size of the `cards` shard in this document.
 
 ### PR 4.2 · First Magic reconciliation ledger
@@ -146,7 +200,7 @@ Each PR leaves `main` releasable, keeps `legacy-live` as the production default 
   - set name with no marketplace group;
   - out of scope (recorded, not counted).
 - Choose rules by root cause.
-- **Exit:** the ledger is checked in with counts, and every open row has a disposition or is explicitly deferred. Scryfall prices are keyed by Scryfall ID and do not depend on these mappings, so the ledger blocks the cutover (PR 4.10), not pricing.
+- **Exit:** the ledger is checked in with counts, and every open row has a disposition or is explicitly deferred. Scryfall prices are keyed by Scryfall ID and do not depend on these mappings. The ledger blocks the cutover (PR 4.10). Its "marketplace product disagrees" rows identify the exact Scryfall printing and TCGplayer product pair that vendor fallback skips (D9).
 
 ### PR 4.3 · Swift reader
 
@@ -154,22 +208,24 @@ Each PR leaves `main` releasable, keeps `legacy-live` as the production default 
   - Read `meta` and `cards` at load.
   - Load a `set:<code>` shard on first access and verify it against the manifest.
   - Keep a bounded set of decoded set shards. Start at 16 and tune on device.
-- Produce `ScryfallCard` values with `prices` and `purchaseURIs` left empty, and `imageURIs` rebuilt per D4. Then `catalogVariants`, `magicTreatmentEvidence`, display labels and printing families work unchanged.
+- Produce `ScryfallCard` values with `prices` and `purchaseURIs` left empty, `imageURIs` (top level and per face) rebuilt per D4, and `set_id`, `lang`, `digital` and `games` filled as described in [Data format](#data-format). Then `catalogVariants`, `magicTreatmentEvidence`, display labels, printing families and the historical validators work unchanged.
 - **Tests:**
   - A parity test decodes the same fixture twice: as live `ScryfallCard` JSON and as v2 shards. For every fixture printing it asserts identical:
     - `catalogVariants`, treatments and treatment display labels;
-    - `tcgplayerID` and etched IDs;
-    - image URLs;
-    - printing-family membership.
+    - `tcgplayerID` and etched IDs, and the TCGplayer link each one builds;
+    - image URLs, including the reverse face used by printing-family choices;
+    - printing-family membership;
+    - the result of `MagicCatalogAdapter.validHistoricalCard` for pre-2014 printings.
   - Run the existing `MagicTreatmentTests`, `MagicTreatmentSnapshotTests` and `MagicHistoricalIndexTests` unchanged.
 - **Exit:** the parity test passes on a full-build sample of at least one shard per set type.
 
 ### PR 4.4 · Bundled seed
 
-- Yu-Gi-Oh!'s seed is generated at build time from its 34 MB v1 seed, kept in the repository. Magic's input is an 81 MB bulk file that will not be committed, so commit the compressed, bundled-status v2 tree itself (≈ 7.4 MB) and its capture receipt.
-- Each release's seed must be a **published** revision, so a fresh install passes the channel's fresh-install ancestry checks: publish first (PR 4.9), then bundle that exact revision. Until PR 4.9 exists, the seed is a bundled-status candidate used only in flagged builds.
-- The loader verifies every shard against the bundled manifest before use, as in PR 3.6.
-- CI validates the committed tree strictly and runs parity against the fixture. Scryfall replaces bulk files every 12–24 hours, so a byte-for-byte rebuild from the original capture is checked by the PR author from the retained capture and recorded in the PR, not in CI.
+- Yu-Gi-Oh!'s seed is generated at build time from its 34 MB v1 seed, kept in the repository. Magic's input is an 81 MB bulk file that will not be committed, so commit the v2 tree itself (≈ 7.4 MB compressed, see [Data format](#data-format)) and its capture receipt.
+- **Ancestry.** A fresh install accepts a hosted update only if it can trace the update back to its bundled anchor. So each release bundles the **signed `approved` manifest envelope of a published revision**: publish first (PR 4.9), then bundle that exact revision. The loader verifies it with `verifyManifestEnvelope`, the pinned Magic key and `now: .distantFuture` (see [Data format](#data-format)), and uses its envelope digest as `bundledAnchorSHA256`. Every later hosted revision lists that digest in `ancestors` (see [Data format](#data-format)), with no change to `canInstallFromAncestry`. `r2_catalog_publish.py --sharded-bundled-anchor` verifies this before upload.
+- **Before PR 4.9 exists**, flagged builds may bundle an unsigned `bundled`-status candidate. Such a build cannot accept any hosted update, because no hosted manifest can name that candidate's digest. It is for local testing only and never ships.
+- The loader inflates each shard (see [Data format](#data-format)) and verifies it against the bundled manifest before use, as in PR 3.6.
+- CI checks the committed tree in three steps. A Swift test verifies the envelope's signature against the pinned key. A script inflates the shards into a temporary directory and runs `catalog_sharding.verify_sharded_tree` on that copy; the script has no signature check of its own, so it is called with `allow_unverified_envelope_structure=True`. Parity then runs against the fixture. Scryfall replaces bulk files every 12–24 hours, so a byte-for-byte rebuild from the original capture is checked by the PR author from the retained capture and recorded in the PR, not in CI.
 - Keep the existing bundled v1 set seed until Stage 5, so `legacy-live` keeps working.
 - **Measure:**
   - paired `ReleaseLocal` builds with and without the seed, comparing logical app bytes against the 5% budget;
@@ -182,11 +238,13 @@ Each PR leaves `main` releasable, keeps `legacy-live` as the production default 
   - `CatalogReleaseChannel` and `CatalogShardStore` (backup-excluded Application Support, staging, corrupt-shard repair, pin-safe GC);
   - `CollectionAuthorizedActivationSource.accept` as the single generation switch.
 - Repoint the existing modes (D8):
-  - `remote-validation-only` becomes local shadow. The local catalog loads and answers in the background, live Scryfall stays authoritative, and every disagreement is recorded through `MagicCatalogParitySurface` (scanner, Browse, routing).
+  - `remote-validation-only` becomes local shadow. The local catalog loads and answers in the background, live Scryfall stays authoritative, and every disagreement is recorded by surface (see Mismatch recording below).
   - `remote-authority` becomes local authority. The local catalog answers; live Scryfall is used only for prices and images.
   - `legacy-live` is unchanged.
+  - In local shadow, `magicSets()` no longer calls `fetchSupportedSets` and `fetchChildSets`. It compares the local set directory with the live one Browse has already loaded.
 - Same-revision retry reconciles a pending activation, and the ETag advances only after acknowledgement, as in PR 3.3.
-- **Tests:** activation, anti-rollback, skipped revision, interrupted activation, corrupt shard repair and low disk space. Port them from `Stage3YuGiOhDeliveryDrillTests` into a `Stage4MagicDeliveryDrillTests` class.
+- **Mismatch recording.** `recordLegacyParity` keeps one overwritten mismatch per set-directory surface today. Replace it with per-surface counts plus a bounded list of recent examples. Add surfaces for card pages, search and scan resolution next to scanner, Browse and routing. PR 4.10 exports these counts.
+- **Tests:** activation, anti-rollback, skipped revision, interrupted activation, corrupt shard repair and low disk space. Port them from `Stage3YuGiOhDeliveryDrillTests` into a `Stage4MagicDeliveryDrillTests` class. Add a fresh-install test in which the bundled signed revision accepts the next hosted revision, a test that the seed loads with the device clock set a day before its `capturedAt`, and a test that shadow mode makes no extra live requests.
 - **Exit:** all drills pass on the simulator. Shadow mode records zero mismatches on the full-build fixture.
 
 ### PR 4.6 · Pricing through the shared system
@@ -197,29 +255,29 @@ This PR comes before Browse and scan switch to the local catalog. Local printing
   - Inventory every Magic call site: Browse pages and sort, card detail, scan result, Price Check, portfolio and collection refresh, and `ScannerSettingsView` diagnostics.
   - Route each one through the shared price store.
   - A local card without a stored quote is "not checked yet", never "no USD price".
-- **Batching.** `MagicPriceAdapter` and the Magic branch of `PriceRefreshController` fetch through `/cards/collection` with `id` identifiers, at most 75 per request. `ScryfallRequestPacer` already spaces that endpoint at 600 ms.
-  - Match results to requests by returned ID, never by position: Scryfall says positions shift when an identifier is not found.
-  - IDs in `not_found` follow [Removed and merged printings](#removed-and-merged-printings).
-  - A returned ID that was not requested is an identity failure, not "no price".
+- **Batching.** Collection refresh already batches through `/cards/collection` (75 IDs per request) and matches by ID. What remains:
+  - Decode `not_found` in `ScryfallCollectionResponse`. IDs in it follow [Removed and merged printings](#removed-and-merged-printings) instead of a plain failure.
+  - In `fetchBatch`, treat a returned ID that was not requested as an identity failure for the whole batch, not something to ignore.
+  - Browse sort-by-price (`sortPriceGroup`) fetches the visible range through `/cards/collection` instead of one `details(for:)` request per card.
+  - A single price check (`MagicPriceAdapter`) stays one request per card.
+  - `ScryfallRequestPacer` already spaces `/cards/collection` at 600 ms.
 - **Freshness.**
-  - Scryfall updates prices once a day, so a quote fetched in the last 24 hours is not refetched.
+  - Scryfall updates prices once a day. Add a per-game minimum interval to automatic refresh (today 8 h for every game) and set Magic's to 24 h. Browse's existing 6 h retry for a missing price and 24 h recheck for a priced one stay.
   - Failures never overwrite a price.
   - The cache key does not include the catalog generation.
 - **Volume.** Browse never fetches prices for a whole large set at once. The largest set has 5,736 printings, about 77 requests and 46 seconds. Sort-by-price orders by stored quotes and fills the visible range first, as the existing `SortPriceSlot` path does for other games.
 - **Etched.** Etched quotes come from `usd_etched`, and only for printings whose finishes include etched.
-- **Purchase links** follow D7.
-- **No Magic price authority in Stage 4.**
-  - Scryfall quotes are fetched and checked by Scryfall ID.
-  - The paid-vendor fallback keys on vendor handles, not catalog mappings, so no catalog mapping can change a price's meaning.
-  - Installing an authority would add the managed-source withdrawal step and its risk to existing owned prices, for no benefit.
-  - Revisit only if catalog-admitted TCGplayer IDs start driving vendor lookups.
+- **Purchase links** follow D7. Refresh rewrites `CollectedCard.tcgplayerURL` from `TCGplayerLinkBuilder` on every Magic row. A local card has no Scryfall purchase link, so a row whose saved link came from that fallback must not be cleared when the new value is empty.
+- **Vendor fallback** follows D9. Its lookup handle and the saved `CollectedCard.tcgplayerProductID` both come from the catalog's TCGplayer IDs. Changes to an existing printing's IDs are review-class (PR 4.9), and vendor lookups skip IDs the PR 4.2 ledger marks as disagreeing. A newly added printing's IDs are used as Scryfall supplies them until the next ledger pass (D5).
 - **Tests:**
   - result matching with a `not_found` gap in the middle of a batch;
   - an unrequested returned ID;
+  - Browse sort-by-price on a large set makes at most ⌈visible/75⌉ requests;
   - an outage drill (HTTP 429, 5xx and timeout keep dated prices; a 429 triggers the pacer lockout);
-  - no refetch within 24 hours;
+  - no automatic Magic refetch within 24 hours, while other games keep 8 hours;
   - portfolio continuity across a catalog revision with no price change;
-  - the vendor fallback path unchanged;
+  - a refresh from a local card never clears a saved purchase link;
+  - vendor lookups skip a ledger-flagged TCGplayer ID, and are otherwise unchanged;
   - all existing Magic pricing tests pass in `legacy-live`.
 - **Exit:** a full refresh of the fixture collection makes at most ⌈N/75⌉ price requests, plus retries.
 
@@ -230,10 +288,12 @@ This PR comes before Browse and scan switch to the local catalog. Local printing
   - Set pages come from `set:<code>` shards, paginated locally.
   - Search covers name (including face names), set and collector number. It uses the `cards` shard and opens only the sets that hold matches.
 - **Order.** The live query sorts by release date descending, and Scryfall documents no tie order within a set. Define an explicit local order: release date descending, then collector number in natural order, then Scryfall ID. Parity tests compare set membership exactly and check the documented order, not Scryfall's tie order.
+- **Set artwork.** Every visible tile in `BrowseView` and `CatalogSetTile` calls `artwork(for:)`. Opening a set shard for each one would churn the bounded shard cache while the grid scrolls. Instead, `magicSets()` fills each set's `artworkFallbackURLs` from the tile hints in `meta`: `art_crop` and card image URLs rebuilt per D4. `artwork(for:)` already returns those without any request, so `loadMagicSetArtwork` and its live `/cards/search` never run in this mode. The builder picks the hints as the first three printings with images in the local order. The images still load from Scryfall and fall back to the placeholder offline.
 - Offline Browse no longer depends on cached live pages in this mode. The page cache stays for `legacy-live`.
 - **Tests:**
   - membership parity between live and local for fixture sets;
   - offline Browse with no prior network;
+  - scrolling the full set list in local authority makes no `/cards/search` requests and opens no set shard;
   - search for multi-face and reversible names;
   - One Piece, Pokémon and Yu-Gi-Oh! Browse tests unaffected.
 
@@ -241,24 +301,37 @@ This PR comes before Browse and scan switch to the local catalog. Local printing
 
 - `MagicCatalogAdapter.resolution(setCode:collectorNumber:language:)` resolves from the local index in local authority.
 - Ambiguous footers use the `supplement:printing-families` shard, and their member cards come from local shards instead of live fetches.
-- Historical recognition keeps `MagicHistoricalIndex`. The PR 4.0 baseline asserts that every historical-index printing exists in the local catalog.
-- `ResolvedMagicCardCache` is consulted only for IDs absent from the catalog. Otherwise it is unchanged, for `legacy-live`, until Stage 5.
+- **Historical scans (`historical-live`)**, the production path for pre-modern frames, move to the local catalog in local authority. The switch goes inside `liveHistoricalFamily`, which all three callers use: lookup, the post-choice `resolve`, and `currentHistoricalPrinting` in both `validateAcquisition` overloads. Changing only `resolve` would leave saving a historical card dependent on a live search.
+  - The printing list comes from the `cards` shard: an exact match of the normalized OCR title (`MagicHistoricalTitleVocabulary`) against card or face names. That gives the Oracle cards, then their set shards, filtered as the live query is (`lang:en`, `game:paper`, released before 2014-07-18).
+  - The same `supportedHistoricalLayouts`, `oversized` and `validHistoricalCard` rules apply.
+  - After the user chooses, the local row is used instead of a second `fetchCard(id:)` request, and its price comes from the price store (PR 4.6).
+  - The live search's 8-second deadline, 10-page cap and 1,750-result cap stop applying in this mode.
+- **Scan identifier generation.** Every Magic scan identifier is stamped with the constant `MagicCatalogAdapter.providerGeneration` (`magic-provider-v1`): `MagicHistoricalLiveEvidence.identifier()`, the historical index identifier, and `generation` itself. `prepareLookupIdentifier` and `CardCatalog.lookupOutcome` reject any identifier whose generation differs from the adapter's. If local authority gives the adapter the v2 catalog generation, the stamping sites must use that same value. Otherwise every scan fails as `staleCatalog`. Choose one rule in this PR, and test a scan that spans a catalog activation.
+- The `historical` pilot path (`MagicHistoricalIndex`, `hydrateHistorical`) is off in production and stays as it is; it is not part of Stage 4. The PR 4.0 baseline still asserts that every historical-index printing exists in the local catalog.
+- `ResolvedMagicCardCache` is not used in local authority. It stays, unchanged, for `legacy-live` until Stage 5.
 - **Tests:**
   - The existing Magic recognition tests run in both modes: `MagicRecognitionProfileTests`, `MagicPhysicalObjectTests`, `MagicContentKindTests` and `MagicTokenPairingSessionTests`.
-  - Offline scans of a modern footer, a token, an art card and a historical card.
+  - Offline scans of a modern footer, a token, an art card and a `historical-live` card.
+  - For a fixture of titles (including split, flip, transform and leveler cards, and titles with quotes), the local historical family equals the live `historicalPrintings(title:)` result after the existing filters.
+  - Saving a `historical-live` choice offline succeeds, which exercises `validateAcquisition`.
   - `build_magic_printing_families.py --check` replays against the local catalog.
 
 ### PR 4.9 · Publish workflow
 
 - Extend `magic-catalog.yml`:
   1. Run on a daily schedule plus manual dispatch.
-  2. Skip when the bulk `updated_at` matches the last build.
-  3. Capture (PR 4.0), then the Swift set-descriptor step, then build (PR 4.1).
-  4. Classify changes with the existing `CatalogChangeClassification`.
+  2. Reuse retained bulk bytes when the bulk `updated_at` and receipt match. Check `/sets`, `/migrations`, and build or policy changes independently before skipping.
+  3. Capture (PR 4.0), then the Swift set-descriptor step in all-paper-sets mode, then build (PR 4.1).
+  4. Classify changes with a **new v2 classifier**. The existing `MagicCatalogChangeClassifier` compares set descriptors only. Reused here, a day that changed printings but no descriptor would classify `none` and skip publishing, and a `cardCount` change would classify `contentOnly` and auto-publish printing removals unreviewed. The v2 classifier compares the previous and candidate trees printing by printing and reports the D5 classes. It assigns the most restrictive class present, and any change it cannot classify needs review.
   5. Run `catalog_release_preflight.py` budgets, then parity against the previous revision, with a checked-in allowlist for reviewed differences.
-  6. Sign with the Magic key and publish to R2 `magic/v2/` only when something changed.
+  6. Sign with the Magic key and publish to R2 `magic/v2/` only when something changed. Auto-publish classes use `magic-catalog-production-auto`; review classes use `magic-catalog-production`, as v1 does today.
+- **Publishing tools.** If Stage 3 has not already generalized them for Yu-Gi-Oh! v2, this PR extends:
+  - `r2_catalog_publish.py`, which accepts only v1 namespaces and the v1 `releases/<rev>/` layout. Add the `magic/v2` namespace: immutable manifests and shards, a no-cache pointer, and the pointer uploaded last.
+  - The `Cache-Control` rules that `r2_catalog_publish.py` requires for every path (`firebase.json` has no `/magic/v2/**` entries) or the R2 header rules that replace them after P2.
+  - `catalog_release_preflight.py`, which has no Magic v2 budget. It reads named Swift constants, but Magic's limits live in a `switch` inside `CatalogV2Limits.forGame`. Add a `magic-v2` entry that reads `DEFAULT_LIMITS_BY_GAME["magic"]` from `catalog_sharding.py`, plus a test that it equals `CatalogV2Limits.forGame("magic")`.
 - Upload new shards and the manifest before the pointer. Never restore or re-download past revisions (the Firebase 509 lesson).
 - Keep the capture as a workflow artifact for audit.
+- **Tests:** classifier fixtures for each D5 class: a printings-only day is not `none`, a removal is never auto-published, a printing-families change needs review, and an image-stamp-only day is auto. Also R2 publish ordering tests for the v2 namespace.
 - **Exit:**
   - a staging publish produces a pointer a simulator build can follow;
   - a day with no change publishes nothing;
@@ -268,21 +341,21 @@ This PR comes before Browse and scan switch to the local catalog. Local printing
 
 1. **Automated shadow comparison.** A CI job resolves every printing in the same-day capture through the local reader: set directory, Browse membership, scan resolution by set and collector number, and routing kind. It compares the results with what the `legacy-live` code derives from the same Scryfall rows. This is the full-coverage evidence and needs no live API traffic.
 2. **Device shadow period.** Run local shadow on internal and TestFlight builds for an agreed period, proposed at 7 days.
-   - Mismatches are kept only on the device today (`MagicCatalogCoordinator.parityMismatches`), and no analytics SDK is linked.
-   - So this PR adds mismatch counts by surface, redacted, to the existing diagnostics export in Scanner settings.
-   - Shadow mode compares against live answers the app already fetched, so it adds no network requests.
+   - Mismatches stay on the device, and no analytics SDK is linked.
+   - So this PR adds the per-surface counts from PR 4.5, redacted, to the existing diagnostics export in Scanner settings.
+   - After PR 4.5, shadow mode compares against live answers the app already fetched, so it adds no network requests.
 3. Fix or allowlist every mismatch class, with a root cause.
 4. Run the physical-device acceptance protocol from the [parent plan](offline-catalog-delivery-plan.md#stage-3-physical-device-acceptance-owner-decision-november-30), with Magic Browse, search, card detail and scan added to the ten-loop workload. Then run the offline and pending-update drill against a staging Magic revision.
 5. With owner approval, switch production configuration to local authority.
 6. Record evidence in an `offline-catalog-delivery-stage-4-evidence.md` and a dated `progress.md` entry.
 
-`legacy-live` code, the v1 set-descriptor release path, the live Browse page cache, and `ResolvedMagicCardCache` (once no row needs it) are removed in Stage 5, after old builds age out.
+`legacy-live` code, the v1 set-descriptor release path, the live Browse page cache and `ResolvedMagicCardCache` are removed in Stage 5, after old builds age out.
 
 ## Gates
 
 | Gate | Required evidence |
 | --- | --- |
-| Full-catalog parity | `catalog_parity.py magic` against Scryfall's `/sets` and `default-cards` from the same day: no lost sets or printings, no changed IDs, finish and marketplace-mapping coverage equal, every difference allowlisted with a reason. |
+| Full-catalog parity | `catalog_parity.py magic` (PR 4.0 projection) against Scryfall's `/sets` and `default-cards` from the same day: no lost sets or printings, no changed IDs, finish and marketplace-mapping coverage equal, every difference allowlisted with a reason. |
 | Coverage equal or better than `legacy-live` | Every set and printing Browse and scan reach live today is reachable locally (automated and device shadow mismatches resolved). |
 | Collection safety | Magic baseline IDs all resolve; the upgrade test passes; no row lost, orphaned, re-identified or rewritten; rows with merged, deleted or absent IDs still display and price online. |
 | Existing Magic tests | Recognition, treatment, historical index, activation, bootstrap and pricing test classes pass in `legacy-live` and local authority. |
@@ -304,6 +377,8 @@ Simulator results are labelled as such. None of these gates is claimed from sour
 | Daily churn | Content-addressed shards mean only changed sets download; price-only days publish nothing. |
 | Scryfall rate limits or blocking | The existing pacer, the 30 s lockout after a 429, batched requests, no refetch within 24 h, and no whole-set price sweeps. |
 | Scryfall data rules | Owner review in P5 before PR 4.5. |
+| A bad or changed TCGplayer ID in a shard changes a vendor fallback quote or a saved product ID | D9: ID changes on existing printings need review, and ledger-flagged IDs are skipped by the vendor fallback. |
+| Wrong signing key ID or unanchored seed blocks every update | P3 fixes the key ID form before provisioning; PR 4.4 bundles the signed published envelope and PR 4.5 tests that a fresh install accepts the next hosted revision. |
 | Stage 3 slips | PRs 4.0–4.4 have no dependency on the Stage 3 exit and can merge behind flags. |
 
 ## Out of scope
@@ -312,21 +387,35 @@ Simulator results are labelled as such. None of these gates is claimed from sour
 - Non-English printings.
 - Online Scryfall query-syntax search.
 - Rewriting a collection row's stored Scryfall ID after a Scryfall merge.
-- A Magic catalog price authority (revisit as noted in PR 4.6).
+- A Magic catalog price authority (D9).
 - Deleting `legacy-live` and related code (Stage 5).
+- Moving the `historical` pilot path (`MagicHistoricalIndex`, off in production) onto the local catalog.
 - Republishing Scryfall prices through the R2 price feed.
 
 ## Verification log
 
-Checked on 2026-12-03.
+Checked on 2026-12-03. A third pass the same day found four more problems, all confirmed and corrected: the seed's clock check, set-tile artwork churning the shard cache, the scan identifier generation and save-time validation for historical scans, and review classes for printing families and new TCGplayer IDs. A second review the same day reported eleven errors in the first draft. All eleven were confirmed against the source and are corrected above. They were: the key ID form, the unsigned seed anchor and the compressed-tree check, the set-descriptor scope, the descriptor-only classifier, live historical scanning and the cache claim, the vendor fallback's use of TCGplayer IDs, the v1-only publish tools, the purchase-link recommendation, the parity projection, set artwork and per-face images, and the batching and shadow-mode baseline.
 
 | Claim | How it was checked |
 | --- | --- |
 | Rollout modes, production `legacy-live`, Pokémon key pin | `MagicCatalogRollout.swift`, `Config/MagicCatalogProduction.xcconfig` |
 | Live Browse query parameters and per-cursor page cache | `BrowseRequestBuilder.scryfallSearchURL`, `CatalogCacheStore.cardPageKey(for:cursor:)` call in `BrowseCatalog.swift` |
 | Printing families are bundled; members fetched live | `MagicPrintingFamily` in `MagicCatalogRegistry.swift`; `MagicCatalogAdapter.modernPrintingChoices` |
-| One request per printing for refresh | `PriceRefreshController.swift` Magic branch (`scryfall.fetchCard(id:)`) and `MagicPriceAdapter.swift` |
-| Vendor fallback keyed on vendor handles; no Magic price authority | `PriceFallbackQuoteResolver.swift` (`hasDirectVendorHandle`); no Magic `GameCatalogPriceAuthority` construction found |
+| Refresh already batches 75 Magic IDs per `/cards/collection` request; `not_found` not decoded; unrequested IDs ignored; single price check and Browse sort fetch one card | `PriceRefreshController.catalogRequestBatches`, `fetchBatch`, `classifyMagicBatchResponse`; `ScryfallCollectionResponse` in `TCGdexService.swift`; `MagicPriceAdapter.swift`; `BrowseCatalog.sortPriceGroup` |
+| Automatic refresh every 8 h for all games; Browse 6 h / 24 h | `PriceRefreshController.automaticRefreshInterval`; `BrowseCatalog.swift` price recheck intervals |
+| Vendor fallback looks up by Scryfall's TCGplayer IDs, and refresh saves the ID to the row; no Magic price authority | `CardPricing.tcgplayerProductID` in `PriceProvider.swift`; `PriceFallbackQuoteResolver.directLookups` and `exactPhysicalProductID`; `CollectedCard` catalog metadata update; no Magic `GameCatalogPriceAuthority` construction found |
+| TCGplayer links built from product ID first; Scryfall link accepted only as a `tcgplayer.com/product` page; refresh rewrites the saved link | `TCGplayerLinkBuilder` and `providerURL` in `TCGplayerLink.swift`; `ResolvedCatalogCard.updatesProviderPurchaseURL`; `CollectedCard.swift` metadata update |
+| Production pre-modern scans use `historical-live` (live exact-name search); `MagicHistoricalIndex` pilot off by default | `CardScanner.swift` (`MagicHistoricalLiveOCR`), `MagicCatalogAdapter.historicalEnabled`, `liveHistoricalFamily`, `ScryfallService.historicalPrintings` |
+| `ResolvedMagicCardCache` is URL-keyed, 512 entries, purgeable, scoped to modern footer lookups | `ResolvedMagicCardCache` and `resolution(setCode:collectorNumber:language:contentKind:)` in `MagicCatalogAdapter.swift` |
+| Set tiles run a live `/cards/search` per set, preferring `art_crop` | `BrowseCatalog.artwork(for:)` and `loadMagicSetArtwork` |
+| Shadow mode makes two extra `/sets` requests and keeps one mismatch per surface | `BrowseCatalog.magicSets`; `MagicCatalogCoordinator.recordLegacyParity` |
+| v2 production key IDs must start with `<game>-production-`; the runbook says `magic-catalog-production-`; the v1 Magic verifier has no prefix rule | `CatalogChannelWire.swift` (`expectedPrefix`), `catalog_sharding.py` (`prefix`), key handling runbook, `MagicCatalogSignatureVerifier.swift` |
+| An unsigned `bundled` manifest's digest cannot anchor hosted Magic updates; Yu-Gi-Oh! anchors through `legacyV1AnchorSHA256`; manifest checks have no expiry | `CatalogChannelWire.verifyUnsignedManifest`, `verifyManifestEnvelope`, `canInstallFromAncestry`; `YuGiOhCatalogV2Bootstrap`; `validateManifestPayload` checks only that `capturedAt` is at most 5 minutes after `now`, which `verifyManifestEnvelope` always supplies; the pointer has the same check on `publishedAt` |
+| `verify_sharded_tree` reads shard files as they are and has no signature check | `catalog_sharding.verify_sharded_tree` |
+| The Swift publisher drops sets the policy does not admit; the bundled seed has 910 descriptors (353 Browse+scan, 309 Browse only, 209 token, 38 art card, 1 other); all-off descriptors pass validation | `MagicCatalogBuilder.makeDescriptor`, `MagicCatalogPolicy`, `MagicCatalogReleaseValidator`; count of `TradingCardScanner/MagicCatalogSeed/catalog.json` |
+| The v1 classifier compares descriptors only; `none` skips and `contentOnly` auto-publishes | `MagicCatalogChangeClassifier`; classification step in `magic-catalog.yml` |
+| No v2 catalog path in `r2_catalog_publish.py`, `firebase.json` or Magic preflight budgets | `PRIMARY_CATALOG_NAMESPACES` in `r2_catalog_publish.py`; `firebase.json` headers; `BUDGET_SOURCES` in `catalog_release_preflight.py` |
+| `catalog_parity.magic` compares raw sets, `cardmarket_id` and filled price lanes | `catalog_parity.py` (`magic`) |
 | Pacer spacing and 429 lockout | `ScryfallRequestPacer.swift` |
 | Scryfall ID is the collection provider ID | `LegacyResolvedCard.providerID` |
 | Magic v2 limits exist | `DEFAULT_LIMITS_BY_GAME["magic"]` in `catalog_sharding.py` |
@@ -340,4 +429,8 @@ Checked on 2026-12-03.
 | Migrations: `merge` and `delete`, old and new IDs | Scryfall `/docs/api/migrations` |
 | Data rules: no paywall, no simple republishing, value added, image handling; required `User-Agent` and `Accept` | Scryfall `/docs/api`, "Use of Scryfall Data and Images" and "Required Headers" |
 | **Not verified:** R2 serves shard objects compressed; ≈ 36 MB first sync if not | To be recorded in PR 4.9 |
+| Apple's `COMPRESSION_ZLIB` decodes raw DEFLATE (Python `wbits=-15`) and rejects zlib-wrapped data (`wbits=15`) | Round trip through `compression_decode_buffer` in `/usr/lib/libcompression.dylib` on macOS, 2026-12-03; PR 4.4 keeps a round-trip test in the app tests |
+| Every Browse set tile calls `artwork(for:)`; `artworkFallbackURLs` short-circuits it | `BrowseView.swift`, `CatalogSetTile.swift`, `BrowseCatalog.artwork(for:)` |
+| Magic scan identifiers are stamped with the constant `providerGeneration`, and a mismatch is `staleCatalog`; `validateAcquisition` reaches `liveHistoricalFamily` | `MagicHistoricalRecognition.swift`, `MagicCatalogAdapter.prepareLookupIdentifier`, `CardCatalog.lookupOutcome`, `MagicCatalogAdapter.currentHistoricalPrinting` |
+| **Not measured:** how many printings without a TCGplayer ID have a Scryfall link that is a `tcgplayer.com/product` page (the only links D7 can drop) | Measure on the PR 4.1 capture |
 | The app's Scryfall requests send `User-Agent` and `Accept` | `BrowseCatalog.catalogRequest(_:scryfall:)` and `ScryfallService` in `TCGdexService.swift`. The agent string `TradingCardScanner/0.1 (iOS)` is static; whether it is "accurate to your usage context" (for example, carries the app version) is an owner call. |
