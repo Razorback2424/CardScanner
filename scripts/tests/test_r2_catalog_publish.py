@@ -4,6 +4,7 @@ from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from ssl import SSLEOFError
+import subprocess
 import sys
 import tempfile
 import threading
@@ -242,6 +243,8 @@ class AtomicPriceV2Tests(unittest.TestCase):
                      "sourceBuild": marker, "sourceFetchedAt": marker})
         index = {"schemaVersion": 1, "sourceBuild": marker,
                  "files": [v2.entry(path, raw) for path, raw in sorted(files.items())]}
+        if 3 not in omit:
+            index["pokemonPriceScopeSHA256"] = feeds.digest(feeds.packed([[1, [[123, ["Normal"]]]]]))
         files["index.json"] = feeds.packed(index)
         for path, raw in files.items():
             dest = old / path
@@ -262,14 +265,54 @@ class AtomicPriceV2Tests(unittest.TestCase):
         return r2.publish(r2.plan(site, self.rules), self.bucket, PUBLIC,
                           fetch=self.bucket.fetch, log=lambda _: None, **kwargs)
 
+    def _sign_pokemon_pointer(self, payload_obj, key_id="fixture-key"):
+        import base64
+        key_dir = self.root / "pokemon-keys"
+        key_dir.mkdir(exist_ok=True)
+        openssl = feeds._find_openssl_ed25519()
+        self.assertIsNotNone(openssl)
+        priv = key_dir / "priv.der"
+        if not priv.exists():
+            subprocess.run([openssl, "genpkey", "-algorithm", "ed25519", "-outform", "DER", "-out", str(priv)], check=True)
+        pub_der = subprocess.run([openssl, "pkey", "-in", str(priv), "-inform", "DER", "-pubout", "-outform", "DER"],
+                                 check=True, capture_output=True).stdout
+        payload_bytes = feeds.packed(payload_obj)
+        msg = key_dir / "msg.bin"
+        sig = key_dir / "sig.bin"
+        msg.write_bytes(payload_bytes)
+        subprocess.run([openssl, "pkeyutl", "-sign", "-inkey", str(priv), "-keyform", "DER",
+                        "-rawin", "-in", str(msg), "-out", str(sig)], check=True)
+        def b64u(raw):
+            return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+        envelope = feeds.packed({"keyID": key_id, "payload": b64u(payload_bytes), "signature": b64u(sig.read_bytes())})
+        return envelope, {key_id: pub_der[-32:]}
+
+    def _write_pokemon_receipt(self, site, pointer_bytes, out_path):
+        scope_raw = feeds.packed({
+            "schemaVersion": 1,
+            "game": "pokemon",
+            "revision": 1,
+            "pointerSHA256": feeds.digest(pointer_bytes),
+            "marketMappingsSHA256": None,
+            "groups": [],
+        })
+        feeds.write_pokemon_scope_receipt(scope_raw, site, out_path)
+        return out_path
+
     def test_primary_cli_publishes_with_only_r2_and_records_build_before_activation(self):
         site, pointer = self.fixture("primary", marker=feeds.stamp())
         shutil.rmtree(site / v2.V2)
+        pointer_bytes, pinned = self._sign_pokemon_pointer({
+            "schemaVersion": 1, "catalogKind": "pokemon", "revision": 1, "sets": [{"providerSetID": "sv01"}],
+        })
+        receipt_path = self._write_pokemon_receipt(site, pointer_bytes, self.root / "primary-pokemon-receipt.json")
         reads = []
 
         def scope_fetch(url, maximum, *, absent_ok=False):
             self.assertTrue(url.startswith(feeds.R2_ORIGIN + "/"), url)
             reads.append(url)
+            if url == f"{feeds.R2_ORIGIN}/v1/current.json":
+                return pointer_bytes
             if url.endswith("/current.json"):
                 self.assertTrue(absent_ok)
                 return None
@@ -282,16 +325,93 @@ class AtomicPriceV2Tests(unittest.TestCase):
         real_publish = r2.publish
         with patch.object(r2, "AwsCliStore", return_value=self.bucket), patch.object(r2, "publish", side_effect=publish), \
                 patch.object(r2, "confirm_r2_scopes", side_effect=lambda root: feeds.confirm_r2_scopes(root, scope_fetch)), \
+                patch.object(r2, "confirm_r2_pokemon_receipt",
+                             side_effect=lambda repo, root, path: feeds.confirm_r2_pokemon_receipt(
+                                 repo, root, path, fetch=scope_fetch, pinned_keys=pinned)), \
+                patch.object(feeds, "pokemon_repo_scope", return_value={1: {123: {"Normal"}}}), \
                 patch.object(feeds, "build_opener", side_effect=AssertionError("Unexpected network request")):
-            self.assertEqual(r2.main(["--primary-prices", "--site", str(site), "--public-base", feeds.R2_ORIGIN,
-                                     "--bucket", "fixture", "--account-id", "a" * 32]), 0)
+            self.assertEqual(r2.main(["--primary-prices", "--site", str(site),
+                                      "--pokemon-receipt", str(receipt_path),
+                                      "--public-base", feeds.R2_ORIGIN,
+                                      "--bucket", "fixture", "--account-id", "a" * 32]), 0)
         receipt = f"{r2.VERIFIED}{pointer['build']}.json"
         self.assertLess(self.bucket.puts.index(receipt), self.bucket.puts.index(v2.LATEST))
         self.assertEqual(self.bucket.objects[receipt]["body"], feeds.packed(pointer))
         self.assertEqual(self.bucket.objects[v2.LATEST]["body"], feeds.packed(pointer))
         self.assertEqual(self.bucket.puts[-1], feeds.NAMESPACE + "/last-updated.txt")
         self.assertTrue(all(key.startswith("market-prices/") for key in self.bucket.puts))
-        self.assertEqual(len(reads), 2 * 2 * len(feeds.CATALOG_NAMESPACES))
+        self.assertEqual(reads.count(f"{feeds.R2_ORIGIN}/v1/current.json"), 2)
+        self.assertEqual(len(reads) - 2, 2 * 2 * len(feeds.CATALOG_NAMESPACES))
+
+    def test_primary_prices_requires_bound_pokemon_receipt_and_aborts_on_drift(self):
+        site, _ = self.fixture("missing-receipt", marker=feeds.stamp())
+        shutil.rmtree(site / v2.V2)
+        # 1. Omitting --pokemon-receipt is refused before touching R2.
+        with patch.object(r2, "AwsCliStore", return_value=self.bucket), \
+                patch.object(r2.sys, "stderr", new_callable=StringIO) as stderr:
+            code = r2.main(["--primary-prices", "--site", str(site), "--public-base", feeds.R2_ORIGIN,
+                            "--bucket", "fixture", "--account-id", "a" * 32])
+        self.assertEqual(code, 1)
+        self.assertIn("--primary-prices requires --pokemon-receipt", stderr.getvalue())
+        self.assertEqual(self.bucket.puts, [])
+
+        # 2. A receipt bound to a different index.json fails closed before any upload.
+        pointer_bytes, pinned = self._sign_pokemon_pointer({
+            "schemaVersion": 1, "catalogKind": "pokemon", "revision": 1, "sets": [{"providerSetID": "sv01"}],
+        })
+        receipt_path = self._write_pokemon_receipt(site, pointer_bytes, self.root / "bound-receipt.json")
+        other_site, _ = self.fixture("other-site", marker=feeds.stamp(), price=99.0)
+        shutil.rmtree(other_site / v2.V2)
+        with patch.object(r2, "AwsCliStore", return_value=self.bucket), \
+                patch.object(r2, "confirm_r2_scopes", return_value=None), \
+                patch.object(r2, "confirm_r2_pokemon_receipt",
+                             side_effect=lambda repo, root, path: feeds.confirm_r2_pokemon_receipt(
+                                 repo, root, path, fetch=lambda *_a, **_kw: pointer_bytes, pinned_keys=pinned)), \
+                patch.object(feeds, "pokemon_repo_scope", return_value={1: {123: {"Normal"}}}), \
+                patch.object(r2.sys, "stderr", new_callable=StringIO) as stderr:
+            code = r2.main(["--primary-prices", "--site", str(other_site),
+                            "--pokemon-receipt", str(receipt_path),
+                            "--public-base", feeds.R2_ORIGIN,
+                            "--bucket", "fixture", "--account-id", "a" * 32])
+        self.assertEqual(code, 1)
+        self.assertIn("does not match Pokémon scope receipt", stderr.getvalue())
+        self.assertEqual(self.bucket.puts, [])
+
+        # 3. Mid-run drift on live R2 v1/current.json aborts BEFORE activating market-prices/v2/latest.json.
+        drifted_pointer, _ = self._sign_pokemon_pointer({
+            "schemaVersion": 1, "catalogKind": "pokemon", "revision": 2,
+            "marketMappingsSHA256": "a" * 64, "sets": [{"providerSetID": "sv01"}],
+        })
+        checks = 0
+
+        def drifting_fetch(url, maximum, *, absent_ok=False):
+            nonlocal checks
+            if url == f"{feeds.R2_ORIGIN}/v1/current.json":
+                checks += 1
+                return pointer_bytes if checks == 1 else drifted_pointer
+            if url.endswith("/current.json"):
+                return None
+            return (site / url.removeprefix(feeds.R2_ORIGIN + "/")).read_bytes()
+
+        def publish_mock(*args, **options):
+            return real_publish(*args, **options, log=lambda _: None,
+                                fetch=lambda url: self.bucket.fetch(PUBLIC + url.removeprefix(feeds.R2_ORIGIN)))
+
+        real_publish = r2.publish
+        with patch.object(r2, "AwsCliStore", return_value=self.bucket), patch.object(r2, "publish", side_effect=publish_mock), \
+                patch.object(r2, "confirm_r2_scopes", side_effect=lambda root: feeds.confirm_r2_scopes(root, drifting_fetch)), \
+                patch.object(r2, "confirm_r2_pokemon_receipt",
+                             side_effect=lambda repo, root, path: feeds.confirm_r2_pokemon_receipt(
+                                 repo, root, path, fetch=drifting_fetch, pinned_keys=pinned)), \
+                patch.object(feeds, "pokemon_repo_scope", return_value={1: {123: {"Normal"}}}), \
+                patch.object(r2.sys, "stderr", new_callable=StringIO) as stderr:
+            code = r2.main(["--primary-prices", "--site", str(site),
+                            "--pokemon-receipt", str(receipt_path),
+                            "--public-base", feeds.R2_ORIGIN,
+                            "--bucket", "fixture", "--account-id", "a" * 32])
+        self.assertEqual(code, 1)
+        self.assertIn("pokemon market mappings changed", stderr.getvalue())
+        self.assertNotIn(v2.LATEST, self.bucket.puts)
 
     def test_interrupted_catalog_sync_can_reuse_the_scope_bound_to_active_catalog(self):
         site, pointer = self.fixture("prior")

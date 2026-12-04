@@ -590,6 +590,9 @@ jobs:
           if [[ ! -f publisher/site/market-prices/v2/history.json ]]; then
             inventory="$RUNNER_TEMP/r2-price-inventory/r2-legacy-inventory.json"
           fi
+          # Catalog deploys sync the latest verified R2 price build as-is; catalog
+          # scope may intentionally lead until the next scheduled price capture,
+          # whereas price activation enforces exact Pokémon receipt alignment.
           python3 -u scripts/market_price_rollback.py sync-r2 --site-root publisher/site --r2-inventory "$inventory" \
             --state-file "$RUNNER_TEMP/firebase-v2-deploy-state.json"
           firebase deploy --only hosting:production \

@@ -48,6 +48,7 @@ from market_price_feeds import (
     R2_ORIGIN,
     SCOPE_FILE,
     NoRedirects,
+    confirm_r2_pokemon_receipt,
     confirm_r2_scopes,
     instant,
     packed,
@@ -624,6 +625,9 @@ def main(argv=None):
     mode.add_argument("--write-catalog-metadata", type=Path,
                       help="Write canonical primary-catalog publish metadata and exit")
     parser.add_argument("--catalog-metadata", type=Path, help="Metadata file for --primary-catalog")
+    parser.add_argument("--pokemon-receipt", type=Path, help="Bound Pokémon market scope receipt for --primary-prices")
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1],
+                        help="Repository root for reviewed scope checks")
     parser.add_argument("--namespace", choices=PRIMARY_CATALOG_NAMESPACES, help="Namespace for --write-catalog-metadata")
     parser.add_argument("--revision", type=int, help="Revision for --write-catalog-metadata")
     parser.add_argument("--previous-revision", type=int, help="Predecessor revision for --write-catalog-metadata")
@@ -657,8 +661,14 @@ def main(argv=None):
         if args.primary_prices:
             if args.public_base.rstrip("/") != R2_ORIGIN:
                 raise PublishError("Primary prices must use the approved R2 origin")
+            if args.pokemon_receipt is None:
+                raise PublishError("--primary-prices requires --pokemon-receipt")
+            pokemon_receipt = args.pokemon_receipt
+            repo_root = Path(args.repo)
+
             def confirm_current():
                 confirm_r2_scopes(site)
+                confirm_r2_pokemon_receipt(repo_root, site, pokemon_receipt)
 
             confirm_current()
             if not (site / NAMESPACE / "index.json").is_file():

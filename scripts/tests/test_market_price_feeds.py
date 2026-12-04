@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -113,6 +114,39 @@ class MarketPriceFeedTests(unittest.TestCase):
         group = scope[(3, 1840)]
         self.assertEqual({product for product, lanes in group.items() if "Normal" in lanes}, expected)
         self.assertTrue(all(group[product] == {"Normal"} for product in expected))
+
+    def test_pokemon_market_mapping_finish_vocabulary(self):
+        for variant, lane, allowed in (
+            ("masterBall", "Reverse Holofoil", True),
+            ("pokemonStamp|pokeBall|set-logo|unlimited", "Holofoil", True),
+            ("pokemonObject|reverse|cosmos|", "Reverse Holofoil", True),
+            ("masterBall", "Normal", False),
+            ("nonfoil", "Holofoil", False),
+            ("unknown-token", "Holofoil", False),
+        ):
+            with self.subTest(variant=variant, lane=lane):
+                self.assertEqual(feeds.pokemon_mapping_is_compatible(variant, None, lane), allowed)
+
+    def test_pokemon_mapping_rows_parses_explicit_lanes_and_rejects_unknown_lanes(self):
+        swift_text = '''
+        Entry(cardID: "30th-001", groupID: 24722, productID: 716435, printedNumber: "001/128", productName: "Exeggcute"),
+        Entry(cardID: "sv01-001", groupID: 22873, productID: 487001, printedNumber: "001/198", productName: "Sprigatito (Promo)", lane: "Normal"),
+        Entry(cardID: "sv01-001-r", groupID: 22873, productID: 487001, printedNumber: "001/198", productName: "Sprigatito", lane: "Reverse Holofoil"),
+        Entry(cardID: "base1-4", groupID: 604, productID: 42382, printedNumber: "4/102", productName: "Charizard (1st Edition)", lane: "1st Edition Holofoil"),
+        '''
+        self.assertEqual(
+            list(feeds.pokemon_mapping_rows(swift_text)),
+            [
+                (24722, 716435, "Holofoil"),
+                (22873, 487001, "Normal"),
+                (22873, 487001, "Reverse Holofoil"),
+                (604, 42382, "1st Edition Holofoil"),
+            ],
+        )
+        bad_text = 'Entry(cardID: "sv01-001", groupID: 22873, productID: 487001, printedNumber: "001/198", productName: "Sprigatito", lane: "Cold Foil")'
+        for text in (bad_text, bad_text.replace("Cold Foil", "")):
+            with self.assertRaisesRegex(ValueError, "Invalid Pokémon market lane"):
+                list(feeds.pokemon_mapping_rows(text))
 
     marker = "2026-10-29T07:00:00Z"
     captured = "2026-10-29T08:00:00+00:00"
@@ -445,6 +479,338 @@ class MarketPriceFeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 feeds.restore(self.root / str(index), fetch=fetch)
             self.assertFalse((self.root / str(index)).exists())
+
+    def _ed25519_keypair(self):
+        key_dir = self.root / "keys"
+        key_dir.mkdir(exist_ok=True)
+        openssl = feeds._find_openssl_ed25519()
+        self.assertIsNotNone(openssl, "OpenSSL 3+ is required for Ed25519 tests")
+        priv = key_dir / "priv.der"
+        if not priv.exists():
+            subprocess.run([openssl, "genpkey", "-algorithm", "ed25519", "-outform", "DER", "-out", str(priv)], check=True)
+        pub_der = subprocess.run([openssl, "pkey", "-in", str(priv), "-inform", "DER", "-pubout", "-outform", "DER"],
+                                 check=True, capture_output=True).stdout
+        return priv, pub_der[-32:]
+
+    def _sign_pokemon_release(self, payload_obj, priv_path, key_id="fixture-key"):
+        openssl = feeds._find_openssl_ed25519()
+        payload_bytes = json.dumps(payload_obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        msg = self.root / "sign_msg.bin"
+        sig = self.root / "sign_sig.bin"
+        msg.write_bytes(payload_bytes)
+        subprocess.run([openssl, "pkeyutl", "-sign", "-inkey", str(priv_path), "-keyform", "DER",
+                        "-rawin", "-in", str(msg), "-out", str(sig)], check=True)
+        def b64u(raw):
+            return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+        return feeds.packed({"keyID": key_id, "payload": b64u(payload_bytes), "signature": b64u(sig.read_bytes())})
+
+    def test_bundled_pokemon_release_ed25519_and_tamper_rejection(self):
+        repo = Path(__file__).resolve().parents[2]
+        pinned = feeds.pokemon_pinned_keys(repo)
+        bundled_raw = (repo / "TradingCardScanner/PokemonCatalogRelease/catalog-release.json").read_bytes()
+        bundled_release = feeds.verify_pokemon_release_envelope(bundled_raw, pinned)
+        self.assertEqual(bundled_release["revision"], 26)
+        self.assertIsNone(bundled_release.get("marketMappingsSHA256"))
+
+        # Empty-mapping release extracts without touching any snapshot URL.
+        captured_scope = feeds.extract_pokemon_release_scope(
+            bundled_raw,
+            pinned_keys=pinned,
+            load_snapshot=lambda _rev: self.fail("Snapshot must not be fetched when marketMappingsSHA256 is absent"),
+        )
+        groups, scope_doc = feeds.validate_pokemon_scope_file(captured_scope)
+        self.assertEqual(groups, {})
+        self.assertEqual(scope_doc["revision"], 26)
+
+        # Finding 1: altering payload while keeping known pinned keyID and original signature MUST fail.
+        envelope = json.loads(bundled_raw)
+        original_payload = feeds._decode_base64url(envelope["payload"])
+        mutated_obj = json.loads(original_payload)
+        mutated_obj["revision"] = 999
+        mutated_payload = base64.urlsafe_b64encode(feeds.packed(mutated_obj)).decode("ascii").rstrip("=")
+        tampered_raw = feeds.packed({**envelope, "payload": mutated_payload})
+        with self.assertRaisesRegex(ValueError, "Invalid Pokémon release signature"):
+            feeds.verify_pokemon_release_envelope(tampered_raw, pinned)
+        with self.assertRaisesRegex(ValueError, "Invalid Pokémon release signature"):
+            feeds.extract_pokemon_release_scope(tampered_raw, pinned_keys=pinned, load_snapshot=lambda _r: b"")
+
+        # Unknown keyID also fails closed.
+        with self.assertRaisesRegex(ValueError, "Untrusted Pokémon release key ID"):
+            feeds.verify_pokemon_release_envelope(
+                feeds.packed({**envelope, "keyID": "forged-key-id"}),
+                pinned,
+            )
+
+    def test_pokemon_canonical_mappings_digest_matches_swift_slash_and_utf8_vector_and_rejects_null_print_run(self):
+        mappings = [
+            {
+                "lane": "Holofoil",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "finish/foil",
+            },
+            {
+                "lane": "Reverse Holofoil",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487002,
+                "variantID": "poké/reverse—é",
+            },
+        ]
+        expected_hash = "770012c95856488fdba8b1527066cfb2f5eb028ae45be81a8e4fcef7fa520b70"
+        self.assertEqual(feeds.digest(feeds.canonical_pokemon_mappings_bytes(mappings)), expected_hash)
+        decomposed = [{**mappings[0], "variantID": "A\u030A"}, {**mappings[1], "variantID": "B"}]
+        self.assertEqual(
+            feeds.digest(feeds.canonical_pokemon_mappings_bytes(decomposed)),
+            "e78580fceb5146b64ef4e267e05b2cdadb2f9a0f1c6300f18fdfb33ed568f339",
+        )
+
+        valid_mappings = [
+            {
+                "lane": "Holofoil",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "holo",
+            },
+            {
+                "lane": "Reverse Holofoil",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487002,
+                "variantID": "reverse",
+            },
+        ]
+        valid_hash = feeds.digest(feeds.canonical_pokemon_mappings_bytes(valid_mappings))
+        priv, pub = self._ed25519_keypair()
+        release_bytes = self._sign_pokemon_release({
+            "schemaVersion": 1,
+            "catalogKind": "pokemon",
+            "revision": 27,
+            "marketMappingsSHA256": valid_hash,
+            "sets": [{"providerSetID": "sv01"}],
+        }, priv)
+        snapshot_bytes = feeds.packed({
+            "schemaVersion": 1,
+            "checklists": {"sv01": [{"providerCardID": "sv01-001", "localID": "001", "name": "Sprigatito"}]},
+            "marketMappings": valid_mappings,
+        })
+        scope_bytes = feeds.extract_pokemon_release_scope(
+            release_bytes,
+            pinned_keys={"fixture-key": pub},
+            load_snapshot=lambda rev: snapshot_bytes if rev == 27 else b"",
+        )
+        groups, doc = feeds.validate_pokemon_scope_file(scope_bytes)
+        self.assertEqual(doc["marketMappingsSHA256"], valid_hash)
+        self.assertEqual(groups, {22873: {487001: {"Holofoil"}, 487002: {"Reverse Holofoil"}}})
+
+        # Explicit null printRun must be rejected rather than accepted or re-encoded.
+        null_print_run = [{**valid_mappings[0], "printRun": None}]
+        with self.assertRaisesRegex(ValueError, "omitted rather than null"):
+            feeds.validate_pokemon_market_mappings(
+                null_print_run,
+                valid_set_ids={"sv01"},
+                expected_sha256=feeds.digest(feeds.canonical_pokemon_mappings_bytes(null_print_run)),
+            )
+
+        # Contradictory (variantID, printRun, lane) bindings must be rejected.
+        contradictory_cases = [
+            {
+                "lane": "Unlimited Holofoil",
+                "printRun": "firstEdition",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "normal",
+            },
+            {
+                "lane": "Holofoil",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "normal",
+            },
+            {
+                "lane": "1st Edition Holofoil",
+                "printRun": "shadowless",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "holo",
+            },
+            {
+                "lane": "Reverse Holofoil",
+                "printRun": "firstEdition",
+                "providerCardID": "sv01-001",
+                "tcgplayerGroupID": 22873,
+                "tcgplayerProductID": 487001,
+                "variantID": "reverse",
+            },
+        ]
+        for bad_row in contradictory_cases:
+            bad_rows = [bad_row]
+            with self.assertRaisesRegex(ValueError, "Invalid Pokémon market mapping entry"):
+                feeds.validate_pokemon_market_mappings(
+                    bad_rows,
+                    valid_set_ids={"sv01"},
+                    expected_sha256=feeds.digest(feeds.canonical_pokemon_mappings_bytes(bad_rows)),
+                )
+
+    def test_pokemon_bound_receipt_prepare_and_drift_detection(self):
+        repo = Path(__file__).resolve().parents[2]
+        priv, pub = self._ed25519_keypair()
+        pinned = {"fixture-key": pub}
+        mappings = [{
+            "lane": "Normal",
+            "providerCardID": "sv01-001",
+            "tcgplayerGroupID": 22873,
+            "tcgplayerProductID": 487001,
+            "variantID": "normal",
+        }]
+        mappings_sha = feeds.digest(feeds.canonical_pokemon_mappings_bytes(mappings))
+        pointer_rev27 = self._sign_pokemon_release({
+            "schemaVersion": 1,
+            "catalogKind": "pokemon",
+            "revision": 27,
+            "marketMappingsSHA256": mappings_sha,
+            "sets": [{"providerSetID": "sv01"}],
+        }, priv)
+        snapshot_rev27 = json.dumps({
+            "schemaVersion": 1,
+            "checklists": {"sv01": [{"providerCardID": "sv01-001", "localID": "001", "name": "Sprigatito"}]},
+            "marketMappings": mappings,
+        }, ensure_ascii=False).encode("utf-8")
+
+        live_pointer = pointer_rev27
+
+        def fake_r2_fetch(url, maximum=feeds.MAX_FILE_BYTES, absent_ok=False):
+            if url == f"{feeds.R2_ORIGIN}/v1/current.json":
+                return live_pointer
+            if url in {f"{feeds.R2_ORIGIN}/v1/releases/{revision}/pokemon-catalog-snapshot.json" for revision in (27, 28)}:
+                return snapshot_rev27
+            raise AssertionError(f"Unexpected URL: {url}")
+
+        scope_path = self.root / "pokemon-market-scope.json"
+        captured_raw = feeds.capture_r2_pokemon_scope(repo, scope_path, fetch=fake_r2_fetch, pinned_keys=pinned)
+        full_scope = feeds.scope_from_repo(repo, pokemon_scope=captured_raw)
+        self.assertEqual(full_scope[(3, 22873)], {487001: {"Normal"}})
+
+        def upstream_fetch(url, maximum=feeds.MAX_FILE_BYTES, absent_ok=False):
+            if url.endswith("last-updated.txt"):
+                return (self.marker + "\n").encode()
+            parts = url.removeprefix("https://tcgcsv.com/tcgplayer/").split("/")
+            category, group, resource = int(parts[0]), int(parts[1]), parts[2]
+            return feeds.packed({"success": True, "errors": [], "totalItems": 0, "results": []})
+
+        prepared = self.root / "prepared"
+        feeds.prepare(full_scope, self.root / "cache2", prepared,
+                      fetch=upstream_fetch, now=lambda: self.captured, pause=lambda _: None)
+        receipt_path = self.root / "pokemon-scope-receipt.json"
+        feeds.write_pokemon_scope_receipt(captured_raw, prepared, receipt_path)
+
+        # Confirm R2 receipt succeeds while unchanged, and still succeeds after a contentOnly rev bump with same digest.
+        feeds.confirm_r2_pokemon_receipt(repo, prepared, receipt_path, fetch=fake_r2_fetch, pinned_keys=pinned)
+        content_only_pointer = self._sign_pokemon_release({
+            "schemaVersion": 1,
+            "catalogKind": "pokemon",
+            "revision": 28,
+            "marketMappingsSHA256": mappings_sha,
+            "sets": [{"providerSetID": "sv01", "displayName": "Scarlet & Violet Updated"}],
+        }, priv)
+        live_pointer = content_only_pointer
+        feeds.confirm_r2_pokemon_receipt(repo, prepared, receipt_path, fetch=fake_r2_fetch, pinned_keys=pinned)
+
+        # check_site_pokemon_receipt verifies both prepared index and restored site index + signed v1/current.json.
+        site = self.root / "site_backup"
+        feeds.restore(site, origin=feeds.ORIGIN,
+                      fetch=lambda url, maximum=feeds.MAX_FILE_BYTES, absent_ok=False: (prepared / feeds.NAMESPACE / url.split("/" + feeds.NAMESPACE + "/", 1)[1]).read_bytes())
+        (site / "v1").mkdir(parents=True, exist_ok=True)
+        (site / "v1/current.json").write_bytes(content_only_pointer)
+        snapshot_path = site / "v1/releases/28/pokemon-catalog-snapshot.json"
+        snapshot_path.parent.mkdir(parents=True)
+        snapshot_path.write_bytes(snapshot_rev27)
+        feeds.check_site_pokemon_receipt(repo, site, prepared, receipt_path, pinned_keys=pinned)
+
+        def stale_lane_fetch(url, *args, **kwargs):
+            if url.endswith("/22873/prices"):
+                return feeds.packed({"success": True, "errors": [], "results": [
+                    {"productId": 487001, "subTypeName": "Holofoil", "marketPrice": 10},
+                ]})
+            return upstream_fetch(url, *args, **kwargs)
+
+        stale_site = self.root / "same-groups-stale-lane"
+        stale_scope = {**full_scope, (3, 22873): {487001: {"Holofoil"}}}
+        feeds.prepare(stale_scope, self.root / "stale-lane-cache", stale_site,
+                      fetch=stale_lane_fetch, now=lambda: self.captured, pause=lambda _: None)
+        stale_receipt = self.root / "stale-receipt.json"
+        feeds.write_pokemon_scope_receipt(captured_raw, stale_site, stale_receipt)
+        with self.assertRaisesRegex(ValueError, "different Pokémon products or price lanes"):
+            feeds.confirm_r2_pokemon_receipt(repo, stale_site, stale_receipt, fetch=fake_r2_fetch, pinned_keys=pinned)
+
+        # Even a receipt matching the stale index must agree with the signed rows.
+        substituted_scope = json.loads(captured_raw)
+        substituted_scope["groups"] = [[22873, [[487001, ["Holofoil"]]]]]
+        substituted_receipt = self.root / "substituted-receipt.json"
+        feeds.write_pokemon_scope_receipt(feeds.packed(substituted_scope), stale_site, substituted_receipt)
+        with self.assertRaisesRegex(ValueError, "rows disagree with the signed release"):
+            feeds.confirm_r2_pokemon_receipt(repo, stale_site, substituted_receipt, fetch=fake_r2_fetch, pinned_keys=pinned)
+
+        # Authority change altering marketMappingsSHA256 fails closed on both R2 confirm and site check.
+        drifted_pointer = self._sign_pokemon_release({
+            "schemaVersion": 1,
+            "catalogKind": "pokemon",
+            "revision": 29,
+            "marketMappingsSHA256": "f" * 64,
+            "sets": [{"providerSetID": "sv01"}],
+        }, priv)
+        live_pointer = drifted_pointer
+        with self.assertRaisesRegex(ValueError, "pokemon market mappings changed"):
+            feeds.confirm_r2_pokemon_receipt(repo, prepared, receipt_path, fetch=fake_r2_fetch, pinned_keys=pinned)
+        (site / "v1/current.json").write_bytes(drifted_pointer)
+        with self.assertRaisesRegex(ValueError, "pokemon market mappings changed"):
+            feeds.check_site_pokemon_receipt(repo, site, prepared, receipt_path, pinned_keys=pinned)
+
+        # Receipt bound to a different prepared index (without group 22873) fails closed.
+        other_prepared = self.root / "other_prepared"
+        feeds.prepare(feeds.scope_from_repo(repo), self.root / "cache3", other_prepared,
+                      fetch=upstream_fetch, now=lambda: self.captured, pause=lambda _: None)
+        with self.assertRaisesRegex(ValueError, "does not match Pokémon scope receipt"):
+            feeds.confirm_r2_pokemon_receipt(repo, other_prepared, receipt_path, fetch=fake_r2_fetch, pinned_keys=pinned)
+
+        # Mutated indexSHA256 claiming other_prepared also fails because repo+signed groups omit 22873.
+        other_index_sha = feeds.digest((other_prepared / feeds.NAMESPACE / "index.json").read_bytes())
+        mutated_receipt = json.loads(receipt_path.read_bytes())
+        mutated_receipt["indexSHA256"] = other_index_sha
+        bad_receipt_path = self.root / "bad-receipt.json"
+        bad_receipt_path.write_bytes(feeds.packed(mutated_receipt))
+        with self.assertRaisesRegex(ValueError, "do not match Pokémon scope receipt"):
+            feeds.verify_pokemon_scope_receipt(repo, other_prepared, bad_receipt_path.read_bytes())
+
+    def test_validate_site_allows_expanded_pokemon_group_count_up_to_19981_files(self):
+        marker = self.marker
+        product_bytes = feeds.packed({"success": True, "errors": [], "totalItems": 0, "results": [],
+                                      "sourceBuild": marker, "sourceFetchedAt": self.captured})
+        price_bytes = feeds.packed({"success": True, "errors": [], "totalItems": 0, "results": [],
+                                    "sourceBuild": marker, "sourceFetchedAt": self.captured})
+        product_sha, product_len = feeds.digest(product_bytes), len(product_bytes)
+        price_sha, price_len = feeds.digest(price_bytes), len(price_bytes)
+        marker_bytes = (marker + "\n").encode()
+        files = {"last-updated.txt": marker_bytes}
+        entries = [{"path": "last-updated.txt", "sha256": feeds.digest(marker_bytes), "byteCount": len(marker_bytes)}]
+        # 901 groups = 1,803 files (above old 1,801 limit, well within 19,981 limit).
+        for group in range(1, 902):
+            p_path = f"tcgplayer/3/{group}/products"
+            r_path = f"tcgplayer/3/{group}/prices"
+            files[p_path] = product_bytes
+            files[r_path] = price_bytes
+            entries.append({"path": p_path, "sha256": product_sha, "byteCount": product_len})
+            entries.append({"path": r_path, "sha256": price_sha, "byteCount": price_len})
+        feeds.validate_site({"schemaVersion": 1, "sourceBuild": marker, "files": entries}, files)
+
+        too_many_entries = entries + [entries[-1]] * (19_982 - len(entries))
+        with self.assertRaisesRegex(ValueError, "Invalid price feed index"):
+            feeds.validate_site({"schemaVersion": 1, "sourceBuild": marker, "files": too_many_entries}, files)
 
 
 if __name__ == "__main__":

@@ -191,8 +191,13 @@ jobs:
         run: |
           site="$RUNNER_TEMP/r2-price-candidate/site"
           python3 scripts/market_price_feeds.py capture-r2-scopes --site-root "$site"
+          python3 scripts/market_price_feeds.py capture-r2-pokemon-scope \
+            --output "$RUNNER_TEMP/r2-price-candidate/pokemon-market-scope.json"
           python3 scripts/market_price_feeds.py prepare --cache-dir "$RUNNER_TEMP/market-price-source" \
-            --catalog-scopes "$site" --site-root "$site" --report "$RUNNER_TEMP/r2-price-candidate/report.json"
+            --catalog-scopes "$site" \
+            --pokemon-scope "$RUNNER_TEMP/r2-price-candidate/pokemon-market-scope.json" \
+            --pokemon-receipt "$RUNNER_TEMP/r2-price-candidate/pokemon-scope-receipt.json" \
+            --site-root "$site" --report "$RUNNER_TEMP/r2-price-candidate/report.json"
       - name: Publish immutable R2 prices, read back legacy prices and verify Cloudflare cache
         id: publish
         env:
@@ -210,6 +215,7 @@ jobs:
           set +e
           python3 scripts/r2_catalog_publish.py --primary-prices --verify-all \
             --site "$RUNNER_TEMP/r2-price-candidate/site" \
+            --pokemon-receipt "$RUNNER_TEMP/r2-price-candidate/pokemon-scope-receipt.json" \
             --public-base https://catalog-staging.scan-stash.com \
             --cache-report "$RUNNER_TEMP/price-cache-verification.json"
           rc=$?
@@ -375,6 +381,9 @@ jobs:
           python3 scripts/catalog_hosting_cache.py confirm-r2-scopes --site publisher/site
           python3 scripts/market_price_feeds.py check-catalog-scopes --site-root publisher/site \
             --prepared publisher/price-candidate/site
+          python3 scripts/market_price_feeds.py check-pokemon-receipt --site-root publisher/site \
+            --prepared publisher/price-candidate/site \
+            --pokemon-receipt publisher/price-candidate/pokemon-scope-receipt.json
           python3 scripts/market_price_feeds.py check-publication-build --site-root publisher/site
           inventory="$RUNNER_TEMP/r2-price-inventory/r2-verified-builds.json"
           if [[ ! -f publisher/site/market-prices/v2/history.json ]]; then
