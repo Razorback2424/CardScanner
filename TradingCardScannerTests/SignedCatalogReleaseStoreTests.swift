@@ -171,6 +171,35 @@ final class SignedCatalogReleaseStoreTests: XCTestCase {
         XCTAssertEqual(revision, 2)
     }
 
+    func testCompanionSaveFailureRestoresDurableHead() async throws {
+        let root = root(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = store(root)
+        _ = try await store.activate(entry(1))
+        _ = try await store.activate(entry(2))
+        let priorCurrent = try Data(contentsOf: root.appendingPathComponent("current.json"))
+        let priorPrevious = try Data(contentsOf: root.appendingPathComponent("previous.json"))
+        do {
+            _ = try await store.activate(entry(3), commit: { persist in
+                try persist()
+                throw CatalogWriteFault.Failure.injected
+            })
+            XCTFail("Expected companion save failure")
+        } catch CatalogWriteFault.Failure.injected {}
+        XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("current.json")), priorCurrent)
+        XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("previous.json")), priorPrevious)
+        let activePrev = await store.previousSlotRelease?.release
+        XCTAssertEqual(activePrev, 1)
+        let reopened = self.store(root)
+        await load(reopened)
+        let revision = await reopened.activeRevision
+        XCTAssertEqual(revision, 2)
+        try Data("corrupt".utf8).write(to: root.appendingPathComponent("current.json"), options: .atomic)
+        let recovered = self.store(root)
+        await load(recovered)
+        let recoveredRev = await recovered.activeRevision
+        XCTAssertEqual(recoveredRev, 1)
+    }
+
     func testBackupUsesVerifiedMemoryBytesWhenDiskCurrentWasCorrupted() async throws {
         let root = root(); defer { try? FileManager.default.removeItem(at: root) }
         let store = store(root)

@@ -108,6 +108,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
 
     func activate(
         _ next: StoredRelease,
+        commit: @Sendable (_ persist: () throws -> Void) throws -> Void = { try $0() },
         canRetainCurrent: @Sendable (Release) -> Bool = { _ in true }
     ) throws -> SignedCatalogActivationResult {
         let comparison = revisionPolicy == .currentSlot ? current : activeRelease
@@ -126,13 +127,39 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         try validateTransition(activeRelease, next)
         let nextBytes = try encode(next.envelope)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        if let current, let currentBytes, canRetainCurrent(current.release) {
-            // Copy known verified bytes; disk corruption or external cache
-            // deletion cannot turn the backup into an unverified current file.
-            try writeConfirmingCommit(currentBytes, to: url(.previous))
-            previous = current
+        let currentURL = url(.current)
+        let previousURL = url(.previous)
+        let retainCurrent = current.map { canRetainCurrent($0.release) } ?? false
+        let priorPrevious = previous
+        let priorPreviousBytes = retainCurrent ? (try? Data(contentsOf: previousURL)) : nil
+        var didPersistPrevious = false
+        var didPersistCurrent = false
+        do {
+            try commit {
+                if retainCurrent, let current, let currentBytes {
+                    // Keep a verified predecessor even if the current file has
+                    // been damaged by an external cache operation.
+                    try writeConfirmingCommit(currentBytes, to: previousURL)
+                    previous = current
+                    didPersistPrevious = true
+                }
+                try writeConfirmingCommit(nextBytes, to: currentURL)
+                didPersistCurrent = true
+            }
+        } catch {
+            if didPersistCurrent {
+                if let currentBytes {
+                    try writeConfirmingCommit(currentBytes, to: currentURL)
+                } else {
+                    try FileManager.default.removeItem(at: currentURL)
+                }
+            }
+            if didPersistPrevious, let priorPreviousBytes {
+                try writeConfirmingCommit(priorPreviousBytes, to: previousURL)
+                previous = priorPrevious
+            }
+            throw error
         }
-        try writeConfirmingCommit(nextBytes, to: url(.current))
         current = next; currentBytes = nextBytes
         return .activated(revision: nextRevision, previousRevision: previousRevision)
     }
