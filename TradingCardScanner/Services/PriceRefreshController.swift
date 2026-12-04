@@ -323,7 +323,12 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         }
     }
     private var tcgdex = TCGdexService()
-    private let scryfall = ScryfallService()
+    private var scryfall = ScryfallService()
+    /// Lets an outage drill route Scryfall through a stubbed session, breaker
+    /// and pacer.
+    func setScryfallServiceForTesting(_ service: ScryfallService) {
+        scryfall = service
+    }
     private let importedResolver = ImportedCardResolver()
     private let fallbackService = ProductPriceService.shared
     private let sharedTransport = JustTCGTransport.shared
@@ -4822,9 +4827,17 @@ final class PriceRefreshController: ObservableObject {
 
     struct CatalogAvailability {
         private var consecutiveUnreachable: [CardGame: Int] = [:]
+        /// Magic refresh sends up to 75 printings in one `/cards/collection`
+        /// request, so a collection of 300 or fewer needs at most four requests
+        /// and could never reach the per-request threshold. For Magic, a run in
+        /// which no request reached Scryfall is reported as an outage.
+        private var reachedBatchedGames: Set<CardGame> = []
+        private var unreachableBatchedGames: Set<CardGame> = []
+        private static let batchedGames: Set<CardGame> = [.magic]
 
         var hasUnavailableProvider: Bool {
             consecutiveUnreachable.values.contains { $0 >= PriceRefreshController.unreachableThreshold }
+                || !unreachableBatchedGames.subtracting(reachedBatchedGames).isEmpty
         }
 
         func isUnavailable(_ game: CardGame) -> Bool {
@@ -4851,6 +4864,9 @@ final class PriceRefreshController: ObservableObject {
 
         private mutating func recordRequest(game: CardGame, unreachable: Bool) {
             consecutiveUnreachable[game] = unreachable ? consecutiveUnreachable[game, default: 0] + 1 : 0
+            if Self.batchedGames.contains(game) {
+                if unreachable { unreachableBatchedGames.insert(game) } else { reachedBatchedGames.insert(game) }
+            }
         }
     }
 
