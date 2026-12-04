@@ -412,7 +412,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 from: allTargets,
                 usesPriceFallback: request.usesPriceFallback,
                 forceUnsupportedRetry: request.forceUnsupportedRetry,
-                pricing: gamePricing
+                pricing: gamePricing,
+                usesGameRefreshIntervals: request.intent == .automatic
             )
             if request.gradedOnly {
                 staleTargets = staleTargets.filter { $0.itemKind == .gradedCard }
@@ -3211,6 +3212,14 @@ final class PriceRefreshController: ObservableObject {
         return await actor.hasStaleTargets(usesPriceFallback: usesPriceFallback, pricing: pricing)
     }
 
+    func pendingCount(container: ModelContainer, usesPriceFallback: Bool, includeImported: Bool) async -> Int {
+        let pricing = gamePricing
+        let actor = await PriceRefreshTargetModelActor.makeBackground(modelContainer: container)
+        return await actor.pendingCount(
+            usesPriceFallback: usesPriceFallback, includeImported: includeImported, pricing: pricing
+        )
+    }
+
     enum Owner: Equatable, Sendable {
         case foreground
         case background
@@ -3510,7 +3519,8 @@ final class PriceRefreshController: ObservableObject {
         now: Date = .now,
         usesPriceFallback: Bool = true,
         forceUnsupportedRetry: Bool = false,
-        pricing: PriceQuoteService? = nil
+        pricing: PriceQuoteService? = nil,
+        usesGameRefreshIntervals: Bool = false
     ) -> [PriceTarget] {
         return targets.filter { target in
             if target.itemKind == .gradedCard,
@@ -3555,13 +3565,19 @@ final class PriceRefreshController: ObservableObject {
                     now.timeIntervalSince($0) >= noSupportedProviderRetryInterval
                 } ?? true
             }
+            // Automatic passes honor a provider's slower cadence for every
+            // request it would make. A manual refresh keeps the shared interval.
+            let refreshInterval = usesGameRefreshIntervals
+                ? pricing?.automaticRefreshInterval(for: target.game) ?? automaticRefreshInterval
+                : automaticRefreshInterval
+
             // A never-checked row needs an immediate first attempt. Later
             // passes respect the ordinary interval even if the
             // catalog has no quote or no artwork for this printing.
             if !target.hasPrice || target.needsArtwork {
                 if forceUnsupportedRetry { return true }
                 return target.lastCheckedAt.map {
-                    now.timeIntervalSince($0) >= automaticRefreshInterval
+                    now.timeIntervalSince($0) >= refreshInterval
                 } ?? true
             }
 
@@ -3573,11 +3589,11 @@ final class PriceRefreshController: ObservableObject {
             if identityResolvedAfterFailure { return true }
 
             let priceNeedsRefresh = target.lastCheckedAt.map {
-                now.timeIntervalSince($0) >= automaticRefreshInterval
+                now.timeIntervalSince($0) >= refreshInterval
             } ?? true
             guard target.importedIdentity != nil else { return priceNeedsRefresh }
             let metadataNeedsRefresh = target.catalogMetadataCheckedAt.map {
-                now.timeIntervalSince($0) >= automaticRefreshInterval
+                now.timeIntervalSince($0) >= refreshInterval
             } ?? true
             return priceNeedsRefresh || metadataNeedsRefresh
         }
@@ -4881,6 +4897,10 @@ final class PriceRefreshController: ObservableObject {
                 requestedIDs: printings.map(\.printingID),
                 returnedIDs: Set(cardsByID.keys)
             )
+            if classifications.contains(.untrusted) {
+                batchOutcome = "untrusted"
+                return printings.map { PriceFetchOutcome(printing: $0, result: .unreachable) }
+            }
             return zip(printings, classifications).map { printing, classification in
                 // Scryfall omits `not_found` identifiers from `data`. An
                 // omitted requested id is a provider data miss, never a
@@ -4924,6 +4944,9 @@ final class PriceRefreshController: ObservableObject {
     enum MagicBatchClassification: Equatable, Sendable {
         case matched
         case failed
+        /// The response cannot be matched to requests. Like an outage, it
+        /// says nothing about any one card, so no card is stamped as failed.
+        case untrusted
     }
 
     nonisolated static func classifyMagicBatchResponse(
@@ -4931,6 +4954,11 @@ final class PriceRefreshController: ObservableObject {
         returnedIDs: Set<String>
     ) -> [MagicBatchClassification] {
         let normalizedReturnedIDs = Set(returnedIDs.map { $0.lowercased() })
+        // A card nobody asked for means the response cannot be trusted to
+        // match cards to requests, so no card in the batch is accepted.
+        guard normalizedReturnedIDs.isSubset(of: Set(requestedIDs.map { $0.lowercased() })) else {
+            return requestedIDs.map { _ in .untrusted }
+        }
         return requestedIDs.map { id in
             normalizedReturnedIDs.contains(id.lowercased()) ? .matched : .failed
         }

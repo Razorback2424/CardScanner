@@ -2,6 +2,8 @@ import Foundation
 
 struct MagicPriceAdapter: GamePriceAdapter {
     let game = CardGame.magic
+    /// Scryfall updates prices once a day.
+    let automaticRefreshInterval: TimeInterval = 24 * 60 * 60
     private let scryfall = ScryfallService()
 
     func refresh(_ request: GamePriceRequest) async throws -> PriceLookup {

@@ -527,6 +527,41 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         XCTAssertTrue(eligible(fallback: false, credentials: true))
     }
 
+    func testAutomaticRefreshWaitsADayForMagicButKeepsEightHoursForOtherGamesAndManualRefresh() {
+        let pricing = PriceQuoteService()
+        let tenHoursAgo = Date.now.addingTimeInterval(-10 * 60 * 60)
+        func target(
+            _ game: CardGame, checkedAt: Date, hasPrice: Bool = true, imported: ImportedPriceIdentity? = nil
+        ) -> PriceTarget {
+            PriceTarget(
+                game: game, printingID: "\(game.rawValue)-printing", catalogPrintingID: nil, setCode: "SET",
+                variantID: PhysicalVariant.normal.id, importedIdentity: imported,
+                catalogMetadataCheckedAt: imported == nil ? nil : checkedAt,
+                lastFailureAt: nil, lastFailureReasonRaw: nil, hasPrice: hasPrice, lastCheckedAt: checkedAt
+            )
+        }
+        func selected(_ target: PriceTarget, automatic: Bool) -> Bool {
+            !PriceRefreshController.staleTargets(
+                from: [target], pricing: pricing, usesGameRefreshIntervals: automatic
+            ).isEmpty
+        }
+        XCTAssertEqual(pricing.automaticRefreshInterval(for: .magic), 24 * 60 * 60)
+        XCTAssertEqual(pricing.automaticRefreshInterval(for: .pokemon), PriceRefreshController.automaticRefreshInterval)
+        XCTAssertFalse(selected(target(.magic, checkedAt: tenHoursAgo), automatic: true))
+        XCTAssertTrue(selected(target(.magic, checkedAt: tenHoursAgo), automatic: false))
+        XCTAssertTrue(selected(target(.magic, checkedAt: .now.addingTimeInterval(-25 * 60 * 60)), automatic: true))
+        XCTAssertTrue(selected(target(.pokemon, checkedAt: tenHoursAgo), automatic: true))
+
+        // An unpriced row and an imported row's metadata make the same request.
+        let unpriced = target(.magic, checkedAt: tenHoursAgo, hasPrice: false)
+        XCTAssertFalse(selected(unpriced, automatic: true))
+        XCTAssertTrue(selected(unpriced, automatic: false))
+        let imported = target(.magic, checkedAt: tenHoursAgo,
+                              imported: .init(name: "Imported", setName: "Test", cardNumber: "1"))
+        XCTAssertFalse(selected(imported, automatic: true))
+        XCTAssertTrue(selected(imported, automatic: false))
+    }
+
     func testUnboundGradedFinishMustBeConfirmedBeforeLookupAndSettingsRetryOverridesRecentMiss() {
         var target = PriceTarget(
             game: .pokemon, printingID: "graded:review-psa10", catalogPrintingID: "sv10-085",

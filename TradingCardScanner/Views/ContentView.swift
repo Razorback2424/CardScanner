@@ -390,8 +390,8 @@ struct ContentView: View {
 
     @MainActor
     private func updateFallbackAvailability() async {
-        let actor = await PriceRefreshTargetModelActor.makeBackground(modelContainer: modelContext.container)
-        let pending = await actor.pendingCount(
+        let pending = await refresh.pendingCount(
+            container: modelContext.container,
             usesPriceFallback: usesPriceFallback,
             includeImported: true
         )

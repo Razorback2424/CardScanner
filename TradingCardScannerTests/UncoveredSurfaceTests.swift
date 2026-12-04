@@ -2074,6 +2074,15 @@ final class PriceRefreshSnapshotSliceTests: XCTestCase {
         XCTAssertEqual(classifications, [.matched, .failed])
     }
 
+    func testMagicBatchWithAnUnrequestedCardAcceptsNoCard() {
+        let classifications = PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ["present", "PRESENT-TOO"],
+            returnedIDs: ["present", "present-too", "stranger"]
+        )
+        XCTAssertEqual(classifications, [.untrusted, .untrusted],
+                       "A mismatched response is a provider fault, not a miss for these cards")
+    }
+
     func testStoreRevisionActorSeesMutationsWrittenByASecondContext() async throws {
         let container = try UncoveredSurfaceFixtures.inMemoryContainer(
             for: UncoveredSurfaceFixtures.fullSchema()
