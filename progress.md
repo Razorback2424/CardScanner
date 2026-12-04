@@ -1,3 +1,7 @@
+# 2026-12-04 — Magic Stage 4 vendor fallback skips ledger-held products
+
+The paid vendor fallback now skips any Scryfall printing and TCGplayer product pair that the Magic reconciliation ledger marks as disagreeing. A script turns the newest ledger into a table bundled with the app, and a test fails if the two drift apart. The 2026-12-03 ledger confirms no disagreements, so nothing changes today. A held printing also ignores vendor handles it saved earlier and falls back to the identity-checked search. Purchase links, saved product IDs and Scryfall prices are unchanged. 905 focused simulator tests pass, with 8 skipped. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
+
 # 2026-12-04 — Magic Stage 4 local cards keep saved purchase links
 
 A source trace confirmed that a local-catalog Magic printing, which has no prices and no Scryfall purchase link, cannot clear a saved TCGplayer link. Refresh and import normalization write links only from live Scryfall responses. Adding a copy changes the link only when the card names an exact TCGplayer product. A new test locks this in: the saved link survives a local copy, and a local TCGplayer ID upgrades it to the exact product. No app code changed. 141 focused simulator tests pass. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
