@@ -326,6 +326,8 @@ Original H's failed run h-h1 is preserved separately (`profile/h-h1-failed-harne
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
+Draft implementation plan (not approved): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md).
+
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.
 - Browse and scan read the local signed catalog. Scryfall stays the **price** provider (and the image source) through the shared price store and freshness model.
 - **Gate.** Parity against Scryfall's live sets and printings for the same day, plus existing Magic recognition and pricing tests. The `legacy-live` path stays until Magic's coverage is equal or better.
