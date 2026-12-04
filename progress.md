@@ -1,3 +1,7 @@
+# 2026-12-04 — Magic Stage 4 portfolio continuity across a catalog revision
+
+A new test covers owned Magic copies when the collection accepts a newer local catalog revision: Alpha nonfoil, a foil reprint, an etched card with frame effects, and a showcase card. Their collection keys, price keys, stored quotes and the portfolio total don't change. A refresh that gets the same Scryfall prices back makes one batched request, reports no price change, and leaves the portfolio as it was. No app code changed. The app does not yet accept revisions in production, so this rests on the test hook until the collection binding lands. 267 focused simulator tests pass, with 1 opt-in skip. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
+
 # 2026-12-04 — Magic Stage 4 outage drill
 
 A new drill refreshes Magic prices while Scryfall answers 429, 500, 503 or times out. Each time, dated prices and their dates stay, no card is marked failed, and a 429 or a 503 with Retry-After pauses every Scryfall request until the lockout ends. Recovery prices normally. The drill found that a Magic outage on a collection of 300 or fewer cards never showed "Pricing provider unavailable", because Magic sends up to 75 cards per request and the warning waited for four failed requests. A Magic refresh in which no request reaches Scryfall now reports the outage. 1,180 focused simulator tests pass, with 2 skipped. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
