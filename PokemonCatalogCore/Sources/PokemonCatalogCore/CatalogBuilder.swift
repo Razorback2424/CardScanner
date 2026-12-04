@@ -32,6 +32,7 @@ public struct PokemonCatalogBuildConfiguration: Sendable {
 public struct PokemonCatalogBuildRequest: Sendable {
     public let fixture: PokemonCatalogProviderFixture
     public let activeRelease: PokemonCatalogRelease?
+    public let activeSnapshot: PokemonCatalogSnapshot?
     public let humanInputs: [PokemonCatalogHumanInput]
     public let englishExclusions: PokemonCatalogEnglishExclusions?
     public let revision: Int
@@ -40,6 +41,7 @@ public struct PokemonCatalogBuildRequest: Sendable {
     public init(
         fixture: PokemonCatalogProviderFixture,
         activeRelease: PokemonCatalogRelease? = nil,
+        activeSnapshot: PokemonCatalogSnapshot? = nil,
         humanInputs: [PokemonCatalogHumanInput],
         revision: Int,
         generatedAt: Date,
@@ -47,6 +49,7 @@ public struct PokemonCatalogBuildRequest: Sendable {
     ) {
         self.fixture = fixture
         self.activeRelease = activeRelease
+        self.activeSnapshot = activeSnapshot
         self.humanInputs = humanInputs
         self.revision = revision
         self.generatedAt = generatedAt
@@ -486,6 +489,73 @@ public struct PokemonCatalogBuilder: Sendable {
         checklistInputs = checklistInputs.mapValues {
             PokemonCatalogChecklistInput(providerSet: $0.providerSet, cards: $0.cards.map { $0.withRarity(nil) })
         }
+
+        // Preserve reviewed market mappings from the active snapshot unless explicitly overridden
+        // or deleted (empty array) for a set.
+        let finalSetIDs = Set(descriptors.map { $0.providerSetID.lowercased() })
+        var carriedMappingsBySet: [String: [PokemonCatalogMarketMapping]] = [:]
+        if let activeRelease = request.activeRelease, activeRelease.marketMappingsSHA256 != nil {
+            guard let activeSnapshot = request.activeSnapshot else {
+                throw PokemonCatalogBuildError.invalidDescriptor(
+                    "Active catalog snapshot is required to preserve published market mappings"
+                )
+            }
+            let activeMappings: [PokemonCatalogMarketMapping]
+            do {
+                activeMappings = try activeSnapshot.verifiedMarketMappings(for: activeRelease)
+            } catch {
+                throw PokemonCatalogBuildError.invalidDescriptor(
+                    "Active catalog snapshot failed market mapping verification: \(error)"
+                )
+            }
+            let activeSetIDs = Set(activeRelease.sets.map { $0.providerSetID.lowercased() })
+            for mapping in activeMappings {
+                guard let setID = PokemonCatalogMarketMappings.setID(
+                    forProviderCardID: mapping.providerCardID,
+                    validSetIDs: activeSetIDs
+                ) else { continue }
+                carriedMappingsBySet[setID, default: []].append(mapping)
+            }
+        }
+        var resolvedMarketMappings: [PokemonCatalogMarketMapping] = []
+        for descriptor in descriptors {
+            let setID = descriptor.providerSetID.lowercased()
+            if let overrideMappings = inputByID[setID]?.marketMappings {
+                for mapping in overrideMappings {
+                    guard PokemonCatalogMarketMappings.setID(
+                        forProviderCardID: mapping.providerCardID,
+                        validSetIDs: [setID]
+                    ) == setID,
+                          providerCards[mapping.providerCardID.lowercased()] != nil,
+                          checklists[setID]?.contains(where: {
+                              $0.providerCardID.lowercased() == mapping.providerCardID.lowercased()
+                          }) == true else {
+                        throw PokemonCatalogBuildError.invalidDescriptor(
+                            "reviewed market mapping has no matching card in \(descriptor.providerSetID): \(mapping.providerCardID)"
+                        )
+                    }
+                }
+                resolvedMarketMappings.append(contentsOf: overrideMappings)
+            } else if let carried = carriedMappingsBySet[setID] {
+                let checklistIDs = Set((checklists[setID] ?? []).map { $0.providerCardID.lowercased() })
+                for mapping in carried {
+                    guard checklistIDs.contains(mapping.providerCardID.lowercased()) else {
+                        throw PokemonCatalogBuildError.invalidDescriptor(
+                            "carried market mapping lost its matching card in \(descriptor.providerSetID): \(mapping.providerCardID)"
+                        )
+                    }
+                }
+                resolvedMarketMappings.append(contentsOf: carried)
+            }
+        }
+        let sortedMarketMappings = resolvedMarketMappings.sorted(by: PokemonCatalogMarketMapping.canonicalSort)
+        if !sortedMarketMappings.isEmpty {
+            try PokemonCatalogReleaseValidator.validateMarketMappings(sortedMarketMappings, validSetIDs: finalSetIDs)
+        }
+        let marketMappingsSHA256 = sortedMarketMappings.isEmpty
+            ? nil
+            : try PokemonCatalogMarketMappings.digest(sortedMarketMappings)
+
         let release = PokemonCatalogRelease(
             catalogKind: PokemonCatalogRelease.currentCatalogKind,
             revision: request.revision,
@@ -493,7 +563,8 @@ public struct PokemonCatalogBuilder: Sendable {
             sets: descriptors.sorted(by: descriptorSort),
             englishExclusions: englishExclusions,
             checklistInputSHA256: checklistInputs.isEmpty ? nil : try PokemonCatalogChecklistInput.digest(checklistInputs),
-            cardRaritySHA256: cardRarities.isEmpty ? nil : try PokemonCatalogCardRarities.digest(cardRarities)
+            cardRaritySHA256: cardRarities.isEmpty ? nil : try PokemonCatalogCardRarities.digest(cardRarities),
+            marketMappingsSHA256: marketMappingsSHA256
         )
         try PokemonCatalogReleaseValidator.validate(
             release,
@@ -510,7 +581,8 @@ public struct PokemonCatalogBuilder: Sendable {
             entries: sortedEntries,
             checklists: checklists,
             checklistInputs: checklistInputs.isEmpty ? nil : checklistInputs,
-            cardRarities: cardRarities.isEmpty ? nil : cardRarities
+            cardRarities: cardRarities.isEmpty ? nil : cardRarities,
+            marketMappings: sortedMarketMappings.isEmpty ? nil : sortedMarketMappings
         )
         let classification = PokemonCatalogChangeClassifier.classify(
             previousRelease: request.activeRelease,

@@ -15,6 +15,9 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
     /// Display rarity by lowercased provider card ID, authenticated by the
     /// release's `cardRaritySHA256`.
     public let cardRarities: [String: String]?
+    /// Publisher-reviewed TCGplayer product/lane bindings, authenticated by
+    /// the release's `marketMappingsSHA256`.
+    public let marketMappings: [PokemonCatalogMarketMapping]?
 
     public init(
         schemaVersion: Int = PokemonCatalogSnapshot.currentSchemaVersion,
@@ -24,7 +27,8 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
         entries: [PokemonCatalogSnapshotEntry],
         checklists: [String: [PokemonCatalogCardSummary]],
         checklistInputs: [String: PokemonCatalogChecklistInput]? = nil,
-        cardRarities: [String: String]? = nil
+        cardRarities: [String: String]? = nil,
+        marketMappings: [PokemonCatalogMarketMapping]? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.rulesVersion = rulesVersion
@@ -34,6 +38,7 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
         self.checklists = checklists
         self.checklistInputs = checklistInputs
         self.cardRarities = cardRarities
+        self.marketMappings = marketMappings
     }
 
     /// Checklist inputs with each card's signed rarity attached. A release
@@ -59,6 +64,44 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
             throw PokemonCatalogCandidateValidationError.checklistInputsMismatch
         }
         return cardRarities
+    }
+
+    public func verifiedMarketMappings(for release: PokemonCatalogRelease) throws -> [PokemonCatalogMarketMapping] {
+        guard let expected = release.marketMappingsSHA256 else {
+            guard marketMappings == nil else { throw PokemonCatalogCandidateValidationError.marketMappingsMismatch }
+            return []
+        }
+        guard let marketMappings, !marketMappings.isEmpty,
+              try PokemonCatalogMarketMappings.digest(marketMappings) == expected else {
+            throw PokemonCatalogCandidateValidationError.marketMappingsMismatch
+        }
+        let validSetIDs = Set(release.sets.map { $0.providerSetID.lowercased() })
+        do {
+            try PokemonCatalogReleaseValidator.validateMarketMappings(marketMappings, validSetIDs: validSetIDs)
+        } catch {
+            throw PokemonCatalogCandidateValidationError.marketMappingsMismatch
+        }
+        let checklistCardIDsBySet = Dictionary(
+            checklists.map { ($0.key.lowercased(), Set($0.value.map { $0.providerCardID.lowercased() })) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let inputCardIDsBySet = try verifiedChecklistInputs(for: release).mapValues { input in
+            Set(input.cards.map { $0.id.lowercased() })
+        }
+        for mapping in marketMappings {
+            guard let setID = PokemonCatalogMarketMappings.setID(
+                forProviderCardID: mapping.providerCardID,
+                validSetIDs: validSetIDs
+            ) else {
+                throw PokemonCatalogCandidateValidationError.membershipRowsDoNotMatchSnapshot(mapping.providerCardID)
+            }
+            let cardKey = mapping.providerCardID.lowercased()
+            guard checklistCardIDsBySet[setID]?.contains(cardKey) == true,
+                  inputCardIDsBySet[setID]?.contains(cardKey) == true else {
+                throw PokemonCatalogCandidateValidationError.membershipRowsDoNotMatchSnapshot(setID)
+            }
+        }
+        return marketMappings
     }
 
     public func verifiedChecklistInputs(for release: PokemonCatalogRelease) throws -> [String: PokemonCatalogChecklistInput] {

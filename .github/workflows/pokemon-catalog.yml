@@ -115,6 +115,8 @@ jobs:
       - name: Read the active production pointer
         run: |
           active_path="${RUNNER_TEMP}/pokemon-catalog-production-current.json"
+          active_snapshot_path="${RUNNER_TEMP}/pokemon-catalog-production-snapshot.json"
+          rm -f "$active_snapshot_path"
           if ! status="$(curl --compressed --location --proto '=https' --tlsv1.2 --max-redirs 3 --silent --show-error \
             --header 'Cache-Control: no-cache' \
             "${POKEMON_CATALOG_PRODUCTION_READ_ORIGIN}/v1/current.json?r2v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
@@ -126,6 +128,19 @@ jobs:
           case "$status" in
             200)
               echo "Active production release downloaded to $active_path"
+              read -r active_rev active_mappings_sha < <(python3 -c '
+          import base64, json, sys
+          env = json.loads(open(sys.argv[1], "rb").read())
+          p = env["payload"]
+          rel = json.loads(base64.b64decode(p + "=" * (-len(p) % 4), altchars=b"-_", validate=True))
+          print(rel["revision"], rel.get("marketMappingsSHA256") or "")
+          ' "$active_path")
+              if [ -n "$active_mappings_sha" ]; then
+                [[ "$active_rev" =~ ^[1-9][0-9]*$ ]]
+                curl --compressed --location --proto '=https' --tlsv1.2 --max-redirs 3 --fail --silent --show-error \
+                  "${POKEMON_CATALOG_PRODUCTION_READ_ORIGIN}/v1/releases/${active_rev}/pokemon-catalog-snapshot.json" \
+                  --output "$active_snapshot_path"
+              fi
               ;;
             404)
               if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.bootstrap }}" != "true" ]; then
@@ -143,10 +158,15 @@ jobs:
       - name: Validate the scoped live production candidate
         if: inputs.reviewed_candidate_revision == ''
         run: |
+          snapshot_args=()
+          if [ -f "${RUNNER_TEMP}/pokemon-catalog-production-snapshot.json" ]; then
+            snapshot_args+=(--active-snapshot "${RUNNER_TEMP}/pokemon-catalog-production-snapshot.json")
+          fi
           swift run --package-path PokemonCatalogCore pokemon-catalog-publisher validate \
             --input publisher/catalog-input.json \
             --discovery-policy publisher/discovery-policy.json \
             --active-release "${RUNNER_TEMP}/pokemon-catalog-production-current.json" \
+            "${snapshot_args[@]}" \
             --environment production \
             --live true \
             --candidate-root publisher/candidate \

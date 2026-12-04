@@ -12,6 +12,7 @@ public enum PokemonCatalogCandidateValidationError: Error, CustomStringConvertib
     case snapshotChecklistsDoNotMatchEntries
     case snapshotFingerprintMismatch
     case checklistInputsMismatch
+    case marketMappingsMismatch
     case membershipRowsDoNotMatchSnapshot(String)
     case reportSetsDoNotMatchSnapshot
     case reportSetMismatch(String)
@@ -43,6 +44,8 @@ public enum PokemonCatalogCandidateValidationError: Error, CustomStringConvertib
             return "Candidate snapshot directory fingerprint is incorrect"
         case .checklistInputsMismatch:
             return "Candidate checklist inputs do not match the signed catalog"
+        case .marketMappingsMismatch:
+            return "Candidate market mappings do not match the signed catalog"
         case let .membershipRowsDoNotMatchSnapshot(id):
             return "Membership recognition rows do not match provider checklist \(id)"
         case .reportSetsDoNotMatchSnapshot:
@@ -153,10 +156,12 @@ public enum PokemonCatalogCandidateValidator {
               }) else {
             throw PokemonCatalogCandidateValidationError.snapshotChecklistsDoNotMatchEntries
         }
-        if build.release.checklistInputSHA256 != nil || build.snapshot.checklistInputs != nil {
+        if build.release.marketMappingsSHA256 == nil,
+           build.release.checklistInputSHA256 != nil || build.snapshot.checklistInputs != nil {
             _ = try build.snapshot.verifiedChecklistInputs(for: build.release)
         }
         _ = try build.snapshot.verifiedCardRarities(for: build.release)
+        _ = try build.snapshot.verifiedMarketMappings(for: build.release)
 
         for descriptor in build.release.sets {
             for variant in descriptor.additionalVariants ?? [] {

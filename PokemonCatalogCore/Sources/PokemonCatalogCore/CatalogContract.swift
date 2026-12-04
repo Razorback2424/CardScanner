@@ -45,6 +45,9 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
     /// Authenticates the snapshot's card rarity table. Additive: older apps
     /// ignore both, and releases without it simply carry no rarity.
     public let cardRaritySHA256: String?
+    /// Authenticates the snapshot's reviewed TCGplayer market-mapping table.
+    /// Additive within schema 1: older apps ignore both the digest and table.
+    public let marketMappingsSHA256: String?
 
     public init(
         schemaVersion: Int = PokemonCatalogRelease.currentSchemaVersion,
@@ -54,7 +57,8 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
         sets: [PokemonCatalogSetDescriptor],
         englishExclusions: PokemonCatalogEnglishExclusions? = nil,
         checklistInputSHA256: String? = nil,
-        cardRaritySHA256: String? = nil
+        cardRaritySHA256: String? = nil,
+        marketMappingsSHA256: String? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.catalogKind = catalogKind
@@ -64,6 +68,7 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
         self.englishExclusions = englishExclusions
         self.checklistInputSHA256 = checklistInputSHA256
         self.cardRaritySHA256 = cardRaritySHA256
+        self.marketMappingsSHA256 = marketMappingsSHA256
     }
 }
 
@@ -110,6 +115,157 @@ public struct PokemonCatalogCardArtwork: Codable, Equatable, Hashable, Sendable 
         self.localID = localID
         self.thumbnailURL = thumbnailURL
         self.imageURL = imageURL
+    }
+}
+
+/// Publisher-reviewed binding from one physical Pokémon card printing to its
+/// exact TCGplayer product and price lane. Additive within schema 1: older
+/// clients ignore this field while decoding newer releases, and it grants no
+/// scanner authority.
+public struct PokemonCatalogMarketMapping: Codable, Equatable, Hashable, Sendable {
+    public static let allowedLanes: Set<String> = [
+        "Normal",
+        "Holofoil",
+        "Reverse Holofoil",
+        "1st Edition",
+        "Unlimited",
+        "1st Edition Holofoil",
+        "Unlimited Holofoil",
+    ]
+
+    public static let allowedPrintRuns: Set<String> = [
+        "firstEdition",
+        "shadowless",
+        "unlimited",
+    ]
+
+    public let providerCardID: String
+    public let variantID: String
+    public let printRun: String?
+    public let tcgplayerGroupID: Int
+    public let tcgplayerProductID: Int
+    public let lane: String
+
+    public init(
+        providerCardID: String,
+        variantID: String,
+        printRun: String? = nil,
+        tcgplayerGroupID: Int,
+        tcgplayerProductID: Int,
+        lane: String
+    ) {
+        self.providerCardID = providerCardID
+        self.variantID = variantID
+        self.printRun = printRun
+        self.tcgplayerGroupID = tcgplayerGroupID
+        self.tcgplayerProductID = tcgplayerProductID
+        self.lane = lane
+    }
+
+    public var mappingKey: String {
+        "\(providerCardID.lowercased()):\(variantID):\(printRun ?? "")"
+    }
+
+    /// Ensures the mapping's physical variant, print run, and TCGplayer lane describe
+    /// the same physical card edition and finish rather than a mismatched pair.
+    public var hasCompatibleFinishAndEdition: Bool {
+        guard Self.allowedLanes.contains(lane),
+              printRun == nil || Self.allowedPrintRuns.contains(printRun!) else {
+            return false
+        }
+        switch variantID {
+        case "normal":
+            switch printRun {
+            case nil: return lane == "Normal"
+            case "firstEdition": return lane == "1st Edition"
+            case "unlimited", "shadowless": return lane == "Unlimited" || lane == "Normal"
+            default: return false
+            }
+        case "holo":
+            switch printRun {
+            case nil: return lane == "Holofoil"
+            case "firstEdition": return lane == "1st Edition Holofoil"
+            case "unlimited", "shadowless": return lane == "Unlimited Holofoil" || lane == "Holofoil"
+            default: return false
+            }
+        case "reverse":
+            return (printRun == nil || printRun == "unlimited") && lane == "Reverse Holofoil"
+        default:
+            guard printRun == nil else { return false }
+            if variantID.hasPrefix("pokemonStamp|") {
+                let parts = variantID.split(separator: "|", omittingEmptySubsequences: false)
+                guard parts.count == 4, !parts[2].isEmpty, parts[3].isEmpty || parts[3] == "unlimited" else {
+                    return false
+                }
+                return Self.matchesUnqualifiedLane(variantID: String(parts[1]), lane: lane)
+            }
+            return Self.matchesUnqualifiedLane(variantID: variantID, lane: lane)
+        }
+    }
+
+    private static func matchesUnqualifiedLane(variantID: String, lane: String) -> Bool {
+        switch variantID {
+        case "normal": return lane == "Normal"
+        case "holo", "jumbo", "pokemonObject|holo|cosmos|": return lane == "Holofoil"
+        case "reverse", "pokemonObject|reverse||", "pokemonObject|reverse||peelable-ditto",
+             "pokemonObject|reverse|cosmos|": return lane == "Reverse Holofoil"
+        // Pattern parallels use dedicated products. TCGplayer may label the
+        // foil lane either way on those exact products.
+        case "pokeBall", "masterBall", "duskBall", "friendBall", "quickBall", "loveBall",
+             "wave", "cosmos", "energy":
+            return lane == "Holofoil" || lane == "Reverse Holofoil"
+        default:
+            return ["Normal", "Holofoil"].contains(lane)
+                && variantID.range(of: "^trickOrTrade[0-9]{4}\(lane)$", options: .regularExpression) != nil
+        }
+    }
+
+    public static func canonicalSort(_ lhs: Self, _ rhs: Self) -> Bool {
+        // Compare wire bytes rather than Swift's Unicode-normalized String ordering.
+        for (left, right) in [
+            (lhs.providerCardID.lowercased(), rhs.providerCardID.lowercased()),
+            (lhs.variantID, rhs.variantID),
+            (lhs.printRun ?? "", rhs.printRun ?? ""),
+            (lhs.providerCardID, rhs.providerCardID),
+        ] where !left.utf8.elementsEqual(right.utf8) {
+            return left.utf8.lexicographicallyPrecedes(right.utf8)
+        }
+        let leftKey = (
+            lhs.tcgplayerGroupID,
+            lhs.tcgplayerProductID,
+            lhs.lane
+        )
+        let rightKey = (
+            rhs.tcgplayerGroupID,
+            rhs.tcgplayerProductID,
+            rhs.lane
+        )
+        return leftKey < rightKey
+    }
+}
+
+public enum PokemonCatalogMarketMappings {
+    /// Canonical JSON encoding shared byte-for-byte with Python market-feed validation
+    /// (sorted keys, UTF-8, unescaped forward slashes, deterministic mapping order).
+    public static func encodeCanonical(_ mappings: [PokemonCatalogMarketMapping]) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(mappings.sorted(by: PokemonCatalogMarketMapping.canonicalSort))
+    }
+
+    public static func digest(_ mappings: [PokemonCatalogMarketMapping]) throws -> String {
+        try SHA256.hash(data: encodeCanonical(mappings)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    public static func setID(forProviderCardID cardID: String, validSetIDs: Set<String>) -> String? {
+        let lowerCardID = cardID.lowercased()
+        let normalizedSetIDs = Set(validSetIDs.map { $0.lowercased() })
+        return normalizedSetIDs
+            .filter { setID in
+                let prefix = setID + "-"
+                return lowerCardID.hasPrefix(prefix) && lowerCardID.count > prefix.count
+            }
+            .max { $0.count < $1.count }
     }
 }
 
@@ -604,6 +760,12 @@ public enum PokemonCatalogReleaseValidator {
         configuration: ValidationConfiguration = .init()
     ) throws {
         guard release.revision > 0 else { throw ValidationError.invalidRevision }
+        if let marketMappingsSHA256 = release.marketMappingsSHA256 {
+            guard marketMappingsSHA256.utf8.count == 64,
+                  marketMappingsSHA256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+                throw ValidationError.invalidDescriptor("invalid marketMappingsSHA256")
+            }
+        }
         var providers = Set<String>()
         var expansionCodes = Set<String>()
         var promoPrefixes = Set<String>()
@@ -747,6 +909,33 @@ public enum PokemonCatalogReleaseValidator {
                   Set(variant.excludedTCGplayerProductIDs ?? []).count == (variant.excludedTCGplayerProductIDs ?? []).count,
                   hosts.count >= 2, variant.evidenceURLs.count == hosts.count else {
                 throw ValidationError.invalidDescriptor("invalid reviewed physical-variant authorization in \(setID)")
+            }
+        }
+    }
+
+    public static func validateMarketMappings(_ mappings: [PokemonCatalogMarketMapping], validSetIDs: Set<String>) throws {
+        guard !mappings.isEmpty,
+              mappings == mappings.sorted(by: PokemonCatalogMarketMapping.canonicalSort) else {
+            throw ValidationError.invalidDescriptor("market mappings must be non-empty and canonically ordered")
+        }
+        let normalizedSetIDs = Set(validSetIDs.map { $0.lowercased() })
+        var keys = Set<String>()
+        var targets = Set<String>()
+        for mapping in mappings {
+            let trimmedVariant = mapping.variantID.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard PokemonCatalogMarketMappings.setID(
+                forProviderCardID: mapping.providerCardID,
+                validSetIDs: normalizedSetIDs
+            ) != nil,
+                  !trimmedVariant.isEmpty,
+                  trimmedVariant == mapping.variantID,
+                  mapping.printRun == nil || PokemonCatalogMarketMapping.allowedPrintRuns.contains(mapping.printRun!),
+                  mapping.tcgplayerGroupID > 0,
+                  mapping.tcgplayerProductID > 0,
+                  mapping.hasCompatibleFinishAndEdition,
+                  keys.insert(mapping.mappingKey).inserted,
+                  targets.insert("\(mapping.tcgplayerGroupID):\(mapping.tcgplayerProductID):\(mapping.lane)").inserted else {
+                throw ValidationError.invalidDescriptor("invalid reviewed market mapping: \(mapping.providerCardID)")
             }
         }
     }

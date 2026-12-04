@@ -126,6 +126,7 @@ public enum PokemonCatalogChangeClassifier {
         } else if classes.contains(.authority)
                     || removesDescriptor
                     || previousRelease?.englishExclusions != currentRelease.englishExclusions
+                    || previousRelease?.marketMappingsSHA256 != currentRelease.marketMappingsSHA256
                     || (previousRelease?.checklistInputSHA256 != nil && currentRelease.checklistInputSHA256 == nil) {
             overall = .authority
         } else if classes.contains(.baselineMigration) {

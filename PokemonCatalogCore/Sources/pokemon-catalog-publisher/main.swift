@@ -136,6 +136,12 @@ struct PokemonCatalogPublisherMain {
             environment: environment,
             options: options
         )
+        let activeSnapshot = try loadActiveSnapshot(
+            explicitPath: options.value("--active-snapshot"),
+            activeRelease: activeRelease,
+            siteRoot: siteRoot,
+            environment: environment
+        )
         let generatedAt = try parseDate(options.value("--generated-at"))
         let fixture: PokemonCatalogProviderFixture
         if options.value("--live") == "true" {
@@ -310,6 +316,7 @@ struct PokemonCatalogPublisherMain {
             PokemonCatalogBuildRequest(
                 fixture: fixtureForBuild,
                 activeRelease: activeRelease,
+                activeSnapshot: activeSnapshot,
                 humanInputs: humanInput.sets,
                 revision: revision,
                 generatedAt: generatedAt
@@ -408,6 +415,36 @@ struct PokemonCatalogPublisherMain {
                 ambiguousSetIDs: ambiguousIDs.sorted()
             )
         )
+    }
+
+    private static func loadActiveSnapshot(
+        explicitPath: String?,
+        activeRelease: PokemonCatalogRelease?,
+        siteRoot: URL?,
+        environment: PokemonCatalogPublicationEnvironment?
+    ) throws -> PokemonCatalogSnapshot? {
+        let url: URL?
+        if let explicitPath {
+            url = URL(fileURLWithPath: explicitPath)
+        } else if let siteRoot, let environment, let activeRelease, activeRelease.marketMappingsSHA256 != nil {
+            let candidate = siteRoot
+                .appendingPathComponent(environment.path)
+                .appendingPathComponent("releases")
+                .appendingPathComponent(String(activeRelease.revision))
+                .appendingPathComponent("pokemon-catalog-snapshot.json")
+            url = FileManager.default.fileExists(atPath: candidate.path) ? candidate : nil
+        } else {
+            url = nil
+        }
+        guard let url else { return nil }
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            throw CLIError.message("missing active catalog snapshot: \(url.path)")
+        }
+        let data = try Data(contentsOf: url)
+        guard data.count <= PokemonCatalogSnapshot.maximumPublishedBytes else {
+            throw CLIError.message("active catalog snapshot exceeds size budget: \(url.path)")
+        }
+        return try PokemonCatalogJSON.decode(PokemonCatalogSnapshot.self, from: data)
     }
 
     private static func loadActiveRelease(
@@ -701,6 +738,8 @@ struct PokemonCatalogPublisherMain {
       --discovery-policy PATH
                              Scheduled discovery policy JSON
       --active-release PATH Existing signed release envelope or payload
+      --active-snapshot PATH
+                             Existing snapshot matching --active-release to carry forward market mappings
       --trusted-keys-file FILE  xcconfig containing POKEMON_CATALOG_PINNED_KEYS
       --trusted-keys VALUE  semicolon-separated keyID:base64url-public-key list
       --revision NUMBER     New strictly higher release revision

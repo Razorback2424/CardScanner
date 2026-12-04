@@ -216,11 +216,14 @@ public final class PokemonCatalogFilesystemPublisher: @unchecked Sendable {
             guard let existing = try? Data(contentsOf: existingURL), existing == envelopeData else {
                 throw PokemonCatalogPublicationError.immutableRevisionConflict(revision)
             }
-            if signedBuild.build.release.checklistInputSHA256 != nil {
+            if signedBuild.build.release.checklistInputSHA256 != nil
+                || signedBuild.build.release.marketMappingsSHA256 != nil {
                 let url = revisionDirectory.appendingPathComponent("pokemon-catalog-snapshot.json")
                 guard let bytes = try? Data(contentsOf: url), bytes.count <= PokemonCatalogSnapshot.maximumPublishedBytes,
                       let snapshot = try? PokemonCatalogJSON.decode(PokemonCatalogSnapshot.self, from: bytes),
-                      (try? snapshot.verifiedChecklistInputsWithRarity(for: signedBuild.build.release)) != nil else {
+                      (signedBuild.build.release.checklistInputSHA256 == nil
+                        || (try? snapshot.verifiedChecklistInputsWithRarity(for: signedBuild.build.release)) != nil),
+                      (try? snapshot.verifiedMarketMappings(for: signedBuild.build.release)) != nil else {
                     throw PokemonCatalogPublicationError.immutableRevisionConflict(revision)
                 }
             }
@@ -307,11 +310,15 @@ public final class PokemonCatalogFilesystemPublisher: @unchecked Sendable {
             options: .atomic
         )
         let snapshotData = try PokemonCatalogJSON.encode(signedBuild.build.snapshot)
-        if signedBuild.build.release.checklistInputSHA256 != nil {
+        if signedBuild.build.release.checklistInputSHA256 != nil
+            || signedBuild.build.release.marketMappingsSHA256 != nil {
             guard snapshotData.count <= PokemonCatalogSnapshot.maximumPublishedBytes else {
                 throw PokemonCatalogPublicationError.checklistTooLarge(bytes: snapshotData.count)
             }
-            _ = try signedBuild.build.snapshot.verifiedChecklistInputsWithRarity(for: signedBuild.build.release)
+            if signedBuild.build.release.checklistInputSHA256 != nil {
+                _ = try signedBuild.build.snapshot.verifiedChecklistInputsWithRarity(for: signedBuild.build.release)
+            }
+            _ = try signedBuild.build.snapshot.verifiedMarketMappings(for: signedBuild.build.release)
         }
         try snapshotData.write(
             to: directory.appendingPathComponent("pokemon-catalog-snapshot.json"),
