@@ -369,6 +369,22 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertFalse(cards.isEmpty, "The bundled catalog still answers")
     }
 
+    func testTheBundledTestSeedLoadsTheFullCatalogWithoutANetworkAnchor() async throws {
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
+                      || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
+                      "Runs only while the unsigned test seed is the bundled Magic v2 seed")
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        XCTAssertFalse(seed.isSigned)
+        XCTAssertEqual(seed.catalog.manifest.payload.status, CatalogChannelPublicationState.bundled.rawValue)
+        XCTAssertGreaterThan(seed.catalog.registry.browseSets.count, 600)
+        let alpha = try await seed.catalog.cards(inSet: "lea")
+        XCTAssertTrue(alpha.contains { $0.name == "Black Lotus" })
+        let shadow = MagicCatalogV2Bootstrap.localShadow(
+            rolloutMode: .remoteValidationOnly, applicationSupportURL: root
+        )
+        XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
+    }
+
     func testARevisionMustKeepPublishedMigrationHistory() throws {
         let migration = Data(#"{"migrations":{"00000000-0000-4000-8000-000000000999":{"strategy":"delete"}}}"#.utf8)
         let withHistory = try MagicDrillFixture.release(revision: 2, parent: bundled,

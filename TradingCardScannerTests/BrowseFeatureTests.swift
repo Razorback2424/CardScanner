@@ -83,6 +83,54 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         XCTAssertEqual(foil.printingReleaseDate, FlexibleDate.parse("2025-06-13"))
     }
 
+    func testMagicShadowWithTheLocalCatalogComparesBrowseWithoutExtraLiveRequests() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
+                      || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
+                      "Runs only while the unsigned test seed is the bundled Magic v2 seed")
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        XCTAssertFalse(seed.isSigned, "Only the unsigned test seed is bundled before PR 4.4")
+        let live = Data(#"{"data":[{"code":"fin","name":"Final Fantasy","card_count":571,"digital":false,"set_type":"expansion","released_at":"2025-06-13"}]}"#.utf8)
+
+        for usesLocalCatalog in [true, false] {
+            let session = session()
+            let setRequests = BrowseRefinementRequestCount()
+            BrowseRefinementURLProtocol.setHandler { loader in
+                if loader.request.url?.path == "/sets" { setRequests.increment() }
+                loader.respond(loader.request.url?.path == "/sets" ? live : Data(#"{"data":[]}"#.utf8))
+            }
+            let shadowRoot = root.appendingPathComponent("\(usesLocalCatalog)")
+            let bundled: MagicCatalogV2 = seed.catalog
+            let makeShadow: @Sendable () -> MagicCatalogV2Coordinator? = {
+                MagicCatalogV2Coordinator(rootURL: shadowRoot, endpoint: nil, keys: [:], mode: .localShadow,
+                                          bundled: bundled)
+            }
+            let coordinator = MagicCatalogCoordinator(
+                store: MagicCatalogReleaseStore(root: shadowRoot.appendingPathComponent("v1")),
+                keys: [], rolloutMode: .remoteValidationOnly,
+                localShadow: usesLocalCatalog ? makeShadow : nil
+            )
+            let catalog = BrowseCatalog(cache: CatalogCacheStore(root: shadowRoot.appendingPathComponent("cache")),
+                                        magicCatalogCoordinator: coordinator, magicSession: session)
+            let sets: [CatalogSet] = try await catalog.sets(for: .magic)
+            XCTAssertEqual(sets.map { $0.code }, ["FIN"])
+            let ledger = await coordinator.parityLedger
+            if usesLocalCatalog {
+                XCTAssertEqual(setRequests.value, 1, "Shadow compares with the directory Browse already loaded")
+                XCTAssertEqual(ledger[.browse], MagicCatalogParityLedger.Surface(
+                    comparisons: 1, mismatches: 1, recentExamples: ["Browse set directory differs"]))
+                XCTAssertEqual(ledger[.scanner].comparisons, 0)
+                let refreshed = await coordinator.refresh()
+                guard case .notModified = refreshed else { return XCTFail("An unsigned seed never downloads: \(refreshed)") }
+            } else {
+                XCTAssertEqual(setRequests.value, 3, "Without the local catalog, shadow fetches scanner and routing sets")
+            }
+            session.invalidateAndCancel()
+            BrowseRefinementURLProtocol.setHandler(nil)
+        }
+    }
+
     func testMagicBrowseCanFindCollectibleEditionBySetAndByName() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

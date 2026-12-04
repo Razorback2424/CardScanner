@@ -16,6 +16,10 @@ actor MagicCatalogCoordinator {
         let routingProjectionChanged: Bool
     }
 
+    enum LocalShadowError: Error, Equatable {
+        case rejected(String)
+    }
+
     enum RefreshResult: Sendable {
         case activated(ActivationEvent)
         case validated(revision: Int)
@@ -33,25 +37,53 @@ actor MagicCatalogCoordinator {
     private var didPerformInitialLoad = false
     private var initialLoadTask: Task<Void, Never>?
     private var continuations: [UUID: AsyncStream<ActivationEvent>.Continuation] = [:]
-    private var lastParityMismatches: [MagicCatalogParityMismatch] = []
+    private var parity = MagicCatalogParityLedger()
+    private let makeLocalShadow: (@Sendable () -> MagicCatalogV2Coordinator?)?
+    private var localShadowTask: Task<MagicCatalogV2Coordinator?, Never>?
 
     init(
         store: MagicCatalogReleaseStore = MagicCatalogReleaseStore(),
         client: MagicCatalogUpdateClient = MagicCatalogUpdateClient(),
         keys: [MagicCatalogSignatureVerifier.PinnedKey] = MagicCatalogSignatureVerifier.pinnedKeys,
-        rolloutMode: MagicCatalogRolloutMode = .configured
+        rolloutMode: MagicCatalogRolloutMode = .configured,
+        localShadow: (@Sendable () -> MagicCatalogV2Coordinator?)? = nil
     ) {
         self.store = store
         self.client = client
         self.keys = keys
         self.rolloutMode = rolloutMode
         self.activeRegistry = MagicCatalogRegistry.bundledSeed
+        // Only shadow mode compares with a local catalog (D8).
+        self.makeLocalShadow = rolloutMode == .remoteValidationOnly ? localShadow : nil
+    }
+
+    /// Whether shadow mode runs with Magic v2 on, even if its seed failed to
+    /// load. Shadow then never falls back to the unhosted v1 release.
+    nonisolated var isLocalShadowConfigured: Bool { makeLocalShadow != nil }
+
+    /// The local v2 catalog that shadow mode compares with live Scryfall, or
+    /// nil when Magic v2 is off or its seed did not load. Built once, on first
+    /// use, off this actor: inflating the seed must not hold up rollout-mode or
+    /// registry reads from scan and Browse. Concurrent callers share one build.
+    func localShadow() async -> MagicCatalogV2Coordinator? {
+        guard let makeLocalShadow else { return nil }
+        if let localShadowTask { return await localShadowTask.value }
+        let task = Task.detached(priority: .utility) { makeLocalShadow() }
+        localShadowTask = task
+        return await task.value
+    }
+
+    /// The projections shadow mode compares with live answers: the local v2
+    /// catalog's when it runs, otherwise the active v1 registry.
+    func parityRegistry() async -> MagicCatalogRegistry {
+        if let shadow = await localShadow() { return await shadow.catalog().registry }
+        return activeRegistry
     }
 
     var registry: MagicCatalogRegistry { activeRegistry }
     var revision: Int? { activeRevision }
     var currentRolloutMode: MagicCatalogRolloutMode { rolloutMode }
-    var parityMismatches: [MagicCatalogParityMismatch] { lastParityMismatches }
+    var parityLedger: MagicCatalogParityLedger { parity }
 
     func activationEvents() -> AsyncStream<ActivationEvent> {
         let id = UUID()
@@ -99,6 +131,21 @@ actor MagicCatalogCoordinator {
     func refresh() async -> RefreshResult {
         await loadPersistedOrBundled()
         guard rolloutMode != .legacyLive else { return .skippedLegacyLive }
+        // With Magic v2 on, shadow follows the v2 channel instead of the v1
+        // set release, which was never hosted. A seed that failed to load was
+        // already logged; asking for v1 would only add a failing request.
+        if isLocalShadowConfigured {
+            guard let shadow = await localShadow() else { return .notModified }
+            switch await shadow.refresh() {
+            case let .activated(revision, _), let .alreadyCurrent(revision), let .shadowValidated(revision):
+                return .validated(revision: revision)
+            case let .rejected(reason):
+                Self.logger.warning("Magic v2 shadow refresh rejected: \(reason, privacy: .public)")
+                return .rejected(LocalShadowError.rejected(reason))
+            case .disabled, .throttled, .notModified, .pendingActivation:
+                return .notModified
+            }
+        }
         let fetched: MagicCatalogUpdateClient.FetchResult
         do {
             fetched = try await client.fetch()
@@ -210,19 +257,10 @@ actor MagicCatalogCoordinator {
 
     func recordLegacyParity(
         _ mismatches: [MagicCatalogParityMismatch],
-        replacing surfaces: Set<MagicCatalogParitySurface> = Set(MagicCatalogParitySurface.allCases)
+        comparing surfaces: Set<MagicCatalogParitySurface> = [.scanner, .browse, .routing]
     ) {
         guard rolloutMode == .remoteValidationOnly else { return }
-        var merged = Dictionary(
-            uniqueKeysWithValues: lastParityMismatches.map { ($0.surface, $0) }
-        )
-        for surface in surfaces {
-            merged.removeValue(forKey: surface)
-        }
-        for mismatch in mismatches where surfaces.contains(mismatch.surface) {
-            merged[mismatch.surface] = mismatch
-        }
-        lastParityMismatches = MagicCatalogParitySurface.allCases.compactMap { merged[$0] }
+        parity.record(mismatches, comparing: surfaces)
         if !mismatches.isEmpty {
             Self.logger.warning("Magic legacy parity mismatches: \(mismatches.map(\.details).joined(separator: "; "))")
         }

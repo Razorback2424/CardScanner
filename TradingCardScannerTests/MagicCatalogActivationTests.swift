@@ -30,6 +30,90 @@ final class MagicCatalogActivationTests: XCTestCase {
         XCTAssertEqual(MagicCatalogRolloutMode.configured, .legacyLive)
     }
 
+    func testShadowParityCountsEveryComparisonAndKeepsRecentDistinctExamples() async {
+        var ledger = MagicCatalogParityLedger()
+        let browse = MagicCatalogParityMismatch(surface: .browse, details: "Browse set directory differs")
+        ledger.record([browse], comparing: [.scanner, .browse, .routing])
+        ledger.record([browse, .init(surface: .search, details: "not compared")], comparing: [.browse])
+        for index in 0..<10 {
+            ledger.record([.init(surface: .scanResolution, details: "footer \(index)")], comparing: [.scanResolution])
+        }
+        XCTAssertEqual(ledger[.scanner], .init(comparisons: 1, mismatches: 0, recentExamples: []))
+        XCTAssertEqual(ledger[.browse], .init(comparisons: 2, mismatches: 2, recentExamples: [browse.details]))
+        XCTAssertEqual(ledger[.search], .init(), "A surface that was not compared records nothing")
+        XCTAssertEqual(ledger[.scanResolution].mismatches, 10)
+        XCTAssertEqual(ledger[.scanResolution].recentExamples, (2..<10).map { "footer \($0)" })
+        XCTAssertEqual(ledger.totalMismatches, 12)
+
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for mode in [MagicCatalogRolloutMode.remoteValidationOnly, .legacyLive] {
+            let coordinator = MagicCatalogCoordinator(
+                store: MagicCatalogReleaseStore(root: root), keys: [], rolloutMode: mode
+            )
+            await coordinator.recordLegacyParity([browse])
+            await coordinator.recordLegacyParity([], comparing: [.scanner])
+            let recorded = await coordinator.parityLedger
+            XCTAssertEqual(recorded[.browse].mismatches, mode == .legacyLive ? 0 : 1)
+            XCTAssertEqual(recorded[.scanner].comparisons, mode == .legacyLive ? 0 : 2)
+        }
+    }
+
+    func testMagicV2PointerAllowsStagingOnlyInLocalSigningBuilds() {
+        let staging = "https://catalog-staging.scan-stash.com"
+        XCTAssertEqual(MagicCatalogV2Bootstrap.originBase(staging, allowsStaging: true).absoluteString, staging)
+        XCTAssertEqual(MagicCatalogV2Bootstrap.originBase(staging + "/", allowsStaging: true).absoluteString, staging)
+        for raw in [staging, "https://catalog-staging.scan-stash.com.example", "http://catalog.scan-stash.com",
+                    "$(MAGIC_CATALOG_BASE_URL)", ""] {
+            XCTAssertEqual(MagicCatalogV2Bootstrap.originBase(raw, allowsStaging: false),
+                           MagicCatalogUpdateClient.productionBaseURL, raw)
+        }
+        XCTAssertEqual(MagicCatalogV2Bootstrap.originBase(nil, allowsStaging: true),
+                       MagicCatalogUpdateClient.productionBaseURL)
+        XCTAssertEqual(
+            MagicCatalogV2Bootstrap.pointerURL(base: MagicCatalogV2Bootstrap.originBase(staging, allowsStaging: true))
+                .absoluteString,
+            "https://catalog-staging.scan-stash.com/magic/v2/current.json"
+        )
+    }
+
+    func testShadowWithAFailedV2SeedNeverAsksForTheUnhostedV1Release() async {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MagicActivationURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel(); MagicActivationURLProtocol.handler = nil }
+        var requests = 0
+        MagicActivationURLProtocol.handler = { request in
+            requests += 1
+            return (HTTPURLResponse(url: request.url!, statusCode: 404, httpVersion: nil, headerFields: nil)!, Data())
+        }
+        let builds = BuildCount()
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root),
+            client: MagicCatalogUpdateClient(session: session),
+            keys: [], rolloutMode: .remoteValidationOnly,
+            localShadow: { builds.increment(); return nil }
+        )
+        XCTAssertTrue(coordinator.isLocalShadowConfigured)
+        async let first = coordinator.localShadow()
+        async let second = coordinator.localShadow()
+        let shadows = await [first, second]
+        XCTAssertTrue(shadows.allSatisfy { $0 == nil })
+        guard case .notModified = await coordinator.refresh() else { return XCTFail("A failed seed is not a v1 fetch") }
+        XCTAssertEqual(requests, 0)
+        XCTAssertEqual(builds.value, 1, "Concurrent and later callers share one seed build")
+        _ = await coordinator.parityRegistry()
+        XCTAssertEqual(builds.value, 1)
+
+        let legacy = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root), keys: [], rolloutMode: .legacyLive,
+            localShadow: { builds.increment(); return nil }
+        )
+        XCTAssertFalse(legacy.isLocalShadowConfigured, "Only shadow mode builds a local catalog")
+    }
+
     func testFailedActivationRefetchesWithoutValidators() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -263,6 +347,13 @@ final class MagicCatalogActivationTests: XCTestCase {
         }
         XCTAssertEqual(previousRevision, 12)
     }
+}
+
+private final class BuildCount: @unchecked Sendable {
+    private let lock = NSLock()
+    private var count = 0
+    var value: Int { lock.withLock { count } }
+    func increment() { lock.withLock { count += 1 } }
 }
 
 private final class MagicActivationURLProtocol: URLProtocol {

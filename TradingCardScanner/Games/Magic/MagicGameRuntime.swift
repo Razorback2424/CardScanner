@@ -11,7 +11,7 @@ struct MagicGameRuntime: Sendable {
         capabilities: [.scan, .browse, .pricing, .sealed, .collectionWrite, .gradedPricing]
     )
 
-    init(coordinator: MagicCatalogCoordinator = MagicCatalogCoordinator()) {
+    init(coordinator: MagicCatalogCoordinator = MagicCatalogV2Bootstrap.configuredCoordinator()) {
         self.coordinator = coordinator
     }
 

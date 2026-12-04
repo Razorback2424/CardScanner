@@ -2906,7 +2906,15 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 sortRank: rows.count - index
             )
         }
-        if let coordinator = magicCatalogCoordinator,
+        if let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured {
+            // The local catalog is compared with the directory just loaded;
+            // scanner and routing are compared where they are used. With
+            // Magic v2 on, this never costs extra Scryfall requests, even if
+            // the seed failed to load and the bundled v1 registry stands in.
+            let local = await coordinator.parityRegistry()
+            let mismatches = local.legacyParityMismatches(scanner: [], browse: sets, routing: [:])
+            await coordinator.recordLegacyParity(mismatches.filter { $0.surface == .browse }, comparing: [.browse])
+        } else if let coordinator = magicCatalogCoordinator,
            await coordinator.currentRolloutMode == .remoteValidationOnly,
            let liveScanner = try? await scryfall.fetchSupportedSets(),
            let liveRouting = try? await scryfall.fetchChildSets() {

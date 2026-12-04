@@ -7483,13 +7483,13 @@ final class ScannerViewModel: ObservableObject {
 
             if let coordinator = self.magicCatalogCoordinator,
                await coordinator.currentRolloutMode == .remoteValidationOnly {
-                let registry = await coordinator.registry
+                let registry = await coordinator.parityRegistry()
                 let mismatches = registry.legacyParityMismatches(
                     scanner: definitions,
                     browse: [],
                     routing: [:]
                 ).filter { $0.surface == .scanner }
-                await coordinator.recordLegacyParity(mismatches, replacing: [.scanner])
+                await coordinator.recordLegacyParity(mismatches, comparing: [.scanner])
             }
         }
     }

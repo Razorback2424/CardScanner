@@ -389,7 +389,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
             childLayoutKinds = contentKind.acceptedLayouts
             if let magicCatalogCoordinator,
                await magicCatalogCoordinator.currentRolloutMode == .remoteValidationOnly {
-                let registry = await magicCatalogCoordinator.registry
+                let registry = await magicCatalogCoordinator.parityRegistry()
                 let mismatches = registry.legacyParityMismatches(
                     scanner: [],
                     browse: [],
@@ -397,7 +397,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
                 )
                 await magicCatalogCoordinator.recordLegacyParity(
                     mismatches.filter { $0.surface == .routing },
-                    replacing: [.routing]
+                    comparing: [.routing]
                 )
             }
         }
