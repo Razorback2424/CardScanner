@@ -114,6 +114,8 @@ jobs:
           set -euo pipefail
           swift test --package-path PokemonCatalogCore
           swift test --package-path MagicCatalogCore
+          MAGIC_CATALOG_PUBLISHER="$(swift build --package-path MagicCatalogCore --show-bin-path)/magic-catalog-publisher" \
+            python3 -m unittest discover -s scripts/tests -p test_build_magic_catalog.py -v
           bash scripts/build_yugioh_publisher.sh "$RUNNER_TEMP/yugioh-publisher"
           YUGIOH_CATALOG_PUBLISHER="$RUNNER_TEMP/yugioh-publisher" python3 -m unittest discover -s scripts/tests -p test_yugioh_publisher.py -v
       - name: Select an available iPhone simulator
@@ -249,6 +251,8 @@ jobs:
             -only-testing:TradingCardScannerTests/CatalogReleaseChannelTests \
             -only-testing:TradingCardScannerTests/YuGiOhShardedRuntimeParityTests \
             -only-testing:TradingCardScannerTests/Stage3YuGiOhDeliveryDrillTests \
+            -only-testing:TradingCardScannerTests/Stage4MagicDeliveryDrillTests \
+            -only-testing:TradingCardScannerTests/CollectionPrintingBaselineTests \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee "$RUNNER_TEMP/catalog-native-tests.log"
       - name: Require executed centering cases and retain failed attempts
