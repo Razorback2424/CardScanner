@@ -131,7 +131,7 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
         let previousURL = url(.previous)
         let retainCurrent = current.map { canRetainCurrent($0.release) } ?? false
         let priorPrevious = previous
-        let priorPreviousBytes = retainCurrent ? (try? Data(contentsOf: previousURL)) : nil
+        let priorPreviousBytes = retainCurrent ? (try? readData(previousURL)) : nil
         var didPersistPrevious = false
         var didPersistCurrent = false
         do {
@@ -147,15 +147,20 @@ actor SignedCatalogReleaseStore<Envelope: Codable & Equatable & Sendable, Releas
                 didPersistCurrent = true
             }
         } catch {
+            // Best-effort restore of both slots. The commit failure is the
+            // actionable error, so a restore failure never replaces it.
             if didPersistCurrent {
                 if let currentBytes {
-                    try writeConfirmingCommit(currentBytes, to: currentURL)
+                    try? writeConfirmingCommit(currentBytes, to: currentURL)
                 } else {
-                    try FileManager.default.removeItem(at: currentURL)
+                    try? FileManager.default.removeItem(at: currentURL)
                 }
             }
+            // With no earlier backup on disk, keep the one just written: a
+            // failed current write may have damaged current.json, and this
+            // verified copy is then the only recovery point.
             if didPersistPrevious, let priorPreviousBytes {
-                try writeConfirmingCommit(priorPreviousBytes, to: previousURL)
+                try? writeConfirmingCommit(priorPreviousBytes, to: previousURL)
                 previous = priorPrevious
             }
             throw error

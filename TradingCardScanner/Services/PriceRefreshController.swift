@@ -662,12 +662,16 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                     printingID: target.catalogPrintingID ?? target.printingID,
                     variant: target.variantID.map(PhysicalVariant.resolving))
                 guard storageContinuation?() ?? true, !Task.isCancelled else { break }
+                // Check authority before writing: a rejected lookup must never
+                // reach the context, where a later checkpoint would save it.
+                let authorized = CollectionStore.acceptsCatalogLookup(lookup, game: target.game,
+                    key: target.id, in: modelContainer)
                 let previous = store.record(forKey: target.id)?.effectiveUnitMarketPriceUSD
                 if let price = lookup.usablePrice, price.retainedAfterRefreshFailure == true {
                     // An outage may recover a previously acquired quote from disk,
                     // but it is not a successful check today. Never replace an
                     // existing owned amount with the fallback.
-                    if previous == nil {
+                    if previous == nil, authorized {
                         stage(store.store(lookup, game: target.game, printingID: target.printingID,
                             variantID: target.variantID, at: .now), key: target.id)
                     }
@@ -681,16 +685,13 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 if lookup.hasObservation { checkedUnstampedProvider = true }
                 if case let .price(price) = lookup { amount = price.unitMarketPriceUSD }
                 else { amount = previous }
+                guard authorized else {
+                    if checkpointIsDue() { _ = await commitStaged() }
+                    continue
+                }
                 let accepted = store.store(lookup, game: target.game, printingID: target.printingID,
                     variantID: target.variantID, refreshCheckedAt: .now)
-                if accepted {
-                    guard CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: target.id, in: modelContainer) else {
-                        if checkpointIsDue() { _ = await commitStaged() }
-                        continue
-                    }
-                    stage(accepted, key: target.id,
-                        priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
-                } else if CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: target.id, in: modelContainer) {
+                if accepted || CollectionStore.acceptsCatalogLookup(lookup, game: target.game, key: target.id, in: modelContainer) {
                     stage(accepted, key: target.id,
                         priced: { if case .price = lookup { return true }; return false }(), changed: previous != amount)
                 }

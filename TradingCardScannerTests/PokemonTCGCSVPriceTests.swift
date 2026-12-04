@@ -2678,7 +2678,11 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
             let container = try ModelContainer(for: CollectionStorageModelSchema.full,
                 configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
             let context = container.mainContext
-            let epoch = Date.now.addingTimeInterval(-120)
+            // Fixed window inside one past UTC day: replaying through `.now`
+            // flaked when the window straddled midnight UTC.
+            let zone = TimeZone(secondsFromGMT: 0)!
+            let epoch = PortfolioCalendar.day(containing: .now, in: zone).addingTimeInterval(-86_400 + 3_600)
+            let through = epoch.addingTimeInterval(120)
             let row = CollectedCard(collectionKey: "csv:genesect#holo", game: .pokemon,
                 providerID: "csv:genesect", name: "Genesect EX", setName: "30th Classic Collection",
                 setCode: "30TH-C", cardNumber: "11", rarity: nil, imageURL: nil, thumbnailURL: nil,
@@ -2706,7 +2710,7 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
             let records = Dictionary(uniqueKeysWithValues: prices.allRecords().map { ($0.key, $0) })
             XCTAssertEqual(PriceStore.record(for: row, in: records)?.effectiveUnitMarketPriceUSD, withdraw ? nil : 10)
             let replay = PortfolioReplaySnapshotBuilder.compute(context: ModelContext(container),
-                epoch: epoch, through: .now, timeZone: TimeZone(secondsFromGMT: 0)!).replay
+                epoch: epoch, through: through, timeZone: zone).replay
             XCTAssertEqual(replay.live?.attribution.currentValue, Money(rounding: withdraw ? 0 : 10))
             XCTAssertEqual(replay.live?.additions[row.collectionKey], Money(rounding: 8))
         }
