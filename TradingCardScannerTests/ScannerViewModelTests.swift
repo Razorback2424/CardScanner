@@ -5557,6 +5557,167 @@ final class ScannerViewModelTests: XCTestCase {
         XCTAssertEqual(merged.first?.subject.slab, slab)
     }
 
+    func testBandWorkflowStateLifecycleAndFastConsecutiveScanCancelsSuccessHold() async throws {
+        let addGate = ScannerCollectionAddGate(outcome: .success)
+        let model = try makeModel(
+            variants: [.normal],
+            collectionAddOverride: { candidate in
+                try await addGate.add(candidate)
+            }
+        )
+        let first = scannerIdentifier(cardNumber: "001")
+        let second = scannerIdentifier(cardNumber: "002")
+
+        XCTAssertEqual(model.bandWorkflowState, .idle)
+
+        confirm(model, first, encounterID: UUID())
+        await addGate.waitUntilStarted()
+        XCTAssertEqual(model.bandWorkflowState, .resolving)
+
+        await addGate.release()
+        let addedFirst = await waitUntil { model.successCount == 1 }
+        XCTAssertTrue(addedFirst)
+        XCTAssertTrue(model.isShowingSuccessHold)
+        XCTAssertEqual(model.bandWorkflowState, .scanned)
+
+        // Confirming a second card immediately cancels the green hold and enters resolving.
+        await addGate.blockNextAdd(outcome: .success)
+        confirm(model, second, encounterID: UUID())
+        XCTAssertFalse(model.isShowingSuccessHold)
+        XCTAssertEqual(model.bandWorkflowState, .resolving)
+
+        await addGate.waitUntilStarted()
+        await addGate.release()
+        let addedSecond = await waitUntil { model.successCount == 2 }
+        XCTAssertTrue(addedSecond)
+        XCTAssertEqual(model.bandWorkflowState, .scanned)
+
+        // Wait out the brief success hold to confirm return to idle.
+        let returnedIdle = await waitUntil { !model.isShowingSuccessHold }
+        XCTAssertTrue(returnedIdle)
+        XCTAssertEqual(model.bandWorkflowState, .idle)
+
+        // A failed lookup/save moves the band to .issue.
+        let failingGate = ScannerCollectionAddGate(outcome: .failure)
+        let failingModel = try makeModel(
+            variants: [.normal],
+            collectionAddOverride: { candidate in
+                try await failingGate.add(candidate)
+            }
+        )
+        confirm(failingModel, first, encounterID: UUID())
+        await failingGate.waitUntilStarted()
+        await failingGate.release()
+        let failed = await waitUntil { failingModel.scanAcknowledgement?.phase == .failed }
+        XCTAssertTrue(failed)
+        XCTAssertEqual(failingModel.bandWorkflowState, .issue)
+    }
+
+    func testReengagedDuplicateOfferWaitsForAnotherCardsLookup() async throws {
+        let secondLookup = ScannerFetchGate()
+        let model = try makeModel(variants: [.normal], fetchHoldGates: ["2": secondLookup])
+        let first = ScanSubject(identifier: scannerIdentifier(cardNumber: "001"))
+        let second = ScanSubject(identifier: scannerIdentifier(cardNumber: "002"))
+        let start = CFAbsoluteTimeGetCurrent()
+        model.scanner.drainProfileQueuesForTesting()
+
+        model.scanner.receiveFooterOutcomeForTesting(.identified(first), at: start)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(first), at: start + 0.25)
+        await assertEventually { model.sessionScans.count == 1 && !model.isIdentificationProcessingForTesting }
+        let committedEncounter = try XCTUnwrap(model.committedSessionHistory.last?.encounterID)
+
+        model.scanner.receiveFooterOutcomeForTesting(.identified(second), at: start + 0.5)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(second), at: start + 0.75)
+        await assertEventually { model.isIdentificationProcessingForTesting }
+        await secondLookup.waitUntilStarted()
+
+        model.scanner.receiveFooterOutcomeForTesting(.identified(first), at: start + 1)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(first), at: start + 1.25)
+        await assertEventually { model.scanner.uiState.bandActivity == .duplicateHeld }
+        XCTAssertNil(model.heldDuplicateOffer)
+
+        await secondLookup.release()
+        await assertEventually { model.heldDuplicateOffer?.encounterID == committedEncounter }
+        XCTAssertEqual(model.sessionScans.count, 2)
+        XCTAssertEqual(model.heldDuplicateOffer?.suppressionKey, first.suppressionKey)
+    }
+
+    func testSuppressedUncertifiedSlabOfferUsesTheCommittedSlabEncounter() async throws {
+        let model = try makeModel(variants: [.normal], gradedOutcome: .unavailable)
+        useSlabMode(model)
+        let subject = gradedSubject(value: "10", label: "Gem Mint", certificationNumber: nil, finish: .normal)
+        let start = CFAbsoluteTimeGetCurrent()
+        model.scanner.drainProfileQueuesForTesting()
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 0.25)
+        await assertEventually { model.sessionScans.count == 1 && !model.isIdentificationProcessingForTesting }
+        let committedEncounter = try XCTUnwrap(model.committedSessionHistory.last?.encounterID)
+
+        for offset in [0.5, 1.0, 1.5, 2.75] {
+            model.scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: start + offset)
+        }
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3.25)
+
+        await assertEventually { model.heldDuplicateOffer?.encounterID == committedEncounter }
+        XCTAssertEqual(model.heldDuplicateOffer?.suppressionKey, subject.suppressionKey)
+        XCTAssertEqual(model.sessionScans.count, 1)
+    }
+
+    func testSuppressedLiveDuplicateRebindsLatchToCommittedEncounterAndOffersAddAnother() async throws {
+        let model = try makeModel(variants: [.normal])
+        let subject = ScanSubject(identifier: scannerIdentifier(cardNumber: "001"))
+        let start = CFAbsoluteTimeGetCurrent()
+
+        var confirmedIDs: [UUID] = []
+        let originalConfirmation = model.scanner.onConfirmedSubjectCandidate
+        model.scanner.onConfirmedSubjectCandidate = { context, encounterID, subj, authID in
+            confirmedIDs.append(encounterID)
+            originalConfirmation?(context, encounterID, subj, authID)
+        }
+        model.scanner.drainProfileQueuesForTesting()
+
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 0.25)
+        let committedFirst = await waitUntil {
+            model.recent.count == 1 && !model.isIdentificationProcessingForTesting
+        }
+        XCTAssertTrue(committedFirst)
+        XCTAssertEqual(confirmedIDs.count, 1)
+        let firstEncounterID = confirmedIDs[0]
+
+        // Empty frames past minimumAbsenceBeforeRelatch (2.0s) release CardLatch
+        // without creating a SpatialResetProof, so re-presenting routes through suppress.
+        for offset in [0.5, 1.0, 1.5, 2.75] {
+            model.scanner.receiveFooterOutcomeForTesting(.nothing, footerHasText: false, at: start + offset)
+        }
+        model.scanner.drainVisionQueueForTesting()
+
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3.0)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3.25)
+
+        let suppressedAndOffered = await waitUntil {
+            model.diagnosticEventsForTesting.contains("routingSuppressed")
+                && model.heldDuplicateOffer != nil
+        }
+        XCTAssertTrue(suppressedAndOffered)
+        XCTAssertEqual(model.bandWorkflowState, .duplicateHeld)
+        XCTAssertEqual(model.heldDuplicateOffer?.encounterID, firstEncounterID)
+        XCTAssertEqual(model.scanner.latchEncounterIDForTesting, firstEncounterID)
+        XCTAssertEqual(model.scanner.uiState.bandActivity, .duplicateHeld)
+
+        // User taps "Add another copy" and the next frames confirm it.
+        model.addAnotherHeldCopy()
+        await settle()
+        model.scanner.drainVisionQueueForTesting()
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3.5)
+        model.scanner.receiveFooterOutcomeForTesting(.identified(subject), at: start + 3.75)
+
+        let addedCopy = await waitUntil { model.successCount == 2 }
+        XCTAssertTrue(addedCopy)
+        XCTAssertEqual(try context().fetch(FetchDescriptor<CollectedCard>()).first?.quantity, 2)
+    }
+
     private func makeModel(
         variants: [PhysicalVariant],
         secondaryVariants: [PhysicalVariant]? = nil,

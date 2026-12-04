@@ -491,6 +491,7 @@ private struct HeldRepeatAuthorizationState: Equatable {
 }
 
 private struct DeferredHeldDuplicateOffer: Equatable {
+    let id = UUID()
     let subject: ScanSubject
     let encounterID: UUID
 
@@ -1453,6 +1454,15 @@ struct ScanReceipt: Identifiable, Equatable {
     static func == (lhs: ScanReceipt, rhs: ScanReceipt) -> Bool { lhs.id == rhs.id }
 }
 
+/// Workflow-level scanner band state derived from `ScannerViewModel`.
+enum ScannerBandWorkflowState: Equatable, Sendable {
+    case idle
+    case resolving
+    case scanned
+    case duplicateHeld
+    case issue
+}
+
 /// A short, non-blocking note beside the scan band. Never a dialog: one awkward
 /// card must not be able to derail a hundred-card session.
 struct ScanNote: Identifiable, Equatable {
@@ -1463,11 +1473,18 @@ struct ScanNote: Identifiable, Equatable {
     let tone: Tone
     /// Lookup warnings belong to a particular read, unlike storage/session notes.
     let scanKey: ScanSuppressionKey?
+    let isDuplicateSuppression: Bool
 
-    init(text: String, tone: Tone, scanKey: ScanSuppressionKey? = nil) {
+    init(
+        text: String,
+        tone: Tone,
+        scanKey: ScanSuppressionKey? = nil,
+        isDuplicateSuppression: Bool = false
+    ) {
         self.text = text
         self.tone = tone
         self.scanKey = scanKey
+        self.isDuplicateSuppression = isDuplicateSuppression
     }
 
     static func == (lhs: ScanNote, rhs: ScanNote) -> Bool { lhs.id == rhs.id }
@@ -1654,6 +1671,32 @@ final class ScannerViewModel: ObservableObject {
     /// Increments at OCR confirmation so the preview can acknowledge that the
     /// card was consumed before catalog and persistence work finishes.
     @Published private(set) var recognitionCount = 0
+    /// Briefly holds the band green after a scan succeeds without slowing down
+    /// the next card confirmation.
+    @Published private(set) var isShowingSuccessHold = false
+
+    var bandWorkflowState: ScannerBandWorkflowState {
+        if isShowingSuccessHold {
+            return .scanned
+        }
+        if scanAcknowledgement?.phase == .failed || note?.tone == .problem {
+            return .issue
+        }
+        if pendingDuplicateConfirmation != nil
+            || heldDuplicateOffer != nil
+            || note?.isDuplicateSuppression == true {
+            return .duplicateHeld
+        }
+        if scanAcknowledgement?.phase == .recognized
+            || isSlowIdentifying
+            || isProcessingIdentification
+            || pendingChoice != nil
+            || pendingIdentityChoice != nil
+            || pendingPrintRunChoice != nil {
+            return .resolving
+        }
+        return .idle
+    }
     /// One lock per game, because a Pokémon lock says nothing about a Magic card
     /// and the scanner no longer knows which is coming next. Only the lock for
     /// the game of the card just identified is ever consulted.
@@ -1714,6 +1757,8 @@ final class ScannerViewModel: ObservableObject {
     private var installedMagicDefinitions: [MagicSetDefinition]?
     private var noteTask: Task<Void, Never>?
     private var receiptTask: Task<Void, Never>?
+    private var successHoldTask: Task<Void, Never>?
+    private static let successHoldDuration: Duration = .milliseconds(650)
     private var gradedPricePulseTask: Task<Void, Never>?
     private var magicDirectoryTask: Task<Void, Never>?
     /// The app-scoped coordinator pushes immutable catalog snapshots into the
@@ -1738,7 +1783,9 @@ final class ScannerViewModel: ObservableObject {
     private var identificationQueue: [ScanRequest] = []
     private var isProcessingIdentification = false {
         willSet {
-            if purpose == .tradeAnalyzer, newValue != isProcessingIdentification { objectWillChange.send() }
+            if isScannerSessionActive, purpose != .collection, newValue != isProcessingIdentification {
+                objectWillChange.send()
+            }
         }
         didSet { refreshCatalogReloadBlock() }
     }
@@ -1961,6 +2008,7 @@ final class ScannerViewModel: ObservableObject {
                         "encounter=\(encounterID.uuidString)"
                     )
                 }
+                self.cancelSuccessHold()
                 self.clearLookupNote()
                 if self.purpose == .collection {
                     // Keep the recognition acknowledgement visible across the
@@ -2083,13 +2131,13 @@ final class ScannerViewModel: ObservableObject {
         }
 
         scanner.onLatchHolding = { [weak self] subject, encounterID in
-            Task { @MainActor in
+            MainActor.assumeIsolated {
                 self?.offerHeldDuplicate(for: subject, encounterID: encounterID)
             }
         }
 
         scanner.onLatchReleased = { [weak self] encounterID, suppressionKey in
-            Task { @MainActor in
+            MainActor.assumeIsolated {
                 guard let self else { return }
                 if let offer = self.heldDuplicateOffer,
                    offer.suppressionKey == suppressionKey,
@@ -2648,6 +2696,7 @@ final class ScannerViewModel: ObservableObject {
         deferredHeldDuplicateOffer = nil
         catalogMissSuppressionKey = nil
         heldRepeatAuthorizationState = nil
+        cancelSuccessHold()
     }
 
     private func beginScannerBulkWriteIfNeeded() {
@@ -2724,6 +2773,7 @@ final class ScannerViewModel: ObservableObject {
         recognitionEligibility.isBlockedByPresentation = true
         visibilityEpoch = UUID()
         updateScannerConfirmationContext()
+        cancelSuccessHold()
         dismissReceipt()
         scanner.pauseRecognition()
         scanner.turnOffScanLight()
@@ -2913,6 +2963,7 @@ final class ScannerViewModel: ObservableObject {
         deferredHeldDuplicateOffer = nil
         catalogMissSuppressionKey = nil
         clearHeldRepeatState()
+        cancelSuccessHold()
         receiptTask?.cancel()
         receipt = nil
         noteTask?.cancel()
@@ -3111,13 +3162,9 @@ final class ScannerViewModel: ObservableObject {
     /// The offer is a UI affordance; it does not itself change scanner state or
     /// collection quantity.
     private func offerHeldDuplicate(for subject: ScanSubject, encounterID: UUID?) {
-        guard purpose == .collection,
+        guard isScannerSessionActive, purpose == .collection,
               heldDuplicateOffer == nil,
               heldRepeatAuthorizationState == nil,
-              pendingChoice == nil,
-              pendingPrintRunChoice == nil,
-              pendingIdentityChoice == nil,
-              pendingDuplicateConfirmation == nil,
               let encounterID else { return }
 
         // Diagnostic only: this rebuilds a lookup from the whole session on
@@ -3152,29 +3199,25 @@ final class ScannerViewModel: ObservableObject {
             encounterID: encounterID,
             history: history
         ) {
-        case .deferUntilCommit:
-            // The latch can announce while its newly confirmed encounter is
-            // still resolving. Hold the signal until the same encounter has a
-            // successful persistence acknowledgment; an offer for an
-            // uncommitted card is not actionable.
+        case .deferUntilCommit, .publish:
+            // Another card can still be resolving when the scanner re-engages
+            // a committed encounter. Keep the signal until the pipeline is idle.
             deferredHeldDuplicateOffer = DeferredHeldDuplicateOffer(
                 subject: subject,
                 encounterID: encounterID
             )
+            drainDeferredHeldDuplicateOfferIfPossible()
         case .suppress:
             return
-        case .publish(let selected):
-            guard let previousScan = sessionScans.first(where: { $0.id == selected.committed.id }),
-                  previousScan.subject.suppressionKey == subject.suppressionKey else {
-                return
-            }
-            publishHeldDuplicateOffer(
-                for: subject,
-                encounterID: encounterID,
-                previous: selected.committed,
-                previousScan: previousScan
-            )
         }
+    }
+
+    private var canPublishHeldDuplicateOffer: Bool {
+        isScannerSessionActive && purpose == .collection
+            && heldDuplicateOffer == nil && heldRepeatAuthorizationState == nil
+            && pendingChoice == nil && pendingPrintRunChoice == nil
+            && pendingIdentityChoice == nil && pendingDuplicateConfirmation == nil
+            && identificationQueue.isEmpty && !isProcessingIdentification
     }
 
     private func publishHeldDuplicateOffer(
@@ -3183,15 +3226,6 @@ final class ScannerViewModel: ObservableObject {
         previous: CommittedSessionScan,
         previousScan: RecentScan
     ) {
-        guard heldDuplicateOffer == nil,
-              heldRepeatAuthorizationState == nil,
-              pendingChoice == nil,
-              pendingPrintRunChoice == nil,
-              pendingIdentityChoice == nil,
-              pendingDuplicateConfirmation == nil,
-              identificationQueue.isEmpty,
-              !isProcessingIdentification else { return }
-
         heldDuplicateOffer = HeldDuplicateOffer(
             offerID: UUID(),
             previousScanID: previous.id,
@@ -3618,6 +3652,7 @@ final class ScannerViewModel: ObservableObject {
         if let removedHistoryEntry {
             scanner.restoreAcceptedPresentation(presentationToken: removedHistoryEntry.presentationToken)
         }
+        cancelSuccessHold()
         feedback.undone()
         countMetric(.undo)
         resumeRecognitionIfPossible()
@@ -3897,7 +3932,7 @@ final class ScannerViewModel: ObservableObject {
                             )
                             self.suppressCollectionCandidate(
                                 encounterID: retryCandidate.encounterID,
-                                identifier: retryCandidate.identifier,
+                                subject: retryCandidate.subject,
                                 card: retryCandidate.card,
                                 alreadyInCollection: true
                             )
@@ -4604,6 +4639,7 @@ final class ScannerViewModel: ObservableObject {
             }
             receipt = nil
             receiptTask?.cancel()
+            cancelSuccessHold()
             pendingIdentityChoice = PendingPrintingChoice(request: request, candidates: candidates)
             recordInterruption(.printing, encounterID: request.encounterID)
             scanner.pauseRecognition()
@@ -4696,6 +4732,7 @@ final class ScannerViewModel: ObservableObject {
             }
             receipt = nil
             receiptTask?.cancel()
+            cancelSuccessHold()
             pendingIdentityChoice = PendingIdentityChoice(
                 request: request,
                 evidence: evidence,
@@ -4782,6 +4819,7 @@ final class ScannerViewModel: ObservableObject {
 
         receipt = nil
         receiptTask?.cancel()
+        cancelSuccessHold()
         pendingPrintRunChoice = PendingPrintRunChoice(
             request: request,
             card: card,
@@ -4812,7 +4850,7 @@ final class ScannerViewModel: ObservableObject {
         guard case .suppress = decision else { return false }
         suppressCollectionCandidate(
             encounterID: request.encounterID,
-            identifier: request.identifier,
+            subject: request.subject,
             card: card
         )
         return true
@@ -4903,7 +4941,7 @@ final class ScannerViewModel: ObservableObject {
                 case .suppress:
                     suppressCollectionCandidate(
                         encounterID: request.encounterID,
-                        identifier: request.identifier,
+                        subject: request.subject,
                         card: card
                     )
                     return
@@ -4913,6 +4951,7 @@ final class ScannerViewModel: ObservableObject {
             }
             receipt = nil
             receiptTask?.cancel()
+            cancelSuccessHold()
             pendingChoice = PendingVariantChoice(
                 request: request,
                 card: card,
@@ -5593,6 +5632,7 @@ final class ScannerViewModel: ObservableObject {
             scanner.armPostCommitLabelWatch(encounterID: candidate.encounterID)
         }
         successCount += 1
+        triggerSuccessHold()
         PerformanceSignpost.emitEvent("successUIPublication", candidate.encounterID.uuidString)
         endOneCardScan(encounterID: candidate.encounterID, outcome: "success")
 
@@ -5682,28 +5722,34 @@ final class ScannerViewModel: ObservableObject {
     }
 
     private func drainDeferredHeldDuplicateOfferIfPossible() {
-        guard identificationQueue.isEmpty,
-              !isProcessingIdentification,
-              pendingChoice == nil,
-              pendingPrintRunChoice == nil,
-              pendingIdentityChoice == nil,
-              pendingDuplicateConfirmation == nil,
+        guard canPublishHeldDuplicateOffer,
               let deferred = deferredHeldDuplicateOffer,
-              let committed = committedSessionHistory.last(where: {
+              committedSessionHistory.contains(where: {
                   $0.encounterID == deferred.encounterID
-              }),
-              let scan = sessionScans.first(where: { $0.id == committed.id }),
-              scan.subject.suppressionKey == deferred.subject.suppressionKey else {
+              }) else {
             return
         }
 
-        deferredHeldDuplicateOffer = nil
-        publishHeldDuplicateOffer(
-            for: deferred.subject,
+        scanner.checkHeldPresentation(
             encounterID: deferred.encounterID,
-            previous: committed,
-            previousScan: scan
-        )
+            suppressionKey: deferred.subject.suppressionKey
+        ) { [weak self] isHeld in
+            MainActor.assumeIsolated {
+                guard let self, self.deferredHeldDuplicateOffer == deferred else { return }
+                guard self.canPublishHeldDuplicateOffer else { return }
+                self.deferredHeldDuplicateOffer = nil
+                guard isHeld,
+                      let committed = self.committedSessionHistory.last(where: { $0.encounterID == deferred.encounterID }),
+                      let scan = self.sessionScans.first(where: { $0.id == committed.id }),
+                      scan.subject.suppressionKey == deferred.subject.suppressionKey else { return }
+                self.publishHeldDuplicateOffer(
+                    for: deferred.subject,
+                    encounterID: deferred.encounterID,
+                    previous: committed,
+                    previousScan: scan
+                )
+            }
+        }
     }
 
     enum CollectionCommitAuthorization {
@@ -5744,7 +5790,7 @@ final class ScannerViewModel: ObservableObject {
         case .suppress:
             suppressCollectionCandidate(
                 encounterID: candidate.encounterID,
-                identifier: candidate.identifier,
+                subject: candidate.subject,
                 card: candidate.card
             )
         case let .duplicate(evidence):
@@ -5765,6 +5811,7 @@ final class ScannerViewModel: ObservableObject {
             pendingChoice = nil
             pendingPrintRunChoice = nil
             pendingIdentityChoice = nil
+            cancelSuccessHold()
             pendingDuplicateConfirmation = PendingDuplicateConfirmation(
                 candidate: candidate,
                 evidence: consumedEvidence,
@@ -5798,21 +5845,35 @@ final class ScannerViewModel: ObservableObject {
 
     private func suppressCollectionCandidate(
         encounterID: UUID,
-        identifier: ScanIdentifier,
+        subject: ScanSubject,
         card: IdentifiedCard,
         alreadyInCollection: Bool = false
     ) {
         diagnostic("routingSuppressed")
-        deferredHeldDuplicateOffer = nil
-        scanner.keepPresentationSuppressed(encounterID: encounterID)
+        if deferredHeldDuplicateOffer?.encounterID == encounterID {
+            deferredHeldDuplicateOffer = nil
+        }
+        cancelSuccessHold()
+        let suppressedIdentity = ConsecutiveScanIdentity(card: card, subject: subject)
+        let previous = !alreadyInCollection
+            ? committedSessionHistory.last(where: { $0.identity.matchesForDuplicateSuppression(suppressedIdentity) })
+            : nil
+        let previousSuppressionKey = previous.flatMap { committed in
+            sessionScans.first(where: { $0.id == committed.id })?.subject.suppressionKey
+        }
+        scanner.keepPresentationSuppressed(
+            encounterID: encounterID,
+            rebindLatchTo: previous?.encounterID,
+            suppressionKey: previousSuppressionKey
+        )
         endOneCardScan(encounterID: encounterID, outcome: "suppressed")
         clearAcknowledgement(for: encounterID)
-        let printedIdentifier = identifier.scannerDisplayIdentifier(for: card)
+        let printedIdentifier = subject.identifier.scannerDisplayIdentifier(for: card)
         let cardLabel = printedIdentifier.isEmpty ? card.name : printedIdentifier
         let message = alreadyInCollection
             ? "\(cardLabel) is already in your collection"
             : "\(cardLabel) was already added this session"
-        show(ScanNote(text: message, tone: .info))
+        show(ScanNote(text: message, tone: .info, isDuplicateSuppression: true))
         spatialResetProofs.removeAll { $0.encounterID == encounterID }
         pruneSpatialResetProofsToLiveHistory()
     }
@@ -6422,6 +6483,7 @@ final class ScannerViewModel: ObservableObject {
         draft.alignQuotes(for: entry.refreshKey)
         tradeDraft = draft
         successCount += 1
+        triggerSuccessHold()
         feedback.added()
         UIAccessibility.post(
             notification: .announcement, argument: "Added \(entry.result.card.name), \(entry.identityText), \(entry.side.title)"
@@ -6520,6 +6582,7 @@ final class ScannerViewModel: ObservableObject {
         let result = priceCheckCoordinator.present(resolvedScan, usesOwnedPrice: ownedPriceSlot(for: resolvedScan, key: key) != nil)
         presentedPriceCheckSubject = resolvedScan.request.subject
         priceCheckResult = result
+        triggerSuccessHold()
         PerformanceSignpost.emitEvent("successUIPublication", "price-check \(resolvedScan.request.encounterID.uuidString)")
         endOneCardScan(encounterID: resolvedScan.request.encounterID, outcome: "price-check")
         if result.shouldAutoRefresh {
@@ -7046,6 +7109,7 @@ final class ScannerViewModel: ObservableObject {
         message: String,
         canRetryScan: Bool = false
     ) -> Bool {
+        cancelSuccessHold()
         endOneCardScan(encounterID: encounterID, outcome: "failure")
         guard let acknowledgement = scanAcknowledgement,
               acknowledgement.encounterID == encounterID else { return false }
@@ -7058,6 +7122,26 @@ final class ScannerViewModel: ObservableObject {
         )
         diagnostic("recognitionAcknowledgementFailed")
         return true
+    }
+
+    private func triggerSuccessHold() {
+        successHoldTask?.cancel()
+        isShowingSuccessHold = true
+        let duration = Self.successHoldDuration
+        successHoldTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: duration)
+            guard !Task.isCancelled else { return }
+            self?.isShowingSuccessHold = false
+            self?.successHoldTask = nil
+        }
+    }
+
+    private func cancelSuccessHold() {
+        successHoldTask?.cancel()
+        successHoldTask = nil
+        if isShowingSuccessHold {
+            isShowingSuccessHold = false
+        }
     }
 
     private func showReceipt(_ newReceipt: ScanReceipt) {
@@ -7086,6 +7170,9 @@ final class ScannerViewModel: ObservableObject {
     }
 
     private func show(_ newNote: ScanNote) {
+        if newNote.tone == .problem {
+            cancelSuccessHold()
+        }
         noteTask?.cancel()
         note = newNote
 
