@@ -17,7 +17,7 @@ struct MagicGameRuntime: Sendable {
 
     var runtime: CardGameRuntime {
         .init(descriptor: Self.descriptor, variantPolicy: MagicVariantPolicy(),
-              pricing: MagicPriceAdapter(),
+              pricing: MagicPriceAdapter(catalogCoordinator: coordinator),
               catalog: MagicCatalogAdapter(coordinator: coordinator, resolvedCache: .shared),
               legacyCatalogBindings: .init(magic: coordinator))
     }

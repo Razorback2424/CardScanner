@@ -1214,14 +1214,15 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 let batch = requestBatches[cursor]
                 cursor += 1
                 let batchID = UUID()
-                group.addTask { [tcgdex, scryfall, importedResolver, pokemonFetchOverride] in
+                group.addTask { [tcgdex, scryfall, importedResolver, pokemonFetchOverride, gamePricing] in
                     await PriceRefreshController.fetchBatch(
                         batch,
                         batchID: batchID,
                         tcgdex: tcgdex,
                         scryfall: scryfall,
                         importedResolver: importedResolver,
-                        pokemonFetchOverride: pokemonFetchOverride
+                        pokemonFetchOverride: pokemonFetchOverride,
+                        mergedPrintingIDs: { await gamePricing.mergedPrintingIDs(game: .magic, $0) }
                     )
                 }
             }
@@ -1349,14 +1350,15 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                     let batch = requestBatches[cursor]
                     cursor += 1
                     let batchID = UUID()
-                    group.addTask { [tcgdex, scryfall, importedResolver, pokemonFetchOverride] in
+                    group.addTask { [tcgdex, scryfall, importedResolver, pokemonFetchOverride, gamePricing] in
                         await PriceRefreshController.fetchBatch(
                             batch,
                             batchID: batchID,
                             tcgdex: tcgdex,
                             scryfall: scryfall,
                             importedResolver: importedResolver,
-                            pokemonFetchOverride: pokemonFetchOverride
+                            pokemonFetchOverride: pokemonFetchOverride,
+                            mergedPrintingIDs: { await gamePricing.mergedPrintingIDs(game: .magic, $0) }
                         )
                     }
                 }
@@ -4840,13 +4842,14 @@ final class PriceRefreshController: ObservableObject {
         }
     }
 
-    fileprivate nonisolated static func fetchBatch(
+    nonisolated static func fetchBatch(
         _ printings: [PriceTarget.Printing],
         batchID: UUID,
         tcgdex: TCGdexService,
         scryfall: ScryfallService,
         importedResolver: ImportedCardResolver,
-        pokemonFetchOverride: PriceRefreshPokemonFetchOverride? = nil
+        pokemonFetchOverride: PriceRefreshPokemonFetchOverride? = nil,
+        mergedPrintingIDs: (@Sendable ([String]) async -> [String: String])? = nil
     ) async -> [PriceFetchOutcome] {
         let batchState = PerformanceSignpost.beginInterval(
             "priceRefresh.fetchBatch",
@@ -4874,7 +4877,8 @@ final class PriceRefreshController: ObservableObject {
                             tcgdex: tcgdex,
                             scryfall: scryfall,
                             importedResolver: importedResolver,
-                            pokemonFetchOverride: pokemonFetchOverride
+                            pokemonFetchOverride: pokemonFetchOverride,
+                            mergedPrintingIDs: mergedPrintingIDs
                         )
                     }
                 }
@@ -4902,12 +4906,11 @@ final class PriceRefreshController: ObservableObject {
                 batchOutcome = "untrusted"
                 return printings.map { PriceFetchOutcome(printing: $0, result: .unreachable) }
             }
-            return zip(printings, classifications).map { printing, classification in
+            let outcomes = zip(printings, classifications).map { printing, classification in
                 // Scryfall lists an ID it no longer has in `not_found`. That
                 // is a provider data miss, never a network outage: it must be
                 // `.failed` so it cannot trip the unreachable diversion
-                // threshold. Following a merge to its new printing is open
-                // Stage 4 work.
+                // threshold, unless the catalog says where it merged to.
                 guard classification == .matched,
                       let card = cardsByID[printing.printingID.lowercased()],
                       card.id.caseInsensitiveCompare(printing.printingID) == .orderedSame else {
@@ -4915,6 +4918,13 @@ final class PriceRefreshController: ObservableObject {
                 }
                 return PriceFetchOutcome(printing: printing, result: .card(.magic(card)))
             }
+            let notFound = zip(printings, classifications).filter { $0.1 == .notFound }.map(\.0)
+            guard !notFound.isEmpty, let mergedPrintingIDs else { return outcomes }
+            return await followingMagicMerges(
+                outcomes, notFound: notFound,
+                merged: await mergedPrintingIDs(notFound.map(\.printingID)), scryfall: scryfall,
+                fetched: cardsByID
+            )
         } catch is CancellationError {
             batchOutcome = "cancelled"
             return printings.map { PriceFetchOutcome(printing: $0, result: .cancelled) }
@@ -4940,6 +4950,80 @@ final class PriceRefreshController: ObservableObject {
         } catch {
             batchOutcome = "failed"
             return printings.map { PriceFetchOutcome(printing: $0, result: .failed) }
+        }
+    }
+
+    /// Prices each not-found printing the catalog records as merged through
+    /// the printing it merged into. A target already in `fetched` (the first
+    /// batch's cards, by lowercased ID) is reused; the rest take one more
+    /// `/cards/collection` request. The outcome keeps the saved printing, so
+    /// the row keeps its stored ID and its price key. A merged-into card that
+    /// cannot be matched is a plain failure; a failed request reads as it
+    /// would for the first batch, an outage.
+    nonisolated static func followingMagicMerges(
+        _ outcomes: [PriceFetchOutcome],
+        notFound: [PriceTarget.Printing],
+        merged: [String: String],
+        scryfall: ScryfallService,
+        fetched: [String: ScryfallCard] = [:]
+    ) async -> [PriceFetchOutcome] {
+        let mergedByID = Dictionary(merged.map { ($0.key.lowercased(), $0.value.lowercased()) },
+                                    uniquingKeysWith: { first, _ in first })
+        let followed = notFound.compactMap { printing in
+            mergedByID[printing.printingID.lowercased()].map { (printing, $0) }
+        }
+        guard !followed.isEmpty else { return outcomes }
+        var targetIDs: [String] = []
+        for (_, target) in followed where fetched[target] == nil && !targetIDs.contains(target) {
+            targetIDs.append(target)
+        }
+        let requested = targetIDs.isEmpty ? [:] : await fetchMergeTargets(targetIDs, scryfall: scryfall)
+        var results: [PriceTarget.Printing: PriceFetchOutcome.Result] = [:]
+        for (printing, target) in followed {
+            results[printing] = fetched[target].map { .card(.magic($0)) } ?? requested[target] ?? .failed
+        }
+        return outcomes.map { outcome in
+            results[outcome.printing].map { PriceFetchOutcome(printing: outcome.printing, result: $0) } ?? outcome
+        }
+    }
+
+    /// One `/cards/collection` request for merge targets, with each target's
+    /// outcome: its card, a plain failure when unmatched, or for every target
+    /// the outage reading of a failed or mismatched response.
+    private nonisolated static func fetchMergeTargets(
+        _ targetIDs: [String], scryfall: ScryfallService
+    ) async -> [String: PriceFetchOutcome.Result] {
+        do {
+            let collection = try await scryfall.fetchCollection(identifiers: targetIDs.map { ScryfallCardIdentifier(id: $0) })
+            let classifications = classifyMagicBatchResponse(
+                requestedIDs: targetIDs, returnedIDs: collection.cards.map(\.id), notFoundIDs: collection.notFoundIDs)
+            guard !classifications.contains(.untrusted) else {
+                return Dictionary(uniqueKeysWithValues: targetIDs.map { ($0, .unreachable) })
+            }
+            let cardsByID = Dictionary(collection.cards.map { ($0.id.lowercased(), $0) },
+                                       uniquingKeysWith: { first, _ in first })
+            return Dictionary(uniqueKeysWithValues: zip(targetIDs, classifications).map { target, classification in
+                guard classification == .matched, let card = cardsByID[target] else { return (target, .failed) }
+                return (target, .card(.magic(card)))
+            })
+        } catch {
+            let result = magicBatchFailure(error)
+            return Dictionary(uniqueKeysWithValues: targetIDs.map { ($0, result) })
+        }
+    }
+
+    /// How a failed `/cards/collection` request reads for each of its cards.
+    nonisolated static func magicBatchFailure(_ error: Error) -> PriceFetchOutcome.Result {
+        switch error {
+        case is CancellationError: return .cancelled
+        case let error as URLError where error.code == .cancelled: return .cancelled
+        case let error as URLError where PriceFetchOutcome.isUnreachable(error): return .unreachable
+        case let error as ScryfallError:
+            switch error {
+            case .badResponse, .endpointNotFound, .providerUnavailable, .rateLimited: return .unreachable
+            default: return .failed
+            }
+        default: return .failed
         }
     }
 
@@ -4985,7 +5069,8 @@ final class PriceRefreshController: ObservableObject {
         tcgdex: TCGdexService,
         scryfall: ScryfallService,
         importedResolver: ImportedCardResolver,
-        pokemonFetchOverride: PriceRefreshPokemonFetchOverride? = nil
+        pokemonFetchOverride: PriceRefreshPokemonFetchOverride? = nil,
+        mergedPrintingIDs: (@Sendable ([String]) async -> [String: String])? = nil
     ) async -> PriceFetchOutcome {
         let fetchState = PerformanceSignpost.beginInterval(
             "priceRefresh.fetch",
@@ -5041,8 +5126,21 @@ final class PriceRefreshController: ObservableObject {
                 }
                 return PriceFetchOutcome(printing: printing, result: .card(.pokemon(card, setCode: printing.setCode)))
             case .magic:
-                let card = try await scryfall.fetchCard(id: printing.printingID, ignoringCache: true)
-                return PriceFetchOutcome(printing: printing, result: .card(.magic(card)))
+                do {
+                    let card = try await scryfall.fetchCard(id: printing.printingID, ignoringCache: true)
+                    return PriceFetchOutcome(printing: printing, result: .card(.magic(card)))
+                } catch ScryfallError.cardNotFound {
+                    // As in a batch: a printing the catalog records as merged
+                    // is priced through the printing it merged into.
+                    guard printing.importedIdentity == nil, let mergedPrintingIDs,
+                          let target = await mergedPrintingIDs([printing.printingID]).first?.value
+                    else { throw ScryfallError.cardNotFound }
+                    let card = try await scryfall.fetchCard(id: target, ignoringCache: true)
+                    guard card.id.caseInsensitiveCompare(target) == .orderedSame else {
+                        return PriceFetchOutcome(printing: printing, result: .failed)
+                    }
+                    return PriceFetchOutcome(printing: printing, result: .card(.magic(card)))
+                }
             default:
                 return PriceFetchOutcome(printing: printing, result: .failed)
             }
@@ -5082,7 +5180,7 @@ final class PriceRefreshController: ObservableObject {
 /// Resolves a CSV identity only when the user explicitly refreshes prices.
 /// Directory requests are shared across the whole refresh, while each card is
 /// fetched once and supplies both the verified identity and its current price.
-private actor ImportedCardResolver {
+actor ImportedCardResolver {
     private var pokemonDirectoryTask: Task<[CatalogSetReference], Error>?
     private var magicDirectoryTask: Task<[CatalogSetReference], Error>?
 

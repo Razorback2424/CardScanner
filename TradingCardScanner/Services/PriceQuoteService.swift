@@ -71,6 +71,11 @@ struct PriceQuoteService: Sendable {
         adapters.adapter(for: game)?.allowsProviderFallback == true
     }
 
+    func mergedPrintingIDs(game: CardGame, _ printingIDs: [String]) async -> [String: String] {
+        guard supportsPricing(for: game), let adapter = adapters.adapter(for: game) else { return [:] }
+        return await adapter.mergedPrintingIDs(printingIDs)
+    }
+
     func supportsStoredPrintingRefresh(for game: CardGame) -> Bool {
         supportsPricing(for: game) && adapters.adapter(for: game)?.supportsStoredPrintingRefresh == true
     }

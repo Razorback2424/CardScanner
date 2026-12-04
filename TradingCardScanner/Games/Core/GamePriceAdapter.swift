@@ -46,9 +46,14 @@ protocol GamePriceAdapter: Sendable {
     func refresh(_ request: GamePriceRequest) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?, minimumFetchedAt: Date?) async throws -> PriceLookup
+    /// The printings among `printingIDs` that the game's catalog records as
+    /// merged into another printing, mapped to that printing's ID. A saved row
+    /// keeps its own ID and is priced through the printing it merged into.
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String]
 }
 
 extension GamePriceAdapter {
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] { [:] }
     var allowsProviderFallback: Bool { true }
     var supportsStoredPrintingRefresh: Bool { false }
     var automaticRefreshInterval: TimeInterval { PriceRefreshController.automaticRefreshInterval }
@@ -86,6 +91,9 @@ struct ActivatedGamePriceAdapter: GamePriceAdapter {
     var game: CardGame { adapter.game }
     var allowsProviderFallback: Bool { adapter.allowsProviderFallback }
     var supportsStoredPrintingRefresh: Bool { adapter.supportsStoredPrintingRefresh }
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] {
+        await adapter.mergedPrintingIDs(printingIDs)
+    }
     private func validate(_ quote: PriceLookup, printingID: String, variant: PhysicalVariant?) async throws {
         guard let source else { return }
         guard let snapshot = await source.currentSnapshot() else { throw PriceQuoteError.providerUnavailable }

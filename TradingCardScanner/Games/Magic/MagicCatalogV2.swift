@@ -247,7 +247,9 @@ actor MagicCatalogV2 {
         return families["\(setCode.lowercased())/\(number)"]
     }
 
-    func migratedID(for originalID: String) throws -> String? {
+    /// Follows a printing's Scryfall migrations to the ID it now has: itself
+    /// when it never migrated, nil when it was deleted.
+    nonisolated func migratedID(for originalID: String) throws -> String? {
         var id = originalID.lowercased()
         var visited = Set<String>()
         while let migration = migrations[id] {

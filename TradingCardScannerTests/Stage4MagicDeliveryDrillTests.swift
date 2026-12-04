@@ -385,6 +385,71 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
     }
 
+    func testThePriceAdapterFollowsMergesOnlyInLocalAuthority() async throws {
+        let old = "00000000-0000-4000-8000-000000000a01"
+        let middle = "00000000-0000-4000-8000-000000000a02"
+        let target = "00000000-0000-4000-8000-000000000a03"
+        let deleted = "00000000-0000-4000-8000-000000000a04"
+        let migration = Data("""
+        {"migrations":{"\(old)":{"strategy":"merge","target":"\(middle)"},\
+        "\(middle)":{"strategy":"merge","target":"\(target)"},"\(deleted)":{"strategy":"delete"}}}
+        """.utf8)
+        let release = try MagicDrillFixture.release(revision: 2, parent: bundled,
+                                                    replacing: ["supplement:migrations": migration])
+        let catalog = try release.catalog()
+        XCTAssertEqual(try catalog.migratedID(for: old.uppercased()), target, "A merge chain ends at its last printing")
+        XCTAssertNil(try catalog.migratedID(for: deleted))
+        let unmigrated = "00000000-0000-4000-8000-000000000a05"
+        XCTAssertEqual(try catalog.migratedID(for: unmigrated), unmigrated)
+
+        let root = self.root!
+        func coordinator(_ mode: MagicCatalogRolloutMode) -> MagicCatalogCoordinator {
+            MagicCatalogCoordinator(
+                store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-\(mode.rawValue)")),
+                keys: [], rolloutMode: mode,
+                localCatalog: {
+                    MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2-\(mode.rawValue)"), endpoint: nil,
+                                              keys: [:], mode: mode == .remoteAuthority ? .localAuthority : .localShadow,
+                                              bundled: catalog)
+                })
+        }
+        func adapter(_ mode: MagicCatalogRolloutMode) -> MagicPriceAdapter {
+            MagicPriceAdapter(catalogCoordinator: coordinator(mode))
+        }
+        let authority = await adapter(.remoteAuthority).mergedPrintingIDs([old, deleted, unmigrated])
+        XCTAssertEqual(authority, [old: target], "Only a merge is followed; a deletion keeps its own row")
+        let shadow = await adapter(.remoteValidationOnly).mergedPrintingIDs([old])
+        XCTAssertTrue(shadow.isEmpty, "Shadow keeps live Scryfall authoritative")
+        let legacy = await MagicPriceAdapter().mergedPrintingIDs([old])
+        XCTAssertTrue(legacy.isEmpty)
+
+        // A single price check of the saved printing is priced through the
+        // printing it merged into.
+        MagicDrillURLProtocol.handler = { request in
+            guard request.url?.path == "/cards/\(target)" else { return (404, [:], Data()) }
+            return (200, ["Content-Type": "application/json"], Data("""
+            {"id":"\(target)","name":"Merged","set":"tst","set_name":"Test","collector_number":"1",\
+            "lang":"en","digital":false,"finishes":["nonfoil"],"prices":{"usd":"4.50"}}
+            """.utf8))
+        }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MagicDrillURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session)
+        let request = GamePriceRequest(
+            identity: .init(game: .magic, printingID: old, setID: "tst", displaySetCode: "TST", cardNumber: "1",
+                            language: "en"),
+            variant: .nonfoil, pokemonPrintRun: nil, catalogRefreshOverride: nil)
+        let priced = try await MagicPriceAdapter(catalogCoordinator: coordinator(.remoteAuthority),
+                                                 scryfall: scryfall).refresh(request)
+        XCTAssertEqual(priced.usablePrice?.unitMarketPriceUSD, 4.50)
+        do {
+            _ = try await MagicPriceAdapter(scryfall: scryfall).refresh(request)
+            XCTFail("Without the local catalog a missing card is not found")
+        } catch ScryfallError.cardNotFound {}
+    }
+
     func testARevisionMustKeepPublishedMigrationHistory() throws {
         let migration = Data(#"{"migrations":{"00000000-0000-4000-8000-000000000999":{"strategy":"delete"}}}"#.utf8)
         let withHistory = try MagicDrillFixture.release(revision: 2, parent: bundled,
