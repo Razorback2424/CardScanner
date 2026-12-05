@@ -88,7 +88,7 @@ final class MagicContentKindTests: XCTestCase {
                       "Needs a bundled Magic v2 seed")
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("MagicScanShadow-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root); MagicAdapterTestProtocol.recorder = nil }
-        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:])).catalog
+        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys))).catalog
         let coordinator = MagicCatalogCoordinator(
             store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
             rolloutMode: .remoteValidationOnly,
@@ -127,7 +127,7 @@ final class MagicContentKindTests: XCTestCase {
         try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil
                       && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil,
                       "Needs a bundled Magic v2 seed")
-        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:])).catalog
+        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys))).catalog
         let coordinator = MagicCatalogCoordinator(
             store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
             rolloutMode: .remoteAuthority,

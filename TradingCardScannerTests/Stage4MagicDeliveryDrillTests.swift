@@ -398,6 +398,25 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertFalse(cards.isEmpty, "The bundled catalog still answers")
     }
 
+    func testTheBundledSignedSeedIsTheApprovedGenesisRevisionUnderThePinnedKey() async throws {
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil,
+                      "Needs the signed Magic v2 seed")
+        let pinned = MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)
+        XCTAssertEqual(Set(pinned.keys), ["magic-production-2026-12-05-01"])
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: pinned))
+        XCTAssertTrue(seed.isSigned)
+        let payload = seed.catalog.manifest.payload
+        XCTAssertEqual(payload.status, CatalogChannelPublicationState.approved.rawValue)
+        XCTAssertEqual(payload.revision, 1)
+        XCTAssertNil(payload.parentRevision)
+        XCTAssertEqual(payload.reviewID, "magic-genesis-2026-12-05")
+        XCTAssertGreaterThan(seed.catalog.registry.browseSets.count, 600)
+        let alpha = try await seed.catalog.cards(inSet: "lea")
+        XCTAssertTrue(alpha.contains { $0.name == "Black Lotus" })
+        // Without the pinned key the signed seed must not load.
+        XCTAssertThrowsError(try MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+    }
+
     func testTheBundledTestSeedLoadsTheFullCatalogWithoutANetworkAnchor() async throws {
         try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
                       || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,

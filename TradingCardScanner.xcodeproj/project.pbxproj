@@ -409,7 +409,7 @@
 		F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000023; };
 		F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000025; };
 		F34A00000000000000000026 /* MagicVendorHolds.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000026; };
-		F34A00000000000000000024 /* MagicCatalogV2TestSeed in Resources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000024; };
+		F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000024; };
 		F17A00000000000000000006 /* OnePieceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000006; };
 
 /* Begin PBXContainerItemProxy section */
@@ -836,7 +836,7 @@
 		F34B00000000000000000023 /* MagicCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		F34B00000000000000000025 /* MagicLocalBrowse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicLocalBrowse.swift; sourceTree = "<group>"; };
 		F34B00000000000000000026 /* MagicVendorHolds.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicVendorHolds.generated.swift; sourceTree = "<group>"; };
-		F34B00000000000000000024 /* MagicCatalogV2TestSeed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogV2TestSeed; sourceTree = "<group>"; };
+		F34B00000000000000000024 /* MagicCatalogV2Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogV2Seed; sourceTree = "<group>"; };
 		F17B00000000000000000006 /* OnePieceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceIntegrationTests.swift; sourceTree = "<group>"; };
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -898,7 +898,7 @@
 				B00100E1 /* MagicTreatmentSnapshot */,
 				B00100E4 /* MagicTreatmentCatalog */,
 				B0010128 /* MagicCatalogSeed */,
-				F34B00000000000000000024 /* MagicCatalogV2TestSeed */,
+				F34B00000000000000000024 /* MagicCatalogV2Seed */,
 				B001019B /* MagicHistoricalPilot */,
 				F11D00000000000000000091 /* OnePieceOwnerCatalog */,
 				FA11B0000000000000000002 /* discovery-previews-v1.json */,
@@ -1478,7 +1478,7 @@
 				F35A0000000000000000000B /* pokemon-prize-pack-printings.json in Resources */,
 				A00100E4 /* MagicTreatmentCatalog in Resources */,
 				A0010128 /* MagicCatalogSeed in Resources */,
-				F34A00000000000000000024 /* MagicCatalogV2TestSeed in Resources */,
+				F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */,
 				F30A00000000000000000014 /* LorcanaCatalogSeed in Resources */,
 				A001019B /* MagicHistoricalPilot in Resources */,
 				F11D00000000000000000090 /* OnePieceOwnerCatalog in Resources */,
@@ -2039,7 +2039,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				EXCLUDED_SOURCE_FILE_NAMES = "OnePieceOwnerCatalog MagicCatalogV2TestSeed";
+				EXCLUDED_SOURCE_FILE_NAMES = OnePieceOwnerCatalog;
 			DEVELOPMENT_TEAM = D4X943SP8Z;
 			ENABLE_TESTABILITY = YES;
 			SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
@@ -2101,7 +2101,7 @@
 				CODE_SIGN_STYLE = Automatic;
 			CURRENT_PROJECT_VERSION = 1;
 			DEVELOPMENT_TEAM = D4X943SP8Z;
-			EXCLUDED_SOURCE_FILE_NAMES = "OnePieceOwnerCatalog MagicCatalogV2TestSeed";
+			EXCLUDED_SOURCE_FILE_NAMES = OnePieceOwnerCatalog;
 			GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TradingCardScanner/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;

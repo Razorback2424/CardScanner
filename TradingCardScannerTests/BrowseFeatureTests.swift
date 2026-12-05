@@ -105,7 +105,7 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         let path = ProcessInfo.processInfo.environment["MAGIC_SHADOW_SETS_JSON"]
         try XCTSkipIf(path == nil, "Set TEST_RUNNER_MAGIC_SHADOW_SETS_JSON to the seed capture's sets.json")
         let live = try Data(contentsOf: URL(fileURLWithPath: try XCTUnwrap(path)))
-        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)))
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
         let session = session()
@@ -145,11 +145,11 @@ final class BrowseLoadingRefinementTests: XCTestCase {
     func testMagicShadowWithTheLocalCatalogComparesBrowseWithoutExtraLiveRequests() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
-        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
-                      || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
-                      "Runs only while the unsigned test seed is the bundled Magic v2 seed")
-        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
-        XCTAssertFalse(seed.isSigned, "Only the unsigned test seed is bundled before PR 4.4")
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil
+                      && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
+                      "Needs a bundled Magic v2 seed")
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)))
+        XCTAssertEqual(seed.isSigned, Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil)
         let live = Data(#"{"data":[{"code":"fin","name":"Final Fantasy","card_count":571,"digital":false,"set_type":"expansion","released_at":"2025-06-13"}]}"#.utf8)
         // One real Final Fantasy printing and one the local catalog cannot hold.
         let unknown = "00000000-0000-4000-8000-000000000210"
@@ -221,10 +221,10 @@ final class BrowseLoadingRefinementTests: XCTestCase {
     /// failing as if offline and counted.
     private func offlineLocalAuthorityBrowse(root: URL) throws
         -> (BrowseCatalog, MagicCatalogV2, BrowseRefinementRequestCount, URLSession) {
-        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil
-                      || Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
-                      "Runs only while the unsigned test seed is the bundled Magic v2 seed")
-        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil
+                      && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
+                      "Needs a bundled Magic v2 seed")
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)))
         let requests = BrowseRefinementRequestCount()
         BrowseRefinementURLProtocol.setHandler { loader in
             requests.increment()
