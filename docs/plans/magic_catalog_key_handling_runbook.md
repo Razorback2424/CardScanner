@@ -65,11 +65,8 @@ The key ID must use the form:
     magic-production-YYYY-MM-DD-01
 
 The repository needs only the non-secret key ID and the base64url public key.
-Owner input is still required for this pin:
-
-    OWNER INPUT REQUIRED:
-    MAGIC_CATALOG_KEY_ID
-    MAGIC_CATALOG_PUBLIC_KEY_BASE64URL
+Provisioned 2026-12-05: `magic-production-2026-12-05-01` is pinned in
+Config/MagicCatalogProduction.xcconfig, replacing the temporary Pokémon pin.
 
 The read-only migration check of
 https://scanstash-catalog-prod.web.app/magic/v1/current.json returned HTTP 404

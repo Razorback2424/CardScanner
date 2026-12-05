@@ -1,3 +1,11 @@
+# 2026-12-05 — Magic Stage 4 signing key in place
+
+The app now trusts the dedicated Magic signing key instead of the temporary Pokémon key, and the related tests pass. Both GitHub environments are set up as intended: the reviewed one needs your approval, the automatic one has no reviewer, both are limited to `main`, and administrator bypass is off. The daily job cannot publish Magic by itself: until a first Magic release is approved, every run stops before signing. Two new manual GitHub jobs can check the key and sign the first offline Magic catalog without uploading anything. They run only from `main`, so for now the same signing script can run on your Mac. A rehearsal with a throwaway key built, signed and packed the full 11.5 MB catalog from today's Scryfall data. The Firebase secrets in the two Magic environments aren't read by anything and can be removed.
+
+# 2026-12-05 — Magic Stage 4 app size and launch time
+
+Two otherwise identical simulator builds, with and without the bundled Magic test catalog, show the catalog adds 9.4 MB, 3.42% of the app, under the 5% limit. Opening the app from cold to the first Portfolio calculation took about 3.28 s either way over six launches each, so the catalog does not slow launch; preparing the Magic catalog takes about 15 ms longer, in the background. These are simulator numbers with the test catalog; the signed catalog and a device run are still to come.
+
 # 2026-12-04 — Magic Stage 4 set lists match between live and local
 
 A new check runs the same Scryfall set list through both the live app path and the local Magic catalog and compares the Browse set directory, the scanner's supported sets and set routing. It found one difference: sets released on the same day were listed in whatever order Scryfall sent them, while the local catalog sorted them by code. Live Browse now sorts them by code too, so the order is the same every time. After the fix, all 673 Browse sets, 361 scanner sets and 195 routing parents match. Set pages, search and scan answers are checked one by one during the device shadow period. Simulator tests only.
