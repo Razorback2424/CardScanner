@@ -257,6 +257,34 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertEqual(revision4, 2)
     }
 
+    /// The app binds the collection through `MagicCatalogCoordinator` at
+    /// launch. Binding builds nothing; a revision then activates only while the
+    /// bound collection is current, as after a storage switch it is not.
+    func testTheCollectionBindingGatesAuthorityActivationWithoutBuildingTheCatalog() async throws {
+        let source = try coordinator(.localAuthority)
+        let builds = Locked(0)
+        let magic = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
+            rolloutMode: .remoteAuthority, localCatalog: { builds.mutate { $0 += 1 }; return source })
+        server.publish(try hosted(2))
+        let current = Locked(false)
+        await magic.bindCollection(isCurrent: { current.value })
+        XCTAssertEqual(builds.value, 0, "Binding at launch does not inflate the seed")
+        XCTAssertEqual(server.requestCount, 0)
+
+        guard case .notModified = await magic.refresh() else { return XCTFail("A stale collection accepts nothing") }
+        XCTAssertEqual(builds.value, 1)
+        var revision = await magic.localAuthorityCatalog()?.manifest.payload.revision
+        XCTAssertEqual(revision, 1)
+
+        current.mutate { $0 = true }
+        let result = await magic.refresh()
+        guard case .validated(revision: 2) = result else { return XCTFail("\(result)") }
+        revision = await magic.localAuthorityCatalog()?.manifest.payload.revision
+        XCTAssertEqual(revision, 2)
+        XCTAssertEqual(builds.value, 1)
+    }
+
     func testARevisionShadowActivatedIsNeverRestoredAsTheAuthorityCatalog() async throws {
         do {
             let shadow = try coordinator(.localShadow)
@@ -558,10 +586,11 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
 
         // A full refresh through the authority catalog finds the same prices.
         let collectionRequests = Locked(0)
+        let ownedCards = owned
         MagicDrillURLProtocol.handler = { request in
             guard request.url?.path == "/cards/collection" else { return (404, [:], Data()) }
             collectionRequests.mutate { $0 += 1 }
-            let cards = zip(owned, picks).map { liveJSON($0, $1.finish, $1.usd) }.joined(separator: ",")
+            let cards = zip(ownedCards, picks).map { liveJSON($0, $1.finish, $1.usd) }.joined(separator: ",")
             return (200, ["Content-Type": "application/json"],
                     Data(#"{"object":"list","not_found":[],"data":["# .utf8) + Data(cards.utf8) + Data("]}".utf8))
         }

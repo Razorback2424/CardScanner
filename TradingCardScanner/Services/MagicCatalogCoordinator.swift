@@ -40,6 +40,7 @@ actor MagicCatalogCoordinator {
     private var parity = MagicCatalogParityLedger()
     private let makeLocalCatalog: (@Sendable () -> MagicCatalogV2Coordinator?)?
     private var localCatalogTask: Task<MagicCatalogV2Coordinator?, Never>?
+    private var collectionAcceptance: (@Sendable (MagicCatalogV2) async -> Bool)?
 
     init(
         store: MagicCatalogReleaseStore = MagicCatalogReleaseStore(),
@@ -87,9 +88,29 @@ actor MagicCatalogCoordinator {
     private func localCatalogCoordinator() async -> MagicCatalogV2Coordinator? {
         guard let makeLocalCatalog else { return nil }
         if let localCatalogTask { return await localCatalogTask.value }
-        let task = Task.detached(priority: .utility) { makeLocalCatalog() }
+        // Every caller waits for the same build, which is bound to the
+        // collection (when one is) before anyone can refresh through it.
+        let task = Task { () -> MagicCatalogV2Coordinator? in
+            let local = await Task.detached(priority: .utility) { makeLocalCatalog() }.value
+            if let local, let acceptance = self.collectionAcceptance { await local.bind(acceptRevision: acceptance) }
+            return local
+        }
         localCatalogTask = task
         return await task.value
+    }
+
+    /// Local authority activates a hosted revision only once the open
+    /// collection accepts it. A revision never rewrites a collection row (see
+    /// the plan's "Removed and merged printings"), and Magic installs no price
+    /// authority (D9), so acceptance only needs the bound collection to still be
+    /// the current one. Binding never builds the local catalog: it is handed
+    /// over when the catalog is first built, so launch does not inflate the seed.
+    func bindCollection(isCurrent: @escaping @MainActor @Sendable () -> Bool) {
+        guard usesLocalAuthority else { return }
+        let acceptance: @Sendable (MagicCatalogV2) async -> Bool = { _ in await isCurrent() }
+        collectionAcceptance = acceptance
+        guard let localCatalogTask else { return }
+        Task { if let local = await localCatalogTask.value { await local.bind(acceptRevision: acceptance) } }
     }
 
     /// The projections shadow mode compares with live answers: the local v2
