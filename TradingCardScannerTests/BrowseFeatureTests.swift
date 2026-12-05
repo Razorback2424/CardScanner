@@ -83,6 +83,65 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         XCTAssertEqual(foil.printingReleaseDate, FlexibleDate.parse("2025-06-13"))
     }
 
+    func testLiveMagicSetsReleasedTheSameDayOrderByCode() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let session = session()
+        defer { session.invalidateAndCancel() }
+        let live = Data(#"{"data":[{"code":"zzz","name":"Later Code","digital":false,"set_type":"expansion","released_at":"2025-01-01"},{"code":"old","name":"Older","digital":false,"set_type":"expansion","released_at":"2024-01-01"},{"code":"aaa","name":"Earlier Code","digital":false,"set_type":"expansion","released_at":"2025-01-01"}]}"#.utf8)
+        BrowseRefinementURLProtocol.setHandler { $0.respond(live) }
+        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root), magicSession: session)
+        let sets = try await catalog.sets(for: .magic)
+        XCTAssertEqual(sets.map(\.code), ["AAA", "ZZZ", "OLD"], "Scryfall's response order never decides a tie")
+        XCTAssertEqual(sets.map(\.sortRank), [3, 2, 1])
+    }
+
+    /// Evidence harness for PR 4.5's exit (zero shadow mismatches on the full
+    /// build): feeds the seed's own Scryfall `/sets` capture through the live
+    /// set directory, scanner set list and child routing, and compares each with
+    /// the bundled local catalog. Runs only when
+    /// `TEST_RUNNER_MAGIC_SHADOW_SETS_JSON` names that capture's `sets.json`.
+    func testMagicShadowRecordsNoSetMismatchAgainstTheSeedsOwnCapture() async throws {
+        let path = ProcessInfo.processInfo.environment["MAGIC_SHADOW_SETS_JSON"]
+        try XCTSkipIf(path == nil, "Set TEST_RUNNER_MAGIC_SHADOW_SETS_JSON to the seed capture's sets.json")
+        let live = try Data(contentsOf: URL(fileURLWithPath: try XCTUnwrap(path)))
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let session = session()
+        defer { session.invalidateAndCancel() }
+        BrowseRefinementURLProtocol.setHandler { loader in
+            loader.respond(loader.request.url?.path == "/sets" ? live : Data(#"{"data":[]}"#.utf8))
+        }
+        let bundled: MagicCatalogV2 = seed.catalog
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
+            rolloutMode: .remoteValidationOnly,
+            localCatalog: {
+                MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil, keys: [:],
+                                          mode: .localShadow, bundled: bundled)
+            })
+        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+                                    magicCatalogCoordinator: coordinator, magicSession: session)
+        let browse = try await catalog.sets(for: .magic)
+        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session)
+        let scanner = try await scryfall.fetchSupportedSets()
+        let routing = try await scryfall.fetchChildSets()
+        let registry = await coordinator.parityRegistry()
+        let mismatches = registry.legacyParityMismatches(scanner: scanner, browse: browse, routing: routing)
+        let local = Dictionary(registry.browseSets.map { ($0.catalogID, $0) }, uniquingKeysWith: { first, _ in first })
+        let liveIDs = Set(browse.map(\.catalogID)), localIDs = Set(local.keys)
+        let membership = "only live: \(liveIDs.subtracting(localIDs).map(\.providerID).sorted()) "
+            + "only local: \(localIDs.subtracting(liveIDs).map(\.providerID).sorted())"
+        let differing = [membership] + browse.filter { local[$0.catalogID] != $0 }.prefix(3)
+            .map { "live \($0) local \(String(describing: local[$0.catalogID]))" }
+        XCTAssertEqual(mismatches, [], differing.joined(separator: "\n"))
+        XCTAssertGreaterThan(browse.count, 600)
+        XCTAssertGreaterThan(scanner.count, 100)
+        XCTAssertFalse(routing.isEmpty)
+        print("SHADOW-EVIDENCE browse \(browse.count) scanner \(scanner.count) routing parents \(routing.count)")
+    }
+
     func testMagicShadowWithTheLocalCatalogComparesBrowseWithoutExtraLiveRequests() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

@@ -3050,7 +3050,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
         let rows = try JSONDecoder().decode(ScryfallBrowseSetList.self, from: data).data.filter {
             MagicCatalogPolicy.isBrowseEligible(code: $0.code, setType: $0.setType ?? "", digital: $0.digital)
         }
-        let sets = rows.sorted { ($0.releasedAt ?? "") > ($1.releasedAt ?? "") }.enumerated().map { index, row in
+        // Same-day sets order by code, as the local catalog's registry does,
+        // so the directory never depends on Scryfall's response order.
+        let sets = rows.sorted {
+            ($0.releasedAt ?? "", $1.code.lowercased()) > ($1.releasedAt ?? "", $0.code.lowercased())
+        }.enumerated().map { index, row in
             CatalogSet(
                 catalogID: CatalogSetID(game: .magic, providerID: row.code.lowercased()),
                 name: row.name,
