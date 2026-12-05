@@ -1247,7 +1247,7 @@ final class BrowseFeatureTests: XCTestCase {
             let quote = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgplayer,
                 sourceVariantID: "holofoil", sourceUpdatedAt: date.addingTimeInterval(-sourceAge),
                 fetchedAt: date.addingTimeInterval(receiptOffset))
-            await store.store([key: quote], successfulCheckAt: date)
+            try seedReferenceQuote(quote, key: key, in: container, successfulCheckAt: date)
             await catalog.setQuoteStoreProvider { _ in store }
             await catalog.resetPriceResolution(for: [summary.id])
             var updates: [CatalogPriceUpdate] = []
@@ -1283,9 +1283,9 @@ final class BrowseFeatureTests: XCTestCase {
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
             let key = CatalogQuoteKey.make(for: summary, variant: .holo)
-            await seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+            try seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
                 sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-3600)),
-                key: key, in: store, now: date)
+                key: key, in: container)
             let first = browse()
             await first.setQuoteStoreProvider { _ in store }
             await first.resetPriceResolution(for: [summary.id])
@@ -1307,9 +1307,9 @@ final class BrowseFeatureTests: XCTestCase {
                 XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42, "Last-known evidence remains available")
             }
 
-            await seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgCSV,
+            try seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgCSV,
                 sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-60)),
-                key: key, in: store, now: date)
+                key: key, in: container)
             let restored = browse()
             await restored.setQuoteStoreProvider { _ in store }
             let restoredDetailQuotes = await restored.referenceQuotes(for: summary, variants: [.holo])
@@ -1320,19 +1320,13 @@ final class BrowseFeatureTests: XCTestCase {
         }
     }
 
-    /// `ReferenceQuoteStore.store` is deliberately best-effort: it makes one
-    /// non-waiting serializer attempt and skips the write while any other
-    /// writer in the process holds the collection lock. A fixture seed must
-    /// not depend on winning that race, so retry until the quote is readable.
-    private func seedReferenceQuote(_ price: NormalizedPrice, key: CatalogQuoteKey, in store: ReferenceQuoteStore,
-                                    now: Date, file: StaticString = #filePath, line: UInt = #line) async {
-        for _ in 0..<50 {
-            await store.store([key: price], successfulCheckAt: price.fetchedAt)
-            let saved = await store.quotes(forKeys: [key.rawValue], now: now)
-            if saved[key.rawValue]?.unitMarketPriceUSD == price.unitMarketPriceUSD { return }
-            try? await Task.sleep(for: .milliseconds(40))
-        }
-        XCTFail("Reference quote fixture was never persisted", file: file, line: line)
+    /// Seed the test's private in-memory store before Browse reads it.
+    private func seedReferenceQuote(_ price: NormalizedPrice, key: CatalogQuoteKey, in container: ModelContainer,
+                                    successfulCheckAt: Date? = nil) throws {
+        let context = ModelContext(container)
+        QuoteCache(context: context).storeIfNewer(price, key: key, successfulCheckAt: successfulCheckAt ?? price.fetchedAt,
+                                                 saveImmediately: false)
+        try context.save()
     }
 
     func testStaleDetailFallbackKeepsSortEvidenceDateAndRetriesOnReopen() async throws {
