@@ -3,7 +3,7 @@ import tempfile
 import unittest
 
 from test_build_magic_catalog import capture, uuid
-from reconcile_magic_catalog import name_agrees, reconcile
+from reconcile_magic_catalog import name_agrees, reconcile, redispose
 
 
 class MagicReconciliationTests(unittest.TestCase):
@@ -34,13 +34,32 @@ class MagicReconciliationTests(unittest.TestCase):
             capture(source, directory, cards)
             pending, excluded = reconcile(source, groups, products)
         reasons = {row["reason"]: row for row in pending}
-        self.assertEqual(set(reasons), {"marketplaceProductDisagrees", "marketplaceProductNeedsReview",
+        self.assertEqual(set(reasons), {"marketplaceProductDisagrees", "marketplaceListingDiffers",
                                         "noMarketplaceGroup", "noMarketplaceID", "noEtchedMarketplaceID"})
         held = reasons["marketplaceProductDisagrees"]
         self.assertEqual(held["identity"], uuid(1))
         self.assertEqual([product["productID"] for product in held["evidence"]["products"]], [10])
-        self.assertEqual(reasons["marketplaceProductNeedsReview"]["identity"], uuid(4))
+        # Same number, another group and a labelled title: the vendor's convention.
+        self.assertEqual(reasons["marketplaceListingDiffers"]["identity"], uuid(4))
         self.assertEqual(excluded, {"nonEnglish": 1})
+
+    def test_an_older_review_row_is_split_by_root_cause_from_its_evidence(self):
+        def product(pid, number, name=False, group=False):
+            return {"productID": pid, "differentNumber": number, "differentName": name, "differentGroup": group,
+                    "vendorName": "Title", "vendorNumbers": ["1"], "vendorGroupID": 1, "expectedGroupID": 2}
+        review = {"game": "magic", "set": "abc", "identity": uuid(9), "reason": "marketplaceProductNeedsReview",
+                  "detail": "Deferred pending exact printing and vendor group evidence.",
+                  "evidence": {"sourceName": "Title", "sourceNumber": "1", "products": [
+                      product(1, False, group=True), product(2, True, name=True),
+                      product(3, False, name=True), {"productID": 4, "issue": "absentFromCapture"}]}}
+        other = {**review, "identity": uuid(8), "reason": "noMarketplaceID", "evidence": {}}
+        rows = {(entry["identity"], entry["reason"]): entry for entry in redispose([review, other])}
+        self.assertEqual(set(rows), {(uuid(9), "marketplaceProductDisagrees"), (uuid(9), "marketplaceListingDiffers"),
+                                     (uuid(8), "noMarketplaceID")})
+        ids = lambda reason: [p["productID"] for p in rows[(uuid(9), reason)]["evidence"]["products"]]
+        self.assertEqual(ids("marketplaceProductDisagrees"), [2, 4])
+        self.assertEqual(ids("marketplaceListingDiffers"), [1, 3])
+        self.assertEqual(rows[(uuid(9), "marketplaceListingDiffers")]["evidence"]["sourceNumber"], "1")
 
     def test_printed_alternate_and_front_face_names_are_evidence(self):
         printing = {"name": "Front // Back", "flavor_name": "Alternate", "card_faces": [{"name": "Front"}]}

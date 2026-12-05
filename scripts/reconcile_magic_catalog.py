@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+import gzip
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ import unicodedata
 from audit_magic_set_products import numbers_agree
 from audit_set_pricing import capture, digest, validate_feed
 from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
-from catalog_exceptions import row, write_ledger
+from catalog_exceptions import read_ledger, row, write_ledger
 
 
 TCGCSV = "https://tcgcsv.com"
@@ -89,9 +90,37 @@ def numbers_compatible(source, vendor):
             and (not left[1] or not right[1] or left[1] == right[1]))
 
 
-def comparable_number(number):
-    parts = loose_number(number)
-    return parts[0] if parts else number
+HELD = ("marketplaceProductDisagrees",
+        "Hold vendor fallback: the vendor lists another collector number, or the product is missing from the capture.")
+ACCEPTED = ("marketplaceListingDiffers",
+            "Accepted: the vendor's number agrees; only its group or title convention differs.")
+
+
+def holds_vendor_fallback(observation):
+    """The PR 4.2 rule, by root cause. A vendor number that disagrees (or a
+    product absent from the capture) may price a different printing, so the
+    paid vendor fallback skips the pair; Scryfall's own price is unaffected.
+    A group or title that differs alone is the vendor's filing or naming
+    convention for the same printing ("Emblem - X", "X Art Card", box toppers
+    filed under an extras group)."""
+    return "issue" in observation or observation["differentNumber"]
+
+
+def redispose(rows):
+    """Applies the rule to an older ledger's review rows from their recorded
+    evidence, for when its source captures are no longer retained."""
+    result = []
+    for entry in rows:
+        if entry["reason"] != "marketplaceProductNeedsReview":
+            result.append(entry)
+            continue
+        evidence = entry["evidence"]
+        for (reason, detail), products in ((HELD, [p for p in evidence["products"] if holds_vendor_fallback(p)]),
+                                           (ACCEPTED, [p for p in evidence["products"] if not holds_vendor_fallback(p)])):
+            if products:
+                result.append(row("magic", entry["set"], entry["identity"], reason, detail,
+                                  {**evidence, "products": products}))
+    return result
 
 
 def reconcile(source, groups, products):
@@ -118,12 +147,12 @@ def reconcile(source, groups, products):
             record("noMarketplaceID", "Deferred until Scryfall publishes an exact product ID.")
         if "etched" in printing["finishes"] and (etched is None or etched == ordinary):
             record("noEtchedMarketplaceID", "Deferred until an independent etched listing is verified.")
-        disagreements = []
-        review = []
+        held = []
+        accepted = []
         for product_id in sorted({value for value in (ordinary, etched) if value is not None}):
             product = products.get(product_id)
             if product is None:
-                review.append({"productID": product_id, "issue": "absentFromCapture"})
+                held.append({"productID": product_id, "issue": "absentFromCapture"})
                 continue
             numbers = [field["value"] for field in product.get("extendedData", [])
                        if field["name"] == "Number" and field["value"].strip()]
@@ -142,20 +171,11 @@ def reconcile(source, groups, products):
                 "differentName": different_name, "differentNumber": different_number,
                 "differentGroup": different_group,
             }
-            unambiguous_number_conflict = different_number and all(
-                comparable_number(source_number) != comparable_number(number)
-                for number in numbers
-            )
-            if different_name and unambiguous_number_conflict and printing["layout"] not in {"token", "double_faced_token", "emblem", "art_series"}:
-                disagreements.append(observation)
-            else:
-                review.append(observation)
-        if disagreements:
-            record("marketplaceProductDisagrees", "Hold vendor fallback pending review of conflicting names and numbers.",
-                   sourceName=printing["name"], sourceNumber=printing["collector_number"], products=disagreements)
-        if review:
-            record("marketplaceProductNeedsReview", "Deferred pending exact printing and vendor group evidence.",
-                   sourceName=printing["name"], sourceNumber=printing["collector_number"], products=review)
+            (held if holds_vendor_fallback(observation) else accepted).append(observation)
+        for (reason, detail), observations in ((HELD, held), (ACCEPTED, accepted)):
+            if observations:
+                record(reason, detail, sourceName=printing["name"], sourceNumber=printing["collector_number"],
+                       products=observations)
     for code in sorted(sets_with_cards):
         descriptor = directory[code]
         if descriptor.get("tcgplayer_id") in groups or name_key(descriptor["name"]) in visible_groups:
@@ -167,11 +187,20 @@ def reconcile(source, groups, products):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--tcgcsv-capture", type=Path, required=True)
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--tcgcsv-capture", type=Path)
+    parser.add_argument("--redispose", type=Path, help="Re-derive an older ledger's review rows from its evidence")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if bool(args.redispose) == bool(args.source and args.tcgcsv_capture):
+        parser.error("Give --source and --tcgcsv-capture, or --redispose")
     try:
+        if args.redispose:
+            with gzip.open(args.redispose, "rt", encoding="utf-8") as stream:
+                previous = json.load(stream)
+            document = write_ledger(args.output, redispose(read_ledger(args.redispose)), source=previous["source"])
+            print(json.dumps(document["summary"]["byReason"], sort_keys=True))
+            return 0
         receipt = capture_receipt(args.source)
         build, groups, products = vendor_catalog(args.tcgcsv_capture)
         pending, excluded = reconcile(args.source, groups, products)
