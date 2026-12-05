@@ -60,6 +60,13 @@ class MagicChangeClassifierTests(unittest.TestCase):
         self.assertIn("printingField:imageStamp", report["changes"])
         self.assertIn("setDisplay:displayName", report["changes"])
 
+    def test_image_stamp_only_is_auto(self):
+        restamped = {**self.cards[0], "image_uris": images(uuid(110), "front", "2000")}
+        report = self.classify(self.tree([restamped, *self.cards[1:]]))
+        self.assertEqual(report["class"], "auto")
+        self.assertIn("printingField:imageStamp", report["changes"])
+        self.assertLessEqual(set(report["changes"]), {"printingField:imageStamp", "setDisplay:tileArtwork"})
+
     def test_removal_is_never_auto(self):
         candidate = self.tree(self.cards[:1] + self.cards[2:], families={},
                               previous=load_and_reassemble_magic_v2(self.previous),

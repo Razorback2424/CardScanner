@@ -59,6 +59,8 @@ from market_price_feeds import (
 import market_price_v2 as v2
 from market_price_rollback import VERIFIED
 
+MAGIC_V2_PRODUCTION_ORIGIN = "https://catalog.scan-stash.com"
+
 IMMUTABLE, V2_POINTER, PRICE_DATA, PRICE_INDEX, POINTER, CATALOG_SCOPE, MARKER = range(7)
 TIER_NAMES = (
     "immutable releases and price builds",
@@ -825,7 +827,10 @@ def main(argv=None):
             if not (args.recover_cache_only and (site / v2.LATEST).is_file()):
                 v2.stage(site)
         elif args.primary_catalog is not None:
-            if args.public_base.rstrip("/") != R2_ORIGIN:
+            allowed_origins = {R2_ORIGIN}
+            if args.primary_catalog == "magic/v2":
+                allowed_origins.add(MAGIC_V2_PRODUCTION_ORIGIN)
+            if args.public_base.rstrip("/") not in allowed_origins:
                 raise PublishError("Primary catalogs must use the approved R2 origin")
             if args.catalog_metadata is None:
                 raise PublishError("--primary-catalog requires --catalog-metadata")

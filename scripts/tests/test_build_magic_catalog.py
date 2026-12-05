@@ -2,6 +2,8 @@ import gzip
 import hashlib
 import json
 import os
+from contextlib import redirect_stderr
+import io
 from pathlib import Path
 import subprocess
 import sys
@@ -11,7 +13,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_magic_catalog import build_magic_v2, image_url, load_and_reassemble_magic_v2, migration_rows
 from catalog_parity import compare, magic_pair
-from catalog_sharding import write_sharded_tree
+from catalog_sharding import canonical_bytes, encode_url, sha256_hex, write_sharded_tree
 from magic_catalog_seed import pack, verify
 
 
@@ -205,6 +207,71 @@ class MagicV2BuilderTests(unittest.TestCase):
             self.assertTrue((root / "out" / "report.json").is_file())
             self.assertFalse((root / "out" / "tree" / "build-report.json").exists())
             load_and_reassemble_magic_v2(root / "out" / "tree")
+
+    def test_cli_builds_a_contiguous_signed_ancestry_and_refuses_mismatched_parents(self):
+        from build_magic_catalog import main
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source, previous, parent = root / "source", root / "previous", root / "parent.json"
+            descriptors = root / "descriptors.json"
+            capture(source, self.sets, self.cards)
+            descriptors.write_bytes(canonical_bytes(self.descriptors))
+            genesis, shards, _ = build_magic_v2(source, self.descriptors, self.families)
+            approved = dict(genesis, status="approved", reviewID="fixture")
+            write_sharded_tree(previous, manifest=approved, shard_bytes_by_path=shards,
+                               write_immutable_manifest=False)
+
+            def write_envelope(payload):
+                raw = canonical_bytes({
+                    "keyID": "magic-production-test-key",
+                    "payload": encode_url(canonical_bytes(payload)),
+                    "signature": encode_url(bytes(64)),
+                })
+                parent.write_bytes(raw)
+                return sha256_hex(raw)
+
+            def build(revision, tree, flags):
+                return main(["--source", str(source), "--descriptors", str(descriptors),
+                             "--revision", str(revision), "--output", str(tree),
+                             "--report", str(root / "report.json"), *flags])
+
+            parents = ["--parent-manifest", str(parent)]
+            flags = ["--previous", str(previous), *parents]
+            for revision, requested, payload, error in (
+                (3, flags, approved, "immediately follow"),
+                (2, flags, dict(approved, reviewID="other"), "does not match"),
+                (2, flags, genesis, "Expected an approved Magic"),
+                (2, [], approved, "require --parent-manifest"),
+                (2, parents, approved, "requires --previous"),
+                (1, flags, approved, "cannot have a parent"),
+            ):
+                with self.subTest(revision=revision, error=error), redirect_stderr(io.StringIO()) as stderr:
+                    write_envelope(payload)
+                    refused = root / "refused"
+                    self.assertEqual(build(revision, refused, requested), 1)
+                    self.assertIn(error, stderr.getvalue())
+                    self.assertFalse(refused.exists())
+
+            digest_1 = write_envelope(approved)
+            second = root / "second"
+            self.assertEqual(build(2, second, flags), 0)
+            manifest_path = second / "manifest.json"
+            revision_2 = json.loads(manifest_path.read_bytes())
+            self.assertEqual(revision_2["status"], "bundled")
+            self.assertEqual(revision_2["parentRevision"], 1)
+            self.assertEqual(revision_2["parentManifestSHA256"], digest_1)
+            self.assertEqual(revision_2["ancestors"], {"1": digest_1})
+
+            approved_2 = dict(revision_2, status="approved", reviewID="fixture-2")
+            manifest_path.write_bytes(canonical_bytes(approved_2))
+            digest_2 = write_envelope(approved_2)
+            third = root / "third"
+            self.assertEqual(build(3, third, ["--previous", str(second), *parents]), 0)
+            revision_3 = json.loads((third / "manifest.json").read_bytes())
+            self.assertEqual(revision_3["parentRevision"], 2)
+            self.assertEqual(revision_3["parentManifestSHA256"], digest_2)
+            self.assertEqual(revision_3["ancestors"], {"1": digest_1, "2": digest_2})
 
     def test_the_build_ships_the_captures_own_families_and_the_replay_check_holds_it_to_them(self):
         from build_magic_catalog import capture_families, main

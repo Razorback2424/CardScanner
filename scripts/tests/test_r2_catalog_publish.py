@@ -972,6 +972,7 @@ class ShardedContentValidationTests(unittest.TestCase):
         source = site.parent / f"{site.name}-source"
         builder_fixture.capture(source, fixture.sets, fixture.cards)
         manifest, shards, _ = build_magic_v2(source, fixture.descriptors, fixture.families)
+        manifest.update(status="approved", reviewID="fixture")
         if summary:
             manifest = {**manifest, "summary": {**manifest["summary"], **summary}}
 
@@ -997,6 +998,29 @@ class ShardedContentValidationTests(unittest.TestCase):
             r2.validate_sharded_catalog_content(invalid, "yugioh/v2")
             with self.assertRaisesRegex(r2.PublishError, "summary"):
                 r2.validate_sharded_catalog_content(invalid, "magic/v2")
+
+    def test_only_magic_v2_accepts_the_production_client_origin(self):
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder) / "site"
+            self.stage(site)
+            metadata = Path(folder) / "metadata.json"
+            metadata.write_bytes(canonical_bytes(r2.build_catalog_metadata(site, "magic/v2", 1)))
+            arguments = ["--public-base", "https://catalog.scan-stash.com", "--site", str(site),
+                         "--catalog-metadata", str(metadata), "--recover-cache-only",
+                         "--sharded-verifier", "fake-verifier", "--sharded-keys", "fake-keys.json",
+                         "--sharded-genesis"]
+            with patch.object(r2.subprocess, "run") as verifier, \
+                    patch.object(r2, "verify_existing_origin", return_value={"uploaded": 0, "unchanged": 3, "verified": 3}) as readback, \
+                    patch.object(r2, "purge_and_verify", return_value={
+                        "status": "passed", "affectedUrls": [], "purged": [], "canonical": [],
+                    }):
+                verifier.return_value.returncode = 0
+                self.assertEqual(r2.main([*arguments, "--primary-catalog", "magic/v2"]), 0)
+                self.assertIn("--genesis", verifier.call_args.args[0])
+                readback.assert_called_once()
+                for namespace in ("magic/v1", "yugioh/v2", "one-piece/v1"):
+                    self.assertEqual(r2.main([*arguments, "--primary-catalog", namespace]), 1)
+                readback.assert_called_once()
 
 
 if __name__ == "__main__":

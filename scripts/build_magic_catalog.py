@@ -16,7 +16,7 @@ from build_magic_printing_families import family_index, printings as family_prin
 from capture_magic_source import SOURCES
 from catalog_sharding import (
     build_manifest_payload, canonical_bytes, limits_for_game, parse_iso_utc, sha256_hex,
-    verify_sharded_tree, write_sharded_tree,
+    validate_manifest_payload, validate_signed_envelope_bytes, verify_sharded_tree, write_sharded_tree,
 )
 
 
@@ -250,7 +250,8 @@ def migration_rows(source, prior, published_ids, current_ids):
     return selected
 
 
-def build_magic_v2(source, descriptors, families, *, revision=1, previous=None, approved_removals=None):
+def build_magic_v2(source, descriptors, families, *, revision=1, previous=None, approved_removals=None,
+                   parent=None):
     receipt = capture_receipt(source)
     metadata = index_sets(descriptors)
     groups = defaultdict(list)
@@ -315,10 +316,18 @@ def build_magic_v2(source, descriptors, families, *, revision=1, previous=None, 
         path = f"magic/v2/shards/{digest}.json"
         entries.append({"id": shard_id, "kind": kind, "path": path, "sha256": digest, "bytes": len(raw)})
         shards[path] = raw
+    ancestry = {}
+    if parent is not None:
+        ancestry = {
+            "parent_revision": parent["revision"],
+            "parent_manifest_sha256": parent["sha256"],
+            "ancestors": {**parent["ancestors"], str(parent["revision"]): parent["sha256"]},
+        }
     manifest = build_manifest_payload(
         game="magic", revision=revision, status="bundled", generation=f"magic-v2-{revision}",
         policy_version=POLICY_VERSION, captured_at=receipt["updated_at"], shard_entries=entries,
         summary={"printingCount": len(printings), "oracleCount": len(cards), "setCount": len(metadata)},
+        **ancestry,
     )
     report = {
         "perSet": {code: len(rows) for code, rows in sorted(groups.items())},
@@ -421,12 +430,31 @@ def load_and_reassemble_magic_v2(root, *, allow_unverified_envelope_structure=Fa
     return validate_magic_v2_assembled(manifest, shards)
 
 
+def load_parent_manifest(path, previous, revision):
+    """Bind the previous tree to the signed envelope already verified by the caller."""
+    limits = limits_for_game("magic")
+    with path.open("rb") as file:
+        raw = file.read(limits.maximum_manifest_bytes + 1)
+    payload = validate_manifest_payload(json.loads(validate_signed_envelope_bytes(
+        raw, game="magic", require_production_key=True, max_bytes=limits.maximum_manifest_bytes,
+    )), limits=limits)
+    if payload["game"] != "magic" or payload["status"] != "approved":
+        raise ValueError("Expected an approved Magic parent manifest")
+    if revision != payload["revision"] + 1:
+        raise ValueError("Magic revision must immediately follow its parent")
+    if canonical_bytes(payload) != canonical_bytes(read_json(previous / "manifest.json")):
+        raise ValueError("Magic parent manifest does not match the previous tree")
+    return {"revision": payload["revision"], "sha256": sha256_hex(raw),
+            "ancestors": payload.get("ancestors", {})}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--descriptors", type=Path, required=True, help="Output of describe-paper-sets")
     parser.add_argument("--revision", type=int, required=True)
     parser.add_argument("--previous", type=Path, help="Previously verified unsigned Magic v2 tree")
+    parser.add_argument("--parent-manifest", type=Path, help="Verified signed envelope of the previous tree")
     parser.add_argument("--approved-removals", type=Path,
                         help="JSON object mapping a removed published Scryfall ID to its review reason")
     parser.add_argument("--output", type=Path, required=True, help="New directory for the unsigned tree")
@@ -434,11 +462,19 @@ def main(argv=None):
                         help="Build report path outside --output, so the tree holds only published files")
     args = parser.parse_args(argv)
     try:
+        if args.parent_manifest and not args.previous:
+            raise ValueError("--parent-manifest requires --previous")
+        if args.revision > 1 and not args.parent_manifest:
+            raise ValueError("Magic revisions above 1 require --parent-manifest")
+        if args.revision == 1 and args.parent_manifest:
+            raise ValueError("Magic revision 1 cannot have a parent")
+        parent = load_parent_manifest(args.parent_manifest, args.previous, args.revision) if args.parent_manifest else None
         previous = load_and_reassemble_magic_v2(args.previous) if args.previous else None
         families = capture_families(args.source)
         manifest, shards, report = build_magic_v2(
             args.source, read_json(args.descriptors), families, revision=args.revision, previous=previous,
             approved_removals=read_json(args.approved_removals) if args.approved_removals else None,
+            parent=parent,
         )
         by_id = {entry["id"]: shards[entry["path"]] for entry in manifest["shards"]}
         validate_magic_v2_assembled(manifest, by_id)
