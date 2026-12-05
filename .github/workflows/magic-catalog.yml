@@ -22,6 +22,7 @@ on:
       - "scripts/market_price_feeds.py"
       - "scripts/market_price_rollback.py"
       - "scripts/verify_magic_publication_environment.sh"
+      - "scripts/sign_magic_v2_genesis.sh"
       - "scripts/tests/test_magic_publication_environment.py"
       - "scripts/tests/test_magic_catalog_workflow.py"
       - "scripts/build_magic_printing_families.py"
@@ -43,6 +44,16 @@ on:
         required: false
         default: ""
         type: string
+      check_signing:
+        description: "Only check that the production signing key matches the app's Magic pin; uploads nothing"
+        required: false
+        default: false
+        type: boolean
+      sign_v2_genesis:
+        description: "Build and sign Magic v2 revision 1 for the app's bundled catalog; uploads nothing to hosting"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -77,6 +88,84 @@ jobs:
           --generated-at 2026-01-01T00:00:00Z
           --candidate-root magic-publisher/ci-candidate
           --report magic-publisher/reports/pull-request.json
+
+  check-signing:
+    # Owner-requested key check. It signs the recorded fixture into a scratch
+    # directory with the protected environment's key and verifies it against
+    # the pinned public key. It never reads the live pointer and never uploads.
+    name: Check Magic production signing key against the pin
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.check_signing == true &&
+      inputs.publish != true
+    runs-on: macos-15
+    environment:
+      name: magic-catalog-production
+    env:
+      GITHUB_ENVIRONMENT: magic-catalog-production
+      # The signing loader refuses to run without this guard; nothing here publishes.
+      MAGIC_CATALOG_PUBLISH: "true"
+      MAGIC_CATALOG_SIGNING_KEY: ${{ secrets.MAGIC_CATALOG_SIGNING_KEY }}
+      MAGIC_CATALOG_KEY_ID: ${{ secrets.MAGIC_CATALOG_KEY_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required Magic signing configuration
+        run: bash scripts/verify_magic_publication_environment.sh --signing-only
+      - name: Sign the recorded fixture and verify it against the pin
+        run: |
+          scratch="${RUNNER_TEMP}/magic-signing-check"
+          rm -rf "$scratch"
+          swift run --package-path MagicCatalogCore magic-catalog-publisher validate \
+            --input magic-publisher/fixtures/recorded-provider.json \
+            --revision 1 --generated-at 2026-01-01T00:00:00Z \
+            --candidate-root "$scratch/candidate" --report "$scratch/report.json" >/dev/null
+          swift run --package-path MagicCatalogCore magic-catalog-publisher publish \
+            --candidate-root "$scratch/candidate" --site-root "$scratch/site" \
+            --environment production --change-class "$(jq -er .changeClass "$scratch/report.json")" \
+            --trusted-keys-file Config/MagicCatalogProduction.xcconfig >/dev/null
+          swift run --skip-build --package-path MagicCatalogCore magic-catalog-publisher verify-release \
+            --path "$scratch/site/magic/v1/current.json" --environment production \
+            --trusted-keys-file Config/MagicCatalogProduction.xcconfig >/dev/null
+          rm -rf "$scratch"
+          echo "Magic signing key ${MAGIC_CATALOG_KEY_ID} matches the pinned public key. Nothing was uploaded." >> "$GITHUB_STEP_SUMMARY"
+
+  sign-v2-genesis:
+    # Owner-requested. Captures Scryfall, builds Magic v2 revision 1, signs it
+    # with the protected key and keeps it as a workflow artifact: the packed
+    # seed is committed to the app, and the signed site is published to R2
+    # unchanged at cutover. Nothing here writes to R2 or Firebase.
+    name: Build and sign the Magic v2 genesis revision
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.sign_v2_genesis == true &&
+      inputs.publish != true
+    runs-on: macos-15
+    environment:
+      name: magic-catalog-production
+    env:
+      MAGIC_CATALOG_SIGNING_KEY: ${{ secrets.MAGIC_CATALOG_SIGNING_KEY }}
+      MAGIC_CATALOG_KEY_ID: ${{ secrets.MAGIC_CATALOG_KEY_ID }}
+      MAGIC_CATALOG_REVIEW_ID: magic-genesis-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check required Magic signing configuration
+        run: bash scripts/verify_magic_publication_environment.sh --signing-only
+      - name: Capture the Scryfall source
+        run: python3 scripts/capture_magic_source.py --output "${RUNNER_TEMP}/magic-genesis/source"
+      - name: Build, sign and pack revision 1
+        run: bash scripts/sign_magic_v2_genesis.sh "${RUNNER_TEMP}/magic-genesis/source" "${RUNNER_TEMP}/magic-genesis/out"
+      - name: Keep the signed revision and its source capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-genesis-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/magic-genesis/out
+            ${{ runner.temp }}/magic-genesis/source
+          if-no-files-found: error
+          retention-days: 90
 
   prepare-production:
     name: Prepare and validate Magic production candidate

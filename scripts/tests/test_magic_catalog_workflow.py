@@ -50,6 +50,31 @@ class MagicCatalogWorkflowTests(unittest.TestCase):
             self.assertFalse(self.eligible('workflow_dispatch', True, 'false', 'true', change_class))
             self.assertFalse(self.eligible('pull_request', True, 'true', 'false', change_class))
 
+    def test_signing_check_is_manual_protected_and_uploads_nothing(self):
+        check = self.text.split('  check-signing:\n', 1)[1].split('  sign-v2-genesis:\n', 1)[0]
+        condition = ' '.join(re.search(r'    if: >-\n((?:      .*\n)+)', check).group(1).split())
+        self.assertEqual(condition, "github.event_name == 'workflow_dispatch' && "
+                                    "inputs.check_signing == true && inputs.publish != true")
+        self.assertIn('      name: magic-catalog-production\n', check)
+        self.assertNotIn('magic-catalog-production-auto', check)
+        self.assertIn('--trusted-keys-file Config/MagicCatalogProduction.xcconfig', check)
+        for forbidden in ('R2_', 'FIREBASE_', 'aws ', 'r2_catalog_publish', 'upload-artifact', 'current.json?'):
+            self.assertNotIn(forbidden, check)
+        # A signing check alone must never make the publish jobs eligible.
+        self.assertNotIn('check_signing', self.prepare + self.publish)
+
+    def test_genesis_signing_is_manual_protected_and_never_hosts(self):
+        job = self.text.split('  sign-v2-genesis:\n', 1)[1].split('  prepare-production:\n', 1)[0]
+        condition = ' '.join(re.search(r'    if: >-\n((?:      .*\n)+)', job).group(1).split())
+        self.assertEqual(condition, "github.event_name == 'workflow_dispatch' && "
+                                    "inputs.sign_v2_genesis == true && inputs.publish != true")
+        self.assertIn('      name: magic-catalog-production\n', job)
+        self.assertNotIn('magic-catalog-production-auto', job)
+        self.assertIn('scripts/sign_magic_v2_genesis.sh', job)
+        for forbidden in ('R2_', 'FIREBASE_', 'aws ', 'r2_catalog_publish', 'MAGIC_CATALOG_PUBLISH', 'firebase'):
+            self.assertNotIn(forbidden, job)
+        self.assertNotIn('sign_v2_genesis', self.prepare + self.publish)
+
     def test_candidate_retention_and_publication_safeguards_remain(self):
         for expected in ('actions/upload-artifact@v4', 'Manual publication is required',
                          'validated candidate is retained as an artifact',
