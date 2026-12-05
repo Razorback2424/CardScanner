@@ -20,7 +20,7 @@ on:
           - production-v2
           - staging-v2
           - firebase-rollback-v2
-        default: production-v1
+        default: production-v2
 
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
-      SELECTED_PRICE_ENDPOINT: ${{ inputs.price_endpoint || 'production-v1' }}
+      SELECTED_PRICE_ENDPOINT: ${{ inputs.price_endpoint || 'production-v2' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,8 +49,8 @@ jobs:
           set -o pipefail
           extra_args=()
           case "$SELECTED_PRICE_ENDPOINT" in
-            production-v1) ;;
-            production-v2) extra_args+=("TCGCSV_PRICE_BASE_URL=https://catalog.scan-stash.com/market-prices/v2") ;;
+            production-v2) ;;
+            production-v1) extra_args+=("TCGCSV_PRICE_BASE_URL=https://catalog.scan-stash.com/market-prices/v1") ;;
             staging-v2) extra_args+=("TCGCSV_PRICE_BASE_URL=https://catalog-staging.scan-stash.com/market-prices/v2") ;;
             firebase-rollback-v2) extra_args+=("TCGCSV_PRICE_BASE_URL=https://scanstash-catalog-prod.web.app/market-prices/v2") ;;
             *) echo "Unsupported price_endpoint: $SELECTED_PRICE_ENDPOINT" >&2; exit 1 ;;
@@ -132,41 +132,6 @@ jobs:
               encoding="utf-8",
           )
           print(f"Verified compiled Release Info.plist for {selected}: TCGCSV_PRICE_BASE_URL={observed['TCGCSV_PRICE_BASE_URL']}")
-          PY
-      - name: Verify production v2 build-setting override reaches compiled Info.plist
-        if: env.SELECTED_PRICE_ENDPOINT == 'production-v1'
-        run: |
-          set -euo pipefail
-          xcodebuild build \
-            -project TradingCardScanner.xcodeproj \
-            -scheme TradingCardScanner \
-            -configuration Release \
-            -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath "$RUNNER_TEMP/ios-release-derived-data" \
-            CODE_SIGNING_ALLOWED=NO \
-            TCGCSV_PRICE_BASE_URL=https://catalog.scan-stash.com/market-prices/v2 \
-            > "$RUNNER_TEMP/ios-release-v2-override.log" 2>&1
-          plist="$RUNNER_TEMP/ios-release-derived-data/Build/Products/Release-iphonesimulator/TradingCardScanner.app/Info.plist"
-          python3 - "$plist" "$RUNNER_TEMP/ios-release-config-evidence.json" <<'PY'
-          import json, subprocess, sys
-          from pathlib import Path
-
-          plist_path, evidence_path = sys.argv[1:3]
-          plist = json.loads(subprocess.check_output(["plutil", "-convert", "json", "-o", "-", plist_path]))
-          actual = plist.get("TCGCSV_PRICE_BASE_URL")
-          expected = "https://catalog.scan-stash.com/market-prices/v2"
-          if actual != expected:
-              raise SystemExit(f"Production v2 override did not reach compiled Info.plist: got {actual!r}")
-          if plist.get("MAGIC_CATALOG_BASE_URL") != "https://catalog.scan-stash.com":
-              raise SystemExit(f"Unexpected MAGIC_CATALOG_BASE_URL under v2 override: {plist.get('MAGIC_CATALOG_BASE_URL')!r}")
-          evidence = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
-          evidence["verifiedProductionV2Override"] = {
-              "TCGCSV_PRICE_BASE_URL": actual,
-              "MAGIC_CATALOG_BASE_URL": plist.get("MAGIC_CATALOG_BASE_URL"),
-              "MAGIC_CATALOG_ROLLOUT_MODE": plist.get("MAGIC_CATALOG_ROLLOUT_MODE"),
-          }
-          Path(evidence_path).write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-          print(f"Verified production v2 override in compiled Info.plist: {actual}")
           PY
       - name: Retain Release build evidence
         if: always()

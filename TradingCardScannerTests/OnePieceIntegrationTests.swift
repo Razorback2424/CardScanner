@@ -144,7 +144,7 @@ final class OnePieceIntegrationTests: XCTestCase {
     }
     func testBuiltAppConfiguresOnePieceMarketPriceFeed() throws {
         XCTAssertEqual(try XCTUnwrap(TCGCSVPriceMirror.baseURL).absoluteString,
-            "https://catalog.scan-stash.com/market-prices/v1")
+            "https://catalog.scan-stash.com/market-prices/v2")
     }
 
     func testLivePublishedOnePiecePriceCheck() async throws {
