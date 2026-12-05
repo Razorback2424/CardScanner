@@ -1,3 +1,7 @@
+# 2026-12-05 — Magic Stage 4 daily publishing rehearsal
+
+The Magic v2 workflow in `fe6f1457` checks for catalog changes on `main` when the owner enables publication. It skips unchanged days, signs automatic changes, and stops for owner review on changes such as a missing printing. The first publish uses the original signed catalog from the app bundle, and every later revision carries its digest in the ancestry. An offline rehearsal rebuilt the original site byte for byte and verified revisions 1–3 with a temporary key. Publishing, Cloudflare cache verification and a staging client update remain cutover steps.
+
 # 2026-12-05 — Magic Stage 4 signed offline catalog bundled
 
 You signed the first offline Magic catalog with the production key: 108,460 printings across 1,008 sets from today's Scryfall data. I checked the signature independently against the key the app trusts, and it now replaces the unsigned test catalog in the app. It also fills in two footer families the test catalog was missing. The related tests pass and now refuse the catalog without the trusted key. Nothing uses it yet, because local Magic stays switched off until rollout. This exact signed version must be published to R2 before any app build ships with it. Simulator tests only.

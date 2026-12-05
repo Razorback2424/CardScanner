@@ -1,9 +1,11 @@
 # Offline catalog delivery · Stage 4 implementation plan (Magic)
 
-**Status** · implementation in progress, 2026-12-03. The owner approved D1–D9 and directed completion of the Stage 2 and Stage 3 cutover prerequisites before Magic rollout work continues. This checkout is based on `008160be` on `integration/pokemon-price-authority-and-scanner-band`, ahead of `main` at `55779a92`. See the [parent delivery plan](offline-catalog-delivery-plan.md#stage-4-offline-magic-catalog-scryfall-prices-stay), [Magic reconciliation runbook](../catalog-reconciliation-agent-runbook.md#magic), and [verification log](#verification-log).
+**Status** · implementation in progress, 2026-12-05. The owner approved D1–D9 and directed completion of the Stage 2 and Stage 3 cutover prerequisites before Magic rollout continues. The integration branch bundles the signed genesis catalog, and the daily publication workflow is implemented locally. See the [parent delivery plan](offline-catalog-delivery-plan.md#stage-4-offline-magic-catalog-scryfall-prices-stay), [Magic reconciliation runbook](../catalog-reconciliation-agent-runbook.md#magic), and [verification log](#verification-log).
 
 ## Implementation evidence before cutover work
 
+- **PR 4.9 workflow, 2026-12-05, committed in `fe6f1457`.** The macOS jobs on `main` require `MAGIC_V2_PUBLISHING=enabled`. They authenticate only the live R2 revision against the seed's manifest digest, carry its ancestry into the next revision, and validate source parity and budgets before classifying. An unchanged day stops before signing. A scheduled auto change signs in `magic-catalog-production-auto`. A review change needs a manual `publish_v2` dispatch and approval in `magic-catalog-production`. The workflow retains the checksummed candidate, the exact predecessor pointer and the reports. Explicit removals need a reason in the [removal approvals file](../../magic-publisher/v2-approved-removals.json). The separate protected genesis job reconstructs the original site from the [signed pointer](../../magic-publisher/v2-genesis-pointer.json) and the bundled seed, then verifies it with the production public pin. Magic v2 publishes to R2 and verifies the app's production hostname.
+  - The genesis reconstruction is byte-identical to the SSD copy and passed the Swift verifier. The retained 2026-12-05 capture replayed offline through revisions 1–3 with a temporary key. An unchanged day classified as `none`, an image-only day as `auto`, and an approved removal as `review` after the build refused the unapproved removal. The revision 2 R2 publication plan validated locally, and revision 3 verified against the revision 1 anchor with both ancestors recorded. Six Python suites passed 91 tests, and MagicCatalogCore passed 21 tests. The rehearsal log is on the external SSD under `magic-pr49/rehearsal/results.md`. No R2 publish performed.
 - Capture, full-tree parity, Swift set descriptors, the lazy Swift reader, and the raw-DEFLATE seed tools are implemented. The fresh Scryfall bulk capture at `2026-12-03T22:06:58.044Z` matched 108,459 English paper printings and 1,008 set descriptors. Of those sets, 975 have in-scope printings. The decoded shards total 44,860,625 bytes, including a 4,798,056-byte Oracle index.
 - The packed unsigned test seed verified at 8,989,806 bytes. Compared with a 272,975,855-byte ReleaseLocal simulator app, the projected increment is 3.29%. Paired packaged builds measured on 2026-12-05 (simulator only, below) put the actual increment at 3.42% and found no cold-launch regression. The staging and shipping seed flow requires an authentic published Magic envelope.
 - The focused ProfileLocal suite passed 95 simulator tests, including Swift/Python fixture parity, card treatment and purchase-link parity, a synthetic legacy-mode store reopening, and signed-seed lazy readback. A store upgrade under the active Magic v2 runtime remains part of the cutover gate.
@@ -258,7 +260,7 @@ Reuse the Stage 3 v2 wire format and its verifiers in [`catalog_sharding.py`](..
 - **Not in shards:** prices and Scryfall's purchase links. Every app path that reads prices from a `ScryfallCard` gets them from the price store instead (PR 4.6). Links are built from the TCGplayer IDs (D7).
 - **Identity.** The canonical card ID (`cid`) **is the Scryfall card UUID**, which is already the collection row's provider ID. No ID mapping table is introduced.
 - **Determinism.** Shards carry no prices or local build times. An unchanged set produces a byte-identical shard across rebuilds. The metadata shard records capture provenance, which can change on a price-only day. The classifier ignores that provenance when determining whether to publish.
-- **Bundled compression (D1).** Digests and sizes in the manifest always describe the **decoded** shard bytes, exactly as for other games. The bundled copy stores each shard as raw DEFLATE (RFC 1951, no zlib or gzip header): Python's `zlib` with `wbits=-15`, and Apple's `COMPRESSION_ZLIB` on the app side. Each file is named `<sha256>.json.deflate`, where the digest is of the decoded bytes. The Swift seed loader inflates with the manifest's size as a hard limit, then verifies the digest. `catalog_sharding.verify_sharded_tree` reads files as they are, so CI inflates the bundled tree into a temporary directory and verifies that copy; the script itself is unchanged. Network downloads use ordinary HTTP compression, so the signed wire format and Yu-Gi-Oh!'s reader are untouched. Confirm in PR 4.9 that R2 serves these objects compressed; if not, a full first sync is about 36 MB, while routine updates download only changed sets.
+- **Bundled compression (D1).** Digests and sizes in the manifest describe the decoded shard bytes. The bundle stores each shard as raw DEFLATE (RFC 1951), in a file named `<sha256>.json.deflate`. The Swift loader inflates it with the manifest's size as a hard limit and verifies the digest. CI inflates the bundled tree into a temporary directory and verifies the reconstructed site. Hosted shards are ordinary JSON and can use HTTP compression. The signed genesis contains 42.78 MiB of decoded shard data. The actual transfer size depends on compression and how many shards the client already has.
 - **Bundled manifest.** The app bundle carries the **signed `approved` manifest envelope** of a published revision, not an unsigned `bundled`-status manifest. Yu-Gi-Oh! can anchor an unsigned seed because its hosted manifests carry `legacyV1AnchorSHA256`, a digest of its v1 full catalog. Magic has no v1 card catalog, so the only anchor a hosted update can name is the published envelope's digest. It must appear in the hosted manifest's `ancestors`: `canInstallFromAncestry` accepts a parent digest as a fresh-install anchor only when `parentRevision` is empty, and the manifest validator requires `ancestors[parentRevision]` to equal `parentManifestSHA256`. Revision 1 is published without an anchor (`--sharded-genesis`) and becomes the bundled revision. The loader verifies the envelope with `CatalogChannelWire.verifyManifestEnvelope` against the pinned Magic key and passes its `manifestEnvelopeSHA256` as `bundledAnchorSHA256`. That verifier rejects a manifest whose `capturedAt` is more than 5 minutes after `now`, and its `now` is not optional, unlike `verifyUnsignedManifest`. So the seed loader passes `now: .distantFuture`: a bundled, already-published revision must load on a device whose clock is behind.
 
 ## Removed and merged printings
@@ -444,24 +446,37 @@ This PR comes before Browse and scan switch to the local catalog. Local printing
 
 ### PR 4.9 · Publish workflow
 
-- Extend `magic-catalog.yml`:
-  1. Run on a daily schedule plus manual dispatch.
-  2. Reuse retained bulk bytes when the bulk `updated_at` and receipt match. Check `/sets`, `/migrations`, and build or policy changes independently before skipping.
-  3. Capture (PR 4.0), then the Swift set-descriptor step in all-paper-sets mode, then build (PR 4.1).
-  4. Classify changes with a **new v2 classifier**. The existing `MagicCatalogChangeClassifier` compares set descriptors only. Reused here, a day that changed printings but no descriptor would classify `none` and skip publishing, and a `cardCount` change would classify `contentOnly` and auto-publish printing removals unreviewed. The v2 classifier compares the previous and candidate trees printing by printing and reports the D5 classes. It assigns the most restrictive class present, and any change it cannot classify needs review.
-  5. Run `catalog_release_preflight.py` budgets, then parity against the previous revision, with a checked-in allowlist for reviewed differences.
-  6. Sign with the Magic key and publish to R2 `magic/v2/` only when something changed. Auto-publish classes use `magic-catalog-production-auto`; review classes use `magic-catalog-production`, as v1 does today.
-- **Publishing tools.** If Stage 3 has not already generalized them for Yu-Gi-Oh! v2, this PR extends:
-  - `r2_catalog_publish.py`, which accepts only v1 namespaces and the v1 `releases/<rev>/` layout. Add the `magic/v2` namespace: immutable manifests and shards, a no-cache pointer, and the pointer uploaded last.
-  - The `Cache-Control` rules that `r2_catalog_publish.py` requires for every path (`firebase.json` has no `/magic/v2/**` entries) or the R2 header rules that replace them after P2.
-  - `catalog_release_preflight.py`, which has no Magic v2 budget. It reads named Swift constants, but Magic's limits live in a `switch` inside `CatalogV2Limits.forGame`. Add a `magic-v2` entry that reads `DEFAULT_LIMITS_BY_GAME["magic"]` from `catalog_sharding.py`, plus a test that it equals `CatalogV2Limits.forGame("magic")`.
-- Upload new shards and the manifest before the pointer. Never restore or re-download past revisions (the Firebase 509 lesson).
-- Keep the capture as a workflow artifact for audit.
-- **Tests:** classifier fixtures for each D5 class: a printings-only day is not `none`, a removal is never auto-published, a printing-families change needs review, and an image-stamp-only day is auto. Also R2 publish ordering tests for the v2 namespace.
-- **Exit:**
-  - a staging publish produces a pointer a simulator build can follow;
-  - a day with no change publishes nothing;
-  - R2 response compression is recorded (see [Data format](#data-format)).
+The [Magic workflow](../../.github/workflows/magic-catalog.yml) captures Scryfall, builds Swift set descriptors and a candidate, checks same-capture parity and size limits, then applies D5 to differences against the authenticated live revision. The bulk-reuse optimization was dropped because Scryfall normally refreshes bulk data daily. The `none` class handles captures whose changes would have no effect in the app.
+
+The R2 publisher verifies the exact manifest and shard list before advancing `magic/v2/current.json`. It writes new immutable objects first and makes the final pointer write conditional on the predecessor, or on an empty namespace for genesis. The workflow has no Firebase backup. A staging publish that a simulator build can follow, live no-change behavior, compression, and conditional writes remain rollout evidence to collect.
+
+#### Owner cutover steps (P2, Magic v2)
+
+1. Complete the [Stage 2 DNS cutover](r2-price-v2-client.md#release-distribution-dns-cutover-and-abort-sequence) and satisfy the Stage 4 entry gates before enabling publication. Apply the checked-in [Cloudflare cache rules](../../Config/Cloudflare/catalog-cache-rules.json) to staging and production. Confirm the R2 production bucket and cache credentials are scoped to the intended environments.
+2. Use the existing R2 bucket for two checks. Before dispatch, probe conditional writes on a disposable object outside `magic/v2` using the R2 S3 endpoint and two different local probe bodies. Measure compression on `catalog-staging.scan-stash.com` using `SHARD_PATH` from a verified Magic v2 manifest. If genesis has yet to publish, run the compression commands after step 3.
+
+   ```bash
+   curl -fsS -H 'Accept-Encoding: identity' -D - -o /dev/null -w 'wire_bytes=%{size_download}\n' \
+     "https://catalog-staging.scan-stash.com/$SHARD_PATH"
+   curl -fsS --compressed -D - -o /dev/null -w 'wire_bytes=%{size_download}\n' \
+     "https://catalog-staging.scan-stash.com/$SHARD_PATH"
+
+   probe="cutover-probes/magic-v2-$(uuidgen).txt"
+   r2=(aws --endpoint-url "$R2_S3_ENDPOINT" --region auto s3api)
+   etag="$("${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
+     --body "$PROBE_ORIGINAL" --if-none-match '*' --query ETag --output text)"
+   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
+     --body "$PROBE_UPDATED" --if-none-match '*'  # Expect HTTP 412.
+   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
+     --body "$PROBE_UPDATED" --if-match "$etag"   # Expect success.
+   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
+     --body "$PROBE_ORIGINAL" --if-match "$etag"  # Expect HTTP 412.
+   "${r2[@]}" delete-object --bucket "$R2_BUCKET_NAME" --key "$probe"
+   ```
+
+3. After the workflow lands on `main`, set the repository variable `MAGIC_V2_PUBLISHING=enabled`. Dispatch the [Magic workflow](../../.github/workflows/magic-catalog.yml) with `publish_v2_genesis` and approve it in `magic-catalog-production`.
+4. Confirm origin and canonical cache verification for revision 1. It must match the signed app bundle before any build containing that seed ships. Once genesis is live, scheduled auto changes publish without approval. Review-class changes require `publish_v2` and owner review.
+5. To stop future Magic v2 jobs, unset the variable. Cancel any already-running v2 job separately.
 
 ### PR 4.10 · Shadow period, cutover and acceptance
 
