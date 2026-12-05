@@ -1,3 +1,7 @@
+# 2026-12-04 — Magic Stage 4 collection binding
+
+The app now connects the local Magic catalog to the collection. With the local catalog in authority, a newly downloaded Magic catalog revision switches on only while the collection it was checked against is still open. Binding at launch does no extra work, so launch time is unaffected. Scryfall-merged cards keep showing your saved copy with its current price; opening the merged printing would have listed your own card as unowned, so that idea was dropped. Pricing work for Magic (PR 4.6) is complete. 905 focused simulator tests pass, with 1 opt-in skip. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
+
 # 2026-12-04 — Magic Stage 4 corrections show saved prices offline
 
 With the local Magic catalog in authority, choosing a different printing in the scanner hands over a local card with no price. A test showed most of the flow was already right: the copy reads as not checked rather than "no price", no saved price is erased, and one live Scryfall check prices it when online. The gap was offline: the scan result ignored a dated price already saved for that printing. Saving, correcting the finish of or replacing a Magic copy now shows that saved price with its date until the live check answers. Other games are unchanged. 678 focused simulator tests pass, with 7 live or opt-in skips. [Stage 4 status](docs/plans/offline-catalog-delivery-stage-4.md#implementation-evidence-before-cutover-work)
