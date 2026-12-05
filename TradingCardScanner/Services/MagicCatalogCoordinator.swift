@@ -307,6 +307,45 @@ actor MagicCatalogCoordinator {
         }
     }
 
+    /// Shadow mode: checks that printings a live answer already returned (a
+    /// Browse card page or search results) are in the local catalog under the
+    /// same set. Reads only the local catalog; never fetches.
+    func compareLivePrintings(_ printings: [(id: String, setCode: String)], on surface: MagicCatalogParitySurface) async {
+        guard !printings.isEmpty, let shadow = await localShadow() else { return }
+        let catalog = await shadow.catalog()
+        var missing: [String] = []
+        for printing in printings {
+            let setCode = printing.setCode.lowercased()
+            do {
+                if try await catalog.card(id: printing.id, inSet: setCode) == nil { missing.append("\(setCode)/\(printing.id)") }
+            } catch {
+                missing.append("\(setCode)/\(printing.id) unreadable")
+            }
+        }
+        let details = "\(missing.count) of \(printings.count) live printings missing locally: "
+            + missing.prefix(3).joined(separator: ", ")
+        recordLegacyParity(missing.isEmpty ? [] : [.init(surface: surface, details: details)], comparing: [surface])
+    }
+
+    /// Shadow mode: checks that the local catalog resolves a scanned set and
+    /// collector number to the printing live Scryfall returned, as local scan
+    /// will (PR 4.8). Reads only the local catalog; never fetches.
+    func compareScanResolution(setCode: String, collectorNumber: String, liveID: String) async {
+        guard let shadow = await localShadow() else { return }
+        let catalog = await shadow.catalog()
+        let setCode = setCode.lowercased()
+        let local: [String]
+        do {
+            local = try await catalog.cards(inSet: setCode, collectorNumber: collectorNumber).map { $0.id.lowercased() }
+        } catch {
+            local = ["unreadable"]
+        }
+        let matches = local.contains(liveID.lowercased())
+        let details = "\(setCode) #\(collectorNumber): live \(liveID.lowercased()), local "
+            + (local.isEmpty ? "none" : local.joined(separator: ", "))
+        recordLegacyParity(matches ? [] : [.init(surface: .scanResolution, details: details)], comparing: [.scanResolution])
+    }
+
     #if DEBUG
     func overrideRegistry(_ registry: MagicCatalogRegistry, revision: Int?) {
         activeRegistry = registry

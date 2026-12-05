@@ -414,6 +414,49 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
     }
 
+    func testShadowChecksLiveAnswersAgainstTheLocalCatalogOnly() async throws {
+        let catalog = try MagicDrillFixture.release(revision: 1).catalog()
+        let root = self.root!
+        func coordinator(_ mode: MagicCatalogRolloutMode) -> MagicCatalogCoordinator {
+            MagicCatalogCoordinator(
+                store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-\(mode.rawValue)")),
+                keys: [], rolloutMode: mode,
+                localCatalog: {
+                    MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2-\(mode.rawValue)"), endpoint: nil,
+                                              keys: [:], mode: mode == .remoteAuthority ? .localAuthority : .localShadow,
+                                              bundled: catalog)
+                })
+        }
+        let alpha = "b0faa7f2-b547-42c4-a810-839da50dadfe"
+        let unknown = "00000000-0000-4000-8000-0000000000ff"
+        let alphaCard = try await catalog.card(id: alpha, inSet: "lea")
+        let number = try XCTUnwrap(alphaCard).collectorNumber
+
+        let shadow = coordinator(.remoteValidationOnly)
+        await shadow.compareLivePrintings([(id: alpha.uppercased(), setCode: "LEA")], on: .cardPages)
+        await shadow.compareLivePrintings([(id: alpha, setCode: "lea"), (id: unknown, setCode: "lea"),
+                                           (id: alpha, setCode: "2x2")], on: .search)
+        await shadow.compareScanResolution(setCode: "LEA", collectorNumber: number, liveID: alpha.uppercased())
+        await shadow.compareScanResolution(setCode: "lea", collectorNumber: number, liveID: unknown)
+        let ledger = await shadow.parityLedger
+        XCTAssertEqual(ledger[.cardPages], .init(comparisons: 1, mismatches: 0, recentExamples: []))
+        XCTAssertEqual(ledger[.search], .init(comparisons: 1, mismatches: 1, recentExamples: [
+            "2 of 3 live printings missing locally: lea/\(unknown), 2x2/\(alpha)"
+        ]), "A printing listed under another set is missing too")
+        XCTAssertEqual(ledger[.scanResolution], .init(comparisons: 2, mismatches: 1, recentExamples: [
+            "lea #\(number): live \(unknown), local \(alpha)"
+        ]))
+        XCTAssertEqual(ledger[.browse].comparisons, 0)
+
+        for mode in [MagicCatalogRolloutMode.remoteAuthority, .legacyLive] {
+            let other = coordinator(mode)
+            await other.compareLivePrintings([(id: unknown, setCode: "lea")], on: .search)
+            await other.compareScanResolution(setCode: "lea", collectorNumber: number, liveID: unknown)
+            let recorded = await other.parityLedger
+            XCTAssertTrue(recorded.surfaces.isEmpty, "Only shadow compares: \(mode)")
+        }
+    }
+
     func testThePriceAdapterFollowsMergesOnlyInLocalAuthority() async throws {
         let old = "00000000-0000-4000-8000-000000000a01"
         let middle = "00000000-0000-4000-8000-000000000a02"

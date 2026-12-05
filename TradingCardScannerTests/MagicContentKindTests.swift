@@ -82,6 +82,45 @@ final class MagicContentKindTests: XCTestCase {
         }
     }
 
+    func testShadowChecksALiveScanAnswerAgainstTheLocalCatalog() async throws {
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil
+                      && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil,
+                      "Needs a bundled Magic v2 seed")
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("MagicScanShadow-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root); MagicAdapterTestProtocol.recorder = nil }
+        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:])).catalog
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
+            rolloutMode: .remoteValidationOnly,
+            localCatalog: {
+                MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil, keys: [:],
+                                          mode: .localShadow, bundled: bundled)
+            })
+        let recorder = MagicAdapterTestRecorder()
+        MagicAdapterTestProtocol.recorder = recorder
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MagicAdapterTestProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let adapter = MagicCatalogAdapter(source: ScryfallService(breaker: TCGdexCircuitBreaker(), session: session),
+                                          coordinator: coordinator)
+        // A live answer no local printing can match is recorded, off the scan's path.
+        guard case .resolved = try await adapter.lookup(.magic(setCode: "FIN", collectorNumber: "568", language: "en")) else {
+            return XCTFail("The live lookup still answers the scan")
+        }
+        var ledger = await coordinator.parityLedger
+        for _ in 0..<500 {
+            if ledger[.scanResolution].comparisons > 0 { break }
+            try await Task.sleep(for: .milliseconds(10))
+            ledger = await coordinator.parityLedger
+        }
+        XCTAssertEqual(ledger[.scanResolution].comparisons, 1)
+        XCTAssertEqual(ledger[.scanResolution].mismatches, 1)
+        XCTAssertTrue(ledger[.scanResolution].recentExamples.first?.hasPrefix("fin #568: live fixture-fin-568, local ") == true,
+                      "\(ledger[.scanResolution].recentExamples)")
+        XCTAssertEqual(recorder.paths, ["/cards/fin/568/en"], "The comparison makes no live request")
+    }
+
     func testDragonfuryMarkerCannotFallThroughToAnOrdinaryPrinting() {
         let adapter = MagicRecognitionAdapter(profile: .init(definitions: [.init(code: "DTK", printedSize: 264)]))
         let rejected: [[String]] = [

@@ -340,6 +340,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
                     collectorNumber: collectorNumber, language: language)
                 let retrievedAt = Date.now
                 await resolvedCache?.store(card, for: key, retrievedAt: retrievedAt)
+                compareScanShadow(setCode: setCode, collectorNumber: collectorNumber, language: language, liveID: card.id)
                 return .init(.magic(card), retrievedAt: retrievedAt)
             } catch ScryfallError.providerUnavailable {
                 // Identity and finish evidence do not expire with a quote. An
@@ -418,7 +419,18 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
               childLayoutKinds.contains(layout) else {
             throw ScryfallError.identityMismatch
         }
+        compareScanShadow(setCode: childCode, collectorNumber: collectorNumber, language: language, liveID: card.id)
         return CardCatalog.CatalogResolution(.magic(card))
+    }
+
+    /// Shadow mode checks a live scan answer against the local catalog off the
+    /// scan's path. Only English lookups are compared; the catalog is English-only.
+    private func compareScanShadow(setCode: String, collectorNumber: String, language: String, liveID: String) {
+        guard language.caseInsensitiveCompare("en") == .orderedSame,
+              let coordinator, coordinator.isLocalShadowConfigured else { return }
+        Task.detached(priority: .utility) {
+            await coordinator.compareScanResolution(setCode: setCode, collectorNumber: collectorNumber, liveID: liveID)
+        }
     }
 }
 

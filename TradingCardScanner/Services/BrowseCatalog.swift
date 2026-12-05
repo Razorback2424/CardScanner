@@ -1127,10 +1127,21 @@ actor BrowseCatalog: BrowseCatalogProviding {
         await cache.storeMagicPrices(loaded.prices, for: cacheKey)
         await cache.storeCardPage(loaded.page, for: cacheKey)
         installMagicPrices(loaded.prices, for: loaded.page.items)
+        compareMagicShadow(loaded.page.items, on: .cardPages)
         if publishUpdate {
             yieldUpdate(game: .magic, revision: magicCatalogRevision, providerSetID: set.providerID)
         }
         return loaded.page
+    }
+
+    /// Shadow mode checks a live Magic page against the local catalog off the
+    /// caller's path, so the page shows as soon as it loads. Search checks its
+    /// first results only, so one search opens a bounded number of set shards.
+    private func compareMagicShadow(_ items: [CatalogCardSummary], on surface: MagicCatalogParitySurface) {
+        guard let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured else { return }
+        let printings = items.prefix(surface == .search ? 20 : items.count)
+            .map { (id: $0.providerID, setCode: $0.setID.providerID) }
+        Task.detached(priority: .utility) { await coordinator.compareLivePrintings(printings, on: surface) }
     }
 
     func searchCards(
@@ -1188,6 +1199,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 cursor: cursor
             )
             installMagicPrices(loaded.prices, for: loaded.page.items)
+            compareMagicShadow(loaded.page.items, on: .search)
             return loaded.page
         default: throw CardGameSupportError.unsupportedGame(game)
         }

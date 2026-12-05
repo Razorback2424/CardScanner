@@ -92,13 +92,21 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:]))
         XCTAssertFalse(seed.isSigned, "Only the unsigned test seed is bundled before PR 4.4")
         let live = Data(#"{"data":[{"code":"fin","name":"Final Fantasy","card_count":571,"digital":false,"set_type":"expansion","released_at":"2025-06-13"}]}"#.utf8)
+        // One real Final Fantasy printing and one the local catalog cannot hold.
+        let unknown = "00000000-0000-4000-8000-000000000210"
+        let livePage = Data(#"""
+            {"has_more":false,"data":[
+                {"id":"f58e882a-c59f-4f72-91b5-0291f8360a2c","name":"Traveling Chocobo","set":"fin","set_name":"Final Fantasy","collector_number":"568","lang":"en","digital":false,"finishes":["foil"],"released_at":"2025-06-13"},
+                {"id":"\#(unknown)","name":"Traveling Chocobo","set":"fin","set_name":"Final Fantasy","collector_number":"210","lang":"en","digital":false,"finishes":["nonfoil","foil"]}
+            ]}
+            """#.utf8)
 
         for usesLocalCatalog in [true, false] {
             let session = session()
             let setRequests = BrowseRefinementRequestCount()
             BrowseRefinementURLProtocol.setHandler { loader in
                 if loader.request.url?.path == "/sets" { setRequests.increment() }
-                loader.respond(loader.request.url?.path == "/sets" ? live : Data(#"{"data":[]}"#.utf8))
+                loader.respond(loader.request.url?.path == "/sets" ? live : livePage)
             }
             let shadowRoot = root.appendingPathComponent("\(usesLocalCatalog)")
             let bundled: MagicCatalogV2 = seed.catalog
@@ -121,6 +129,25 @@ final class BrowseLoadingRefinementTests: XCTestCase {
                 XCTAssertEqual(ledger[.browse], MagicCatalogParityLedger.Surface(
                     comparisons: 1, mismatches: 1, recentExamples: ["Browse set directory differs"]))
                 XCTAssertEqual(ledger[.scanner].comparisons, 0)
+
+                // Live card pages and search results are checked against the
+                // local catalog off the caller's path, with no extra requests.
+                let fin = try XCTUnwrap(sets.first)
+                _ = try await catalog.cards(in: fin, cursor: nil)
+                _ = try await catalog.searchCards(named: "chocobo", game: .magic, setIDs: [], cursor: nil)
+                var compared = await coordinator.parityLedger
+                for _ in 0..<500 {
+                    if compared[.cardPages].comparisons + compared[.search].comparisons >= 2 { break }
+                    try await Task.sleep(for: .milliseconds(10))
+                    compared = await coordinator.parityLedger
+                }
+                for surface in [MagicCatalogParitySurface.cardPages, .search] {
+                    XCTAssertEqual(compared[surface].comparisons, 1, "\(surface)")
+                    XCTAssertEqual(compared[surface].mismatches, 1, "\(surface)")
+                    XCTAssertTrue(compared[surface].recentExamples.first?.contains("of 2 live printings missing locally") == true)
+                    XCTAssertTrue(compared[surface].recentExamples.first?.contains("fin/\(unknown)") == true)
+                }
+                XCTAssertEqual(setRequests.value, 1)
                 let refreshed = await coordinator.refresh()
                 guard case .notModified = refreshed else { return XCTFail("An unsigned seed never downloads: \(refreshed)") }
             } else {
