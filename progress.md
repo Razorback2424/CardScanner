@@ -1,3 +1,7 @@
+# 2026-12-05 — Magic Stage 4 signed offline catalog bundled
+
+You signed the first offline Magic catalog with the production key: 108,460 printings across 1,008 sets from today's Scryfall data. I checked the signature independently against the key the app trusts, and it now replaces the unsigned test catalog in the app. It also fills in two footer families the test catalog was missing. The related tests pass and now refuse the catalog without the trusted key. Nothing uses it yet, because local Magic stays switched off until rollout. This exact signed version must be published to R2 before any app build ships with it. Simulator tests only.
+
 # 2026-12-05 — Magic Stage 4 signing key in place
 
 The app now trusts the dedicated Magic signing key instead of the temporary Pokémon key, and the related tests pass. Both GitHub environments are set up as intended: the reviewed one needs your approval, the automatic one has no reviewer, both are limited to `main`, and administrator bypass is off. The daily job cannot publish Magic by itself: until a first Magic release is approved, every run stops before signing. Two new manual GitHub jobs can check the key and sign the first offline Magic catalog without uploading anything. They run only from `main`, so for now the same signing script can run on your Mac. A rehearsal with a throwaway key built, signed and packed the full 11.5 MB catalog from today's Scryfall data. The Firebase secrets in the two Magic environments aren't read by anything and can be removed.
