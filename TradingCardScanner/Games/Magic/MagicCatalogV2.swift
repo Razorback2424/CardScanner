@@ -265,15 +265,27 @@ actor MagicCatalogV2 {
         return id
     }
 
-    func cards(named name: String) throws -> [ScryfallCard] {
+    /// Every printing family, keyed `set/number` as the bundled artifact is.
+    var printingFamilies: [String: MagicPrintingFamily] { families }
+
+    /// The printings whose card or face title is `name`. With `releasedBefore`
+    /// (a `yyyy-MM-dd` day), sets released on or after it are never opened and
+    /// later printings are dropped. That is safe because the build rejects a
+    /// set dated on or after the historical cutoff that holds an earlier printing.
+    func cards(named name: String, releasedBefore cutoff: String? = nil) throws -> [ScryfallCard] {
         let index = titleIndex ?? buildTitleIndex()
         let wanted = index[MagicHistoricalTitleVocabulary.normalizedTitle(name)] ?? []
         let keys = wanted.compactMap { oracles[$0] }
-        let codes = Set(keys.flatMap(\.setCodes)).sorted()
-        return try codes.flatMap { code in
+        let codes = Set(keys.flatMap(\.setCodes)).sorted().filter { code in
+            guard let cutoff, let released = sets[code]?.descriptor.releaseDate else { return true }
+            return released < cutoff
+        }
+        let printings = try codes.flatMap { code in
             guard let contents = try contents(for: code) else { return [ScryfallCard]() }
             return wanted.flatMap { contents.byOracle[$0] ?? [] }
         }
+        guard let cutoff else { return printings }
+        return printings.filter { ($0.releasedAt ?? "") < cutoff }
     }
 
     /// Oracle cards whose card or face name contains `query`, by name. The

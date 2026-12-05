@@ -414,6 +414,70 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
     }
 
+    func testAScanThatSpansACatalogActivationCompletesOnTheNewRevision() async throws {
+        let source = try coordinator(.localAuthority)
+        let magic = MagicCatalogCoordinator(store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+                                            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source })
+        await magic.bindCollection(isCurrent: { true })
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MagicOfflineScryfallProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        MagicOfflineScryfallProtocol.requests.mutate { $0 = 0 }
+        let adapter = MagicCatalogAdapter(source: ScryfallService(breaker: TCGdexCircuitBreaker(), session: session),
+                                          coordinator: magic)
+
+        let footer = ScanIdentifier.magic(setCode: "CMR", collectorNumber: "566", language: "en")
+        guard case let .resolved(before) = try await adapter.lookup(footer) else { return XCTFail("A footer resolves") }
+        XCTAssertEqual(before.card.providerID, "006d1cf4-bdf2-4ed3-8583-38309807ce93")
+        let family = ScanIdentifier.magic(setCode: "2X2", collectorNumber: "106", language: "en")
+        guard case let .needsPrintingChoice(_, members) = try await adapter.lookup(family) else {
+            return XCTFail("An ambiguous footer offers its family")
+        }
+        XCTAssertEqual(members.map(\.id), ["bd35664f-b99d-46b6-988e-8f2814b0a854", "2b70ad8b-4d30-4f16-be8a-73ad9c6d2355"])
+
+        let lotus = try await bundled.catalog().card(id: "b0faa7f2-b547-42c4-a810-839da50dadfe", inSet: "lea")
+        let title = try XCTUnwrap(lotus).name
+        func evidence(_ confirmed: Bool) throws -> ScanIdentifier {
+            var value = MagicHistoricalLiveEvidence(
+                title: title, collectorNumber: nil, denominator: nil,
+                titleBounds: CGRect(x: 0.1, y: 0.8, width: 0.6, height: 0.06), numberBounds: nil,
+                encounterID: UUID(uuidString: "00000000-0000-4000-8000-000000000048")!,
+                recognitionVersion: MagicHistoricalLiveEvidence.version)
+            value.englishConfirmed = confirmed
+            return try value.identifier()
+        }
+        guard case let .needsPrintingChoice(_, candidates) = try await adapter.lookup(evidence(false)),
+              let alpha = candidates.first(where: { $0.id == "b0faa7f2-b547-42c4-a810-839da50dadfe" }) else {
+            return XCTFail("A historical title offers its printings")
+        }
+
+        // The collection accepts revision 2 while the choice is on screen.
+        // Revision 2's family names a printing the catalog does not hold.
+        let families = Data(#"""
+            {"families":{"2x2/106":{"oracleID":"17917b7a-2b2b-4a96-a21e-10cd91375660","members":[
+            {"id":"bd35664f-b99d-46b6-988e-8f2814b0a854","setCode":"2x2","collectorNumber":"106","label":"Original printing"},
+            {"id":"00000000-0000-4000-8000-000000000b01","setCode":"2x2","collectorNumber":"106","label":"Missing"}]}}}
+            """#.utf8)
+        server.publish(try MagicDrillFixture.release(revision: 2, parent: bundled, ancestors: ["1": bundled.manifestSHA256],
+                                                     replacing: ["supplement:printing-families": families]))
+        let refreshed = await magic.refresh()
+        guard case .validated(revision: 2) = refreshed else { return XCTFail("\(refreshed)") }
+        let revision = await magic.localAuthorityCatalog()?.manifest.payload.revision
+        XCTAssertEqual(revision, 2)
+
+        // The identifiers and candidate stamped on revision 1 complete on revision 2.
+        let resolution = try await adapter.resolve(alpha, for: evidence(true))
+        XCTAssertEqual(resolution.card.providerID, alpha.id)
+        try await adapter.validateAcquisition(evidence(true), resolvedCard: resolution.card, automatic: false)
+        guard case let .resolved(after) = try await adapter.lookup(footer) else { return XCTFail("A footer resolves") }
+        XCTAssertEqual(after.card.providerID, before.card.providerID)
+        // A family with a member the catalog lacks never offers a partial choice.
+        do { _ = try await adapter.lookup(family); XCTFail("A partial family is refused") }
+        catch CatalogLookupError.catalogIncomplete {}
+        XCTAssertEqual(MagicOfflineScryfallProtocol.requests.value, 0, "Local authority scans with no live request")
+    }
+
     func testShadowChecksLiveAnswersAgainstTheLocalCatalogOnly() async throws {
         let catalog = try MagicDrillFixture.release(revision: 1).catalog()
         let root = self.root!
@@ -692,4 +756,16 @@ private final class Locked<Value>: @unchecked Sendable {
     init(_ value: Value) { stored = value }
     var value: Value { lock.withLock { stored } }
     func mutate(_ body: (inout Value) -> Void) { lock.withLock { body(&stored) } }
+}
+
+/// Scryfall offline: every request fails and is counted.
+private final class MagicOfflineScryfallProtocol: URLProtocol {
+    static let requests = Locked(0)
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        Self.requests.mutate { $0 += 1 }
+        client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+    }
+    override func stopLoading() {}
 }

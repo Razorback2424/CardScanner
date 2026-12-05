@@ -119,6 +119,23 @@ class MagicV2BuilderTests(unittest.TestCase):
             self.assertEqual(assembled["printings"][uuid(112)]["oracleKey"], f"{uuid(200)}:{uuid(201)}")
             self.assertEqual(assembled["families"], self.families)
 
+    def test_a_set_dated_after_the_historical_cutoff_cannot_hold_an_earlier_printing(self):
+        # Historical scans skip later-dated sets before opening them.
+        for released, valid in (("2014-07-17", True), ("2014-07-18", False)):
+            with self.subTest(released=released), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                source, candidate = root / "source", root / "candidate"
+                sets = [{**self.sets[0], "released_at": released}, *self.sets[1:]]
+                descriptors = [{**self.descriptors[0], "releaseDate": released}, *self.descriptors[1:]]
+                capture(source, sets, self.cards)
+                manifest, shards, _ = build_magic_v2(source, descriptors, self.families)
+                write_sharded_tree(candidate, manifest=manifest, shard_bytes_by_path=shards, write_immutable_manifest=False)
+                if valid:
+                    load_and_reassemble_magic_v2(candidate)
+                else:
+                    with self.assertRaisesRegex(ValueError, "historical cutoff"):
+                        load_and_reassemble_magic_v2(candidate)
+
     def test_invalid_input_cannot_form_a_candidate(self):
         for changes, error in (({"object": "list"}, "Unexpected object"),
                                ({"set_id": uuid(5)}, "missing set descriptor"),
@@ -178,9 +195,8 @@ class MagicV2BuilderTests(unittest.TestCase):
             root = Path(folder)
             capture(root / "source", self.sets, self.cards)
             (root / "descriptors.json").write_text(json.dumps(self.descriptors))
-            (root / "families.json").write_text(json.dumps({"families": self.families}))
             arguments = ["--source", str(root / "source"), "--descriptors", str(root / "descriptors.json"),
-                         "--printing-families", str(root / "families.json"), "--revision", "1"]
+                         "--revision", "1"]
             self.assertEqual(main([*arguments, "--output", str(root / "out" / "tree"),
                                    "--report", str(root / "out" / "tree" / "report.json")]), 1)
             self.assertFalse((root / "out" / "tree").exists())
@@ -189,6 +205,28 @@ class MagicV2BuilderTests(unittest.TestCase):
             self.assertTrue((root / "out" / "report.json").is_file())
             self.assertFalse((root / "out" / "tree" / "build-report.json").exists())
             load_and_reassemble_magic_v2(root / "out" / "tree")
+
+    def test_the_build_ships_the_captures_own_families_and_the_replay_check_holds_it_to_them(self):
+        from build_magic_catalog import capture_families, main
+        script = Path(__file__).resolve().parents[1] / "build_magic_printing_families.py"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "source"
+            capture(source, self.sets, self.cards)
+            (root / "descriptors.json").write_text(json.dumps(self.descriptors))
+            self.assertEqual(main(["--source", str(source), "--descriptors", str(root / "descriptors.json"),
+                                   "--revision", "1", "--output", str(root / "built"),
+                                   "--report", str(root / "report.json")]), 0)
+            self.assertEqual(load_and_reassemble_magic_v2(root / "built")["families"], capture_families(source))
+            # A tree built from other families fails the replay.
+            manifest, shards, _ = build_magic_v2(source, self.descriptors, self.families)
+            write_sharded_tree(root / "stale", manifest=manifest, shard_bytes_by_path=shards,
+                               write_immutable_manifest=False)
+            for tree, code in (("built", 0), ("stale", 1)):
+                result = subprocess.run([sys.executable, str(script), "--bulk", str(source / "default-cards.jsonl.gz"),
+                                         "--sets", str(source / "sets.json"), "--through", "2026-12-03",
+                                         "--check", "--catalog", str(root / tree)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, code, (tree, result.stderr))
 
     def test_a_migrated_id_that_returns_as_a_printing_stops_the_build(self):
         with tempfile.TemporaryDirectory() as folder:

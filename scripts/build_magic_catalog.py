@@ -12,6 +12,7 @@ import sys
 from urllib.parse import urlsplit
 from uuid import UUID
 
+from build_magic_printing_families import family_index, printings as family_printings
 from capture_magic_source import SOURCES
 from catalog_sharding import (
     build_manifest_payload, canonical_bytes, limits_for_game, parse_iso_utc, sha256_hex,
@@ -20,6 +21,9 @@ from catalog_sharding import (
 
 
 POLICY_VERSION = "magic-catalog-1"
+# Historical scans open only sets released before this day, so no later-dated
+# set may hold an earlier printing (see MagicCatalogAdapter.historicalCutoff).
+HISTORICAL_CUTOFF = "2014-07-18"
 IMAGE_SIZES = ("small", "normal", "large", "art_crop")
 PRINTING_REQUIRED = ("id", "set", "collector_number", "layout", "rarity", "frame",
                      "variation", "finishes", "released_at", "oversized")
@@ -205,6 +209,15 @@ def capture_receipt(source):
     return receipt
 
 
+def capture_families(source):
+    """The capture's own ambiguous footer families, through its UTC date, so
+    every revision ships families as current as its printings."""
+    through = parse_iso_utc(read_json(source / "receipt.json")["updated_at"],
+                            field_name="Magic bulk updated_at").date().isoformat()
+    sets = {row["code"]: row for row in read_json(source / "sets.json")["data"]}
+    return family_index(family_printings(source / "default-cards.jsonl.gz", through)[0], sets)
+
+
 def migration_rows(source, prior, published_ids, current_ids):
     # Installed apps refuse a revision that drops a migration they already
     # applied, so an ID that comes back as a printing needs a human decision.
@@ -358,6 +371,9 @@ def validate_magic_v2_assembled(manifest, shards):
                 raise ValueError(f"Invalid Magic set partition or Oracle card for {identity}")
             printings[identity] = row
             memberships[key].add(code)
+        released = sets[code].get("releaseDate")
+        if released and released >= HISTORICAL_CUTOFF and any(row["released_at"] < HISTORICAL_CUTOFF for row in rows):
+            raise ValueError(f"Magic set {code} is dated after the historical cutoff but holds an earlier printing")
         if sets[code]["browseEnabled"]:
             artwork[code] = tile_artwork(rows)
     if any(sets[code].get("tileArtwork") != artwork.get(code, []) for code in sets):
@@ -409,7 +425,6 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--descriptors", type=Path, required=True, help="Output of describe-paper-sets")
-    parser.add_argument("--printing-families", type=Path, required=True)
     parser.add_argument("--revision", type=int, required=True)
     parser.add_argument("--previous", type=Path, help="Previously verified unsigned Magic v2 tree")
     parser.add_argument("--approved-removals", type=Path,
@@ -420,7 +435,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         previous = load_and_reassemble_magic_v2(args.previous) if args.previous else None
-        families = read_json(args.printing_families)["families"]
+        families = capture_families(args.source)
         manifest, shards, report = build_magic_v2(
             args.source, read_json(args.descriptors), families, revision=args.revision, previous=previous,
             approved_removals=read_json(args.approved_removals) if args.approved_removals else None,

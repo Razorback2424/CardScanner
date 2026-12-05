@@ -121,6 +121,125 @@ final class MagicContentKindTests: XCTestCase {
         XCTAssertEqual(recorder.paths, ["/cards/fin/568/en"], "The comparison makes no live request")
     }
 
+    // MARK: PR 4.8, scan on the local catalog
+
+    private func localAuthority(_ root: URL, session: URLSession) throws -> MagicCatalogAdapter {
+        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil
+                      && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil,
+                      "Needs a bundled Magic v2 seed")
+        let bundled: MagicCatalogV2 = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: [:])).catalog
+        let coordinator = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
+            rolloutMode: .remoteAuthority,
+            localCatalog: {
+                MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil, keys: [:],
+                                          mode: .localAuthority, bundled: bundled)
+            })
+        return MagicCatalogAdapter(source: ScryfallService(breaker: TCGdexCircuitBreaker(), session: session),
+                                   coordinator: coordinator)
+    }
+
+    private static func historicalEvidence(_ title: String, englishConfirmed: Bool = false) -> MagicHistoricalLiveEvidence {
+        var evidence = MagicHistoricalLiveEvidence(
+            title: title, collectorNumber: nil, denominator: nil,
+            titleBounds: CGRect(x: 0.1, y: 0.8, width: 0.6, height: 0.06), numberBounds: nil,
+            encounterID: UUID(uuidString: "00000000-0000-4000-8000-000000000048")!,
+            recognitionVersion: MagicHistoricalLiveEvidence.version)
+        evidence.englishConfirmed = englishConfirmed
+        return evidence
+    }
+
+    func testLocalAuthorityScansEveryKindOfMagicCardOffline() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("MagicLocalScan-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root); MagicAdapterTestProtocol.recorder = nil }
+        let recorder = MagicAdapterTestRecorder()
+        recorder.setFailure(.notConnectedToInternet)
+        MagicAdapterTestProtocol.recorder = recorder
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MagicAdapterTestProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let adapter = try localAuthority(root, session: session)
+
+        func resolvedID(_ identifier: ScanIdentifier) async throws -> String? {
+            guard case let .resolved(resolution) = try await adapter.lookup(identifier) else { return nil }
+            if case let .magic(card) = resolution.card.legacyIdentity { XCTAssertNil(card.prices, "Prices come from the price store") }
+            return resolution.card.providerID
+        }
+        // A modern footer, a token and an art card each route through the local index.
+        let regular = try await resolvedID(.magic(setCode: "M15", collectorNumber: "189", language: "en"))
+        XCTAssertEqual(regular, "01702401-9dfe-4e52-9d6d-cf594261b009")
+        let token = try await resolvedID(.magic(setCode: "M15", collectorNumber: "11", language: "en", contentKind: .token))
+        XCTAssertEqual(token, "2569593a-d2f2-414c-9e61-2c34e8a5832d")
+        let art = try await resolvedID(.magic(setCode: "SNC", collectorNumber: "42", language: "en", contentKind: .artCard))
+        XCTAssertEqual(art, "069992cc-143f-4dfd-a7fc-8c965530bb9e")
+
+        // The live lookup's errors hold: a pre-modern footer, a missing number.
+        do { _ = try await adapter.lookup(.magic(setCode: "LEA", collectorNumber: "232", language: "en")); XCTFail() }
+        catch ScryfallError.unsupportedPrinting {}
+        do { _ = try await adapter.lookup(.magic(setCode: "M15", collectorNumber: "9999", language: "en")); XCTFail() }
+        catch ScryfallError.cardNotFound {}
+
+        // An ambiguous footer offers its family from local shards, and the
+        // choice resolves to the local row.
+        let footer = ScanIdentifier.magic(setCode: "2X2", collectorNumber: "0106", language: "en")
+        guard case let .needsPrintingChoice(_, candidates) = try await adapter.lookup(footer) else {
+            return XCTFail("An ambiguous footer needs a choice")
+        }
+        XCTAssertEqual(candidates.map(\.id), ["bd35664f-b99d-46b6-988e-8f2814b0a854", "2b70ad8b-4d30-4f16-be8a-73ad9c6d2355"])
+        let chosen = try await adapter.resolve(candidates[1], for: footer)
+        XCTAssertEqual(chosen.card.providerID, candidates[1].id)
+
+        // A pre-modern title offers its printings, and saving a choice checks
+        // it against the local family, offline.
+        let lookup = try Self.historicalEvidence("Black Lotus").identifier()
+        guard case let .needsPrintingChoice(_, lotus) = try await adapter.lookup(lookup) else {
+            return XCTFail("A historical title needs a choice")
+        }
+        let alpha = try XCTUnwrap(lotus.first { $0.id == "b0faa7f2-b547-42c4-a810-839da50dadfe" })
+        let confirmed = try Self.historicalEvidence("Black Lotus", englishConfirmed: true).identifier()
+        let resolution = try await adapter.resolve(alpha, for: confirmed)
+        XCTAssertEqual(resolution.card.providerID, alpha.id)
+        try await adapter.validateAcquisition(confirmed, resolvedCard: resolution.card, automatic: false)
+
+        XCTAssertEqual(recorder.paths, [], "Local authority scans with no live request")
+    }
+
+    func testLocalHistoricalFamiliesMatchTheLiveSearch() async throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(
+            forResource: "historical-families", withExtension: "json", subdirectory: "TradingCards/MagicDelivery"))
+        let fixture = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let titles = try XCTUnwrap(fixture["titles"] as? [String: [Any]])
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("MagicLocalHistorical-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root); MagicAdapterTestProtocol.recorder = nil }
+        let recorder = MagicAdapterTestRecorder()
+        MagicAdapterTestProtocol.recorder = recorder
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [MagicAdapterTestProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let local = try localAuthority(root, session: session)
+        let live = MagicCatalogAdapter(source: ScryfallService(breaker: TCGdexCircuitBreaker(), session: session))
+        // Split, flip, transform and leveler cards, a title with quotes, and
+        // titles with many printings.
+        XCTAssertEqual(titles.count, 8)
+        for (title, cards) in titles.sorted(by: { $0.key < $1.key }) {
+            recorder.setSearchCards(cards)
+            let identifier = try Self.historicalEvidence(title).identifier()
+            guard case let .needsPrintingChoice(liveGroup, liveCandidates) = try await live.lookup(identifier) else {
+                XCTFail("Live answers \(title) with a choice"); continue
+            }
+            recorder.setSearchCards(nil)
+            guard case let .needsPrintingChoice(localGroup, localCandidates) = try await local.lookup(identifier) else {
+                XCTFail("Local answers \(title) with a choice"); continue
+            }
+            XCTAssertEqual(localGroup.id, liveGroup.id, title)
+            XCTAssertEqual(localCandidates.map(\.id), liveCandidates.map(\.id), title)
+            XCTAssertEqual(localCandidates.map(\.canonicalCardID), liveCandidates.map(\.canonicalCardID), title)
+            XCTAssertEqual(localCandidates.map(\.printedIdentifier), liveCandidates.map(\.printedIdentifier), title)
+        }
+    }
+
     func testDragonfuryMarkerCannotFallThroughToAnOrdinaryPrinting() {
         let adapter = MagicRecognitionAdapter(profile: .init(definitions: [.init(code: "DTK", printedSize: 264)]))
         let rejected: [[String]] = [
@@ -636,7 +755,10 @@ private final class MagicAdapterTestRecorder: @unchecked Sendable {
     private var wrongLayout = false
     private var cardChanges: [String: Any] = [:]
     private var failure: URLError.Code?
+    private var searchCards: [Any]?
     var paths: [String] { lock.lock(); defer { lock.unlock() }; return captured }
+    /// Answers `/cards/search` with one complete page of these cards.
+    func setSearchCards(_ value: [Any]?) { lock.lock(); defer { lock.unlock() }; searchCards = value }
     func setWrongLayout(_ value: Bool) { lock.lock(); defer { lock.unlock() }; wrongLayout = value }
     func setCardChanges(_ value: [String: Any]) { lock.lock(); defer { lock.unlock() }; cardChanges = value }
     func setFailure(_ value: URLError.Code?) { lock.lock(); defer { lock.unlock() }; failure = value }
@@ -645,6 +767,10 @@ private final class MagicAdapterTestRecorder: @unchecked Sendable {
         let path = request.url!.path
         captured.append(path)
         if let failure { throw URLError(failure) }
+        if path == "/cards/search", let searchCards {
+            return try JSONSerialization.data(withJSONObject: ["object": "list", "has_more": false,
+                "total_cards": searchCards.count, "data": searchCards] as [String: Any])
+        }
         let parts = path.split(separator: "/")
         guard parts.count == 4, parts[0] == "cards" else { throw ScryfallError.identityMismatch }
         let code = String(parts[1]), number = String(parts[2])
