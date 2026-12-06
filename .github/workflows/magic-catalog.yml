@@ -27,6 +27,7 @@ on:
       - "scripts/magic_v2_release.py"
       - "scripts/build_magic_catalog.py"
       - "scripts/classify_magic_catalog_change.py"
+      - "scripts/verify_magic_shadow_parity.py"
       - "scripts/catalog_parity.py"
       - "scripts/catalog_sharding.py"
       - "scripts/catalog_release_preflight.py"
@@ -37,6 +38,7 @@ on:
       - "scripts/tests/test_magic_v2_release.py"
       - "scripts/tests/test_build_magic_catalog.py"
       - "scripts/tests/test_classify_magic_catalog_change.py"
+      - "scripts/tests/test_verify_magic_shadow_parity.py"
       - "scripts/tests/test_r2_catalog_publish.py"
       - "scripts/tests/test_catalog_release_preflight.py"
       - "scripts/tests/test_magic_publication_environment.py"
@@ -122,7 +124,7 @@ jobs:
       - name: Test Magic v2 release preparation and publication tools
         run: |
           export MAGIC_CATALOG_PUBLISHER="$(swift build -c release --package-path MagicCatalogCore --show-bin-path)/magic-catalog-publisher"
-          for suite in test_magic_v2_release test_build_magic_catalog test_classify_magic_catalog_change test_r2_catalog_publish test_catalog_release_preflight; do
+          for suite in test_magic_v2_release test_build_magic_catalog test_classify_magic_catalog_change test_verify_magic_shadow_parity test_r2_catalog_publish test_catalog_release_preflight; do
             python3 -m unittest discover -s scripts/tests -p "$suite.py" -v
           done
       - name: Verify the committed genesis pointer and seed
@@ -808,6 +810,8 @@ jobs:
           python3 scripts/catalog_release_preflight.py --game magic-v2 --tree "$work/candidate" | tee "$report/preflight.txt"
           python3 scripts/catalog_parity.py magic --before "$work/source" --after "$work/candidate" \
             --magic-descriptors "$report/descriptors.json" | tee "$report/source-parity.txt"
+          python3 scripts/verify_magic_shadow_parity.py --tree "$work/candidate" --source "$work/source" \
+            --descriptors "$report/descriptors.json" --output "$report/shadow-parity.json" | tee -a "$report/source-parity.txt"
           change_class="$(python3 scripts/classify_magic_catalog_change.py --previous "$work/previous" \
             --candidate "$work/candidate" --output "$report/classification.json")"
           case "$change_class" in

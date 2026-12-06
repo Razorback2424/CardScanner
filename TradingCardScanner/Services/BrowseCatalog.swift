@@ -401,7 +401,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
     func invalidateSetCache(for game: CardGame) {
         guard game == .pokemon else {
             setCache[game] = nil
-            if game == .magic { liveMagicDirectoryStoredAt = nil }
+            if game == .magic {
+                localMagicSetGeneration = nil
+                liveMagicDirectoryStoredAt = nil
+            }
             if game == .magic, magicCatalogCoordinator != nil {
                 Task { [cache] in await cache.removeSets(for: .magic) }
             }
@@ -837,6 +840,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         magicCatalogRegistry = registry
         magicCatalogRevision = revision
         setCache[.magic] = nil
+        localMagicSetGeneration = nil
         liveMagicDirectoryStoredAt = nil
         if magicCatalogCoordinator != nil {
             Task { [weak self, cache] in
@@ -1188,7 +1192,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
         case .magic:
             if let local = await localMagicBrowse() {
-                return try await local.search(normalized: normalized, setIDs: setIDs, cursor: cursor)
+                return try await local.search(normalized: normalized, rawQuery: providerQuery,
+                                              setIDs: setIDs, cursor: cursor)
             }
             let selected = setIDs.filter { $0.game == .magic }.map(\.providerID).sorted()
             let setClause = selected.isEmpty

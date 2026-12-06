@@ -72,3 +72,21 @@ struct MagicCatalogParityLedger: Equatable, Sendable {
         }
     }
 }
+
+/// Redacted Magic shadow-mode parity summary included in the Settings
+/// diagnostics export (Stage 4, PR 4.10). Contains only per-surface counts,
+/// catalog metadata, and bounded set/printing mismatch examples — never search
+/// queries or user collection data.
+struct MagicCatalogShadowDiagnostics: Codable, Equatable, Sendable {
+    struct SurfaceCount: Codable, Equatable, Sendable {
+        var comparisons: Int
+        var mismatches: Int
+        var recentExamples: [String]
+    }
+
+    var rolloutMode: String
+    var localShadowConfigured: Bool
+    var localCatalogRevision: Int?
+    var totalMismatches: Int
+    var surfaces: [String: SurfaceCount]
+}

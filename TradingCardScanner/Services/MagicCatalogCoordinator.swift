@@ -41,6 +41,14 @@ actor MagicCatalogCoordinator {
     private let makeLocalCatalog: (@Sendable () -> MagicCatalogV2Coordinator?)?
     private var localCatalogTask: Task<MagicCatalogV2Coordinator?, Never>?
     private var collectionAcceptance: (@Sendable (MagicCatalogV2) async -> Bool)?
+    private var didBindLocalCatalog = false
+    private var pendingLaunchRefreshAfterBind = false
+    private var localAuthorityEventTask: Task<Void, Never>?
+    private var lastActivationEvent: ActivationEvent?
+
+    deinit {
+        localAuthorityEventTask?.cancel()
+    }
 
     init(
         store: MagicCatalogReleaseStore = MagicCatalogReleaseStore(),
@@ -63,8 +71,8 @@ actor MagicCatalogCoordinator {
     /// load. Shadow then never falls back to the unhosted v1 release.
     nonisolated var isLocalShadowConfigured: Bool { rolloutMode == .remoteValidationOnly && makeLocalCatalog != nil }
 
-    /// Whether authority mode answers Browse from the local v2 catalog (PR 4.7).
-    /// Scan keeps the v1 registry until PR 4.8.
+    /// Whether authority mode answers Browse (PR 4.7) and scan (PR 4.8) from
+    /// the local v2 catalog.
     nonisolated var usesLocalAuthority: Bool { rolloutMode == .remoteAuthority && makeLocalCatalog != nil }
 
     /// The local v2 catalog that shadow mode compares with live Scryfall, or
@@ -82,6 +90,26 @@ actor MagicCatalogCoordinator {
         return await local.catalog()
     }
 
+    private func acceptsCollectionRevision(_ catalog: MagicCatalogV2) async -> Bool {
+        guard let collectionAcceptance else { return false }
+        return await collectionAcceptance(catalog)
+    }
+
+    private func startLocalAuthorityListener(stream: AsyncStream<MagicCatalogV2>) {
+        localAuthorityEventTask?.cancel()
+        localAuthorityEventTask = Task { [weak self] in
+            for await catalog in stream {
+                guard !Task.isCancelled else { return }
+                await self?.applyLocalAuthorityCatalog(catalog)
+            }
+        }
+    }
+
+    private func applyLocalAuthorityCatalog(_ catalog: MagicCatalogV2) {
+        guard usesLocalAuthority else { return }
+        _ = publishActivatedRegistry(catalog.registry, revision: catalog.manifest.payload.revision)
+    }
+
     /// Built once, on first use, off this actor: inflating the seed must not
     /// hold up rollout-mode or registry reads from scan and Browse. Concurrent
     /// callers share one build.
@@ -92,7 +120,16 @@ actor MagicCatalogCoordinator {
         // collection (when one is) before anyone can refresh through it.
         let task = Task { () -> MagicCatalogV2Coordinator? in
             let local = await Task.detached(priority: .utility) { makeLocalCatalog() }.value
-            if let local, let acceptance = self.collectionAcceptance { await local.bind(acceptRevision: acceptance) }
+            if let local, self.usesLocalAuthority {
+                let stream = await local.activations()
+                self.startLocalAuthorityListener(stream: stream)
+                if self.collectionAcceptance != nil, !self.didBindLocalCatalog {
+                    self.didBindLocalCatalog = true
+                    await local.bind { [weak self] catalog in
+                        await self?.acceptsCollectionRevision(catalog) ?? false
+                    }
+                }
+            }
             return local
         }
         localCatalogTask = task
@@ -103,14 +140,23 @@ actor MagicCatalogCoordinator {
     /// collection accepts it. A revision never rewrites a collection row (see
     /// the plan's "Removed and merged printings"), and Magic installs no price
     /// authority (D9), so acceptance only needs the bound collection to still be
-    /// the current one. Binding never builds the local catalog: it is handed
-    /// over when the catalog is first built, so launch does not inflate the seed.
-    func bindCollection(isCurrent: @escaping @MainActor @Sendable () -> Bool) {
+    /// the current one. Binding never builds the local catalog when not yet
+    /// constructed, so launch does not inflate the seed.
+    func bindCollection(isCurrent: @escaping @MainActor @Sendable () -> Bool) async {
         guard usesLocalAuthority else { return }
-        let acceptance: @Sendable (MagicCatalogV2) async -> Bool = { _ in await isCurrent() }
-        collectionAcceptance = acceptance
-        guard let localCatalogTask else { return }
-        Task { if let local = await localCatalogTask.value { await local.bind(acceptRevision: acceptance) } }
+        collectionAcceptance = { _ in await isCurrent() }
+        if let localCatalogTask, !didBindLocalCatalog, let local = await localCatalogTask.value {
+            if !didBindLocalCatalog {
+                didBindLocalCatalog = true
+                await local.bind { [weak self] catalog in
+                    await self?.acceptsCollectionRevision(catalog) ?? false
+                }
+            }
+        }
+        if pendingLaunchRefreshAfterBind {
+            pendingLaunchRefreshAfterBind = false
+            Task { await self.refreshAtLaunch() }
+        }
     }
 
     /// The projections shadow mode compares with live answers: the local v2
@@ -124,6 +170,32 @@ actor MagicCatalogCoordinator {
     var revision: Int? { activeRevision }
     var currentRolloutMode: MagicCatalogRolloutMode { rolloutMode }
     var parityLedger: MagicCatalogParityLedger { parity }
+
+    /// Redacted shadow-parity summary for the Settings diagnostics export
+    /// (PR 4.10). Never inflates the local catalog if it has not been built yet.
+    func shadowDiagnostics() async -> MagicCatalogShadowDiagnostics? {
+        guard rolloutMode != .legacyLive || !parity.surfaces.isEmpty else { return nil }
+        var localRevision = activeRevision
+        if localRevision == nil, let localCatalogTask, let local = await localCatalogTask.value {
+            localRevision = await local.catalog().manifest.payload.revision
+        }
+        var surfaces: [String: MagicCatalogShadowDiagnostics.SurfaceCount] = [:]
+        for surface in MagicCatalogParitySurface.allCases {
+            let entry = parity[surface]
+            surfaces[surface.rawValue] = .init(
+                comparisons: entry.comparisons,
+                mismatches: entry.mismatches,
+                recentExamples: entry.recentExamples
+            )
+        }
+        return MagicCatalogShadowDiagnostics(
+            rolloutMode: rolloutMode.rawValue,
+            localShadowConfigured: isLocalShadowConfigured,
+            localCatalogRevision: localRevision,
+            totalMismatches: parity.totalMismatches,
+            surfaces: surfaces
+        )
+    }
 
     func activationEvents() -> AsyncStream<ActivationEvent> {
         let id = UUID()
@@ -154,6 +226,21 @@ actor MagicCatalogCoordinator {
             activeRevision = nil
             return
         }
+        if usesLocalAuthority {
+            if let catalog = await localAuthorityCatalog() {
+                let revision = catalog.manifest.payload.revision
+                if activeRevision.map({ revision > $0 }) ?? true {
+                    activeRegistry = catalog.registry
+                    activeRevision = revision
+                }
+                Self.logger.info("Loaded Magic v2 catalog revision \(revision)")
+            } else {
+                activeRegistry = store.recoverFromBundledSeed()
+                activeRevision = nil
+                Self.logger.info("Using bundled Magic v1 catalog fallback")
+            }
+            return
+        }
         await store.load(keys: keys)
         if let stored = await store.activeRelease {
             guard activeRevision.map({ stored.release.revision > $0 }) ?? true else { return }
@@ -169,6 +256,10 @@ actor MagicCatalogCoordinator {
     }
 
     func refresh() async -> RefreshResult {
+        if usesLocalAuthority && collectionAcceptance == nil {
+            pendingLaunchRefreshAfterBind = true
+            return .notModified
+        }
         await loadPersistedOrBundled()
         guard rolloutMode != .legacyLive else { return .skippedLegacyLive }
         // With Magic v2 on, shadow and authority follow the v2 channel instead
@@ -177,15 +268,7 @@ actor MagicCatalogCoordinator {
         // request. Authority downloads nothing until the collection binds.
         if makeLocalCatalog != nil {
             guard let local = await localCatalogCoordinator() else { return .notModified }
-            switch await local.refresh() {
-            case let .activated(revision, _), let .alreadyCurrent(revision), let .shadowValidated(revision):
-                return .validated(revision: revision)
-            case let .rejected(reason):
-                Self.logger.warning("Magic v2 refresh rejected: \(reason, privacy: .public)")
-                return .rejected(LocalShadowError.rejected(reason))
-            case .disabled, .throttled, .notModified, .pendingActivation:
-                return .notModified
-            }
+            return await mapLocalRefreshResult(await local.refresh(), from: local)
         }
         let fetched: MagicCatalogUpdateClient.FetchResult
         do {
@@ -211,6 +294,62 @@ actor MagicCatalogCoordinator {
                 await client.rememberVerifiedETag(for: envelope, at: store.pointerETagURL)
             }
             return result
+        }
+    }
+
+    func refreshAtLaunch() async {
+        guard makeLocalCatalog != nil else { return }
+        if usesLocalAuthority && collectionAcceptance == nil {
+            pendingLaunchRefreshAfterBind = true
+            return
+        }
+        await loadPersistedOrBundled()
+        guard let local = await localCatalogCoordinator() else { return }
+        _ = await mapLocalRefreshResult(await local.refreshAtLaunch(), from: local)
+    }
+
+    func refreshOnForeground() async {
+        guard makeLocalCatalog != nil else { return }
+        if usesLocalAuthority && collectionAcceptance == nil { return }
+        await loadPersistedOrBundled()
+        guard let local = await localCatalogCoordinator() else { return }
+        _ = await mapLocalRefreshResult(await local.refreshOnForeground(), from: local)
+    }
+
+    @discardableResult
+    func reconcilePendingActivation() async -> RefreshResult {
+        guard makeLocalCatalog != nil else { return .notModified }
+        if usesLocalAuthority && collectionAcceptance == nil { return .notModified }
+        await loadPersistedOrBundled()
+        guard let local = await localCatalogCoordinator() else { return .notModified }
+        return await mapLocalRefreshResult(await local.reconcilePendingActivation(), from: local)
+    }
+
+    private func mapLocalRefreshResult(
+        _ result: CatalogChannelRefreshResult,
+        from local: MagicCatalogV2Coordinator
+    ) async -> RefreshResult {
+        switch result {
+        case let .activated(revision, _):
+            if usesLocalAuthority {
+                let catalog = await local.catalog()
+                let catalogRevision = catalog.manifest.payload.revision
+                if let event = publishActivatedRegistry(catalog.registry, revision: catalogRevision) {
+                    return .activated(event)
+                }
+                if let event = lastActivationEvent, event.revision == revision {
+                    return .activated(event)
+                }
+                return .validated(revision: revision)
+            }
+            return .validated(revision: revision)
+        case let .alreadyCurrent(revision), let .shadowValidated(revision):
+            return .validated(revision: revision)
+        case let .rejected(reason):
+            Self.logger.warning("Magic v2 refresh rejected: \(reason, privacy: .public)")
+            return .rejected(LocalShadowError.rejected(reason))
+        case .disabled, .throttled, .notModified, .pendingActivation:
+            return .notModified
         }
     }
 
@@ -265,7 +404,17 @@ actor MagicCatalogCoordinator {
         }
 
         guard case .activated = activation else { return .notModified }
-        guard activeRevision.map({ verified.revision > $0 }) ?? true else { return .notModified }
+        guard let event = publishActivatedRegistry(nextRegistry, revision: verified.revision) else {
+            return .notModified
+        }
+        return .activated(event)
+    }
+
+    private func publishActivatedRegistry(
+        _ nextRegistry: MagicCatalogRegistry,
+        revision: Int
+    ) -> ActivationEvent? {
+        guard activeRevision.map({ revision > $0 }) ?? true else { return nil }
 
         // Another activation may have completed while the store was awaited.
         // Compare the projections that are actually being replaced now.
@@ -283,17 +432,18 @@ actor MagicCatalogCoordinator {
         let newRouting = routingProjection(nextRegistry)
         let previousRevision = activeRevision
         activeRegistry = nextRegistry
-        activeRevision = verified.revision
+        activeRevision = revision
         let event = ActivationEvent(
-            revision: verified.revision,
+            revision: revision,
             previousRevision: previousRevision,
             registry: nextRegistry,
             scannerProjectionChanged: oldScanner != newScanner,
             browseProjectionChanged: oldBrowse != newBrowse,
             routingProjectionChanged: oldRouting != newRouting
         )
+        lastActivationEvent = event
         for continuation in continuations.values { continuation.yield(event) }
-        return .activated(event)
+        return event
     }
 
     func recordLegacyParity(

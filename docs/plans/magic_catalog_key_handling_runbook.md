@@ -1,13 +1,15 @@
 # Magic catalog signing and publication runbook
 
-Status: current implementation companion — operational check 2026-10-25
+Status: current implementation companion — updated 2026-12-05 (`magic-production-2026-12-05-01` provisioned and pinned; Stage 4 v2 publishes to R2)
 
 Magic and Pokémon use independent Ed25519 signing keys. The Pokémon private
-key must not be provisioned into either Magic publication environment. Magic
-catalog releases are signed authority for MagicCatalogSetDescriptor values;
-card-level Scryfall data remains live and is outside this signed catalog.
+key must not be provisioned into either Magic publication environment. Legacy v1
+Magic releases sign `MagicCatalogSetDescriptor` values; Stage 4 v2 Magic
+releases sign the full sharded English paper catalog published to Cloudflare R2
+(with Scryfall remaining the live price and image source). `FIREBASE_*` secrets
+are not read by either Magic publication environment.
 
-## Publication failure and recovery — 2026-10-25
+## Historical — Publication failure and recovery (2026-10-25)
 
 On `main` at `9c73abe`, [run 40191118826](https://github.com/Razorback2424/CardScanner/actions/runs/40191118826)
 passed core/fixture validation and live candidate preparation. Publication

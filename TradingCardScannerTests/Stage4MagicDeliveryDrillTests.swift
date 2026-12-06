@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import MagicCatalogCore
 import SwiftData
 import XCTest
 @testable import TradingCardScanner
@@ -279,7 +280,8 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
 
         current.mutate { $0 = true }
         let result = await magic.refresh()
-        guard case .validated(revision: 2) = result else { return XCTFail("\(result)") }
+        guard case let .activated(event) = result else { return XCTFail("\(result)") }
+        XCTAssertEqual(event.revision, 2)
         revision = await magic.localAuthorityCatalog()?.manifest.payload.revision
         XCTAssertEqual(revision, 2)
         XCTAssertEqual(builds.value, 1)
@@ -301,6 +303,9 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         }
         let restored = await revision(authority)
         XCTAssertEqual(restored, 1, "Authority starts from the bundled seed, not the shadow acknowledgement")
+        let shadowDir = MagicCatalogV2Coordinator.channelRoot(root.appendingPathComponent("channel"), mode: .localShadow)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: shadowDir.path),
+                       "Authority load removes the superseded local-shadow directory")
 
         server.offline = false
         let result = await authority.refresh(force: true)
@@ -481,7 +486,8 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         server.publish(try MagicDrillFixture.release(revision: 2, parent: bundled, ancestors: ["1": bundled.manifestSHA256],
                                                      replacing: ["supplement:printing-families": families]))
         let refreshed = await magic.refresh()
-        guard case .validated(revision: 2) = refreshed else { return XCTFail("\(refreshed)") }
+        guard case let .activated(event) = refreshed else { return XCTFail("\(refreshed)") }
+        XCTAssertEqual(event.revision, 2)
         let revision = await magic.localAuthorityCatalog()?.manifest.payload.revision
         XCTAssertEqual(revision, 2)
 
@@ -767,6 +773,357 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
             XCTAssertEqual($0 as? MagicCatalogV2Coordinator.TransitionError, .revisionNotNewer)
         }
     }
+
+    @MainActor
+    func testLocalAuthorityInstallsV2RegistryAndPropagatesActivationsToScanner() async throws {
+        let source = try coordinator(.localAuthority)
+        let magic = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        )
+        await magic.bindCollection(isCurrent: { true })
+
+        let model = ScannerViewModel(
+            scanner: CardScanner(),
+            priceQuoteService: PriceQuoteService(catalogRefreshOverride: { _, _, _ in .unavailable(nil) }),
+            catalog: CardCatalog(magicCatalogCoordinator: magic),
+            feedback: ScanFeedback(),
+            magicCatalogCoordinator: magic,
+            unresolvedScanStore: UnresolvedScanStore(fileURL: root.appendingPathComponent("unresolved.json")),
+            sessionMetricsLog: ScanSessionMetricsLog(fileURL: root.appendingPathComponent("metrics.json"))
+        )
+        let expectedInitial = Set(try bundled.catalog().registry.scannerDefinitions.map { $0.code.uppercased() })
+        XCTAssertLessThan(expectedInitial.count, MagicCatalogRegistry.bundledSeed.scannerDefinitions.count)
+        let loadedInitial = await waitUntil {
+            Set(model.magicSetDefinitionsForTesting.map { $0.code.uppercased() }) == expectedInitial
+        }
+        XCTAssertTrue(loadedInitial, "ScannerViewModel must load the v2 seed registry instead of the v1 bundled seed")
+        let initialRevision = await magic.revision
+        XCTAssertEqual(initialRevision, 1)
+
+        // Publish revision 2 adding a new scan-enabled set descriptor to meta.
+        let (_, baseShards) = try MagicDrillFixture.base()
+        var meta = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(baseShards["meta"])) as? [String: Any])
+        var sets = try XCTUnwrap(meta["sets"] as? [[String: Any]])
+        sets.append([
+            "scryfallSetID": "00000000-0000-4000-8000-000000000998",
+            "code": "TST2",
+            "displayName": "Test Set Two",
+            "releaseDate": "2026-12-05",
+            "setType": "expansion",
+            "printedSize": 250,
+            "cardCount": 250,
+            "scanEnabled": true,
+            "browseEnabled": true,
+            "tileArtwork": [],
+        ])
+        meta["sets"] = sets
+        let metaBytes = try JSONSerialization.data(withJSONObject: meta)
+        let rev2 = try MagicDrillFixture.release(
+            revision: 2, parent: bundled, ancestors: ["1": bundled.manifestSHA256],
+            replacing: ["meta": metaBytes]
+        )
+        server.publish(rev2)
+
+        let events = await magic.activationEvents()
+        let eventTask = Task { () -> MagicCatalogCoordinator.ActivationEvent? in
+            for await event in events { return event }
+            return nil
+        }
+
+        let refreshed = await magic.refresh()
+        guard case let .activated(event) = refreshed else { return XCTFail("\(refreshed)") }
+        XCTAssertEqual(event.revision, 2)
+        XCTAssertEqual(event.previousRevision, 1)
+        XCTAssertTrue(event.scannerProjectionChanged)
+        XCTAssertNotNil(event.registry.descriptor(forCode: "TST2"))
+        let delivered = await eventTask.value
+        XCTAssertEqual(delivered?.revision, 2)
+        let activeRevision = await magic.revision
+        XCTAssertEqual(activeRevision, 2)
+
+        let updatedScanner = await waitUntil {
+            model.magicSetDefinitionsForTesting.contains { $0.code.caseInsensitiveCompare("TST2") == .orderedSame }
+        }
+        XCTAssertTrue(updatedScanner, "ScannerViewModel must receive new Magic v2 set definitions on activation")
+    }
+
+    func testBindCollectionHandlesPostBuildAndStorageSwitchOrdering() async throws {
+        let source = try coordinator(.localAuthority)
+        let magic = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        )
+        // Build the local catalog before binding.
+        _ = await magic.localAuthorityCatalog()
+
+        // Bind false, then rapidly switch to true; the latest binding must win.
+        await magic.bindCollection(isCurrent: { false })
+        await magic.bindCollection(isCurrent: { true })
+
+        let rev2 = try hosted(2)
+        server.publish(rev2)
+        guard case let .activated(rev2Event) = await magic.refresh() else {
+            return XCTFail("Latest true binding should authorize activation")
+        }
+        XCTAssertEqual(rev2Event.revision, 2)
+
+        // Simulate a storage switch where the earlier bound session is no longer current.
+        await magic.bindCollection(isCurrent: { false })
+        server.publish(try hosted(3, parent: rev2))
+        guard case .notModified = await magic.refresh() else {
+            return XCTFail("Switching to a non-current binding must block later activations")
+        }
+        let activeRev = await magic.localAuthorityCatalog()?.manifest.payload.revision
+        XCTAssertEqual(activeRev, 2)
+    }
+
+    func testRuntimeLifecycleWiresLaunchForegroundAndDeferredBindRefresh() async throws {
+        let source = try coordinator(.localAuthority)
+        let builds = Locked(0)
+        let magic = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { builds.mutate { $0 += 1 }; return source }
+        )
+        let runtimes = try CardGameRuntimeContainer(runtimes: [MagicGameRuntime(coordinator: magic).runtime])
+
+        let rev2 = try hosted(2)
+        server.publish(rev2)
+        // Refreshing at launch before binding must defer without inflating or fetching.
+        await runtimes.refreshCatalogsAtLaunch()
+        XCTAssertEqual(builds.value, 0)
+        XCTAssertEqual(server.requestCount, 0)
+
+        let current = Locked(true)
+        await magic.bindCollection(isCurrent: { current.value })
+        let activatedRev2 = await waitUntil { await magic.revision == 2 }
+        XCTAssertTrue(activatedRev2, "Binding after an early launch refresh must trigger the deferred refresh")
+
+        // Stage rev 3 while the collection is not current, then come back online-less
+        // on foreground once the collection is current: rev 3 activates from pending slot.
+        current.mutate { $0 = false }
+        server.publish(try hosted(3, parent: rev2))
+        await runtimes.refreshCatalogsOnForeground()
+        let stuckAt2 = await magic.revision
+        XCTAssertEqual(stuckAt2, 2)
+
+        current.mutate { $0 = true }
+        server.offline = true
+        await runtimes.refreshCatalogsOnForeground()
+        let activeRev3 = await magic.revision
+        XCTAssertEqual(activeRev3, 3)
+        let catalogRev3 = await magic.localAuthorityCatalog()?.manifest.payload.revision
+        XCTAssertEqual(catalogRev3, 3)
+    }
+
+    func testLocalAuthorityCoordinatorDeallocatesWithoutRetainCycle() async throws {
+        let source = try coordinator(.localAuthority)
+        var magic: MagicCatalogCoordinator? = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
+            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        )
+        weak let weakMagic = magic
+        await magic?.bindCollection(isCurrent: { true })
+        server.publish(try hosted(2))
+        await magic?.refreshAtLaunch()
+        let activeRev = await magic?.revision
+        XCTAssertEqual(activeRev, 2)
+
+        magic = nil
+        let released = await waitUntil { weakMagic == nil }
+        XCTAssertTrue(released, "MagicCatalogCoordinator listener task must not retain self")
+    }
+
+    func testShadowDiagnosticsExportIncludesRedactedPerSurfaceCounts() async throws {
+        let shadow = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-shadow")),
+            keys: [], rolloutMode: .remoteValidationOnly,
+            localCatalog: { try? self.coordinator(.localShadow) }
+        )
+        await shadow.recordLegacyParity(
+            [.init(surface: .scanResolution, details: "lea #232: live a, local none")],
+            comparing: [.browse, .scanResolution]
+        )
+        let exported = await shadow.shadowDiagnostics()
+        let diagnostics = try XCTUnwrap(exported)
+        XCTAssertEqual(diagnostics.rolloutMode, MagicCatalogRolloutMode.remoteValidationOnly.rawValue)
+        XCTAssertTrue(diagnostics.localShadowConfigured)
+        XCTAssertEqual(diagnostics.totalMismatches, 1)
+        XCTAssertEqual(diagnostics.surfaces["browse"], .init(comparisons: 1, mismatches: 0, recentExamples: []))
+        XCTAssertEqual(diagnostics.surfaces["scan-resolution"], .init(
+            comparisons: 1, mismatches: 1, recentExamples: ["lea #232: live a, local none"]
+        ))
+        XCTAssertEqual(diagnostics.surfaces["search"]?.comparisons, 0)
+
+        let snapshot = CloudSyncDiagnosticsSnapshot(
+            schemaVersion: 1, appVersion: "1.0", buildNumber: "1", osVersion: "27.0", deviceClass: "iPhone",
+            storageModeRaw: "local", cloudAccountStatusRaw: "available", attachmentStateRaw: "local",
+            storeIDSuffix: "test",
+            digest: CollectionStoreDigest(
+                formatVersion: CollectionStoreDigest.currentFormatVersion,
+                storeIDSuffix: "test", collectedCardCount: 0, totalQuantity: 0,
+                priceRecordCount: 0, productIdentityCount: 0,
+                collectionActivityCount: 0, inventoryEventCount: 0, materialSHA256: "abc"
+            ),
+            lastBootstrapErrorCategory: nil, generatedAt: .now, magicShadowParity: diagnostics
+        )
+        let data = try CollectionStoreDigester.redactedJSON(for: snapshot)
+        let decoded = try JSONDecoder.diagnostics.decode(CloudSyncDiagnosticsSnapshot.self, from: data)
+        XCTAssertEqual(decoded.magicShadowParity, diagnostics)
+
+        let legacy = MagicCatalogCoordinator(
+            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-legacy")),
+            keys: [], rolloutMode: .legacyLive
+        )
+        let legacyDiagnostics = await legacy.shadowDiagnostics()
+        XCTAssertNil(legacyDiagnostics, "Legacy live with no comparisons omits shadow diagnostics")
+    }
+
+    /// PR 4.10 automated shadow comparison: exercises the real Swift local
+    /// reader (`MagicCatalogV2`, `MagicLocalBrowse`, `MagicCatalogRegistry`)
+    /// against `legacy-live` Swift rules (`MagicCatalogPolicy`,
+    /// `ScryfallService.validate`, `BrowseCatalog.magicSummary`) across every
+    /// set and every printing in the bundled signed genesis seed.
+    func testAutomatedShadowParityComparesLocalReaderAgainstLegacyLiveRules() async throws {
+        guard Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil else {
+            throw XCTSkip("Requires the bundled signed MagicCatalogV2Seed")
+        }
+        let keys = MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)
+        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: keys))
+        XCTAssertTrue(seed.isSigned)
+
+        let catalog = seed.catalog
+        let localBrowse = MagicLocalBrowse(catalog: catalog)
+        let scryfall = ScryfallService()
+
+        // 1. Set directory parity: Browse, scanner, and routing descriptors.
+        let browseSets = await localBrowse.sets()
+        let browseByCode = Dictionary(uniqueKeysWithValues: browseSets.map { ($0.providerID.lowercased(), $0) })
+        XCTAssertGreaterThan(browseSets.count, 600)
+        var legacyChildrenByParent: [String: [MagicChildSet]] = [:]
+        for descriptor in catalog.registry.descriptors {
+            if let routingKind = descriptor.routingKind, let parent = descriptor.parentSetCode?.uppercased() {
+                let contentKind: MagicContentKind = routingKind == .token ? .token : .artCard
+                legacyChildrenByParent[parent, default: []].append(
+                    MagicChildSet(code: descriptor.code.uppercased(), name: descriptor.displayName,
+                                  parentCode: parent, setType: descriptor.setType, contentKind: contentKind)
+                )
+            }
+        }
+        for descriptor in catalog.registry.descriptors {
+            let providerSet = MagicCatalogProviderSet(
+                id: descriptor.scryfallSetID,
+                code: descriptor.code.lowercased(),
+                name: descriptor.displayName,
+                releasedAt: descriptor.releaseDate,
+                setType: descriptor.setType,
+                cardCount: descriptor.cardCount,
+                printedSize: descriptor.printedSize,
+                iconSVGURL: descriptor.iconSVGURL,
+                parentSetCode: descriptor.parentSetCode?.lowercased(),
+                digital: false
+            )
+            if descriptor.browseEnabled {
+                XCTAssertTrue(
+                    MagicCatalogPolicy.isBrowseEligible(providerSet),
+                    "Browse-enabled set \(descriptor.code) must satisfy legacy-live Browse policy"
+                )
+                XCTAssertNotNil(browseByCode[descriptor.code.lowercased()], descriptor.code)
+            }
+            if descriptor.scanEnabled {
+                XCTAssertTrue(
+                    MagicCatalogPolicy.isScannerEligible(providerSet),
+                    "Scan-enabled set \(descriptor.code) must satisfy legacy-live scanner policy"
+                )
+            }
+            if let routingKind = descriptor.routingKind {
+                let parent = try XCTUnwrap(descriptor.parentSetCode, "Routed child \(descriptor.code) needs parent").lowercased()
+                let contentKind: MagicContentKind = routingKind == .token ? .token : .artCard
+                let localChild = catalog.registry.child(for: contentKind, parentCode: parent)?.code.lowercased()
+                let legacyChild = ScryfallService.childSet(
+                    for: contentKind, parentCode: parent, in: legacyChildrenByParent
+                )?.code.lowercased()
+                XCTAssertEqual(localChild, legacyChild,
+                               "Local routing for \(parent) (\(contentKind)) must match legacy-live childSet")
+            }
+        }
+
+        // 2. Full-catalog printing parity across every set shard.
+        var browseChecked = 0
+        var scanChecked = 0
+        var routedChecked = 0
+        for descriptor in catalog.registry.descriptors {
+            let code = descriptor.code.lowercased()
+            let cards = try await catalog.cards(inSet: code)
+            if cards.isEmpty { continue }
+
+            if descriptor.browseEnabled, let browseSet = browseByCode[code] {
+                for card in cards {
+                    let summary = BrowseCatalog.magicSummary(card, in: browseSet)
+                    XCTAssertEqual(summary.providerID, card.id)
+                    XCTAssertEqual(summary.setID, browseSet.catalogID)
+                    XCTAssertEqual(summary.collectorNumber, card.collectorNumber)
+                    XCTAssertFalse(IdentifiedCard.magic(card).variantEvidence.catalogVariants.isEmpty, card.id)
+                    browseChecked += 1
+                }
+            }
+
+            if descriptor.scanEnabled {
+                for card in cards {
+                    let matches = try await catalog.cards(inSet: code, collectorNumber: card.collectorNumber)
+                    XCTAssertTrue(matches.contains { $0.id == card.id },
+                                  "Local scan lookup missed \(code) #\(card.collectorNumber) (\(card.id))")
+                    let localAccepted = matches.filter {
+                        (try? scryfall.validate($0, setCode: code, collectorNumber: card.collectorNumber,
+                                                language: "en", requiresScannableCard: false)) != nil
+                    }
+                    let legacyAccepted = (try? scryfall.validate(
+                        card, setCode: code, collectorNumber: card.collectorNumber,
+                        language: "en", requiresScannableCard: false
+                    )) != nil
+                    XCTAssertEqual(
+                        localAccepted.contains { $0.id == card.id },
+                        legacyAccepted,
+                        "Local vs legacy-live scan validation disagreed on \(code) #\(card.collectorNumber) (\(card.id))"
+                    )
+                    if legacyAccepted {
+                        scanChecked += 1
+                    }
+                }
+            }
+
+            if descriptor.routingKind != nil {
+                for card in cards {
+                    let matches = try await catalog.cards(inSet: code, collectorNumber: card.collectorNumber)
+                    XCTAssertTrue(matches.contains { $0.id == card.id },
+                                  "Routed child lookup missed \(code) #\(card.collectorNumber) (\(card.id))")
+                    routedChecked += 1
+                }
+            }
+        }
+
+        XCTAssertGreaterThan(browseChecked, 90_000)
+        XCTAssertGreaterThan(scanChecked, 60_000)
+        XCTAssertGreaterThan(routedChecked, 5_000)
+    }
+}
+
+private extension JSONDecoder {
+    static var diagnostics: JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return decoder
+    }
+}
+
+@MainActor
+private func waitUntil(timeout: Duration = .seconds(3), condition: () async -> Bool) async -> Bool {
+    let deadline = ContinuousClock.now + timeout
+    while ContinuousClock.now < deadline {
+        if await condition() { return true }
+        try? await Task.sleep(for: .milliseconds(20))
+    }
+    return await condition()
 }
 
 private final class Locked<Value>: @unchecked Sendable {

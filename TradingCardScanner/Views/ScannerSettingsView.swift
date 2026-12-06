@@ -716,6 +716,7 @@ private struct SettingsContentView: View {
             defer { isPreparingDiagnosticsExport = false }
             do {
                 let digest = try await CollectionStoreDigester.makeIsolated(from: container, storeID: storeID)
+                let magicShadowParity = await runtimes?.magicShadowDiagnostics()
                 guard storageGeneration.isCurrent(token) else { return }
                 let snapshot = CloudSyncDiagnosticsSnapshot(
                     schemaVersion: 1,
@@ -729,7 +730,8 @@ private struct SettingsContentView: View {
                     storeIDSuffix: digest.storeIDSuffix,
                     digest: digest,
                     lastBootstrapErrorCategory: TradingCardScannerApp.lastBootstrapErrorCategory,
-                    generatedAt: .now
+                    generatedAt: .now,
+                    magicShadowParity: magicShadowParity
                 )
                 diagnosticsDocument = JSONExportDocument(
                     data: try CollectionStoreDigester.redactedJSON(for: snapshot)

@@ -514,6 +514,33 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         XCTAssertEqual(requests.value, 0, "Search never asks Scryfall")
     }
 
+    func testMagicLocalAuthoritySearchesCollectorNumbersOffline() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, local, requests, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+        let sets = try await catalog.sets(for: .magic)
+        let alpha = try XCTUnwrap(sets.first { $0.providerID == "lea" })
+
+        // Explicit "<set> <number>", "<set>/<number>", and "<set> #<number>" open only that set shard.
+        for query in ["lea 232", "LEA/232", "lea #232"] {
+            let page = try await catalog.searchCards(named: query, game: .magic, setIDs: [], cursor: nil)
+            XCTAssertTrue(page.items.contains { $0.name == "Black Lotus" && $0.setID == alpha.catalogID }, query)
+        }
+        let decodedAfterSetNumber = await local.decodedSetCount
+        XCTAssertEqual(decodedAfterSetNumber, 1, "Set + collector-number search opens only the matching set shard")
+
+        // Bare collector number works when filtered to a set.
+        let filtered = try await catalog.searchCards(named: "232", game: .magic, setIDs: [alpha.catalogID], cursor: nil)
+        XCTAssertTrue(filtered.items.contains { $0.name == "Black Lotus" && $0.setID == alpha.catalogID })
+
+        // Bare collector number with no set filter never scans all 600+ set shards.
+        _ = try await catalog.searchCards(named: "232", game: .magic, setIDs: [], cursor: nil)
+        let decodedAfterBare = await local.decodedSetCount
+        XCTAssertEqual(decodedAfterBare, 1, "Bare numeric query with no set filter never scans all set shards")
+        XCTAssertEqual(requests.value, 0, "Collector-number search never asks Scryfall")
+    }
+
     func testMagicBrowseCanFindCollectibleEditionBySetAndByName() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1701,7 +1728,8 @@ final class BrowseFeatureTests: XCTestCase {
             let quote = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgplayer,
                 sourceVariantID: "holofoil", sourceUpdatedAt: date.addingTimeInterval(-sourceAge),
                 fetchedAt: date.addingTimeInterval(receiptOffset))
-            await store.store([key: quote], successfulCheckAt: date)
+            QuoteCache(context: ModelContext(container)).store(.price(quote), game: key.game,
+                printingID: key.printingID, variantID: key.variantID, at: date, successfulCheckAt: date)
             await catalog.setQuoteStoreProvider { _ in store }
             await catalog.resetPriceResolution(for: [summary.id])
             var updates: [CatalogPriceUpdate] = []
@@ -1737,9 +1765,11 @@ final class BrowseFeatureTests: XCTestCase {
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true))
             let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
             let key = CatalogQuoteKey.make(for: summary, variant: .holo)
-            await store.store([key: NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
-                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-3600))],
-                successfulCheckAt: date.addingTimeInterval(-3600))
+            let seededQuote = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-3600))
+            QuoteCache(context: ModelContext(container)).store(.price(seededQuote), game: key.game,
+                printingID: key.printingID, variantID: key.variantID, at: seededQuote.fetchedAt,
+                successfulCheckAt: seededQuote.fetchedAt)
             let first = browse()
             await first.setQuoteStoreProvider { _ in store }
             await first.resetPriceResolution(for: [summary.id])
@@ -1761,9 +1791,11 @@ final class BrowseFeatureTests: XCTestCase {
                 XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42, "Last-known evidence remains available")
             }
 
-            await store.store([key: NormalizedPrice(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgCSV,
-                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-60))],
-                successfulCheckAt: date.addingTimeInterval(-60))
+            let newerQuote = NormalizedPrice(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgCSV,
+                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: date.addingTimeInterval(-60))
+            QuoteCache(context: ModelContext(container)).store(.price(newerQuote), game: key.game,
+                printingID: key.printingID, variantID: key.variantID, at: newerQuote.fetchedAt,
+                successfulCheckAt: newerQuote.fetchedAt)
             let restored = browse()
             await restored.setQuoteStoreProvider { _ in store }
             let restoredDetailQuotes = await restored.referenceQuotes(for: summary, variants: [.holo])

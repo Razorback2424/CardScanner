@@ -2,7 +2,7 @@
 
 **Status** · current plan, updated 2026-11-30. Owner decision: the 400 MB peak is now an optimization objective, not an exit gate. The physical-device acceptance protocol below replaces the old numeric memory gate.
 - **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory remains the provisional comparison baseline; the former `< 400 MB` exit gate was retired by the owner on 2026-11-30 in favor of measured device stability. Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
-- **Stage 2:** Cloudflare R2 hosting and caching, enforced live price publication, Firebase rollback readiness, the four-endpoint build matrix, and simulator cross-host parity have recorded evidence. The owner closed the observation window early on 2026-12-03. Physical-device and production cutover acceptance remain open.
+- **Stage 2:** **Live on Cloudflare R2 (2026-12-06).** PR #122 (`081825ee`, merged as `9164c425`) activated production `v2` pricing and is installed on the owner's iPhone; all 8 Cloudflare cache rules are active, `catalog.scan-stash.com` serves from R2 with verified price/catalog/cache parity, and `FIREBASE_QUOTA_MODE=strict` is enabled for the 30-day Firebase rollback window (next phone-to-R2 price refresh will be observed when due). See [`r2-price-v2-client.md`](r2-price-v2-client.md).
 - **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
 
 **Owner decisions recorded here:**
@@ -71,7 +71,7 @@
   | Comparison | State |
   | --- | --- |
   | Pokémon, Lorcana, One Piece (including the owner catalog), Yu-Gi-Oh catalogs (including Stage 3 `v2` sharded Yu-Gi-Oh layout) | Runs automatically on every PR against its base (`catalog-coverage-tests.yml`) |
-  | Magic catalog | Reader exists and is fixture-tested; **required in CI before Magic's Stage 4 migration** |
+  | Magic catalog | Fixture parity runs in `catalog-coverage-tests.yml`; full-capture source and automated shadow parity run in `magic-catalog.yml` |
   | Priced-product coverage from captured price feeds | Comparator active for feed contract verification |
 - **Collection safety, in two layers:**
   - **Implemented:** `CollectionPrintingBaselineTests` pins every printing a collection can hold today (Yu-Gi-Oh 47,917, One Piece 4,153, Lorcana 3,576) and fails if any stops resolving. Pokémon and Magic store provider IDs that resolve live, so this layer doesn't cover them.
@@ -334,7 +334,7 @@ Original H's failed run h-h1 is preserved separately (`profile/h-h1-failed-harne
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
-Draft implementation plan (not approved): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md).
+Approved implementation plan (owner approved D1–D9 on 2026-12-03; PRs 4.0–4.9 and PR 4.10 automated parity/diagnostics implemented locally; R2 genesis publish, device shadow period, and cutover remain owner-controlled): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md).
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.
 - Browse and scan read the local signed catalog. Scryfall stays the **price** provider (and the image source) through the shared price store and freshness model.

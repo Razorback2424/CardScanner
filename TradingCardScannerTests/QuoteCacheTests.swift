@@ -73,6 +73,34 @@ final class QuoteCacheTests: XCTestCase {
         XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42)
     }
 
+    func testConfirmedMissSurvivesLongerSerializerContention() async throws {
+        let context = try makeContext()
+        let container = context.container
+        let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
+        let key = CatalogQuoteKey.make(game: .pokemon, providerID: "fixture-long",
+            printRun: nil, variantID: "holo", treatmentIDs: [])
+        let now = Date.now
+        let original = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(-3600))
+        QuoteCache(context: context).store(.price(original), game: key.game, printingID: key.printingID,
+            variantID: key.variantID, at: original.fetchedAt, successfulCheckAt: original.fetchedAt)
+
+        // Hold the serializer past the old 800ms retry cap (~1.0s) to confirm
+        // that confirmed withdrawals are not silently dropped under load.
+        let token = try CollectionWriteSerializer.beginExclusive(timeout: .mainThread)
+        let pending = Task {
+            await store.recordConfirmedMisses([key: .init(source: .tcgCSV, checkedAt: now)])
+        }
+        try? await Task.sleep(for: .milliseconds(1_000))
+        CollectionWriteSerializer.endExclusive(token)
+        await pending.value
+
+        let current = await store.quotes(forKeys: [key.rawValue], now: now, excludingConfirmedMisses: true)
+        let lastKnown = await store.quotes(forKeys: [key.rawValue], now: now)
+        XCTAssertNil(current[key.rawValue], "Confirmed miss must survive >800ms serializer contention")
+        XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42)
+    }
+
     func testPriceCheckDropsBusyWriteAndNextQuoteCanPersist() async throws {
         let context = try makeContext()
         let container = context.container

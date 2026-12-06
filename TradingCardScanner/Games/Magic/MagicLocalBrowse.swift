@@ -53,18 +53,22 @@ struct MagicLocalBrowse: Sendable {
         return (browseSet, Self.ordered(try await catalog.cards(inSet: browseSet.providerID)))
     }
 
-    /// Card and face names containing the normalized query, by Oracle name,
-    /// then set release date, newest first. A page holds at most `pageSize`
-    /// cards and opens only the sets it shows, so a common word never decodes
-    /// every set at once.
-    func search(normalized query: String, setIDs: Set<CatalogSetID>, cursor: String?) async throws
+    /// Card and face names containing the normalized query, plus fast
+    /// collector-number lookup (`<set> <number>`, `<set>/<number>`, or a bare
+    /// number when set filters are active). Ordered with exact collector-number
+    /// hits first, then Oracle name hits by name and newest set first. A page
+    /// holds at most `pageSize` cards and opens only the sets it shows.
+    func search(normalized query: String, rawQuery: String? = nil, setIDs: Set<CatalogSetID>, cursor: String?) async throws
         -> CatalogPage<CatalogCardSummary> {
         let selected = Set(setIDs.filter { $0.game == .magic }.map { $0.providerID.lowercased() })
         let sets = Dictionary(catalog.registry.browseSets.map { ($0.providerID.lowercased(), $0) },
                               uniquingKeysWith: { first, _ in first })
         guard selected.allSatisfy({ sets[$0] != nil }) else { throw BrowseCatalogError.unknownSet }
-        let scope = "search:" + ([query] + selected.sorted()).map { "\($0.utf8.count):\($0)" }.joined()
+        let raw = (rawQuery ?? query).trimmingCharacters(in: .whitespacesAndNewlines)
+        let scope = "search:" + ([query, raw] + selected.sorted()).map { "\($0.utf8.count):\($0)" }.joined()
         let resumed = try position(from: cursor, scope: scope)
+        let numberMatches = try await collectorNumberMatches(rawQuery: raw, sets: sets, selected: selected)
+        let numberMatchIDs = Set(numberMatches.map(\.id))
         let hits = await catalog.browseSearch(query)
         guard cursor == nil || (resumed.count == 3 && resumed[0] < hits.count) else {
             throw CatalogLookupError.staleCatalog
@@ -72,7 +76,7 @@ struct MagicLocalBrowse: Sendable {
         // The position is an Oracle hit, one of its sets, and a printing there.
         var hit = resumed[0], setOffset = resumed.count == 3 ? resumed[1] : 0
         var printing = resumed.count == 3 ? resumed[2] : 0
-        var items: [CatalogCardSummary] = []
+        var items: [CatalogCardSummary] = cursor == nil ? Array(numberMatches.prefix(Self.pageSize)) : []
         while hit < hits.count {
             let codes = hits[hit].setCodes
                 .compactMap { sets[$0] }
@@ -88,7 +92,10 @@ struct MagicLocalBrowse: Sendable {
                                                                      oracleID: hits[hit].oracleID))
                 guard printing <= printings.count else { throw CatalogLookupError.staleCatalog }
                 let end = min(printings.count, printing + Self.pageSize - items.count)
-                items += printings[printing..<end].map { BrowseCatalog.magicSummary($0, in: set) }
+                for card in printings[printing..<end] {
+                    let summary = BrowseCatalog.magicSummary(card, in: set)
+                    if !numberMatchIDs.contains(summary.id) { items.append(summary) }
+                }
                 if end < printings.count {
                     printing = end
                 } else {
@@ -100,6 +107,46 @@ struct MagicLocalBrowse: Sendable {
             setOffset = 0
         }
         return .init(items: items, nextCursor: nil)
+    }
+
+    /// Fast collector-number lookup without scanning all 600+ set shards:
+    /// - `<setCode> <number>`, `<setCode>/<number>`, or `<setCode> #<number>`
+    ///   opens only that set shard;
+    /// - a bare collector number (with optional leading `#`) opens only the
+    ///   selected set filter shard(s).
+    private func collectorNumberMatches(
+        rawQuery: String,
+        sets: [String: CatalogSet],
+        selected: Set<String>
+    ) async throws -> [CatalogCardSummary] {
+        guard !rawQuery.isEmpty else { return [] }
+        let tokens = rawQuery.split(whereSeparator: { $0.isWhitespace || $0 == "/" }).map(String.init)
+        func cleanedNumber(_ token: String) -> String? {
+            let stripped = token.hasPrefix("#") ? String(token.dropFirst()) : token
+            guard !stripped.isEmpty, stripped.unicodeScalars.contains(where: { CharacterSet.decimalDigits.contains($0) }) else {
+                return nil
+            }
+            return stripped
+        }
+        if tokens.count == 2 {
+            let code = tokens[0].lowercased()
+            if let set = sets[code], selected.isEmpty || selected.contains(code), let number = cleanedNumber(tokens[1]) {
+                try Task.checkCancellation()
+                let cards = Self.ordered(try await catalog.cards(inSet: code, collectorNumber: number))
+                return cards.map { BrowseCatalog.magicSummary($0, in: set) }
+            }
+        }
+        if tokens.count == 1, !selected.isEmpty, let number = cleanedNumber(tokens[0]) {
+            let targetSets = selected.compactMap { sets[$0] }.sorted(by: Self.newestSetFirst)
+            var summaries: [CatalogCardSummary] = []
+            for set in targetSets {
+                try Task.checkCancellation()
+                let cards = Self.ordered(try await catalog.cards(inSet: set.providerID, collectorNumber: number))
+                summaries += cards.map { BrowseCatalog.magicSummary($0, in: set) }
+            }
+            return summaries
+        }
+        return []
     }
 
     /// The local printing behind a summary, for a detail view with no network.

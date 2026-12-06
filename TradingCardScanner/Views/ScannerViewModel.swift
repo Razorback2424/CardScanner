@@ -1773,6 +1773,9 @@ final class ScannerViewModel: ObservableObject {
     /// actual definitions prevents a later view appearance from downgrading the
     /// scanner back to the snapshot.
     private var magicSetDefinitions = MagicSetSnapshot.definitions
+    #if DEBUG
+    var magicSetDefinitionsForTesting: [MagicSetDefinition] { magicSetDefinitions }
+    #endif
     private var hasRefreshedMagicDirectory = false
     private var identificationsInFlight: Set<UUID> = []
     private var slowLookupTask: Task<Void, Never>?

@@ -9,8 +9,8 @@ import OSLog
 /// `remote-validation-only` becomes local shadow: the local catalog follows
 /// hosted revisions and is compared with live Scryfall, which stays
 /// authoritative. `remote-authority` becomes local authority for Browse
-/// (PR 4.7); scan keeps the v1 registry until PR 4.8, and no revision installs
-/// until the collection binds.
+/// (PR 4.7) and scan (PR 4.8), and no revision installs until the collection
+/// binds.
 enum MagicCatalogV2Bootstrap {
     static let enabledKey = "MAGIC_CATALOG_V2_ENABLED"
     /// The signed, approved envelope of a published revision (PR 4.4).

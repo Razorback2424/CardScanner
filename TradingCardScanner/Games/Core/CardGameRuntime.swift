@@ -495,8 +495,12 @@ struct CardGameRuntimeContainer: Sendable {
         await withTaskGroup(of: Void.self) { group in
             for runtime in runtimes.values {
                 if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
-                guard let source = runtime.activationSource else { continue }
-                group.addTask { await source.refreshAtLaunch() }
+                if let source = runtime.activationSource {
+                    group.addTask { await source.refreshAtLaunch() }
+                }
+                if let magic = runtime.legacyCatalogBindings.magic {
+                    group.addTask { await magic.refreshAtLaunch() }
+                }
             }
         }
     }
@@ -505,8 +509,12 @@ struct CardGameRuntimeContainer: Sendable {
         await withTaskGroup(of: Void.self) { group in
             for runtime in runtimes.values {
                 if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
-                guard let source = runtime.activationSource else { continue }
-                group.addTask { await source.refreshOnForeground() }
+                if let source = runtime.activationSource {
+                    group.addTask { await source.refreshOnForeground() }
+                }
+                if let magic = runtime.legacyCatalogBindings.magic {
+                    group.addTask { await magic.refreshOnForeground() }
+                }
             }
         }
     }
@@ -559,5 +567,9 @@ struct CardGameRuntimeContainer: Sendable {
 
     func makeCardCatalog() -> CardCatalog {
         CardCatalog(magicCatalogCoordinator: legacyBindings.magic, gameCatalogAdapters: catalogAdapters)
+    }
+
+    func magicShadowDiagnostics() async -> MagicCatalogShadowDiagnostics? {
+        await legacyBindings.magic?.shadowDiagnostics()
     }
 }

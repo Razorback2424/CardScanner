@@ -35,6 +35,7 @@ actor MagicCatalogV2Coordinator {
 
     nonisolated let mode: Mode
     let channel: CatalogReleaseChannel
+    private let legacyShadowRootURL: URL?
     private let bundled: MagicCatalogV2
     private var active: MagicCatalogV2
     private var initialLoad: Task<Void, Never>?
@@ -56,6 +57,7 @@ actor MagicCatalogV2Coordinator {
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.mode = mode
+        self.legacyShadowRootURL = mode == .localAuthority ? Self.channelRoot(rootURL, mode: .localShadow) : nil
         self.bundled = bundled
         self.active = bundled
         let bridge = ChannelBridge()
@@ -116,19 +118,21 @@ actor MagicCatalogV2Coordinator {
         return stream
     }
 
-    func refreshAtLaunch() async {
+    @discardableResult
+    func refreshAtLaunch() async -> CatalogChannelRefreshResult {
         if needsAcceptance {
             deferredLaunchRefreshUntilBind = true
-            return
+            return .disabled
         }
         await loadInitialActiveReleaseIfNeeded()
-        _ = await channel.refreshAtLaunch()
+        return await channel.refreshAtLaunch()
     }
 
-    func refreshOnForeground() async {
-        guard !needsAcceptance else { return }
+    @discardableResult
+    func refreshOnForeground() async -> CatalogChannelRefreshResult {
+        guard !needsAcceptance else { return .disabled }
         await loadInitialActiveReleaseIfNeeded()
-        _ = await channel.refreshOnForeground()
+        return await channel.refreshOnForeground()
     }
 
     /// Local authority downloads nothing until `bind`, so a revision is never
@@ -170,6 +174,11 @@ actor MagicCatalogV2Coordinator {
     /// Restores the last acknowledged revision, so a relaunch without a
     /// network keeps the catalog the collection already accepted.
     private func loadInitialActiveRelease() async {
+        // At authority cutover, remove any superseded shadow-mode store so it
+        // does not linger against the replaceable-storage budget (PR 4.5).
+        if let legacyShadowRootURL, FileManager.default.fileExists(atPath: legacyShadowRootURL.path) {
+            try? FileManager.default.removeItem(at: legacyShadowRootURL)
+        }
         let baseline = active
         do {
             let restored = try await channel.withLastAcknowledgedRelease { release in
@@ -177,7 +186,12 @@ actor MagicCatalogV2Coordinator {
                 try Self.validateTransition(from: baseline, to: catalog, allowingSameRevision: true)
                 return catalog
             }
-            if let restored { active = restored }
+            if let restored {
+                active = restored
+                if restored.manifest.payload.revision > baseline.manifest.payload.revision {
+                    for continuation in continuations.values { continuation.yield(restored) }
+                }
+            }
         } catch {
             Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
                 .error("Magic v2 acknowledged release failed to load: \(String(describing: error), privacy: .public)")
