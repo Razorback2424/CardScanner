@@ -162,6 +162,9 @@ struct CardGameRuntimeContainer: Sendable {
         var deferred: [GameCatalogPriceAuthority] = []
         let capabilities = previous?.registry.capabilityState ?? GameCatalogCapabilityState()
         for runtime in runtimes.values {
+            // Magic local authority accepts hosted revisions only into the
+            // collection bound here, including after a storage switch.
+            await runtime.legacyCatalogBindings.magic?.bindCollection(isCurrent: isCurrent)
             // Existing consumers retain their authorities on a retry. Only an
             // omitted module needs activation and storage binding again.
             if let existing = previous?.runtime(for: runtime.descriptor.game) {
@@ -482,8 +485,12 @@ struct CardGameRuntimeContainer: Sendable {
         await withTaskGroup(of: Void.self) { group in
             for runtime in runtimes.values {
                 if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
-                guard let source = runtime.activationSource else { continue }
-                group.addTask { await source.refreshAtLaunch() }
+                if let source = runtime.activationSource {
+                    group.addTask { await source.refreshAtLaunch() }
+                }
+                if let magic = runtime.legacyCatalogBindings.magic {
+                    group.addTask { await magic.refreshAtLaunch() }
+                }
             }
         }
     }
@@ -492,8 +499,12 @@ struct CardGameRuntimeContainer: Sendable {
         await withTaskGroup(of: Void.self) { group in
             for runtime in runtimes.values {
                 if let onlyGames, !onlyGames.contains(runtime.descriptor.game) { continue }
-                guard let source = runtime.activationSource else { continue }
-                group.addTask { await source.refreshOnForeground() }
+                if let source = runtime.activationSource {
+                    group.addTask { await source.refreshOnForeground() }
+                }
+                if let magic = runtime.legacyCatalogBindings.magic {
+                    group.addTask { await magic.refreshOnForeground() }
+                }
             }
         }
     }
@@ -546,5 +557,9 @@ struct CardGameRuntimeContainer: Sendable {
 
     func makeCardCatalog() -> CardCatalog {
         CardCatalog(magicCatalogCoordinator: legacyBindings.magic, gameCatalogAdapters: catalogAdapters)
+    }
+
+    func magicShadowDiagnostics() async -> MagicCatalogShadowDiagnostics? {
+        await legacyBindings.magic?.shadowDiagnostics()
     }
 }

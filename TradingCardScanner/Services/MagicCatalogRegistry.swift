@@ -199,14 +199,16 @@ struct MagicPrintingFamily: Decodable, Sendable {
         return artifact
     }()
 
-    static func matching(_ identifier: ScanIdentifier) throws -> Self? {
+    /// `families` is the local catalog's supplement in local authority (PR 4.8);
+    /// otherwise the bundled artifact answers.
+    static func matching(_ identifier: ScanIdentifier, in families: [String: MagicPrintingFamily]? = nil) throws -> Self? {
         guard case let .magic(set, number, language, kind) = identifier.legacyIdentity,
               kind == .regular, language.lowercased() == "en" else { return nil }
         // A damaged resource cannot authorize automatic acquisition as if the
         // identified footer had no competing printing.
-        guard let bundled else { throw CatalogLookupError.catalogIncomplete(nil) }
+        guard let families = families ?? bundled?.families else { throw CatalogLookupError.catalogIncomplete(nil) }
         let key = set.lowercased() + "/" + ScryfallService.canonicalScannedCollectorNumber(number)
-        guard let family = bundled.families[key] else { return nil }
+        guard let family = families[key] else { return nil }
         guard UUID(uuidString: family.oracleID) != nil, (2...75).contains(family.members.count),
               Set(family.members.map(\.id)).count == family.members.count else {
             throw CatalogLookupError.catalogIncomplete(nil)

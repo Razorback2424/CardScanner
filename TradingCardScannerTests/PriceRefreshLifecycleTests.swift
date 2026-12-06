@@ -385,6 +385,118 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         XCTAssertFalse(availability.isUnavailable(.pokemon))
     }
 
+    func testMagicRefreshPricesAMergedPrintingThroughItsNewID() async throws {
+        let old = "00000000-0000-4000-8000-000000000b01"
+        let alsoOld = "00000000-0000-4000-8000-000000000b02"
+        let deleted = "00000000-0000-4000-8000-000000000b03"
+        let kept = "00000000-0000-4000-8000-000000000b04"
+        let target = "00000000-0000-4000-8000-000000000b09"
+        func printing(_ id: String) -> PriceTarget.Printing {
+            .init(game: .magic, printingID: id, setCode: "TST", importedIdentity: nil)
+        }
+        let keptCard = try JSONDecoder().decode(ScryfallCard.self, from: Self.magicCardJSON(id: kept, usd: "1.00"))
+        let outcomes = [
+            PriceFetchOutcome(printing: printing(kept), result: .card(.magic(keptCard))),
+            PriceFetchOutcome(printing: printing(old), result: .failed),
+            PriceFetchOutcome(printing: printing(alsoOld), result: .failed),
+            PriceFetchOutcome(printing: printing(deleted), result: .failed),
+        ]
+        let notFound = [printing(old), printing(alsoOld), printing(deleted)]
+        let merged = [old: target, alsoOld: target.uppercased()]
+        let requests = MergeStubURLProtocol.Requests()
+        let session = MergeStubURLProtocol.session()
+        defer { session.invalidateAndCancel(); MergeStubURLProtocol.setHandler(nil) }
+        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session)
+
+        MergeStubURLProtocol.setHandler { request, body in
+            requests.append(body)
+            return (200, Data(#"{"object":"list","not_found":[],"data":["# .utf8)
+                + Self.magicCardJSON(id: target, usd: "4.50") + Data("]}".utf8))
+        }
+        let followed = await PriceRefreshController.followingMagicMerges(
+            outcomes, notFound: notFound, merged: merged, scryfall: scryfall)
+        XCTAssertEqual(requests.values, [[target]], "Both merged rows share one request for the new printing")
+        XCTAssertEqual(followed.map(\.printing), outcomes.map(\.printing), "Rows keep their stored IDs")
+        for index in [1, 2] {
+            guard case let .card(card) = followed[index].result else { return XCTFail("Merged row not priced") }
+            XCTAssertEqual(card.providerID, target)
+            XCTAssertEqual(CardPricing.price(for: card, variant: .nonfoil, magicTreatments: card.magicTreatments(for: .nonfoil), pokemonPrintRun: nil,
+                                             at: .now).usablePrice?.unitMarketPriceUSD, 4.50)
+        }
+        guard case .card = followed[0].result else { return XCTFail("A found card is unchanged") }
+        guard case .failed = followed[3].result else { return XCTFail("A deletion stays a data miss") }
+
+        // The new printing gone too: a plain miss. A server error: an outage.
+        MergeStubURLProtocol.setHandler { _, _ in
+            (200, Data(#"{"object":"list","not_found":[{"id":"\#(target)"}],"data":[]}"#.utf8))
+        }
+        let missing = await PriceRefreshController.followingMagicMerges(
+            outcomes, notFound: notFound, merged: merged, scryfall: scryfall)
+        guard case .failed = missing[1].result else { return XCTFail("Expected a data miss") }
+        MergeStubURLProtocol.setHandler { _, _ in (500, Data()) }
+        let outage = await PriceRefreshController.followingMagicMerges(
+            outcomes, notFound: notFound, merged: merged, scryfall: scryfall)
+        guard case .unreachable = outage[1].result, case .unreachable = outage[2].result else {
+            return XCTFail("A failed follow-up request is not a miss for these cards")
+        }
+        guard case .failed = outage[3].result else { return XCTFail("Unrelated rows are untouched") }
+    }
+
+    func testMagicRefreshFollowsAMergeForOneCardAndReusesABatchTarget() async throws {
+        let old = "00000000-0000-4000-8000-000000000c01"
+        let target = "00000000-0000-4000-8000-000000000c09"
+        func printing(_ id: String) -> PriceTarget.Printing {
+            .init(game: .magic, printingID: id, setCode: "TST", importedIdentity: nil)
+        }
+        let requests = MergeStubURLProtocol.Requests()
+        let session = MergeStubURLProtocol.session()
+        defer { session.invalidateAndCancel(); MergeStubURLProtocol.setHandler(nil) }
+        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session)
+        let merges: @Sendable ([String]) async -> [String: String] = { ids in
+            ids.contains(old) ? [old: target] : [:]
+        }
+
+        // One stale card takes the single-card path, which follows too.
+        MergeStubURLProtocol.setHandler { request, ids in
+            let path = request.url?.path ?? ""
+            requests.append([path])
+            return path == "/cards/\(target)" ? (200, Self.magicCardJSON(id: target, usd: "4.50")) : (404, Data())
+        }
+        let single = await PriceRefreshController.fetchBatch(
+            [printing(old)], batchID: UUID(), tcgdex: TCGdexService(), scryfall: scryfall,
+            importedResolver: ImportedCardResolver(), mergedPrintingIDs: merges)
+        XCTAssertEqual(requests.values, [["/cards/\(old)"], ["/cards/\(target)"]])
+        XCTAssertEqual(single.map(\.printing), [printing(old)])
+        guard case let .card(card)? = single.first?.result else { return XCTFail("A merged card is priced") }
+        XCTAssertEqual(card.providerID, target)
+
+        // Without the catalog, a missing card stays a plain miss.
+        let unfollowed = await PriceRefreshController.fetchBatch(
+            [printing(old)], batchID: UUID(), tcgdex: TCGdexService(), scryfall: scryfall,
+            importedResolver: ImportedCardResolver())
+        guard case .failed? = unfollowed.first?.result else { return XCTFail("Expected a data miss") }
+
+        // The merged-into card already in the batch is reused: one request.
+        let batchRequests = MergeStubURLProtocol.Requests()
+        MergeStubURLProtocol.setHandler { _, ids in
+            batchRequests.append(ids)
+            return (200, Data(#"{"object":"list","not_found":[{"id":"\#(old)"}],"data":["# .utf8)
+                + Self.magicCardJSON(id: target, usd: "4.50") + Data("]}".utf8))
+        }
+        let batch = await PriceRefreshController.fetchBatch(
+            [printing(old), printing(target)], batchID: UUID(), tcgdex: TCGdexService(), scryfall: scryfall,
+            importedResolver: ImportedCardResolver(), mergedPrintingIDs: merges)
+        XCTAssertEqual(batchRequests.values, [[old, target]])
+        for outcome in batch {
+            guard case let .card(card) = outcome.result else { return XCTFail("\(outcome.printing.printingID) not priced") }
+            XCTAssertEqual(card.providerID, target)
+        }
+    }
+
+    private static func magicCardJSON(id: String, usd: String) -> Data {
+        Data(#"{"id":"\#(id)","name":"Merged","set":"tst","set_name":"Test","collector_number":"1","lang":"en","digital":false,"finishes":["nonfoil"],"prices":{"usd":"\#(usd)"}}"#.utf8)
+    }
+
     func testMixedCollectionKeepsExactMagicIDsInFullBatches() {
         let magic = (0..<151).map {
             PriceTarget.Printing(game: .magic, printingID: "magic-\($0)", setCode: "TST", importedIdentity: nil)
@@ -1337,5 +1449,59 @@ final class PriceRefreshLifecycleTests: XCTestCase {
             pricing: nil,
             variantsDetailed: nil
         )
+    }
+}
+
+
+/// A Scryfall stub that hands each handler the `/cards/collection` IDs.
+private final class MergeStubURLProtocol: URLProtocol, @unchecked Sendable {
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var handler: ((URLRequest, [String]) -> (Int, Data))?
+
+    final class Requests: @unchecked Sendable {
+        private let lock = NSLock()
+        private var items: [[String]] = []
+        func append(_ ids: [String]) { lock.withLock { items.append(ids) } }
+        var values: [[String]] { lock.withLock { items } }
+    }
+
+    static func setHandler(_ value: ((URLRequest, [String]) -> (Int, Data))?) {
+        lock.withLock { handler = value }
+    }
+
+    static func session() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MergeStubURLProtocol.self]
+        return URLSession(configuration: configuration)
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+
+    override func startLoading() {
+        guard let handler = Self.lock.withLock({ Self.handler }), let url = request.url else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
+            return
+        }
+        var body = request.httpBody ?? Data()
+        if body.isEmpty, let stream = request.httpBodyStream {
+            stream.open()
+            var buffer = [UInt8](repeating: 0, count: 4_096)
+            while stream.hasBytesAvailable {
+                let count = stream.read(&buffer, maxLength: buffer.count)
+                guard count > 0 else { break }
+                body.append(buffer, count: count)
+            }
+            stream.close()
+        }
+        let identifiers = ((try? JSONSerialization.jsonObject(with: body)) as? [String: Any])?["identifiers"]
+        let ids = (identifiers as? [[String: Any]] ?? []).compactMap { $0["id"] as? String }
+        let (status, data) = handler(request, ids)
+        let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil,
+                                       headerFields: ["Content-Type": "application/json"])!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
     }
 }
