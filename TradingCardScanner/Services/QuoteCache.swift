@@ -258,10 +258,10 @@ actor ReferenceQuoteStore: BackgroundModelActor {
     /// disprove it; a failed or incomplete check is never passed here.
     func recordConfirmedMisses(_ misses: [CatalogQuoteKey: ConfirmedQuoteMiss]) async {
         guard !misses.isEmpty else { return }
-        // A transient ownership write must not silently discard a confirmed
-        // withdrawal on the first busy-lock result. Use the same bounded,
-        // generation-checked retry policy as other reference price checks.
-        await writePriceCheck { cache in
+        // Retiring a disproved price is an accuracy write: allow a longer
+        // bounded wait (~6s) than best-effort failure timestamps so transient
+        // ownership or refresh contention cannot resurrect a stale price.
+        await writePriceCheck(maximumAttempts: 75) { cache in
             for (key, miss) in misses {
                 cache.recordConfirmedMiss(miss, key: key)
             }
@@ -293,8 +293,7 @@ actor ReferenceQuoteStore: BackgroundModelActor {
         }
     }
 
-    private func writePriceCheck(_ write: (QuoteCache) -> Void) async {
-        let maximumAttempts = 10
+    private func writePriceCheck(maximumAttempts: Int = 10, _ write: (QuoteCache) -> Void) async {
         for attempt in 1...maximumAttempts {
             guard isCurrent(), !Task.isCancelled else { return }
             do {
