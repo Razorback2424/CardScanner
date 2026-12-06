@@ -158,6 +158,9 @@ local test collection does not replace the production app's data. Run this in
 the same Terminal after setting `YGO_WORK`. The provisioning step uses
 your Xcode Apple account.
 
+Build from the Stage 3 integration checkout used for the prepared app.
+That checkout supplies the staging Info.plist settings for this test.
+
 ```bash
 YGO_DEVICE_BUILD="$YGO_WORK/device-build"
 xcodebuild -project TradingCardScanner.xcodeproj -scheme TradingCardScanner-ProfileLocal \
