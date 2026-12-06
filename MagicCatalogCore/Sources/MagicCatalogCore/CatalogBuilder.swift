@@ -6,18 +6,21 @@ public struct MagicCatalogBuildRequest: Sendable {
     public let revision: Int
     public let generatedAt: String
     public let authorizedRemovalCodes: Set<String>
+    public let includeAllPaperSets: Bool
 
     public init(
         fixture: MagicCatalogProviderFixture,
         activeRelease: MagicCatalogRelease? = nil,
         revision: Int,
         generatedAt: String,
-        authorizedRemovalCodes: Set<String> = []
+        authorizedRemovalCodes: Set<String> = [],
+        includeAllPaperSets: Bool = false
     ) {
         self.fixture = fixture
         self.activeRelease = activeRelease
         self.revision = revision
         self.generatedAt = generatedAt
+        self.includeAllPaperSets = includeAllPaperSets
         self.authorizedRemovalCodes = Set(
             authorizedRemovalCodes.map(MagicCatalogPolicy.normalizedCode)
         )
@@ -142,18 +145,20 @@ public struct MagicCatalogBuilder: Sendable {
             }
         )
         let descriptors = request.fixture.sets.compactMap { set -> MagicCatalogSetDescriptor? in
-            if MagicCatalogPolicy.routingKind(for: set) != nil,
-               set.parentSetCode?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false {
+            let unroutableChild = MagicCatalogPolicy.routingKind(for: set) != nil
+                && set.parentSetCode?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false
+            if unroutableChild {
                 providerWarnings.append(
                     "Excluded unroutable provider child \(set.code): missing parent_set_code."
                 )
-                return nil
             }
             return makeDescriptor(
                 set,
                 includeAsRoutingParent: referencedParentCodes.contains(
                     MagicCatalogPolicy.normalizedCode(set.code)
-                )
+                ),
+                retainExcluded: request.includeAllPaperSets && !set.digital,
+                unroutableChild: unroutableChild
             )
         }
             .sorted(by: MagicCatalogPolicy.releaseSort)
@@ -201,12 +206,15 @@ public struct MagicCatalogBuilder: Sendable {
 
     private func makeDescriptor(
         _ set: MagicCatalogProviderSet,
-        includeAsRoutingParent: Bool = false
+        includeAsRoutingParent: Bool,
+        retainExcluded: Bool,
+        unroutableChild: Bool
     ) -> MagicCatalogSetDescriptor? {
         let browseEnabled = MagicCatalogPolicy.isBrowseEligible(set)
         let scanEnabled = MagicCatalogPolicy.isScannerEligible(set)
-        let routingKind = MagicCatalogPolicy.routingKind(for: set)
-        guard browseEnabled || scanEnabled || routingKind != nil || includeAsRoutingParent else {
+        let routingKind = unroutableChild ? nil : MagicCatalogPolicy.routingKind(for: set)
+        guard retainExcluded || (!unroutableChild
+            && (browseEnabled || scanEnabled || routingKind != nil || includeAsRoutingParent)) else {
             return nil
         }
 
@@ -223,8 +231,8 @@ public struct MagicCatalogBuilder: Sendable {
                 ? nil
                 : set.parentSetCode.map(MagicCatalogPolicy.displayCode),
             routingKind: routingKind,
-            scanEnabled: routingKind == nil && scanEnabled,
-            browseEnabled: routingKind == nil && browseEnabled
+            scanEnabled: !unroutableChild && routingKind == nil && scanEnabled,
+            browseEnabled: !unroutableChild && routingKind == nil && browseEnabled
         )
     }
 

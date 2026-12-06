@@ -4,6 +4,36 @@ import XCTest
 @testable import MagicCatalogCore
 
 final class MagicCatalogCoreTests: XCTestCase {
+    func testAllPaperSetsPreservesAdmittedDescriptorsAndDisablesExcludedSets() throws {
+        let original = try fixture()
+        let minigame = MagicCatalogProviderSet(
+            id: "30000000-0000-4000-8000-000000000001", code: "mgm", name: "Minigame", setType: "minigame"
+        )
+        let parentlessToken = MagicCatalogProviderSet(
+            id: "30000000-0000-4000-8000-000000000002", code: "tmgm", name: "Parentless Tokens", setType: "token"
+        )
+        let digital = MagicCatalogProviderSet(
+            id: "30000000-0000-4000-8000-000000000003", code: "dgm", name: "Digital", setType: "expansion", digital: true
+        )
+        let input = MagicCatalogProviderFixture(sets: original.sets + [minigame, parentlessToken, digital])
+        let ordinary = try build(fixture: input).release
+        let all = try MagicCatalogBuilder().build(.init(
+            fixture: input, revision: ordinary.revision, generatedAt: ordinary.generatedAt, includeAllPaperSets: true
+        )).release
+        let ordinaryCodes = Set(ordinary.sets.map(\.code))
+        XCTAssertEqual(try MagicCatalogJSON.encode(all.sets.filter { ordinaryCodes.contains($0.code) }),
+                       try MagicCatalogJSON.encode(ordinary.sets))
+        let added = all.sets.filter { !ordinaryCodes.contains($0.code) }
+        XCTAssertTrue(Set(added.map(\.code)).isSuperset(of: ["MGM", "TMGM"]))
+        XCTAssertFalse(added.contains { $0.code == "DGM" })
+        for set in added {
+            XCTAssertFalse(set.scanEnabled)
+            XCTAssertFalse(set.browseEnabled)
+            XCTAssertNil(set.routingKind)
+            XCTAssertNil(set.parentSetCode)
+        }
+    }
+
     private func fixture() throws -> MagicCatalogProviderFixture {
         let url = Bundle.module.url(
             forResource: "recorded-provider",

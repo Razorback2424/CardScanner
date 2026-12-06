@@ -340,6 +340,16 @@ enum YuGiOhCatalogPublisher {
         nextCatalog: YuGiOhCatalog?
     ) throws {
         guard expectedState == .approved else { return }
+        // Magic's first revision has nothing to chain to: it is the revision
+        // the app bundles, and every later revision must name its envelope.
+        if options["--genesis"] == "true" {
+            let payload = manifest.payload
+            guard game == "magic", payload.revision == 1, payload.parentRevision == nil,
+                  payload.parentManifestSHA256 == nil, payload.ancestors?.isEmpty ?? true,
+                  options["--bundle"] == nil, options["--bundled-anchor"] == nil,
+                  options["--bundled-manifest"] == nil else { throw Failure.parent }
+            return
+        }
 
         var bundledAnchor: String?
         var legacyAnchor: String?

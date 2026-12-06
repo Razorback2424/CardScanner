@@ -7,6 +7,25 @@ key must not be provisioned into either Magic publication environment. Magic
 catalog releases are signed authority for MagicCatalogSetDescriptor values;
 card-level Scryfall data remains live and is outside this signed catalog.
 
+## Magic v2 genesis on R2 — December 6, 2026
+
+The permanent workflow reconstructs the already-signed revision 1 from the
+[packed seed](../../TradingCardScanner/MagicCatalogV2Seed/manifest.json)
+and [signed pointer](../../magic-publisher/v2-genesis-pointer.json).
+The workflow validates the dedicated public pin, signature and exact
+immutable objects before using the existing R2 publication environment.
+The app continues to use `legacy-live` for Magic.
+
+Once this workflow is on `main` and catalog publication is approved, set
+the existing workflow's `MAGIC_V2_PUBLISHING` repository variable to
+`enabled`. Run **Magic catalog** on `main` with
+`publish_v2_genesis=true` and the other publication options off.
+Approve the `magic-catalog-production` job. Verify revision 1 and
+client-visible cache verification in the R2 job summary. Future
+review-class updates use the same workflow's `publish_v2` dispatch.
+
+The October recovery section below records the earlier v1 Firebase setup.
+
 ## Publication failure and recovery — 2026-10-25
 
 On `main` at `9c73abe`, [run 40191118826](https://github.com/Razorback2424/CardScanner/actions/runs/40191118826)

@@ -58,6 +58,8 @@ from market_price_feeds import (
 import market_price_v2 as v2
 from market_price_rollback import VERIFIED
 
+MAGIC_V2_PRODUCTION_ORIGIN = "https://catalog.scan-stash.com"
+
 IMMUTABLE, V2_POINTER, PRICE_DATA, PRICE_INDEX, POINTER, CATALOG_SCOPE, MARKER = range(7)
 TIER_NAMES = (
     "immutable releases and price builds",
@@ -70,7 +72,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-SHARDED_NAMESPACES = frozenset({"yugioh/v2"})
+SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2"})
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
@@ -312,6 +314,54 @@ def read_catalog_envelope(path, limit):
         raw = file.read(limit + 1)
     payload = json.loads(validate_signed_envelope_bytes(raw, max_bytes=limit))
     return raw, payload
+
+
+def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
+    """Trusted fresh-install anchor for the Swift verifier.
+
+    Yu-Gi-Oh! anchors to its bundled v1 seed. Magic has no v1 card catalog: its
+    app bundles the signed manifest of a published revision, so later revisions
+    must name that envelope digest, and only revision 1 may stand alone.
+    """
+    if game == "yugioh":
+        if bundle is None or bundled_anchor or genesis:
+            raise PublishError("Yu-Gi-Oh! sharded publication anchors only to --sharded-bundle")
+        return ["--bundle", str(bundle)]
+    if game != "magic" or bundle is not None or bool(bundled_anchor) == genesis:
+        raise PublishError("Magic sharded publication needs exactly one of --sharded-bundled-anchor "
+                           "or --sharded-genesis")
+    if genesis:
+        if revision != 1:
+            raise PublishError("Only Magic revision 1 can be published without a bundled anchor")
+        return ["--genesis", "true"]
+    if not SHA256_RE.fullmatch(bundled_anchor):
+        raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
+    return ["--bundled-anchor", bundled_anchor]
+
+
+def validate_sharded_catalog_content(site, namespace):
+    """Check what the Swift verifier leaves to the game: Magic shard contents.
+
+    The verifier checks signatures, ancestry and digests for every sharded
+    game but parses only Yu-Gi-Oh! shards, so a signed Magic tree with
+    inconsistent rows would otherwise reach R2.
+    """
+    if namespace != "magic/v2":
+        return
+    from build_magic_catalog import validate_magic_v2_assembled
+    from catalog_sharding import verify_sharded_tree
+
+    limits = limits_for_game("magic")
+    _, pointer = read_catalog_envelope(site / namespace / "current.json", limits.maximum_pointer_bytes)
+    try:
+        # Signatures were already checked by the Swift verifier.
+        manifest, shards = verify_sharded_tree(
+            site, manifest_path=site / pointer["manifestPath"], limits=limits,
+            allow_unverified_envelope_structure=True,
+        )
+        validate_magic_v2_assembled(manifest, shards)
+    except (ValueError, KeyError, TypeError) as error:
+        raise PublishError(f"Magic v2 catalog content is invalid: {error}") from error
 
 
 def sharded_catalog_layout(site, namespace, revision):
@@ -725,6 +775,10 @@ def main(argv=None):
     parser.add_argument("--sharded-verifier", type=Path, help="Swift catalog publisher used to verify a v2 release")
     parser.add_argument("--sharded-keys", type=Path, help="Pinned production public keys for sharded catalog verification")
     parser.add_argument("--sharded-bundle", type=Path, help="Trusted v1 seed for the Yu-Gi-Oh! upgrade anchor")
+    parser.add_argument("--sharded-bundled-anchor",
+                        help="Magic: SHA-256 of the signed manifest envelope the app bundles")
+    parser.add_argument("--sharded-genesis", action="store_true",
+                        help="Magic: first revision, which has no parent and becomes the bundled anchor")
     parser.add_argument("--namespace", choices=PRIMARY_CATALOG_NAMESPACES, help="Namespace for --write-catalog-metadata")
     parser.add_argument("--revision", type=int, help="Revision for --write-catalog-metadata")
     parser.add_argument("--previous-revision", type=int, help="Predecessor revision for --write-catalog-metadata")
@@ -769,7 +823,10 @@ def main(argv=None):
             if not (args.recover_cache_only and (site / v2.LATEST).is_file()):
                 v2.stage(site)
         elif args.primary_catalog is not None:
-            if args.public_base.rstrip("/") != R2_ORIGIN:
+            allowed_origins = {R2_ORIGIN}
+            if args.primary_catalog == "magic/v2":
+                allowed_origins.add(MAGIC_V2_PRODUCTION_ORIGIN)
+            if args.public_base.rstrip("/") not in allowed_origins:
                 raise PublishError("Primary catalogs must use the approved R2 origin")
             if args.catalog_metadata is None:
                 raise PublishError("--primary-catalog requires --catalog-metadata")
@@ -778,21 +835,25 @@ def main(argv=None):
             catalog_metadata = validate_catalog_metadata(
                 args.catalog_metadata.read_bytes(), expected_namespace=args.primary_catalog)
             if args.primary_catalog in SHARDED_NAMESPACES:
-                if not (args.sharded_verifier and args.sharded_keys and args.sharded_bundle):
+                game = args.primary_catalog.split("/")[0]
+                anchor = sharded_anchor_arguments(game, args.sharded_bundle, args.sharded_bundled_anchor,
+                                                  args.sharded_genesis, catalog_metadata["revision"])
+                if not (args.sharded_verifier and args.sharded_keys):
                     raise PublishError("Sharded publication requires the Swift verifier, public keys and bundled anchor")
                 verified = subprocess.run([
-                    str(args.sharded_verifier), "verify-v2", "--expected-game", "yugioh", "--require-production-key",
-                    "true", "--keys", str(args.sharded_keys), "--site-root", str(site),
-                    "--bundle", str(args.sharded_bundle),
+                    str(args.sharded_verifier), "verify-v2", "--expected-game", game, "--require-production-key",
+                    "true", "--keys", str(args.sharded_keys), "--site-root", str(site), *anchor,
                     "--expected-revision", str(catalog_metadata["revision"]),
                 ], check=False, capture_output=True, text=True)
                 if verified.returncode != 0:
                     raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
+                validate_sharded_catalog_content(site, args.primary_catalog)
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
         objects = plan(site, HostingRules.load(args.firebase_config))
-        if (any(item["key"].startswith("yugioh/v2/") for item in objects)
-                and args.primary_catalog != "yugioh/v2"):
+        sharded_prefixes = tuple(namespace + "/" for namespace in SHARDED_NAMESPACES)
+        if (any(item["key"].startswith(sharded_prefixes) for item in objects)
+                and args.primary_catalog not in SHARDED_NAMESPACES):
             raise PublishError("Use --primary-catalog to publish a verified sharded namespace")
         if args.primary_prices:
             # Scope files are authoritative catalog inputs on R2. This job only reads them.

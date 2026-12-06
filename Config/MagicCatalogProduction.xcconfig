@@ -1,9 +1,9 @@
 // Public Magic catalog settings used by release tooling and production builds.
-// The hosted Magic pointer was verified absent on 2026-09-20. This temporary
-// legacy pin must be replaced with the owner-supplied Magic-specific public
-// key before the first Magic publication; do not treat it as permanent.
+// The pin is the dedicated Magic key the owner provisioned on 2026-12-05
+// (private half only in the two Magic GitHub publication environments).
+// No Magic release was ever signed with the earlier temporary Pokémon pin.
 // `/$()/` keeps the xcconfig parser from treating the URL's `//` as a
 // comment; Xcode expands the empty variable reference back to `https://`.
 MAGIC_CATALOG_BASE_URL = https:/$()/catalog.scan-stash.com
 MAGIC_CATALOG_ROLLOUT_MODE = legacy-live
-MAGIC_CATALOG_PINNED_KEYS = pokemon-catalog-production-2026-09-18-01:CEQfURmtxBTE170BLAk1hVcKgBmGAgVlR7hhSgO6CLI
+MAGIC_CATALOG_PINNED_KEYS = magic-production-2026-12-05-01:XP6au-ohdrY2XQer3kSBChb92yul905MTUhBl9SEJu8

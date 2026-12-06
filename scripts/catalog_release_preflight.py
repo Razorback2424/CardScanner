@@ -49,6 +49,13 @@ BUDGET_SOURCES = {
 
 _FACTOR = r"\d+(?:_\d{3})*"
 
+# Magic's v2 limits live in a `switch` inside `CatalogV2Limits.forGame`, not in
+# named constants, so they come from the Python mirror. A test pins the mirror
+# to the Swift switch.
+SHARDED_LIMIT_GAMES = {"magic-v2": "magic"}
+SHARDED_KINDS = {"pointer": "maximum_pointer_bytes", "manifest": "maximum_manifest_bytes",
+                 "shard": "maximum_shard_bytes", "total": "maximum_total_catalog_bytes"}
+
 
 class PreflightError(ValueError):
     pass
@@ -56,6 +63,11 @@ class PreflightError(ValueError):
 
 def budget(game: str, kind: str, root: Path = ROOT) -> int:
     """Bytes allowed for `kind` in `game`, parsed from its Swift constant."""
+    if game in SHARDED_LIMIT_GAMES:
+        from catalog_sharding import limits_for_game
+        if kind not in SHARDED_KINDS:
+            raise PreflightError(f"no {kind} budget is defined for {game}")
+        return getattr(limits_for_game(SHARDED_LIMIT_GAMES[game]), SHARDED_KINDS[kind])
     try:
         relative, name = BUDGET_SOURCES[game][kind]
     except KeyError:
@@ -92,6 +104,16 @@ def check(game: str, kind: str, size: int, margin: float, root: Path = ROOT) -> 
             "used": round(used, 4), "status": status}
 
 
+def tree_sizes(tree: Path) -> dict:
+    """Manifest bytes, largest shard and decoded total of an unsigned v2 tree."""
+    raw = (tree / "manifest.json").read_bytes()
+    shards = json.loads(raw)["shards"]
+    if not shards or not all(isinstance(entry.get("bytes"), int) for entry in shards):
+        raise PreflightError(f"{tree}: manifest lists no sized shards")
+    sizes = [entry["bytes"] for entry in shards]
+    return {"manifest": len(raw), "shard": max(sizes), "total": sum(sizes)}
+
+
 def describe(result: dict) -> str:
     return (f"{result['game']} {result['kind']}: {result['bytes'] / MIB:.2f} MiB of "
             f"{result['limit'] / MIB:.0f} MiB ({result['used']:.1%}), "
@@ -100,15 +122,17 @@ def describe(result: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--game", required=True, choices=sorted(BUDGET_SOURCES))
+    parser.add_argument("--game", required=True, choices=sorted({*BUDGET_SOURCES, *SHARDED_LIMIT_GAMES}))
     parser.add_argument("--payload", type=Path, help="Unsigned canonical payload or published snapshot")
     parser.add_argument("--envelope", type=Path, help="Signed envelope; checks its size and decoded payload")
     parser.add_argument("--manifest", type=Path, help="Physical manifest (Lorcana)")
+    parser.add_argument("--tree", type=Path, help="Unsigned v2 tree (manifest.json and shards): "
+                        "checks the manifest, the largest shard and the decoded total")
     parser.add_argument("--margin", type=float, default=0.05, help="Fail when less than this share is left")
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    if not (args.payload or args.envelope or args.manifest):
-        parser.error("pass --payload, --envelope or --manifest")
+    if not (args.payload or args.envelope or args.manifest or args.tree):
+        parser.error("pass --payload, --envelope, --manifest or --tree")
     if not 0 <= args.margin < 1:
         parser.error("--margin must be in [0, 1)")
     results = []
@@ -121,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
                 results.append(check(args.game, "payload", envelope_payload_bytes(args.envelope), args.margin, args.root))
         if args.manifest:
             results.append(check(args.game, "manifest", args.manifest.stat().st_size, args.margin, args.root))
+        if args.tree:
+            results.extend(check(args.game, kind, size, args.margin, args.root)
+                           for kind, size in tree_sizes(args.tree).items())
     except (PreflightError, OSError, ValueError) as error:
         print(f"catalog preflight: {error}", file=sys.stderr)
         return 2

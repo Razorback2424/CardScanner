@@ -5,6 +5,7 @@ on:
     paths:
       - "MagicCatalogCore/**"
       - "TradingCardScanner/MagicCatalogSeed/**"
+      - "TradingCardScanner/MagicCatalogV2Seed/**"
       - "TradingCardScanner/Services/MagicCatalog*.swift"
       - "TradingCardScanner/Services/BrowseCatalog.swift"
       - "TradingCardScanner/Services/CardCatalog.swift"
@@ -22,6 +23,24 @@ on:
       - "scripts/market_price_feeds.py"
       - "scripts/market_price_rollback.py"
       - "scripts/verify_magic_publication_environment.sh"
+      - "scripts/sign_magic_v2_genesis.sh"
+      - "scripts/magic_v2_release.py"
+      - "scripts/build_magic_catalog.py"
+      - "scripts/classify_magic_catalog_change.py"
+      - "scripts/verify_magic_shadow_parity.py"
+      - "scripts/catalog_parity.py"
+      - "scripts/catalog_sharding.py"
+      - "scripts/catalog_release_preflight.py"
+      - "scripts/magic_catalog_seed.py"
+      - "scripts/capture_magic_source.py"
+      - "scripts/yugioh_catalog_publisher.swift"
+      - "scripts/build_yugioh_publisher.sh"
+      - "scripts/tests/test_magic_v2_release.py"
+      - "scripts/tests/test_build_magic_catalog.py"
+      - "scripts/tests/test_classify_magic_catalog_change.py"
+      - "scripts/tests/test_verify_magic_shadow_parity.py"
+      - "scripts/tests/test_r2_catalog_publish.py"
+      - "scripts/tests/test_catalog_release_preflight.py"
       - "scripts/tests/test_magic_publication_environment.py"
       - "scripts/tests/test_magic_catalog_workflow.py"
       - "scripts/build_magic_printing_families.py"
@@ -43,12 +62,33 @@ on:
         required: false
         default: ""
         type: string
+      check_signing:
+        description: "Only check that the production signing key matches the app's Magic pin; uploads nothing"
+        required: false
+        default: false
+        type: boolean
+      sign_v2_genesis:
+        description: "Build and sign Magic v2 revision 1 for the app's bundled catalog; uploads nothing to hosting"
+        required: false
+        default: false
+        type: boolean
+      publish_v2:
+        description: "Build, classify and publish Magic v2 to R2 if changed. Review-class changes require approval."
+        required: false
+        default: false
+        type: boolean
+      publish_v2_genesis:
+        description: "Publish the exact bundled Magic v2 revision 1 to R2. Requires cutover approval."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 env:
   MAGIC_CATALOG_PRODUCTION_READ_ORIGIN: https://catalog-staging.scan-stash.com
+  MAGIC_V2_PRODUCTION_ORIGIN: https://catalog.scan-stash.com
   FIREBASE_CATALOG_BACKUP_ORIGIN: https://scanstash-catalog-prod.web.app
 
 jobs:
@@ -56,7 +96,19 @@ jobs:
     name: Validate Magic core and recorded fixture
     runs-on: macos-15
     steps:
+      - name: Reject conflicting Magic v2 dispatch inputs
+        if: github.event_name == 'workflow_dispatch' && (inputs.publish_v2 == true || inputs.publish_v2_genesis == true)
+        env:
+          CONFLICT: ${{ (inputs.publish_v2 && inputs.publish_v2_genesis) || inputs.publish || inputs.check_signing || inputs.sign_v2_genesis }}
+        run: |
+          if [[ "$CONFLICT" == "true" ]]; then
+            echo "::error::Choose one Magic catalog operation per dispatch."
+            exit 1
+          fi
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: Validate Firebase Hosting production configuration
         run: bash scripts/verify_pokemon_catalog_hosting_config.sh
       - name: Test publication environment preflight
@@ -69,6 +121,20 @@ jobs:
         run: swift test --package-path MagicCatalogCore
       - name: Build the publisher in release mode
         run: swift build -c release --package-path MagicCatalogCore
+      - name: Test Magic v2 release preparation and publication tools
+        run: |
+          export MAGIC_CATALOG_PUBLISHER="$(swift build -c release --package-path MagicCatalogCore --show-bin-path)/magic-catalog-publisher"
+          for suite in test_magic_v2_release test_build_magic_catalog test_classify_magic_catalog_change test_verify_magic_shadow_parity test_r2_catalog_publish test_catalog_release_preflight; do
+            python3 -m unittest discover -s scripts/tests -p "$suite.py" -v
+          done
+      - name: Verify the committed genesis pointer and seed
+        run: |
+          bash scripts/build_yugioh_publisher.sh "$RUNNER_TEMP/catalog-publisher"
+          python3 scripts/magic_v2_release.py keys --pin-file Config/MagicCatalogProduction.xcconfig --output "$RUNNER_TEMP/keys.json"
+          python3 scripts/magic_v2_release.py site-from-seed TradingCardScanner/MagicCatalogV2Seed \
+            magic-publisher/v2-genesis-pointer.json "$RUNNER_TEMP/genesis-site"
+          "$RUNNER_TEMP/catalog-publisher" verify-v2 --keys "$RUNNER_TEMP/keys.json" --expected-game magic \
+            --require-production-key true --genesis true --site-root "$RUNNER_TEMP/genesis-site" --expected-revision 1
       - name: Validate the recorded provider directory
         run: >-
           swift run --package-path MagicCatalogCore magic-catalog-publisher validate
@@ -77,6 +143,84 @@ jobs:
           --generated-at 2026-01-01T00:00:00Z
           --candidate-root magic-publisher/ci-candidate
           --report magic-publisher/reports/pull-request.json
+
+  check-signing:
+    # Owner-requested key check. It signs the recorded fixture into a scratch
+    # directory with the protected environment's key and verifies it against
+    # the pinned public key. It never reads the live pointer and never uploads.
+    name: Check Magic production signing key against the pin
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.check_signing == true &&
+      inputs.publish != true
+    runs-on: macos-15
+    environment:
+      name: magic-catalog-production
+    env:
+      GITHUB_ENVIRONMENT: magic-catalog-production
+      # The signing loader refuses to run without this guard; nothing here publishes.
+      MAGIC_CATALOG_PUBLISH: "true"
+      MAGIC_CATALOG_SIGNING_KEY: ${{ secrets.MAGIC_CATALOG_SIGNING_KEY }}
+      MAGIC_CATALOG_KEY_ID: ${{ secrets.MAGIC_CATALOG_KEY_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required Magic signing configuration
+        run: bash scripts/verify_magic_publication_environment.sh --signing-only
+      - name: Sign the recorded fixture and verify it against the pin
+        run: |
+          scratch="${RUNNER_TEMP}/magic-signing-check"
+          rm -rf "$scratch"
+          swift run --package-path MagicCatalogCore magic-catalog-publisher validate \
+            --input magic-publisher/fixtures/recorded-provider.json \
+            --revision 1 --generated-at 2026-01-01T00:00:00Z \
+            --candidate-root "$scratch/candidate" --report "$scratch/report.json" >/dev/null
+          swift run --package-path MagicCatalogCore magic-catalog-publisher publish \
+            --candidate-root "$scratch/candidate" --site-root "$scratch/site" \
+            --environment production --change-class "$(jq -er .changeClass "$scratch/report.json")" \
+            --trusted-keys-file Config/MagicCatalogProduction.xcconfig >/dev/null
+          swift run --skip-build --package-path MagicCatalogCore magic-catalog-publisher verify-release \
+            --path "$scratch/site/magic/v1/current.json" --environment production \
+            --trusted-keys-file Config/MagicCatalogProduction.xcconfig >/dev/null
+          rm -rf "$scratch"
+          echo "Magic signing key ${MAGIC_CATALOG_KEY_ID} matches the pinned public key. Nothing was uploaded." >> "$GITHUB_STEP_SUMMARY"
+
+  sign-v2-genesis:
+    # Owner-requested. Captures Scryfall, builds Magic v2 revision 1, signs it
+    # with the protected key and keeps it as a workflow artifact: the packed
+    # seed is committed to the app, and the signed site is published to R2
+    # unchanged at cutover. Nothing here writes to R2 or Firebase.
+    name: Build and sign the Magic v2 genesis revision
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.sign_v2_genesis == true &&
+      inputs.publish != true
+    runs-on: macos-15
+    environment:
+      name: magic-catalog-production
+    env:
+      MAGIC_CATALOG_SIGNING_KEY: ${{ secrets.MAGIC_CATALOG_SIGNING_KEY }}
+      MAGIC_CATALOG_KEY_ID: ${{ secrets.MAGIC_CATALOG_KEY_ID }}
+      MAGIC_CATALOG_REVIEW_ID: magic-genesis-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check required Magic signing configuration
+        run: bash scripts/verify_magic_publication_environment.sh --signing-only
+      - name: Capture the Scryfall source
+        run: python3 scripts/capture_magic_source.py --output "${RUNNER_TEMP}/magic-genesis/source"
+      - name: Build, sign and pack revision 1
+        run: bash scripts/sign_magic_v2_genesis.sh "${RUNNER_TEMP}/magic-genesis/source" "${RUNNER_TEMP}/magic-genesis/out"
+      - name: Keep the signed revision and its source capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-genesis-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/magic-genesis/out
+            ${{ runner.temp }}/magic-genesis/source
+          if-no-files-found: error
+          retention-days: 90
 
   prepare-production:
     name: Prepare and validate Magic production candidate
@@ -595,3 +739,361 @@ jobs:
         run: |
           echo '::warning title=Firebase Magic catalog backup failed::Rollback target marked NOT READY. The verified R2 catalog publication remains active.'
           echo '**Rollback readiness: NOT READY** — Firebase backup failed. The verified R2 Magic catalog publication remains active.' >> "$GITHUB_STEP_SUMMARY"
+
+  prepare-v2:
+    name: Build and classify Magic v2
+    needs: validate
+    if: >-
+      vars.MAGIC_V2_PUBLISHING == 'enabled' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish_v2 == true && inputs.publish_v2_genesis != true &&
+        inputs.publish != true && inputs.check_signing != true && inputs.sign_v2_genesis != true))
+    runs-on: macos-15
+    timeout-minutes: 30
+    outputs:
+      live: ${{ steps.live.outputs.live }}
+      previous_revision: ${{ steps.live.outputs.revision }}
+      revision: ${{ steps.classify.outputs.revision }}
+      change_class: ${{ steps.classify.outputs.change_class }}
+      publish_environment: ${{ steps.classify.outputs.publish_environment }}
+      candidate_sha256: ${{ steps.classify.outputs.candidate_sha256 }}
+      candidate_artifact: ${{ steps.share.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch and authenticate the live Magic v2 revision
+        id: live
+        run: |
+          work="$RUNNER_TEMP/magic-v2"
+          mkdir -p "$work"
+          bash scripts/build_yugioh_publisher.sh "$work/catalog-publisher"
+          python3 scripts/magic_v2_release.py keys --pin-file Config/MagicCatalogProduction.xcconfig --output "$work/keys.json"
+          rc=0
+          revision="$(python3 scripts/magic_v2_release.py fetch --origin "$MAGIC_V2_PRODUCTION_ORIGIN" --output "$work/previous")" || rc=$?
+          if [[ "$rc" == 3 ]]; then
+            echo 'live=absent' >> "$GITHUB_OUTPUT"
+            echo '::warning::No live Magic v2 revision; run publish_v2_genesis first.'
+            echo 'No live Magic v2 revision. Dispatch with `publish_v2_genesis` after cutover approval.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$rc" != 0 ]]; then exit "$rc"; fi
+          anchor="$(shasum -a 256 TradingCardScanner/MagicCatalogV2Seed/manifest.json | awk '{print $1}')"
+          "$work/catalog-publisher" verify-v2 --keys "$work/keys.json" --expected-game magic \
+            --require-production-key true --site-root "$work/previous" --bundled-anchor "$anchor" --expected-revision "$revision"
+          echo 'live=present' >> "$GITHUB_OUTPUT"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Capture, build, preflight and classify
+        id: classify
+        if: steps.live.outputs.live == 'present'
+        shell: bash
+        env:
+          PREVIOUS_REVISION: ${{ steps.live.outputs.revision }}
+        run: |
+          work="$RUNNER_TEMP/magic-v2"
+          revision=$((PREVIOUS_REVISION + 1))
+          mkdir "$work/reports"
+          report="$work/reports"
+          python3 scripts/capture_magic_source.py --output "$work/source"
+          cp "$work/source/receipt.json" "$report/receipt.json"
+          swift build -c release --package-path MagicCatalogCore
+          publisher="$(swift build -c release --package-path MagicCatalogCore --show-bin-path)/magic-catalog-publisher"
+          "$publisher" describe-paper-sets --input "$work/source/sets.json" \
+            --generated-at "$(jq -er .updated_at "$report/receipt.json")" > "$report/descriptors.json"
+          parent="$(PYTHONPATH=scripts python3 -c 'from pathlib import Path; import sys; from magic_v2_release import approved_pointer; print(approved_pointer(Path(sys.argv[1]).read_bytes())["manifestPath"])' "$work/previous/magic/v2/current.json")"
+          python3 scripts/build_magic_catalog.py --source "$work/source" --descriptors "$report/descriptors.json" \
+            --revision "$revision" --previous "$work/previous" --parent-manifest "$work/previous/$parent" \
+            --approved-removals magic-publisher/v2-approved-removals.json --output "$work/candidate" --report "$report/build-report.json"
+          python3 scripts/catalog_release_preflight.py --game magic-v2 --tree "$work/candidate" | tee "$report/preflight.txt"
+          python3 scripts/catalog_parity.py magic --before "$work/source" --after "$work/candidate" \
+            --magic-descriptors "$report/descriptors.json" | tee "$report/source-parity.txt"
+          python3 scripts/verify_magic_shadow_parity.py --tree "$work/candidate" --source "$work/source" \
+            --descriptors "$report/descriptors.json" --output "$report/shadow-parity.json" | tee -a "$report/source-parity.txt"
+          change_class="$(python3 scripts/classify_magic_catalog_change.py --previous "$work/previous" \
+            --candidate "$work/candidate" --output "$report/classification.json")"
+          case "$change_class" in
+            auto) publish_environment=magic-catalog-production-auto ;;
+            review) publish_environment=magic-catalog-production ;;
+            none) publish_environment='' ;;
+            *) echo 'Unexpected Magic v2 change class' >&2; exit 1 ;;
+          esac
+          {
+            echo "### Magic v2 revision $revision (previous $PREVIOUS_REVISION)"
+            echo "Change class: $change_class"
+            echo
+            jq -r '.changes | to_entries[] | "- \(.key): \(.value.count) (\(.value.examples[:5] | tojson))"' "$report/classification.json"
+            echo
+            echo '~~~'
+            jq -c '.summary' "$work/candidate/manifest.json"
+            jq -c '{removedWithoutMigration, approvedRemovals}' "$report/build-report.json"
+            cat "$report/preflight.txt" "$report/source-parity.txt"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$change_class" == review ]]; then
+            echo '::warning title=Magic v2 needs review::Dispatch with publish_v2 to build and review a publication candidate.'
+            echo 'Dispatch with `publish_v2` to build and review a publication candidate.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo "revision=$revision"
+            echo "change_class=$change_class"
+            echo "publish_environment=$publish_environment"
+          } >> "$GITHUB_OUTPUT"
+          if [[ "$change_class" != none ]]; then
+            cp "$work/previous/magic/v2/current.json" "$work/previous-current.json"
+            (cd "$work" && find candidate previous-current.json -type f | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS)
+            echo "candidate_sha256=$(shasum -a 256 "$work/SHA256SUMS" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retain the candidate and exact predecessor pointer
+        id: share
+        if: steps.classify.outputs.change_class == 'auto' || steps.classify.outputs.change_class == 'review'
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/magic-v2/candidate
+            ${{ runner.temp }}/magic-v2/previous-current.json
+            ${{ runner.temp }}/magic-v2/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain the source capture
+        if: steps.classify.outputs.change_class == 'auto' || steps.classify.outputs.change_class == 'review'
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/magic-v2/source
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain the Magic v2 reports
+        if: always() && steps.live.outputs.live == 'present'
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/magic-v2/reports
+          if-no-files-found: ignore
+          retention-days: 90
+
+  sign-v2:
+    name: Sign and stage Magic v2
+    needs: prepare-v2
+    if: >-
+      vars.MAGIC_V2_PUBLISHING == 'enabled' && github.ref == 'refs/heads/main' &&
+      needs.prepare-v2.outputs.live == 'present' &&
+      (needs.prepare-v2.outputs.change_class == 'auto' || needs.prepare-v2.outputs.change_class == 'review') &&
+      ((github.event_name == 'schedule' && needs.prepare-v2.outputs.change_class == 'auto') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish_v2 == true && inputs.publish_v2_genesis != true &&
+        inputs.publish != true && inputs.check_signing != true && inputs.sign_v2_genesis != true))
+    runs-on: macos-15
+    timeout-minutes: 15
+    environment:
+      name: ${{ needs.prepare-v2.outputs.publish_environment }}
+    outputs:
+      artifact_id: ${{ steps.share.outputs.artifact-id }}
+      revision: ${{ needs.prepare-v2.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.prepare-v2.outputs.candidate_artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/magic-v2-input
+      - name: Verify the candidate handoff
+        env:
+          CANDIDATE_SHA256: ${{ needs.prepare-v2.outputs.candidate_sha256 }}
+        run: |
+          cd "$RUNNER_TEMP/magic-v2-input"
+          [[ "$(shasum -a 256 SHA256SUMS | awk '{print $1}')" == "$CANDIDATE_SHA256" ]]
+          shasum -a 256 -c SHA256SUMS
+      - name: Prepare the signing tools
+        run: |
+          bash scripts/build_yugioh_publisher.sh "$RUNNER_TEMP/catalog-publisher"
+          python3 scripts/magic_v2_release.py keys --pin-file Config/MagicCatalogProduction.xcconfig --output "$RUNNER_TEMP/keys.json"
+      - name: Approve and sign the exact candidate
+        env:
+          MAGIC_CATALOG_SIGNING_KEY: ${{ secrets.MAGIC_CATALOG_SIGNING_KEY }}
+          MAGIC_CATALOG_KEY_ID: ${{ secrets.MAGIC_CATALOG_KEY_ID }}
+          CHANGE_CLASS: ${{ needs.prepare-v2.outputs.change_class }}
+          REVISION: ${{ needs.prepare-v2.outputs.revision }}
+        run: |
+          bash scripts/verify_magic_publication_environment.sh --signing-only
+          work="$RUNNER_TEMP/magic-v2-signed"
+          mkdir "$work"
+          cp -R "$RUNNER_TEMP/magic-v2-input/candidate" "$work/site"
+          test ! -e "$work/site/magic/v2/current.json"
+          python3 scripts/magic_v2_release.py approve "$work/site" \
+            --review-id "magic-$CHANGE_CLASS-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --revision "$REVISION"
+          key_file="$RUNNER_TEMP/magic-v2-signing-key"
+          trap 'rm -f "$key_file"' EXIT
+          python3 - "$key_file" <<'PY'
+          import base64, os, sys
+          raw = os.environ["MAGIC_CATALOG_SIGNING_KEY"].strip()
+          try:
+              key = base64.b64decode(raw + "=" * (-len(raw) % 4), altchars=b"-_", validate=True)
+          except ValueError:
+              raise SystemExit("Invalid Magic signing key encoding") from None
+          if len(key) != 32:
+              raise SystemExit("Magic signing key must be 32 bytes")
+          with os.fdopen(os.open(sys.argv[1], os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as handle:
+              handle.write(key)
+          PY
+          unset MAGIC_CATALOG_SIGNING_KEY
+          anchor="$(shasum -a 256 TradingCardScanner/MagicCatalogV2Seed/manifest.json | awk '{print $1}')"
+          "$RUNNER_TEMP/catalog-publisher" sign-v2 --keys "$RUNNER_TEMP/keys.json" --expected-game magic \
+            --require-production-key true --manifest "$work/site/manifest.json" --key-id "$MAGIC_CATALOG_KEY_ID" \
+            --private-key-file "$key_file" --site-root "$work/site" --bundled-anchor "$anchor"
+          rm -f "$key_file" "$work/site/manifest.json"
+      - name: Always remove the temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/magic-v2-signing-key"
+      - name: Verify the signed revision and stage publication metadata
+        env:
+          REVISION: ${{ needs.prepare-v2.outputs.revision }}
+          PREVIOUS_REVISION: ${{ needs.prepare-v2.outputs.previous_revision }}
+        run: |
+          work="$RUNNER_TEMP/magic-v2-signed"
+          anchor="$(shasum -a 256 TradingCardScanner/MagicCatalogV2Seed/manifest.json | awk '{print $1}')"
+          "$RUNNER_TEMP/catalog-publisher" verify-v2 --keys "$RUNNER_TEMP/keys.json" --expected-game magic \
+            --require-production-key true --site-root "$work/site" --bundled-anchor "$anchor" --expected-revision "$REVISION"
+          python3 scripts/r2_catalog_publish.py --site "$work/site" \
+            --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace magic/v2 \
+            --revision "$REVISION" --previous-revision "$PREVIOUS_REVISION" \
+            --previous-pointer "$RUNNER_TEMP/magic-v2-input/previous-current.json"
+      - name: Share the verified signed release
+        id: share
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-r2-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/magic-v2-signed
+          if-no-files-found: error
+          retention-days: 7
+
+  approve-v2-genesis:
+    name: Approve and stage the exact bundled Magic v2 genesis
+    needs: validate
+    if: >-
+      vars.MAGIC_V2_PUBLISHING == 'enabled' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.publish_v2_genesis == true && inputs.publish_v2 != true &&
+      inputs.publish != true && inputs.check_signing != true && inputs.sign_v2_genesis != true
+    runs-on: macos-15
+    timeout-minutes: 15
+    environment: magic-catalog-production
+    outputs:
+      artifact_id: ${{ steps.share.outputs.artifact-id }}
+      revision: ${{ steps.genesis.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Reconstruct and verify the original signed bytes
+        id: genesis
+        run: |
+          work="$RUNNER_TEMP/magic-v2-genesis"
+          mkdir "$work"
+          bash scripts/build_yugioh_publisher.sh "$RUNNER_TEMP/catalog-publisher"
+          python3 scripts/magic_v2_release.py keys --pin-file Config/MagicCatalogProduction.xcconfig --output "$RUNNER_TEMP/keys.json"
+          python3 scripts/magic_v2_release.py site-from-seed TradingCardScanner/MagicCatalogV2Seed \
+            magic-publisher/v2-genesis-pointer.json "$work/site"
+          "$RUNNER_TEMP/catalog-publisher" verify-v2 --keys "$RUNNER_TEMP/keys.json" --expected-game magic \
+            --require-production-key true --genesis true --site-root "$work/site" --expected-revision 1
+          python3 scripts/r2_catalog_publish.py --site "$work/site" \
+            --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace magic/v2 --revision 1
+          echo 'revision=1' >> "$GITHUB_OUTPUT"
+      - name: Share the original signed release
+        id: share
+        uses: actions/upload-artifact@v4
+        with:
+          name: magic-v2-r2-genesis-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/magic-v2-genesis
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-r2-v2:
+    name: Publish and verify Magic v2 on R2
+    needs: [sign-v2, approve-v2-genesis]
+    if: >-
+      !cancelled() && vars.MAGIC_V2_PUBLISHING == 'enabled' && github.ref == 'refs/heads/main' &&
+      (needs.sign-v2.result == 'success' || needs.approve-v2-genesis.result == 'success')
+    runs-on: macos-15
+    timeout-minutes: 30
+    environment: r2-catalog-production
+    concurrency:
+      group: scanstash-catalog-r2-hosting
+      cancel-in-progress: false
+      queue: max
+    env:
+      ARTIFACT_ID: ${{ needs.sign-v2.outputs.artifact_id || needs.approve-v2-genesis.outputs.artifact_id }}
+      REVISION: ${{ needs.sign-v2.outputs.revision || needs.approve-v2-genesis.outputs.revision }}
+      GENESIS: ${{ needs.approve-v2-genesis.result == 'success' }}
+    steps:
+      - name: Require the verified artifact
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          [[ "$REVISION" =~ ^[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Prepare the offline verifier
+        run: |
+          aws --version
+          bash scripts/build_yugioh_publisher.sh "$RUNNER_TEMP/catalog-publisher"
+          python3 scripts/magic_v2_release.py keys --pin-file Config/MagicCatalogProduction.xcconfig --output "$RUNNER_TEMP/keys.json"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ env.ARTIFACT_ID }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/magic-v2-publication
+      - name: Publish immutable objects, activate the pointer and verify the cache
+        id: publish
+        env:
+          PYTHONUNBUFFERED: "1"
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+          CLOUDFLARE_CACHE_ENFORCE: ${{ vars.CLOUDFLARE_CACHE_ENFORCE }}
+        run: |
+          : "${AWS_ACCESS_KEY_ID:?Set R2_ACCESS_KEY_ID in r2-catalog-production}"
+          : "${AWS_SECRET_ACCESS_KEY:?Set R2_SECRET_ACCESS_KEY in r2-catalog-production}"
+          work="$RUNNER_TEMP/magic-v2-publication"
+          report="$RUNNER_TEMP/magic-v2-cache-verification.json"
+          if [[ "$GENESIS" == true ]]; then
+            mode=(--sharded-genesis)
+          else
+            anchor="$(shasum -a 256 TradingCardScanner/MagicCatalogV2Seed/manifest.json | awk '{print $1}')"
+            mode=(--sharded-bundled-anchor "$anchor")
+          fi
+          rc=0
+          python3 scripts/r2_catalog_publish.py --primary-catalog magic/v2 \
+            --site "$work/site" --catalog-metadata "$work/catalog-publish-metadata.json" \
+            --public-base "$MAGIC_V2_PRODUCTION_ORIGIN" --sharded-verifier "$RUNNER_TEMP/catalog-publisher" \
+            --sharded-keys "$RUNNER_TEMP/keys.json" --cache-report "$report" --verify-all "${mode[@]}" || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          status="$(jq -er .cacheStatus "$report")"
+          echo 'origin_verified=true' >> "$GITHUB_OUTPUT"
+          echo "cache_verified=$status" >> "$GITHUB_OUTPUT"
+          echo "Magic v2 revision $REVISION passed R2 origin verification. Client-visible cache verification: $status." >> "$GITHUB_STEP_SUMMARY"
+      - name: Enforce client-visible cache verification status
+        if: steps.publish.outputs.origin_verified == 'true' && steps.publish.outputs.cache_verified != 'passed'
+        env:
+          CACHE_STATUS: ${{ steps.publish.outputs.cache_verified }}
+        run: |
+          if [[ "$CACHE_STATUS" == failed ]]; then
+            echo '::error title=Cloudflare cache verification failed::Magic v2 is active at the origin. Recover purge or canonical verification before release.'
+            exit 1
+          fi
+          echo '::warning title=Cloudflare cache verification skipped::Configure the Cloudflare zone and purge token before cutover acceptance.'
