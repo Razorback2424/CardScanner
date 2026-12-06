@@ -26,6 +26,16 @@ struct MagicCatalogPublisherMain {
             try writeReport(result.report, path: options.value("--report"))
             try writeCandidate(result, rootPath: options.value("--candidate-root"))
             printReport(result.report)
+        case "describe-paper-sets":
+            guard let path = options.value("--input"), let timestamp = options.value("--generated-at") else {
+                throw CLIError.message("describe-paper-sets requires --input PATH --generated-at ISO8601")
+            }
+            let data = try Data(contentsOf: URL(fileURLWithPath: path))
+            let sets = try MagicCatalogProviderJSON.decodeDirectory(from: data)
+            let result = try MagicCatalogBuilder().build(.init(
+                fixture: .init(sets: sets), revision: 1, generatedAt: timestamp, includeAllPaperSets: true
+            ))
+            FileHandle.standardOutput.write(try MagicCatalogJSON.encode(result.release.sets))
         case "verify-release":
             guard let path = options.value("--path") else {
                 throw CLIError.message("verify-release requires --path PATH")
@@ -291,6 +301,7 @@ struct MagicCatalogPublisherMain {
         [--candidate-root PATH] [--report PATH]
     magic-catalog-publisher verify-release --path PATH --trusted-keys-file PATH
         [--expected-revision N]
+    magic-catalog-publisher describe-paper-sets --input PATH --generated-at ISO8601
     magic-catalog-publisher publish --candidate-root PATH --site-root PATH
         --environment production|staging --change-class NAME [--active-release PATH]
     """

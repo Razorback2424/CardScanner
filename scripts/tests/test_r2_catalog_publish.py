@@ -858,5 +858,82 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         ])
 
 
+class ShardedAnchorArgumentTests(unittest.TestCase):
+    def test_yugioh_anchors_to_its_v1_seed_and_magic_to_its_bundled_manifest(self):
+        seed = Path("/seed.json")
+        self.assertEqual(r2.sharded_anchor_arguments("yugioh", seed, None, False, 4), ["--bundle", str(seed)])
+        self.assertEqual(r2.sharded_anchor_arguments("magic", None, "a" * 64, False, 3),
+                         ["--bundled-anchor", "a" * 64])
+        self.assertEqual(r2.sharded_anchor_arguments("magic", None, None, True, 1), ["--genesis", "true"])
+
+    def test_rejects_missing_mixed_or_late_genesis_anchors(self):
+        for arguments in (("yugioh", None, None, False, 4), ("yugioh", Path("/s"), None, True, 4),
+                          ("magic", None, None, False, 2), ("magic", None, "a" * 64, True, 1),
+                          ("magic", Path("/s"), "a" * 64, False, 2), ("magic", None, None, True, 2),
+                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2)):
+            with self.subTest(arguments=arguments), self.assertRaises(r2.PublishError):
+                r2.sharded_anchor_arguments(*arguments)
+
+
+class ShardedContentValidationTests(unittest.TestCase):
+    def stage(self, site, *, summary=None):
+        import test_build_magic_catalog as builder_fixture
+        from build_magic_catalog import build_magic_v2
+        fixture = builder_fixture.MagicV2BuilderTests()
+        fixture.setUp()
+        source = site.parent / f"{site.name}-source"
+        builder_fixture.capture(source, fixture.sets, fixture.cards)
+        manifest, shards, _ = build_magic_v2(source, fixture.descriptors, fixture.families)
+        manifest.update(status="approved", reviewID="fixture")
+        if summary:
+            manifest = {**manifest, "summary": {**manifest["summary"], **summary}}
+
+        def envelope(payload):
+            return canonical_bytes({"keyID": "magic-production-fixture",
+                                    "payload": encode_url(canonical_bytes(payload)),
+                                    "signature": encode_url(bytes(64))})
+
+        signed_manifest = envelope(manifest)
+        pointer = build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
+                                        published_at="2026-12-03T00:00:00Z")
+        for key, data in {**shards, pointer["manifestPath"]: signed_manifest,
+                          "magic/v2/current.json": envelope(pointer)}.items():
+            (site / key).parent.mkdir(parents=True, exist_ok=True)
+            (site / key).write_bytes(data)
+
+    def test_a_signed_magic_tree_must_also_hold_a_consistent_catalog(self):
+        with tempfile.TemporaryDirectory() as folder:
+            valid, invalid = Path(folder) / "valid", Path(folder) / "invalid"
+            self.stage(valid)
+            self.stage(invalid, summary={"printingCount": 1})
+            r2.validate_sharded_catalog_content(valid, "magic/v2")
+            r2.validate_sharded_catalog_content(invalid, "yugioh/v2")
+            with self.assertRaisesRegex(r2.PublishError, "summary"):
+                r2.validate_sharded_catalog_content(invalid, "magic/v2")
+
+    def test_only_magic_v2_accepts_the_production_client_origin(self):
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder) / "site"
+            self.stage(site)
+            metadata = Path(folder) / "metadata.json"
+            metadata.write_bytes(canonical_bytes(r2.build_catalog_metadata(site, "magic/v2", 1)))
+            arguments = ["--public-base", "https://catalog.scan-stash.com", "--site", str(site),
+                         "--catalog-metadata", str(metadata), "--recover-cache-only",
+                         "--sharded-verifier", "fake-verifier", "--sharded-keys", "fake-keys.json",
+                         "--sharded-genesis"]
+            with patch.object(r2.subprocess, "run") as verifier, \
+                    patch.object(r2, "verify_existing_origin", return_value={"uploaded": 0, "unchanged": 3, "verified": 3}) as readback, \
+                    patch.object(r2, "purge_and_verify", return_value={
+                        "status": "passed", "affectedUrls": [], "purged": [], "canonical": [],
+                    }):
+                verifier.return_value.returncode = 0
+                self.assertEqual(r2.main([*arguments, "--primary-catalog", "magic/v2"]), 0)
+                self.assertIn("--genesis", verifier.call_args.args[0])
+                readback.assert_called_once()
+                for namespace in ("magic/v1", "yugioh/v2", "one-piece/v1"):
+                    self.assertEqual(r2.main([*arguments, "--primary-catalog", namespace]), 1)
+                readback.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()

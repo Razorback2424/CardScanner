@@ -24,6 +24,7 @@ import sys
 
 from audit_catalog_coverage import Audit, decode_json, footer_key, one_piece_registry, uid, validate_pokemon_slots
 from build_lorcana_market_catalog import validate_source_universes
+from build_magic_catalog import bulk_rows as magic_bulk_rows, load_and_reassemble_magic_v2, oracle_key, scope_exclusion
 from market_price_feeds import read_site
 
 MIRROR_CATEGORIES = {"yugioh": 2, "pokemon": 3, "one-piece": 68, "lorcana": 71}
@@ -252,6 +253,73 @@ def magic(path):
             "marketplaceMappings": mappings, "pricedProducts": priced}
 
 
+def magic_v2_projection(descriptors, printings):
+    sets = {row["scryfallSetID"]: {key: value for key, value in row.items() if key != "tileArtwork"}
+            for row in descriptors}
+    set_ids = {row["code"].lower(): identity for identity, row in sets.items()}
+    return {
+        "sets": sets,
+        "printings": {identity: {"set": set_ids[row["set"]], "number": row["collector_number"],
+                                 "oracleKey": row["oracleKey"]} for identity, row in printings.items()},
+        "finishes": {identity: sorted(row["finishes"]) for identity, row in printings.items()},
+        "marketplaceMappings": {identity: {key: row[key] for key in ("tcgplayer_id", "tcgplayer_etched_id")
+                                            if row.get(key) is not None} for identity, row in printings.items()},
+    }
+
+
+def magic_source_projection(path, descriptors):
+    directory = read_json(path / "sets.json")
+    if directory["object"] != "list" or directory["has_more"] is not False:
+        raise ValueError("Magic set directory is incomplete")
+    raw_sets = indexed((row for row in directory["data"] if not row["digital"]), lambda row: uid(row["id"]))
+    descriptor_sets = indexed(descriptors, lambda row: uid(row["scryfallSetID"]))
+    if set(raw_sets) != set(descriptor_sets):
+        raise ValueError("Magic descriptor IDs do not cover the captured paper directory")
+    for identity, row in raw_sets.items():
+        descriptor = descriptor_sets[identity]
+        direct_fields = {"code": "code", "displayName": "name", "setType": "set_type", "releaseDate": "released_at",
+                         "cardCount": "card_count", "printedSize": "printed_size", "iconSVGURL": "icon_svg_uri"}
+        for target, source in direct_fields.items():
+            expected = row.get(source)
+            if target == "code":
+                expected = expected.upper()
+            if descriptor.get(target) != expected:
+                raise ValueError(f"Magic set {identity} differs from its source in {target}")
+        if descriptor.get("routingKind") and descriptor["parentSetCode"].lower() != row["parent_set_code"].lower():
+            raise ValueError(f"Magic set {identity} has a different routing parent")
+    printings = {}
+    for row in magic_bulk_rows(path):
+        if scope_exclusion(row):
+            continue
+        identity = uid(row["id"])
+        if identity in printings or raw_sets[row["set_id"]]["code"] != row["set"]:
+            raise ValueError(f"Duplicate Magic printing or unknown set: {identity}")
+        printings[identity] = {key: row[key] for key in
+                               ("set", "collector_number", "finishes", "tcgplayer_id", "tcgplayer_etched_id")
+                               if key in row}
+        printings[identity]["oracleKey"] = oracle_key(row)
+    if not printings:
+        raise ValueError("Magic bulk capture has no English paper printings")
+    return magic_v2_projection(descriptors, printings)
+
+
+def magic_pair(before, after, descriptors):
+    is_tree = [(root / "manifest.json").is_file() for root in (before, after)]
+    if not any(is_tree):
+        return magic(before), magic(after)
+    if not all(is_tree) and descriptors is None:
+        raise ValueError("Use --magic-descriptors for v2-to-source parity")
+    descriptors = read_json(descriptors) if descriptors else None
+    results = []
+    for root, tree in zip((before, after), is_tree):
+        if tree:
+            assembled = load_and_reassemble_magic_v2(root)
+            results.append(magic_v2_projection(assembled["sets"].values(), assembled["printings"]))
+        else:
+            results.append(magic_source_projection(root, descriptors))
+    return results
+
+
 def _looks_like_v2_or_envelope(prefix: bytes) -> bool:
     stripped = prefix.lstrip()
     if not stripped.startswith(b"{"):
@@ -368,11 +436,15 @@ def main(argv=None):
     parser.add_argument("--allowlist", type=Path)
     parser.add_argument("--before-prices", type=Path, help="Complete captured market-prices/v1 directory")
     parser.add_argument("--after-prices", type=Path, help="Complete captured market-prices/v1 directory")
+    parser.add_argument("--magic-descriptors", type=Path, help="Swift set projection for v2-to-source Magic parity")
     args = parser.parse_args(argv)
     if bool(args.before_prices) != bool(args.after_prices) or (args.before_prices and args.game not in MIRROR_CATEGORIES):
         parser.error("provide both price captures for a game that uses the mirror")
     try:
-        before, after = (READERS[args.game](path) for path in (args.before, args.after))
+        if args.game == "magic":
+            before, after = magic_pair(args.before, args.after, args.magic_descriptors)
+        else:
+            before, after = (READERS[args.game](path) for path in (args.before, args.after))
         if args.before_prices:
             category = MIRROR_CATEGORIES[args.game]
             before["mirrorPricedProducts"] = mirror_priced_products(args.before_prices, category)

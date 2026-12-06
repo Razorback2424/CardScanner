@@ -2,7 +2,8 @@
 """Build the scanner's ambiguous Magic footer families from pinned Scryfall inputs.
 
 Use a Default Cards JSONL (optionally gzip-compressed), the /sets response,
-and the bulk capture's UTC date. Run with --check to replay the bundled bytes.
+and the bulk capture's UTC date. Run with --check to replay the bundled bytes,
+or with --check --catalog to replay an unpacked Magic v2 tree's families shard.
 An exact provider ID stays the printing identity, including after selection.
 """
 import argparse
@@ -158,9 +159,12 @@ def main():
     parser.add_argument("--bulk", type=Path, required=True)
     parser.add_argument("--sets", type=Path, required=True)
     parser.add_argument("--through", type=lambda value: date.fromisoformat(value).isoformat(), required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--catalog", type=Path, help="Unpacked Magic v2 tree whose families --check replays")
     args = parser.parse_args()
+    if (args.catalog is None) == (args.output is None) or (args.catalog and not args.check):
+        parser.error("Give --output, or --check with --catalog")
     sets_bytes = args.sets.read_bytes()
     sets = {row["code"]: row for row in json.loads(sets_bytes)["data"]}
     cards, checksum = printings(args.bulk, args.through)
@@ -170,7 +174,11 @@ def main():
     rows = [f"    {json.dumps(key, ensure_ascii=False)}: {json.dumps(value, ensure_ascii=False, separators=(',', ':'))}"
             for key, value in families.items()]
     artifact = json.dumps(metadata, indent=2)[:-2] + ',\n  "families": {\n' + ",\n".join(rows) + "\n  }\n}\n"
-    if args.check:
+    if args.catalog:
+        from build_magic_catalog import load_and_reassemble_magic_v2
+        if load_and_reassemble_magic_v2(args.catalog)["families"] != families:
+            parser.exit(1, "Magic v2 printing families differ from pinned inputs.\n")
+    elif args.check:
         if args.output.read_text(encoding="utf-8") != artifact:
             parser.exit(1, "Magic printing family artifact differs from pinned inputs.\n")
     else:
