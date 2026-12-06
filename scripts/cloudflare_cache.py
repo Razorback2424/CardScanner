@@ -22,7 +22,7 @@ from market_price_feeds import CATALOG_NAMESPACES, NAMESPACE, SCOPE_FILE, NoRedi
 import market_price_v2 as v2
 
 APPROVED_HOSTS = frozenset({"catalog-staging.scan-stash.com", "catalog.scan-stash.com"})
-PRIMARY_CATALOG_NAMESPACES = ("v1", "magic/v1", "one-piece/v1", "yugioh/v1")
+PRIMARY_CATALOG_NAMESPACES = ("v1", "magic/v1", "one-piece/v1", "yugioh/v1", "yugioh/v2")
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 
 MUTABLE_CATALOG_PATHS = {
