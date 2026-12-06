@@ -1,0 +1,164 @@
+name: Yu-Gi-Oh! v2 publication
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Run dry-run first. Choose publish only after reviewing its results."
+        type: choice
+        options: [dry-run, publish]
+        default: dry-run
+        required: true
+      asset_id:
+        description: "GitHub draft release asset ID for yugioh-v2-candidate.zip"
+        type: string
+        required: true
+      approved_run_id:
+        description: "Successful dry-run Actions run ID (publish only)"
+        type: string
+        required: false
+      approved_pointer_sha256:
+        description: "Exact pointer SHA-256 from the reviewed dry run (publish only)"
+        type: string
+        required: false
+
+permissions:
+  actions: read
+  # GitHub requires push access for draft release assets.
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  r2:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 30
+    environment: r2-catalog-production
+    concurrency:
+      group: scanstash-catalog-r2-hosting
+      cancel-in-progress: false
+      queue: max
+    env:
+      OPERATION: ${{ inputs.operation }}
+      ASSET_ID: ${{ inputs.asset_id }}
+      APPROVED_RUN_ID: ${{ inputs.approved_run_id }}
+      APPROVED_POINTER_SHA256: ${{ inputs.approved_pointer_sha256 }}
+      R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+      R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+      STAGING_ORIGIN: https://catalog-staging.scan-stash.com
+      PRODUCTION_ORIGIN: https://catalog.scan-stash.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Download the signed archive from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$ASSET_ID" =~ ^[0-9]+$ ]]
+          [[ "$R2_ACCOUNT_ID" =~ ^[a-f0-9]{32}$ ]]
+          [[ "$R2_BUCKET_NAME" == scanstash-catalog-prod ]]
+          work="$RUNNER_TEMP/yugioh-v2"
+          mkdir "$work"
+          asset_api="repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID"
+          gh api "$asset_api" | jq -e '
+            .state == "uploaded" and .name == "yugioh-v2-candidate.zip"
+            and .size > 0 and .size <= 83886080
+            and (.digest | test("^sha256:[a-f0-9]{64}$"))
+          ' > /dev/null
+          digest="$(gh api "$asset_api" --jq .digest)"
+          gh api "$asset_api" -H 'Accept: application/octet-stream' > "$work/candidate.zip"
+          printf '%s  %s\n' "${digest#sha256:}" "$work/candidate.zip" | shasum -a 256 -c
+      - name: Verify the owner-signed tree and prepare its approval receipt
+        run: |
+          work="$RUNNER_TEMP/yugioh-v2"
+          python3 scripts/yugioh_v2_publication.py unpack "$work/candidate.zip" "$work/candidate"
+          python3 scripts/yugioh_v2_publication.py keys Config/YuGiOhCatalogProduction.xcconfig "$work/keys.json"
+          bash scripts/build_yugioh_publisher.sh "$work/catalog-publisher"
+          metadata="$work/candidate/catalog-publish-metadata.json"
+          revision="$(jq -er .revision "$metadata")"
+          "$work/catalog-publisher" verify-v2 --expected-game yugioh --require-production-key true \
+            --keys "$work/keys.json" --site-root "$work/candidate/site" \
+            --bundle TradingCardScanner/YuGiOhCatalogSeed/catalog.json --expected-revision "$revision"
+          jq -nS --arg assetId "$ASSET_ID" --arg bucket "$R2_BUCKET_NAME" \
+            --arg accountSHA256 "$(printf '%s' "$R2_ACCOUNT_ID" | shasum -a 256 | cut -d' ' -f1)" \
+            --arg archiveSHA256 "$(shasum -a 256 "$work/candidate.zip" | cut -d' ' -f1)" \
+            --arg metadataSHA256 "$(shasum -a 256 "$metadata" | cut -d' ' -f1)" \
+            --arg pointerSHA256 "$(jq -er .pointerSHA256 "$metadata")" --argjson revision "$revision" \
+            '{$assetId, $bucket, $accountSHA256, $archiveSHA256, $metadataSHA256, $pointerSHA256, $revision}' \
+            > "$work/receipt.json"
+      - name: Require approval of the exact successful dry run
+        if: inputs.operation == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$APPROVED_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$APPROVED_POINTER_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          work="$RUNNER_TEMP/yugioh-v2"
+          jq -e --arg approved "$APPROVED_POINTER_SHA256" '.pointerSHA256 == $approved' "$work/receipt.json"
+          attempt="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$APPROVED_RUN_ID" |
+            jq -er --arg sha "$GITHUB_SHA" '
+              select(.event == "workflow_dispatch" and .conclusion == "success" and .head_branch == "main"
+                and .head_sha == $sha and .path == ".github/workflows/yugioh-v2-publication.yml") | .run_attempt
+            ')"
+          [[ "$attempt" =~ ^[0-9]+$ ]]
+          gh run download "$APPROVED_RUN_ID" -R "$GITHUB_REPOSITORY" \
+            --name "yugioh-v2-dry-run-$APPROVED_RUN_ID-$attempt" --dir "$work/approved"
+          cmp "$work/approved/receipt.json" "$work/receipt.json"
+      - name: Dry run or publish the approved release
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+        run: |
+          : "${AWS_ACCESS_KEY_ID:?Missing R2_ACCESS_KEY_ID}"
+          : "${AWS_SECRET_ACCESS_KEY:?Missing R2_SECRET_ACCESS_KEY}"
+          work="$RUNNER_TEMP/yugioh-v2"
+          case "$OPERATION" in
+            dry-run) args=(--dry-run) ;;
+            publish)
+              : "${CLOUDFLARE_ZONE_ID:?Missing CLOUDFLARE_ZONE_ID}"
+              : "${CLOUDFLARE_CACHE_PURGE_TOKEN:?Missing CLOUDFLARE_CACHE_PURGE_TOKEN}"
+              args=() ;;
+            *) exit 1 ;;
+          esac
+          python3 scripts/r2_catalog_publish.py --primary-catalog yugioh/v2 \
+            --site "$work/candidate/site" --catalog-metadata "$work/candidate/catalog-publish-metadata.json" \
+            --public-base "$STAGING_ORIGIN" --sharded-verifier "$work/catalog-publisher" \
+            --sharded-keys "$work/keys.json" --sharded-bundle TradingCardScanner/YuGiOhCatalogSeed/catalog.json \
+            --require-cache-verification --verify-all --cache-report "$work/cache-report.json" "${args[@]}"
+      - name: Confirm both hostnames serve the exact signed pointer
+        if: inputs.operation == 'publish'
+        run: |
+          work="$RUNNER_TEMP/yugioh-v2"
+          jq -e '.originVerified == true and .cacheStatus == "passed"' "$work/cache-report.json"
+          for origin in "$STAGING_ORIGIN" "$PRODUCTION_ORIGIN"; do
+            for suffix in '' "?r2v=$(uuidgen)"; do
+              curl --silent --show-error --fail --retry 3 --max-time 30 --max-filesize 2097152 \
+                "$origin/yugioh/v2/current.json$suffix" -o "$work/readback.json"
+              cmp "$work/candidate/site/yugioh/v2/current.json" "$work/readback.json"
+            done
+          done
+      - name: Retain the successful dry-run receipt
+        if: inputs.operation == 'dry-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: yugioh-v2-dry-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/yugioh-v2/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Write release evidence
+        run: |
+          work="$RUNNER_TEMP/yugioh-v2"
+          {
+            printf '### Yu-Gi-Oh! v2 %s passed\n\n' "$OPERATION"
+            printf 'Actions run ID: `%s`\n\n' "$GITHUB_RUN_ID"
+            jq -r '"- Revision: `\(.revision)`\n- Asset ID: `\(.assetId)`\n- Pointer SHA-256: `\(.pointerSHA256)`"' "$work/receipt.json"
+          } >> "$GITHUB_STEP_SUMMARY"

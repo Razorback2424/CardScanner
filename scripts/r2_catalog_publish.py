@@ -40,7 +40,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, build_opener
 
-from cloudflare_cache import CacheVerificationError, purge_and_verify
+from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, validate_signed_envelope_bytes
+from cloudflare_cache import CacheVerificationError, PRIMARY_CATALOG_NAMESPACES, purge_and_verify
 from market_price_feeds import (
     CATALOG_NAMESPACES,
     MAX_SCOPE_BYTES,
@@ -69,7 +70,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-PRIMARY_CATALOG_NAMESPACES = ("v1", "magic/v1", "one-piece/v1", "yugioh/v1")
+SHARDED_NAMESPACES = frozenset({"yugioh/v2"})
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
@@ -141,6 +142,11 @@ class HostingRules:
         return False
 
     def headers(self, relative):
+        for namespace in SHARDED_NAMESPACES:
+            if relative == f"{namespace}/current.json":
+                return "application/json", "no-cache"
+            if re.fullmatch(rf"{namespace}/(?:manifests|shards)/[0-9a-f]{{64}}\.json", relative):
+                return "application/json", "public,max-age=31536000,immutable"
         merged = {}
         for regex, headers in self.rules:
             if regex.match(relative):
@@ -227,12 +233,12 @@ class AwsCliStore:
             raise PublishError(f"head-object failed for {key}: {result.stderr.strip()}")
         data = json.loads(result.stdout)
         return {"sha256": data.get("Metadata", {}).get("sha256"), "content_type": data.get("ContentType"),
-                "cache_control": data.get("CacheControl")}
+                "cache_control": data.get("CacheControl"), "etag": data.get("ETag")}
 
-    def put(self, item):
+    def put(self, item, *conditions):
         result = self._run("put-object", "--key", item["key"], "--body", str(item["path"]),
                            "--content-type", item["content_type"], "--cache-control", item["cache_control"],
-                           "--metadata", f"sha256={item['sha256']}")
+                           "--metadata", f"sha256={item['sha256']}", *conditions)
         if result.returncode != 0:
             raise PublishError(f"put-object failed for {item['key']}: {result.stderr.strip()}")
 
@@ -299,6 +305,31 @@ def check_v2_activation(item, state, public_base, fetch, nonce):
         raise PublishError("Refusing to activate an older v2 price build")
 
 
+def read_catalog_envelope(path, limit):
+    if path.is_symlink():
+        raise PublishError(f"Refusing to read a link: {path}")
+    with path.open("rb") as file:
+        raw = file.read(limit + 1)
+    payload = json.loads(validate_signed_envelope_bytes(raw, max_bytes=limit))
+    return raw, payload
+
+
+def sharded_catalog_layout(site, namespace, revision):
+    game = namespace.split("/")[0]
+    limits = limits_for_game(game)
+    _, pointer = read_catalog_envelope(site / namespace / "current.json", limits.maximum_pointer_bytes)
+    digest = pointer["manifestSHA256"]
+    if not SHA256_RE.fullmatch(digest) or pointer["manifestPath"] != f"{namespace}/manifests/{digest}.json":
+        raise PublishError("Invalid sharded catalog manifest path")
+    manifest_raw, manifest = read_catalog_envelope(site / pointer["manifestPath"], limits.maximum_manifest_bytes)
+    validate_pointer_manifest_pair(pointer, manifest, manifest_raw, limits=limits)
+    if pointer["game"] != game or pointer["status"] != "approved" or pointer["revision"] != revision:
+        raise PublishError("Sharded catalog pointer has the wrong game, revision or approval state")
+    files = {row["path"]: (row["sha256"], row["bytes"]) for row in manifest["shards"]}
+    files[pointer["manifestPath"]] = (digest, len(manifest_raw))
+    return pointer, files
+
+
 def build_catalog_metadata(site, namespace, revision, *, previous_revision=None, previous_pointer_path=None, rules=None):
     """Build canonical metadata binding a staged primary catalog release to its predecessor."""
     site = Path(site)
@@ -318,26 +349,42 @@ def build_catalog_metadata(site, namespace, revision, *, previous_revision=None,
         previous_sha = sha256(previous_path)
 
     pointer_path = site / namespace / "current.json"
-    release_dir = site / namespace / "releases" / str(revision)
-    release_envelope = release_dir / "catalog-release.json"
-    if not pointer_path.is_file() or not release_envelope.is_file():
-        raise PublishError(f"Missing staged {namespace} pointer or immutable release {revision}")
+    if not pointer_path.is_file():
+        raise PublishError(f"Missing staged {namespace} pointer")
     pointer_sha = sha256(pointer_path)
-    if sha256(release_envelope) != pointer_sha:
-        raise PublishError(f"Staged {namespace}/current.json disagrees with immutable revision {revision}")
-
-    immutable_files = []
-    for entry in sorted(release_dir.rglob("*")):
-        if entry.is_symlink():
-            raise PublishError(f"Refusing to publish a link: {entry}")
-        if not entry.is_file():
-            continue
-        rel = entry.relative_to(site).as_posix()
-        if rules is not None and rules.ignored(rel):
-            continue
-        if any(part.startswith(".") for part in PurePosixPath(rel).parts):
-            continue
-        immutable_files.append(rel)
+    predecessor_fields = {}
+    if namespace in SHARDED_NAMESPACES:
+        pointer, referenced = sharded_catalog_layout(site, namespace, revision)
+        previous_manifest = None
+        if previous_pointer_path is not None:
+            game = namespace.split("/")[0]
+            _, previous = read_catalog_envelope(previous_path, limits_for_game(game).maximum_pointer_bytes)
+            previous_manifest = previous["manifestSHA256"]
+            if previous["game"] != game or previous["revision"] != previous_revision or previous["status"] != "approved":
+                raise PublishError("Predecessor pointer has the wrong game, revision or approval state")
+        if pointer.get("parentRevision") != previous_revision or pointer.get("parentManifestSHA256") != previous_manifest:
+            raise PublishError("Sharded catalog candidate does not name the supplied predecessor")
+        predecessor_fields["previousManifestSHA256"] = previous_manifest
+        immutable_files = sorted(referenced)
+    else:
+        release_dir = site / namespace / "releases" / str(revision)
+        release_envelope = release_dir / "catalog-release.json"
+        if not release_envelope.is_file():
+            raise PublishError(f"Missing staged {namespace} immutable release {revision}")
+        if sha256(release_envelope) != pointer_sha:
+            raise PublishError(f"Staged {namespace}/current.json disagrees with immutable revision {revision}")
+        immutable_files = []
+        for entry in sorted(release_dir.rglob("*")):
+            if entry.is_symlink():
+                raise PublishError(f"Refusing to publish a link: {entry}")
+            if not entry.is_file():
+                continue
+            rel = entry.relative_to(site).as_posix()
+            if rules is not None and rules.ignored(rel):
+                continue
+            if any(part.startswith(".") for part in PurePosixPath(rel).parts):
+                continue
+            immutable_files.append(rel)
 
     scope_sha = None
     if namespace in SCOPED_CATALOG_NAMESPACES:
@@ -361,6 +408,7 @@ def build_catalog_metadata(site, namespace, revision, *, previous_revision=None,
         "pointerSHA256": pointer_sha,
         "immutableFiles": immutable_files,
         "scopeSHA256": scope_sha,
+        **predecessor_fields,
     }
     return validate_catalog_metadata(packed(metadata), expected_namespace=namespace)
 
@@ -373,11 +421,15 @@ def validate_catalog_metadata(raw, expected_namespace=None):
         "schemaVersion", "namespace", "revision", "previousRevision",
         "previousPointerSHA256", "pointerSHA256", "immutableFiles", "scopeSHA256",
     }
-    if not isinstance(doc, dict) or set(doc) != expected_keys or doc["schemaVersion"] != 1:
+    if not isinstance(doc, dict) or doc.get("schemaVersion") != 1:
         raise PublishError("Invalid catalog publish metadata")
-    namespace = doc["namespace"]
+    namespace = doc.get("namespace")
     if namespace not in PRIMARY_CATALOG_NAMESPACES:
         raise PublishError(f"Unsupported primary catalog namespace: {namespace}")
+    if namespace in SHARDED_NAMESPACES:
+        expected_keys.add("previousManifestSHA256")
+    if set(doc) != expected_keys:
+        raise PublishError("Invalid catalog publish metadata fields")
     if expected_namespace is not None and namespace != expected_namespace:
         raise PublishError(f"Catalog metadata namespace {namespace} does not match {expected_namespace}")
     revision = doc["revision"]
@@ -396,15 +448,24 @@ def validate_catalog_metadata(raw, expected_namespace=None):
     if not isinstance(pointer_sha, str) or not SHA256_RE.match(pointer_sha):
         raise PublishError("Invalid catalog metadata pointer SHA-256")
     immutable_files = doc["immutableFiles"]
-    prefix = f"{namespace}/releases/{revision}/"
-    envelope_key = f"{prefix}catalog-release.json"
     if (not isinstance(immutable_files, list) or not immutable_files
+            or not all(isinstance(path, str) for path in immutable_files)
             or len(set(immutable_files)) != len(immutable_files)
-            or immutable_files != sorted(immutable_files)
-            or envelope_key not in immutable_files
-            or any(not isinstance(path, str) or not path.startswith(prefix)
-                   or ".." in PurePosixPath(path).parts for path in immutable_files)):
+            or immutable_files != sorted(immutable_files)):
         raise PublishError("Invalid catalog metadata immutable file list")
+    if namespace in SHARDED_NAMESPACES:
+        previous_manifest = doc["previousManifestSHA256"]
+        if previous_revision is None and previous_manifest is not None or previous_revision is not None and (
+                not isinstance(previous_manifest, str) or not SHA256_RE.fullmatch(previous_manifest)):
+            raise PublishError("Invalid sharded catalog predecessor manifest digest")
+        if any(not re.fullmatch(rf"{namespace}/(?:manifests|shards)/[0-9a-f]{{64}}\.json", path)
+               for path in immutable_files):
+            raise PublishError("Invalid content-addressed catalog file path")
+    else:
+        prefix = f"{namespace}/releases/{revision}/"
+        if f"{prefix}catalog-release.json" not in immutable_files or any(
+                not path.startswith(prefix) or ".." in PurePosixPath(path).parts for path in immutable_files):
+            raise PublishError("Invalid catalog metadata immutable file list")
     scope_sha = doc["scopeSHA256"]
     if namespace in SCOPED_CATALOG_NAMESPACES:
         if not isinstance(scope_sha, str) or not SHA256_RE.match(scope_sha):
@@ -418,7 +479,6 @@ def validate_primary_catalog_plan(objects, metadata):
     """Ensure a primary catalog publication contains only its exact verified namespace objects."""
     namespace = metadata["namespace"]
     pointer_key = f"{namespace}/current.json"
-    envelope_key = f"{namespace}/releases/{metadata['revision']}/catalog-release.json"
     scope_key = f"{namespace}/{SCOPE_FILE}" if metadata["scopeSHA256"] is not None else None
     expected_keys = set(metadata["immutableFiles"]) | {pointer_key}
     if scope_key is not None:
@@ -435,8 +495,20 @@ def validate_primary_catalog_plan(objects, metadata):
         raise PublishError(f"Expected pointer tier for {pointer_key}")
     if by_key[pointer_key]["sha256"] != metadata["pointerSHA256"]:
         raise PublishError(f"Staged {pointer_key} SHA-256 differs from catalog metadata")
-    if by_key[envelope_key]["sha256"] != metadata["pointerSHA256"]:
-        raise PublishError(f"Staged {envelope_key} SHA-256 differs from {pointer_key}")
+    if namespace in SHARDED_NAMESPACES:
+        pointer, referenced = sharded_catalog_layout(
+            by_key[pointer_key]["path"].parents[2], namespace, metadata["revision"]
+        )
+        if (set(referenced) != set(metadata["immutableFiles"])
+                or pointer.get("parentRevision") != metadata["previousRevision"]
+                or pointer.get("parentManifestSHA256") != metadata["previousManifestSHA256"]):
+            raise PublishError("Staged sharded catalog does not match metadata")
+        if any((by_key[key]["sha256"], by_key[key]["size"]) != value for key, value in referenced.items()):
+            raise PublishError("Staged sharded catalog content hash or size differs from its manifest")
+    else:
+        envelope_key = f"{namespace}/releases/{metadata['revision']}/catalog-release.json"
+        if by_key[envelope_key]["sha256"] != metadata["pointerSHA256"]:
+            raise PublishError(f"Staged {envelope_key} SHA-256 differs from {pointer_key}")
     if scope_key is not None:
         scope_item = by_key[scope_key]
         if scope_item["tier"] != CATALOG_SCOPE:
@@ -464,20 +536,26 @@ def check_catalog_activation(metadata, store, public_base, fetch):
             raise PublishError(f"Cannot establish current {pointer_key} from public readback")
         if metadata["previousPointerSHA256"] is not None:
             raise PublishError(f"Active R2 {pointer_key} is missing; refusing implicit re-baseline")
-        return
+        return None
     if status != 200:
         raise PublishError(f"Cannot establish current {pointer_key} from public readback")
     live_sha = hashlib.sha256(body).hexdigest()
-    if state["sha256"] and live_sha != state["sha256"]:
+    if (state["sha256"] or namespace in SHARDED_NAMESPACES) and live_sha != state["sha256"]:
         raise PublishError(f"Cannot establish current {pointer_key} from public readback")
     if live_sha not in (metadata["previousPointerSHA256"], metadata["pointerSHA256"]):
         raise PublishError(f"Active R2 {pointer_key} changed before activation")
     if metadata["previousRevision"] is not None:
-        prev_key = f"{namespace}/releases/{metadata['previousRevision']}/catalog-release.json"
+        if namespace in SHARDED_NAMESPACES:
+            digest = metadata["previousManifestSHA256"]
+            prev_key = f"{namespace}/manifests/{digest}.json"
+        else:
+            digest = metadata["previousPointerSHA256"]
+            prev_key = f"{namespace}/releases/{metadata['previousRevision']}/catalog-release.json"
         prev_url = f"{public_base.rstrip('/')}/{quote(prev_key)}?r2v={secrets.token_hex(8)}"
         prev_status, _, prev_body = fetch(prev_url)
-        if prev_status != 200 or hashlib.sha256(prev_body).hexdigest() != metadata["previousPointerSHA256"]:
+        if prev_status != 200 or hashlib.sha256(prev_body).hexdigest() != digest:
             raise PublishError(f"Predecessor immutable release {prev_key} is missing or mismatched on R2")
+    return state
 
 
 def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, verify_all=False,
@@ -485,9 +563,10 @@ def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, v
     summary = {"uploaded": 0, "unchanged": 0, "verified": 0}
     nonce = secrets.token_hex(8)
     has_v2 = any(item["key"] == v2.LATEST for item in objects)
+    sharded_catalog = catalog_metadata is not None and catalog_metadata["namespace"] in SHARDED_NAMESPACES
     if catalog_metadata is not None:
         validate_primary_catalog_plan(objects, catalog_metadata)
-        if not dry_run:
+        if sharded_catalog or not dry_run:
             check_catalog_activation(catalog_metadata, store, public_base, fetch)
     for current in range(len(TIER_NAMES)):
         items = [item for item in objects if item["tier"] == current]
@@ -506,8 +585,16 @@ def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, v
                 record_verified_build(items[0], store, public_base, fetch)
         if catalog_metadata is not None and current in (POINTER, CATALOG_SCOPE) and not dry_run:
             # Recheck active catalog pointer and predecessor after immutable upload/readback.
-            check_catalog_activation(catalog_metadata, store, public_base, fetch)
+            active = check_catalog_activation(catalog_metadata, store, public_base, fetch)
+            if sharded_catalog:
+                # The ETag condition must come from this recheck, so the tier
+                # may hold only the namespace's single pointer.
+                if len(items) != 1:
+                    raise PublishError(f"Sharded catalog tier {TIER_NAMES[current]} expects one pointer, "
+                                       f"found {len(items)}")
+                states = [active]
         pending = []
+        pending_states = []
         for item, state in zip(items, states):
             matches = state is not None and state["sha256"] == item["sha256"] \
                 and state["content_type"] == item["content_type"] and state["cache_control"] == item["cache_control"]
@@ -518,12 +605,23 @@ def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, v
                 raise PublishError(f"Immutable object {item['key']} already exists with different bytes; "
                                    "publish known-good content under a new revision instead")
             pending.append(item)
+            pending_states.append(state)
         log(f"{TIER_NAMES[current]}: {len(pending)} to upload, {len(items) - len(pending)} unchanged")
         if dry_run:
             summary["uploaded"] += len(pending)
             continue
+        def put(item, state):
+            if not sharded_catalog:
+                store.put(item)
+            elif state is None:
+                store.put(item, "--if-none-match", "*")
+            elif state.get("etag"):
+                store.put(item, "--if-match", state["etag"])
+            else:
+                raise PublishError(f"R2 omitted the ETag for conditional write of {item['key']}")
+
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            list(pool.map(store.put, pending))
+            list(pool.map(put, pending, pending_states))
         summary["uploaded"] += len(pending)
         # Never activate a v2 or catalog pointer based solely on object metadata,
         # even on a retry. Read back every referenced immutable object.
@@ -624,6 +722,9 @@ def main(argv=None):
     mode.add_argument("--write-catalog-metadata", type=Path,
                       help="Write canonical primary-catalog publish metadata and exit")
     parser.add_argument("--catalog-metadata", type=Path, help="Metadata file for --primary-catalog")
+    parser.add_argument("--sharded-verifier", type=Path, help="Swift catalog publisher used to verify a v2 release")
+    parser.add_argument("--sharded-keys", type=Path, help="Pinned production public keys for sharded catalog verification")
+    parser.add_argument("--sharded-bundle", type=Path, help="Trusted v1 seed for the Yu-Gi-Oh! upgrade anchor")
     parser.add_argument("--namespace", choices=PRIMARY_CATALOG_NAMESPACES, help="Namespace for --write-catalog-metadata")
     parser.add_argument("--revision", type=int, help="Revision for --write-catalog-metadata")
     parser.add_argument("--previous-revision", type=int, help="Predecessor revision for --write-catalog-metadata")
@@ -657,6 +758,7 @@ def main(argv=None):
         if args.primary_prices:
             if args.public_base.rstrip("/") != R2_ORIGIN:
                 raise PublishError("Primary prices must use the approved R2 origin")
+
             def confirm_current():
                 confirm_r2_scopes(site)
 
@@ -675,9 +777,23 @@ def main(argv=None):
                 raise PublishError("Only the primary price publisher can change prices on R2")
             catalog_metadata = validate_catalog_metadata(
                 args.catalog_metadata.read_bytes(), expected_namespace=args.primary_catalog)
+            if args.primary_catalog in SHARDED_NAMESPACES:
+                if not (args.sharded_verifier and args.sharded_keys and args.sharded_bundle):
+                    raise PublishError("Sharded publication requires the Swift verifier, public keys and bundled anchor")
+                verified = subprocess.run([
+                    str(args.sharded_verifier), "verify-v2", "--expected-game", "yugioh", "--require-production-key",
+                    "true", "--keys", str(args.sharded_keys), "--site-root", str(site),
+                    "--bundle", str(args.sharded_bundle),
+                    "--expected-revision", str(catalog_metadata["revision"]),
+                ], check=False, capture_output=True, text=True)
+                if verified.returncode != 0:
+                    raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
         objects = plan(site, HostingRules.load(args.firebase_config))
+        if (any(item["key"].startswith("yugioh/v2/") for item in objects)
+                and args.primary_catalog != "yugioh/v2"):
+            raise PublishError("Use --primary-catalog to publish a verified sharded namespace")
         if args.primary_prices:
             # Scope files are authoritative catalog inputs on R2. This job only reads them.
             objects = [item for item in objects if item["key"].startswith("market-prices/")]
@@ -690,7 +806,7 @@ def main(argv=None):
             summary = publish(objects, store, args.public_base, dry_run=args.dry_run,
                               verify_all=args.verify_all, confirm_current=confirm_current,
                               record_build=args.primary_prices, catalog_metadata=catalog_metadata)
-    except (PublishError, ValueError, OSError) as error:
+    except (PublishError, ValueError, KeyError, TypeError, OSError) as error:
         print(f"R2 publish stopped: {error}", file=sys.stderr)
         return 1
 

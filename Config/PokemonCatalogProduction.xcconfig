@@ -27,3 +27,4 @@ POKEMON_CATALOG_ROLLOUT_MODE = remote-authority
 POKEMON_CATALOG_PINNED_KEYS = pokemon-catalog-production-2026-09-18-01:CEQfURmtxBTE170BLAk1hVcKgBmGAgVlR7hhSgO6CLI
 #include "MagicCatalogProduction.xcconfig"
 #include "OnePieceCatalogProduction.xcconfig"
+#include "YuGiOhCatalogProduction.xcconfig"

@@ -11,12 +11,15 @@ import shutil
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import r2_catalog_publish as r2
+from catalog_sharding import build_manifest_payload, build_pointer_payload, canonical_bytes, encode_url, sha256_hex
 import market_price_feeds as feeds
 import market_price_v2 as v2
+import yugioh_v2_publication as yugioh_publication
 
 PUBLIC = "https://catalog-staging.example.test"
 
@@ -83,10 +86,16 @@ class FakeBucket:
         if item is None:
             return None
         return {"sha256": item["sha256"], "content_type": item["content_type"],
-                "cache_control": item["cache_control"]}
+                "cache_control": item["cache_control"], "etag": item["sha256"]}
 
-    def put(self, item):
+    def put(self, item, *conditions):
         with self.lock:
+            existing = self.objects.get(item["key"])
+            if conditions == ("--if-none-match", "*") and existing is not None:
+                raise r2.PublishError("R2 rejected a concurrent create")
+            if conditions and conditions[0] == "--if-match" and (
+                    existing is None or existing["sha256"] != conditions[1]):
+                raise r2.PublishError("R2 rejected a concurrent replacement")
             self.puts.append(item["key"])
             self.objects[item["key"]] = {"body": item["path"].read_bytes(), "sha256": item["sha256"],
                                          "content_type": item["content_type"],
@@ -535,6 +544,113 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         self.root = Path(temp.name)
         self.rules = r2.HostingRules.load(ROOT / "firebase.json")
         self.bucket = FakeBucket()
+
+    def stage_sharded_catalog(self, revision, predecessor=None):
+        site = self.root / f"sharded-{revision}"
+        namespace = "yugioh/v2"
+        timestamp = "2026-12-03T00:00:00Z"
+
+        def envelope(payload):
+            # The transport tests exercise the verified artifact's structure.
+            # Signature verification is exercised by the native publisher.
+            return canonical_bytes({"keyID": "yugioh-production-fixture",
+                                    "payload": encode_url(canonical_bytes(payload)),
+                                    "signature": encode_url(bytes(64))})
+
+        previous_path = predecessor / namespace / "current.json" if predecessor else None
+        previous_manifest = next((predecessor / namespace / "manifests").glob("*.json")).stem if predecessor else None
+        shard_data = canonical_bytes({"fixtureRevision": revision})
+        shard_hash = sha256_hex(shard_data)
+        shard = f"{namespace}/shards/{shard_hash}.json"
+        manifest = build_manifest_payload(
+            game="yugioh", revision=revision, status="approved", generation=f"fixture-{revision}",
+            policy_version="fixture", captured_at=timestamp, review_id="fixture",
+            parent_revision=revision - 1 if predecessor else None, parent_manifest_sha256=previous_manifest,
+            summary={"printingCount": 1},
+            shard_entries=[{"id": "meta", "kind": "metadata", "path": shard,
+                            "sha256": shard_hash, "bytes": len(shard_data)}],
+        )
+        signed_manifest = envelope(manifest)
+        pointer = build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest, published_at=timestamp)
+        files = {shard: shard_data, pointer["manifestPath"]: signed_manifest,
+                 f"{namespace}/current.json": envelope(pointer)}
+        for key, data in files.items():
+            path = site / key
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        return site, r2.build_catalog_metadata(
+            site, namespace, revision, previous_revision=revision - 1 if predecessor else None,
+            previous_pointer_path=previous_path, rules=self.rules,
+        )
+
+    def test_sharded_catalog_verifies_all_references_and_writes_pointer_last(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        self.publish_catalog(first, metadata)
+        pointer = "yugioh/v2/current.json"
+        self.assertEqual(self.bucket.puts[-1], pointer)
+        self.assertEqual(self.bucket.objects[pointer]["cache_control"], "no-cache")
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        shard = next((second / "yugioh/v2/shards").glob("*.json"))
+        data = shard.read_bytes()
+        shard.write_bytes(b"corrupt")
+        with self.assertRaisesRegex(r2.PublishError, "content hash or size"):
+            self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (first / pointer).read_bytes())
+        shard.write_bytes(data)
+        self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.puts[-1], pointer)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (second / pointer).read_bytes())
+        for key in metadata["immutableFiles"]:
+            self.assertIn(key, self.bucket.objects)
+        self.assertEqual(self.publish_catalog(second, next_metadata)["uploaded"], 0)
+
+    def test_sharded_catalog_concurrent_pointer_change_refuses_stale_activation(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        self.publish_catalog(first, metadata)
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        pointer = "yugioh/v2/current.json"
+        put = self.bucket.put
+
+        def simulate_concurrent_change(item, *conditions):
+            if item["key"] == pointer:
+                self.bucket.objects[pointer]["sha256"] = "new-pointer-etag"
+            put(item, *conditions)
+
+        self.bucket.put = simulate_concurrent_change
+        with self.assertRaisesRegex(r2.PublishError, "concurrent replacement"):
+            self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.objects[pointer]["body"], (first / pointer).read_bytes())
+
+    def test_sharded_dry_run_checks_predecessor_without_uploading(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        expected = r2.plan(second, self.rules)
+        with self.assertRaisesRegex(r2.PublishError, "missing; refusing implicit re-baseline"):
+            r2.publish(expected, self.bucket, PUBLIC, dry_run=True, fetch=self.bucket.fetch,
+                       catalog_metadata=next_metadata)
+        self.assertEqual(self.bucket.puts, [])
+        self.publish_catalog(first, metadata)
+        self.bucket.puts.clear()
+        r2.publish(expected, self.bucket, PUBLIC, dry_run=True, fetch=self.bucket.fetch,
+                   catalog_metadata=next_metadata)
+        self.assertEqual(self.bucket.puts, [])
+
+    def test_yugioh_archive_transfers_only_the_approved_revision(self):
+        first, _ = self.stage_sharded_catalog(1)
+        second, metadata = self.stage_sharded_catalog(2, predecessor=first)
+        (second / "yugioh/v2/previous.json").write_bytes((first / yugioh_publication.POINTER).read_bytes())
+        metadata_path = self.root / "metadata.json"
+        metadata_path.write_bytes(feeds.packed(metadata))
+        archive = self.root / "candidate.zip"
+        yugioh_publication.pack(second, metadata_path, archive)
+        unpacked = self.root / "unpacked"
+        yugioh_publication.unpack(archive, unpacked)
+        self.assertEqual((unpacked / yugioh_publication.METADATA).read_bytes(), metadata_path.read_bytes())
+        r2.validate_primary_catalog_plan(r2.plan(unpacked / "site", self.rules), metadata)
+        with ZipFile(archive, "a") as zip_file:
+            zip_file.writestr("../unexpected.json", b"{}")
+        with self.assertRaisesRegex(ValueError, "unexpected or missing files"):
+            yugioh_publication.unpack(archive, self.root / "rejected")
 
     def stage_catalog(self, name, namespace, revision, payload, *, previous_revision=None, previous_pointer=None,
                       extra_files=(), scope_groups=None):
