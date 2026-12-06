@@ -314,7 +314,11 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     private var gamePricing = PriceQuoteService()
     func configureGamePricing(_ service: PriceQuoteService) { gamePricing = service }
     private var tcgdex = TCGdexService()
-    private let scryfall = ScryfallService()
+    private var scryfall = ScryfallService()
+
+    func setScryfallServiceForTesting(_ service: ScryfallService) {
+        scryfall = service
+    }
     private let importedResolver = ImportedCardResolver()
     private let fallbackService = ProductPriceService.shared
     private let sharedTransport = JustTCGTransport.shared
