@@ -555,8 +555,8 @@ final class PokemonCatalogSliceFTests: XCTestCase {
         )
         XCTAssertEqual(
             debugLocalSettings["TCGCSV_PRICE_BASE_URL"],
-            "https:/$()/catalog.scan-stash.com/market-prices/v1",
-            "Production pricing must remain on v1 by default until Stage 2 acceptance gates pass"
+            "https:/$()/catalog.scan-stash.com/market-prices/v2",
+            "Local Debug must inherit the production v2 price endpoint"
         )
 
         let projectFileURL = repositoryRoot
