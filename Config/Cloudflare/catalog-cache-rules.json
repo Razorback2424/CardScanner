@@ -22,7 +22,7 @@
         "description": "ScanStash staging: cache immutable catalog releases and v2 price builds, never store errors",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/releases/\") or starts_with(http.request.uri.path, \"/magic/v1/releases/\") or starts_with(http.request.uri.path, \"/one-piece/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v1/releases/\") or starts_with(http.request.uri.path, \"/market-prices/v2/builds/\") or starts_with(http.request.uri.path, \"/market-prices/v2/verified-builds/\"))",
+        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/releases/\") or starts_with(http.request.uri.path, \"/magic/v1/releases/\") or starts_with(http.request.uri.path, \"/one-piece/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v2/manifests/\") or starts_with(http.request.uri.path, \"/yugioh/v2/shards/\") or starts_with(http.request.uri.path, \"/market-prices/v2/builds/\") or starts_with(http.request.uri.path, \"/market-prices/v2/verified-builds/\"))",
         "action_parameters": {
           "cache": true,
           "edge_ttl": {
@@ -60,7 +60,7 @@
         "description": "ScanStash staging: bypass edge cache for mutable catalog pointers, scopes, and pricing markers",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (http.request.uri.path in {\"/v1/current.json\" \"/magic/v1/current.json\" \"/one-piece/v1/current.json\" \"/yugioh/v1/current.json\" \"/one-piece/v1/market-price-scope.json\" \"/yugioh/v1/market-price-scope.json\" \"/market-prices/v2/latest.json\" \"/market-prices/v2/history.json\" \"/market-prices/v1/last-updated.txt\"})",
+        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (http.request.uri.path in {\"/v1/current.json\" \"/magic/v1/current.json\" \"/one-piece/v1/current.json\" \"/yugioh/v1/current.json\" \"/yugioh/v2/current.json\" \"/one-piece/v1/market-price-scope.json\" \"/yugioh/v1/market-price-scope.json\" \"/market-prices/v2/latest.json\" \"/market-prices/v2/history.json\" \"/market-prices/v1/last-updated.txt\"})",
         "action_parameters": {
           "cache": false
         }
@@ -70,7 +70,7 @@
         "description": "ScanStash staging: bypass edge cache for publisher verification requests with nonce query parameters",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/\") or starts_with(http.request.uri.path, \"/magic/v1/\") or starts_with(http.request.uri.path, \"/one-piece/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v1/\") or starts_with(http.request.uri.path, \"/market-prices/\")) and (starts_with(http.request.uri.query, \"r2v=\") or http.request.uri.query contains \"&r2v=\" or starts_with(http.request.uri.query, \"v2r=\") or http.request.uri.query contains \"&v2r=\" or starts_with(http.request.uri.query, \"publication_check=\") or http.request.uri.query contains \"&publication_check=\")",
+        "expression": "(http.host eq \"catalog-staging.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/\") or starts_with(http.request.uri.path, \"/magic/v1/\") or starts_with(http.request.uri.path, \"/one-piece/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v2/\") or starts_with(http.request.uri.path, \"/market-prices/\")) and (starts_with(http.request.uri.query, \"r2v=\") or http.request.uri.query contains \"&r2v=\" or starts_with(http.request.uri.query, \"v2r=\") or http.request.uri.query contains \"&v2r=\" or starts_with(http.request.uri.query, \"publication_check=\") or http.request.uri.query contains \"&publication_check=\")",
         "action_parameters": {
           "cache": false
         }
@@ -86,7 +86,7 @@
         "description": "ScanStash production: cache immutable catalog releases and v2 price builds, never store errors",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/releases/\") or starts_with(http.request.uri.path, \"/magic/v1/releases/\") or starts_with(http.request.uri.path, \"/one-piece/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v1/releases/\") or starts_with(http.request.uri.path, \"/market-prices/v2/builds/\") or starts_with(http.request.uri.path, \"/market-prices/v2/verified-builds/\"))",
+        "expression": "(http.host eq \"catalog.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/releases/\") or starts_with(http.request.uri.path, \"/magic/v1/releases/\") or starts_with(http.request.uri.path, \"/one-piece/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v1/releases/\") or starts_with(http.request.uri.path, \"/yugioh/v2/manifests/\") or starts_with(http.request.uri.path, \"/yugioh/v2/shards/\") or starts_with(http.request.uri.path, \"/market-prices/v2/builds/\") or starts_with(http.request.uri.path, \"/market-prices/v2/verified-builds/\"))",
         "action_parameters": {
           "cache": true,
           "edge_ttl": {
@@ -124,7 +124,7 @@
         "description": "ScanStash production: bypass edge cache for mutable catalog pointers, scopes, and pricing markers",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog.scan-stash.com\") and (http.request.uri.path in {\"/v1/current.json\" \"/magic/v1/current.json\" \"/one-piece/v1/current.json\" \"/yugioh/v1/current.json\" \"/one-piece/v1/market-price-scope.json\" \"/yugioh/v1/market-price-scope.json\" \"/market-prices/v2/latest.json\" \"/market-prices/v2/history.json\" \"/market-prices/v1/last-updated.txt\"})",
+        "expression": "(http.host eq \"catalog.scan-stash.com\") and (http.request.uri.path in {\"/v1/current.json\" \"/magic/v1/current.json\" \"/one-piece/v1/current.json\" \"/yugioh/v1/current.json\" \"/yugioh/v2/current.json\" \"/one-piece/v1/market-price-scope.json\" \"/yugioh/v1/market-price-scope.json\" \"/market-prices/v2/latest.json\" \"/market-prices/v2/history.json\" \"/market-prices/v1/last-updated.txt\"})",
         "action_parameters": {
           "cache": false
         }
@@ -134,7 +134,7 @@
         "description": "ScanStash production: bypass edge cache for publisher verification requests with nonce query parameters",
         "action": "set_cache_settings",
         "enabled": true,
-        "expression": "(http.host eq \"catalog.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/\") or starts_with(http.request.uri.path, \"/magic/v1/\") or starts_with(http.request.uri.path, \"/one-piece/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v1/\") or starts_with(http.request.uri.path, \"/market-prices/\")) and (starts_with(http.request.uri.query, \"r2v=\") or http.request.uri.query contains \"&r2v=\" or starts_with(http.request.uri.query, \"v2r=\") or http.request.uri.query contains \"&v2r=\" or starts_with(http.request.uri.query, \"publication_check=\") or http.request.uri.query contains \"&publication_check=\")",
+        "expression": "(http.host eq \"catalog.scan-stash.com\") and (starts_with(http.request.uri.path, \"/v1/\") or starts_with(http.request.uri.path, \"/magic/v1/\") or starts_with(http.request.uri.path, \"/one-piece/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v1/\") or starts_with(http.request.uri.path, \"/yugioh/v2/\") or starts_with(http.request.uri.path, \"/market-prices/\")) and (starts_with(http.request.uri.query, \"r2v=\") or http.request.uri.query contains \"&r2v=\" or starts_with(http.request.uri.query, \"v2r=\") or http.request.uri.query contains \"&v2r=\" or starts_with(http.request.uri.query, \"publication_check=\") or http.request.uri.query contains \"&publication_check=\")",
         "action_parameters": {
           "cache": false
         }
