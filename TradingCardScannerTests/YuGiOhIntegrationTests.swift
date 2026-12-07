@@ -200,8 +200,8 @@ final class YuGiOhCandidateDeliveryTests: XCTestCase {
         let key = Curve25519.Signing.PrivateKey()
         let candidate = try envelope(object, revision: 1, key: key)
         let (manifest, snapshot) = try YuGiOhCandidateVerifier.verify(candidate, keys: ["yugioh-fixture":key.publicKey], now: .now)
-        XCTAssertEqual(snapshot.catalog.printingByID.count, 47_956)
-        XCTAssertEqual(snapshot.catalog.printingByID.values.filter(\.explicitSelectionSupported).count, 47_917)
+        XCTAssertEqual(snapshot.catalog.printingByID.count, 48_059)
+        XCTAssertEqual(snapshot.catalog.printingByID.values.filter(\.explicitSelectionSupported).count, 48_021)
         XCTAssertEqual(manifest.generation, snapshot.catalog.generation)
     }
 
@@ -2405,7 +2405,7 @@ final class YuGiOhCatalogTests: XCTestCase {
         let catalog = try YuGiOhCatalog.bundled.get()
         let rows = Array(catalog.printingByID.values)
         XCTAssertEqual(rows.count, 47_956)
-        XCTAssertEqual(rows.filter(\.explicitSelectionSupported).count, 47_917)
+        XCTAssertEqual(rows.filter(\.explicitSelectionSupported).count, 48_021)
         XCTAssertEqual(rows.filter { !$0.explicitSelectionSupported }.count, 39)
         XCTAssertEqual(rows.filter(\.isReference).count, 1_097)
         XCTAssertEqual(rows.filter { $0.isReference && $0.explicitSelectionSupported }.count, 1_088)
