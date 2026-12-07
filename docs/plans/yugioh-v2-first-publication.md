@@ -62,8 +62,8 @@ The owner approved first publication to the shared `scanstash-catalog-prod`
 bucket. The signed pointer will be served by both R2 hostnames. Production
 app activation stays off until physical acceptance passes.
 
-The [permanent workflow](../../.github/workflows/yugioh-v2-publication.yml)
-uses the existing `r2-catalog-production` credentials and publication lock.
+The shared [catalog publication workflow](../../.github/workflows/catalog-publication.yml)
+(`game: yugioh`) uses the existing `r2-catalog-production` credentials and publication lock.
 Only the workflow on `main` can run. An authenticated dry run verifies the
 signatures, seed anchor, exact upload plan and live predecessor. A separate
 manual publish dispatch requires the successful dry-run ID and its exact
@@ -80,10 +80,38 @@ Keep the release in draft. The ZIP contains only the signed site files and
 publication metadata. Merge the workflow, publisher changes and public pin
 to `main` before dispatching.
 
+### Revision 2 publication and readback (2026-12-07)
+
+[Production run 47870860212](https://github.com/Razorback2424/CardScanner/actions/runs/47870860212)
+used release asset `846106503` at workflow commit `371ca0af`. It uploaded 125
+immutable objects, then the pointer, and verified all 646 objects (520 were
+already present). Independent GETs on both R2 hostnames matched the signed
+revision 2 pointer `b7ea2632c4e24ca752fba64a96e9a6fae9f0bf8fbe8e741310ef03bf8b343a17`
+and manifest `1397e0dcc2d9a3200c4950f69bbb147b09e23fd5fed264d15982ff08e82874a8`.
+Both pointers returned `no-cache` and Cloudflare `DYNAMIC`. Both manifests
+returned `public,max-age=31536000,immutable`. The Swift verifier accepted the
+production signature and ancestry, including the independent revision 1
+anchor. Direct readback checked the SHA-256, size and immutable cache headers
+of all 644 shards on each hostname. Every printing in the reviewed collection
+baseline resolves.
+
+The two signed catalogs contain 47,956 and 48,059 printings. All 47,956 prior
+printing identities match. The quote audit found 150 prior provider-market
+observations missing and zero new non-null quotes. Of those 150 editions, 149
+now carry listing-only evidence and one carries independently reviewed
+evidence. The app permits only one observation per printing edition. Keep the
+published revision 2 as the parent of any corrective release.
+
+The unsigned revision 3 draft restores the 149 listing-only quotes with their
+original evidence, keeps the independently reviewed edition, and adds no new
+quotes. Catalog and ownership validation passed against live revision 2's
+manifest and the original collection baseline. The draft needs review of the
+remaining edition and production approval before signing or publication.
+
 ### Review and approve in Actions
 
-1. Open **Actions → Yu-Gi-Oh! v2 publication → Run workflow** on `main`.
-   Select `dry-run`, enter the asset ID, and leave the approval fields blank.
+1. Open **Actions → Catalog v2 publication → Run workflow** on `main`.
+   Select game `yugioh` and `dry-run`, enter the asset ID, and leave the approval fields blank.
 2. Review the completed run's summary and R2 plan in the log. Confirm revision
    1 and pointer SHA-256
    `91b180e97d36d6cea8d8af6f903e8f70910b27a5c91c2328cc51d69605d4fbff`.
@@ -108,7 +136,7 @@ python3 scripts/r2_catalog_publish.py --site "$YGO_SITE" \
   --write-catalog-metadata "$YGO_CANDIDATE/catalog-publish-metadata.json" \
   --namespace yugioh/v2 --revision 2 --previous-revision 1 \
   --previous-pointer "$YGO_SITE/yugioh/v2/previous.json"
-python3 scripts/yugioh_v2_publication.py pack "$YGO_SITE" \
+python3 scripts/publish_catalog.py yugioh pack "$YGO_SITE" \
   "$YGO_CANDIDATE/catalog-publish-metadata.json" "$YGO_CANDIDATE/yugioh-v2-candidate.zip"
 ```
 

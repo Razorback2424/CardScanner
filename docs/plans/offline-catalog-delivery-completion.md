@@ -34,9 +34,9 @@ The ledger has four states:
 | 4.0–4.9 · Magic builder, ledger, reader, seed, channel, pricing, Browse, scan, publication | Complete or Ready | #125 and #126 are on `main`. The ledger (8,556 rows, every row dispositioned), D9 holds, daily refresh and outage reporting are in #127. Seed growth is 3.42%, with no cold-launch regression (simulator). |
 | 4.10 · Magic cutover and acceptance | Ready | The activation is [#129](https://github.com/Razorback2424/CardScanner/pull/129). Shadow parity is automated in `magic-catalog.yml`. The device gate is owner item O2. |
 | P5 · Scryfall data rules | Owner decision recorded, one question open | [Assessment](offline-catalog-delivery-stage-4.md#p5--scryfall-data-rules-assessment-owner-2026-12-06). Public redistribution of processed catalog files is still ambiguous. |
-| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Outstanding | Each game has its own publication path today: `yugioh-v2-publication.yml`, `magic-catalog.yml`, `one-piece-catalog.yml`, `pokemon-catalog.yml`, and the price jobs in `yugioh-catalog.yml`. |
+| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared workflow published Yu-Gi-Oh! revision 2. Magic's daily refresh uses the shared tool. Separate price publication and the later game rollouts remain open. |
 | Stage 5 · remove superseded code, formats, caches, workflows and migration config | Outstanding | Ordered per game below. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
-| Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Outstanding | — |
+| Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Partial | The [reference](../catalog-delivery.md) is on `main`. Archiving superseded per-game hosting sections remains open. |
 
 **Baseline versus regression.** One failure in the #127 CI run, `JustTCGContractTests.testExactMagicProductLookupAcrossAllReviewedReleaseFamilies`, was an interaction with the ported D9 table, not a baseline failure. The contract test now runs with an empty hold table. A new test pins the hold for the ten reviewed proofs the ledger flags (`4f97b619`); those ten rows are listed for the next ledger pass. The known full-suite baseline failures (LR03 centering, StoreKit and others) are tracked in the [documentation audit](documentation_audit.md) and are not migration regressions.
 
@@ -71,7 +71,7 @@ A2 and A3 are independent. Each reverts on its own.
 
 | PR | Content | Acceptance |
 | --- | --- | --- |
-| B1 | **v2 corrective publication.** `yugioh_v2_publication.py` (later `publish_catalog.py yugioh`) builds revision N+1 from a known-good revision's content. It uses the existing builder, signing and R2 publisher. `catalog_roll_forward.py` stays v1-only. | Script tests show three things. A bad revision N is followed by N+1 with N−1's printings. `YuGiOhCatalog.validateTransition` accepts N → N+1, so nothing is dropped or re-identified and capture dates don't go backwards. A publisher dry run verifies the signed tree. |
+| B1 | **v2 corrective publication.** `yugioh_catalog_v2.py build` prepares revision N+1 and `publish_catalog.py yugioh` verifies the signed candidate and publishes it to R2. `catalog_roll_forward.py` stays v1-only. | The app verifies the transition, with all prior printing identities preserved and a capture date that does not go backwards. A publisher dry run verifies the signed tree. |
 | B2 | **Bundled-seed refresh.** The app can bundle the signed v2 tree of an approved hosted revision. The bootstrap then trusts that signed manifest, verified against the production pin, as its anchor. The v1 `legacyV1AnchorSHA256` path stays valid for revision 1. | Native tests cover several cases: launching fresh offline from a refreshed seed, upgrading from a revision-1 install, and hosted revisions at, above and below the seed's revision. The parity, bundle and cold-launch gates pass. |
 | B3 | **Owned-printing compatibility check.** A tool and CI step fail a publication, or a rollback revert, when any printing in the collection baseline, or in a supplied redacted ID list, would stop resolving in the target catalog. | Unit tests cover both outcomes; the check is wired into the Yu-Gi-Oh! publication workflow. |
 
@@ -110,6 +110,15 @@ The order puts the lowest risk first:
 
 **D1/D7 progress (2026-12-07).**
 
+Yu-Gi-Oh! revision 2 published successfully through the shared workflow
+([production run 47870860212](https://github.com/Razorback2424/CardScanner/actions/runs/47870860212),
+[approved dry run 47867002219](https://github.com/Razorback2424/CardScanner/actions/runs/47867002219)).
+This satisfies the operational gate for retiring the standalone publisher.
+Track B remains open. The comparison with the signed revision 1 tree found
+150 missing provider quotes. Hold the revision 2 bundled seed and D2 pending
+the price reconciliation and the remaining Track B checks. See the
+[revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
 Done:
 - [`docs/catalog-delivery.md`](../catalog-delivery.md), the shared publishing tool `scripts/publish_catalog.py` and the shared workflow `catalog-publication.yml` cover Yu-Gi-Oh! and Magic.
 - Magic's daily R2 publish step calls the tool.
@@ -119,7 +128,6 @@ Change from the plan: the tool has no `--local` flag. Its commands run the same 
 Still open:
 - The price publication workflow.
 - Archiving the per-game hosting sections under `docs/legacy/`.
-- Removing `yugioh-v2-publication.yml` once `catalog-publication.yml` has published Yu-Gi-Oh! once.
 
 ## Owner decisions and actions
 

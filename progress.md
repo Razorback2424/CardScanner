@@ -1,3 +1,21 @@
+# 2026-12-07 — Yu-Gi-Oh! revision 2 readback and price audit
+
+The shared workflow published the approved revision 2. Both R2 hostnames
+matched the signed pointer and manifest. The Swift verifier accepted the
+production signatures and both trusted anchor checks. Revision 2 adds 103
+printings and preserves the identities of all 47,956 prior printings. The
+signed-catalog comparison found 150 missing prior market quotes and no added
+quotes. The bundled seed and D2 remain pending. See the
+[readback](docs/plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
+The [local-first rule](https://github.com/Razorback2424/CardScanner/pull/144)
+merged after readback. The signed revision 8 One Piece live envelope matched
+the reviewed revision 9 candidate's predecessor. [PR #146](https://github.com/Razorback2424/CardScanner/pull/146)
+merged after its One Piece and market checks passed. The cancelled Pokémon
+job was reproduced at `24c12e34`: 94 package tests, zero failures, one skip,
+plus the Release publisher build, hosting configuration and recorded fixture
+validation.
+
 # 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
 
 Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
