@@ -56,7 +56,7 @@ One tool and one workflow cover every channel game:
      - the checkout is clean and matches `origin/main` apart from the script;
      - the receipt comes from a successful dry run on the same commit and matches byte for byte.
   4. `thaw` restores each environment's recorded settings and branch rules and each workflow's recorded state. It checks the result against the record.
-- Credentials for local publication come from the login keychain: `scanstash-r2-access-key-id`, `scanstash-r2-secret-access-key`, `scanstash-cloudflare-cache-purge-token` and `scanstash-firebase-service-account` (One Piece only). Non-secret settings come from the `r2-catalog-production` environment variables. Evidence (logs, receipts, the freeze record) is kept under `/Volumes/T7/CodexBuild/catalog-publication-evidence` and is never committed.
+- Credentials for local publication come from the login keychain: `scanstash-r2-access-key-id`, `scanstash-r2-secret-access-key`, `scanstash-cloudflare-cache-purge-token` and `scanstash-firebase-service-account` (One Piece only; its rollback-readiness check also needs `roles/monitoring.viewer`). Non-secret settings come from the `r2-catalog-production` environment variables. Evidence (logs, receipts, the freeze record) is kept under `/Volumes/T7/CodexBuild/catalog-publication-evidence` and is never committed.
 - A per-game workflow is removed only after the shared workflow has published that game once.
 
 ## Keys
@@ -85,7 +85,7 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 
 | Game | Delivery today | Trusted fresh-install anchor | Next |
 | --- | --- | --- | --- |
-| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 2 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
+| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
 | Lorcana | Bundled catalog only; v2 (`lorcana/v2`) built and off by default | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | O4 key, revision 1, activation (C1) |
 | One Piece | Signed v1 envelope | Added in C2 | C2 |
