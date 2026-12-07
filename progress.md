@@ -1,3 +1,19 @@
+# 2026-12-07 — Local publication of Yu-Gi-Oh! revision 3 and the One Piece revision 9 backup
+
+GitHub refused to cancel or delete two queued runs, so `scripts/publish_catalog_locally.sh freeze`
+left the five production environments with a branch rule no ref can match and disabled the
+production-writing workflows. Dry runs from the publication commit reproduced the reviewed
+receipts byte for byte. Yu-Gi-Oh! revision 3 (pointer `adc68c2c…`, parent revision 2) is live on
+both hosts. All 644 shards and the manifest hash-check, and the pointer is served `no-cache`. The
+One Piece revision 9 R2 objects were unchanged. Firebase now serves revision 9 (`5fe6bcd0…`) and
+its price scope.
+
+The local readiness check could not read Cloud Monitoring: the Keychain Firebase account lacks
+`roles/monitoring.viewer`. The scheduled readiness workflow, dispatched afterwards in strict mode
+(run `47938217819`), reported READY. `thaw` restored every environment and workflow to its
+recorded state. The two queued runs cannot regress production: the publisher moves a pointer
+only from its predecessor or to itself.
+
 # 2026-12-07 — Catalog production handoff
 
 [#147](https://github.com/Razorback2424/CardScanner/pull/147) retired the old
