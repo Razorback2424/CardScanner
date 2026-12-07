@@ -1,3 +1,28 @@
+# 2026-12-07 — Catalog production handoff
+
+[#147](https://github.com/Razorback2424/CardScanner/pull/147) retired the old
+Yu-Gi-Oh! workflow. [#139](https://github.com/Razorback2424/CardScanner/pull/139)
+merged the Lorcana implementation with activation disabled. The 20-shard
+unsigned Lorcana revision 1 matched the bundled catalog, and the Swift
+publisher signed and verified it in a test-key rehearsal. The production
+pin is still empty.
+
+Revision 2's quote retention matched by printing, edition and evidence
+kind, so 149 listing-only replacements never matched their old market
+quotes. A separately reviewed record occupied the one remaining edition
+slot. The complete-set regression covers missing and changed slots as
+well as new quotes. The signed revision 1 and 2 trees and unsigned revision
+3 tree contain 58,567, 58,417 and 58,566 non-null quotes respectively.
+Exactly 149 observations changed between revisions 2 and 3. All 149 match
+revision 1 in full, and Unlimited Inaba White Rabbit is the sole approved
+exception. #142 moves directly to verified revision 3.
+
+One Piece signing run `47878028147` passed. The independently verified
+revision 9 envelope passed local publication staging and round-trips through
+the existing 67-shard C2 builder. Production publication awaits approval.
+See the [owner handoff](docs/plans/offline-catalog-production-handoff.md)
+for the exact signing and publication inputs.
+
 # 2026-12-07 — One Piece revision 9 signed publication preflight
 
 Signing run `47878028147` succeeded. The production pin, reviewed payload,

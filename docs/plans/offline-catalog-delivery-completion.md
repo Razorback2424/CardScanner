@@ -31,7 +31,7 @@ The ledger has four states:
 | 3.7 · Yu-Gi-Oh! authority cutover, collection upgrade test, offline relaunch | Complete except device evidence (waived, O2) | [#127](https://github.com/Razorback2424/CardScanner/pull/127) and the activation [#128](https://github.com/Razorback2424/CardScanner/pull/128) merged 2026-12-07. |
 | 3.7 · Yu-Gi-Oh! v2 revision 1 published and verified | Complete | #124; [handoff](yugioh-v2-first-publication.md). |
 | 3.7 · Yu-Gi-Oh! recovery beyond revision 1 | Partial | The revision M + 1 builder, signed-seed refresh and owned-printing checks are on `main` (#131, #133–#135, #143). Owner-signed revision 2 is live and all prior printing identities resolve. The quote audit, draft revision 3 and remaining acceptance checks are in the [revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07). |
-| 3.8 · Lorcana on the v2 channel | Partial | C1 implementation and local acceptance in [#139](https://github.com/Razorback2424/CardScanner/pull/139). Production pin, publication and activation remain; see [C1 status](#c1--lorcana-status-2026-12-07). |
+| 3.8 · Lorcana on the v2 channel | Partial | C1 implementation and local acceptance merged in [#139](https://github.com/Razorback2424/CardScanner/pull/139). Production pin, publication and activation remain; see [C1 status](#c1--lorcana-status-2026-12-07). |
 | 3.8 · One Piece on the v2 channel | Partial | Signed v1 revision 8 is live. [Revision 9](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147) passed signed-artifact preflight and awaits publication approval. [#141](https://github.com/Razorback2424/CardScanner/pull/141) losslessly round-trips the exact signed revision 9 envelope into 67 v2 shards. C2 rollout uses the final published v1 baseline after C1. |
 | 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Outstanding | Live on the signed v1 pointer and snapshot; the newest checked-in production payload is `publisher/pokemon/production/revision-25`. |
 | 3.9 · Stage 3 budget and device sign-off | Outstanding | Needs the device protocol, or an explicit owner waiver for each stage. |
@@ -163,11 +163,16 @@ Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af8792
 Yu-Gi-Oh! revision 2 published successfully through the shared workflow
 ([production run 47870860212](https://github.com/Razorback2424/CardScanner/actions/runs/47870860212),
 [approved dry run 47867002219](https://github.com/Razorback2424/CardScanner/actions/runs/47867002219)).
-This satisfies the operational gate for retiring the standalone publisher.
+This satisfied the operational gate. [#147](https://github.com/Razorback2424/CardScanner/pull/147)
+retired the standalone publisher.
 Track B remains open. The comparison with the signed revision 1 tree found
 150 missing provider quotes. Hold the revision 2 bundled seed and D2 pending
 the price reconciliation and the remaining Track B checks. See the
 [revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
+The [production handoff](offline-catalog-production-handoff.md) records the
+exact Yu-Gi-Oh! revision 3 signing inputs, the verified One Piece revision 9
+publication inputs and the separate Lorcana key and publication steps.
 
 Done:
 - [`docs/catalog-delivery.md`](../catalog-delivery.md), the shared publishing tool `scripts/publish_catalog.py` and the shared workflow `catalog-publication.yml` cover Yu-Gi-Oh! and Magic.

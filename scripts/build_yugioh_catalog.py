@@ -790,11 +790,10 @@ def all_printings(seed):
 def keep_published_prices(seed, previous):
     """Ship no new bundled TCGCSV price snapshot (completion plan decision O6).
 
-    Until commercial licensing for mirrored prices is settled, every provider
-    quote a published printing carried stays exactly as published, with its
-    snapshot hash and timestamp. A provider observation that was never
-    published keeps its membership evidence but no quote. Independently
-    reviewed receipts are the owner's own evidence and are left alone.
+    Retain the exact published market observation for a still-admitted
+    edition, including its snapshot hash and timestamp. New provider
+    observations keep their membership evidence with no quote.
+    Independently reviewed evidence takes precedence in its edition's slot.
     Returns how many observations changed.
     """
     if not previous:
