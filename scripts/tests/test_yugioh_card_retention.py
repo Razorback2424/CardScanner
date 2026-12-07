@@ -90,3 +90,31 @@ class KeepPublishedPricesTests(unittest.TestCase):
         self.assertEqual(builder.keep_published_prices(seed, None), 0)
         self.assertEqual(builder.keep_published_prices(seed, json.loads(json.dumps(seed))), 0)
         self.assertEqual(seed["generation"], "g")
+
+    def test_listing_refresh_keeps_published_market_quote_and_snapshot(self):
+        quote = self.observation(5.0, "a")
+        previous = {"printings": [{"id": P1, "m": [quote]}]}
+        listing = self.observation(None, "b", kind="providerListing")
+        seed = {"generation": "g", "printings": [{"id": P1, "m": [listing]}]}
+
+        self.assertEqual(builder.keep_published_prices(seed, previous), 1)
+        self.assertEqual(seed["printings"][0]["m"], [quote])
+
+    def test_missing_market_observation_is_restored_only_for_an_admitted_edition(self):
+        quote = self.observation(5.0, "a")
+        previous = {"printings": [{"id": P1, "m": [quote]}, {"id": P2, "m": [quote]}]}
+        admitted = {"id": P1, "e": [quote["e"]], "m": []}
+        unadmitted = {"id": P2, "e": [], "m": []}
+        seed = {"generation": "g", "printings": [admitted, unadmitted]}
+
+        self.assertEqual(builder.keep_published_prices(seed, previous), 1)
+        self.assertEqual(admitted["m"], [quote])
+        self.assertEqual(unadmitted["m"], [])
+
+    def test_independently_reviewed_lane_retains_its_evidence(self):
+        previous = {"printings": [{"id": P1, "m": [self.observation(5.0, "a")]}]}
+        reviewed = self.observation(None, "b", kind="independentlyReviewed")
+        seed = {"generation": "g", "printings": [{"id": P1, "m": [reviewed]}]}
+
+        self.assertEqual(builder.keep_published_prices(seed, previous), 0)
+        self.assertEqual(seed["printings"][0]["m"], [reviewed])
