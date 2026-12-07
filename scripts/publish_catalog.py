@@ -35,7 +35,8 @@ import tempfile
 from typing import Callable, Iterator
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from r2_catalog_publish import sha256, sharded_catalog_layout, validate_catalog_metadata
+from r2_catalog_publish import (sha256, sharded_catalog_layout, validate_catalog_metadata,
+                                yugioh_original_anchor_arguments)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -110,6 +111,8 @@ class Game:
     keys: Callable[[Path], dict[str, str]]
     anchors: Callable[[bool], tuple[list[str], list[str]]]
     compatibility_check: bool
+    # Verifier anchor sets every candidate must also satisfy, independently of the refreshable seed.
+    pinned_anchors: Callable[[], list[list[str]]] = lambda: []
 
     @property
     def pointer(self) -> str:
@@ -117,7 +120,9 @@ class Game:
 
 
 GAMES = {
-    "yugioh": Game("yugioh/v2", ROOT / "Config/YuGiOhCatalogProduction.xcconfig", yugioh_keys, yugioh_anchors, True),
+    "yugioh": Game("yugioh/v2", ROOT / "Config/YuGiOhCatalogProduction.xcconfig", yugioh_keys, yugioh_anchors, True,
+                   # Builds still bundling revision 1's catalog must chain to every candidate.
+                   lambda: [yugioh_original_anchor_arguments()]),
     "magic": Game("magic/v2", ROOT / "Config/MagicCatalogProduction.xcconfig", magic_keys, magic_anchors, False),
 }
 
@@ -192,11 +197,12 @@ def verify(game_name: str, site: Path, *, expected_revision: int | None, genesis
     game = GAMES[game_name]
     verifier_anchors, _ = game.anchors(genesis)
     with tools(game, publisher) as (keys, binary):
-        command = [str(binary), "verify-v2", "--keys", str(keys), "--expected-game", game_name,
-                   "--require-production-key", "true", "--site-root", str(site), *verifier_anchors]
-        if expected_revision is not None:
-            command += ["--expected-revision", str(expected_revision)]
-        subprocess.run(command, check=True)
+        for anchors in (verifier_anchors, *game.pinned_anchors()):
+            command = [str(binary), "verify-v2", "--keys", str(keys), "--expected-game", game_name,
+                       "--require-production-key", "true", "--site-root", str(site), *anchors]
+            if expected_revision is not None:
+                command += ["--expected-revision", str(expected_revision)]
+            subprocess.run(command, check=True)
     if game.compatibility_check:
         # No held printing may stop resolving (completion plan B3).
         subprocess.run([sys.executable, str(SCRIPTS / "catalog_compatibility.py"), game_name, "--target", str(site)],
