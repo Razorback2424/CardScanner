@@ -69,7 +69,12 @@ class PublishCatalogTests(unittest.TestCase):
         self.assertIn("--require-production-key", calls[0])
         self.assertEqual(calls[0][-2:], ["--expected-revision", "2"])
         self.assertIn("--bundle", calls[0])
-        self.assertEqual(calls[1][1:], [str(ROOT / "scripts/catalog_compatibility.py"), "yugioh", "--target", "site"])
+        pinned = json.loads((ROOT / "publisher/yugioh/v2-publication-anchor.json").read_text())["legacyV1AnchorSHA256"]
+        self.assertEqual(calls[1][1:2], ["verify-v2"])
+        self.assertIn("--legacy-v1-anchor", calls[1])
+        self.assertEqual(calls[1][calls[1].index("--legacy-v1-anchor") + 1], pinned)
+        self.assertNotIn("--bundle", calls[1])
+        self.assertEqual(calls[2][1:], [str(ROOT / "scripts/catalog_compatibility.py"), "yugioh", "--target", "site"])
 
     def test_magic_publish_uses_its_namespace_anchor_and_dry_run(self):
         code, calls = self.run_with_fake_tools(["magic", "publish", "--site", "site", "--metadata", "m.json",

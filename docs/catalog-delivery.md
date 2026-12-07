@@ -39,6 +39,7 @@ One tool and one workflow cover every channel game:
 - `scripts/publish_catalog.py <game> keys | pack | unpack | verify | publish`
   - Game differences are data in its `GAMES` table: namespace, production pin, trusted anchors, and whether the held-printing compatibility check applies.
   - `verify` runs the Swift verifier and, for Yu-Gi-Oh!, `catalog_compatibility.py`. A held printing that would stop resolving fails it.
+  - Yu-Gi-Oh! is verified twice: once against the anchors the current app seed provides, and once against only the pinned revision-1 anchor in `publisher/yugioh/v2-publication-anchor.json`. `publish` does the same through `r2_catalog_publish.py`. Builds that still bundle revision 1's catalog can therefore always install a new revision, even after a seed refresh.
   - `publish` wraps `r2_catalog_publish.py`. It writes immutable objects first, moves the pointer last, then reads everything back. Without `--dry-run` it writes to production.
   - The commands work the same on a workstation and in Actions. Credentials come from the environment.
 - `.github/workflows/catalog-publication.yml` is for owner-signed releases:
