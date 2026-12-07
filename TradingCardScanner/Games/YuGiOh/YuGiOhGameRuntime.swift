@@ -142,6 +142,32 @@ enum YuGiOhBundledLaunch {
         }
     }
 
+    /// Every printing ID in the bundled seed, read from its verified set
+    /// shards without building the catalog.
+    static func seedPrintingIDs(bundle: Bundle = .main) throws -> Set<UUID> {
+        struct Row: Decodable { let id: String }
+        struct SetShard: Decodable { let printings: [Row]; let referencePrintings: [Row]? }
+        let manifest = try verifiedSeedManifest(bundle: bundle)
+        guard let directory = seedURL(bundle: bundle)?.deletingLastPathComponent() else {
+            throw YuGiOhCatalog.LoadError.missingResource
+        }
+        var ids = Set<UUID>()
+        for entry in manifest.payload.shards where entry.kind == .set {
+            try autoreleasepool {
+                let data = try Data(contentsOf: directory.appendingPathComponent(entry.path), options: .mappedIfSafe)
+                guard data.count == entry.bytes, CatalogChannelWire.sha256Hex(data) == entry.sha256 else {
+                    throw YuGiOhCatalog.LoadError.invalidRow(entry.id)
+                }
+                let shard = try JSONDecoder().decode(SetShard.self, from: data)
+                for row in shard.printings + (shard.referencePrintings ?? []) {
+                    guard let id = UUID(uuidString: row.id) else { throw YuGiOhCatalog.LoadError.invalidRow(row.id) }
+                    ids.insert(id)
+                }
+            }
+        }
+        return ids
+    }
+
     static func verifiedSeedManifest(bundle: Bundle = .main) throws -> VerifiedCatalogManifest {
         guard let url = seedURL(bundle: bundle) else { throw YuGiOhCatalog.LoadError.missingResource }
         let manifest = try CatalogChannelWire.verifyUnsignedManifest(

@@ -130,6 +130,44 @@ actor CollectionStoreDigestActor: BackgroundModelActor {
     func make(storeID: UUID) throws -> CollectionStoreDigest {
         try CollectionStoreDigester.make(in: modelContext, storeID: storeID)
     }
+
+    /// Provider IDs of raw-card rows for one game.
+    func ownedPrintingIDs(game: CardGame) throws -> [String] {
+        let raw = game.rawValue
+        let rawCard = CollectionItemKind.rawCard.rawValue
+        return try modelContext.fetch(FetchDescriptor<CollectedCard>(
+            predicate: #Predicate { $0.game == raw && $0.itemKindRaw == rawCard }
+        )).map(\.providerID)
+    }
+}
+
+/// Whether reverting the Yu-Gi-Oh! v2 activation is safe for this collection
+/// (rollback beyond revision 1, step 2): the reverted build reads only its
+/// bundled seed, so every owned Yu-Gi-Oh! printing must be in it. Counts
+/// only; no printing IDs leave the device.
+struct YuGiOhRollbackCompatibility: Codable, Equatable, Sendable {
+    var ownedPrintingCount: Int
+    var outsideBundledSeedCount: Int
+    var revertIsSafe: Bool
+
+    init(ownedPrintingIDs: some Sequence<String>, seedPrintingIDs: Set<UUID>) {
+        let owned = Set(ownedPrintingIDs)
+        ownedPrintingCount = owned.count
+        outsideBundledSeedCount = owned.filter { id in
+            guard let uuid = UUID(uuidString: id) else { return true }
+            return !seedPrintingIDs.contains(uuid)
+        }.count
+        revertIsSafe = outsideBundledSeedCount == 0
+    }
+
+    static func evaluate(container: ModelContainer) async throws -> Self {
+        let worker = await CollectionStoreDigestActor.makeBackground(modelContainer: container)
+        let owned = try await worker.ownedPrintingIDs(game: .yuGiOh)
+        let seed = try await Task.detached(priority: .utility) {
+            try YuGiOhBundledLaunch.seedPrintingIDs()
+        }.value
+        return Self(ownedPrintingIDs: owned, seedPrintingIDs: seed)
+    }
 }
 
 struct CloudSyncDiagnosticsSnapshot: Codable, Equatable, Sendable {
@@ -146,6 +184,7 @@ struct CloudSyncDiagnosticsSnapshot: Codable, Equatable, Sendable {
     var lastBootstrapErrorCategory: String?
     var generatedAt: Date
     var magicShadowParity: MagicCatalogShadowDiagnostics? = nil
+    var yugiohRollback: YuGiOhRollbackCompatibility? = nil
 }
 
 private struct CanonicalStore: Codable {

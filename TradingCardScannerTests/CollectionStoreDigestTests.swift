@@ -40,6 +40,40 @@ final class CollectionStoreDigestTests: XCTestCase {
         XCTAssertFalse(aliases.contains(imported.priceKey))
     }
 
+    func testYuGiOhRollbackCheckCountsOwnedPrintingsOutsideTheBundledSeed() async throws {
+        let seedIDs = try YuGiOhBundledLaunch.seedPrintingIDs()
+        XCTAssertGreaterThan(seedIDs.count, 40_000)
+        let inSeed = try XCTUnwrap(seedIDs.first).uuidString.lowercased()
+        let addedLater = "0f0f0f0f-0000-4000-8000-000000000001"
+        XCTAssertFalse(seedIDs.contains(try XCTUnwrap(UUID(uuidString: addedLater))))
+
+        let container = try makeContainer()
+        let context = container.mainContext
+        func row(_ id: String, variant: String) -> CollectedCard {
+            CollectedCard(collectionKey: "\(CardGame.yuGiOh.rawValue):\(id)#\(variant)", game: .yuGiOh,
+                providerID: id, name: "Fixture", setName: "Fixture", setCode: "FIX", cardNumber: "FIX-EN001",
+                rarity: "Common", imageURL: nil, thumbnailURL: nil, variant: .normal, variantResolution: .userConfirmed)
+        }
+        context.insert(row(inSeed, variant: "unlimited"))
+        context.insert(row(inSeed, variant: "first"))
+        try context.save()
+
+        let safe = try await YuGiOhRollbackCompatibility.evaluate(container: container)
+        XCTAssertEqual(safe, YuGiOhRollbackCompatibility(ownedPrintingIDs: [inSeed], seedPrintingIDs: seedIDs))
+        XCTAssertEqual(safe.ownedPrintingCount, 1)
+        XCTAssertTrue(safe.revertIsSafe)
+
+        context.insert(row(addedLater, variant: "unlimited"))
+        try context.save()
+        let unsafe = try await YuGiOhRollbackCompatibility.evaluate(container: container)
+        XCTAssertEqual(unsafe.ownedPrintingCount, 2)
+        XCTAssertEqual(unsafe.outsideBundledSeedCount, 1)
+        XCTAssertFalse(unsafe.revertIsSafe)
+
+        let json = String(decoding: try JSONEncoder().encode(unsafe), as: UTF8.self)
+        XCTAssertFalse(json.contains(addedLater), "Counts only; printing IDs stay on the device")
+    }
+
     private let storeID = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
     private let fixedDate = Date(timeIntervalSinceReferenceDate: 1234)
 

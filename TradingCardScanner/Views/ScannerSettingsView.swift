@@ -717,6 +717,8 @@ private struct SettingsContentView: View {
             do {
                 let digest = try await CollectionStoreDigester.makeIsolated(from: container, storeID: storeID)
                 let magicShadowParity = await runtimes?.magicShadowDiagnostics()
+                // Optional: a seed that cannot load leaves the field out rather than failing the export.
+                let yugiohRollback = try? await YuGiOhRollbackCompatibility.evaluate(container: container)
                 guard storageGeneration.isCurrent(token) else { return }
                 let snapshot = CloudSyncDiagnosticsSnapshot(
                     schemaVersion: 1,
@@ -731,7 +733,8 @@ private struct SettingsContentView: View {
                     digest: digest,
                     lastBootstrapErrorCategory: TradingCardScannerApp.lastBootstrapErrorCategory,
                     generatedAt: .now,
-                    magicShadowParity: magicShadowParity
+                    magicShadowParity: magicShadowParity,
+                    yugiohRollback: yugiohRollback
                 )
                 diagnosticsDocument = JSONExportDocument(
                     data: try CollectionStoreDigester.redactedJSON(for: snapshot)

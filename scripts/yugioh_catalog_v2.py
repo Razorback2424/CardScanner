@@ -23,6 +23,8 @@ from catalog_sharding import (
     require_allowed_keys,
     sha256_hex,
     validate_global_partition_uniqueness,
+    validate_manifest_payload,
+    validate_signed_envelope_bytes,
     verify_sharded_tree,
     write_sharded_tree,
 )
@@ -657,6 +659,99 @@ def validate_yugioh_v2_assembled(
     return assembled
 
 
+def load_parent_release(parent_manifest: Path, revision: int) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Read the published parent of revision N + 1 from its tree.
+
+    `parent_manifest` is `yugioh/v2/manifests/<sha256>.json` inside a copy of
+    the published site. This checks only the envelope framing: the Swift
+    verifier checks the signature when the new release is signed and again
+    before publication. Returns the ancestry fields for the new manifest and
+    the parent's reassembled v1 catalog for the transition check.
+    """
+    limits = limits_for_game(GAME)
+    raw = _read_limited(parent_manifest, limits.maximum_manifest_bytes)
+    payload = validate_manifest_payload(json.loads(validate_signed_envelope_bytes(
+        raw, game=GAME, require_production_key=True, max_bytes=limits.maximum_manifest_bytes,
+    )), limits=limits)
+    if payload["game"] != GAME or payload["status"] != "approved":
+        raise ValueError("Expected an approved Yu-Gi-Oh! parent manifest")
+    if revision != payload["revision"] + 1:
+        raise ValueError("A Yu-Gi-Oh! revision must immediately follow its parent")
+    digest = sha256_hex(raw)
+    if (parent_manifest.parent.name != "manifests" or parent_manifest.stem != digest
+            or parent_manifest.parent.parent.name != "v2" or parent_manifest.parent.parent.parent.name != GAME):
+        raise ValueError("Parent manifest must be yugioh/v2/manifests/<its sha256>.json in a published tree")
+    manifest, shards = verify_sharded_tree(
+        parent_manifest.parents[3], manifest_path=parent_manifest, limits=limits,
+        allow_unverified_envelope_structure=True,
+    )
+    ancestry = {
+        "parent_revision": payload["revision"],
+        "parent_manifest_sha256": digest,
+        "ancestors": {**payload.get("ancestors", {}), str(payload["revision"]): digest},
+    }
+    return ancestry, validate_yugioh_v2_assembled(manifest, shards)
+
+
+def _read_limited(path: Path, limit: int) -> bytes:
+    with Path(path).open("rb") as file:
+        raw = file.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError(f"{path} exceeds {limit} bytes")
+    return raw
+
+
+def printing_identities(document: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """The identity fields `YuGiOhCatalog.Printing.preservesIdentity` compares, by printing ID."""
+    cards = document["cards"]
+    references = {row["g"]: row.get("ref") for row in document["sets"]}
+    identities: dict[str, dict[str, Any]] = {}
+    for is_reference, key in ((False, "printings"), (True, "referencePrintings")):
+        for row in document.get(key) or []:
+            identities[str(row["id"]).lower()] = {
+                "card": str(cards[row["k"]]["id"]).lower(), "code": row["c"], "group": row["g"],
+                "reference": references.get(row["g"]), "isReference": is_reference,
+                "productName": row.get("pn"), "rarity": row.get("r"), "artLabel": row.get("art"),
+                "productID": row.get("p"),
+                "marketGroupID": (row.get("pg") or row["g"]) if row.get("p") is not None else None,
+            }
+    return identities
+
+
+def _preserves_identity(new: Mapping[str, Any], old: Mapping[str, Any]) -> bool:
+    fixed = ("card", "code", "group", "reference", "isReference", "productName", "rarity", "artLabel")
+    if any(new[field] != old[field] for field in fixed):
+        return False
+    if old["isReference"] and old["productID"] is None and new["productID"] is not None:
+        return True
+    return new["productID"] == old["productID"] and new["marketGroupID"] == old["marketGroupID"]
+
+
+def transition_problems(old: Mapping[str, Any], new: Mapping[str, Any], *, reviewed_same_snapshot: bool = False) -> list[str]:
+    """Mirror of `YuGiOhCatalog.validateTransition`: why an app holding `old` would refuse `new`."""
+    problems = []
+    old_at = parse_iso_utc(old["capturedAt"], field_name="capturedAt")
+    new_at = parse_iso_utc(new["capturedAt"], field_name="capturedAt")
+    same_generation = new["generation"] == old["generation"]
+    if new_at < old_at:
+        problems.append("capturedAt moves backwards")
+    elif not (same_generation or new_at > old_at or reviewed_same_snapshot):
+        problems.append("new generation without a later capturedAt")
+    old_ids, new_ids = printing_identities(old), printing_identities(new)
+    if same_generation and (new_at != old_at or new_ids != old_ids
+                            or {row["g"]: row for row in new["sets"]} != {row["g"]: row for row in old["sets"]}
+                            or set(new["autoEligibleCodes"]) != set(old["autoEligibleCodes"])
+                            or set(new["incompleteCodes"]) != set(old["incompleteCodes"])):
+        problems.append("same generation with different content")
+    dropped = sorted(set(old_ids) - set(new_ids))
+    changed = sorted(pid for pid, row in old_ids.items() if pid in new_ids and not _preserves_identity(new_ids[pid], row))
+    if dropped:
+        problems.append(f"{len(dropped)} printing(s) dropped, first {dropped[:5]}")
+    if changed:
+        problems.append(f"{len(changed)} printing identity change(s), first {changed[:5]}")
+    return problems
+
+
 def load_and_reassemble_yugioh_v2(
     path: Path,
     *,
@@ -695,6 +790,8 @@ def main(argv: list[str] | None = None) -> int:
     build_p.add_argument("--review-id", default=None)
     build_p.add_argument("--bundled-v1", type=Path,
                          help="Anchor an approved release to the exact v1 bytes used by the app")
+    build_p.add_argument("--parent-manifest", type=Path,
+                         help="Published yugioh/v2/manifests/<sha256>.json of revision N, for revision N + 1")
     build_p.add_argument("--app-bundle", action="store_true",
                          help="Replace the generated app resource with a bundled manifest and its shards")
 
@@ -705,6 +802,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build":
         if args.bundled_v1 is not None and args.status != "approved":
             parser.error("--bundled-v1 requires approved status")
+        if args.parent_manifest is not None and (args.status != "approved" or args.bundled_v1 is None):
+            parser.error("--parent-manifest requires approved status and --bundled-v1")
+        if args.status == "approved" and args.revision > 1 and args.parent_manifest is None:
+            parser.error("Approved revisions above 1 require --parent-manifest")
         if args.app_bundle:
             if args.status != "bundled":
                 parser.error("--app-bundle requires bundled status")
@@ -721,12 +822,20 @@ def main(argv: list[str] | None = None) -> int:
         anchor_bytes = source_bytes if args.app_bundle else (
             args.bundled_v1.read_bytes() if args.bundled_v1 else None
         )
+        ancestry: dict[str, Any] = {}
+        if args.parent_manifest is not None:
+            ancestry, parent_catalog = load_parent_release(args.parent_manifest, args.revision)
+            problems = transition_problems(parent_catalog, v1)
+            if problems:
+                print("Refusing a revision the app would reject: " + "; ".join(problems), file=sys.stderr)
+                return 1
         manifest, shard_bytes = build_yugioh_v2_from_v1(
             v1,
             revision=args.revision,
             status=args.status,
             review_id=args.review_id,
             legacy_v1_anchor_sha256=sha256_hex(anchor_bytes) if anchor_bytes is not None else None,
+            **ancestry,
         )
         if args.app_bundle:
             args.output_dir.parent.mkdir(parents=True, exist_ok=True)
