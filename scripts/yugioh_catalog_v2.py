@@ -693,6 +693,8 @@ def main(argv: list[str] | None = None) -> int:
     build_p.add_argument("--revision", type=int, default=1)
     build_p.add_argument("--status", default="bundled")
     build_p.add_argument("--review-id", default=None)
+    build_p.add_argument("--bundled-v1", type=Path,
+                         help="Anchor an approved release to the exact v1 bytes used by the app")
     build_p.add_argument("--app-bundle", action="store_true",
                          help="Replace the generated app resource with a bundled manifest and its shards")
 
@@ -701,6 +703,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "build":
+        if args.bundled_v1 is not None and args.status != "approved":
+            parser.error("--bundled-v1 requires approved status")
         if args.app_bundle:
             if args.status != "bundled":
                 parser.error("--app-bundle requires bundled status")
@@ -714,12 +718,15 @@ def main(argv: list[str] | None = None) -> int:
                 parser.error("--output-dir contains files outside the generated Yu-Gi-Oh! seed")
         source_bytes = args.input.read_bytes()
         v1 = json.loads(source_bytes)
+        anchor_bytes = source_bytes if args.app_bundle else (
+            args.bundled_v1.read_bytes() if args.bundled_v1 else None
+        )
         manifest, shard_bytes = build_yugioh_v2_from_v1(
             v1,
             revision=args.revision,
             status=args.status,
             review_id=args.review_id,
-            legacy_v1_anchor_sha256=sha256_hex(source_bytes) if args.app_bundle else None,
+            legacy_v1_anchor_sha256=sha256_hex(anchor_bytes) if anchor_bytes is not None else None,
         )
         if args.app_bundle:
             args.output_dir.parent.mkdir(parents=True, exist_ok=True)

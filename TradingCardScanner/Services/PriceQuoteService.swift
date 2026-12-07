@@ -53,6 +53,11 @@ struct PriceQuoteService: Sendable {
         registry.supports(game, [.sealed, .pricing])
     }
 
+    func automaticRefreshInterval(for game: CardGame) -> TimeInterval {
+        max(PriceRefreshController.automaticRefreshInterval,
+            adapters.adapter(for: game)?.automaticRefreshInterval ?? 0)
+    }
+
     func allowsProviderFallback(for game: CardGame) -> Bool {
         adapters.adapter(for: game)?.allowsProviderFallback == true
     }

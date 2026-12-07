@@ -315,7 +315,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     func configureGamePricing(_ service: PriceQuoteService) { gamePricing = service }
     private var tcgdex = TCGdexService()
     private var scryfall = ScryfallService()
-
+    /// Lets an outage drill route Scryfall through a stubbed session, breaker
+    /// and pacer.
     func setScryfallServiceForTesting(_ service: ScryfallService) {
         scryfall = service
     }
@@ -392,7 +393,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 from: allTargets,
                 usesPriceFallback: request.usesPriceFallback,
                 forceUnsupportedRetry: request.forceUnsupportedRetry,
-                pricing: gamePricing
+                pricing: gamePricing,
+                usesGameRefreshIntervals: request.intent == .automatic
             )
             if request.gradedOnly {
                 staleTargets = staleTargets.filter { $0.itemKind == .gradedCard }
@@ -1644,7 +1646,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             let cachedVariant = candidate.permitsStoredHandles && candidate.exactPhysicalProductID == nil
                 ? (candidate.target.marketVariantID ?? identities.cachedVariantID(forKey: key, using: identityIndex))
                 : nil
-            let cachedCard = identities.cachedCardID(forKey: key, using: identityIndex)
+            let cachedCard = candidate.hasVendorHold ? nil : identities.cachedCardID(forKey: key, using: identityIndex)
             let external = candidate.externalLookups
             guard identities.fallbackCheckIsDue(
                 forKey: key,
@@ -1656,7 +1658,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 await publishFallbackProgress()
                 continue
             }
-            if cachedVariant == nil, cachedCard == nil, external.isEmpty,
+            if cachedVariant == nil, cachedCard == nil, external.isEmpty, !candidate.hasVendorHold,
                !identities.needsResolution(forKey: key, using: identityIndex) {
                 completed += 1
                 await publishFallbackProgress()
@@ -1776,8 +1778,9 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 variantID: candidate.target.variantID,
                 treatmentIDs: candidate.target.magicTreatmentIDsRaw
             )
-            let cached = identities.cachedCardID(forKey: key, using: identityIndex)
-            if cached == nil, !identities.needsResolution(forKey: key, using: identityIndex) {
+            // A held printing ignores its cached handle and searches again.
+            let cached = candidate.hasVendorHold ? nil : identities.cachedCardID(forKey: key, using: identityIndex)
+            if cached == nil, !candidate.hasVendorHold, !identities.needsResolution(forKey: key, using: identityIndex) {
                 completed += 1
                 await publishFallbackProgress()
                 continue
@@ -2853,6 +2856,14 @@ final class PriceRefreshController: ObservableObject {
         return await actor.hasStaleTargets(usesPriceFallback: usesPriceFallback, pricing: pricing)
     }
 
+    func pendingCount(container: ModelContainer, usesPriceFallback: Bool, includeImported: Bool) async -> Int {
+        let pricing = gamePricing
+        let actor = await PriceRefreshTargetModelActor.makeBackground(modelContainer: container)
+        return await actor.pendingCount(
+            usesPriceFallback: usesPriceFallback, includeImported: includeImported, pricing: pricing
+        )
+    }
+
     enum Owner: Equatable, Sendable {
         case foreground
         case background
@@ -3152,7 +3163,8 @@ final class PriceRefreshController: ObservableObject {
         now: Date = .now,
         usesPriceFallback: Bool = true,
         forceUnsupportedRetry: Bool = false,
-        pricing: PriceQuoteService? = nil
+        pricing: PriceQuoteService? = nil,
+        usesGameRefreshIntervals: Bool = false
     ) -> [PriceTarget] {
         return targets.filter { target in
             if target.itemKind == .gradedCard,
@@ -3197,13 +3209,19 @@ final class PriceRefreshController: ObservableObject {
                     now.timeIntervalSince($0) >= noSupportedProviderRetryInterval
                 } ?? true
             }
+            // Automatic passes honor a provider's slower cadence for every
+            // request it would make. A manual refresh keeps the shared interval.
+            let refreshInterval = usesGameRefreshIntervals
+                ? pricing?.automaticRefreshInterval(for: target.game) ?? automaticRefreshInterval
+                : automaticRefreshInterval
+
             // A never-checked row needs an immediate first attempt. Later
             // passes respect the ordinary interval even if the
             // catalog has no quote or no artwork for this printing.
             if !target.hasPrice || target.needsArtwork {
                 if forceUnsupportedRetry { return true }
                 return target.lastCheckedAt.map {
-                    now.timeIntervalSince($0) >= automaticRefreshInterval
+                    now.timeIntervalSince($0) >= refreshInterval
                 } ?? true
             }
 
@@ -3215,11 +3233,11 @@ final class PriceRefreshController: ObservableObject {
             if identityResolvedAfterFailure { return true }
 
             let priceNeedsRefresh = target.lastCheckedAt.map {
-                now.timeIntervalSince($0) >= automaticRefreshInterval
+                now.timeIntervalSince($0) >= refreshInterval
             } ?? true
             guard target.importedIdentity != nil else { return priceNeedsRefresh }
             let metadataNeedsRefresh = target.catalogMetadataCheckedAt.map {
-                now.timeIntervalSince($0) >= automaticRefreshInterval
+                now.timeIntervalSince($0) >= refreshInterval
             } ?? true
             return priceNeedsRefresh || metadataNeedsRefresh
         }
@@ -3941,7 +3959,18 @@ final class PriceRefreshController: ObservableObject {
             return ids.count == 1 ? ids.first : nil
         }
 
+        /// D9: the Magic reconciliation ledger holds a product for this
+        /// printing. Held products are never looked up, and a handle saved or
+        /// cached for the printing may have been resolved through one.
+        /// A merged row checks both the printing it merged into and its own
+        /// saved printing, under which its handles were cached.
+        var hasVendorHold: Bool {
+            target.game == .magic && (MagicVendorHolds.hasHold(printingID: card?.providerID)
+                || MagicVendorHolds.hasHold(printingID: target.catalogPrintingID ?? target.printingID))
+        }
+
         var permitsStoredHandles: Bool {
+            if hasVendorHold { return false }
             if let fresh = exactPhysicalProductID { return target.tcgplayerProductID == fresh }
             if target.game == .pokemon,
                let id = target.variantID,
@@ -4434,9 +4463,17 @@ final class PriceRefreshController: ObservableObject {
 
     struct CatalogAvailability {
         private var consecutiveUnreachable: [CardGame: Int] = [:]
+        /// Magic refresh sends up to 75 printings in one `/cards/collection`
+        /// request, so a collection of 300 or fewer needs at most four requests
+        /// and could never reach the per-request threshold. For Magic, a run in
+        /// which no request reached Scryfall is reported as an outage.
+        private var reachedBatchedGames: Set<CardGame> = []
+        private var unreachableBatchedGames: Set<CardGame> = []
+        private static let batchedGames: Set<CardGame> = [.magic]
 
         var hasUnavailableProvider: Bool {
             consecutiveUnreachable.values.contains { $0 >= PriceRefreshController.unreachableThreshold }
+                || !unreachableBatchedGames.subtracting(reachedBatchedGames).isEmpty
         }
 
         func isUnavailable(_ game: CardGame) -> Bool {
@@ -4463,6 +4500,9 @@ final class PriceRefreshController: ObservableObject {
 
         private mutating func recordRequest(game: CardGame, unreachable: Bool) {
             consecutiveUnreachable[game] = unreachable ? consecutiveUnreachable[game, default: 0] + 1 : 0
+            if Self.batchedGames.contains(game) {
+                if unreachable { unreachableBatchedGames.insert(game) } else { reachedBatchedGames.insert(game) }
+            }
         }
     }
 

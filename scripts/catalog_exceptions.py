@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import gzip
 import json
 from pathlib import Path
 import re
@@ -69,12 +70,20 @@ def write_ledger(path: Path, rows: list[dict], *, source: dict | None = None) ->
                 "summary": summarize(rows), "rows": _sorted(rows)}
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    content = json.dumps(document, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    if path.suffix == ".gz":
+        with path.open("wb") as file, gzip.GzipFile(filename="", mode="wb", fileobj=file, mtime=0) as packed:
+            packed.write(content.encode("utf-8"))
+    else:
+        path.write_text(content, encoding="utf-8")
     return document
 
 
 def read_ledger(path: Path) -> list[dict]:
-    document = json.loads(Path(path).read_text())
+    path = Path(path)
+    opening = gzip.open if path.suffix == ".gz" else open
+    with opening(path, "rt", encoding="utf-8") as source:
+        document = json.load(source)
     if document.get("version") != LEDGER_VERSION:
         raise LedgerError(f"{path}: unsupported ledger version {document.get('version')!r}")
     rows = document.get("rows")

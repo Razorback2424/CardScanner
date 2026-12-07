@@ -127,13 +127,17 @@ actor PriceRefreshTargetModelActor: BackgroundModelActor {
         guard let targets = try? PriceRefreshTargets.make(
             context: modelContext, usesPriceFallback: usesPriceFallback, includeImported: true
         ) else { return nil }
+        // Both checks describe what the next automatic pass would refresh,
+        // so they use the same per-game cadence it does.
         return !PriceRefreshController.staleTargets(from: targets, now: now,
-                                                  usesPriceFallback: usesPriceFallback, pricing: pricing).isEmpty
+                                                  usesPriceFallback: usesPriceFallback, pricing: pricing,
+                                                  usesGameRefreshIntervals: true).isEmpty
     }
 
     func pendingCount(
         usesPriceFallback: Bool,
-        includeImported: Bool
+        includeImported: Bool,
+        pricing: PriceQuoteService? = nil
     ) -> Int {
         let targets = (try? PriceRefreshTargets.make(
             context: modelContext,
@@ -142,7 +146,9 @@ actor PriceRefreshTargetModelActor: BackgroundModelActor {
         )) ?? []
         return PriceRefreshController.staleTargets(
             from: targets,
-            usesPriceFallback: usesPriceFallback
+            usesPriceFallback: usesPriceFallback,
+            pricing: pricing,
+            usesGameRefreshIntervals: true
         ).filter { $0.itemKind != .gradedCard }.count
     }
 }

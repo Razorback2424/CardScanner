@@ -80,7 +80,13 @@ struct CardMarketHistoryRequest: Hashable, Sendable {
         printingID = input.printingID
         variantID = input.variant?.id
         itemKind = card.itemKind
-        marketVariantID = card.justTCGVariantID
+        // D9: a raw-card handle saved for a printing with a ledger hold may
+        // have come from the held product; `input` already dropped the held
+        // lookups. A slab's variant comes from the graded picker, and its
+        // history needs exactly that variant.
+        let held = input.game == .magic && card.itemKind != .gradedCard
+            && MagicVendorHolds.hasHold(printingID: input.catalogID ?? input.printingID)
+        marketVariantID = held ? nil : card.justTCGVariantID
         lookups = input.lookupCandidates
         name = input.name
         setName = input.setName
@@ -88,7 +94,9 @@ struct CardMarketHistoryRequest: Hashable, Sendable {
         catalogID = input.catalogID
         printRun = input.pokemonPrintRun
         treatments = input.treatmentIDs
-        exactProductID = input.exactPhysicalProductID ?? card.tcgplayerProductID
+        exactProductID = input.exactPhysicalProductID
+            ?? card.tcgplayerProductID.flatMap { MagicVendorHolds.isHeld(printingID: input.catalogID ?? input.printingID,
+                                                                         productID: $0) ? nil : $0 }
         applyReviewedPokemonMapping()
     }
 
@@ -493,7 +501,8 @@ actor CardMarketHistoryService {
         }
         if variantID == nil, request.game == .magic, lookups.isEmpty, let id = request.catalogID,
                !id.hasPrefix("csv:"), let card = try? await ScryfallService().fetchCard(id: id),
-               let productID = card.tcgplayerProductID(for: request.variantID.map(PhysicalVariant.resolving)) {
+               let productID = CardPricing.tcgplayerProductID(for: .magic(card),
+                   variant: request.variantID.map(PhysicalVariant.resolving), printRun: nil) {
             lookups = [.tcgplayerID(String(productID))]
         }
         // Older Pokémon print runs also alter vendor sets/printing names.

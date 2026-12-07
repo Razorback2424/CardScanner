@@ -36,6 +36,15 @@ class LedgerTests(unittest.TestCase):
             self.assertEqual(ledger.read_ledger(first), sorted(rows, key=lambda r: (r["game"], r["set"], r["reason"], r["identity"])))
             self.assertEqual(json.loads(first.read_text())["source"], {"tcgcsvBuild": "2026-11-17"})
 
+    def test_compressed_ledger_preserves_rows_and_canonical_bytes(self):
+        rows = sample()
+        with tempfile.TemporaryDirectory() as directory:
+            first, second = Path(directory, "a.json.gz"), Path(directory, "b.json.gz")
+            ledger.write_ledger(first, rows)
+            ledger.write_ledger(second, list(reversed(rows)))
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            self.assertEqual(ledger.summarize(ledger.read_ledger(first)), ledger.summarize(rows))
+
     def test_diff_reports_closed_opened_and_reason_deltas(self):
         before = sample()
         after = [before[2], before[3], ledger.row("lorcana", "P3", "lorcanajson:en:9", "marketOnly")]
