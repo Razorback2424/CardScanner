@@ -40,6 +40,7 @@ One tool and one workflow cover every channel game:
   - Game differences are data in its `GAMES` table: namespace, production pin, trusted anchors, and whether the held-printing compatibility check applies.
   - `verify` runs the Swift verifier and, for Yu-Gi-Oh!, `catalog_compatibility.py`. A held printing that would stop resolving fails it.
   - Yu-Gi-Oh! is verified twice: once against the anchors the current app seed provides, and once against only the pinned revision-1 anchor in `publisher/yugioh/v2-publication-anchor.json`. `publish` does the same through `r2_catalog_publish.py`. Builds that still bundle revision 1's catalog can therefore always install a new revision, even after a seed refresh.
+  - `publish` also rebuilds what the Swift verifier does not parse: Magic and Lorcana shard contents (`validate_sharded_catalog_content`). Lorcana revisions that drop or re-identify a printing are refused earlier, by `lorcana_catalog_v2.py build`, and again by the app.
   - `publish` wraps `r2_catalog_publish.py`. It writes immutable objects first, moves the pointer last, then reads everything back. Without `--dry-run` it writes to production.
   - The commands work the same on a workstation and in Actions. Credentials come from the environment.
 - `.github/workflows/catalog-publication.yml` is for owner-signed releases:
@@ -55,7 +56,8 @@ One tool and one workflow cover every channel game:
 | --- | --- | --- |
 | Yu-Gi-Oh! | `YUGIOH_CATALOG_PINNED_KEYS` in `Config/YuGiOhCatalogProduction.xcconfig` | Owner signs locally with `sign-v2`. The key is never committed or handled by agents. |
 | Magic | `MAGIC_CATALOG_PINNED_KEYS` in `Config/MagicCatalogProduction.xcconfig` | CI secret `MAGIC_CATALOG_SIGNING_KEY` ([runbook](plans/magic_catalog_key_handling_runbook.md)) |
-| Lorcana, One Piece v2, Pokémon v2 | Added with each Track C group | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+| Lorcana | `LorcanaCatalogV2Keys.productionPins` in `TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift`, empty until O4; `publish_catalog.py lorcana` refuses while it is empty | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+| One Piece v2, Pokémon v2 | Added with each Track C group | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
 
 Production key IDs must start with `<game>-production-`.
 
@@ -76,6 +78,6 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 | --- | --- | --- | --- |
 | Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 2 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
-| Lorcana | Bundled catalog only | Added in C1 | C1 in progress |
+| Lorcana | Bundled catalog only; v2 (`lorcana/v2`) built and off by default | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | O4 key, revision 1, activation (C1) |
 | One Piece | Signed v1 envelope | Added in C2 | C2 |
 | Pokémon | v1 pointer and snapshot | Added in C3 | C3 |

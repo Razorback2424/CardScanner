@@ -1,3 +1,34 @@
+# 2026-12-07 — One Piece revision 9 signed publication preflight
+
+Signing run `47878028147` succeeded. The production pin, reviewed payload,
+recomputed verification manifest and transition from the revision 8
+served by both hosts all matched. The signed envelope is 49.55 MiB and
+its payload is 37.16 MiB. Local staging generated the one-piece/v1 market
+scope and R2 metadata. The existing C2 builder round-tripped the signed
+release exactly through 67 shards. Production publication awaits approval.
+
+# 2026-12-07 — Lorcana C1 Release verification
+
+The packaged Lorcana v2 seed passed full parity for 19 sets and 3,576
+printings. ProfileLocal Release simulator bundle growth was 0.735%.
+The first content-view initialization comparison showed a slower C1
+median, which did not reproduce in the reverse-order repeat. The
+focused Swift run counted 257 tests, zero failures and seven skips.
+See the [C1 acceptance evidence](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07).
+
+# 2026-12-07 — Track C1: Lorcana seed refresh, single decode, shared publication and measurements (PR #139, not merged)
+
+The bundled Lorcana seed can now be an approved signed hosted revision. A committed `hosted-manifest.json` is bundled only if the committed seed rebuilds it exactly. The app pins it, treats its revision as the baseline, and keeps ancestry reachable from both the generated and the refreshed seed. Remote authority now prewarms and decodes only the v2 seed. Lorcana joins #138's `publish_catalog.py` and `catalog-publication.yml`; there is no new workflow. Simulator measurements:
+- Cold launch with v2 off: median 5,806 ms, against 6,585 ms before C1 (within the run-to-run spread).
+- Seed decode: 1.3 s, no slower than the plain catalog's 1.4 s.
+- Storage peak during an update: 29.1 MB.
+
+The O4 key, revision 1 and activation (owner approval and the O2 device gate) remain. The O6 data-use questions stay open until public release. No device evidence.
+
+# 2026-12-07 — Track C1: Lorcana on the v2 channel (steps 1–6, not merged)
+
+Branch `claude/lorcana-v2-channel-0bc4b1` from `main` at `5af87923`. It adds the Lorcana v2 builder `scripts/lorcana_catalog_v2.py`, a generated bundled v2 seed (+0.25% app size, simulator Debug), and the `LorcanaCatalogV2` reader, coordinator and bootstrap. It also adds an empty production pin slot that refuses production use (O4). The plain bundled catalog stays the authority, and v2 is off in every configuration. Parity reports no printing, mapping or finish change across 3,576 printings. `CollectionPrintingBaselineTests` passes from both seeds, and `LorcanaCatalogV2Tests` covers the collection upgrade and the failure drills. The O6 review found that no Lorcana source grants redistribution of derived shards. Signing, publication and activation remain; see the [C1 status](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07). No device evidence.
+
 # 2026-12-07 — Yu-Gi-Oh! revision 2 readback and price audit
 
 The shared workflow published the approved revision 2. Both R2 hostnames

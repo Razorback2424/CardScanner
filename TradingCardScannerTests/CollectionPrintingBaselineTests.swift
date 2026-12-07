@@ -33,6 +33,14 @@ final class CollectionPrintingBaselineTests: XCTestCase {
         try check("lorcana", ids: physical.printingByID.keys) { try adapter.resolution(forPrintingID: $0) }
     }
 
+    /// The generated v2 seed (Track C1) must hold every printing the plain seed holds.
+    func testEveryLorcanaPrintingResolvesFromTheV2Seed() throws {
+        let registry = try LorcanaCatalogV2Seed.load().catalog.registry
+        let physical = try XCTUnwrap(registry.physicalCatalog)
+        let adapter = LorcanaCatalogAdapter(registry: registry)
+        try check("lorcana", ids: physical.printingByID.keys) { try adapter.resolution(forPrintingID: $0) }
+    }
+
     func testEveryOnePiecePrintingACollectionCouldHoldStillResolves() throws {
         let configuration = try OnePieceCatalogBootstrapConfiguration.configured(bundle: .main)
         let url = try XCTUnwrap(Bundle.main.url(forResource: "one-piece-catalog-release", withExtension: "json"))
