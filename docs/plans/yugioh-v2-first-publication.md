@@ -113,6 +113,17 @@ observation slot. The unsigned manifest SHA-256 is
 `ea31407618783a4a3edd0486baf6c72652740ace38a4c45f06c2e4fabb233f37`.
 Production signing and publication have their own approval steps.
 
+The ProfileLocal Release simulator bundle measured 249,582,886 logical bytes
+at the publication baseline and 249,697,162 at the revision 2 seed PR head
+(`58193981`). Growth was 114,276 bytes (0.046%), within the 5% limit. The
+app's bundled manifest matched the live signed manifest digest above. The
+focused Swift result had 57 tests, zero failures and one skip. The repaired
+offline-ingestion suite had 669 tests, zero failures and seven skips.
+Five cold simulator launches per build measured first app log to the first
+completion of `Launch.contentViewInit`. Median time was 3,490 ms at the
+baseline and 3,428 ms for the revision 2 seed. This measures content-view
+initialization in Release on the simulator.
+
 ### Review and approve in Actions
 
 1. Open **Actions → Catalog v2 publication → Run workflow** on `main`.

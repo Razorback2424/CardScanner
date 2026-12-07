@@ -18,6 +18,11 @@ validation. [Signing run 47878028147](https://github.com/Razorback2424/CardScann
 passed both validation jobs and reached the required reviewer gate.
 All publication jobs were skipped.
 
+The revision 2 seed PR passed the Release simulator bundle budget at
+0.046% growth. Median startup to content-view initialization was 3,428 ms,
+compared with 3,490 ms on the baseline. The offline-ingestion regression
+passed after updating the assertions for the reviewed catalog additions.
+
 # 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
 
 Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
