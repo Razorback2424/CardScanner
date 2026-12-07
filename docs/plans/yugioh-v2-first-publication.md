@@ -150,7 +150,11 @@ Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
   - Sign it with `sign-v2` and prepare R2 metadata with revision M as predecessor. Then publish through the same dry run and approval as revision 1.
   - Still open: a staging rehearsal with an app that follows the channel. `catalog_roll_forward.py` stays v1-only.
 - Design a bundled-seed refresh, so a reverted build covers printings added after revision 1. Hosted manifests anchor to the exact bundled v1 bytes (`legacyV1AnchorSHA256`), so a new seed must stay anchored to the live chain. This is not just a checklist step.
-- Automate the owned-printing check in step 2, for example in the diagnostics export.
+- **Owned-printing check (done 2026-12-06).** Settings → Diagnostics → Export Sync Diagnostics now includes `yugiohRollback`:
+  - `ownedPrintingCount` and `outsideBundledSeedCount` give the owned Yu-Gi-Oh! printings, and how many of them are outside this build's bundled seed.
+  - `revertIsSafe` is true when that second count is zero.
+  - The export contains counts only. Read it before step 2.
+  - On the publication side, the revision M + 1 build refuses any revision that drops a printing an app may hold.
 
 ## Build and exercise the physical iPhone acceptance app
 
