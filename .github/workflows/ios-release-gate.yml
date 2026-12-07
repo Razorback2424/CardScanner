@@ -69,6 +69,8 @@ jobs:
           set -euo pipefail
           plist="$RUNNER_TEMP/ios-release-derived-data/Build/Products/Release-iphonesimulator/TradingCardScanner.app/Info.plist"
           test -f "$plist"
+          test -f "$(dirname "$plist")/LorcanaCatalogV2Seed/manifest.json"
+          test ! -e "$(dirname "$plist")/LorcanaCatalogSeed"
           xcodebuild -showBuildSettings \
             -project TradingCardScanner.xcodeproj \
             -scheme TradingCardScanner \
