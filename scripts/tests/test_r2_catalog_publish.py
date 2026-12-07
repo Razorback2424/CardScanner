@@ -869,13 +869,19 @@ class ShardedAnchorArgumentTests(unittest.TestCase):
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, "a" * 64, False, 3),
                          ["--bundled-anchor", "a" * 64])
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, None, True, 1), ["--genesis", "true"])
+        # Lorcana anchors to its bundled seed digest, revision 1 included.
+        self.assertEqual(r2.sharded_anchor_arguments("lorcana", None, "c" * 64, False, 1),
+                         ["--bundled-anchor", "c" * 64])
 
     def test_rejects_missing_mixed_or_late_genesis_anchors(self):
         for arguments in (("yugioh", None, None, False, 4), ("yugioh", Path("/s"), None, True, 4),
                           ("yugioh", None, "a" * 64, False, 4), ("yugioh", Path("/s"), "A" * 64, False, 4),
                           ("magic", None, None, False, 2), ("magic", None, "a" * 64, True, 1),
                           ("magic", Path("/s"), "a" * 64, False, 2), ("magic", None, None, True, 2),
-                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2)):
+                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2),
+                          ("lorcana", None, None, False, 1), ("lorcana", None, None, True, 1),
+                          ("lorcana", None, "a" * 64, True, 1), ("lorcana", Path("/s"), "a" * 64, False, 1),
+                          ("lorcana", None, "A" * 64, False, 1)):
             with self.subTest(arguments=arguments), self.assertRaises(r2.PublishError):
                 r2.sharded_anchor_arguments(*arguments)
 

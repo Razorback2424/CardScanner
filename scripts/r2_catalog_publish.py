@@ -339,6 +339,8 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     the signed hosted manifest the app bundles. Magic has no v1 card catalog:
     its app bundles the signed manifest of a published revision, so later
     revisions must name that envelope digest, and only revision 1 may stand alone.
+    Lorcana always anchors to the digest of the seed the app bundles, from
+    revision 1 on; it has no genesis release.
     """
     if game == "yugioh":
         if bundle is None or genesis:
@@ -348,6 +350,12 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
         if not SHA256_RE.fullmatch(bundled_anchor):
             raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
         return ["--bundle", str(bundle), "--bundled-anchor", bundled_anchor]
+    if game == "lorcana":
+        if bundle is not None or genesis or not bundled_anchor:
+            raise PublishError("Lorcana sharded publication anchors to --sharded-bundled-anchor")
+        if not SHA256_RE.fullmatch(bundled_anchor):
+            raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
+        return ["--bundled-anchor", bundled_anchor]
     if game != "magic" or bundle is not None or bool(bundled_anchor) == genesis:
         raise PublishError("Magic sharded publication needs exactly one of --sharded-bundled-anchor "
                            "or --sharded-genesis")
