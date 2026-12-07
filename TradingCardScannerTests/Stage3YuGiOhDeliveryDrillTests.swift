@@ -840,8 +840,11 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         XCTAssertEqual(kept.publicationRevision, 2)
 
         await server.publish(fixture.rel2, etag: "\"r2\"")
+        let manifestRequestsBefore = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
         let same = try await activate(below)
-        if case .rejected(let reason) = same { XCTFail("The seed's own hosted revision must be accepted: \(reason)") }
+        XCTAssertEqual(same, .alreadyCurrent(revision: 2), "The seed is this release, so nothing downloads")
+        let manifestRequestsAfter = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
+        XCTAssertEqual(manifestRequestsAfter, manifestRequestsBefore)
         let atSeed = await below.catalog()
         XCTAssertEqual(atSeed.generation, "yugioh-en-seed-r2")
 

@@ -412,6 +412,13 @@ actor CatalogReleaseChannel {
             let effectiveActiveSlot = activeSlot.flatMap { slot in
                 (baselineRev.map { slot.release.payload.revision >= $0 } ?? true) ? slot : nil
             }
+            // A signed bundled seed is this exact release: there is nothing to download.
+            if effectiveActiveSlot == nil, !pendingAck,
+               let bundledAnchorSHA256,
+               verifiedPointer.payload.manifestSHA256 == bundledAnchorSHA256 {
+                lastCheckedAt = now()
+                return .alreadyCurrent(revision: verifiedPointer.payload.revision)
+            }
             if let activeSlot = effectiveActiveSlot {
                 let activePointer = activeSlot.release
                 let activeManifest = activeSlot.registry
