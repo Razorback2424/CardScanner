@@ -94,6 +94,13 @@ TREATMENTS = {
     "TR": "Treasure Rare artwork",
     "Textured Foil": "Textured foil",
     "Wanted Poster": "Wanted poster artwork",
+    # OP-18 titles its Super Alternate Art parallel after the Holy Knights of God theme.
+    "Holy Knights of God Super-Alt Art": "Super alternate artwork",
+}
+# Titles with two qualifiers. From OP-17, a gold-framed copy of an Alternate Art
+# is its own Bandai presentation and its own TCGplayer product.
+COMPOUND_TREATMENTS = {
+    ("Alternate Art", "Gold"): "Gold alternate artwork",
 }
 
 
@@ -104,6 +111,10 @@ def listing_treatment(number, name, title):
         suffix = " (" + label + ")"
         if title.endswith(suffix) and names_agree(number, name, title.removesuffix(suffix)):
             return label, treatment
+    for labels, treatment in COMPOUND_TREATMENTS.items():
+        suffix = "".join(" (" + label + ")" for label in labels)
+        if title.endswith(suffix) and names_agree(number, name, title.removesuffix(suffix)):
+            return " ".join(labels), treatment
     return None
 
 

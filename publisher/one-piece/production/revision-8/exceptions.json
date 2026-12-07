@@ -1,403 +1,25 @@
 {
  "rows": [
   {
-   "detail": "OP13-012",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP13-012_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP13-113",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP13-113_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP17-040",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP17-040_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP17-119",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP17-119_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP17-119",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP17-119_p3",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-001",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-001_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-004",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-004_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-011",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-011_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-021",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-021_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-022",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-022_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-029",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-029_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-031",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-031_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-031",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-031_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-034",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-034_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-041",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-041_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-046",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-046_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-048",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-048_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-049",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-049_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-051",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-051_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-060",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-060_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-060",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-060_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-061",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-061_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-065",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-065_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-065",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-065_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-079",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-079_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-083",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-083_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-084",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-084_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-084",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-084_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-088",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-088_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
    "detail": "OP18-093",
    "evidence": {
+    "marketProductID": "735247",
     "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
    },
    "game": "one-piece",
    "identity": "OP18-093_p1",
-   "reason": "physicalPrintingNeedsVerification",
+   "reason": "multipleStandardArtworksNeedConvention",
    "set": "OP-18"
   },
   {
    "detail": "OP18-093",
    "evidence": {
+    "marketProductID": "735246",
     "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
    },
    "game": "one-piece",
    "identity": "OP18-093_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-096",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-096_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-099",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-099_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-100",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-100_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-113",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-113_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-118",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-118_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-119",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-119_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "OP18-119",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "OP18-119_p2",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "ST24-004",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "ST24-004_p1",
-   "reason": "physicalPrintingNeedsVerification",
-   "set": "OP-18"
-  },
-  {
-   "detail": "ST34-004",
-   "evidence": {
-    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
-   },
-   "game": "one-piece",
-   "identity": "ST34-004_p1",
-   "reason": "physicalPrintingNeedsVerification",
+   "reason": "multipleStandardArtworksNeedConvention",
    "set": "OP-18"
   },
   {
@@ -1004,51 +626,59 @@
  "source": {
   "bandai": {
    "byteCount": 577208,
-   "observedAt": "2026-12-02T15:23:41.111711+00:00",
+   "observedAt": "2026-12-02T21:02:01.671057+00:00",
    "payloadSHA256": "949c5f1a01532368ec4ac213361fef20d6a595b062fdc745270abdfc723bcec1",
    "rawFile": "bandai-569118.html",
    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
   },
   "baselinePayloadSHA256": "6e14b923923af51df2272f195e7f80308f1700052f7aaede2eff6e3910cf588c",
+  "candidatePayloadSHA256": "0c0b56d32f402bbbefbdac109e83b24a44b6dbb25433cd87ed13a91713d65890",
+  "eventPrices": {
+   "byteCount": 11241,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "a95555b947281e80ff352c2bad245bcfe19d4ccaf03040997a9485623854e4fd",
+   "rawFile": "68-24834-prices.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24834/prices"
+  },
+  "eventProducts": {
+   "byteCount": 92532,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "13e10fa657a976812c18ed6b8abcafe40efded677947416a536469720a6dae82",
+   "rawFile": "68-24834-products.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24834/products"
+  },
   "prices": {
-   "byteCount": 25184,
-   "observedAt": "2026-12-02T15:22:33+00:00",
-   "payloadSHA256": "90010984daa4de053683afcff092075f24dabc3d577fbc6f87a813ad7bbdb1ee",
+   "byteCount": 25165,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "279ad34d2be238ad39c9a5c87b825ab8583685c32d75d0630957fa47f1df913f",
    "rawFile": "68-24833-prices.json",
    "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/prices"
   },
   "products": {
-   "byteCount": 206814,
-   "observedAt": "2026-12-02T15:22:33+00:00",
-   "payloadSHA256": "42f08124f8c060d2904b0e126e23f3c185fb611ee89fd565853d5b682d0c92b5",
+   "byteCount": 207664,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "2c030fff2a08a080e698bc4b801ae6523cde4cd5874f97955e36f9121a5593f7",
    "rawFile": "68-24833-products.json",
    "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/products"
   },
-  "sleeptidsImage": {
-   "byteCount": 91932,
-   "observedAt": "2026-12-02T15:24:30.177725+00:00",
-   "payloadSHA256": "cc8edc84829fd59c26f997c3818961c3f675802fd38772e3ec6d66ce2d5111e9",
-   "rawFile": "733000.jpg",
-   "sourceURL": "https://product-images.tcgplayer.com/fit-in/600x600/733000.jpg"
-  },
-  "upstreamBuild": "2026-12-01T20:05:31+0000"
+  "upstreamBuild": "2026-12-02T20:05:44+0000"
  },
  "summary": {
   "byGame": {
-   "one-piece": 115
+   "one-piece": 77
   },
   "byReason": {
    "one-piece": {
-    "physicalPrintingNeedsVerification": 40,
+    "multipleStandardArtworksNeedConvention": 2,
     "stampAndFinishNeedVerification": 75
    }
   },
   "bySet": {
    "one-piece": {
-    "OP-18": 115
+    "OP-18": 77
    }
   },
-  "total": 115
+  "total": 77
  },
  "version": 1
 }

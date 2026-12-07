@@ -120,6 +120,20 @@ class OnePieceRetailPrintingsTests(unittest.TestCase):
         self.assertEqual(listing_treatment("ST30-014", "Mr.3(Galdino)", "Mr.3(Galdino)"), ("", "Standard artwork"))
         self.assertIsNone(listing_treatment("OP01-025", "Roronoa Zoro", "Roronoa Zoro (025) (Winner) (Parallel)"))
 
+    def test_gold_alternate_art_and_holy_knights_titles_are_exact(self):
+        self.assertEqual(listing_treatment("OP17-119", "Loki", "Loki (Alternate Art) (Gold)"),
+                         ("Alternate Art Gold", "Gold alternate artwork"))
+        self.assertEqual(listing_treatment("OP18-065", "Saint Gunko", "Saint Gunko (065) (Holy Knights of God Super-Alt Art)"),
+                         ("Holy Knights of God Super-Alt Art", "Super alternate artwork"))
+        # The plain Alternate Art sibling keeps its own treatment.
+        self.assertEqual(listing_treatment("OP17-119", "Loki", "Loki (Alternate Art)"),
+                         ("Alternate Art", "Alternate artwork"))
+        # Reordered, unrecognized or other-card qualifiers stay held.
+        self.assertIsNone(listing_treatment("OP17-119", "Loki", "Loki (Gold) (Alternate Art)"))
+        self.assertIsNone(listing_treatment("OP17-119", "Loki", "Loki (Alternate Art) (Silver)"))
+        self.assertIsNone(listing_treatment("OP17-119", "Loki", "Saint Shamrock (Alternate Art) (Gold)"))
+        self.assertIsNone(listing_treatment("OP18-093", "Sleeptids", "Sleeptids (These Things Are a Vision of the World...)"))
+
     def test_prb01_manga_reprint_requires_explicit_finish_and_reprint_specification(self):
         product = {"groupId": 23496, "extendedData": [{"name": "Description", "value": PRB01_MANGA_SPEC}]}
         self.assertTrue(treatment_matches_alias("Manga", "OP01-120_r2", product, "foil"))
