@@ -4,6 +4,7 @@
 # (v2 games) and `one-piece-catalog.yml` (One Piece v1 publish and Firebase
 # backup) with the same tools; it adds no publishing logic of its own.
 #
+#   Freeze:    publish_catalog_locally.sh freeze | check-freeze | thaw
 #   v2:        publish_catalog_locally.sh yugioh|lorcana|magic dry-run --asset-id ID
 #              publish_catalog_locally.sh yugioh|lorcana|magic publish --asset-id ID \
 #                --approved-receipt DIR/receipt.json --approved-pointer SHA256
@@ -20,8 +21,14 @@
 #   predecessor (`r2_catalog_publish.py`);
 # - both hostnames, cache behaviour and (One Piece) the Firebase backup are verified;
 # - evidence is kept under CATALOG_EVIDENCE_ROOT.
-# Serialization: `publish` refuses while any production-writing workflow is
-# enabled or has a queued or running job, and takes a local lock.
+# Serialization: `publish` runs only under a verified GitHub write freeze and
+# takes a local lock. `freeze` records, then disables, the production-writing
+# workflows, and makes every environment holding production write credentials
+# deny all deployments: its only branch rule is FREEZE_RULE, which contains
+# `..` and so can match no Git ref, and administrators cannot bypass it. A
+# GitHub run that starts during the freeze fails before it can read those
+# credentials, so stuck or orphaned run records cannot block local publication.
+# `thaw` restores the recorded environment settings and workflow states exactly.
 #
 # Secrets come from the login keychain and are never written to disk except
 # the Firebase service account, which lives in a 0600 temporary file:
@@ -35,9 +42,122 @@ REPO_SLUG=Razorback2424/CardScanner
 STAGING_ORIGIN=https://catalog-staging.scan-stash.com
 PRODUCTION_ORIGIN=https://catalog.scan-stash.com
 WRITE_WORKFLOWS=(catalog-publication.yml one-piece-catalog.yml magic-catalog.yml pokemon-catalog.yml yugioh-catalog.yml)
+# Every workflow that uses a frozen environment, for the started-job check.
+CREDENTIAL_WORKFLOWS=("${WRITE_WORKFLOWS[@]}" r2-rollback-readiness.yml)
+# The environments that hold R2, cache-purge or Firebase deploy credentials.
+FROZEN_ENVIRONMENTS=(r2-catalog-production pokemon-catalog-production one-piece-catalog-production
+  magic-catalog-production magic-catalog-production-auto)
+FREEZE_RULE='local-publication-freeze..no-ref-matches'
 SCRIPT_PATH=scripts/publish_catalog_locally.sh
 
 die() { echo "publish_catalog_locally: $*" >&2; exit 1; }
+evidence_root=${CATALOG_EVIDENCE_ROOT:-/Volumes/T7/CodexBuild/catalog-publication-evidence}
+freeze_state="$evidence_root/.github-write-freeze"
+
+environment_api() { echo "repos/$REPO_SLUG/environments/$1"; }
+# The restorable settings of an environment, normalized for exact comparison.
+environment_settings() {
+  local env=$1
+  { gh api "$(environment_api "$env")"
+    gh api "$(environment_api "$env")/deployment-branch-policies" --paginate --jq '.branch_policies[]' | jq -s .
+  } | jq -sS '.[0] as $e | {
+      can_admins_bypass: $e.can_admins_bypass,
+      deployment_branch_policy: $e.deployment_branch_policy,
+      wait_timer: ([$e.protection_rules[]? | select(.type == "wait_timer") | .wait_timer][0] // 0),
+      prevent_self_review: ([$e.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review][0] // false),
+      reviewers: ([$e.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]
+                   | {type, id: .reviewer.id}] | sort_by(.type, .id)),
+      branch_policies: (.[1] | map({name, type}) | sort_by(.type, .name))}'
+}
+put_environment() {  # put_environment <env> <settings JSON>
+  jq '{wait_timer, prevent_self_review, reviewers, deployment_branch_policy, can_admins_bypass}' <<<"$2" \
+    | gh api -X PUT "$(environment_api "$1")" --input - >/dev/null
+}
+set_branch_policies() {  # set_branch_policies <env> <JSON array of {name,type}>
+  local env=$1 wanted=$2 policies id
+  jq -c '.[]' <<<"$wanted" | while read -r rule; do
+    gh api "$(environment_api "$env")/deployment-branch-policies" --paginate --jq '.branch_policies[]' \
+      | jq -e --argjson r "$rule" 'select(.name == $r.name and .type == $r.type)' >/dev/null \
+      || jq -n --argjson r "$rule" '$r' | gh api -X POST "$(environment_api "$env")/deployment-branch-policies" --input - >/dev/null
+  done
+  policies=$(gh api "$(environment_api "$env")/deployment-branch-policies" --paginate --jq '.branch_policies[]' | jq -s .)
+  for id in $(jq -r --argjson w "$wanted" '.[] | select(({name, type} | IN($w[])) | not) | .id' <<<"$policies"); do
+    gh api -X DELETE "$(environment_api "$env")/deployment-branch-policies/$id"
+  done
+}
+# A job that has started may already hold production credentials.
+require_no_started_jobs() {
+  local workflow run started
+  for workflow in "${CREDENTIAL_WORKFLOWS[@]}"; do
+    for run in $(gh api "repos/$REPO_SLUG/actions/workflows/$workflow/runs?per_page=50" \
+        --jq '.workflow_runs[] | select(.status != "completed") | .id'); do
+      started=$(gh api "repos/$REPO_SLUG/actions/runs/$run/jobs" --jq '.total_count')
+      [ "$started" = 0 ] || die "unfinished run $run of $workflow has $started job(s); wait for it to finish"
+    done
+  done
+}
+check_freeze() {
+  local workflow env state settings
+  [ -d "$freeze_state" ] || die "no recorded GitHub write freeze; run \`$SCRIPT_PATH freeze\`"
+  for workflow in "${WRITE_WORKFLOWS[@]}"; do
+    state=$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)
+    [ "$state" = disabled_manually ] || die "$workflow is $state, not disabled"
+  done
+  for env in "${FROZEN_ENVIRONMENTS[@]}"; do
+    settings=$(environment_settings "$env")
+    jq -e --arg rule "$FREEZE_RULE" '.can_admins_bypass == false
+      and .deployment_branch_policy == {protected_branches: false, custom_branch_policies: true}
+      and .branch_policies == [{name: $rule, type: "branch"}]' <<<"$settings" >/dev/null \
+      || die "$env is not frozen: $(jq -c '{can_admins_bypass, deployment_branch_policy, branch_policies}' <<<"$settings")"
+  done
+  require_no_started_jobs
+  echo "GitHub write freeze verified: ${#WRITE_WORKFLOWS[@]} workflows disabled, ${#FROZEN_ENVIRONMENTS[@]} environments deny every ref, no started jobs"
+}
+
+case "${1:-}" in
+  freeze)
+    mkdir -p "$freeze_state"
+    # A state recorded by an earlier, interrupted freeze is kept: it is the original.
+    if [ ! -f "$freeze_state/workflows.json" ]; then
+      for workflow in "${WRITE_WORKFLOWS[@]}"; do
+        jq -n --arg w "$workflow" --arg s "$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)" '{($w): $s}'
+      done | jq -sS add > "$freeze_state/workflows.json"
+    fi
+    for workflow in "${WRITE_WORKFLOWS[@]}"; do
+      [ "$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)" = disabled_manually ] \
+        || gh api -X PUT "repos/$REPO_SLUG/actions/workflows/$workflow/disable"
+    done
+    for env in "${FROZEN_ENVIRONMENTS[@]}"; do
+      [ -f "$freeze_state/$env.json" ] || environment_settings "$env" > "$freeze_state/$env.json"
+      frozen=$(jq '.can_admins_bypass = false
+        | .deployment_branch_policy = {protected_branches: false, custom_branch_policies: true}' "$freeze_state/$env.json")
+      put_environment "$env" "$frozen"
+      set_branch_policies "$env" "$(jq -n --arg rule "$FREEZE_RULE" '[{name: $rule, type: "branch"}]')"
+    done
+    check_freeze
+    exit 0 ;;
+  check-freeze) check_freeze; exit 0 ;;
+  thaw)
+    [ -d "$freeze_state" ] || die "no recorded GitHub write freeze"
+    [ ! -d "$evidence_root/.production-lock" ] || die "a local publication holds $evidence_root/.production-lock"
+    for env in "${FROZEN_ENVIRONMENTS[@]}"; do
+      original=$(cat "$freeze_state/$env.json")
+      set_branch_policies "$env" "$(jq '.branch_policies' <<<"$original")"
+      put_environment "$env" "$original"
+      [ "$(environment_settings "$env")" = "$(jq -S . <<<"$original")" ] || die "$env did not return to its recorded settings"
+    done
+    for workflow in $(jq -r 'to_entries[] | select(.value == "active") | .key' "$freeze_state/workflows.json"); do
+      gh api -X PUT "repos/$REPO_SLUG/actions/workflows/$workflow/enable"
+    done
+    for workflow in "${WRITE_WORKFLOWS[@]}"; do
+      [ "$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)" = "$(jq -r --arg w "$workflow" '.[$w]' "$freeze_state/workflows.json")" ] \
+        || die "$workflow did not return to its recorded state"
+    done
+    mv "$freeze_state" "$evidence_root/github-write-freeze-thawed-$(date -u +%Y%m%dT%H%M%SZ)"
+    echo "GitHub write freeze lifted; environments and workflows match their recorded settings"
+    exit 0 ;;
+esac
+
 [ "$#" -ge 2 ] || die "usage: see the header of $SCRIPT_PATH"
 game=$1 operation=$2; shift 2
 case "$game" in yugioh|lorcana|magic|one-piece) ;; *) die "unsupported game $game" ;; esac
@@ -72,7 +192,6 @@ extra=$(git diff --name-only origin/main HEAD | grep -vx "$SCRIPT_PATH" || true)
 [ -z "$extra" ] || die "the checkout must match origin/main apart from $SCRIPT_PATH"
 commit=$(git rev-parse HEAD)
 
-evidence_root=${CATALOG_EVIDENCE_ROOT:-/Volumes/T7/CodexBuild/catalog-publication-evidence}
 mkdir -p "$evidence_root"
 work="$evidence_root/$game-$operation-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir "$work"
@@ -82,13 +201,7 @@ echo "== $game $operation from $commit, evidence in $work"
 if [ "$operation" = publish ]; then
   mkdir "$evidence_root/.production-lock" 2>/dev/null || die "another local publication holds $evidence_root/.production-lock"
   lock="$evidence_root/.production-lock"
-  for workflow in "${WRITE_WORKFLOWS[@]}"; do
-    state=$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)
-    [ "$state" = disabled_manually ] || die "$workflow is $state; disable production-writing workflows first"
-    active=$(gh run list -R "$REPO_SLUG" --workflow "$workflow" --limit 50 --json status \
-      --jq '[.[] | select(.status != "completed")] | length')
-    [ "$active" = 0 ] || die "$workflow has $active unfinished runs"
-  done
+  check_freeze
   [[ "$approved_pointer" =~ ^[a-f0-9]{64}$ ]] || die "--approved-pointer is required"
   [ -f "$approved_receipt" ] || die "--approved-receipt is required"
   approved_dir=$(dirname "$approved_receipt")
