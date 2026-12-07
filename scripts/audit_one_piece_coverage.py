@@ -354,6 +354,11 @@ def apply_product_updates(products, updates):
     return [by_id[row["id"]] for row in products]
 
 
+# A stamped event printing added before the marketplace priced it gains its finish
+# from the same group listing, now with one Normal lane; see reconcile_one_piece_event_stamps.py.
+EVENT_STAMP_LISTING = "marketplace-event-stamp-listing"
+
+
 def apply_finish_updates(registry, observations, updates):
     """Promote a retained provisional printing only with evidence for its exact artwork."""
     printings = {row["id"].lower(): row for row in registry["printings"]}
@@ -370,10 +375,11 @@ def apply_finish_updates(registry, observations, updates):
         alias = observation["alias"]
         source = urlsplit(observation["sourceURL"])
         artwork_hash = artworks[old["artworkID"]].get("imageSHA256")
+        stamped = fields.get("sourceRole") == EVENT_STAMP_LISTING
         if (observation["kind"] != "catalog"
                 or (alias["provider"], source.netloc) not in {("coretcg", "coretcg.com"), ("tcgplayer", "tcgcsv.com")}
                 or source.scheme != "https"
-                or fields.get("sourceRole") != "retailer-exact-printing-specification"
+                or fields.get("sourceRole") not in {"retailer-exact-printing-specification", EVENT_STAMP_LISTING}
                 or observation["language"] != old["language"]
                 or fields.get("number") != cards[old["canonicalCardID"]]["printedNumber"]
                 or old["releaseID"] not in observation["productEvidence"]
@@ -386,10 +392,15 @@ def apply_finish_updates(registry, observations, updates):
                 and alias in old["sourceAliases"] and any(item["kind"] == "finish" and
                 item["observationID"] == observation["id"] for item in evidence)):
             continue
+        if stamped and (alias["provider"] != "tcgplayer" or alias not in old["sourceAliases"] or finish != "normal"
+                        or not old.get("stamp") or fields.get("stamp") != old["stamp"]
+                        or fields.get(UNPRICED_FIELD) is not None or not known_unpriced(old, by_observation)):
+            raise ValueError("Stamped finish review does not match the retained printing: " + old["id"])
         if old["status"] != "provisional" or old["supportedVariantIDs"]:
             raise ValueError("Finish review requires a provisional printing without finish authority: " + old["id"])
         finish_evidence = {"kind": "finish", "observationID": observation["id"],
-                           "detail": "An exact retailer artwork match identifies the retained printing and its English finish."}
+                           "detail": "The marketplace lists only a Normal finish lane for this stamped card." if stamped
+                           else "An exact retailer artwork match identifies the retained printing and its English finish."}
         aliases = old["sourceAliases"] if alias in old["sourceAliases"] else [*old["sourceAliases"], alias]
         printings[key] = dict(old, status="verified", supportedVariantIDs=[finish], sourceAliases=aliases,
                               review=dict(old["review"], evidence=[*evidence, finish_evidence]))

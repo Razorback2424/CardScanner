@@ -164,6 +164,45 @@ class OnePieceEventStampTests(unittest.TestCase):
             _, _, report = build_event_stamps(*args, {"500": changed})
             self.assertEqual(report[0]["held"], {"OP02-003": "marketplace-photo-does-not-match-base-artwork"})
 
+    def test_known_unpriced_printing_upgrades_once_its_normal_lane_appears(self):
+        release, rules, captures, products, lanes = fixture()
+        first, _, _ = run(release, rules, captures, products, [])
+        retained = copy.deepcopy(release)
+        retained["registry"]["printings"] += first["printings"]
+        retained["observations"] += first["observations"]
+        [stamped] = first["printings"]
+
+        result, stats, report = run(copy.deepcopy(retained), rules, captures, products, lanes)
+        self.assertEqual((result["printings"], result["artworks"], result["products"]), ([], [], []))
+        [listing] = result["observations"]
+        self.assertEqual(result["finishUpdates"], [{"printingID": stamped["id"], "observationID": listing["id"]}])
+        self.assertEqual(listing["printedEvidence"]["finishVariantID"], "normal")
+        self.assertNotIn("marketplaceFinishLanes", listing["printedEvidence"])
+        self.assertEqual(result["inventories"][0]["observationIDs"], [listing["id"]])
+        self.assertEqual((report[0]["upgraded"], report[0]["eventHeld"], stats["known-unpriced-upgraded"]),
+                         (["OP02-003"], None, 1))
+
+        # Still unpriced: nothing changes. A Foil lane or a mismatched photo holds the upgrade.
+        result, stats, _ = run(copy.deepcopy(retained), rules, captures, products, [])
+        self.assertEqual((result["finishUpdates"], stats["known-unpriced-unchanged"]), ([], 1))
+        for reason, mutate in {
+            "marketplace-finish-lane-not-normal-only": lambda c, l: l.append({"productId": 500, "subTypeName": "Foil"}),
+            "marketplace-photo-does-not-match-base-artwork": lambda c, l: c["artwork"].update(
+                {"https://product-images.tcgplayer.com/fit-in/600x600/500.jpg": image((10, 200, 10))}),
+        }.items():
+            c, l = copy.deepcopy(captures), copy.deepcopy(lanes)
+            mutate(c, l)
+            result, _, report = run(copy.deepcopy(retained), rules, c, products, l)
+            self.assertEqual((result["finishUpdates"], report[0]["held"]), ([], {"OP02-003": reason}))
+
+        # A verified printing, or one from another event, is never touched.
+        for change in ({"status": "verified", "supportedVariantIDs": ["normal"]}, {"releaseID": "event:other"}):
+            other = copy.deepcopy(retained)
+            other["registry"]["printings"][-1].update(change)
+            result, _, report = run(other, rules, captures, products, lanes)
+            self.assertEqual((result["finishUpdates"], result["printings"], report[0]["eventHeld"]),
+                             ([], [], "no-card-passed"))
+
 
 if __name__ == "__main__":
     unittest.main()
