@@ -98,7 +98,7 @@ The order puts the lowest risk first:
 
 #### C1 · Lorcana status (2026-12-07)
 
-Branch `claude/lorcana-v2-channel-0bc4b1`, cut from `main` at `5af87923`. Not merged.
+Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af87923` and stacked on #138. Not merged.
 
 **Done (steps 1–6):**
 - **Builder.** `scripts/lorcana_catalog_v2.py` shards the reviewed seed (`discovery.json` plus `market.json`) with `catalog_sharding.py`. It writes a metadata shard, a canonical-card shard, the exact `discovery.json` bytes as a supplement, and one shard per provider set code: 20 shards in all. There is no hosted v1 to transition from. Approved revision 1 anchors to the app's generated bundled manifest through `checkpointBaseSHA256`. Revision N + 1 names its parent and is refused when it breaks the app's `LorcanaPhysicalCatalog.validateTransition` rules. `catalog_parity.py lorcana` now reads v2 trees, published manifests and the app seed.
@@ -107,12 +107,19 @@ Branch `claude/lorcana-v2-channel-0bc4b1`, cut from `main` at `5af87923`. Not me
 - **Reader and modes.** `LorcanaCatalogV2` rebuilds the same records and hands them to the unchanged `LorcanaDiscoveryCatalog`. The seed reproduces the plain catalog's discovery and registry generations exactly. `LorcanaCatalogV2Coordinator` runs `shadowValidation`, which downloads and checks revisions without installing them, or `remoteAuthority`, which installs only after the collection accepts. `LORCANA_CATALOG_V2_ENABLED` and `LORCANA_CATALOG_V2_ROLLOUT_MODE` are unset in every configuration, so v2 is off.
 - **Gates.** Parity against the plain seed reports no change: 19 sets and 3,576 printings across the app seed, the tree and the published manifest. `CollectionPrintingBaselineTests` resolves all holdable Lorcana printings from both the plain seed and the v2 seed. `LorcanaCatalogV2Tests` covers the collection upgrade with an offline relaunch, plus these drills: fresh offline install, provider 509 and timeout, corrupt pointer, manifest and shard, unanchored and unpinned revisions, dropped printings, low disk, and interrupted activation reconciled on relaunch.
 
+- **Seed refresh and ancestry.** A committed `LorcanaCatalogSeed/hosted-manifest.json` (an approved hosted revision's signed manifest) makes the build bundle that exact envelope, and the build fails unless the committed seed rebuilds its payload exactly. The app verifies it against the production pin and treats its revision as the baseline: an older revision never installs, a stored older revision is superseded, and a pointer naming the bundled revision downloads nothing. Every revision carries all earlier revisions in `ancestors` and keeps the generated seed's `checkpointBaseSHA256`, so installs anchored to either seed keep updating. Python and Swift tests cover the generated-seed install upgrading to a refreshed app, a fresh install of the refreshed app, rollback refusal and an unpinned bundled signature.
+- **No double decode.** In remote authority the launch prewarm and registration use only the v2 seed (`LorcanaCatalogV2Seed.main`); the plain catalog is never decoded. Shadow validation and v2-off keep the plain catalog as authority and prewarm it, as before. Without a production pin, authority mode falls back to the plain catalog, and the prewarm follows that.
+- **Shared publication (D1).** Stacked on #138: `publish_catalog.py lorcana` (pin read from `LorcanaCatalogV2Keys.productionPins`, refusing while empty; anchor from `lorcana_catalog_v2.py anchor`, so a refreshed seed is picked up; no genesis), `lorcana/v2` in the R2 publisher and cache purge namespaces, Lorcana shard-content validation in `validate_sharded_catalog_content`, and `lorcana` in `catalog-publication.yml`. No Lorcana-specific workflow.
+- **Measurements (simulator only, Debug builds, iPhone 17 simulator on iOS 27.0; no device timing).**
+  - Cold launch, v2 off against the pre-C1 app, 1 uncounted warm-up plus 6 launches each, first log entry to `Launch.bind`: median 6,585 ms (range 5,203–10,084) before and 5,806 ms (5,198–8,103) after, inside the run-to-run spread. `Launch.catalogPrepare game=lorcana`: median 511 ms before and 464 ms after. One Piece's preparation (about 6 s here) is the critical path, not Lorcana.
+  - Lorcana decode, 5 decodes per process, two processes each (`LorcanaCatalogV2BenchmarkTests`, opt-in): plain catalog median 1,392 and 1,370 ms, footprint +357 and +370 MB; v2 seed (inflate, verify, decode) 1,314 and 1,325 ms, +324 and +339 MB. The seed costs no more than the plain catalog, so authority mode is no slower than today once the double decode is gone. The footprint figures include allocator retention across the five decodes and are for comparison only.
+  - Replaceable storage: 14.5 MB with one revision active and 29.1 MB at the update peak (active plus a fully changed staged revision), far below 300 MB.
+  - Bundle: +0.25%, unchanged.
+
 **Remaining before activation:**
-1. **O4.** Generate the Lorcana production key, commit only its public pin, and sign revision 1 from `build --status approved --bundled-seed-dir TradingCardScanner/LorcanaCatalogSeed`.
-2. **Publication path.** Add Lorcana to the publish tool or workflow (D1 is the intended home), with a dry run and approval as Yu-Gi-Oh! and Magic do.
-3. **Seed refresh.** A bundled anchor is only valid while it matches hosted revision 1's `checkpointBaseSHA256`. Any later change to the committed seed changes the anchor, so before then either publish first or add a signed-seed refresh, as B2 did for Yu-Gi-Oh!.
-4. **Activation PR.** Needs owner approval (O1-style) and the device gate or its own waiver (O2, not waived for Track C). Before it, stop the launch-time prewarm of the plain catalog in authority mode so Lorcana is not decoded twice.
-5. **O6.** See the Lorcana finding below.
+1. **O4.** Generate the Lorcana production key, commit only its public pin in `LorcanaCatalogV2Keys.productionPins`, and sign revision 1 from `build --status approved --bundled-seed-dir TradingCardScanner/LorcanaCatalogSeed`. Publish it with `publish_catalog.py lorcana` and the shared workflow (dry run, then publish).
+2. **Activation PR.** Needs owner approval (O1-style), the sequential activation order, and the device gate or its own waiver (O2, not waived for Track C). Device cold launch and memory are still unmeasured.
+3. **O6.** See the Lorcana finding below. The data-use questions remain open and must be resolved before public release.
 
 ### Track D · Stage 5 consolidation
 

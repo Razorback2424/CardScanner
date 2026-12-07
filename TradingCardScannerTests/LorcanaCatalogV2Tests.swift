@@ -607,3 +607,133 @@ final class LorcanaCatalogV2Tests: XCTestCase {
         XCTAssertEqual(snapshot?.revision, 1)
     }
 }
+
+/// Opt-in measurements for the activation decision (simulator evidence only).
+/// Run with `TEST_RUNNER_RUN_LORCANA_V2_BENCHMARK=1`; results print as
+/// `LORCANA_V2_BENCHMARK` lines. Each launch decodes one catalog, so each
+/// method measures one in a fresh process when selected alone.
+final class LorcanaCatalogV2BenchmarkTests: XCTestCase {
+    private func skipUnlessRequested() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["RUN_LORCANA_V2_BENCHMARK"] == "1",
+                          "Set TEST_RUNNER_RUN_LORCANA_V2_BENCHMARK=1 to measure")
+    }
+
+    private func footprint() -> (current: UInt64, peak: UInt64) {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        _ = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return (UInt64(info.phys_footprint), UInt64(info.ledger_phys_footprint_peak))
+    }
+
+    private func measureDecode(_ label: String, _ decode: () throws -> LorcanaDiscoveryCatalog) throws {
+        var durations: [Double] = []
+        var retained: [LorcanaDiscoveryCatalog] = []
+        let before = footprint()
+        for _ in 0..<5 {
+            let start = ContinuousClock.now
+            let catalog = try decode()
+            durations.append(Double(start.duration(to: .now).components.attoseconds) / 1e15
+                + Double(start.duration(to: .now).components.seconds) * 1_000)
+            if retained.isEmpty { retained.append(catalog) }
+        }
+        let after = footprint()
+        durations.sort()
+        print(String(format: "LORCANA_V2_BENCHMARK %@ decode_ms median=%.1f min=%.1f max=%.1f "
+                     + "retained_footprint_delta_mb=%.1f peak_mb=%.1f", label, durations[2], durations[0],
+                     durations[4], (Double(after.current) - Double(before.current)) / 1_048_576,
+                     Double(after.peak) / 1_048_576))
+        XCTAssertEqual(retained.first?.registry.physicalCatalog?.printingByID.count, 3_576)
+    }
+
+    func testMeasurePlainBundledDecode() throws {
+        try skipUnlessRequested()
+        try measureDecode("plain") { try LorcanaDiscoveryCatalog.loadBundledMarket(from: .main) }
+    }
+
+    func testMeasureV2SeedDecode() throws {
+        try skipUnlessRequested()
+        try measureDecode("v2seed") { try LorcanaCatalogV2Seed.load().catalog }
+    }
+
+    /// Replaceable storage at its peak: an active revision plus a staged one
+    /// waiting for the collection, which is the most an update keeps on disk.
+    @MainActor
+    func testMeasureReplaceableStoragePeak() async throws {
+        try skipUnlessRequested()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("LorcanaV2Bench-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let seed = try LorcanaV2Fixture.seed.get()
+        let (priv, pub) = try LorcanaV2Fixture.keys()
+        let server = LorcanaV2Server()
+        LorcanaV2URLProtocol.handler = { request in
+            let semaphore = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var reply: (Int, [String: String], [Data]) = (500, [:], [])
+            Task { reply = await server.handle(request); semaphore.signal() }
+            semaphore.wait()
+            return reply
+        }
+        defer { LorcanaV2URLProtocol.handler = nil }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [LorcanaV2URLProtocol.self]
+        let coordinator = LorcanaCatalogV2Coordinator(rootURL: root, endpoint: LorcanaV2Fixture.endpoint,
+            keys: [LorcanaV2Fixture.keyID: pub], rolloutMode: .remoteAuthority, bundled: seed.catalog,
+            bundledManifest: seed.manifest, cooldown: 0, configuration: configuration)
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(schema: CollectionStorageModelSchema.full, isStoredInMemoryOnly: true)])
+        let accepting = Flag()
+        let runtimes = try CardGameRuntimeContainer(runtimes: [LorcanaCatalogV2Bootstrap.runtime(seed.catalog,
+                                                                                                 coordinator: coordinator)])
+        var bound = try await runtimes.bound(to: container, isCurrent: { accepting.value })
+        while bound.runtime(for: .lorcana) == nil {
+            try await Task.sleep(for: .milliseconds(100))
+            bound = try await runtimes.bound(to: container, isCurrent: { accepting.value })
+        }
+        defer { _ = bound }
+        func bytes() throws -> Int {
+            let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
+            var total = 0
+            for case let url as URL in FileManager.default.enumerator(at: root, includingPropertiesForKeys: Array(keys))! {
+                let values = try url.resourceValues(forKeys: keys)
+                if values.isRegularFile == true { total += values.totalFileAllocatedSize ?? 0 }
+            }
+            return total
+        }
+        // Every shard changes, so nothing is shared between the two revisions.
+        // Trailing whitespace keeps each JSON shard valid; meta rebinds the changed discovery bytes.
+        func everyShardChanged(_ days: Double) throws -> [String: Data?] {
+            var overrides: [String: Data?] = [:]
+            for entry in seed.manifest.payload.shards where entry.id != "meta" {
+                overrides[entry.id] = seed.shardsByID[entry.id]! + Data(repeating: 0x20, count: Int(days))
+            }
+            var meta = try XCTUnwrap(JSONSerialization.jsonObject(with: LorcanaV2Fixture.laterMeta(seed, days: days))
+                as? [String: Any])
+            meta["discoverySHA256"] = CatalogChannelWire.sha256Hex(try XCTUnwrap(overrides["discovery"] ?? nil))
+            overrides["meta"] = try JSONSerialization.data(withJSONObject: meta,
+                                                           options: [.sortedKeys, .withoutEscapingSlashes])
+            return overrides
+        }
+        let r1 = try LorcanaV2Fixture.release(seed, revision: 1, privateKey: priv,
+                                              replacing: ["meta": try LorcanaV2Fixture.laterMeta(seed, days: 1)])
+        await server.publish(r1)
+        var result = await coordinator.refresh(force: true)
+        while case .pendingActivation = result {
+            try await Task.sleep(for: .milliseconds(100))
+            result = await coordinator.reconcilePendingActivation()
+        }
+        XCTAssertEqual(result, .activated(revision: 1, previousRevision: nil))
+        let active = try bytes()
+        accepting.value = false
+        let r2 = try LorcanaV2Fixture.release(seed, revision: 2, privateKey: priv, replacing: try everyShardChanged(2),
+                                              parent: (1, r1.pointer.manifestSHA256))
+        await server.publish(r2)
+        let pending = await coordinator.refresh(force: true)
+        let peak = try bytes()
+        print(String(format: "LORCANA_V2_BENCHMARK storage active_mb=%.1f staged_peak_mb=%.1f result=%@",
+                     Double(active) / 1_048_576, Double(peak) / 1_048_576, String(describing: pending)))
+        XCTAssertLessThan(peak, 300 * 1_048_576)
+    }
+}

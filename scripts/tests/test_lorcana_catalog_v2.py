@@ -163,6 +163,35 @@ class LorcanaV2Tests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("changed identity", error)
 
+    def test_publication_checks_the_signed_tree_holds_a_consistent_catalog(self):
+        import r2_catalog_publish as r2
+
+        def stage(site: Path, summary: dict | None = None) -> None:
+            manifest, shards = lorcana_v2.build_lorcana_v2(self.discovery, self.market, status="approved",
+                                                           review_id="fixture", checkpoint_base_sha256="a" * 64)
+            if summary:
+                manifest = {**manifest, "summary": {**manifest["summary"], **summary}}
+
+            def envelope(payload):
+                return sharding.canonical_bytes({"keyID": "lorcana-production-fixture",
+                                                 "payload": sharding.encode_url(sharding.canonical_bytes(payload)),
+                                                 "signature": sharding.encode_url(bytes(64))})
+
+            signed_manifest = envelope(manifest)
+            pointer = sharding.build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
+                                                     published_at="2026-12-07T00:00:00Z")
+            for key, data in {**shards, pointer["manifestPath"]: signed_manifest,
+                              "lorcana/v2/current.json": envelope(pointer)}.items():
+                (site / key).parent.mkdir(parents=True, exist_ok=True)
+                (site / key).write_bytes(data)
+
+        valid, invalid = self.root / "valid", self.root / "invalid"
+        stage(valid)
+        stage(invalid, summary={"printingCount": 1})
+        r2.validate_sharded_catalog_content(valid, "lorcana/v2")
+        with self.assertRaisesRegex(r2.PublishError, "Lorcana v2 catalog content is invalid"):
+            r2.validate_sharded_catalog_content(invalid, "lorcana/v2")
+
     def test_transition_rules_report_drops_and_regressions(self):
         newer = copy.deepcopy(self.market)
         dropped = newer["physicalPrintings"].pop()

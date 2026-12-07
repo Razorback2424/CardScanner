@@ -95,5 +95,47 @@ class PublishCatalogTests(unittest.TestCase):
         self.assertEqual((code, calls), (2, []))
 
 
+class LorcanaPublicationTests(unittest.TestCase):
+    """Lorcana joins the shared tool: an empty pin refuses, and the anchor is what the app bundles."""
+
+    setUp = PublishCatalogTests.setUp
+    run_with_fake_tools = PublishCatalogTests.run_with_fake_tools
+
+    def test_lorcana_pin_slot_refuses_until_a_key_is_provisioned(self):
+        self.assertEqual(tool.main(["lorcana", "keys", str(self.root / "keys.json")]), 2)
+        source = self.root / "LorcanaCatalogV2.swift"
+        pin = "B" * 43
+        source.write_text('static let productionPins: [String: String] = [\n    "lorcana-production-2026-12-07-01": "%s",\n]' % pin)
+        self.assertEqual(list(tool.lorcana_keys(source)), ["lorcana-production-2026-12-07-01"])
+        source.write_text('static let productionPins: [String: String] = ["lorcana-staging-01": "%s"]' % pin)
+        with self.assertRaises(ValueError):
+            tool.lorcana_keys(source)
+
+    def test_lorcana_anchor_is_the_bundled_seed_and_has_no_genesis(self):
+        import lorcana_catalog_v2
+        anchor = lorcana_catalog_v2.bundled_anchor_sha256(ROOT / "TradingCardScanner/LorcanaCatalogSeed")
+        self.assertEqual(tool.lorcana_anchors(False), (["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]))
+        with self.assertRaises(ValueError):
+            tool.lorcana_anchors(True)
+
+    def test_lorcana_publish_uses_its_namespace_and_anchor(self):
+        with patch.object(tool, "write_keys"):
+            code, calls = self.run_with_fake_tools(["lorcana", "publish", "--site", "site", "--metadata", "m.json",
+                                                    "--public-base", "https://example.test", "--dry-run"])
+        self.assertEqual(code, 0)
+        command = calls[0]
+        self.assertEqual(command[command.index("--primary-catalog") + 1], "lorcana/v2")
+        self.assertIn("--sharded-bundled-anchor", command)
+        self.assertEqual(len(calls), 1, "No held-printing compatibility step for Lorcana")
+
+    def test_lorcana_namespace_is_hosted_like_the_other_sharded_games(self):
+        import cloudflare_cache
+        import r2_catalog_publish
+        self.assertIn("lorcana/v2", r2_catalog_publish.SHARDED_NAMESPACES)
+        self.assertIn("lorcana/v2", cloudflare_cache.PRIMARY_CATALOG_NAMESPACES)
+        workflow = (ROOT / ".github/workflows/catalog-publication.yml").read_text()
+        self.assertIn("options: [yugioh, magic, lorcana]", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

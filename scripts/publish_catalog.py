@@ -103,6 +103,33 @@ def magic_anchors(genesis: bool) -> tuple[list[str], list[str]]:
     return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
 
 
+def lorcana_keys(source: Path) -> dict[str, str]:
+    """Lorcana pins live in `LorcanaCatalogV2Keys.productionPins`, empty until owner item O4."""
+    text = source.read_text()
+    match = re.search(r"static let productionPins: \[String: String\] = \[(.*?)\]", text, re.S)
+    if match is None:
+        raise ValueError("Lorcana pin slot not found")
+    keys: dict[str, str] = {}
+    for key_id, public in re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', match[1]):
+        key = base64.urlsafe_b64decode(public + "=" * (-len(public) % 4))
+        if not re.fullmatch(r"lorcana-production-[a-z0-9][a-z0-9-]{1,40}", key_id) or key_id in keys or len(key) != 32:
+            raise ValueError("Invalid or duplicate Lorcana public key pin")
+        keys[key_id] = base64.b64encode(key).decode("ascii")
+    if not keys:
+        raise ValueError("No Lorcana production key is pinned yet (owner item O4)")
+    return keys
+
+
+def lorcana_anchors(genesis: bool) -> tuple[list[str], list[str]]:
+    """Lorcana anchors to the seed the app bundles: generated, or a refreshed signed revision."""
+    if genesis:
+        raise ValueError("Lorcana has no genesis release: revision 1 anchors to its bundled seed")
+    from lorcana_catalog_v2 import bundled_anchor_sha256
+
+    anchor = bundled_anchor_sha256(ROOT / "TradingCardScanner/LorcanaCatalogSeed")
+    return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
+
+
 @dataclass(frozen=True)
 class Game:
     namespace: str
@@ -119,6 +146,9 @@ class Game:
 GAMES = {
     "yugioh": Game("yugioh/v2", ROOT / "Config/YuGiOhCatalogProduction.xcconfig", yugioh_keys, yugioh_anchors, True),
     "magic": Game("magic/v2", ROOT / "Config/MagicCatalogProduction.xcconfig", magic_keys, magic_anchors, False),
+    # The app and the builder refuse a revision that drops or re-identifies a printing.
+    "lorcana": Game("lorcana/v2", ROOT / "TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift", lorcana_keys,
+                    lorcana_anchors, False),
 }
 
 

@@ -72,7 +72,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2"})
+SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2"})
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
@@ -345,12 +345,27 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
 
 
 def validate_sharded_catalog_content(site, namespace):
-    """Check what the Swift verifier leaves to the game: Magic shard contents.
+    """Check what the Swift verifier leaves to the game: Magic and Lorcana shard contents.
 
     The verifier checks signatures, ancestry and digests for every sharded
-    game but parses only Yu-Gi-Oh! shards, so a signed Magic tree with
-    inconsistent rows would otherwise reach R2.
+    game but parses only Yu-Gi-Oh! shards, so a signed Magic or Lorcana tree
+    with inconsistent rows would otherwise reach R2.
     """
+    if namespace == "lorcana/v2":
+        from lorcana_catalog_v2 import reassemble_lorcana_v2
+        from catalog_sharding import verify_sharded_tree
+
+        limits = limits_for_game("lorcana")
+        _, pointer = read_catalog_envelope(site / namespace / "current.json", limits.maximum_pointer_bytes)
+        try:
+            manifest, shards = verify_sharded_tree(
+                site, manifest_path=site / pointer["manifestPath"], limits=limits,
+                allow_unverified_envelope_structure=True,
+            )
+            reassemble_lorcana_v2(manifest, shards)
+        except (ValueError, KeyError, TypeError) as error:
+            raise PublishError(f"Lorcana v2 catalog content is invalid: {error}") from error
+        return
     if namespace != "magic/v2":
         return
     from build_magic_catalog import validate_magic_v2_assembled
