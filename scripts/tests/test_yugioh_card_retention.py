@@ -118,3 +118,33 @@ class KeepPublishedPricesTests(unittest.TestCase):
 
         self.assertEqual(builder.keep_published_prices(seed, previous), 0)
         self.assertEqual(seed["printings"][0]["m"], [reviewed])
+
+    def test_complete_published_quote_set_survives_listing_only_and_missing_slots(self):
+        first = "yugioh1stEdition"
+        limited = "yugiohLimited"
+        old = {"printings": [{
+            "id": P1,
+            "m": [self.observation(5.0, "a"), self.observation(6.0, "b", edition=first),
+                  self.observation(7.0, "c", edition=limited)],
+        }], "referencePrintings": [{
+            "id": P2, "m": [self.observation(8.0, "d")],
+        }]}
+        reviewed = self.observation(None, "e", kind="independentlyReviewed", edition=limited)
+        current = {"generation": "new", "printings": [{
+            "id": P1, "e": ["yugiohUnlimited", first, limited],
+            "m": [self.observation(None, "f", kind="providerListing"), reviewed],
+        }], "referencePrintings": [{
+            "id": P2, "e": ["yugiohUnlimited", first],
+            "m": [self.observation(9.0, "g"), self.observation(10.0, "h", edition=first)],
+        }]}
+
+        def quotes(catalog):
+            return {(row["id"], quote["e"]): quote for row in builder.all_printings(catalog)
+                    for quote in row["m"] if quote["q"] is not None}
+
+        expected = quotes(old)
+        del expected[P1, limited]  # The independently reviewed edition takes the sole observation slot.
+        builder.keep_published_prices(current, old)
+
+        self.assertEqual(quotes(current), expected)
+        self.assertIn(reviewed, current["printings"][0]["m"])
