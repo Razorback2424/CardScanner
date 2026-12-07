@@ -48,6 +48,15 @@ One tool and one workflow cover every channel game:
   2. A `dry-run` dispatch verifies it read-only and keeps a receipt.
   3. A `publish` dispatch must name that dry run's ID and its exact pointer digest.
 - Magic's daily CI-signed release (`magic-catalog.yml`) publishes through the same tool.
+- **Local publication** is the supported fallback when Actions cannot run. `scripts/publish_catalog_locally.sh` runs the same steps as `catalog-publication.yml` (v2 games) and as `one-piece-catalog.yml`'s publish and Firebase backup jobs (One Piece v1), on the owner's Mac, with the same tools. It adds no publishing logic. The procedure:
+  1. `freeze` records the production-writing workflows' states and disables them. It also records five environments, then leaves each with one branch rule that no Git ref can match (it contains `..`) and no administrator bypass: `r2-catalog-production`, `pokemon-catalog-production`, `one-piece-catalog-production`, `magic-catalog-production` and `magic-catalog-production-auto`. These are the only environments holding R2, cache-purge or Firebase deploy credentials, and every such secret is environment-scoped. A GitHub job that starts while frozen fails before it can read them, so a run GitHub refuses to cancel or delete cannot block local publication.
+  2. `<game> dry-run` verifies the signed input read-only and writes a receipt. v2 games take `--asset-id`; One Piece takes the signing run ID and its reviewed digests.
+  3. After owner approval, `<game> publish` repeats the dry run with `--approved-receipt` and `--approved-pointer`. It refuses unless all of the following hold:
+     - the freeze verifies, and no started job of any workflow that can use a frozen environment remains;
+     - the checkout is clean and matches `origin/main` apart from the script;
+     - the receipt comes from a successful dry run on the same commit and matches byte for byte.
+  4. `thaw` restores each environment's recorded settings and branch rules and each workflow's recorded state. It checks the result against the record.
+- Credentials for local publication come from the login keychain: `scanstash-r2-access-key-id`, `scanstash-r2-secret-access-key`, `scanstash-cloudflare-cache-purge-token` and `scanstash-firebase-service-account` (One Piece only). Non-secret settings come from the `r2-catalog-production` environment variables. Evidence (logs, receipts, the freeze record) is kept under `/Volumes/T7/CodexBuild/catalog-publication-evidence` and is never committed.
 - A per-game workflow is removed only after the shared workflow has published that game once.
 
 ## Keys
