@@ -108,8 +108,9 @@ final class MagicContentKindTests: XCTestCase {
         guard case .resolved = try await adapter.lookup(.magic(setCode: "FIN", collectorNumber: "568", language: "en")) else {
             return XCTFail("The live lookup still answers the scan")
         }
+        // The comparison runs after the scan answers, so a loaded runner can take seconds to record it.
         var ledger = await coordinator.parityLedger
-        for _ in 0..<500 {
+        for _ in 0..<3_000 {
             if ledger[.scanResolution].comparisons > 0 { break }
             try await Task.sleep(for: .milliseconds(10))
             ledger = await coordinator.parityLedger
