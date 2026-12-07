@@ -27,7 +27,8 @@ final class MagicCatalogActivationTests: XCTestCase {
                 "Magic client must reject non-canonical origin \(rejected)"
             )
         }
-        XCTAssertEqual(MagicCatalogRolloutMode.configured, .legacyLive)
+        XCTAssertEqual(MagicCatalogRolloutMode.configured, .remoteAuthority)
+        XCTAssertTrue(MagicCatalogV2Bootstrap.isEnabled())
     }
 
     func testShadowParityCountsEveryComparisonAndKeepsRecentDistinctExamples() async {

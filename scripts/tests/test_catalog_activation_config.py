@@ -16,8 +16,8 @@ INFO_PLIST = ROOT / "TradingCardScanner/Info.plist"
 RELEASE_GATE = ROOT / ".github/workflows/ios-release-gate.yml"
 
 EXPECTED_PRODUCTION = {
-    "MAGIC_CATALOG_V2_ENABLED": "NO",
-    "MAGIC_CATALOG_ROLLOUT_MODE": "legacy-live",
+    "MAGIC_CATALOG_V2_ENABLED": "YES",
+    "MAGIC_CATALOG_ROLLOUT_MODE": "remote-authority",
     "MAGIC_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
     "YUGIOH_CATALOG_V2_ENABLED": "NO",
     "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "disabled",
