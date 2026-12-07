@@ -269,7 +269,10 @@ struct MagicGradedProductIdentity: GradedProductIdentity {
         var products: [String: Set<String>] = [:]
         var missingProduct = false
         for finish in identity.finish.map({ [Self.catalogFinishID($0)] }) ?? available {
-            guard let id = card.tcgplayerProductID(for: PhysicalVariant.resolving(finish)).map(String.init) else {
+            // A product the reconciliation ledger holds for this printing is
+            // treated as absent, so the strict search runs instead (D9).
+            guard let id = card.tcgplayerProductID(for: PhysicalVariant.resolving(finish)).map(String.init),
+                  !MagicVendorHolds.isHeld(printingID: card.id, productID: id) else {
                 missingProduct = true
                 continue
             }

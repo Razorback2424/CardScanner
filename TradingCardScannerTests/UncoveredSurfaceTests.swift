@@ -2058,6 +2058,31 @@ final class PriceRefreshSnapshotSliceTests: XCTestCase {
                        "A mismatched response is a provider fault, not a miss for these cards")
     }
 
+    func testProviderUserAgentNamesScanStashItsVersionAndWebsite() {
+        XCTAssertEqual(ScanStashUserAgent.make(info: ["CFBundleShortVersionString": "1.2", "CFBundleVersion": "34"]),
+                       "ScanStash/1.2 (build 34; iOS; +https://scan-stash.com)")
+        XCTAssertEqual(ScanStashUserAgent.make(info: [:]), "ScanStash/unknown (iOS; +https://scan-stash.com)")
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        XCTAssertEqual(ScanStashUserAgent.value.hasPrefix("ScanStash/\(version ?? "unknown") "), true)
+    }
+
+    func testOneUnreachableMagicBatchReportsAnOutageButOneUnreachablePokemonCardDoesNot() {
+        func outcome(_ game: CardGame, _ result: PriceFetchOutcome.Result) -> PriceFetchOutcome {
+            .init(printing: .init(game: game, printingID: UUID().uuidString, setCode: "TST", importedIdentity: nil),
+                  result: result)
+        }
+        var magic = PriceRefreshController.CatalogAvailability()
+        magic.record(Array(repeating: outcome(.magic, .unreachable), count: 75))
+        XCTAssertTrue(magic.hasUnavailableProvider, "One failed batch is every card in it")
+        XCTAssertFalse(magic.isUnavailable(.magic), "Later batches are still attempted")
+        magic.record([outcome(.magic, .failed)])
+        XCTAssertFalse(magic.hasUnavailableProvider, "A batch that reached Scryfall clears it")
+
+        var pokemon = PriceRefreshController.CatalogAvailability()
+        pokemon.record([outcome(.pokemon, .unreachable)])
+        XCTAssertFalse(pokemon.hasUnavailableProvider, "Per-card games keep the request threshold")
+    }
+
     func testStoreRevisionActorSeesMutationsWrittenByASecondContext() async throws {
         let container = try UncoveredSurfaceFixtures.inMemoryContainer(
             for: UncoveredSurfaceFixtures.fullSchema()

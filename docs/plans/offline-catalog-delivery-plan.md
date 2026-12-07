@@ -2,8 +2,8 @@
 
 **Status** · current plan, updated 2026-11-30. Owner decision: the 400 MB peak is now an optimization objective, not an exit gate. The physical-device acceptance protocol below replaces the old numeric memory gate.
 - **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory remains the provisional comparison baseline; the former `< 400 MB` exit gate was retired by the owner on 2026-11-30 in favor of measured device stability. Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
-- **Stage 2:** Cloudflare R2 hosting/caching setup, enforced live price publication, strict Firebase rollback readiness, four-endpoint build matrix, and simulator cross-host parity completed; 7-day operational observation period and physical-device / production cutover remain in progress.
-- **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
+- **Stage 2:** **Live on Cloudflare R2 (2026-12-06).** PR #122 (`081825ee`, merged as `9164c425`) activated production `v2` pricing and is installed on the owner's iPhone; all 8 Cloudflare cache rules are active, `catalog.scan-stash.com` serves from R2 with verified price/catalog/cache parity, and `FIREBASE_QUOTA_MODE=strict` is enabled for the 30-day Firebase rollback window (next phone-to-R2 price refresh will be observed when due). See [`r2-price-v2-client.md`](r2-price-v2-client.md).
+- **Stage 3:** Yu-Gi-Oh! v2 revision 1 is live on the owner-approved shared R2 bucket. The iPhone acknowledged the signed release and the owner confirmed the collection reopened offline. On December 6 the owner skipped the remaining manual checks for the current single-user stage and directed implementation to continue. Production app activation remains disabled. [Revision 1 handoff](yugioh-v2-first-publication.md).
 
 **Owner decisions recorded here:**
 - Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase.
@@ -71,7 +71,7 @@
   | Comparison | State |
   | --- | --- |
   | Pokémon, Lorcana, One Piece (including the owner catalog), Yu-Gi-Oh catalogs (including Stage 3 `v2` sharded Yu-Gi-Oh layout) | Runs automatically on every PR against its base (`catalog-coverage-tests.yml`) |
-  | Magic catalog | Reader exists and is fixture-tested; **required in CI before Magic's Stage 4 migration** |
+  | Magic catalog | Fixture parity runs in `catalog-coverage-tests.yml`; full-capture source and automated shadow parity run in `magic-catalog.yml` |
   | Priced-product coverage from captured price feeds | Comparator active for feed contract verification |
 - **Collection safety, in two layers:**
   - **Implemented:** `CollectionPrintingBaselineTests` pins every printing a collection can hold today (Yu-Gi-Oh 47,917, One Piece 4,153, Lorcana 3,576) and fails if any stops resolving. Pokémon and Magic store provider IDs that resolve live, so this layer doesn't cover them.
@@ -106,7 +106,7 @@ Implemented in [#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63
 
 ## Stage 2: move static hosting to R2 (same files, same URLs)
 
-The host changes; the formats don't. Every path, file and header the app sees stays byte-identical, so a hosting problem can't be confused with a format problem. Live R2 price publication, strict Firebase rollback readiness, four-endpoint build verification, and cross-host parity have passed on simulator/staging; the 7-day operational validation period and physical-device / production cutover remain in progress. See the active Stage 2 plans and validation ledger in `docs/plans/`.
+The host changes while the served catalog and price formats stay the same. Live R2 price publication, strict Firebase rollback readiness, four-endpoint build verification, and cross-host parity have recorded staging or simulator evidence. On 2026-12-03 the owner closed the operational observation window before its scheduled 168-hour endpoint. The [automated ledger](stage2-parallel-validation-ledger.md) preserves its measured results. The [cutover runbook](r2-price-v2-client.md) governs the remaining gates.
 
 ## Stage 3: shared catalog channel (`v2` sharded format), piloted with Yu-Gi-Oh
 
@@ -132,11 +132,26 @@ The host changes; the formats don't. Every path, file and header the app sees st
   7. **PR 3.7:** Yu-Gi-Oh offline → authority cutover & collection migration upgrade test.
   8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot passes parity, drills, physical-device stability and the `< 300 MB` storage budget).
   9. **PR 3.9:** Channel rollout to Pokémon (including `finish-coverage.json`), Stage 3 budget & device sign-off.
-- **Isolation:** While Stage 2's 7-day observation and cutover remain open, Stage 3 PRs do not alter production DNS, active hosting workflows, `Config/Cloudflare/`, or `.xcconfig` production defaults.
+- **Delivery:** Revision 1 uses the existing shared bucket and production DNS. The iPhone acceptance build opts in locally. Production app defaults stay disabled during implementation.
+
+### PR 3.7 cutover preparation, December 3
+
+- The ProfileLocal simulator suite passed 20 signed-channel and runtime parity tests at working tree base `008160be`. The collection upgrade drill reopens a persisted fixture, activates a signed v2 revision, and restores that revision offline with the same owned printing, edition, quantity, and managed price. Result bundle `YugiohPrerequisiteRetry.xcresult` on the external SSD.
+- A local approved-format release signed with a disposable test key verified against the bundled v1 anchor and matched all 687 sets and 47,956 printings. The signed tree contains 643 shards. The R2 publisher now checks the Swift signature verifier, exact shard membership, public readback, and conditional writes ahead of v2 pointer activation. The rehearsal exercised these checks without uploading the release.
+- Local builds can point `YUGIOH_CATALOG_BASE_URL` at `https://catalog-staging.scan-stash.com` with `YUGIOH_CATALOG_V2_ENABLED=YES`, `YUGIOH_CATALOG_V2_ROLLOUT_MODE=remoteAuthority`, and a dedicated non-secret `YUGIOH_CATALOG_PINNED_KEYS` value. Staging origin access is limited to local signing builds. Release defaults stay disabled while Stage 2 cutover and Stage 3 physical-device acceptance are open.
+- For the first approved staging revision, build with `yugioh_catalog_v2.py build --status approved --review-id <review> --bundled-v1 <exact-app-v1-seed>`. Copy only the content-addressed shards into the staged site's `yugioh/v2/shards/`. The standalone publisher's `sign-v2` writes the signed manifest and pointer using the dedicated key and the same `--bundle` input. Prepare R2 metadata with `--write-catalog-metadata`, then run `r2_catalog_publish.py --primary-catalog yugioh/v2` with the metadata, Swift verifier, public keys, and trusted seed. A first publication must establish its immutable objects before activating the pointer.
+- At the December 3 checkpoint, staging and production Yu-Gi-Oh! v2 pointers returned HTTP 404. The dedicated signing key, a real pending staging update, isolated physical-device provisioning, and owner-approved deployment were still pending.
+
+The December 6 [revision 1 handoff](yugioh-v2-first-publication.md) records
+the dedicated pin, exact seed parity, signed R2 publication and remaining
+physical iPhone gates.
 
 ### Stage 3 physical-device acceptance (owner decision, November 30)
 
-**This section is the current authority.** All dated benchmark sections below retain their historical results and then-current gate language; they do not reinstate the retired 400 MB gate. No further catalog restructuring solely to reach 400 MB. Finish existing candidates, consolidate, verify, then continue the delivery plan when the required gates pass. Investigate memory again only on measured device instability, sustained growth, memory pressure or meaningful regression. No merging without owner approval.
+**December 6 owner decision.** The remaining manual device checks are skipped
+for the current implementation stage. The November 30 protocol below stays
+available for a later rollout decision. Only observed device results count
+as passed.
 
 | Criterion | Required evidence / pass condition |
 | --- | --- |
@@ -325,6 +340,8 @@ Original H's failed run h-h1 is preserved separately (`profile/h-h1-failed-harne
 **Acceptance:** H′ is the candidate for review; nothing is merged. The <400 MB populated lifetime-peak gate remains unmet (about 426 MB on the simulator), and physical-device confirmation, first offline launch and peak update storage are still open. Candidate I (decoder-scoped One Piece URL deduplication) starts only after the H′ acceptance mechanism is reviewed.
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
+
+Approved implementation plan (owner approved D1–D9 on 2026-12-03): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md). The reader and publication workflow are on `main` (#125, #126), and revision 1 is live on R2. The [2026-12-06 cutover reconciliation](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) lists what that branch ports, the activation change, and the owner's Scryfall data-rules assessment (P5), and the per-game activation change that still needs owner approval.
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.
 - Browse and scan read the local signed catalog. Scryfall stays the **price** provider (and the image source) through the shared price store and freshness model.

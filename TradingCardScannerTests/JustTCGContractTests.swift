@@ -3769,7 +3769,12 @@ final class JustTCGContractTests: XCTestCase {
             })
             let identity = GradedCardIdentity(name: source.name, setName: source.setName,
                 collectorNumber: source.collectorNumber, catalogID: source.id, finish: .resolving(finish))
-            let result = try await client.lookup(identity: identity, game: .magic, companies: [.psa], grades: ["10"])
+            // Pins the exact-product contract on its own. Ten of these printings carry a D9 ledger
+            // hold, which skips their exact vendor lookup in the shipping app (see
+            // testMagicVendorHoldsSkipTheLedgerFlaggedReviewedProofs).
+            let result = try await MagicVendorHolds.$overrideForTesting.withValue([:]) {
+                try await client.lookup(identity: identity, game: .magic, companies: [.psa], grades: ["10"])
+            }
             guard case let .matched(variants) = result else {
                 XCTFail("\(entry["code"] ?? ""): \(source.name) \(source.collectorNumber): \(result)"); continue
             }
@@ -3784,6 +3789,26 @@ final class JustTCGContractTests: XCTestCase {
             XCTAssertEqual(query.first { $0.name == "graded" }?.value, "only")
             XCTAssertEqual(query.first { $0.name == "grading_company" }?.value, "PSA")
             XCTAssertEqual(query.first { $0.name == "grade" }?.value, "10")
+        }
+    }
+
+    /// D9: the newest Magic ledger disagrees with ten of the reviewed direct-product proofs. Until
+    /// those rows are dispositioned, the vendor fallback must not look their products up.
+    func testMagicVendorHoldsSkipTheLedgerFlaggedReviewedProofs() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "magic-direct-product-proof", withExtension: "json",
+            subdirectory: "TradingCards/SetPricingAudit"))
+        let document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let cases = try XCTUnwrap(document["cases"] as? [[String: Any]])
+        let held = try cases.compactMap { entry -> String? in
+            let source = try XCTUnwrap(entry["source"] as? [String: Any])
+            let id = try XCTUnwrap(source["id"] as? String)
+            let product = (source["tcgplayer_id"] as? Int).map(String.init)
+            return MagicVendorHolds.isHeld(printingID: id, productID: product) ? id : nil
+        }
+        XCTAssertEqual(held.count, 10)
+        for id in held {
+            let product = try XCTUnwrap(MagicVendorHolds.ledgerProductsByPrinting[id]?.first)
+            XCTAssertTrue(MagicVendorHolds.filtering([.tcgplayerID(product)], printingID: id).isEmpty, id)
         }
     }
 

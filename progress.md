@@ -1,3 +1,15 @@
+# 2026-12-06 — Stage 2–4 cutover reconciliation against `main`
+
+Compared `main` at `27d3b53e` (after #126) with the reviewed integration branch and the live hostname. Stage 2 is live: `catalog.scan-stash.com` answers through Cloudflare for the v2 price feed and both v2 catalog pointers, which exist only on R2. Yu-Gi-Oh! and Magic v2 revision 1 are published. Production still runs neither channel.
+
+Branch `codex/stage-cutover-readiness` ports what did not reach `main`:
+
+- Magic's D9 vendor skip list, the PR 4.2 ledger and its tools, daily automatic refresh, and batch outage reporting.
+- The Yu-Gi-Oh! authority-cutover collection drill.
+- The `Info.plist` keys without which no build could turn on Yu-Gi-Oh! v2. Production defaults stay off for both games, and the Release gate and a new static test check every activation setting.
+
+Owner items: per-game activation approval. The owner's P5 assessment and the Yu-Gi-Oh! rollback strategy beyond revision 1 are recorded; redistribution of processed catalog files remains an open question for Scryfall. The [Stage 4 plan](docs/plans/offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) records the table, the activation change, rollback, and Stage 5 entry.
+
 # 2026-11-30 — Stage 3 memory acceptance revised by owner
 
 The hard <400 MB populated peak gate is retired; it remains an aspirational metric. The [current physical-device acceptance protocol](docs/plans/offline-catalog-delivery-plan.md#stage-3-physical-device-acceptance-owner-decision-november-30) defines a fixed ten-loop workload, settled memory-growth tolerances, minimum-device coverage, termination/pressure checks, responsiveness and offline pending-update drill. Existing storage, bundle, identity, parity, offline and cutover gates remain. Original H′ matched G peak ~487 → 426 MB; cross-batch comparisons are approximate. H′ concurrency fixes `feda2d8c` approved for integration, I `1049b134` and #107 to be combined and verified. No physical-device evidence or merge approval yet; do not restructure catalogs solely to reach 400 MB. Track the earlier intermittent via CI and existing diagnostics.

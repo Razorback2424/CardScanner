@@ -40,6 +40,9 @@ protocol GamePriceAdapter: Sendable {
     var game: CardGame { get }
     var allowsProviderFallback: Bool { get }
     var supportsStoredPrintingRefresh: Bool { get }
+    /// Minimum age before an automatic refresh re-requests a priced row. A
+    /// provider that publishes prices once a day gains nothing from sooner.
+    var automaticRefreshInterval: TimeInterval { get }
     func refresh(_ request: GamePriceRequest) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?, minimumFetchedAt: Date?) async throws -> PriceLookup
@@ -50,6 +53,7 @@ extension GamePriceAdapter {
     func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] { [:] }
     var allowsProviderFallback: Bool { true }
     var supportsStoredPrintingRefresh: Bool { false }
+    var automaticRefreshInterval: TimeInterval { PriceRefreshController.automaticRefreshInterval }
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup {
         throw PriceQuoteError.pricingUnsupported
     }

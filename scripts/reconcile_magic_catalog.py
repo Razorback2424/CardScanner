@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Write the Magic exception ledger from a retained Scryfall and TCGCSV capture."""
+
+import argparse
+from collections import Counter
+import gzip
+import json
+from pathlib import Path
+import re
+import sys
+import unicodedata
+
+from audit_magic_set_products import numbers_agree
+from audit_set_pricing import capture, digest, validate_feed
+from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
+from catalog_exceptions import read_ledger, row, write_ledger
+
+
+TCGCSV = "https://tcgcsv.com"
+
+
+def vendor_catalog(directory):
+    manifest = json.loads((directory / "capture.json").read_bytes())
+
+    def read(route, filename):
+        raw = capture(TCGCSV + route, directory / filename, manifest, False)
+        if raw is None:
+            raise ValueError(f"Missing captured TCGCSV file {filename}")
+        return raw
+
+    stamps = [read("/last-updated.txt", f"last-updated-{when}.txt").decode().strip()
+              for when in ("start", "end")]
+    if any(stamp != manifest["upstreamBuild"] for stamp in stamps):
+        raise ValueError("TCGCSV files are not from one retained build")
+    document = json.loads(read("/tcgplayer/1/groups", "groups-1.json"))
+    groups = {group["groupId"]: group for group in document["results"]}
+    if (document["success"] is not True or document["errors"] or not groups
+            or document["totalItems"] != len(groups)):
+        raise ValueError("Incomplete TCGCSV Magic group inventory")
+    products = {}
+    for group in groups:
+        raw = read(f"/tcgplayer/1/{group}/products", f"1-{group}-products.json")
+        for product in validate_feed(raw, 1, group, "products"):
+            identity = product["productId"]
+            if identity in products:
+                raise ValueError(f"Duplicate TCGCSV Magic product {identity}")
+            products[identity] = product
+    return manifest["upstreamBuild"], groups, products
+
+
+def name_key(name):
+    text = unicodedata.normalize("NFKD", name).casefold()
+    return "".join(char for char in text if char.isalnum())
+
+
+def name_agrees(printing, product):
+    source_names = [printing["name"], printing.get("printed_name"), printing.get("flavor_name")]
+    source_names.extend(face["name"] for face in printing.get("card_faces", []))
+    vendor_name = product["name"]
+    names = {name_key(vendor_name), name_key(product.get("cleanName") or vendor_name)}
+    # TCGplayer titles often append a parenthesized printing/treatment label.
+    for label in re.split(r"\s+-\s+|\s*//\s*", vendor_name):
+        previous = None
+        while label != previous:
+            previous = label
+            label = re.sub(r"\s+(?:\([^()]*\)|\[[^\[\]]*\]|(?:Double.sided )?Token)\s*$", "", label,
+                           flags=re.IGNORECASE)
+            names.add(name_key(label))
+    return any(name_key(name) in names for name in source_names if name)
+
+
+# The List prints its source set code before the number ("XLN-217"), and
+# vendors list that card as "217" or "217/279".
+LOOSE_NUMBER = re.compile(r"(?:[A-Za-z0-9]{2,6}-)?[tT]?0*(\d+)([A-Za-z]|[★†])?")
+
+
+def loose_number(number):
+    """Return (digits, suffix) ignoring a List prefix, a printed set size and zero padding."""
+    match = LOOSE_NUMBER.fullmatch(number.strip().split("/", 1)[0])
+    return (match.group(1), (match.group(2) or "").casefold()) if match else None
+
+
+def numbers_compatible(source, vendor):
+    # Vendors often omit a treatment mark or letter suffix ("317★" is listed as
+    # "317"). Two different suffixes still conflict.
+    if numbers_agree(source, vendor):
+        return True
+    left, right = loose_number(source), loose_number(vendor)
+    return (left is not None and right is not None and left[0] == right[0]
+            and (not left[1] or not right[1] or left[1] == right[1]))
+
+
+HELD = ("marketplaceProductDisagrees",
+        "Hold vendor fallback: the vendor lists another collector number, or the product is missing from the capture.")
+ACCEPTED = ("marketplaceListingDiffers",
+            "Accepted: the vendor's number agrees; only its group or title convention differs.")
+
+
+def holds_vendor_fallback(observation):
+    """The PR 4.2 rule, by root cause. A vendor number that disagrees (or a
+    product absent from the capture) may price a different printing, so the
+    paid vendor fallback skips the pair; Scryfall's own price is unaffected.
+    A group or title that differs alone is the vendor's filing or naming
+    convention for the same printing ("Emblem - X", "X Art Card", box toppers
+    filed under an extras group)."""
+    return "issue" in observation or observation["differentNumber"]
+
+
+def redispose(rows):
+    """Applies the rule to an older ledger's review rows from their recorded
+    evidence, for when its source captures are no longer retained."""
+    result = []
+    for entry in rows:
+        if entry["reason"] != "marketplaceProductNeedsReview":
+            result.append(entry)
+            continue
+        evidence = entry["evidence"]
+        for (reason, detail), products in ((HELD, [p for p in evidence["products"] if holds_vendor_fallback(p)]),
+                                           (ACCEPTED, [p for p in evidence["products"] if not holds_vendor_fallback(p)])):
+            if products:
+                result.append(row("magic", entry["set"], entry["identity"], reason, detail,
+                                  {**evidence, "products": products}))
+    return result
+
+
+def reconcile(source, groups, products):
+    directory = {record["code"]: record for record in directory_rows(source / "sets.json", "set")}
+    visible_groups = {name_key(record["name"]) for record in groups.values()}
+    pending = []
+    excluded = Counter()
+    sets_with_cards = set()
+    for printing in bulk_rows(source):
+        if reason := scope_exclusion(printing):
+            excluded[reason] += 1
+            continue
+        code = printing["set"]
+        descriptor = directory[code]
+        sets_with_cards.add(code)
+        identity = printing["id"]
+        ordinary = printing.get("tcgplayer_id")
+        etched = printing.get("tcgplayer_etched_id")
+
+        def record(reason, detail, **evidence):
+            pending.append(row("magic", code, identity, reason, detail, evidence))
+
+        if ordinary is None and etched is None:
+            record("noMarketplaceID", "Deferred until Scryfall publishes an exact product ID.")
+        if "etched" in printing["finishes"] and (etched is None or etched == ordinary):
+            record("noEtchedMarketplaceID", "Deferred until an independent etched listing is verified.")
+        held = []
+        accepted = []
+        for product_id in sorted({value for value in (ordinary, etched) if value is not None}):
+            product = products.get(product_id)
+            if product is None:
+                held.append({"productID": product_id, "issue": "absentFromCapture"})
+                continue
+            numbers = [field["value"] for field in product.get("extendedData", [])
+                       if field["name"] == "Number" and field["value"].strip()]
+            source_number = printing["collector_number"]
+            different_number = bool(numbers) and not any(
+                numbers_compatible(source_number, number) for number in numbers
+            )
+            different_name = not name_agrees(printing, product)
+            expected_group = descriptor.get("tcgplayer_id")
+            different_group = expected_group in groups and expected_group != product["groupId"]
+            if not (different_number or different_name or different_group):
+                continue
+            observation = {
+                "productID": product_id, "vendorGroupID": product["groupId"],
+                "expectedGroupID": expected_group, "vendorName": product["name"], "vendorNumbers": numbers,
+                "differentName": different_name, "differentNumber": different_number,
+                "differentGroup": different_group,
+            }
+            (held if holds_vendor_fallback(observation) else accepted).append(observation)
+        for (reason, detail), observations in ((HELD, held), (ACCEPTED, accepted)):
+            if observations:
+                record(reason, detail, sourceName=printing["name"], sourceNumber=printing["collector_number"],
+                       products=observations)
+    for code in sorted(sets_with_cards):
+        descriptor = directory[code]
+        if descriptor.get("tcgplayer_id") in groups or name_key(descriptor["name"]) in visible_groups:
+            continue
+        pending.append(row("magic", code, descriptor["id"], "noMarketplaceGroup",
+                           "Deferred pending a reviewed group match.", {"name": descriptor["name"]}))
+    return pending, dict(excluded)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--tcgcsv-capture", type=Path)
+    parser.add_argument("--redispose", type=Path, help="Re-derive an older ledger's review rows from its evidence")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if bool(args.redispose) == bool(args.source and args.tcgcsv_capture):
+        parser.error("Give --source and --tcgcsv-capture, or --redispose")
+    try:
+        if args.redispose:
+            with gzip.open(args.redispose, "rt", encoding="utf-8") as stream:
+                previous = json.load(stream)
+            document = write_ledger(args.output, redispose(read_ledger(args.redispose)), source=previous["source"])
+            print(json.dumps(document["summary"]["byReason"], sort_keys=True))
+            return 0
+        receipt = capture_receipt(args.source)
+        build, groups, products = vendor_catalog(args.tcgcsv_capture)
+        pending, excluded = reconcile(args.source, groups, products)
+        document = write_ledger(args.output, pending, source={
+            "scryfall": receipt, "tcgcsvBuild": build, "tcgcsvGroups": len(groups), "tcgcsvProducts": len(products),
+            "tcgcsvCaptureSHA256": digest(args.tcgcsv_capture / "capture.json"),
+            "outOfScopeCounts": excluded,
+        })
+        print(json.dumps(document["summary"]["byReason"], sort_keys=True))
+    except (OSError, KeyError, ValueError, TypeError) as error:
+        print(f"Magic reconciliation: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

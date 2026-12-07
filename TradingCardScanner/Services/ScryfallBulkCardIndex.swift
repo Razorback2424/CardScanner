@@ -461,7 +461,7 @@ actor CatalogHealthMagicBulkSource {
         var request = URLRequest(url: Self.metadataURL)
         request.timeoutInterval = 12
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
         let data: Data
         let response: URLResponse
@@ -492,7 +492,7 @@ actor CatalogHealthMagicBulkSource {
     private func download(_ metadata: ScryfallBulkDataMetadata, into directory: URL) async throws -> URL {
         var request = URLRequest(url: metadata.downloadURL)
         request.timeoutInterval = 60
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         let (temporary, response) = try await session.download(for: request)
         let archive = directory.appendingPathComponent("default-cards.jsonl.gz")
         try FileManager.default.moveItem(at: temporary, to: archive)

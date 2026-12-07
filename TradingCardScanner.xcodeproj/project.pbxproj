@@ -45,6 +45,7 @@
 		A0010063 /* JustTCGV1Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010063 /* JustTCGV1Client.swift */; };
 		A0010062 /* JustTCGSyncLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010062 /* JustTCGSyncLedger.swift */; };
 		A0010061 /* JustTCGTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010061 /* JustTCGTransport.swift */; };
+		F5AA00000000000000000000 /* ScanStashUserAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AB00000000000000000000 /* ScanStashUserAgent.swift */; };
 		A0010060 /* JustTCGMarketModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010060 /* JustTCGMarketModels.swift */; };
 		A0010059 /* CollectionItemKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010059 /* CollectionItemKind.swift */; };
 		A0020027 /* ProductFallbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020027 /* ProductFallbackTests.swift */; };
@@ -408,6 +409,7 @@
 		F34A00000000000000000022 /* MagicCatalogV2Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000022; };
 		F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000023; };
 		F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000025; };
+		F34A00000000000000000026 /* MagicVendorHolds.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000026; };
 		F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000024; };
 		F17A00000000000000000006 /* OnePieceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000006; };
 
@@ -461,6 +463,7 @@
 		B0010063 /* JustTCGV1Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustTCGV1Client.swift; sourceTree = "<group>"; };
 		B0010062 /* JustTCGSyncLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustTCGSyncLedger.swift; sourceTree = "<group>"; };
 		B0010061 /* JustTCGTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustTCGTransport.swift; sourceTree = "<group>"; };
+		F5AB00000000000000000000 /* ScanStashUserAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStashUserAgent.swift; sourceTree = "<group>"; };
 		B0010060 /* JustTCGMarketModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustTCGMarketModels.swift; sourceTree = "<group>"; };
 		B0010059 /* CollectionItemKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionItemKind.swift; sourceTree = "<group>"; };
 		B0020027 /* ProductFallbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductFallbackTests.swift; sourceTree = "<group>"; };
@@ -834,6 +837,7 @@
 		F34B00000000000000000022 /* MagicCatalogV2Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Coordinator.swift; sourceTree = "<group>"; };
 		F34B00000000000000000023 /* MagicCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		F34B00000000000000000025 /* MagicLocalBrowse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicLocalBrowse.swift; sourceTree = "<group>"; };
+		F34B00000000000000000026 /* MagicVendorHolds.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicVendorHolds.generated.swift; sourceTree = "<group>"; };
 		F34B00000000000000000024 /* MagicCatalogV2Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogV2Seed; sourceTree = "<group>"; };
 		F17B00000000000000000006 /* OnePieceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceIntegrationTests.swift; sourceTree = "<group>"; };
 
@@ -1124,6 +1128,7 @@
 							B0010057 /* ProductPriceService.swift */,
 							B0010058 /* ProductIdentityStore.swift */,
 							B0010061 /* JustTCGTransport.swift */,
+				F5AB00000000000000000000 /* ScanStashUserAgent.swift */,
 							B0010062 /* JustTCGSyncLedger.swift */,
 							B0010063 /* JustTCGV1Client.swift */,
 							B0010064 /* JustTCGV2GradedClient.swift */,
@@ -1573,6 +1578,7 @@
 				A0010063 /* JustTCGV1Client.swift in Sources */,
 				A0010062 /* JustTCGSyncLedger.swift in Sources */,
 				A0010061 /* JustTCGTransport.swift in Sources */,
+				F5AA00000000000000000000 /* ScanStashUserAgent.swift in Sources */,
 				A0010060 /* JustTCGMarketModels.swift in Sources */,
 				A0010059 /* CollectionItemKind.swift in Sources */,
 				A0010058 /* ProductIdentityStore.swift in Sources */,
@@ -1698,6 +1704,7 @@
 				F34A00000000000000000022 /* MagicCatalogV2Coordinator.swift in Sources */,
 				F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */,
 				F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */,
+				F34A00000000000000000026 /* MagicVendorHolds.generated.swift in Sources */,
 				F35A00000000000000000001 /* PokemonCatalogAdapter.swift in Sources */,
 				F35A00000000000000000002 /* PokemonCatalogSupport.swift in Sources */,
 				F35A00000000000000000003 /* PokemonHistoricalCatalog.swift in Sources */,

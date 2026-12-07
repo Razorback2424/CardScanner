@@ -65,7 +65,10 @@ struct PriceFallbackCardInput: Sendable {
         self.variant = variant
         self.pokemonPrintRun = pokemonPrintRun
         treatmentIDs = card.magicTreatmentIDs(for: variant)
-        marketVariantID = variant?.id == card.variantID
+        // A vendor handle saved for a printing with a ledger hold may have
+        // been resolved through the held product (D9).
+        let held = game == .magic && MagicVendorHolds.hasHold(printingID: catalogID ?? printingID)
+        marketVariantID = variant?.id == card.variantID && !held
             ? card.justTCGVariantID
             : nil
 
@@ -80,10 +83,11 @@ struct PriceFallbackCardInput: Sendable {
                 variant: variant ?? PhysicalVariant(id: "unknown", label: "Unknown"))
         var candidates = verified
         if candidates.isEmpty, canUseStored, let tcgplayerProductID = card.tcgplayerProductID,
-           !tcgplayerProductID.isEmpty {
+           !tcgplayerProductID.isEmpty,
+           !MagicVendorHolds.isHeld(printingID: catalogID ?? printingID, productID: tcgplayerProductID) {
             candidates.append(.tcgplayerID(tcgplayerProductID))
         }
-        if candidates.isEmpty, canUseStored, let justTCGCardID = card.justTCGCardID,
+        if candidates.isEmpty, canUseStored, !held, let justTCGCardID = card.justTCGCardID,
            !justTCGCardID.isEmpty {
             candidates.append(.cardID(justTCGCardID))
         }
@@ -231,6 +235,15 @@ final class PriceFallbackQuoteResolver {
         // This free exact-product path is independent of the paid vendor setting/key.
         guard gameRegistry.supports(game, .pricing) else { return .failed(.unsupportedGame) }
         let cardID = catalogID ?? printingID
+        // D9: a held Magic product is never looked up for its printing, and a
+        // handle cached for that printing may have come from it.
+        let vendorHold = game == .magic && MagicVendorHolds.hasHold(printingID: cardID)
+        let lookupCandidates = vendorHold
+            ? MagicVendorHolds.filtering(lookupCandidates, printingID: cardID) : lookupCandidates
+        let exactPhysicalProductID = vendorHold
+            && MagicVendorHolds.isHeld(printingID: cardID, productID: exactPhysicalProductID)
+            ? nil : exactPhysicalProductID
+        let marketVariantID = vendorHold ? nil : marketVariantID
         if game == .pokemon, PokemonReviewedMarketProduct.usesReviewedVariantsOnly(cardID: cardID)
             || (variant == .normal
                 && PokemonReviewedMarketProduct.entry(cardID: cardID, variantID: variant?.id) != nil) {
@@ -272,7 +285,7 @@ final class PriceFallbackQuoteResolver {
             treatmentIDs: treatmentIDs
         )
         let identities = ProductIdentityStore(context: context)
-        let recordedVariantID = PriceStore(context: context)
+        let recordedVariantID = vendorHold ? nil : PriceStore(context: context)
             .record(forKey: PriceRecord.key(
                 game: game,
                 printingID: printingID,
@@ -280,7 +293,7 @@ final class PriceFallbackQuoteResolver {
                 treatmentIDs: treatmentIDs
             ))?
             .marketVariantID
-        let cachedCardID = identities.cachedCardID(forKey: key)
+        let cachedCardID = vendorHold ? nil : identities.cachedCardID(forKey: key)
         let hasDirectVendorHandle = marketVariantID != nil
             || recordedVariantID != nil
             || cachedCardID?.isEmpty == false
@@ -305,7 +318,7 @@ final class PriceFallbackQuoteResolver {
             // A collection record's resolved variant is the same exact
             // printing-and-finish identity as ProductIdentity's cache. Either
             // one takes precedence over a stamped mapping or a text search.
-            marketVariantID: exactPhysicalProductID != nil ? nil : (marketVariantID
+            marketVariantID: exactPhysicalProductID != nil || vendorHold ? nil : (marketVariantID
                 ?? recordedVariantID
                 ?? identities.cachedVariantID(forKey: key)),
             lookupCandidates: lookupCandidates,

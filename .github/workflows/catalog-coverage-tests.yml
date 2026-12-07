@@ -16,6 +16,8 @@ on:
       - "publisher/pokemon-delta-reign-printings.json"
       - "publisher/pokemon-prize-pack-printings.json"
       - "scripts/**"
+      # A new Magic reconciliation ledger must regenerate the app's vendor holds.
+      - "docs/research/magic-catalog/**"
       - ".github/workflows/catalog-coverage-tests.yml"
 
 permissions:

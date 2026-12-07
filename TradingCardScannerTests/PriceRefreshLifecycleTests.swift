@@ -493,6 +493,144 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         }
     }
 
+    /// Stage 4, PR 4.6 outage drill: a full manual refresh of Magic rows
+    /// through `/cards/collection` while Scryfall answers 429, 500, 503 or
+    /// times out. Dated prices and their dates stay, no row is marked failed,
+    /// and a 429 (or a 503 with Retry-After) locks the shared pacer so the
+    /// next run sends nothing. Recovery then prices normally.
+    func testMagicRefreshOutageDrillKeepsDatedPricesAndLocksThePacer() async throws {
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let context = container.mainContext
+        let store = CollectionStore(context: context)
+        let ids = ["00000000-0000-4000-8000-000000000f01", "00000000-0000-4000-8000-000000000f02"]
+        @Sendable func cardJSON(_ id: String, usd: String) -> String {
+            """
+            {"id":"\(id)","name":"Drill \(id.suffix(1))","set":"tst","set_name":"Test","collector_number":"\(id.suffix(1))",\
+            "lang":"en","digital":false,"finishes":["nonfoil"],"prices":{"usd":"\(usd)"},\
+            "image_uris":{"small":"https://cards.scryfall.io/small/front/\(id).jpg",\
+            "normal":"https://cards.scryfall.io/normal/front/\(id).jpg"}}
+            """
+        }
+        func card(_ id: String, usd: String) throws -> ScryfallCard {
+            try JSONDecoder().decode(ScryfallCard.self, from: Data(cardJSON(id, usd: usd).utf8))
+        }
+        let dated = Date.now.addingTimeInterval(-3 * 86_400)
+        var keys: [String] = []
+        for id in ids {
+            let live = IdentifiedCard.magic(try card(id, usd: "2.00"))
+            let key = try store.add(live, resolved: .init(variant: .nonfoil, resolution: .userConfirmed)).collectionKey
+            let quote = CardPricing.price(for: live, variant: .nonfoil, magicTreatments: [], at: dated)
+            XCTAssertTrue(PriceStore(context: context).storeOwnedPrice(quote, collectionKey: key, at: dated,
+                                                                       refreshCheckedAt: dated))
+            keys.append(key)
+        }
+        try context.save()
+        func prices() throws -> [(Double?, Date?, Date?)] {
+            let fresh = PriceStore(context: ModelContext(container))
+            return try keys.map { key in
+                let row = try XCTUnwrap(ModelContext(container).fetch(FetchDescriptor<CollectedCard>(
+                    predicate: #Predicate { $0.collectionKey == key })).first)
+                let record = try XCTUnwrap(fresh.record(forKey: row.priceKey))
+                return (record.effectiveUnitMarketPriceUSD, record.fetchedAt, record.lastFailureAt)
+            }
+        }
+        let before = try prices()
+        XCTAssertEqual(before.map(\.0), [2.0, 2.0])
+
+        let worker = PriceRefreshModelActor(modelContainer: container)
+        let requests = MergeStubURLProtocol.Requests()
+        let session = MergeStubURLProtocol.session()
+        defer {
+            session.invalidateAndCancel()
+            MergeStubURLProtocol.setHandler(nil)
+            MergeStubURLProtocol.setResponseHeaders([:])
+            MergeStubURLProtocol.setTransportError(nil)
+        }
+        func run(_ pacer: ScryfallRequestPacer) async throws -> PriceRefreshWorkResult {
+            await worker.setScryfallServiceForTesting(ScryfallService(breaker: TCGdexCircuitBreaker(), session: session,
+                                                                      pacer: pacer))
+            let outcome = await worker.run(.init(usesPriceFallback: false, includeImported: true,
+                forceUnsupportedRetry: true, sortOldestFirst: false, maximumTargetCount: nil,
+                markRecentlyCheckedIfEmpty: false, intent: .manual), progress: { _ in }, shouldContinue: nil)
+            guard case let .completed(result) = outcome else {
+                XCTFail("Refresh did not complete: \(outcome)")
+                throw CancellationError()
+            }
+            return result
+        }
+
+        struct Scenario { let name: String; let status: Int; let headers: [String: String]; let error: URLError?
+                          let lockout: ClosedRange<TimeInterval>? }
+        let scenarios = [
+            Scenario(name: "429", status: 429, headers: [:], error: nil, lockout: 20...30),
+            Scenario(name: "500", status: 500, headers: [:], error: nil, lockout: nil),
+            Scenario(name: "503 with Retry-After", status: 503, headers: ["Retry-After": "120"], error: nil,
+                     lockout: 110...120),
+            Scenario(name: "timeout", status: 200, headers: [:], error: URLError(.timedOut), lockout: nil),
+        ]
+        for scenario in scenarios {
+            let pacer = ScryfallRequestPacer(searchSpacing: .zero, generalSpacing: .zero)
+            let count = requests.values.count
+            MergeStubURLProtocol.setResponseHeaders(scenario.headers)
+            MergeStubURLProtocol.setTransportError(scenario.error)
+            MergeStubURLProtocol.setHandler { request, ids in
+                requests.append([request.url?.path ?? ""] + ids)
+                return (scenario.status, Data(#"{"object":"error"}"#.utf8))
+            }
+            let result = try await run(pacer)
+            XCTAssertEqual(result.priced, 0, scenario.name)
+            XCTAssertEqual(result.failed, 0, "\(scenario.name) blames no card")
+            XCTAssertFalse(result.changedPrices, scenario.name)
+            XCTAssertTrue(result.providerUnreachable, "\(scenario.name) reads as an outage")
+            XCTAssertEqual(requests.values.count - count, 1, "\(scenario.name): one batch request for both rows")
+            XCTAssertEqual(requests.values.last?.first, "/cards/collection")
+            let after = try prices()
+            XCTAssertEqual(after.map(\.0), before.map(\.0), "\(scenario.name) keeps dated prices")
+            XCTAssertEqual(after.map(\.1), before.map(\.1), "\(scenario.name) keeps price dates")
+            XCTAssertEqual(after.map(\.2), [nil, nil], "\(scenario.name) records no failure")
+            let remaining = await pacer.lockoutRemaining
+            if let lockout = scenario.lockout {
+                let seconds = try XCTUnwrap(remaining, "\(scenario.name) locks the pacer")
+                XCTAssertTrue(lockout.contains(seconds), "\(scenario.name) lockout \(seconds)")
+                // While locked, the next refresh sends nothing and still keeps prices.
+                let locked = requests.values.count
+                let lockedRun = try await run(pacer)
+                XCTAssertEqual(requests.values.count, locked, "\(scenario.name): no request during the lockout")
+                XCTAssertTrue(lockedRun.providerUnreachable, "\(scenario.name): the lockout reads as an outage")
+                XCTAssertEqual(try prices().map(\.0), before.map(\.0))
+            } else {
+                XCTAssertNil(remaining, "\(scenario.name) does not lock the pacer")
+            }
+        }
+
+        // A single price check surfaces the outage instead of "no price", so
+        // the caller keeps its dated quote.
+        let lockedPacer = ScryfallRequestPacer(searchSpacing: .zero, generalSpacing: .zero)
+        await lockedPacer.recordRateLimit(retryAfter: nil)
+        let request = GamePriceRequest(
+            identity: .init(game: .magic, printingID: ids[0], setID: "tst", displaySetCode: "TST", cardNumber: "1",
+                            language: "en"),
+            variant: .nonfoil, pokemonPrintRun: nil, catalogRefreshOverride: nil)
+        do {
+            _ = try await MagicPriceAdapter(scryfall: ScryfallService(breaker: TCGdexCircuitBreaker(), session: session,
+                                                                      pacer: lockedPacer)).refresh(request)
+            XCTFail("A locked-out price check must throw")
+        } catch ScryfallError.rateLimited {}
+
+        // Recovery: the next refresh prices both rows normally.
+        MergeStubURLProtocol.setResponseHeaders([:])
+        MergeStubURLProtocol.setTransportError(nil)
+        MergeStubURLProtocol.setHandler { request, requested in
+            requests.append([request.url?.path ?? ""] + requested)
+            let cards = requested.map { cardJSON($0, usd: "3.50") }.joined(separator: ",")
+            return (200, Data(#"{"object":"list","not_found":[],"data":["#.utf8) + Data(cards.utf8) + Data("]}".utf8))
+        }
+        let recovered = try await run(ScryfallRequestPacer(searchSpacing: .zero, generalSpacing: .zero))
+        XCTAssertEqual(recovered.priced, 2)
+        XCTAssertEqual(try prices().map(\.0), [3.5, 3.5])
+    }
+
     private static func magicCardJSON(id: String, usd: String) -> Data {
         Data(#"{"id":"\#(id)","name":"Merged","set":"tst","set_name":"Test","collector_number":"1","lang":"en","digital":false,"finishes":["nonfoil"],"prices":{"usd":"\#(usd)"}}"#.utf8)
     }
@@ -637,6 +775,41 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         target.grade = "10"
         XCTAssertFalse(eligible(fallback: false, credentials: false))
         XCTAssertTrue(eligible(fallback: false, credentials: true))
+    }
+
+    func testAutomaticRefreshWaitsADayForMagicButKeepsEightHoursForOtherGamesAndManualRefresh() {
+        let pricing = PriceQuoteService()
+        let tenHoursAgo = Date.now.addingTimeInterval(-10 * 60 * 60)
+        func target(
+            _ game: CardGame, checkedAt: Date, hasPrice: Bool = true, imported: ImportedPriceIdentity? = nil
+        ) -> PriceTarget {
+            PriceTarget(
+                game: game, printingID: "\(game.rawValue)-printing", catalogPrintingID: nil, setCode: "SET",
+                variantID: PhysicalVariant.normal.id, importedIdentity: imported,
+                catalogMetadataCheckedAt: imported == nil ? nil : checkedAt,
+                lastFailureAt: nil, lastFailureReasonRaw: nil, hasPrice: hasPrice, lastCheckedAt: checkedAt
+            )
+        }
+        func selected(_ target: PriceTarget, automatic: Bool) -> Bool {
+            !PriceRefreshController.staleTargets(
+                from: [target], pricing: pricing, usesGameRefreshIntervals: automatic
+            ).isEmpty
+        }
+        XCTAssertEqual(pricing.automaticRefreshInterval(for: .magic), 24 * 60 * 60)
+        XCTAssertEqual(pricing.automaticRefreshInterval(for: .pokemon), PriceRefreshController.automaticRefreshInterval)
+        XCTAssertFalse(selected(target(.magic, checkedAt: tenHoursAgo), automatic: true))
+        XCTAssertTrue(selected(target(.magic, checkedAt: tenHoursAgo), automatic: false))
+        XCTAssertTrue(selected(target(.magic, checkedAt: .now.addingTimeInterval(-25 * 60 * 60)), automatic: true))
+        XCTAssertTrue(selected(target(.pokemon, checkedAt: tenHoursAgo), automatic: true))
+
+        // An unpriced row and an imported row's metadata make the same request.
+        let unpriced = target(.magic, checkedAt: tenHoursAgo, hasPrice: false)
+        XCTAssertFalse(selected(unpriced, automatic: true))
+        XCTAssertTrue(selected(unpriced, automatic: false))
+        let imported = target(.magic, checkedAt: tenHoursAgo,
+                              imported: .init(name: "Imported", setName: "Test", cardNumber: "1"))
+        XCTAssertFalse(selected(imported, automatic: true))
+        XCTAssertTrue(selected(imported, automatic: false))
     }
 
     func testUnboundGradedFinishMustBeConfirmedBeforeLookupAndSettingsRetryOverridesRecentMiss() {
@@ -1457,6 +1630,13 @@ final class PriceRefreshLifecycleTests: XCTestCase {
 private final class MergeStubURLProtocol: URLProtocol, @unchecked Sendable {
     private static let lock = NSLock()
     nonisolated(unsafe) private static var handler: ((URLRequest, [String]) -> (Int, Data))?
+    /// Extra response headers, such as Retry-After, for every response.
+    nonisolated(unsafe) private static var headers: [String: String] = [:]
+    /// When set, every request fails in transport with this error instead.
+    nonisolated(unsafe) private static var transportError: URLError?
+
+    static func setResponseHeaders(_ value: [String: String]) { lock.withLock { headers = value } }
+    static func setTransportError(_ value: URLError?) { lock.withLock { transportError = value } }
 
     final class Requests: @unchecked Sendable {
         private let lock = NSLock()
@@ -1498,8 +1678,13 @@ private final class MergeStubURLProtocol: URLProtocol, @unchecked Sendable {
         let identifiers = ((try? JSONSerialization.jsonObject(with: body)) as? [String: Any])?["identifiers"]
         let ids = (identifiers as? [[String: Any]] ?? []).compactMap { $0["id"] as? String }
         let (status, data) = handler(request, ids)
+        if let error = Self.lock.withLock({ Self.transportError }) {
+            client?.urlProtocol(self, didFailWithError: error)
+            return
+        }
+        let extra = Self.lock.withLock { Self.headers }
         let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil,
-                                       headerFields: ["Content-Type": "application/json"])!
+                                       headerFields: extra.merging(["Content-Type": "application/json"]) { $1 })!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)

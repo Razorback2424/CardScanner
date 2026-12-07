@@ -459,6 +459,18 @@ enum YuGiOhCatalogV2Bootstrap {
         }
     }
 
+    static func originBase(_ raw: String?, allowsStaging: Bool) throws -> URL {
+        if allowsStaging, let raw, let staging = URL(string: raw),
+           staging.absoluteString == "https://catalog-staging.scan-stash.com"
+            || staging.absoluteString == "https://catalog-staging.scan-stash.com/" {
+            return staging
+        }
+        return try YuGiOhCatalogBootstrap.productionEndpoint(raw)
+            .deletingLastPathComponent() // current.json -> yugioh/v1
+            .deletingLastPathComponent() // v1 -> yugioh
+            .deletingLastPathComponent() // yugioh -> site root
+    }
+
     static func configuredRuntime(
         bundled: YuGiOhCatalog,
         bundle: Bundle = .main,
@@ -471,13 +483,15 @@ enum YuGiOhCatalogV2Bootstrap {
         let keys = try YuGiOhCatalogBootstrap.productionKeys(
             bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_PINNED_KEYS") as? String
         )
-        let baseEndpoint = try YuGiOhCatalogBootstrap.productionEndpoint(
-            bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_BASE_URL") as? String
+        #if LOCAL_ONLY_SIGNING
+        let allowsStaging = true
+        #else
+        let allowsStaging = false
+        #endif
+        let originBase = try Self.originBase(
+            bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_BASE_URL") as? String,
+            allowsStaging: allowsStaging
         )
-        let originBase = baseEndpoint
-            .deletingLastPathComponent() // current.json -> yugioh/v1
-            .deletingLastPathComponent() // v1 -> yugioh
-            .deletingLastPathComponent() // yugioh -> site root
         let v2PointerURL = originBase.appendingPathComponent("yugioh/v2/current.json", isDirectory: false)
 
         let seedManifest = try YuGiOhBundledLaunch.verifiedSeedManifest(bundle: bundle)
