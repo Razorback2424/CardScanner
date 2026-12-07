@@ -173,5 +173,94 @@ class LorcanaV2Tests(unittest.TestCase):
         self.assertEqual(lorcana_v2.transition_problems(self.market, self.market), [])
 
 
+class LorcanaV2SeedRefreshTests(unittest.TestCase):
+    """Bundling an approved hosted revision as the seed, and the ancestry that keeps both anchors working."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.discovery, cls.market = lorcana_v2.read_seed_dir(SEED)
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        first = self.root / "site1"
+        self.assertEqual(run(["build", "--seed-dir", str(SEED), "--output-dir", str(first), "--status", "approved",
+                              "--review-id", "r1", "--bundled-seed-dir", str(SEED)])[0], 0)
+        self.first = signed(next((first / "lorcana/v2/manifests").glob("*.json")))
+        # The committed seed folder after a refresh: revision 2's files and its signed manifest.
+        later = copy.deepcopy(self.market)
+        later["reviewedAt"] = self.market["reviewedAt"] + 86_400
+        self.source = self.root / "LorcanaCatalogSeed"
+        self.source.mkdir()
+        (self.source / "discovery.json").write_bytes(self.discovery)
+        (self.source / "market.json").write_text(json.dumps(later))
+        second = self.root / "site2"
+        status, error = run(["build", "--seed-dir", str(self.source), "--output-dir", str(second), "--revision", "2",
+                             "--status", "approved", "--review-id", "r2", "--parent-manifest", str(self.first)])
+        self.assertEqual(status, 0, error)
+        self.second = signed(next((second / "lorcana/v2/manifests").glob("*.json")))
+        (self.source / lorcana_v2.HOSTED_SEED_MANIFEST_NAME).write_bytes(self.second.read_bytes())
+        self.output = self.root / "app" / "LorcanaCatalogV2Seed"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def build(self) -> tuple[int, str]:
+        return run(["build", "--app-bundle", "--seed-dir", str(self.source), "--output-dir", str(self.output),
+                    "--hosted-manifest", str(self.source / lorcana_v2.HOSTED_SEED_MANIFEST_NAME)])
+
+    def test_bundles_the_exact_signed_envelope_and_it_becomes_the_anchor(self):
+        status, error = self.build()
+        self.assertEqual(status, 0, error)
+        self.assertEqual((self.output / "manifest.json").read_bytes(), self.second.read_bytes())
+        self.assertEqual(lorcana_v2.bundled_anchor_sha256(self.source), self.second.stem)
+        self.assertEqual(run(["verify", "--input", str(self.output)])[0], 0)
+        self.assertEqual(parity.compare(parity.lorcana(self.source), parity.lorcana(self.output)), [])
+        self.assertFalse((self.output / lorcana_v2.HOSTED_SEED_MANIFEST_NAME).exists())
+        payload = json.loads(sharding.decode_url(json.loads(self.second.read_bytes())["payload"]))
+        self.assertEqual(payload["ancestors"], {"1": self.first.stem})
+        self.assertEqual(payload["checkpointBaseSHA256"], lorcana_v2.bundled_anchor_sha256(SEED))
+
+    def test_later_revisions_reach_both_the_refreshed_and_the_generated_anchor(self):
+        later = json.loads((self.source / "market.json").read_bytes())
+        later["reviewedAt"] += 86_400
+        source = self.root / "third"
+        source.mkdir()
+        (source / "discovery.json").write_bytes(self.discovery)
+        (source / "market.json").write_text(json.dumps(later))
+        third = self.root / "site3"
+        status, error = run(["build", "--seed-dir", str(source), "--output-dir", str(third), "--revision", "3",
+                             "--status", "approved", "--review-id", "r3", "--parent-manifest", str(self.second)])
+        self.assertEqual(status, 0, error)
+        r3 = json.loads((third / "manifest.json").read_bytes())
+        # The refreshed app trusts revision 2's digest; an older app the generated seed's digest.
+        self.assertEqual(r3["ancestors"], {"1": self.first.stem, "2": self.second.stem})
+        self.assertEqual(r3["checkpointBaseSHA256"], lorcana_v2.bundled_anchor_sha256(SEED))
+
+    def test_a_seed_that_does_not_rebuild_the_hosted_manifest_fails_the_build(self):
+        drifted = json.loads((self.source / "market.json").read_bytes())
+        drifted["reviewedAt"] += 1
+        (self.source / "market.json").write_text(json.dumps(drifted))
+        status, error = self.build()
+        self.assertEqual(status, 1)
+        self.assertIn("does not rebuild the hosted revision 2 manifest exactly", error)
+        self.assertFalse(self.output.exists())
+
+    def test_only_an_approved_production_signed_revision_can_be_bundled(self):
+        envelope = json.loads(self.second.read_bytes())
+        payload = json.loads(sharding.decode_url(envelope["payload"]))
+        hosted = self.source / lorcana_v2.HOSTED_SEED_MANIFEST_NAME
+        for change in ({"payload": sharding.encode_url(sharding.canonical_bytes(dict(payload, status="staged")))},
+                       {"keyID": "lorcana-staging-test"}):
+            hosted.write_bytes(sharding.canonical_bytes(dict(envelope, **change)))
+            with self.assertRaises(ValueError):
+                self.build()
+
+    def test_hosted_manifest_requires_app_bundle(self):
+        status, _ = run(["build", "--seed-dir", str(self.source), "--output-dir", str(self.output),
+                         "--hosted-manifest", str(self.source / lorcana_v2.HOSTED_SEED_MANIFEST_NAME)])
+        self.assertEqual(status, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

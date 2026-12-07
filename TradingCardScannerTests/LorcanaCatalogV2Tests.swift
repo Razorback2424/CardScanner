@@ -172,11 +172,14 @@ final class LorcanaCatalogV2Tests: XCTestCase {
     }
 
     private func coordinator(_ name: String, mode: CatalogChannelRolloutMode, configuration: URLSessionConfiguration,
-                             shardStore: CatalogShardStore? = nil) throws -> LorcanaCatalogV2Coordinator {
+                             shardStore: CatalogShardStore? = nil,
+                             bundled: (manifest: VerifiedCatalogManifest, catalog: LorcanaDiscoveryCatalog)? = nil)
+        throws -> LorcanaCatalogV2Coordinator {
         let seed = try LorcanaV2Fixture.seed.get()
         return LorcanaCatalogV2Coordinator(rootURL: root.appendingPathComponent(name),
             endpoint: LorcanaV2Fixture.endpoint, keys: [LorcanaV2Fixture.keyID: try LorcanaV2Fixture.keys().pub],
-            requireProductionKey: true, rolloutMode: mode, bundled: seed.catalog, bundledManifest: seed.manifest,
+            requireProductionKey: true, rolloutMode: mode, bundled: bundled?.catalog ?? seed.catalog,
+            bundledManifest: bundled?.manifest ?? seed.manifest,
             cooldown: 0, configuration: configuration, shardStore: shardStore)
     }
 
@@ -291,6 +294,120 @@ final class LorcanaCatalogV2Tests: XCTestCase {
                                                                  keys: { [LorcanaV2Fixture.keyID: pub] }))
         XCTAssertEqual(LorcanaCatalogV2Bootstrap.originBase("https://catalog-staging.scan-stash.com", allowsStaging: false),
                        LorcanaCatalogV2Bootstrap.productionBaseURL)
+    }
+
+    func testRemoteAuthorityLaunchesFromTheSeedWithoutDecodingThePlainCatalog() throws {
+        let pub = try LorcanaV2Fixture.keys().pub
+        let keys = { [LorcanaV2Fixture.keyID: pub] }
+        XCTAssertFalse(LorcanaCatalogV2Bootstrap.launchesFromSeed(), "The app build prewarms the plain catalog")
+        let authority = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
+                                        "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority"])
+        let shadow = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
+                                     "LORCANA_CATALOG_V2_ROLLOUT_MODE": "shadowValidation"])
+        XCTAssertTrue(LorcanaCatalogV2Bootstrap.launchesFromSeed(bundle: authority, keys: keys))
+        XCTAssertFalse(LorcanaCatalogV2Bootstrap.launchesFromSeed(bundle: authority),
+                       "Without a production pin launch falls back to the plain catalog, so prewarm that")
+        XCTAssertFalse(LorcanaCatalogV2Bootstrap.launchesFromSeed(bundle: shadow, keys: keys))
+        var decodedPlain = false
+        let runtime = LorcanaCatalogV2Bootstrap.configuredRuntime(bundled: {
+            decodedPlain = true
+            return try LorcanaDiscoveryCatalog.bundledMarket.get()
+        }, bundle: authority, applicationSupportURL: root, keys: keys)
+        XCTAssertNotNil(runtime)
+        XCTAssertFalse(decodedPlain, "Remote authority must not decode the plain catalog as well as the seed")
+        XCTAssertNotNil(LorcanaCatalogV2Bootstrap.configuredRuntime(bundled: {
+            decodedPlain = true
+            return try LorcanaDiscoveryCatalog.bundledMarket.get()
+        }, bundle: shadow, applicationSupportURL: root, keys: keys))
+        XCTAssertTrue(decodedPlain, "Shadow validation keeps the plain catalog as authority")
+    }
+
+    // MARK: - Seed refresh
+
+    /// A fake app bundle whose seed is the exact signed manifest of `release`.
+    private func refreshedBundle(_ release: LorcanaV2Server.Release) throws -> Bundle {
+        let bundle = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
+                                     "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority"])
+        let seed = try XCTUnwrap(bundle.url(forResource: LorcanaCatalogV2.seedDirectory, withExtension: nil))
+        try release.manifestBytes.write(to: seed.appendingPathComponent("manifest.json"))
+        for (path, bytes) in release.shardsByPath {
+            let url = seed.appendingPathComponent(path + ".deflate")
+            guard !FileManager.default.fileExists(atPath: url.path) else { continue }
+            // NSData's zlib is raw DEFLATE, the format the seed uses.
+            try (bytes as NSData).compressed(using: .zlib).write(to: url)
+        }
+        return bundle
+    }
+
+    @MainActor
+    func testRefreshedSeedIsPinnedBecomesTheBaselineAndKeepsAncestry() async throws {
+        let seed = try LorcanaV2Fixture.seed.get()
+        let (priv, pub) = try LorcanaV2Fixture.keys()
+        let keys = { [LorcanaV2Fixture.keyID: pub] }
+        let r1 = try LorcanaV2Fixture.release(seed, revision: 1, privateKey: priv,
+            replacing: ["meta": try LorcanaV2Fixture.laterMeta(seed, days: 1)])
+        let r2 = try LorcanaV2Fixture.release(seed, revision: 2, privateKey: priv,
+            replacing: ["meta": try LorcanaV2Fixture.laterMeta(seed, days: 2)],
+            parent: (1, r1.pointer.manifestSHA256))
+        let r3 = try LorcanaV2Fixture.release(seed, revision: 3, privateKey: priv,
+            replacing: ["meta": try LorcanaV2Fixture.laterMeta(seed, days: 3)],
+            parent: (2, r2.pointer.manifestSHA256))
+
+        // The bundled signature must verify against the production pin.
+        let bundle = try refreshedBundle(r2)
+        XCTAssertThrowsError(try LorcanaCatalogV2Seed.manifest(bundle: bundle)) {
+            XCTAssertEqual($0 as? LorcanaCatalogV2Keys.PinError, .productionKeyNotProvisioned)
+        }
+        let stranger = Curve25519.Signing.PrivateKey().publicKey
+        XCTAssertThrowsError(try LorcanaCatalogV2Seed.manifest(bundle: bundle,
+                                                               keys: { [LorcanaV2Fixture.keyID: stranger] }))
+        let refreshed = try LorcanaCatalogV2Seed.load(bundle: bundle, keys: keys)
+        XCTAssertEqual(LorcanaCatalogV2Seed.revision(refreshed.manifest), 2)
+        XCTAssertEqual(refreshed.manifest.manifestEnvelopeSHA256, r2.pointer.manifestSHA256)
+        XCTAssertNil(LorcanaCatalogV2Seed.revision(seed.manifest))
+        XCTAssertEqual(refreshed.catalog.registry.physicalCatalog?.printingByID.count, 3_576)
+
+        // An install anchored to the generated seed activated revision 1.
+        let server = LorcanaV2Server()
+        let configuration = session(server)
+        await server.publish(r1)
+        do {
+            let older = try coordinator("upgrade", mode: .remoteAuthority, configuration: configuration)
+            let bound = try await bind(older)
+            defer { _ = bound }
+            let result = try await settle(older, await older.refresh(force: true))
+            XCTAssertEqual(result, .activated(revision: 1, previousRevision: nil))
+        }
+
+        // The app update bundles revision 2: it supersedes the stored revision 1
+        // and the same hosted revision downloads nothing.
+        let upgraded = try coordinator("upgrade", mode: .remoteAuthority, configuration: configuration,
+                                       bundled: refreshed)
+        let bound = try await bind(upgraded)
+        defer { _ = bound }
+        var snapshot = await upgraded.currentSnapshot()
+        XCTAssertEqual(snapshot?.revision, 2)
+        XCTAssertEqual(snapshot?.catalog.generation, refreshed.catalog.generation)
+        await server.publish(r2)
+        let current = await upgraded.refresh(force: true)
+        XCTAssertEqual(current, .alreadyCurrent(revision: 2))
+        // Nothing older than the bundled revision may install.
+        await server.publish(r1)
+        if case .rejected = await upgraded.refresh(force: true) {} else { XCTFail("Revision 1 must not replace the seed") }
+
+        // Revision 3 chains to the refreshed seed through its ancestors.
+        await server.publish(r3)
+        let installed = try await settle(upgraded, await upgraded.refresh(force: true))
+        guard case .activated(revision: 3, _) = installed else { return XCTFail("Revision 3 must install: \(installed)") }
+        snapshot = await upgraded.currentSnapshot()
+        XCTAssertEqual(snapshot?.revision, 3)
+
+        // A fresh install of the refreshed app accepts revision 3 with no stored state.
+        let fresh = try coordinator("fresh", mode: .remoteAuthority, configuration: configuration, bundled: refreshed)
+        let freshBound = try await bind(fresh)
+        defer { _ = freshBound }
+        let freshResult = try await settle(fresh, await fresh.refresh(force: true))
+        XCTAssertEqual(freshResult, .activated(revision: 3, previousRevision: nil))
     }
 
     // MARK: - Shadow validation

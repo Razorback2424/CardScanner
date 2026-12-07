@@ -350,7 +350,12 @@ struct CardGameRuntimeContainer: Sendable {
     static func preparedAppDefaults() async -> Self {
         // Decode the independent bundled seeds side by side. `appDefaults()`
         // then finds each ready, or waits only for the one it needs next.
-        Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
+        // Lorcana remote authority launches from its v2 seed; decode only that.
+        if LorcanaCatalogV2Bootstrap.launchesFromSeed() {
+            Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
+        } else {
+            Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
+        }
         if YuGiOhCatalogBootstrap.requestsDelivery()
             || YuGiOhCatalogV2Bootstrap.isEnabled()
             || YuGiOhBundledLaunch.cachedManifest() == nil {

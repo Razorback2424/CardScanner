@@ -1551,6 +1551,7 @@
 				"$(SRCROOT)/scripts/catalog_sharding.py",
 				"$(SRCROOT)/scripts/build_lorcana_market_catalog.py",
 				"$(SRCROOT)/scripts/build_lorcana_discovery_catalog.py",
+				"$(SRCROOT)/TradingCardScanner/LorcanaCatalogSeed",
 			);
 			name = "Generate Lorcana v2 Seed";
 			outputPaths = (
@@ -1558,7 +1559,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\npython3 -B \"$SCRIPT_INPUT_FILE_2\" build --app-bundle --seed-dir \"$(dirname \"$SCRIPT_INPUT_FILE_0\")\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			shellScript = "set -eu\nseed=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")\"\nset -- \nif [ -f \"$seed/hosted-manifest.json\" ]; then set -- --hosted-manifest \"$seed/hosted-manifest.json\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_2\" build --app-bundle --seed-dir \"$seed\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

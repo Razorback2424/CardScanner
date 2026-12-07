@@ -16,8 +16,17 @@ with `catalog_sharding`:
 
 Lorcana has no hosted v1 channel. The first hosted revision anchors to the
 app's generated bundled seed through `checkpointBaseSHA256`; later revisions
-name their parent. `--app-bundle` writes the bundled seed the Xcode build
-ships: the unsigned bundled manifest plus raw-DEFLATE shards.
+name their parent and every earlier revision in `ancestors`. `--app-bundle`
+writes the bundled seed the Xcode build ships: the unsigned bundled manifest
+plus raw-DEFLATE shards.
+
+Seed refresh: commit an approved hosted revision's signed manifest as
+`hosted-manifest.json` beside the reviewed seed, with the seed files that
+revision was built from. The build then bundles that exact signed envelope
+(the app verifies it against the production pin) and fails unless the
+committed seed rebuilds its payload exactly. The refreshed seed is the app's
+new fresh-install anchor; later revisions reach it through `ancestors`, and
+installs anchored to the generated seed keep `checkpointBaseSHA256`.
 """
 
 from __future__ import annotations
@@ -50,6 +59,8 @@ from catalog_sharding import (
 GAME = "lorcana"
 POLICY_VERSION = "lorcana-physical-2"
 DEFLATE_SUFFIX = ".deflate"
+# A committed signed hosted manifest that replaces the generated bundled seed manifest.
+HOSTED_SEED_MANIFEST_NAME = "hosted-manifest.json"
 SWIFT_REFERENCE_DATE = datetime(2001, 1, 1, tzinfo=timezone.utc)
 
 MARKET_KEYS = frozenset({
@@ -315,6 +326,37 @@ def transition_problems(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[
     return problems
 
 
+def load_hosted_seed_manifest(path: Path) -> tuple[bytes, dict[str, Any]]:
+    """Read the signed manifest of an approved hosted revision to bundle as the seed.
+
+    Checks the envelope framing only; the app verifies the signature against
+    its production pin before trusting the bundled seed.
+    """
+    limits = limits_for_game(GAME)
+    raw = _read_bounded(path, limits.maximum_manifest_bytes)
+    payload = validate_manifest_payload(json.loads(validate_signed_envelope_bytes(
+        raw, game=GAME, require_production_key=True, max_bytes=limits.maximum_manifest_bytes,
+    )), limits=limits)
+    if payload["game"] != GAME or payload["status"] != "approved":
+        raise ValueError("A refreshed Lorcana seed must be an approved hosted revision")
+    if not payload.get("checkpointBaseSHA256"):
+        raise ValueError("A refreshed Lorcana seed must keep the generated seed's anchor")
+    return raw, payload
+
+
+def hosted_seed_build_arguments(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """The `build_lorcana_v2` arguments that reproduce a hosted manifest."""
+    return {
+        "revision": payload["revision"],
+        "status": payload["status"],
+        "review_id": payload.get("reviewID"),
+        "parent_revision": payload.get("parentRevision"),
+        "parent_manifest_sha256": payload.get("parentManifestSHA256"),
+        "checkpoint_base_sha256": payload.get("checkpointBaseSHA256"),
+        "ancestors": payload.get("ancestors"),
+    }
+
+
 def read_seed_dir(seed_dir: Path) -> tuple[bytes, dict[str, Any]]:
     if (seed_dir / "browse-prices.json").exists():
         # Not carried by the v2 shards yet; refuse rather than drop it silently.
@@ -332,7 +374,14 @@ def bundled_seed_manifest(seed_dir: Path) -> dict[str, Any]:
 
 
 def bundled_anchor_sha256(seed_dir: Path) -> str:
-    """The app's fresh-install anchor: the digest of the bundled manifest bytes."""
+    """The app's fresh-install anchor: the digest of the manifest bytes it bundles.
+
+    That is the committed signed hosted manifest after a seed refresh, and the
+    generated unsigned manifest otherwise.
+    """
+    hosted = seed_dir / HOSTED_SEED_MANIFEST_NAME
+    if hosted.exists():
+        return sha256_hex(load_hosted_seed_manifest(hosted)[0])
     return sha256_hex(canonical_bytes(bundled_seed_manifest(seed_dir)))
 
 
@@ -412,15 +461,19 @@ def load_parent_release(parent_manifest: Path, revision: int) -> tuple[dict[str,
     }, market
 
 
-def write_app_seed(output_dir: Path, manifest: Mapping[str, Any], shard_bytes: Mapping[str, bytes]) -> None:
-    """Replace `output_dir` with the bundled manifest and its raw-DEFLATE shards."""
+def write_app_seed(output_dir: Path, manifest: Mapping[str, Any], shard_bytes: Mapping[str, bytes],
+                   manifest_bytes: bytes | None = None) -> None:
+    """Replace `output_dir` with the bundled manifest and its raw-DEFLATE shards.
+
+    `manifest_bytes` is the exact signed envelope of a refreshed seed.
+    """
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output_dir.parent, prefix=".lorcana-seed-") as scratch:
         tree = Path(scratch) / "seed"
         (tree / GAME / "v2" / "shards").mkdir(parents=True)
         for path, raw in shard_bytes.items():
             (tree / (path + DEFLATE_SUFFIX)).write_bytes(deflate(raw))
-        (tree / DEFAULT_BUNDLED_MANIFEST_NAME).write_bytes(canonical_bytes(manifest))
+        (tree / DEFAULT_BUNDLED_MANIFEST_NAME).write_bytes(manifest_bytes or canonical_bytes(manifest))
         verified, shards = load_tree(tree)
         reassemble_lorcana_v2(verified, shards)
         if output_dir.exists():
@@ -444,6 +497,8 @@ def main(argv: list[str] | None = None) -> int:
                          help="Published lorcana/v2/manifests/<sha256>.json of revision N, for revision N + 1")
     build_p.add_argument("--app-bundle", action="store_true",
                          help="Write the app resource: the bundled manifest and raw-DEFLATE shards")
+    build_p.add_argument("--hosted-manifest", type=Path,
+                         help="With --app-bundle: bundle this approved signed manifest instead (seed refresh)")
 
     verify_p = subparsers.add_parser("verify", help="Verify and reassemble a Lorcana v2 tree or app seed")
     verify_p.add_argument("--input", type=Path, required=True)
@@ -472,9 +527,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Reassembled Lorcana catalog into {args.output_dir}")
         return 0
 
+    if args.hosted_manifest is not None and not args.app_bundle:
+        parser.error("--hosted-manifest requires --app-bundle")
     if args.app_bundle and (args.status != "bundled" or args.revision != 1 or args.parent_manifest
                             or args.bundled_seed_dir or args.review_id):
-        parser.error("--app-bundle builds only the unsigned bundled revision 1")
+        parser.error("--app-bundle builds only the bundled seed: revision 1, or --hosted-manifest")
     if args.status != "approved" and (args.parent_manifest or args.bundled_seed_dir):
         parser.error("Anchors and parents belong to approved revisions")
     if args.status == "approved":
@@ -488,6 +545,18 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--output-dir cannot contain the seed input")
 
     discovery_bytes, market = read_seed_dir(args.seed_dir)
+    if args.hosted_manifest is not None:
+        hosted_raw, hosted_payload = load_hosted_seed_manifest(args.hosted_manifest)
+        manifest, shard_bytes = build_lorcana_v2(discovery_bytes, market,
+                                                 **hosted_seed_build_arguments(hosted_payload))
+        if canonical_bytes(manifest) != canonical_bytes(hosted_payload):
+            print("Refusing the refreshed seed: the committed seed does not rebuild the hosted "
+                  f"revision {hosted_payload['revision']} manifest exactly", file=sys.stderr)
+            return 1
+        write_app_seed(args.output_dir, manifest, shard_bytes, manifest_bytes=hosted_raw)
+        print(f"Packaged hosted revision {manifest['revision']}: {len(manifest['shards'])} verified Lorcana "
+              f"shards in {args.output_dir}")
+        return 0
     ancestry: dict[str, Any] = {}
     if args.bundled_seed_dir is not None:
         ancestry["checkpoint_base_sha256"] = bundled_anchor_sha256(args.bundled_seed_dir)

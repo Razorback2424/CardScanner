@@ -134,20 +134,43 @@ enum LorcanaCatalogV2 {
 }
 
 /// The bundled v2 seed. A generated seed is unsigned; its manifest digest is
-/// the anchor the first hosted revision names as `checkpointBaseSHA256`.
+/// the anchor the first hosted revision names as `checkpointBaseSHA256`. A
+/// refreshed seed bundles the exact signed manifest of an approved hosted
+/// revision, verified against the production pin, and becomes the baseline:
+/// later revisions chain to it through `ancestors`.
 enum LorcanaCatalogV2Seed {
-    static func manifest(bundle: Bundle = .main) throws -> (manifest: VerifiedCatalogManifest, directory: URL) {
+    typealias Keys = () throws -> [String: Curve25519.Signing.PublicKey]
+
+    static func manifest(bundle: Bundle = .main, keys: Keys = { try LorcanaCatalogV2Keys.productionKeys() }) throws
+        -> (manifest: VerifiedCatalogManifest, directory: URL) {
         guard let directory = bundle.url(forResource: LorcanaCatalogV2.seedDirectory, withExtension: nil) else {
             throw LorcanaCatalogV2.LoadError.missingSeed
         }
         let limit = CatalogV2Limits.forGame(LorcanaCatalogV2.game).maximumManifestBytes
         let data = try read(directory.appendingPathComponent("manifest.json"), limit: limit)
-        return (try CatalogChannelWire.verifyUnsignedManifest(data, expectedGame: LorcanaCatalogV2.game), directory)
+        guard isSignedEnvelope(data) else {
+            return (try CatalogChannelWire.verifyUnsignedManifest(data, expectedGame: LorcanaCatalogV2.game), directory)
+        }
+        // A bundled signature never expires: the build verified it was published.
+        return (try CatalogChannelWire.verifyManifestEnvelope(data, expectedGame: LorcanaCatalogV2.game, keys: keys(),
+                                                              now: .distantFuture), directory)
     }
 
-    static func load(bundle: Bundle = .main, asOf: Date = .now) throws
+    /// The hosted revision a refreshed seed carries, or nil for a generated seed.
+    static func revision(_ manifest: VerifiedCatalogManifest) -> Int? {
+        manifest.envelope == nil ? nil : manifest.payload.revision
+    }
+
+    /// Published envelopes are canonical JSON, so they start with their first
+    /// sorted key. This only picks the verifier; a wrong guess fails closed.
+    static func isSignedEnvelope(_ data: Data) -> Bool {
+        data.starts(with: Data(#"{"keyID":""#.utf8))
+    }
+
+    static func load(bundle: Bundle = .main, asOf: Date = .now,
+                     keys: Keys = { try LorcanaCatalogV2Keys.productionKeys() }) throws
         -> (manifest: VerifiedCatalogManifest, catalog: LorcanaDiscoveryCatalog) {
-        let (manifest, directory) = try manifest(bundle: bundle)
+        let (manifest, directory) = try manifest(bundle: bundle, keys: keys)
         let catalog = try LorcanaCatalogV2.catalog(manifest: manifest, asOf: asOf) { entry in
             let compressed = try read(directory.appendingPathComponent(entry.path + ".deflate"),
                                       limit: entry.bytes + entry.bytes / 100 + 64)
@@ -156,6 +179,11 @@ enum LorcanaCatalogV2Seed {
         }
         return (manifest, catalog)
     }
+
+    /// The app bundle's seed, decoded once. Remote authority launches from it
+    /// instead of the plain bundled catalog, which then is never decoded.
+    static let main: Result<(manifest: VerifiedCatalogManifest, catalog: LorcanaDiscoveryCatalog), Error> =
+        Result { try load() }
 
     private static func read(_ url: URL, limit: Int) throws -> Data {
         let file = try FileHandle(forReadingFrom: url)
@@ -235,9 +263,12 @@ actor LorcanaCatalogV2Coordinator: GameCatalogActivationSource {
         shardStore: CatalogShardStore? = nil,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
+        // A refreshed seed is a hosted revision: nothing older may replace it.
+        let seedRevision = LorcanaCatalogV2Seed.revision(bundledManifest)
         self.bundled = bundled
         self.active = bundled
-        self.cachedSnapshot = LorcanaCatalogV2.snapshot(bundled, revision: 0)
+        self.activeRevision = seedRevision ?? 0
+        self.cachedSnapshot = LorcanaCatalogV2.snapshot(bundled, revision: seedRevision ?? 0)
         let bridge = ChannelBridge()
         channel = CatalogReleaseChannel(
             game: LorcanaCatalogV2.game,
@@ -250,6 +281,7 @@ actor LorcanaCatalogV2Coordinator: GameCatalogActivationSource {
             rolloutMode: rolloutMode,
             bundledAnchorSHA256: bundledManifest.manifestEnvelopeSHA256,
             bundledCapturedAt: CatalogChannelWire.parseISOUTC(bundledManifest.payload.capturedAt),
+            minimumBaselineRevision: seedRevision == nil ? nil : { seedRevision },
             cooldown: cooldown,
             configuration: configuration,
             shardStore: shardStore,
@@ -430,6 +462,18 @@ enum LorcanaCatalogV2Bootstrap {
         base.appendingPathComponent("lorcana/v2/current.json", isDirectory: false)
     }
 
+    /// Whether launch registers the v2 seed rather than the plain bundled
+    /// catalog, so the launch prewarm decodes only the one it will use.
+    static func launchesFromSeed(
+        bundle: Bundle = .main,
+        keys: () throws -> [String: Curve25519.Signing.PublicKey] = { try LorcanaCatalogV2Keys.productionKeys() }
+    ) -> Bool {
+        guard isEnabled(bundle: bundle),
+              (try? rolloutMode(bundle.object(forInfoDictionaryKey: "LORCANA_CATALOG_V2_ROLLOUT_MODE") as? String))
+                == .remoteAuthority else { return false }
+        return (try? keys()) != nil
+    }
+
     /// The runtime the app registers, or nil to keep the plain bundled catalog.
     /// Every v2 failure, including the empty production pin, falls back to it.
     static func configuredRuntime(
@@ -452,13 +496,16 @@ enum LorcanaCatalogV2Bootstrap {
             let base = originBase(bundle.object(forInfoDictionaryKey: "LORCANA_CATALOG_BASE_URL") as? String,
                                   allowsStaging: allowsStaging)
             // Shadow keeps the plain bundled catalog as authority and needs only the
-            // seed's anchor. Remote authority runs on the seed itself.
+            // seed's anchor. Remote authority runs on the seed itself and never
+            // decodes the plain catalog.
             let manifest: VerifiedCatalogManifest, baseline: LorcanaDiscoveryCatalog
             if mode == .shadowValidation {
-                manifest = try LorcanaCatalogV2Seed.manifest(bundle: bundle).manifest
+                manifest = try LorcanaCatalogV2Seed.manifest(bundle: bundle, keys: { keys }).manifest
                 baseline = try bundled()
+            } else if bundle == .main {
+                (manifest, baseline) = try LorcanaCatalogV2Seed.main.get()
             } else {
-                (manifest, baseline) = try LorcanaCatalogV2Seed.load(bundle: bundle)
+                (manifest, baseline) = try LorcanaCatalogV2Seed.load(bundle: bundle, keys: { keys })
             }
             let root = (applicationSupportURL ?? FileManager.default.urls(for: .applicationSupportDirectory,
                 in: .userDomainMask)[0]).appendingPathComponent("LorcanaCatalogV2", isDirectory: true)
