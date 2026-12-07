@@ -10,6 +10,14 @@ The O4 key, revision 1 and activation (owner approval and the O2 device gate) re
 # 2026-12-07 — Track C1: Lorcana on the v2 channel (steps 1–6, not merged)
 
 Branch `claude/lorcana-v2-channel-0bc4b1` from `main` at `5af87923`. It adds the Lorcana v2 builder `scripts/lorcana_catalog_v2.py`, a generated bundled v2 seed (+0.25% app size, simulator Debug), and the `LorcanaCatalogV2` reader, coordinator and bootstrap. It also adds an empty production pin slot that refuses production use (O4). The plain bundled catalog stays the authority, and v2 is off in every configuration. Parity reports no printing, mapping or finish change across 3,576 printings. `CollectionPrintingBaselineTests` passes from both seeds, and `LorcanaCatalogV2Tests` covers the collection upgrade and the failure drills. The O6 review found that no Lorcana source grants redistribution of derived shards. Signing, publication and activation remain; see the [C1 status](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07). No device evidence.
+# 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
+
+Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
+- Revision 1's v1 anchor is pinned in `publisher/yugioh/v2-publication-anchor.json`. The builder, the R2 publisher and the publication workflow verify every candidate against it, separately from the refreshable `catalog.json`. A script test signs revision 1, revision 2, a seed refresh and revision 3 with the real Swift publisher.
+- The rollback check counts graded cards by their underlying printing. A row it cannot verify makes the revert unsafe.
+- Python's transition check now matches Swift's for unchanged generations and reviewed same-snapshot corrections. Both run `TestFixtures/YuGiOhDelivery/transition-cases.json`.
+- The seed build phase reruns when `hosted-manifest.json` is added, changed or removed.
+- Only authority channels skip downloading the release their seed bundles; shadow validation still downloads and checks it.
 
 # 2026-12-07 — One Piece stamped-finish upgrade
 

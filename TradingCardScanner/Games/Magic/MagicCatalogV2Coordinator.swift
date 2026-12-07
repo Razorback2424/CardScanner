@@ -75,6 +75,8 @@ actor MagicCatalogV2Coordinator {
             rolloutMode: .remoteAuthority,
             bundledAnchorSHA256: bundledManifest.manifestEnvelopeSHA256,
             bundledCapturedAt: CatalogChannelWire.parseISOUTC(bundledManifest.payload.capturedAt),
+            // The shadow store must fetch and verify the hosted release it shadows.
+            skipsDownloadOfBundledRelease: mode == .localAuthority,
             cooldown: cooldown,
             configuration: configuration,
             shardStore: shardStore,

@@ -316,6 +316,22 @@ def read_catalog_envelope(path, limit):
     return raw, payload
 
 
+YUGIOH_PUBLICATION_ANCHOR = Path(__file__).resolve().parents[1] / "publisher/yugioh/v2-publication-anchor.json"
+
+
+def yugioh_original_anchor_arguments(path=YUGIOH_PUBLICATION_ANCHOR):
+    """Verifier arguments that trust only revision 1's pinned v1 anchor.
+
+    A seed refresh replaces the bundled catalog.json, so the bundle no longer
+    proves that app builds still holding revision 1's catalog can install the
+    candidate. This second verification does, independently of the bundle.
+    """
+    anchor = json.loads(Path(path).read_bytes())["legacyV1AnchorSHA256"]
+    if not isinstance(anchor, str) or not SHA256_RE.fullmatch(anchor):
+        raise PublishError("The pinned Yu-Gi-Oh! publication anchor must be a lowercase SHA-256")
+    return ["--legacy-v1-anchor", anchor]
+
+
 def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     """Trusted fresh-install anchor for the Swift verifier.
 
@@ -795,6 +811,8 @@ def main(argv=None):
     parser.add_argument("--sharded-verifier", type=Path, help="Swift catalog publisher used to verify a v2 release")
     parser.add_argument("--sharded-keys", type=Path, help="Pinned production public keys for sharded catalog verification")
     parser.add_argument("--sharded-bundle", type=Path, help="Trusted v1 seed for the Yu-Gi-Oh! upgrade anchor")
+    parser.add_argument("--sharded-publication-anchor", type=Path, default=YUGIOH_PUBLICATION_ANCHOR,
+                        help="Yu-Gi-Oh!: pinned revision 1 v1 anchor every candidate must also chain to")
     parser.add_argument("--sharded-bundled-anchor",
                         help="Magic: SHA-256 of the signed manifest envelope the app bundles")
     parser.add_argument("--sharded-genesis", action="store_true",
@@ -860,13 +878,17 @@ def main(argv=None):
                                                   args.sharded_genesis, catalog_metadata["revision"])
                 if not (args.sharded_verifier and args.sharded_keys):
                     raise PublishError("Sharded publication requires the Swift verifier, public keys and bundled anchor")
-                verified = subprocess.run([
-                    str(args.sharded_verifier), "verify-v2", "--expected-game", game, "--require-production-key",
-                    "true", "--keys", str(args.sharded_keys), "--site-root", str(site), *anchor,
-                    "--expected-revision", str(catalog_metadata["revision"]),
-                ], check=False, capture_output=True, text=True)
-                if verified.returncode != 0:
-                    raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
+                anchor_sets = [anchor]
+                if game == "yugioh":
+                    anchor_sets.append(yugioh_original_anchor_arguments(args.sharded_publication_anchor))
+                for anchor_arguments in anchor_sets:
+                    verified = subprocess.run([
+                        str(args.sharded_verifier), "verify-v2", "--expected-game", game, "--require-production-key",
+                        "true", "--keys", str(args.sharded_keys), "--site-root", str(site), *anchor_arguments,
+                        "--expected-revision", str(catalog_metadata["revision"]),
+                    ], check=False, capture_output=True, text=True)
+                    if verified.returncode != 0:
+                        raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
                 validate_sharded_catalog_content(site, args.primary_catalog)
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
