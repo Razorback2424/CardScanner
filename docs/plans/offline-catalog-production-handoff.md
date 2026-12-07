@@ -5,6 +5,18 @@ production actions. The [completion plan](offline-catalog-delivery-completion.md
 governs rollout order. Run the signing commands from a clean checkout of
 current `main` on the owner's Mac.
 
+## Batched signing
+
+[`scripts/sign-and-pack.sh`](../../scripts/sign-and-pack.sh) runs the
+Yu-Gi-Oh! revision 3 and Lorcana revision 1 commands below in one pass:
+
+- It works from a detached worktree of `origin/main`, so it never uses the
+  caller's own checkout or its uncommitted changes.
+- It adds one check the commands below lack: Yu-Gi-Oh! parity between
+  `catalog.json` and the unsigned tree.
+- It stops at the first failed check, before anything is signed.
+- It prints each pointer SHA-256 and ZIP SHA-256 and uploads nothing.
+
 ## Yu-Gi-Oh! revision 3
 
 The unsigned fix-forward tree restores the 149 provider quotes lost when

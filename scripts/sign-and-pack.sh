@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Sign and pack the reviewed v2 candidates named in
+# docs/plans/offline-catalog-production-handoff.md, on the owner's Mac.
+#
+#   YGO_PRODUCTION_KEY_RAW=<path> LORCANA_PRODUCTION_KEY_RAW=<path> \
+#     bash scripts/sign-and-pack.sh yugioh lorcana
+#
+# Each game takes the raw 32-byte Ed25519 private-key file for its pinned
+# production key. The key never enters the checkout or the candidate
+# directory; the signer derives the public key and requires it to match
+# the pin on `main`. The script works from a detached worktree of
+# `origin/main`, so the caller's own checkout and uncommitted changes are
+# never used. Nothing here uploads or publishes.
+set -euo pipefail
+umask 077
+
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana [...]" >&2; exit 2; }
+for game in "$@"; do
+  case "$game" in
+    yugioh) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
+    lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
+    *) echo "Unsupported game: $game" >&2; exit 2 ;;
+  esac
+done
+
+handoff=/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207
+repo="$(git -C "$(dirname "${BASH_SOURCE[0]:-$0}")" rev-parse --show-toplevel 2>/dev/null || pwd)"
+git -C "$repo" fetch --quiet origin main
+checkout=$(mktemp -d "$handoff/main-checkout.XXXXXXXX")
+git -C "$repo" worktree add --quiet --detach "$checkout" "${SIGN_AND_PACK_REF:-origin/main}"
+trap 'git -C "$repo" worktree remove --force "$checkout" >/dev/null 2>&1 || true' EXIT
+cd "$checkout"
+echo "Signing from main $(git rev-parse --short HEAD)"
+publisher=$(mktemp -d "$handoff/publisher.XXXXXXXX")/catalog-publisher
+bash scripts/build_yugioh_publisher.sh "$publisher"
+summary=()
+
+sign_yugioh() {
+  local review=$handoff/yugioh-revision-3-draft
+  local parent=/Volumes/T7/CodexBuild/YuGiOh-v2-rev2-rehearsal
+  local work; work=$(mktemp -d "$review/production.XXXXXXXX")
+  local pointer=b7ea2632c4e24ca752fba64a96e9a6fae9f0bf8fbe8e741310ef03bf8b343a17
+  local parent_manifest=1397e0dcc2d9a3200c4950f69bbb147b09e23fd5fed264d15982ff08e82874a8
+  printf '%s  %s\n' \
+    ea31407618783a4a3edd0486baf6c72652740ace38a4c45f06c2e4fabb233f37 "$review/unsigned/manifest.json" \
+    cc42abecc9b2e14bb0714c4181dbcafc48d43bb90428a37b1d71ac8d99c48ab7 "$review/catalog.json" \
+    5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4 "$parent/trusted-v1-seed.json" \
+    "$pointer" "$parent/site/yugioh/v2/current.json" \
+    "$parent_manifest" "$parent/site/yugioh/v2/manifests/$parent_manifest.json" | shasum -a 256 -c
+  python3 scripts/catalog_parity.py yugioh --before "$review/catalog.json" --after "$review/unsigned"
+  # The live revision 2 must still be the predecessor on both hostnames.
+  for host in catalog.scan-stash.com catalog-staging.scan-stash.com; do
+    curl -fsS "https://$host/yugioh/v2/current.json" -o "$work/$host-current.json"
+    cmp "$work/$host-current.json" "$parent/site/yugioh/v2/current.json"
+  done
+  cp -R "$parent/site" "$work/site"
+  cp -R "$review/unsigned/yugioh/v2/shards/." "$work/site/yugioh/v2/shards/"
+  python3 scripts/publish_catalog.py yugioh keys "$work/public-keys.json"
+  "$publisher" sign-v2 --expected-game yugioh --require-production-key true \
+    --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+    --bundle "$parent/trusted-v1-seed.json" --bundled-anchor "$parent_manifest" \
+    --key-id yugioh-production-2026-12-06-01 --private-key-file "$YGO_PRODUCTION_KEY_RAW" \
+    --site-root "$work/site"
+  cmp "$work/site/yugioh/v2/previous.json" "$parent/site/yugioh/v2/current.json"
+  # Verifies against the seed anchors and, separately, the pinned revision 1
+  # anchor, then runs the held-printing compatibility check.
+  python3 scripts/publish_catalog.py yugioh verify --site "$work/site" --expected-revision 3 \
+    --publisher "$publisher"
+  python3 scripts/r2_catalog_publish.py --site "$work/site" \
+    --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace yugioh/v2 \
+    --revision 3 --previous-revision 2 --previous-pointer "$work/site/yugioh/v2/previous.json"
+  python3 scripts/publish_catalog.py yugioh pack "$work/site" "$work/catalog-publish-metadata.json" \
+    "$work/yugioh-v2-candidate.zip"
+  summary+=("yugioh  $work")
+  shasum -a 256 "$work/site/yugioh/v2/current.json" "$work/yugioh-v2-candidate.zip"
+}
+
+sign_lorcana() {
+  local review=$handoff/lorcana-revision-1-preflight
+  local work; work=$(mktemp -d "$review/production.XXXXXXXX")
+  local seed=TradingCardScanner/LorcanaCatalogSeed
+  local anchor; anchor=$(python3 scripts/lorcana_catalog_v2.py anchor --seed-dir "$seed")
+  test "$anchor" = d9244804bcbd37c1a55576c50e48e35e83c80bfc7268e3677cdb8bba09095a41
+  printf '%s  %s\n' \
+    0aaaf19a5257d9d0967f96f7642e82c759930415469cea3187f0a676dd987941 \
+    "$review/unsigned/manifest.json" | shasum -a 256 -c
+  python3 scripts/catalog_parity.py lorcana --before "$seed" --after "$review/unsigned"
+  cp -R "$review/unsigned" "$work/site"
+  python3 scripts/publish_catalog.py lorcana keys "$work/public-keys.json"
+  "$publisher" sign-v2 --expected-game lorcana --require-production-key true \
+    --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+    --bundled-anchor "$anchor" --key-id lorcana-production-2026-12-07-01 \
+    --private-key-file "$LORCANA_PRODUCTION_KEY_RAW" --site-root "$work/site"
+  python3 scripts/publish_catalog.py lorcana verify --site "$work/site" --expected-revision 1 \
+    --publisher "$publisher"
+  python3 scripts/r2_catalog_publish.py --site "$work/site" \
+    --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace lorcana/v2 --revision 1
+  python3 scripts/publish_catalog.py lorcana pack "$work/site" "$work/catalog-publish-metadata.json" \
+    "$work/lorcana-v2-candidate.zip"
+  summary+=("lorcana $work")
+  shasum -a 256 "$work/site/lorcana/v2/current.json" "$work/lorcana-v2-candidate.zip"
+}
+
+for game in "$@"; do
+  echo "== $game"
+  "sign_$game"
+done
+echo
+echo "Signed and packed. Nothing was uploaded or published."
+printf '%s\n' "${summary[@]}"
