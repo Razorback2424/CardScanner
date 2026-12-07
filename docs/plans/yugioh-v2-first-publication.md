@@ -105,8 +105,13 @@ published revision 2 as the parent of any corrective release.
 The unsigned revision 3 draft restores the 149 listing-only quotes with their
 original evidence, keeps the independently reviewed edition, and adds no new
 quotes. Catalog and ownership validation passed against live revision 2's
-manifest and the original collection baseline. The draft needs review of the
-remaining edition and production approval before signing or publication.
+manifest and the original collection baseline. The Swift publisher also
+accepted the fix-forward transition in an isolated test-key rehearsal.
+On December 7 the owner approved retaining the independently reviewed
+Unlimited Inaba White Rabbit (`LOD-EN065`) evidence in its edition's sole
+observation slot. The unsigned manifest SHA-256 is
+`ea31407618783a4a3edd0486baf6c72652740ace38a4c45f06c2e4fabb233f37`.
+Production signing and publication have their own approval steps.
 
 ### Review and approve in Actions
 

@@ -14,7 +14,9 @@ the reviewed revision 9 candidate's predecessor. [PR #146](https://github.com/Ra
 merged after its One Piece and market checks passed. The cancelled Pokémon
 job was reproduced at `24c12e34`: 94 package tests, zero failures, one skip,
 plus the Release publisher build, hosting configuration and recorded fixture
-validation.
+validation. [Signing run 47878028147](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147)
+passed both validation jobs and reached the required reviewer gate.
+All publication jobs were skipped.
 
 # 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
 
