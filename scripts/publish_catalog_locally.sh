@@ -294,7 +294,7 @@ if [ "$game" != one-piece ]; then
   python3 scripts/publish_catalog.py "$game" publish --site "$work/candidate/site" \
     --metadata "$metadata" --public-base "$STAGING_ORIGIN" \
     --publisher "$work/catalog-publisher" --require-cache-verification \
-    --cache-report "$work/cache-report.json" "${args[@]}"
+    --cache-report "$work/cache-report.json" ${args[@]+"${args[@]}"}
   if [ "$operation" = publish ]; then
     jq -e '.originVerified == true and .cacheStatus == "passed"' "$work/cache-report.json"
     readback "$game/v2" "$work/candidate/site/$game/v2/current.json"
@@ -353,7 +353,7 @@ args=(); [ "$operation" = dry-run ] && args=(--dry-run)
 python3 scripts/r2_catalog_publish.py --primary-catalog one-piece/v1 \
   --catalog-metadata "$candidate/catalog-publish-metadata.json" --site "$candidate/site" \
   --public-base "$STAGING_ORIGIN" --cache-report "$work/one-piece-cache-verification.json" \
-  --verify-all "${args[@]}"
+  --verify-all ${args[@]+"${args[@]}"}
 list_r2=(aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --cli-connect-timeout 10
   --cli-read-timeout 60 --no-cli-pager --output json s3api list-objects-v2 --bucket "$R2_BUCKET_NAME")
 AWS_DEFAULT_REGION=auto "${list_r2[@]}" --prefix market-prices/v2/verified-builds/ --query 'Contents[].Key' \
