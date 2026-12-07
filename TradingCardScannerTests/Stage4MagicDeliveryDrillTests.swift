@@ -212,6 +212,23 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertTrue(cards.contains { $0.name == "Black Lotus" })
     }
 
+    func testAHostedRevisionThatIsTheBundledSeedDownloadsNothing() async throws {
+        let source = try coordinator(.localAuthority)
+        await source.bind(acceptRevision: { _ in true })
+        server.publish(bundled)
+        let result = await source.refresh(force: true)
+        XCTAssertEqual(result, .alreadyCurrent(revision: 1))
+        XCTAssertEqual(server.requests(for: "magic/v2/current.json"), 1)
+        XCTAssertEqual(server.requestCount, 1, "Only the pointer is read; no manifest or shard downloads")
+        let current = await revision(source)
+        XCTAssertEqual(current, 1)
+
+        server.publish(try hosted(2))
+        guard case .activated(revision: 2, _) = await source.refresh(force: true) else {
+            return XCTFail("The next hosted revision still installs")
+        }
+    }
+
     func testAHostedRevisionThatDoesNotListTheBundledEnvelopeAsAncestorIsRejected() async throws {
         let unrelated = try MagicDrillFixture.release(revision: 1, replacing: [
             "supplement:printing-families": Data(#"{"families":{}}"#.utf8),
