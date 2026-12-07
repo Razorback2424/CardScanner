@@ -134,6 +134,18 @@ private final class OnePieceRecoveryReadGate: @unchecked Sendable {
 
 @MainActor
 final class OnePieceIntegrationTests: XCTestCase {
+    func testPackagedV2SeedExactlyMatchesTheSignedV1Seed() throws {
+        let resource = try XCTUnwrap(Bundle.main.url(forResource: "one-piece-catalog-release", withExtension: "json"))
+        let v1Bytes = try Data(contentsOf: resource)
+        let envelope = try JSONDecoder().decode(OnePieceCatalogReleaseEnvelope.self, from: v1Bytes)
+        let settings = try OnePieceCatalogBootstrapConfiguration.configured(bundle: .main)
+        let v1 = try OnePieceCatalogSignature.verify(envelope, trustedKeys: settings.keys)
+        let v2 = try OnePieceCatalogV2.bundledRelease()
+        XCTAssertEqual(v2.manifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(v1Bytes))
+        XCTAssertEqual(v2.release, v1.release)
+        XCTAssertEqual(CatalogChannelWire.sha256Hex(try v2.release.canonicalData()), v1.payloadFingerprint)
+    }
+
     func testDiscoveryPreviewURLRejectsUntrustedValues() throws {
         let good = "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png?261016"
         XCTAssertNotNil(OnePieceBrowseAdapter.validPreviewURL(good))

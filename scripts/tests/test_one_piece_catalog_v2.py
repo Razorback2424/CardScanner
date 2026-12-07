@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -48,6 +49,30 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
             assembled = op.assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
             self.assertEqual(canonical_bytes(assembled), canonical_bytes(self.payload))
             self.assertFalse((root / "one-piece/v2/current.json").exists())
+
+    def test_bundle_seed_retains_the_manifest_and_every_shard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "OnePieceCatalogV2Seed"
+            self.assertEqual(op.main(["bundle-seed", "--release", str(SEED), "--output-dir", str(root)]), 0)
+            self.assertEqual((root / "manifest.json").read_bytes(), canonical_bytes(self.manifest))
+            for path, raw in self.shards.items():
+                self.assertEqual(zlib.decompress((root / (path + ".deflate")).read_bytes(), -zlib.MAX_WBITS), raw)
+
+    def test_refreshed_seed_rebuilds_the_approved_payload_and_preserves_the_envelope(self):
+        manifest, _ = op.build_one_piece_v2(self.raw, revision=1, status="approved", review_id="fixture",
+                                           checkpoint_base_sha256=sha256_hex(canonical_bytes(self.manifest)))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            hosted = root / "hosted-manifest.json"
+            hosted.write_bytes(envelope(manifest))
+            output = root / "OnePieceCatalogV2Seed"
+            args = ["bundle-seed", "--release", str(SEED), "--output-dir", str(output), "--hosted-manifest", str(hosted)]
+            self.assertEqual(op.main(args), 0)
+            self.assertEqual((output / "manifest.json").read_bytes(), hosted.read_bytes())
+            hosted.write_bytes(envelope({**manifest, "generation": "different-review"}))
+            with self.assertRaises(SystemExit):
+                op.main(args)
+            self.assertEqual((output / "manifest.json").read_bytes(), envelope(manifest))
 
     def test_a_changed_printing_rewrites_only_its_set_shard(self):
         payload = copy.deepcopy(self.payload)

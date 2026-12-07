@@ -32,8 +32,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 from typing import Any, Mapping
+import zlib
 
 from catalog_sharding import (
     CatalogV2Limits,
@@ -105,6 +108,8 @@ def build_one_piece_v2(
     review_id: str | None = None,
     parent_revision: int | None = None,
     parent_manifest_sha256: str | None = None,
+    checkpoint_base_sha256: str | None = None,
+    legacy_v1_anchor_sha256: str | None = None,
     ancestors: Mapping[str, str] | None = None,
     limits: CatalogV2Limits | None = None,
 ) -> tuple[dict[str, Any], dict[str, bytes]]:
@@ -159,7 +164,8 @@ def build_one_piece_v2(
                  "sets": len(sets), "v1Revision": payload["revision"]},
         shard_entries=entries, review_id=review_id, parent_revision=parent_revision,
         parent_manifest_sha256=parent_manifest_sha256,
-        legacy_v1_anchor_sha256=sha256_hex(envelope_bytes), ancestors=ancestors, limits=limits,
+        legacy_v1_anchor_sha256=legacy_v1_anchor_sha256 or sha256_hex(envelope_bytes),
+        checkpoint_base_sha256=checkpoint_base_sha256, ancestors=ancestors, limits=limits,
     )
     return validate_manifest_payload(manifest, limits=limits), blobs
 
@@ -186,21 +192,67 @@ def assemble(manifest: Mapping[str, Any], shards: Mapping[str, bytes]) -> dict[s
     return payload
 
 
+def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes]) -> None:
+    """Package the manifest and raw-DEFLATE shards as a generated app resource."""
+    if output.is_symlink() or (output.exists() and (
+        not output.is_dir() or any(child.name not in {"manifest.json", GAME} for child in output.iterdir())
+    )):
+        raise ValueError("Output contains files outside the generated One Piece seed")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".one-piece-seed-") as scratch:
+        tree = Path(scratch) / "seed"
+        (tree / GAME / "v2" / "shards").mkdir(parents=True)
+        (tree / "manifest.json").write_bytes(manifest_bytes)
+        for path, raw in shards.items():
+            compressor = zlib.compressobj(level=9, wbits=-zlib.MAX_WBITS)
+            (tree / (path + ".deflate")).write_bytes(compressor.compress(raw) + compressor.flush())
+        if output.exists():
+            shutil.rmtree(output)
+        tree.rename(output)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["check"])
+    parser.add_argument("command", choices=["check", "bundle-seed"])
     parser.add_argument("--release", type=Path, required=True, help="Signed One Piece v1 release envelope")
-    parser.add_argument("--output-dir", type=Path, help="Write the unsigned tree after verifying lossless reassembly")
+    parser.add_argument("--output-dir", type=Path, help="Write the checked tree or the compressed app seed")
+    parser.add_argument("--hosted-manifest", type=Path, help="With bundle-seed, rebuild this exact signed v2 seed")
     args = parser.parse_args(argv)
+    if args.command == "bundle-seed" and args.output_dir is None:
+        parser.error("bundle-seed requires --output-dir")
+    if args.hosted_manifest and args.command != "bundle-seed":
+        parser.error("--hosted-manifest requires bundle-seed")
+    if args.output_dir and args.release.resolve().is_relative_to(args.output_dir.resolve()):
+        parser.error("--output-dir cannot contain the signed release input")
     raw = args.release.read_bytes()
-    manifest, shards = build_one_piece_v2(raw)
+    if args.hosted_manifest:
+        limits = limits_for_game(GAME)
+        with args.hosted_manifest.open("rb") as stream:
+            manifest_bytes = stream.read(limits.maximum_manifest_bytes + 1)
+        hosted = validate_manifest_payload(json.loads(
+            validate_signed_envelope_bytes(manifest_bytes, max_bytes=limits.maximum_manifest_bytes)
+        ), limits=limits)
+        if hosted["game"] != GAME or hosted["status"] != "approved":
+            parser.error("--hosted-manifest must carry an approved One Piece revision")
+        manifest, shards = build_one_piece_v2(raw, revision=hosted["revision"], status="approved",
+            review_id=hosted.get("reviewID"), parent_revision=hosted.get("parentRevision"),
+            parent_manifest_sha256=hosted.get("parentManifestSHA256"),
+            checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
+            legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
+        if canonical_bytes(manifest) != canonical_bytes(hosted):
+            parser.error("the One Piece seed does not rebuild the hosted manifest")
+    else:
+        manifest, shards = build_one_piece_v2(raw)
+        manifest_bytes = canonical_bytes(manifest)
     if canonical_bytes(assemble(manifest, shards)) != canonical_bytes(v1_payload(raw)):
         print("One Piece v2 shards do not reassemble the v1 release", file=sys.stderr)
         return 1
     largest = max(entry["bytes"] for entry in manifest["shards"])
     print(f"Lossless: {len(manifest['shards'])} shards, {manifest['totalShardBytes']} bytes, "
           f"largest {largest}, v1 revision {manifest['summary']['v1Revision']}")
-    if args.output_dir is not None:
+    if args.command == "bundle-seed":
+        write_seed(args.output_dir, manifest_bytes, shards)
+    elif args.output_dir is not None:
         path = write_sharded_tree(args.output_dir, manifest=manifest, shard_bytes_by_path=shards)
         print(f"Unsigned tree: {path}")
     return 0

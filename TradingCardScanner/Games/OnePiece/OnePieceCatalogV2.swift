@@ -1,12 +1,15 @@
+import CryptoKit
 import Foundation
 import OnePieceCatalogCore
 
 /// Reassembles the shared channel's verified shards into the existing One Piece catalog contract.
 enum OnePieceCatalogV2 {
     static let game = "one-piece"
+    static let seedDirectory = "OnePieceCatalogV2Seed"
 
     enum LoadError: Error, Equatable {
         case invalidManifest
+        case missingSeed
         case invalidShard(String)
         case missingShard(String)
     }
@@ -61,6 +64,37 @@ enum OnePieceCatalogV2 {
         let printings: [OnePiecePhysicalPrinting]
         let artworks: [OnePieceArtwork]
         let observations: [OnePieceSourceObservation]
+    }
+
+    static func bundledRelease(bundle: Bundle = .main, keys: [String: Curve25519.Signing.PublicKey] = [:]) throws
+        -> (manifest: VerifiedCatalogManifest, release: OnePieceCatalogRelease) {
+        guard let root = bundle.url(forResource: seedDirectory, withExtension: nil) else {
+            throw LoadError.missingSeed
+        }
+        let manifestBytes = try read(root.appendingPathComponent("manifest.json"),
+                                     limit: CatalogV2Limits.forGame(game).maximumManifestBytes)
+        let manifest: VerifiedCatalogManifest
+        if manifestBytes.starts(with: Data(#"{"keyID":""#.utf8)) {
+            manifest = try CatalogChannelWire.verifyManifestEnvelope(manifestBytes, expectedGame: game, keys: keys,
+                                                                     now: .distantFuture)
+        } else {
+            manifest = try CatalogChannelWire.verifyUnsignedManifest(manifestBytes, expectedGame: game)
+        }
+        let catalog = try release(manifest: manifest) { entry in
+            let compressed = try read(root.appendingPathComponent(entry.path + ".deflate"),
+                                      limit: entry.bytes + entry.bytes / 100 + 64)
+            return try MagicCatalogV2Seed.inflateShard(compressed, expectedSize: entry.bytes)
+        }
+        return (manifest, catalog)
+    }
+
+    private static func read(_ url: URL, limit: Int) throws -> Data {
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        guard let bytes = try file.read(upToCount: limit + 1), !bytes.isEmpty, bytes.count <= limit else {
+            throw LoadError.missingSeed
+        }
+        return bytes
     }
 
     static func release(

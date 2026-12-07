@@ -1368,6 +1368,7 @@
 				C0010003 /* Resources */,
 				F40C00000000000000000001 /* Generate Yu-Gi-Oh! Seed */,
 				F30C00000000000000000001 /* Generate Lorcana v2 Seed */,
+				F17C00000000000000000020 /* Generate One Piece v2 Seed */,
 			);
 			buildRules = (
 			);
@@ -1566,6 +1567,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -eu\nseed=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")\"\nset -- \nif [ -f \"$seed/hosted-manifest.json\" ]; then set -- --hosted-manifest \"$seed/hosted-manifest.json\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_2\" build --app-bundle --seed-dir \"$seed\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
+		};
+		F17C00000000000000000020 /* Generate One Piece v2 Seed */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json",
+				"$(SRCROOT)/scripts/one_piece_catalog_v2.py",
+				"$(SRCROOT)/scripts/catalog_sharding.py",
+				"$(SRCROOT)/TradingCardScanner/OnePieceCatalogSeed",
+			);
+			dependencyFile = "$(DERIVED_FILE_DIR)/one-piece-seed.d";
+			name = "Generate One Piece v2 Seed";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OnePieceCatalogV2Seed",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\ndeps=\"$(esc \"$SCRIPT_INPUT_FILE_0\") $(esc \"$SCRIPT_INPUT_FILE_1\") $(esc \"$SCRIPT_INPUT_FILE_2\")\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; deps=\"$deps $(esc \"$hosted\")\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" bundle-seed --release \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nprintf '%s: %s\\n' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\" \"$deps\" > \"$DERIVED_FILE_DIR/one-piece-seed.d\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
