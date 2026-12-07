@@ -1,3 +1,12 @@
+# 2026-12-07 — One Piece revision 9 signed publication preflight
+
+Signing run `47878028147` succeeded. The production pin, reviewed payload,
+recomputed verification manifest and transition from the revision 8
+served by both hosts all matched. The signed envelope is 49.55 MiB and
+its payload is 37.16 MiB. Local staging generated the one-piece/v1 market
+scope and R2 metadata. The existing C2 builder round-tripped the signed
+release exactly through 67 shards. Production publication awaits approval.
+
 # 2026-12-07 — Lorcana C1 Release verification
 
 The packaged Lorcana v2 seed passed full parity for 19 sets and 3,576
@@ -19,6 +28,32 @@ The O4 key, revision 1 and activation (owner approval and the O2 device gate) re
 # 2026-12-07 — Track C1: Lorcana on the v2 channel (steps 1–6, not merged)
 
 Branch `claude/lorcana-v2-channel-0bc4b1` from `main` at `5af87923`. It adds the Lorcana v2 builder `scripts/lorcana_catalog_v2.py`, a generated bundled v2 seed (+0.25% app size, simulator Debug), and the `LorcanaCatalogV2` reader, coordinator and bootstrap. It also adds an empty production pin slot that refuses production use (O4). The plain bundled catalog stays the authority, and v2 is off in every configuration. Parity reports no printing, mapping or finish change across 3,576 printings. `CollectionPrintingBaselineTests` passes from both seeds, and `LorcanaCatalogV2Tests` covers the collection upgrade and the failure drills. The O6 review found that no Lorcana source grants redistribution of derived shards. Signing, publication and activation remain; see the [C1 status](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07). No device evidence.
+
+# 2026-12-07 — Yu-Gi-Oh! revision 2 readback and price audit
+
+The shared workflow published the approved revision 2. Both R2 hostnames
+matched the signed pointer and manifest. The Swift verifier accepted the
+production signatures and both trusted anchor checks. Revision 2 adds 103
+printings and preserves the identities of all 47,956 prior printings. The
+signed-catalog comparison found 150 missing prior market quotes and no added
+quotes. The bundled seed and D2 remain pending. See the
+[readback](docs/plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
+The [local-first rule](https://github.com/Razorback2424/CardScanner/pull/144)
+merged after readback. The signed revision 8 One Piece live envelope matched
+the reviewed revision 9 candidate's predecessor. [PR #146](https://github.com/Razorback2424/CardScanner/pull/146)
+merged after its One Piece and market checks passed. The cancelled Pokémon
+job was reproduced at `24c12e34`: 94 package tests, zero failures, one skip,
+plus the Release publisher build, hosting configuration and recorded fixture
+validation. [Signing run 47878028147](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147)
+passed both validation jobs and reached the required reviewer gate.
+All publication jobs were skipped.
+
+The revision 2 seed PR passed the Release simulator bundle budget at
+0.046% growth. Median startup to content-view initialization was 3,428 ms,
+compared with 3,490 ms on the baseline. The offline-ingestion regression
+passed after updating the assertions for the reviewed catalog additions.
+
 # 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
 
 Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
