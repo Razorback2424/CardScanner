@@ -98,11 +98,23 @@ if [ "$operation" = publish ]; then
 fi
 
 secret() { security find-generic-password -s "$1" -w 2>/dev/null || die "keychain item $1 is missing"; }
+# Keychain returns a multi-line value (the service-account JSON) hex-encoded.
+json_secret() {
+  secret "$1" | python3 -c 'import sys, json
+raw = sys.stdin.read().strip()
+try: json.loads(raw)
+except ValueError: raw = bytes.fromhex(raw).decode()
+assert json.loads(raw)["project_id"] == "scanstash-catalog-prod", "wrong Firebase project"
+sys.stdout.write(raw)' || die "keychain item $1 is not the scanstash-catalog-prod service account"
+}
 setting() { gh api "repos/$REPO_SLUG/environments/r2-catalog-production/variables/$1" --jq .value; }
 export R2_ACCOUNT_ID R2_BUCKET_NAME
 R2_ACCOUNT_ID=$(setting R2_ACCOUNT_ID); R2_BUCKET_NAME=$(setting R2_BUCKET_NAME)
 [[ "$R2_ACCOUNT_ID" =~ ^[a-f0-9]{32}$ ]] || die "R2_ACCOUNT_ID is malformed"
 [ "$R2_BUCKET_NAME" = scanstash-catalog-prod ] || die "unexpected bucket"
+# Use only the R2 keys below, never the Mac's own AWS profile or config.
+unset AWS_PROFILE AWS_SESSION_TOKEN
+export AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
 export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 AWS_ACCESS_KEY_ID=$(secret scanstash-r2-access-key-id)
 AWS_SECRET_ACCESS_KEY=$(secret scanstash-r2-secret-access-key)
@@ -266,7 +278,7 @@ python3 -u scripts/market_price_rollback.py sync-r2 --site-root "$site" --r2-inv
   --state-file "$work/firebase-v2-deploy-state.json"
 if [ "$operation" = publish ]; then
   service_account=$(mktemp "$work/firebase-service-account.XXXXXX")
-  secret scanstash-firebase-service-account > "$service_account"
+  json_secret scanstash-firebase-service-account > "$service_account"
   export GOOGLE_APPLICATION_CREDENTIALS="$service_account"
   firebase target:apply hosting production scanstash-catalog-prod --project scanstash-catalog-prod
   firebase deploy --only hosting:production --project scanstash-catalog-prod --non-interactive
