@@ -5,6 +5,8 @@
 - **Stage 2:** **Live on Cloudflare R2 (2026-12-06).** PR #122 (`081825ee`, merged as `9164c425`) activated production `v2` pricing and is installed on the owner's iPhone; all 8 Cloudflare cache rules are active, `catalog.scan-stash.com` serves from R2 with verified price/catalog/cache parity, and `FIREBASE_QUOTA_MODE=strict` is enabled for the 30-day Firebase rollback window (next phone-to-R2 price refresh will be observed when due). See [`r2-price-v2-client.md`](r2-price-v2-client.md).
 - **Stage 3:** Yu-Gi-Oh! v2 revision 1 is live on the owner-approved shared R2 bucket. The iPhone acknowledged the signed release and the owner confirmed the collection reopened offline. On December 6 the owner skipped the remaining manual checks for the current single-user stage and directed implementation to continue. Production app activation remains disabled. [Revision 1 handoff](yugioh-v2-first-publication.md).
 
+- **Completion:** the [completion plan](offline-catalog-delivery-completion.md) (2026-12-06) classifies every remaining requirement and sets the PR sequence and owner actions through Stage 5.
+
 **Owner decisions recorded here:**
 - Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase.
 - Magic becomes a full offline catalog, and Scryfall stays its price provider.

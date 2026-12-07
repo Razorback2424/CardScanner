@@ -1,3 +1,13 @@
+# 2026-12-06 — Offline catalog delivery completion plan
+
+Reconciled the approved plan, owner decisions, `main`, open PRs #96–#129 and live evidence into the [completion plan](docs/plans/offline-catalog-delivery-completion.md). It classifies each remaining requirement and sets the sequence:
+- Track A: activation, #127–#129.
+- Track B: Yu-Gi-Oh! recovery tooling, before legacy removal.
+- Track C: Stage 3.8 Lorcana and One Piece, then 3.9 Pokémon.
+- Track D: Stage 5 publish tool, legacy removal, Firebase Hosting retirement no earlier than 2027-01-05, and `docs/catalog-delivery.md`.
+
+The #127 ios-catalog failure was the ported D9 hold table skipping ten reviewed Magic direct-product proofs, not a baseline failure. The fix is `4f97b619`.
+
 # 2026-12-06 — Stage 2–4 cutover reconciliation against `main`
 
 Compared `main` at `27d3b53e` (after #126) with the reviewed integration branch and the live hostname. Stage 2 is live: `catalog.scan-stash.com` answers through Cloudflare for the v2 price feed and both v2 catalog pointers, which exist only on R2. Yu-Gi-Oh! and Magic v2 revision 1 are published. Production still runs neither channel.
