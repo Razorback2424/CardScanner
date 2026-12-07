@@ -381,6 +381,7 @@
 		F38A00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38B00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift */; };
 		F38A00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */; };
 		F39A00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */; };
+		F39A00000000000000000002 /* Stage4MagicDeliveryDrillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39B00000000000000000002 /* Stage4MagicDeliveryDrillTests.swift */; };
 /* End PBXBuildFile section */
         F22A00000000000000000001 = {isa = PBXBuildFile; fileRef = F22B00000000000000000001; };
         F21A00000000000000000001 = {isa = PBXBuildFile; fileRef = F21B00000000000000000001; };
@@ -403,6 +404,11 @@
 		F33A00000000000000000001 /* CollectionAuthorizedActivationSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000001; };
 		F33A00000000000000000002 /* LoadOnce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000002; };
 		F34A00000000000000000001 /* MagicCatalogAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000001; };
+		F34A00000000000000000021 /* MagicCatalogV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000021; };
+		F34A00000000000000000022 /* MagicCatalogV2Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000022; };
+		F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000023; };
+		F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000025; };
+		F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000024; };
 		F17A00000000000000000006 /* OnePieceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000006; };
 
 /* Begin PBXContainerItemProxy section */
@@ -800,6 +806,7 @@
 		F38B00000000000000000001 /* YuGiOhCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOhShardedRuntimeParityTests.swift; sourceTree = "<group>"; };
 		F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage3YuGiOhDeliveryDrillTests.swift; sourceTree = "<group>"; };
+		F39B00000000000000000002 /* Stage4MagicDeliveryDrillTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage4MagicDeliveryDrillTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
         F22B00000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceCatalogBootstrap.swift; sourceTree = "<group>"; };
         F22B00000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/OnePieceCatalogProduction.xcconfig; sourceTree = "<group>"; };
@@ -823,6 +830,11 @@
 		F33B00000000000000000001 /* CollectionAuthorizedActivationSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/CollectionAuthorizedActivationSource.swift; sourceTree = "<group>"; };
 		F33B00000000000000000002 /* LoadOnce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/LoadOnce.swift; sourceTree = "<group>"; };
 		F34B00000000000000000001 /* MagicCatalogAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogAdapter.swift; sourceTree = "<group>"; };
+		F34B00000000000000000021 /* MagicCatalogV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2.swift; sourceTree = "<group>"; };
+		F34B00000000000000000022 /* MagicCatalogV2Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Coordinator.swift; sourceTree = "<group>"; };
+		F34B00000000000000000023 /* MagicCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
+		F34B00000000000000000025 /* MagicLocalBrowse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicLocalBrowse.swift; sourceTree = "<group>"; };
+		F34B00000000000000000024 /* MagicCatalogV2Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogV2Seed; sourceTree = "<group>"; };
 		F17B00000000000000000006 /* OnePieceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceIntegrationTests.swift; sourceTree = "<group>"; };
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -884,6 +896,7 @@
 				B00100E1 /* MagicTreatmentSnapshot */,
 				B00100E4 /* MagicTreatmentCatalog */,
 				B0010128 /* MagicCatalogSeed */,
+				F34B00000000000000000024 /* MagicCatalogV2Seed */,
 				B001019B /* MagicHistoricalPilot */,
 				F11D00000000000000000091 /* OnePieceOwnerCatalog */,
 				FA11B0000000000000000002 /* discovery-previews-v1.json */,
@@ -947,6 +960,11 @@
 				F33B00000000000000000001,
 				F33B00000000000000000002,
 				F34B00000000000000000001,
+				F34B00000000000000000021,
+				F34B00000000000000000022,
+				F34B00000000000000000023,
+				F34B00000000000000000025,
+				F34B00000000000000000026,
 				F35B00000000000000000001,
 				F35B00000000000000000002,
 				F35B00000000000000000003,
@@ -1231,6 +1249,7 @@
 				F37B00000000000000000002 /* CatalogReleaseChannelTests.swift */,
 				F38B00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift */,
 				F39B00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift */,
+				F39B00000000000000000002 /* Stage4MagicDeliveryDrillTests.swift */,
 				F17B00000000000000000006,
 				F40B00000000000000000009,
 				F30B00000000000000000004,
@@ -1457,6 +1476,7 @@
 				F35A0000000000000000000B /* pokemon-prize-pack-printings.json in Resources */,
 				A00100E4 /* MagicTreatmentCatalog in Resources */,
 				A0010128 /* MagicCatalogSeed in Resources */,
+				F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */,
 				F30A00000000000000000014 /* LorcanaCatalogSeed in Resources */,
 				A001019B /* MagicHistoricalPilot in Resources */,
 				F11D00000000000000000090 /* OnePieceOwnerCatalog in Resources */,
@@ -1674,6 +1694,10 @@
 				F33A00000000000000000001 /* CollectionAuthorizedActivationSource.swift in Sources */,
 				F33A00000000000000000002 /* LoadOnce.swift in Sources */,
 				F34A00000000000000000001 /* MagicCatalogAdapter.swift in Sources */,
+				F34A00000000000000000021 /* MagicCatalogV2.swift in Sources */,
+				F34A00000000000000000022 /* MagicCatalogV2Coordinator.swift in Sources */,
+				F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */,
+				F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */,
 				F35A00000000000000000001 /* PokemonCatalogAdapter.swift in Sources */,
 				F35A00000000000000000002 /* PokemonCatalogSupport.swift in Sources */,
 				F35A00000000000000000003 /* PokemonHistoricalCatalog.swift in Sources */,
@@ -1811,6 +1835,7 @@
 				F37A00000000000000000002 /* CatalogReleaseChannelTests.swift in Sources */,
 				F38A00000000000000000002 /* YuGiOhShardedRuntimeParityTests.swift in Sources */,
 				F39A00000000000000000001 /* Stage3YuGiOhDeliveryDrillTests.swift in Sources */,
+				F39A00000000000000000002 /* Stage4MagicDeliveryDrillTests.swift in Sources */,
 				F17A00000000000000000006,
 				F40A00000000000000000009,
 				F30A00000000000000000004,

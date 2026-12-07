@@ -14,15 +14,14 @@ The permanent workflow reconstructs the already-signed revision 1 from the
 and [signed pointer](../../magic-publisher/v2-genesis-pointer.json).
 The workflow validates the dedicated public pin, signature and exact
 immutable objects before using the existing R2 publication environment.
-The app continues to use `legacy-live` for Magic.
+The approved [genesis run](https://github.com/Razorback2424/CardScanner/actions/runs/47711221273)
+published revision 1 and verified the pointer and cache. Future review-class
+updates use the same **Magic catalog** workflow's `publish_v2` dispatch.
 
-Once this workflow is on `main` and catalog publication is approved, set
-the existing workflow's `MAGIC_V2_PUBLISHING` repository variable to
-`enabled`. Run **Magic catalog** on `main` with
-`publish_v2_genesis=true` and the other publication options off.
-Approve the `magic-catalog-production` job. Verify revision 1 and
-client-visible cache verification in the R2 job summary. Future
-review-class updates use the same workflow's `publish_v2` dispatch.
+Production builds continue to use `legacy-live`, with `MAGIC_CATALOG_V2_ENABLED`
+off. The app bundles the signed revision 1 seed for the v2 reader. The
+[Stage 4 automated drills](../../TradingCardScannerTests/Stage4MagicDeliveryDrillTests.swift)
+cover seed verification, signed updates, rollback, and collection continuity.
 
 The October recovery section below records the earlier v1 Firebase setup.
 

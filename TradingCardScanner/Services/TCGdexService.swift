@@ -751,6 +751,13 @@ struct ScryfallService: Sendable {
     }
 
     func fetchCards(identifiers: [ScryfallCardIdentifier]) async throws -> [ScryfallCard] {
+        try await fetchCollection(identifiers: identifiers).cards
+    }
+
+    /// One `/cards/collection` request of at most 75 identifiers. The result
+    /// keeps Scryfall's `not_found` list, so a card Scryfall no longer has is
+    /// told apart from a response that leaves a requested card unaccounted for.
+    func fetchCollection(identifiers: [ScryfallCardIdentifier]) async throws -> ScryfallCollectionResult {
         guard !identifiers.isEmpty,
               identifiers.count <= 75,
               let url = URL(string: "https://api.scryfall.com/cards/collection") else {
@@ -761,7 +768,13 @@ struct ScryfallService: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(ScryfallCollectionRequest(identifiers: identifiers))
         let (data, _) = try await requestData(for: request)
-        return try JSONDecoder().decode(ScryfallCollectionResponse.self, from: data).data
+        let response = try JSONDecoder().decode(ScryfallCollectionResponse.self, from: data)
+        return ScryfallCollectionResult(
+            cards: response.data,
+            // An entry with no ID matches no ID request, so it is kept as an
+            // empty ID that a batch classifier refuses.
+            notFoundIDs: response.notFound.map { $0.map { $0.id?.lowercased() ?? "" } }
+        )
     }
 
     /// One bounded, complete all-era English/paper name search. It runs only
@@ -1516,8 +1529,28 @@ private struct ScryfallCollectionRequest: Encodable {
     let identifiers: [ScryfallCardIdentifier]
 }
 
+/// A `/cards/collection` answer: the cards found, and the IDs Scryfall
+/// reports in `not_found`, lowercased, in order. Nil when the response has no
+/// `not_found` list, so it cannot account for an omitted card.
+struct ScryfallCollectionResult: Sendable {
+    let cards: [ScryfallCard]
+    let notFoundIDs: [String]?
+}
+
 private struct ScryfallCollectionResponse: Decodable {
     let data: [ScryfallCard]
+    let notFound: [NotFoundIdentifier]?
+
+    /// Scryfall echoes each unmatched identifier as it was sent. Only exact
+    /// IDs are matched back to requests.
+    struct NotFoundIdentifier: Decodable {
+        let id: String?
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case data
+        case notFound = "not_found"
+    }
 }
 
 private struct ScryfallSetDirectory: Decodable {

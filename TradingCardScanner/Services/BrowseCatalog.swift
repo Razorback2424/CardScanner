@@ -187,6 +187,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
     private let checklistStore: PokemonChecklistStore
     private var setCache: [CardGame: [CatalogSet]] = [:]
     private var liveMagicDirectoryStoredAt: Date?
+    /// The local Magic catalog generation `setCache[.magic]` came from, so a
+    /// live list or another revision's list is never served as local.
+    private var localMagicSetGeneration: String?
     /// Bounded so a long Browse session (or a live set load that seeds every
     /// card in the set) cannot accumulate decoded card details indefinitely.
     /// A miss re-reads through the normal detail path.
@@ -341,6 +344,13 @@ actor BrowseCatalog: BrowseCatalogProviding {
         }
         if game == .magic {
             await synchronizeMagicCatalogAuthority()
+            if let local = await localMagicBrowse() {
+                if let cached = setCache[game], localMagicSetGeneration == local.generation { return cached }
+                let sets = await local.sets()
+                setCache[game] = sets
+                localMagicSetGeneration = local.generation
+                return sets
+            }
             if await usesRemoteMagicAuthority() {
                 let sets = magicCatalogRegistry.browseSets
                 setCache[game] = sets
@@ -384,7 +394,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
     func invalidateSetCache(for game: CardGame) {
         guard game == .pokemon else {
             setCache[game] = nil
-            if game == .magic { liveMagicDirectoryStoredAt = nil }
+            if game == .magic {
+                localMagicSetGeneration = nil
+                liveMagicDirectoryStoredAt = nil
+            }
             if game == .magic, magicCatalogCoordinator != nil {
                 Task { [cache] in await cache.removeSets(for: .magic) }
             }
@@ -510,6 +523,13 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private func loadSetDirectory(for game: CardGame) async throws -> [CatalogSet] {
+        // The local catalog is its own directory; nothing live is cached.
+        if game == .magic, let local = await localMagicBrowse() {
+            let sets = await local.sets()
+            setCache[game] = sets
+            localMagicSetGeneration = local.generation
+            return sets
+        }
         let loaded: [CatalogSet]
         switch game {
         case .pokemon: loaded = try await pokemonSets()
@@ -613,8 +633,17 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private func usesRemoteMagicAuthority() async -> Bool {
-        guard let coordinator = magicCatalogCoordinator else { return false }
-        return await coordinator.currentRolloutMode == .remoteAuthority
+        guard let coordinator = magicCatalogCoordinator,
+              await coordinator.currentRolloutMode == .remoteAuthority else { return false }
+        return await localMagicBrowse() == nil
+    }
+
+    /// Browse from the local Magic catalog in local authority (PR 4.7), or nil
+    /// when Magic Browse is live.
+    private func localMagicBrowse() async -> MagicLocalBrowse? {
+        guard let coordinator = magicCatalogCoordinator, coordinator.usesLocalAuthority,
+              let catalog = await coordinator.localAuthorityCatalog() else { return nil }
+        return MagicLocalBrowse(catalog: catalog)
     }
 
     private func synchronizeMagicCatalogAuthority() async {
@@ -772,6 +801,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         magicCatalogRegistry = registry
         magicCatalogRevision = revision
         setCache[.magic] = nil
+        localMagicSetGeneration = nil
         liveMagicDirectoryStoredAt = nil
         if magicCatalogCoordinator != nil {
             Task { [weak self, cache] in
@@ -884,6 +914,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
             return .init(cardURLs: hints, illustrationURLs: hints)
         }
         guard set.game == .magic else { return .init(cardURLs: [], illustrationURLs: []) }
+        // A local set without tile hints has no image to show; it never
+        // searches Scryfall for one.
+        if await localMagicBrowse() != nil { return .init(cardURLs: [], illustrationURLs: []) }
         if let task = setArtworkTasks[set.catalogID] { return try await task.value }
         // One shared request per visible set. Cache the small URL list separately
         // from card pages so artwork never starts pricing/history work.
@@ -947,6 +980,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
             await loadPokemonSnapshotIfNeeded()
             return try await localPokemonCards(in: set)
         }
+        if set.game == .magic, let local = await localMagicBrowse() {
+            return try await local.allCards(in: set)
+        }
         guard let adapter = gameBrowseAdapters.adapter(for: set.game) else { return nil }
         let cards = try await adapter.completeLocalCards(in: set)
         try validateBrowseGeneration(adapter)
@@ -984,6 +1020,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
             }
             return CatalogPage(items: try await livePokemonSummaries(for: set), nextCursor: nil)
         case .magic:
+            // Local pages never depend on cached live pages. Prices are checked
+            // in the detail view until PR 4.6 routes them through the price store.
+            if let local = await localMagicBrowse() {
+                return try await local.cards(in: set, cursor: cursor)
+            }
             let cacheKey = CatalogCacheStore.cardPageKey(for: set, cursor: cursor)
             if let saved = await cache.cardPage(for: cacheKey) {
                 let savedPrices = await cache.magicPrices(for: cacheKey)
@@ -1051,10 +1092,21 @@ actor BrowseCatalog: BrowseCatalogProviding {
         await cache.storeMagicPrices(loaded.prices, for: cacheKey)
         await cache.storeCardPage(loaded.page, for: cacheKey)
         installMagicPrices(loaded.prices, for: loaded.page.items)
+        compareMagicShadow(loaded.page.items, on: .cardPages)
         if publishUpdate {
             yieldUpdate(game: .magic, revision: magicCatalogRevision, providerSetID: set.providerID)
         }
         return loaded.page
+    }
+
+    /// Shadow mode checks a live Magic page against the local catalog off the
+    /// caller's path, so the page shows as soon as it loads. Search checks its
+    /// first results only, so one search opens a bounded number of set shards.
+    private func compareMagicShadow(_ items: [CatalogCardSummary], on surface: MagicCatalogParitySurface) {
+        guard let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured else { return }
+        let printings = items.prefix(surface == .search ? 20 : items.count)
+            .map { (id: $0.providerID, setCode: $0.setID.providerID) }
+        Task.detached(priority: .utility) { await coordinator.compareLivePrintings(printings, on: surface) }
     }
 
     func searchCards(
@@ -1100,6 +1152,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
             return .init(items: items, nextCursor: page.nextCursor)
 
         case .magic:
+            if let local = await localMagicBrowse() {
+                return try await local.search(normalized: normalized, rawQuery: providerQuery,
+                                              setIDs: setIDs, cursor: cursor)
+            }
             let selected = setIDs.filter { $0.game == .magic }.map(\.providerID).sorted()
             let setClause = selected.isEmpty
                 ? ""
@@ -1109,6 +1165,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 cursor: cursor
             )
             installMagicPrices(loaded.prices, for: loaded.page.items)
+            compareMagicShadow(loaded.page.items, on: .search)
             return loaded.page
         default: throw CardGameSupportError.unsupportedGame(game)
         }
@@ -1119,6 +1176,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     func installedDetails(for summary: CatalogCardSummary) async -> CatalogCardDetails? {
+        if summary.game == .magic { return await installedMagicDetails(for: summary) }
         guard summary.game == .pokemon else { return nil }
         await synchronizeCatalogAuthority()
         await loadPokemonSnapshotIfNeeded()
@@ -1134,6 +1192,20 @@ actor BrowseCatalog: BrowseCatalogProviding {
         return .init(card: .pokemon(card.applyingAdditionalVariants(from: registry), setCode: set.code), set: set,
             retrievedAt: local.entry.set.releaseDate ?? .distantPast,
             collectionWriteUnavailableReason: provisional ? "This printing is waiting for a catalog update." : nil)
+    }
+
+    /// The local printing in Magic local authority (PR 4.7), shown while the
+    /// detail view asks Scryfall for the card and its price. It has no price,
+    /// which reads as not checked, and is never cached or fresh: a failed live
+    /// request still reports offline with Retry and keeps any earlier priced
+    /// detail.
+    private func installedMagicDetails(for summary: CatalogCardSummary) async -> CatalogCardDetails? {
+        await synchronizeMagicCatalogAuthority()
+        guard let local = await localMagicBrowse(),
+              let card = try? await local.card(for: summary),
+              let set = (try? await sets(for: .magic))?.first(where: { $0.catalogID == summary.setID }),
+              !Task.isCancelled else { return nil }
+        return .init(card: .magic(card), set: set, retrievedAt: .distantPast)
     }
 
     func details(for summary: CatalogCardSummary, refreshingPrices: Bool) async throws -> CatalogCardDetails {
@@ -1846,7 +1918,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
             if overlaidQuote { emit() }
         }
 
-        let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) })
+        let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) },
+                                     batchingMagic: await localMagicBrowse() != nil)
         let checkStartedAt = self.now()
         await preparePokemonBulkPrices(for: pending.flatMap { $0 })
         guard !Task.isCancelled else { return }
@@ -2033,7 +2106,37 @@ actor BrowseCatalog: BrowseCatalogProviding {
         sortPriceEvidence[id] = price
     }
 
-    private func providerGroups(from cards: [CatalogCardSummary]) -> [[CatalogCardSummary]] {
+    /// Scryfall's `/cards/collection` limit.
+    static let magicCollectionBatchSize = 75
+
+    /// Work groups for sort prices, one printing per group. With
+    /// `batchingMagic` (local authority, whose pages carry no prices), Magic
+    /// printings are grouped up to 75 at a time, so a visible range costs one
+    /// `/cards/collection` request per 75 printings instead of one each.
+    private func providerGroups(from cards: [CatalogCardSummary], batchingMagic: Bool = false) -> [[CatalogCardSummary]] {
+        let groups = printingGroups(from: cards)
+        guard batchingMagic else { return groups }
+        var result: [[CatalogCardSummary]] = []
+        var batchIndex: Int?
+        var batchPrintings = 0
+        for group in groups {
+            guard group.first?.game == .magic else {
+                result.append(group)
+                continue
+            }
+            if let index = batchIndex, batchPrintings < Self.magicCollectionBatchSize {
+                result[index] += group
+            } else {
+                batchIndex = result.count
+                batchPrintings = 0
+                result.append(group)
+            }
+            batchPrintings += 1
+        }
+        return result
+    }
+
+    private func printingGroups(from cards: [CatalogCardSummary]) -> [[CatalogCardSummary]] {
         var groups: [[CatalogCardSummary]] = []
         var indexes: [String: Int] = [:]
         for card in cards {
@@ -2094,6 +2197,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
         if summaries.first?.game == .pokemon {
             return await sortPokemonPriceGroup(for: summaries)
         }
+        if summaries.first?.game == .magic, let local = await localMagicBrowse() {
+            return try await sortMagicCollectionGroup(for: summaries, local: local)
+        }
         guard let representative = summaries.first(where: { $0.pokemonPrintRun == nil }) else {
             return SortPriceGroupResult(
                 slots: summaries.map {
@@ -2133,6 +2239,51 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 }
             )
         }
+    }
+
+    /// Prices local Magic printings from one `/cards/collection` request. The
+    /// live cards are priced in memory, as a detail fetch would be. A failed
+    /// request, or a response that does not match its requests, leaves every
+    /// printing unresolved, so nothing is shown as unpriced; a card Scryfall
+    /// lists as not found is unresolved too.
+    private func sortMagicCollectionGroup(
+        for summaries: [CatalogCardSummary], local: MagicLocalBrowse
+    ) async throws -> SortPriceGroupResult {
+        let unresolved = SortPriceGroupResult(slots: summaries.map { .init(id: $0.id, resolution: .unresolved) })
+        var ids: [String] = []
+        var seen: Set<String> = []
+        for summary in summaries where seen.insert(summary.providerID.lowercased()).inserted {
+            ids.append(summary.providerID)
+        }
+        guard !ids.isEmpty, ids.count <= Self.magicCollectionBatchSize else { return unresolved }
+        let collection: ScryfallCollectionResult
+        do {
+            collection = try await scryfall.fetchCollection(identifiers: ids.map { ScryfallCardIdentifier(id: $0) })
+        } catch {
+            if error is CancellationError || Task.isCancelled { throw CancellationError() }
+            return unresolved
+        }
+        try Task.checkCancellation()
+        let cardsByID = Dictionary(collection.cards.map { ($0.id.lowercased(), $0) },
+                                   uniquingKeysWith: { first, _ in first })
+        let classifications = PriceRefreshController.classifyMagicBatchResponse(
+            requestedIDs: ids, returnedIDs: collection.cards.map(\.id), notFoundIDs: collection.notFoundIDs)
+        guard !classifications.contains(.untrusted) else { return unresolved }
+        let matched = Set(zip(ids, classifications).filter { $0.1 == .matched }.map { $0.0.lowercased() })
+        let checkedAt = now()
+        var slots: [SortPriceSlot] = []
+        slots.reserveCapacity(summaries.count)
+        for summary in summaries {
+            let id = summary.providerID.lowercased()
+            guard matched.contains(id), let card = cardsByID[id],
+                  let set = local.browseSet(summary.setID.providerID) else {
+                slots.append(.init(id: summary.id, resolution: .unresolved))
+                continue
+            }
+            let details = CatalogCardDetails(card: .magic(card), set: set, retrievedAt: checkedAt)
+            slots.append(await sortPrice(for: summary, details: details))
+        }
+        return SortPriceGroupResult(slots: slots)
     }
 
     private func sortPokemonPriceGroup(
@@ -2538,6 +2689,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         // the highest current USD quote without changing their identities.
         var lookups: [PriceLookup] = []
         var quotes: [CatalogQuoteKey: NormalizedPrice] = [:]
+        var misses: [CatalogQuoteKey: ConfirmedQuoteMiss] = [:]
         for variant in details.card.variantEvidence.catalogVariants {
             let lookup = CardPricing.price(
                 for: details.card,
@@ -2547,12 +2699,17 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 at: details.retrievedAt
             )
             lookups.append(lookup)
-            quotes[CatalogQuoteKey.make(for: summary, variant: variant)] = lookup.usablePrice
+            let key = CatalogQuoteKey.make(for: summary, variant: variant)
+            quotes[key] = lookup.usablePrice
+            // As for a single finish: a named source's confirmed absence
+            // retires an older saved quote for that finish.
+            misses[key] = Self.confirmedMiss(lookup, checkedAt: details.retrievedAt)
         }
         return SortPriceSlot(
             id: summary.id,
             resolution: CatalogSortPriceResolution.aggregate(lookups),
-            quotes: quotes
+            quotes: quotes,
+            misses: misses
         )
     }
 
@@ -2627,6 +2784,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private func magicSets() async throws -> [CatalogSet] {
+        if let local = await localMagicBrowse() { return await local.sets() }
         if await usesRemoteMagicAuthority() {
             return magicCatalogRegistry.browseSets
         }
@@ -2636,7 +2794,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
         let rows = try JSONDecoder().decode(ScryfallBrowseSetList.self, from: data).data.filter {
             MagicCatalogPolicy.isBrowseEligible(code: $0.code, setType: $0.setType ?? "", digital: $0.digital)
         }
-        let sets = rows.sorted { ($0.releasedAt ?? "") > ($1.releasedAt ?? "") }.enumerated().map { index, row in
+        // Same-day sets order by code, as the local catalog's registry does,
+        // so the directory never depends on Scryfall's response order.
+        let sets = rows.sorted {
+            ($0.releasedAt ?? "", $1.code.lowercased()) > ($1.releasedAt ?? "", $0.code.lowercased())
+        }.enumerated().map { index, row in
             CatalogSet(
                 catalogID: CatalogSetID(game: .magic, providerID: row.code.lowercased()),
                 name: row.name,
@@ -2648,7 +2810,15 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 sortRank: rows.count - index
             )
         }
-        if let coordinator = magicCatalogCoordinator,
+        if let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured {
+            // The local catalog is compared with the directory just loaded;
+            // scanner and routing are compared where they are used. With
+            // Magic v2 on, this never costs extra Scryfall requests, even if
+            // the seed failed to load and the bundled v1 registry stands in.
+            let local = await coordinator.parityRegistry()
+            let mismatches = local.legacyParityMismatches(scanner: [], browse: sets, routing: [:])
+            await coordinator.recordLegacyParity(mismatches.filter { $0.surface == .browse }, comparing: [.browse])
+        } else if let coordinator = magicCatalogCoordinator,
            await coordinator.currentRolloutMode == .remoteValidationOnly,
            let liveScanner = try? await scryfall.fetchSupportedSets(),
            let liveRouting = try? await scryfall.fetchChildSets() {

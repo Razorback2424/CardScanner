@@ -1,8 +1,13 @@
 import Foundation
 
-/// Existing Scryfall card resolution, including signed token/art child routing.
-/// The provider generation retains the legacy coordinator's routing behavior;
-/// signed activation snapshots are added with the remaining legacy migration.
+/// Magic scan resolution. In local authority (PR 4.8) footers, printing
+/// families and `historical-live` titles resolve from the local catalog, offline;
+/// otherwise live Scryfall answers, with signed token/art child routing.
+///
+/// The generation stays `providerGeneration` in every mode. A printing keeps its
+/// Scryfall ID across catalog revisions, and each step re-reads the current
+/// catalog, so a scan that spans an activation still completes: a printing the
+/// new revision dropped fails as an invalid choice, not as a stale catalog.
 struct MagicCatalogAdapter: GameCatalogAdapter {
     let game = CardGame.magic
     static let providerGeneration = "magic-provider-v1"
@@ -54,14 +59,27 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
         let prepared = try prepareLookupIdentifier(identifier)
         if prepared.namespace == "historical-live" { return try await liveHistoricalLookup(prepared) }
         if prepared.namespace == "historical" { return try await historicalLookup(prepared) }
-        if let family = try MagicPrintingFamily.matching(prepared) {
-            return try await modernPrintingChoices(family, identifier: prepared)
+        let local = await localCatalog()
+        let localFamilies = await local?.printingFamilies
+        if let family = try MagicPrintingFamily.matching(prepared, in: localFamilies) {
+            return try await modernPrintingChoices(family, identifier: prepared, local: local)
         }
         guard case let .magic(setCode, collectorNumber, language, contentKind) = prepared.legacyIdentity else {
             throw CatalogLookupError.invalidAdapterOutcome
         }
+        if let local {
+            return .resolved(try await localResolution(local, setCode: setCode, collectorNumber: collectorNumber,
+                language: language, contentKind: contentKind))
+        }
         return .resolved(try await resolution(setCode: setCode, collectorNumber: collectorNumber,
             language: language, contentKind: contentKind))
+    }
+
+    /// The catalog scan answers from in local authority, or nil where live
+    /// Scryfall answers as before: legacy-live, shadow, or a seed that failed to load.
+    private func localCatalog() async -> MagicCatalogV2? {
+        guard let coordinator, coordinator.usesLocalAuthority else { return nil }
+        return await coordinator.localAuthorityCatalog()
     }
 
     func resolve(_ candidate: PhysicalPrintingCandidate, for identifier: ScanIdentifier) async throws -> CardCatalog.CatalogResolution {
@@ -77,18 +95,30 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
             }
             guard let member = family.first(where: { $0.id == candidate.id }),
                   candidate == liveHistoricalCandidate(member, evidence: evidence) else { throw CatalogLookupError.invalidPrintingChoice }
-            let card = try await source.fetchCard(id: member.id, ignoringCache: true)
+            // The local row is the printing; its price comes from the price store.
+            var card = member
+            if await localCatalog() == nil { card = try await source.fetchCard(id: member.id, ignoringCache: true) }
             guard Self.validHistoricalCard(card, evidence: evidence, now: historicalNow()),
                   Self.sameHistoricalPrinting(card, member) else { throw ScryfallError.identityMismatch }
             try Task.checkCancellation()
             return .init(.init(legacy: .magic(card), canonicalCardID: card.oracleID))
         }
-        if let family = try MagicPrintingFamily.matching(prepared) {
+        let local = await localCatalog()
+        let localFamilies = await local?.printingFamilies
+        if let family = try MagicPrintingFamily.matching(prepared, in: localFamilies) {
             guard let member = family.members.first(where: { $0.id == candidate.id }),
                   candidate.game == .magic, candidate.language == "en", candidate.catalogGeneration == generation,
                   candidate.canonicalCardID == family.oracleID, candidate.printedIdentifier == member.collectorNumber,
                   candidate.distributionLabel == member.label else { throw CatalogLookupError.invalidPrintingChoice }
-            let card = try await source.fetchCard(id: member.id, ignoringCache: true)
+            let card: ScryfallCard
+            if let local {
+                guard let row = try await local.card(id: member.id, inSet: member.setCode) else {
+                    throw CatalogLookupError.catalogIncomplete(nil)
+                }
+                card = row
+            } else {
+                card = try await source.fetchCard(id: member.id, ignoringCache: true)
+            }
             try validate(card, as: member, in: family)
             try Task.checkCancellation()
             return .init(.init(legacy: .magic(card), canonicalCardID: family.oracleID))
@@ -103,8 +133,16 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
         return try await hydrateHistorical(record, identifier: prepared, automatic: false)
     }
 
-    private func modernPrintingChoices(_ family: MagicPrintingFamily, identifier: ScanIdentifier) async throws -> CatalogLookupOutcome {
-        let cards = try await source.fetchCards(identifiers: family.members.map { .init(id: $0.id) })
+    private func modernPrintingChoices(_ family: MagicPrintingFamily, identifier: ScanIdentifier,
+                                       local: MagicCatalogV2?) async throws -> CatalogLookupOutcome {
+        var cards: [ScryfallCard] = []
+        if let local {
+            for member in family.members {
+                if let card = try await local.card(id: member.id, inSet: member.setCode) { cards.append(card) }
+            }
+        } else {
+            cards = try await source.fetchCards(identifiers: family.members.map { .init(id: $0.id) })
+        }
         let byID = Dictionary(grouping: cards, by: \.id)
         guard cards.count == family.members.count, let name = cards.first?.name else {
             throw CatalogLookupError.catalogIncomplete(nil)
@@ -221,6 +259,8 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
     }
 
     static let supportedHistoricalLayouts: Set<String> = ["normal", "split", "flip", "transform", "leveler"]
+    /// `historical-live` covers printings released before this day, the start of the modern footer.
+    static let historicalCutoff = "2014-07-18"
 
     static func validHistoricalCard(_ card: ScryfallCard, evidence: MagicHistoricalLiveEvidence, now: Date) -> Bool {
         let names = [card.name] + (card.cardFaces ?? []).compactMap(\.name)
@@ -229,15 +269,25 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
               card.setID.flatMap(UUID.init(uuidString:)) != nil, !card.setCode.isEmpty,
               card.language == "en", !card.digital, card.games?.contains("paper") == true, card.oversized == false,
               let layout = card.layout, supportedHistoricalLayouts.contains(layout),
-              let day = card.releasedAt, day < "2014-07-18", let date = FlexibleDate.parse(day), date <= now,
+              let day = card.releasedAt, day < historicalCutoff, let date = FlexibleDate.parse(day), date <= now,
               names.contains(where: { MagicHistoricalTitleVocabulary.normalizedTitle($0) == MagicHistoricalTitleVocabulary.normalizedTitle(evidence.title) }),
               let finishes = card.finishes, !finishes.isEmpty, Set(finishes).count == finishes.count,
               finishes.allSatisfy({ ["nonfoil", "foil", "etched"].contains($0) }) else { return false }
         return true
     }
 
+    /// The live search's filters (`lang:en game:paper date<2014-07-18`) hold for
+    /// the local catalog by construction, so the same checks below apply. Local
+    /// authority has no search deadline or page and result caps.
     private func liveHistoricalFamily(_ evidence: MagicHistoricalLiveEvidence) async throws -> [ScryfallCard] {
-        let all = try await source.historicalPrintings(title: evidence.title)
+        let all: [ScryfallCard]
+        if let local = await localCatalog() {
+            all = try await local.cards(named: evidence.title, releasedBefore: Self.historicalCutoff)
+            // As the live search answers a title with no printing.
+            guard !all.isEmpty else { throw ScryfallError.cardNotFound }
+        } else {
+            all = try await source.historicalPrintings(title: evidence.title)
+        }
         var eligible: [ScryfallCard] = []
         for card in all {
             guard let layout = card.layout, let oversized = card.oversized else { throw CatalogLookupError.catalogIncomplete(nil) }
@@ -340,6 +390,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
                     collectorNumber: collectorNumber, language: language)
                 let retrievedAt = Date.now
                 await resolvedCache?.store(card, for: key, retrievedAt: retrievedAt)
+                compareScanShadow(setCode: setCode, collectorNumber: collectorNumber, language: language, liveID: card.id)
                 return .init(.magic(card), retrievedAt: retrievedAt)
             } catch ScryfallError.providerUnavailable {
                 // Identity and finish evidence do not expire with a quote. An
@@ -389,7 +440,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
             childLayoutKinds = contentKind.acceptedLayouts
             if let magicCatalogCoordinator,
                await magicCatalogCoordinator.currentRolloutMode == .remoteValidationOnly {
-                let registry = await magicCatalogCoordinator.registry
+                let registry = await magicCatalogCoordinator.parityRegistry()
                 let mismatches = registry.legacyParityMismatches(
                     scanner: [],
                     browse: [],
@@ -397,7 +448,7 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
                 )
                 await magicCatalogCoordinator.recordLegacyParity(
                     mismatches.filter { $0.surface == .routing },
-                    replacing: [.routing]
+                    comparing: [.routing]
                 )
             }
         }
@@ -418,7 +469,51 @@ struct MagicCatalogAdapter: GameCatalogAdapter {
               childLayoutKinds.contains(layout) else {
             throw ScryfallError.identityMismatch
         }
+        compareScanShadow(setCode: childCode, collectorNumber: collectorNumber, language: language, liveID: card.id)
         return CardCatalog.CatalogResolution(.magic(card))
+    }
+
+    /// Local authority: the local index answers a footer, under the identity,
+    /// supported-printing and child-layout rules a live lookup applies. The
+    /// local row has no price, so the price store supplies it (PR 4.6), and
+    /// `ResolvedMagicCardCache` is not used.
+    private func localResolution(_ local: MagicCatalogV2, setCode: String, collectorNumber: String,
+                                 language: String, contentKind: MagicContentKind) async throws -> CardCatalog.CatalogResolution {
+        let code: String
+        if contentKind == .regular {
+            code = setCode.lowercased()
+        } else {
+            // A token or art card prints its parent's code; the local registry routes it.
+            guard let child = local.registry.child(for: contentKind, parentCode: setCode) else {
+                throw ScryfallError.identityMismatch
+            }
+            code = child.code.lowercased()
+        }
+        let scryfall = source
+        let matches = try await local.cards(inSet: code, collectorNumber: collectorNumber).filter {
+            (try? scryfall.validate($0, setCode: code, collectorNumber: collectorNumber, language: language,
+                                    requiresScannableCard: false)) != nil
+        }
+        guard let card = matches.first else { throw ScryfallError.cardNotFound }
+        guard matches.count == 1 else { throw ScryfallError.identityMismatch }
+        if contentKind == .regular {
+            try scryfall.validateSupported(card)
+        } else {
+            guard let layout = card.layout, contentKind.acceptedLayouts.contains(layout) else {
+                throw ScryfallError.identityMismatch
+            }
+        }
+        return CardCatalog.CatalogResolution(.magic(card))
+    }
+
+    /// Shadow mode checks a live scan answer against the local catalog off the
+    /// scan's path. Only English lookups are compared; the catalog is English-only.
+    private func compareScanShadow(setCode: String, collectorNumber: String, language: String, liveID: String) {
+        guard language.caseInsensitiveCompare("en") == .orderedSame,
+              let coordinator, coordinator.isLocalShadowConfigured else { return }
+        Task.detached(priority: .utility) {
+            await coordinator.compareScanResolution(setCode: setCode, collectorNumber: collectorNumber, liveID: liveID)
+        }
     }
 }
 

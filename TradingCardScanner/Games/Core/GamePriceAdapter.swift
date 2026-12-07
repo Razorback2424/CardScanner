@@ -43,9 +43,11 @@ protocol GamePriceAdapter: Sendable {
     func refresh(_ request: GamePriceRequest) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?, minimumFetchedAt: Date?) async throws -> PriceLookup
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String]
 }
 
 extension GamePriceAdapter {
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] { [:] }
     var allowsProviderFallback: Bool { true }
     var supportsStoredPrintingRefresh: Bool { false }
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup {
@@ -82,6 +84,9 @@ struct ActivatedGamePriceAdapter: GamePriceAdapter {
     var game: CardGame { adapter.game }
     var allowsProviderFallback: Bool { adapter.allowsProviderFallback }
     var supportsStoredPrintingRefresh: Bool { adapter.supportsStoredPrintingRefresh }
+    func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] {
+        await adapter.mergedPrintingIDs(printingIDs)
+    }
     private func validate(_ quote: PriceLookup, printingID: String, variant: PhysicalVariant?) async throws {
         guard let source else { return }
         guard let snapshot = await source.currentSnapshot() else { throw PriceQuoteError.providerUnavailable }

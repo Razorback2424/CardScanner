@@ -204,6 +204,9 @@ jobs:
             -only-testing:TradingCardScannerTests/ProductFallbackTests \
             -only-testing:TradingCardScannerTests/ScannedGradedResolverTests \
             -only-testing:TradingCardScannerTests/PriceRefreshLifecycleTests \
+            -only-testing:TradingCardScannerTests/Stage4MagicDeliveryDrillTests \
+            -only-testing:TradingCardScannerTests/MagicCatalogActivationTests \
+            -only-testing:TradingCardScannerTests/CollectionPrintingBaselineTests \
             -only-testing:TradingCardScannerTests/CardShareContentTests \
             -only-testing:TradingCardScannerTests/PriceRefreshSnapshotSliceTests \
             -only-testing:TradingCardScannerTests/PortfolioReconciliationTests/testGradedExpiryUsesReplayCutoffForQuoteAndAliasSelection \
