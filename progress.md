@@ -1,3 +1,12 @@
+# 2026-12-07 — Lorcana C1 Release verification
+
+The packaged Lorcana v2 seed passed full parity for 19 sets and 3,576
+printings. ProfileLocal Release simulator bundle growth was 0.735%.
+The first content-view initialization comparison showed a slower C1
+median, which did not reproduce in the reverse-order repeat. The
+focused Swift run counted 257 tests, zero failures and seven skips.
+See the [C1 acceptance evidence](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07).
+
 # 2026-12-07 — Track C1: Lorcana seed refresh, single decode, shared publication and measurements (PR #139, not merged)
 
 The bundled Lorcana seed can now be an approved signed hosted revision. A committed `hosted-manifest.json` is bundled only if the committed seed rebuilds it exactly. The app pins it, treats its revision as the baseline, and keeps ancestry reachable from both the generated and the refreshed seed. Remote authority now prewarms and decodes only the v2 seed. Lorcana joins #138's `publish_catalog.py` and `catalog-publication.yml`; there is no new workflow. Simulator measurements:

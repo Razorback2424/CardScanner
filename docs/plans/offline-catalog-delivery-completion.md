@@ -121,6 +121,21 @@ Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af8792
   - Lorcana decode, 5 decodes per process, two processes each (`LorcanaCatalogV2BenchmarkTests`, opt-in): plain catalog median 1,392 and 1,370 ms, footprint +357 and +370 MB; v2 seed (inflate, verify, decode) 1,314 and 1,325 ms, +324 and +339 MB. The seed costs no more than the plain catalog, so authority mode is no slower than today once the double decode is gone. The footprint figures include allocator retention across the five decodes and are for comparison only.
   - Replaceable storage: 14.5 MB with one revision active and 29.1 MB at the update peak (active plus a fully changed staged revision), far below 300 MB.
   - Bundle: +0.25%, unchanged.
+- **ProfileLocal Release simulator verification.** The pre-C1 app was
+  249,582,886 logical bytes and the C1 app was 251,417,509 logical bytes
+  (`c33a64ea`), an increase of 0.735%. The 20 compressed seed shards and
+  manifest occupy 1,598,067 bundled bytes. The Release seed manifest lists
+  15,181,354 decoded shard bytes per generation, or 30,362,708 bytes for two
+  full generations before store metadata. The packaged Release seed passed
+  full parity against the plain source with 19 sets and 3,576 printings.
+  With v2 off, five cold launches per build measured first app log to the
+  first completion of `Launch.contentViewInit`. The first pass medians were
+  3,490 ms baseline and 4,191 ms C1. The reverse-order repeat was 4,427 ms
+  baseline and 4,303 ms C1. One repeat C1 launch emitted no marker during
+  the 16-second collection window and was rerun. The first-pass increase
+  did not reproduce. These measurements cover content-view initialization in
+  Release on the simulator. The signed authority mode and physical-device
+  protocol remain activation gates.
 
 **Remaining before activation:**
 1. **O4.** Generate the Lorcana production key, commit only its public pin in `LorcanaCatalogV2Keys.productionPins`, and sign revision 1 from `build --status approved --bundled-seed-dir TradingCardScanner/LorcanaCatalogSeed`. Publish it with `publish_catalog.py lorcana` and the shared workflow (dry run, then publish).
