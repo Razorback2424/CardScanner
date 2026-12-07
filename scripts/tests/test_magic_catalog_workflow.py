@@ -176,8 +176,9 @@ class MagicV2WorkflowTests(unittest.TestCase):
 
     def test_publication_uses_the_production_host_and_shared_r2_queue(self):
         for expected in ('environment: r2-catalog-production', 'group: scanstash-catalog-r2-hosting',
-                         '--primary-catalog magic/v2', '--public-base "$MAGIC_V2_PRODUCTION_ORIGIN"',
-                         '--sharded-genesis', '--sharded-bundled-anchor', '--verify-all'):
+                         # The namespace, anchors and --verify-all come from the shared tool (test_publish_catalog).
+                         'scripts/publish_catalog.py magic publish', '--public-base "$MAGIC_V2_PRODUCTION_ORIGIN"',
+                         'mode=(--genesis)'):
             self.assertIn(expected, self.publish)
         self.assertIn('MAGIC_V2_PRODUCTION_ORIGIN: https://catalog.scan-stash.com', self.text)
         for forbidden in ('FIREBASE_', 'market-prices', 'MAGIC_CATALOG_SIGNING_KEY'):
