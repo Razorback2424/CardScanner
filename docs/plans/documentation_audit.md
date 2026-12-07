@@ -74,6 +74,16 @@ the older evidence to erase how the system reached this state.
 
 ## Current authority boundary — updated 2026-11-10
 
+**Offline catalog delivery — 2026-12-06.** The Yu-Gi-Oh! v2 pointer is live
+on both shared R2 hostnames. The backup-verified in-place iPhone install,
+signed activation and offline collection reopening are recorded. The owner
+skipped the remaining manual device checks for the current stage. The
+Magic workflow and signed seed merged to `main` after CI passed. The
+protected genesis run published Magic v2 revision 1 and both R2 hostnames
+serve the signed pointer. The production app remains on `legacy-live`.
+[Yu-Gi-Oh! evidence](yugioh-v2-first-publication.md) and
+[Magic readiness](offline-catalog-delivery-stage-4.md).
+
 **Lorcana English catalog — 2026-11-12 local time.** The working-tree bundle
 contains 3,417 reviewed printings and 6,280 exact finish mappings. The November
 coverage audit supersedes the older eight-set scope and the finding that sets
