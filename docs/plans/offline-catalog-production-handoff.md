@@ -1,0 +1,161 @@
+# Offline catalog production handoff
+
+**Status** · December 7, 2026. These are the reviewed inputs for the next
+production actions. The [completion plan](offline-catalog-delivery-completion.md)
+governs rollout order. Run the signing commands from a clean checkout of
+current `main` on the owner's Mac.
+
+## Yu-Gi-Oh! revision 3
+
+The unsigned fix-forward tree restores the 149 provider quotes lost when
+revision 2 changed their evidence kind to listing-only. It preserves the
+original amounts, capture timestamps, source hashes and source types. The
+sole missing revision 1 quote is the approved exception for Unlimited Inaba
+White Rabbit (`LOD-EN065`). Every quote in revision 3 appeared in revision 1.
+Revision 3 preserves all revision 2 printing identities.
+
+Set `YGO_PRODUCTION_KEY_RAW` locally to the path of the existing 32-byte Ed25519
+private key for `yugioh-production-2026-12-06-01`. The raw key stays on the
+owner's Mac outside the checkout and the candidate directory. The signer
+derives the public key and requires it to match the checked-in pin.
+
+```bash
+set -euo pipefail
+umask 077
+: "${YGO_PRODUCTION_KEY_RAW:?Set this to the existing raw private-key path}"
+review=/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207/yugioh-revision-3-draft
+parent=/Volumes/T7/CodexBuild/YuGiOh-v2-rev2-rehearsal
+work=$(mktemp -d "$review/production.XXXXXXXX")
+pointer=b7ea2632c4e24ca752fba64a96e9a6fae9f0bf8fbe8e741310ef03bf8b343a17
+parent_manifest=1397e0dcc2d9a3200c4950f69bbb147b09e23fd5fed264d15982ff08e82874a8
+printf '%s  %s\n' \
+  ea31407618783a4a3edd0486baf6c72652740ace38a4c45f06c2e4fabb233f37 "$review/unsigned/manifest.json" \
+  cc42abecc9b2e14bb0714c4181dbcafc48d43bb90428a37b1d71ac8d99c48ab7 "$review/catalog.json" \
+  5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4 "$parent/trusted-v1-seed.json" \
+  "$pointer" "$parent/site/yugioh/v2/current.json" \
+  "$parent_manifest" "$parent/site/yugioh/v2/manifests/$parent_manifest.json" | shasum -a 256 -c
+for host in catalog.scan-stash.com catalog-staging.scan-stash.com; do
+  curl -fsS "https://$host/yugioh/v2/current.json" -o "$work/$host-current.json"
+  cmp "$work/$host-current.json" "$parent/site/yugioh/v2/current.json"
+done
+cp -R "$parent/site" "$work/site"
+cp -R "$review/unsigned/yugioh/v2/shards/." "$work/site/yugioh/v2/shards/"
+bash scripts/build_yugioh_publisher.sh "$work/catalog-publisher"
+python3 scripts/publish_catalog.py yugioh keys "$work/public-keys.json"
+"$work/catalog-publisher" sign-v2 --expected-game yugioh --require-production-key true \
+  --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+  --bundle "$parent/trusted-v1-seed.json" --bundled-anchor "$parent_manifest" \
+  --key-id yugioh-production-2026-12-06-01 --private-key-file "$YGO_PRODUCTION_KEY_RAW" \
+  --site-root "$work/site"
+cmp "$work/site/yugioh/v2/previous.json" "$parent/site/yugioh/v2/current.json"
+python3 scripts/publish_catalog.py yugioh verify --site "$work/site" --expected-revision 3 \
+  --publisher "$work/catalog-publisher"
+python3 scripts/r2_catalog_publish.py --site "$work/site" \
+  --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace yugioh/v2 \
+  --revision 3 --previous-revision 2 --previous-pointer "$work/site/yugioh/v2/previous.json"
+python3 scripts/publish_catalog.py yugioh pack "$work/site" "$work/catalog-publish-metadata.json" \
+  "$work/yugioh-v2-candidate.zip"
+shasum -a 256 "$work/site/yugioh/v2/current.json" "$work/yugioh-v2-candidate.zip"
+```
+
+Upload the ZIP as an asset on a GitHub draft release and use
+[Catalog v2 publication](../../.github/workflows/catalog-publication.yml)
+with `game=yugioh`, `operation=dry-run` and the asset ID. The separate
+publish dispatch requires the successful `approved_run_id` and matching
+`approved_pointer_sha256`. After both hosts serve the verified revision 3,
+refresh #142 with `$review/catalog.json` and the exact signed hosted
+manifest, then run its seed, transition and Release checks.
+
+## One Piece revision 9 publication approval
+
+[Signing run 47878028147](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147)
+succeeded. Local verification matched the production pin, both revision 8
+predecessor readbacks, the reviewed payload and the recomputed verification
+manifest. The workflow's staging, price-scope and hosting checks passed locally.
+
+Use [One Piece catalog](../../.github/workflows/one-piece-catalog.yml) on
+`main` with the following inputs when production publication is approved.
+
+| Input | Value |
+| --- | --- |
+| `publish` | `true` |
+| `sign`, `audit`, `bootstrap` | `false` |
+| `signed_run_id` | `47878028147` |
+| `reviewed_sha256` | `40232b12dfb242735e2cbcae25d1787b767d8d8531e0d068da1965f3ff19465e` |
+| `reviewed_envelope_sha256` | `5fe6bcd0a2e48110191849e81becf301a2cf1a4abd758e9cb18658d3a64a5809` |
+| `reviewed_manifest_sha256` | `3d9772b29243a7d96663f43bb52a8df324dc18c1d339bc9881b2e815705cec7c` |
+
+The expected revision 8 predecessor envelope SHA-256 is
+`80c169fc4e3ecb42f24781f69b721a06516016a1eaad3edbc7da26072343a846`.
+The C2 preview already round-trips the signed revision 9 envelope through
+67 shards. The v2 rollout still depends on the final signed v1 release
+being published and verified.
+
+## Lorcana revision 1
+
+Generate the dedicated key on the owner's Mac. Use a new owner-only
+directory outside the checkout and retain an offline backup of the raw
+private key. This command prints only the public pin.
+
+```bash
+set -euo pipefail
+umask 077
+owner_keys=$(mktemp -d "$HOME/lorcana-production-key.XXXXXXXX")
+swift - "$owner_keys/lorcana-ed25519.raw" <<'SWIFT'
+import CryptoKit
+import Foundation
+
+let key = Curve25519.Signing.PrivateKey()
+try key.rawRepresentation.write(
+    to: URL(fileURLWithPath: CommandLine.arguments[1]),
+    options: .withoutOverwriting
+)
+let pin = key.publicKey.rawRepresentation.base64EncodedString()
+    .replacingOccurrences(of: "+", with: "-")
+    .replacingOccurrences(of: "/", with: "_")
+    .replacingOccurrences(of: "=", with: "")
+print(pin)
+SWIFT
+```
+
+Add the printed value under `lorcana-production-2026-12-07-01` in
+`LorcanaCatalogV2Keys.productionPins` in
+`TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift`. Merge the public-pin
+change through normal review with production activation disabled. Once it is
+on `main`, set `LORCANA_PRODUCTION_KEY_RAW` locally to the raw key path.
+
+```bash
+set -euo pipefail
+umask 077
+: "${LORCANA_PRODUCTION_KEY_RAW:?Set this to the owner-held raw key path}"
+review=/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207/lorcana-revision-1-preflight
+work=$(mktemp -d "$review/production.XXXXXXXX")
+seed=TradingCardScanner/LorcanaCatalogSeed
+anchor=$(python3 scripts/lorcana_catalog_v2.py anchor --seed-dir "$seed")
+test "$anchor" = d9244804bcbd37c1a55576c50e48e35e83c80bfc7268e3677cdb8bba09095a41
+printf '%s  %s\n' \
+  0aaaf19a5257d9d0967f96f7642e82c759930415469cea3187f0a676dd987941 \
+  "$review/unsigned/manifest.json" | shasum -a 256 -c
+python3 scripts/catalog_parity.py lorcana --before "$seed" --after "$review/unsigned"
+cp -R "$review/unsigned" "$work/site"
+bash scripts/build_yugioh_publisher.sh "$work/catalog-publisher"
+python3 scripts/publish_catalog.py lorcana keys "$work/public-keys.json"
+"$work/catalog-publisher" sign-v2 --expected-game lorcana --require-production-key true \
+  --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+  --bundled-anchor "$anchor" --key-id lorcana-production-2026-12-07-01 \
+  --private-key-file "$LORCANA_PRODUCTION_KEY_RAW" --site-root "$work/site"
+python3 scripts/publish_catalog.py lorcana verify --site "$work/site" --expected-revision 1 \
+  --publisher "$work/catalog-publisher"
+python3 scripts/r2_catalog_publish.py --site "$work/site" \
+  --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace lorcana/v2 --revision 1
+python3 scripts/publish_catalog.py lorcana pack "$work/site" "$work/catalog-publish-metadata.json" \
+  "$work/lorcana-v2-candidate.zip"
+shasum -a 256 "$work/site/lorcana/v2/current.json" "$work/lorcana-v2-candidate.zip"
+```
+
+Upload the ZIP to a GitHub draft release and use
+[Catalog v2 publication](../../.github/workflows/catalog-publication.yml)
+with `game=lorcana` and `operation=dry-run`. Lorcana revision 1 is anchored
+to the bundled seed. Leave the genesis override unused. Publication requires
+its own approved dry run and dispatch. App activation is a separate change
+with its own owner approval and device evidence or waiver.
