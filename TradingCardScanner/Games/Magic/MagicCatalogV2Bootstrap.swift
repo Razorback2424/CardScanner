@@ -120,10 +120,14 @@ enum MagicCatalogV2Bootstrap {
     /// The Magic coordinator the app runs. The local catalog is built on first
     /// use, so a flagged launch does not inflate the seed before Portfolio.
     static func configuredCoordinator(bundle: Bundle = .main) -> MagicCatalogCoordinator {
+        #if DEBUG
         let mode = MagicCatalogRolloutMode.configured
         guard isEnabled(bundle: bundle), mode != .legacyLive else {
             return MagicCatalogCoordinator(rolloutMode: mode)
         }
+        #else
+        let mode = MagicCatalogRolloutMode.remoteAuthority
+        #endif
         return MagicCatalogCoordinator(rolloutMode: mode, localCatalog: {
             localCatalog(rolloutMode: mode, bundle: bundle)
         })
