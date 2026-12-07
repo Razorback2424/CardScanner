@@ -114,21 +114,24 @@ and the other reviewed files the publisher guide names.
 - True gaps (no price, no photo) do not make a set partial.
 
 **State (2026-12-07):**
-- Revision 7 is live, with 2,670 of 2,969 cards certified and 173 true
-  exceptions. Its evidence is on the SSD in `OnePieceReprintCertify-20261118/`.
-- The [revision 8 candidate](../publisher/one-piece/production/revision-8/README.md)
-  is staged on `main` but not yet signed. It adds 119 exact OP-18 base
-  mappings from the post-release TCGCSV build. A certification pass on the
-  same day added 38 verified OP-18 parallels and SP printings and certified
-  118 of 119 OP-18 cards (2,682 of 2,969 overall). On 2026-12-07 the
-  stamped-finish upgrade verified 76 known-unpriced stamped printings as
+- Revision 8 is live: the pricing-only OP-18 release, with 119 exact OP-18
+  base mappings. Revision 7's evidence is on the SSD in
+  `OnePieceReprintCertify-20261118/`.
+- The [revision 9 candidate](../publisher/one-piece/production/revision-9/README.md)
+  is staged on `main` but not yet signed. It builds on live revision 8. Its
+  content was first built on revision 7 and numbered 8, then renumbered
+  without changing any content. It adds 38 verified OP-18 parallels and SP
+  printings and certifies 118 of 119 OP-18 cards (2,682 of 2,969 overall).
+  The stamped-finish upgrade verified 76 known-unpriced stamped printings as
   Normal: the 75 OP-18 singles in group `24834` and Shave (`OP07-094`). Its
-  [exception ledger](../publisher/one-piece/production/revision-8/exceptions.json)
+  [exception ledger](../publisher/one-piece/production/revision-9/exceptions.json)
   has 2 rows, both `multipleStandardArtworksNeedConvention`: Sleeptids
   (`OP18-093`) has three Rare artworks, each its own TCGplayer product.
+- A candidate always builds on the live revision and takes the next
+  number. Check `one-piece/v1/current.json` before numbering one.
 
 **Next targets:**
-1. Sign and publish revision 8 through the protected workflow. Check the
+1. Sign and publish revision 9 through the protected workflow. Check the
    payload against the 40 MiB cap with the preflight first (37.16 MiB).
 2. **Sleeptids convention.** Decide how a release holds several standard
    artworks of one card (treatment label per artwork), following the
