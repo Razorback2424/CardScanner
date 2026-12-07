@@ -35,6 +35,10 @@ Read the guide for the directory you are changing; when a change crosses a bound
 - Use an external SSD as the preferred/default location for build artifacts, derived data, dependency caches, compiler caches, and similar temporary or generated build data whenever one is available; use internal storage only as a fallback when no external SSD is available.
 - Use the existing `TradingCardScanner-ProfileLocal` scheme for local builds and tests.
 - Run the narrowest verification that exercises the changed behavior, then expand when risk warrants it: app code → `xcodebuild` with `-only-testing` for the affected classes; a catalog package → `swift test --package-path <Package>`; scripts → the focused `python3 -m unittest discover -s scripts/tests -p <test_file>.py`. A change that crosses one of those boundaries verifies both sides. Report failures accurately.
+- Local verification comes first and is the gate. GitHub CI still runs, but as a second signal:
+  - When the local checks above pass, move on: merge once approved, or dispatch. Don't wait for CI to finish.
+  - A CI result needs action only if it is a real defect: a test assertion, build error or script failure that reproduces locally. Fix that as usual.
+  - Runner cancellations, queue or job timeouts, and simulator or infrastructure errors are not defects. Note them on the PR with the local evidence, and don't block on reruns.
 - For documentation-only changes, validate links and run `git diff --check`.
 - Do not claim physical-device, provider, CloudKit, archive, or release readiness from source inspection or simulator-only evidence.
 - Do not commit, push, reset, broadly clean, or delete user work unless explicitly requested.
