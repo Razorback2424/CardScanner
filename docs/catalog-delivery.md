@@ -74,7 +74,7 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 
 | Game | Delivery today | Trusted fresh-install anchor | Next |
 | --- | --- | --- | --- |
-| Yu-Gi-Oh! | v2 channel (`yugioh/v2`) | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | Revision 2 publication |
+| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 2 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
 | Lorcana | Bundled catalog only | Added in C1 | C1 in progress |
 | One Piece | Signed v1 envelope | Added in C2 | C2 |
