@@ -98,13 +98,13 @@ The order puts the lowest risk first:
 
 **C2 and C3 preparation (inventory, 2026-12-07, `main@5af87923`).** The shared parts are the builder (`catalog_sharding.py`), the bundled seed, the reader pattern from C1, and publication through `publish_catalog.py` and `catalog-publication.yml` (D1). Each group adds one `GAMES` entry and its namespace in `r2_catalog_publish.SHARDED_NAMESPACES` and `cloudflare_cache.PRIMARY_CATALOG_NAMESPACES`. Neither group adds its own publication workflow.
 
-**C2 · One Piece.** Starts after #136 (revision 8, v1) is published. The v2 genesis must carry revision 8 exactly.
+**C2 · One Piece.** Starts after Lorcana C1 and publication of the final approved signed One Piece v1 baseline. Revision 8 is live. [PR #146](https://github.com/Razorback2424/CardScanner/pull/146) rebuilt the certification candidate as revision 9, which is at the [protected signing gate](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147). Build the v2 genesis from the final signed, published v1 release and carry its complete contents forward.
 - The bundled seed is a signed v1 envelope (`OnePieceCatalogSeed/one-piece-catalog-release.json`, key `one-piece-production-2026-10-23-01`, revision 4). It holds:
   - the `registry`: canonical cards, printings, variants, appearances, artworks, products and corrections;
   - `observations` (16,294) and `inventories` (1,888);
   - `indexes`.
 - Every registry record and its ID carries over unchanged. That includes the event-stamp and premium-reprint decisions and the marketplace product mappings.
-- Fresh installs anchor to the bundled v1 envelope's digest. Clients that hold revision 7 or 8 must also accept the v2 genesis.
+- Fresh installs anchor to the bundled v1 envelope's digest. Test the transition to the v2 genesis from the live revision 8 and the final signed v1 baseline, including a populated collection upgrade.
 - Market-price scopes are bound to `one-piece/v1` (`market_price_feeds.CATALOG_NAMESPACES`) and must be rebound to the v2 namespace in the same group.
 - `one-piece/v1` keeps being served through its rollback window.
 
@@ -114,7 +114,7 @@ The order puts the lowest risk first:
   - the bundled `PokemonCatalogRelease/` (a signed release plus `pokemon-catalog-snapshot.json`: 78 checklists, 6,525 card rarities);
   - `PokemonChecklistSnapshot/`, covering 157 sets plus finish coverage, finish minimums, legacy finish evidence, and reviewed artwork and energy lists.
 - The finish certifications move into the channel unchanged, and so does every holdable printing ID. That includes the battle decks, Delta Reign, prize packs and McDonald's.
-- TCGdex stays the price provider. Pokémon embeds no TCGCSV prices in the catalog, so O6 does not apply.
+- TCGdex stays the price provider. Pokémon embeds no TCGCSV prices in the catalog. Review the catalog sources and the TCGdex price feed's terms under O6 before public release.
 - The pin and rollout mode are in `Config/PokemonCatalogProduction.xcconfig`. The owner's working copy has uncommitted changes there, so C3 must start from a clean branch.
 
 ### Track D · Stage 5 consolidation
