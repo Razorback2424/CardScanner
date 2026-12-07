@@ -28,3 +28,4 @@ POKEMON_CATALOG_PINNED_KEYS = pokemon-catalog-production-2026-09-18-01:CEQfURmtx
 #include "MagicCatalogProduction.xcconfig"
 #include "OnePieceCatalogProduction.xcconfig"
 #include "YuGiOhCatalogProduction.xcconfig"
+#include "LorcanaCatalogProduction.xcconfig"

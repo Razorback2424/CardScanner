@@ -281,8 +281,11 @@ final class LorcanaCatalogV2Tests: XCTestCase {
         return try XCTUnwrap(Bundle(url: url))
     }
 
-    func testBootstrapIsOffByDefaultAndRefusesWithoutAProductionPin() throws {
-        XCTAssertFalse(LorcanaCatalogV2Bootstrap.isEnabled(), "Remote authority stays off in the app build")
+    func testProductionBootstrapUsesAuthorityAndRefusesWithoutAProductionPin() throws {
+        XCTAssertTrue(LorcanaCatalogV2Bootstrap.isEnabled())
+        XCTAssertEqual(try LorcanaCatalogV2Bootstrap.rolloutMode(
+            Bundle.main.object(forInfoDictionaryKey: "LORCANA_CATALOG_V2_ROLLOUT_MODE") as? String
+        ), .remoteAuthority)
         XCTAssertNil(LorcanaCatalogV2Bootstrap.configuredRuntime(bundle: try fakeBundle([:])))
         let enabled = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
                                       "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority"])
@@ -304,7 +307,7 @@ final class LorcanaCatalogV2Tests: XCTestCase {
     func testRemoteAuthorityLaunchesFromTheSeedWithoutDecodingThePlainCatalog() throws {
         let pub = try LorcanaV2Fixture.keys().pub
         let keys = { [LorcanaV2Fixture.keyID: pub] }
-        XCTAssertFalse(LorcanaCatalogV2Bootstrap.launchesFromSeed(), "The app build prewarms the plain catalog")
+        XCTAssertTrue(LorcanaCatalogV2Bootstrap.launchesFromSeed())
         let authority = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
                                         "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority"])
         let shadow = try fakeBundle(["LORCANA_CATALOG_V2_ENABLED": "YES",
