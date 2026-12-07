@@ -5,11 +5,11 @@
 // `/$()/` keeps the xcconfig parser from treating the URL's `//` as a
 // comment; Xcode expands the empty variable reference back to `https://`.
 MAGIC_CATALOG_BASE_URL = https:/$()/catalog.scan-stash.com
-// Production activation of the local v2 catalog is a separate, owner-approved
-// change: set MAGIC_CATALOG_V2_ENABLED = YES and
-// MAGIC_CATALOG_ROLLOUT_MODE = remote-authority, then update the matching
-// expectations in .github/workflows/ios-release-gate.yml and
-// scripts/tests/test_catalog_activation_config.py in the same commit.
-MAGIC_CATALOG_V2_ENABLED = NO
-MAGIC_CATALOG_ROLLOUT_MODE = legacy-live
+// Production reads the signed local v2 catalog in remote authority; Scryfall
+// stays the price and image provider. To roll back to legacy-live, revert the
+// activation commit, which also restores the expectations in
+// .github/workflows/ios-release-gate.yml and
+// scripts/tests/test_catalog_activation_config.py.
+MAGIC_CATALOG_V2_ENABLED = YES
+MAGIC_CATALOG_ROLLOUT_MODE = remote-authority
 MAGIC_CATALOG_PINNED_KEYS = magic-production-2026-12-05-01:XP6au-ohdrY2XQer3kSBChb92yul905MTUhBl9SEJu8
