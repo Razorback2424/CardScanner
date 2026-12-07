@@ -68,6 +68,7 @@ Asking Scryfall directly is the way to close this; that is an owner action. Not 
 1. **Activation approval**, per game, for the change above.
 2. **Device checks**, waived for the current stage on December 6: the next due phone-to-R2 price refresh (Stage 2), and one offline launch after installing each activated build.
 3. **Optional:** confirm the redistribution question with Scryfall (P5 above).
+4. **Ledger rows that disagree with reviewed proofs (not blocking).** Ten printings in the reviewed `magic-direct-product-proof.json` fixture carry `marketplaceProductDisagrees` rows in the 2026-12-03 ledger: CST Skull Catapult 336 and Deadly Insect 86a, FNM River Boa 1, JGP Stroke of Genius 2, PGRU Plains 1 and Swamp 3, PSUS Thran Quarry 1 and Slith Firewalker 10, and PUMA Emrakul U1 and Karn Liberated U2. D9 skips their exact vendor lookup. The identity-validated search and Scryfall prices are unaffected. The contract test now pins the exact-product path apart from the table, and `testMagicVendorHoldsSkipTheLedgerFlaggedReviewedProofs` pins the hold. A later ledger pass decides each row; if a proof is right, the row is dispositioned and the hold lifts.
 
 ### Stage 5 entry
 
