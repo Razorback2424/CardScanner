@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -60,3 +61,32 @@ class KeepPublishedCardsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KeepPublishedPricesTests(unittest.TestCase):
+    """Decision O6: no new bundled TCGCSV price snapshot ships."""
+
+    def observation(self, quote, stamp, kind="providerMarket", edition="yugiohUnlimited"):
+        return {"e": edition, "t": kind, "q": quote, "h": stamp * 4, "s": stamp, "st": "providerSnapshot"}
+
+    def test_published_quotes_stay_as_published_and_new_quotes_are_withheld(self):
+        previous = {"cards": [], "printings": [{"id": P1, "m": [self.observation(5.0, "a")]}]}
+        seed = {"generation": "g", "cards": [], "printings": [
+            {"id": P1, "m": [self.observation(9.0, "b"),
+                             self.observation(3.0, "b", edition="yugiohFirstEdition"),
+                             self.observation(None, "b", kind="independentlyReviewed")]},
+            {"id": P2, "m": [self.observation(4.0, "b")]}]}
+        self.assertEqual(builder.keep_published_prices(seed, previous), 3)
+        first, second = seed["printings"]
+        self.assertEqual(first["m"][0], self.observation(5.0, "a"))
+        self.assertIsNone(first["m"][1]["q"])
+        self.assertEqual(first["m"][1]["h"], "bbbb", "membership evidence is kept")
+        self.assertEqual(first["m"][2], self.observation(None, "b", kind="independentlyReviewed"))
+        self.assertIsNone(second["m"][0]["q"])
+        self.assertNotEqual(seed["generation"], "g")
+
+    def test_nothing_changes_without_a_parent_or_a_difference(self):
+        seed = {"generation": "g", "cards": [], "printings": [{"id": P1, "m": [self.observation(5.0, "a")]}]}
+        self.assertEqual(builder.keep_published_prices(seed, None), 0)
+        self.assertEqual(builder.keep_published_prices(seed, json.loads(json.dumps(seed))), 0)
+        self.assertEqual(seed["generation"], "g")
