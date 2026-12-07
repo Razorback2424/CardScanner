@@ -1,9 +1,18 @@
 # Offline catalog production handoff
 
-**Status** · December 7, 2026. These are the reviewed inputs for the next
-production actions. The [completion plan](offline-catalog-delivery-completion.md)
-governs rollout order. Run the signing commands from a clean checkout of
-current `main` on the owner's Mac.
+**Historical publication inputs** · December 7, 2026. Yu-Gi-Oh! revision 3,
+One Piece v1 revision 9 and Lorcana revision 1 are live. The One Piece Firebase
+backup and [strict readiness run](https://github.com/Razorback2424/CardScanner/actions/runs/47938217819)
+are complete. Lorcana publication used asset `847051842` and pointer SHA-256
+`2a415dfc71bd3b6135986c4ece1a06f8643db900936b939eadad708036cf5572`.
+Both Lorcana hosts passed readback and the GitHub write freeze was lifted.
+The separate Lorcana activation merged in
+[#151](https://github.com/Razorback2424/CardScanner/pull/151).
+See the [completion plan](offline-catalog-delivery-completion.md) for the
+remaining rollout work.
+
+The following commands and identifiers record the reviewed inputs and original
+procedure for these releases.
 
 ## Batched signing
 

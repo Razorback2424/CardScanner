@@ -6,6 +6,16 @@ QA checklists, and simulator evidence so that an old “pending” note is not
 mistaken for a current defect—and a real validation gap is not lost in the
 history.
 
+## December 7, 2026 — catalog migration
+
+The [catalog delivery reference](../catalog-delivery.md) describes the live
+channels. The [completion plan](offline-catalog-delivery-completion.md)
+tracks activation and cleanup gates. The earlier signing and deployment
+commands in the [production handoff](offline-catalog-production-handoff.md)
+are historical. Those three publications are complete. The Stage 3 device
+protocol records the initial Yu-Gi-Oh! and Magic waivers and the separate
+Lorcana waiver.
+
 ## November 20, 2026 — source-bound documentation reconciliation
 
 **Baseline:** `main@146161c92ad2`, after PRs

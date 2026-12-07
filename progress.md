@@ -1,3 +1,16 @@
+# 2026-12-07 — Lorcana revision 1 published and activated
+
+The formal local dry run on `782ba5a6` matched the reviewed asset
+`847051842` and pointer digest `2a415dfc…`. After owner approval,
+publication uploaded the 20 shards, signed manifest and pointer.
+Both hosts served the same signed revision and bundled ancestry anchor.
+The pointer was served `no-cache` and the 21 immutable objects passed
+size, hash and cache checks on both hosts. Thaw restored all five
+workflows and deployment environments. The owner separately approved
+activation and waived Lorcana's device gate. [#151](https://github.com/Razorback2424/CardScanner/pull/151)
+merged after all ten focused ProfileLocal tests and four configuration
+checks passed.
+
 # 2026-12-07 — Local publication of Yu-Gi-Oh! revision 3 and the One Piece revision 9 backup
 
 GitHub refused to cancel or delete two queued runs, so `scripts/publish_catalog_locally.sh freeze`
