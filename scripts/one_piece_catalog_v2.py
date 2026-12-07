@@ -21,11 +21,10 @@ Shards:
 A set code is the prefix of a printed number (`OP06-118` → `OP06`). Grouping by
 set keeps a revision's changed shards close to the sets that changed.
 
-The v1 envelope's SHA-256 becomes `legacyV1AnchorSHA256`, so clients holding
-that release can install the v2 genesis. Signature verification of the v1
-envelope is left to the Swift verifier, as for the other games. Reading a
-published revision 8 and the app reader are the C2 group's work; this module
-only fixes the shard layout and proves it lossless.
+The v1 envelope's SHA-256 becomes `legacyV1AnchorSHA256`. Verify the signed
+v1 envelope with the Swift publisher before using a production release here.
+Use `check --release RELEASE --output-dir DIR` to retain the validated
+unsigned tree for C2 reader development.
 """
 
 from __future__ import annotations
@@ -45,6 +44,7 @@ from catalog_sharding import (
     sha256_hex,
     validate_manifest_payload,
     validate_signed_envelope_bytes,
+    write_sharded_tree,
 )
 
 GAME = "one-piece"
@@ -190,6 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["check"])
     parser.add_argument("--release", type=Path, required=True, help="Signed One Piece v1 release envelope")
+    parser.add_argument("--output-dir", type=Path, help="Write the unsigned tree after verifying lossless reassembly")
     args = parser.parse_args(argv)
     raw = args.release.read_bytes()
     manifest, shards = build_one_piece_v2(raw)
@@ -199,6 +200,9 @@ def main(argv: list[str] | None = None) -> int:
     largest = max(entry["bytes"] for entry in manifest["shards"])
     print(f"Lossless: {len(manifest['shards'])} shards, {manifest['totalShardBytes']} bytes, "
           f"largest {largest}, v1 revision {manifest['summary']['v1Revision']}")
+    if args.output_dir is not None:
+        path = write_sharded_tree(args.output_dir, manifest=manifest, shard_bytes_by_path=shards)
+        print(f"Unsigned tree: {path}")
     return 0
 
 

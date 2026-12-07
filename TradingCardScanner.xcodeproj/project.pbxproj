@@ -403,6 +403,7 @@
 		F17A00000000000000000003 /* OnePieceRecognitionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000003; };
 		F17A00000000000000000004 /* OnePieceCatalogAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000004; };
 		F17A00000000000000000005 /* OnePieceGameRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000005; };
+		F17A0000000000000000001F /* OnePieceCatalogV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B0000000000000000001F; };
 		F32A00000000000000000001 /* OnePiecePriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32B00000000000000000001; };
 		F33A00000000000000000001 /* CollectionAuthorizedActivationSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000001; };
 		F33A00000000000000000002 /* LoadOnce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000002; };
@@ -833,6 +834,7 @@
 		F17B00000000000000000003 /* OnePieceRecognitionAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceRecognitionAdapter.swift; sourceTree = "<group>"; };
 		F17B00000000000000000004 /* OnePieceCatalogAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceCatalogAdapter.swift; sourceTree = "<group>"; };
 		F17B00000000000000000005 /* OnePieceGameRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceGameRuntime.swift; sourceTree = "<group>"; };
+		F17B0000000000000000001F /* OnePieceCatalogV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceCatalogV2.swift; sourceTree = "<group>"; };
 		F32B00000000000000000001 /* OnePiecePriceAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePiecePriceAdapter.swift; sourceTree = "<group>"; };
 		F33B00000000000000000001 /* CollectionAuthorizedActivationSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/CollectionAuthorizedActivationSource.swift; sourceTree = "<group>"; };
 		F33B00000000000000000002 /* LoadOnce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/LoadOnce.swift; sourceTree = "<group>"; };
@@ -965,6 +967,7 @@
 				F17B00000000000000000003,
 				F17B00000000000000000004,
 				F17B00000000000000000005,
+				F17B0000000000000000001F,
 				F32B00000000000000000001,
 				F33B00000000000000000001,
 				F33B00000000000000000002,
@@ -1726,6 +1729,7 @@
 				F17A00000000000000000003,
 				F17A00000000000000000004,
 				F17A00000000000000000005,
+				F17A0000000000000000001F,
 				F15A00000000000000000001 /* LegacyResolvedCard.swift in Sources */,
 				F15A00000000000000000002 /* ResolvedCatalogCard.swift in Sources */,
 				F14A00000000000000000001 /* GamePriceAdapter.swift in Sources */,

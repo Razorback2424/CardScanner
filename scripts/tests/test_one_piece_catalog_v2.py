@@ -7,11 +7,12 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from catalog_sharding import canonical_bytes, encode_url, sha256_hex  # noqa: E402
+from catalog_sharding import canonical_bytes, encode_url, sha256_hex, verify_sharded_tree  # noqa: E402
 import one_piece_catalog_v2 as op  # noqa: E402
 
 SEED = ROOT / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json"
@@ -37,6 +38,16 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
     def test_the_layout_is_deterministic(self):
         again, _ = op.build_one_piece_v2(self.raw)
         self.assertEqual(again, self.manifest)
+
+    def test_check_writes_a_verified_unsigned_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(op.main(["check", "--release", str(SEED), "--output-dir", str(root)]), 0)
+            manifest, shards = verify_sharded_tree(root)
+            self.assertEqual(manifest, self.manifest)
+            assembled = op.assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+            self.assertEqual(canonical_bytes(assembled), canonical_bytes(self.payload))
+            self.assertFalse((root / "one-piece/v2/current.json").exists())
 
     def test_a_changed_printing_rewrites_only_its_set_shard(self):
         payload = copy.deepcopy(self.payload)
