@@ -149,7 +149,19 @@ Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
   - Before building, it rebuilds M from the published tree and applies the app's `validateTransition` rules: no dropped printing, no identity change, and no capture date earlier than M's.
   - Sign it with `sign-v2` and prepare R2 metadata with revision M as predecessor. Then publish through the same dry run and approval as revision 1.
   - Still open: a staging rehearsal with an app that follows the channel. `catalog_roll_forward.py` stays v1-only.
-- Design a bundled-seed refresh, so a reverted build covers printings added after revision 1. Hosted manifests anchor to the exact bundled v1 bytes (`legacyV1AnchorSHA256`), so a new seed must stay anchored to the live chain. This is not just a checklist step.
+- **Bundled-seed refresh (done 2026-12-07).** An app build can bundle approved hosted revision K. A build reverted to it then covers every printing up to K. It needs two committed files in `TradingCardScanner/YuGiOhCatalogSeed/`:
+  1. Replace `catalog.json` with the exact v1 catalog revision K was built from.
+  2. Add `hosted-manifest.json`, a byte-for-byte copy of `yugioh/v2/manifests/<K's digest>.json` from the published site.
+
+  The seed build phase then rebuilds K's shards from `catalog.json`. It fails unless they reproduce the signed payload exactly, and it bundles the signed envelope unchanged. No shard files are committed.
+
+  At launch, the app verifies that envelope against the production pin. That signed manifest becomes the install anchor, and K becomes the lowest revision the channel installs:
+  - Hosted revisions below K are refused, and K itself is accepted.
+  - Later revisions install through their ancestry, which includes K.
+  - An install that already followed revision 1 launches on the newer seed and continues from there.
+  - The v1 anchor of revision 1 stays in the manifest, so the legacy v1 migration still verifies.
+
+  Rebuild the app after a refresh, and run `Stage3YuGiOhDeliveryDrillTests` and the parity tests. Known cost: a fresh install still downloads revision K once, although it matches the bundled seed. Magic's signed seed behaves the same way.
 - **Owned-printing check (done 2026-12-06).** Settings → Diagnostics → Export Sync Diagnostics now includes `yugiohRollback`:
   - `ownedPrintingCount` and `outsideBundledSeedCount` give the owned Yu-Gi-Oh! printings, and how many of them are outside this build's bundled seed.
   - `revertIsSafe` is true when that second count is zero.

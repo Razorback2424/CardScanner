@@ -168,14 +168,37 @@ enum YuGiOhBundledLaunch {
         return ids
     }
 
+    /// The bundled seed's manifest. A build either generates an unsigned
+    /// bundled manifest from the committed v1 catalog, or bundles the signed
+    /// manifest of an approved hosted revision, which must verify against the
+    /// production pin. Either way the v1 anchor of revision 1 is kept.
     static func verifiedSeedManifest(bundle: Bundle = .main) throws -> VerifiedCatalogManifest {
         guard let url = seedURL(bundle: bundle) else { throw YuGiOhCatalog.LoadError.missingResource }
-        let manifest = try CatalogChannelWire.verifyUnsignedManifest(
-            Data(contentsOf: url, options: .mappedIfSafe),
-            expectedGame: "yugioh"
-        )
+        let data = try Data(contentsOf: url, options: .mappedIfSafe)
+        let manifest: VerifiedCatalogManifest
+        if isSignedEnvelope(data) {
+            let keys = try YuGiOhCatalogBootstrap.productionKeys(
+                bundle.object(forInfoDictionaryKey: "YUGIOH_CATALOG_PINNED_KEYS") as? String
+            )
+            manifest = try CatalogChannelWire.verifyManifestEnvelope(
+                data, expectedGame: "yugioh", keys: keys, now: .distantFuture
+            )
+        } else {
+            manifest = try CatalogChannelWire.verifyUnsignedManifest(data, expectedGame: "yugioh")
+        }
         guard manifest.payload.legacyV1AnchorSHA256 != nil else { throw YuGiOhCatalog.LoadError.invalidSchema }
         return manifest
+    }
+
+    /// The hosted revision a refreshed seed carries, or nil for a generated seed.
+    static func seedRevision(_ manifest: VerifiedCatalogManifest) -> Int? {
+        manifest.envelope == nil ? nil : manifest.payload.revision
+    }
+
+    /// Published envelopes are canonical JSON, so they start with their first
+    /// sorted key. This only picks the verifier; a wrong guess fails closed.
+    static func isSignedEnvelope(_ data: Data) -> Bool {
+        data.starts(with: Data(#"{"keyID":""#.utf8))
     }
 
     /// The bundled-mode runtime for a normal launch. A cache hit registers the
