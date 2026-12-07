@@ -29,6 +29,12 @@ so coverage certification keeps its card family open. Outputs are
 reviewed additions for ``audit_one_piece_coverage.py --reviewed-additions``.
 No prices, market mappings or new artwork images are created; the stamped
 printing displays the base Bandai render, and its stamp is a printed field.
+
+A stamped printing that an earlier run added as known-unpriced (provisional,
+no finish) is upgraded once the marketplace lists its product with one Normal
+lane. The card must pass every card-level check above again; the output is a
+new listing observation and a ``finishUpdates`` entry, which the coverage
+audit applies to the retained printing. Nothing else about it changes.
 """
 
 import argparse
@@ -42,7 +48,7 @@ import re
 from urllib.error import HTTPError
 from uuid import NAMESPACE_URL, uuid5
 
-from audit_one_piece_coverage import UNPRICED_FIELD, UNPRICED_VALUE, compare, parse_cardlist
+from audit_one_piece_coverage import UNPRICED_FIELD, UNPRICED_VALUE, compare, known_unpriced, parse_cardlist
 from capture_one_piece_products import ProductCapture, atomic_json
 from discover_one_piece_products import retained
 from normalize_one_piece_sources import Document
@@ -114,9 +120,9 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
     artworks = {row["id"]: row for row in registry["artworks"]}
     printings = {row["id"]: row for row in registry["printings"]}
     names = {row["printedNumber"]: row["name"] for row in registry["canonicalCards"] if row["language"] == "en"}
-    claimed = {alias["sourceID"] for row in registry["printings"] for alias in row.get("sourceAliases", [])
+    claimed = {alias["sourceID"]: row for row in registry["printings"] for alias in row.get("sourceAliases", [])
                if alias["provider"] == "tcgplayer"}
-    result = {key: [] for key in ("products", "artworks", "printings", "observations", "inventories")}
+    result = {key: [] for key in ("products", "artworks", "printings", "observations", "inventories", "finishUpdates")}
     report, stats = [], Counter()
 
     for rule in rules["events"]:
@@ -158,7 +164,10 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
 
         accepted = []
         for number, product in sorted(candidates):
-            if str(product["productId"]) in claimed:
+            owner = claimed.get(str(product["productId"]))
+            upgrade = (owner is not None and owner.get("releaseID") == product_id and owner.get("stamp") == stamp
+                       and known_unpriced(owner, observations))
+            if owner is not None and not upgrade:
                 continue  # an earlier run already added this stamped printing
             def hold(reason):
                 entry["held"][number] = reason
@@ -173,6 +182,9 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
             if listing_treatment(number, names[number], product["name"]) != ("", "Standard artwork"):
                 hold("marketplace-title-not-plain"); continue
             unpriced = not lanes[product["productId"]]
+            if upgrade and unpriced:
+                stats["known-unpriced-unchanged"] += 1
+                continue
             if not unpriced and lanes[product["productId"]] != {"Normal"}:
                 hold("marketplace-finish-lane-not-normal-only"); continue
             base_printing = printings[row["printingIDs"][0]]
@@ -197,7 +209,8 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
             if retailer_raw is None:
                 # Bandai's page already defines the population as this set's own cards,
                 # so a missing marketplace photo removes corroboration, not identity.
-                accepted.append((number, product, base_printing, artwork, render, None, None, False, unpriced))
+                accepted.append((number, product, base_printing, artwork, render, None, None, False, unpriced,
+                                 owner if upgrade else None))
                 stats["accepted-without-marketplace-photo"] += 1
                 continue
             errors = compare_images(retailer_raw, official_raw)
@@ -209,9 +222,38 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
             if errors is None or (max(errors) > REFERENCE_REGION_ERROR_LIMIT and not reviewed):
                 hold("marketplace-photo-does-not-match-base-artwork"); continue
             accepted.append((number, product, base_printing, artwork, render, retailer_record, errors,
-                             max(errors) > REFERENCE_REGION_ERROR_LIMIT, unpriced))
+                             max(errors) > REFERENCE_REGION_ERROR_LIMIT, unpriced, owner if upgrade else None))
+        upgrades = [item for item in accepted if item[-1] is not None]
+        accepted = [item for item in accepted if item[-1] is None]
+        upgrade_ids = []
+        for number, product, _, artwork, _, retailer_record, errors, visual, _, owner in upgrades:
+            listing_id = f"{product_id}:{number}:marketplace:{listing_source['payloadSHA256'][:16]}"
+            result["observations"].append({
+                "id": listing_id, "kind": "catalog", "language": "en",
+                "alias": {"provider": "tcgplayer", "sourceID": str(product["productId"])},
+                "sourceURL": products_url, "observedAt": listing_source["observedAt"],
+                "payloadSHA256": listing_source["payloadSHA256"], "productEvidence": [product_id],
+                "printedEvidence": {"sourceRole": LISTING_ROLE, "number": number, "name": product["name"],
+                                    "stamp": stamp, "finishVariantID": "normal",
+                                    "retailerReferenceProductID": str(product["productId"]),
+                                    "marketplaceGroupID": group,
+                                    "matchedBandaiImageSHA256": artwork["imageSHA256"],
+                                    **({"retailerImageSHA256": retailer_record["payloadSHA256"],
+                                        "artworkRegionMeanErrors": ",".join(f"{error:.4f}" for error in errors)}
+                                       if retailer_record else {"marketplacePhoto": "none"}),
+                                    **({"artworkReview": "reviewed-photo-pair"} if visual else {})}})
+            result["finishUpdates"].append({"printingID": owner["id"], "observationID": listing_id})
+            upgrade_ids.append(listing_id)
+            entry.setdefault("upgraded", []).append(number)
+        stats["known-unpriced-upgraded"] += len(upgrades)
+        if upgrade_ids:
+            result["inventories"].append({
+                "provider": "tcgplayer", "paginationComplete": True, "observationIDs": sorted(upgrade_ids),
+                "snapshotID": f"tcgcsv:{group}:{listing_source['payloadSHA256']}:"
+                              + sha256(json.dumps(sorted(upgrade_ids)).encode()).hexdigest()[:16]})
         if not accepted:
-            entry["eventHeld"] = "no-card-passed"
+            if not upgrades:
+                entry["eventHeld"] = "no-card-passed"
             continue
 
         specification_id = product_id + ":specification"
@@ -224,7 +266,7 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
             "printedEvidence": {"sourceRole": SPECIFICATION_ROLE, "stamp": stamp,
                                 "specification": " ".join(rule["specification"]), "rarities": ",".join(rule["rarities"])}})
         result["products"].append({"id": product_id, "label": rule["label"], "releaseDate": rule["releaseDate"]})
-        for number, product, base_printing, artwork, render, retailer_record, errors, visual, unpriced in accepted:
+        for number, product, base_printing, artwork, render, retailer_record, errors, visual, unpriced, _ in accepted:
             source_id = f"{product_id}:{number}"
             render_id, listing_id = source_id + ":render", source_id + ":marketplace"
             official_alias = {"provider": "bandai", "sourceID": source_id}
@@ -279,8 +321,8 @@ def build_event_stamps(release, rules, bandai, events, artwork_capture, market, 
                            "evidence": [{"kind": kind, "observationID": oid, "detail": detail}
                                         for kind, oid, detail in evidence]}})
             entry["accepted"].append(number)
-        stats["verified-new"] += sum(1 for item in accepted if not item[-1])
-        stats["known-unpriced-new"] += sum(1 for item in accepted if item[-1])
+        stats["verified-new"] += sum(1 for item in accepted if not item[-2])
+        stats["known-unpriced-new"] += sum(1 for item in accepted if item[-2])
         # Membership digests keep a later incremental run from replacing an earlier inventory.
         membership = sha256(json.dumps(sorted(bandai_ids + market_ids)).encode()).hexdigest()[:16]
         result["inventories"].append({"provider": "bandai", "snapshotID": f"event-stamp-review:{product_id}:{membership}",

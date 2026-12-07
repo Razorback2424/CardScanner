@@ -128,10 +128,12 @@
 		F30A00000000000000000008 /* LorcanaPhysicalCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000008; };
 		F30A00000000000000000009 /* LorcanaPhysicalCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000009; };
 		F30A0000000000000000000A /* LorcanaCatalogRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000A; };
+		F30A00000000000000000030 /* LorcanaCatalogV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000030; };
 		F30A0000000000000000000B /* LorcanaCatalogReleaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000B; };
 		F30A0000000000000000000C /* LorcanaCatalogCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000C; };
 		F30A0000000000000000000D /* LorcanaLocalReviewKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000D; };
 		F30A0000000000000000000E /* LorcanaCatalogActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000E; };
+		F30A00000000000000000031 /* LorcanaCatalogV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000031; };
 		F30A0000000000000000000F /* LorcanaBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000F; };
 		F30A00000000000000000010 /* LorcanaImportAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000010; };
 		F30A00000000000000000011 /* LorcanaOwnershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000011; };
@@ -549,10 +551,12 @@
 		F30B00000000000000000008 /* LorcanaPhysicalCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaPhysicalCatalog.swift; sourceTree = "<group>"; };
 		F30B00000000000000000009 /* LorcanaPhysicalCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaPhysicalCatalogTests.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000A /* LorcanaCatalogRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogRelease.swift; sourceTree = "<group>"; };
+		F30B00000000000000000030 /* LorcanaCatalogV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogV2.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000B /* LorcanaCatalogReleaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogReleaseStore.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000C /* LorcanaCatalogCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogCoordinator.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000D /* LorcanaLocalReviewKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaLocalReviewKit.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000E /* LorcanaCatalogActivationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogActivationTests.swift; sourceTree = "<group>"; };
+		F30B00000000000000000031 /* LorcanaCatalogV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogV2Tests.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000F /* LorcanaBrowseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaBrowseAdapter.swift; sourceTree = "<group>"; };
 		F30B00000000000000000010 /* LorcanaImportAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaImportAdapter.swift; sourceTree = "<group>"; };
 		F30B00000000000000000011 /* LorcanaOwnershipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaOwnershipTests.swift; sourceTree = "<group>"; };
@@ -940,6 +944,7 @@
 				F30B00000000000000000005,
 				F30B00000000000000000008,
 				F30B0000000000000000000A,
+				F30B00000000000000000030,
 				F30B0000000000000000000B,
 				F30B0000000000000000000C,
 				F30B0000000000000000000D,
@@ -1261,6 +1266,7 @@
 				F30B00000000000000000006,
 				F30B00000000000000000009,
 				F30B0000000000000000000E,
+				F30B00000000000000000031,
 				F30B00000000000000000011,
 				F30B00000000000000000013,
 				F30B00000000000000000016 /* LorcanaPricingTests.swift */,
@@ -1358,6 +1364,7 @@
 				C0010002 /* Frameworks */,
 				C0010003 /* Resources */,
 				F40C00000000000000000001 /* Generate Yu-Gi-Oh! Seed */,
+				F30C00000000000000000001 /* Generate Lorcana v2 Seed */,
 			);
 			buildRules = (
 			);
@@ -1523,14 +1530,39 @@
 				"$(SRCROOT)/TradingCardScanner/YuGiOhCatalogSeed/catalog.json",
 				"$(SRCROOT)/scripts/yugioh_catalog_v2.py",
 				"$(SRCROOT)/scripts/catalog_sharding.py",
+				"$(SRCROOT)/TradingCardScanner/YuGiOhCatalogSeed",
+				"$(SRCROOT)/publisher/yugioh/v2-publication-anchor.json",
 			);
+			dependencyFile = "$(DERIVED_FILE_DIR)/yugioh-seed.d";
 			name = "Generate Yu-Gi-Oh! Seed";
 			outputPaths = (
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/YuGiOhCatalogSeed",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\nset -- \nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
+			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\n# The seed folder input reruns this phase when hosted-manifest.json appears or disappears;\n# the dependency file below reruns it when an existing one changes.\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\ndeps=\"$(esc \"$SCRIPT_INPUT_FILE_0\") $(esc \"$SCRIPT_INPUT_FILE_1\") $(esc \"$SCRIPT_INPUT_FILE_2\") $(esc \"$SCRIPT_INPUT_FILE_4\")\"\nset -- \nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; deps=\"$deps $(esc \"$hosted\")\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nprintf '%s: %s\\n' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\" \"$deps\" > \"$DERIVED_FILE_DIR/yugioh-seed.d\"\n";
+		};
+		F30C00000000000000000001 /* Generate Lorcana v2 Seed */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/TradingCardScanner/LorcanaCatalogSeed/discovery.json",
+				"$(SRCROOT)/TradingCardScanner/LorcanaCatalogSeed/market.json",
+				"$(SRCROOT)/scripts/lorcana_catalog_v2.py",
+				"$(SRCROOT)/scripts/catalog_sharding.py",
+				"$(SRCROOT)/scripts/build_lorcana_market_catalog.py",
+				"$(SRCROOT)/scripts/build_lorcana_discovery_catalog.py",
+				"$(SRCROOT)/TradingCardScanner/LorcanaCatalogSeed",
+			);
+			name = "Generate Lorcana v2 Seed";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/LorcanaCatalogV2Seed",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nseed=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")\"\nset -- \nif [ -f \"$seed/hosted-manifest.json\" ]; then set -- --hosted-manifest \"$seed/hosted-manifest.json\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_2\" build --app-bundle --seed-dir \"$seed\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1656,6 +1688,7 @@
 				F30A00000000000000000005,
 				F30A00000000000000000008,
 				F30A0000000000000000000A,
+				F30A00000000000000000030,
 				F30A0000000000000000000B,
 				F30A0000000000000000000C,
 				F30A0000000000000000000D,
@@ -1849,6 +1882,7 @@
 				F30A00000000000000000006,
 				F30A00000000000000000009,
 				F30A0000000000000000000E,
+				F30A00000000000000000031,
 				F30A00000000000000000011,
 				F30A00000000000000000013,
 				F30A00000000000000000016 /* LorcanaPricingTests.swift in Sources */,

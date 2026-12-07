@@ -131,33 +131,45 @@ actor CollectionStoreDigestActor: BackgroundModelActor {
         try CollectionStoreDigester.make(in: modelContext, storeID: storeID)
     }
 
-    /// Provider IDs of raw-card rows for one game.
-    func ownedPrintingIDs(game: CardGame) throws -> [String] {
+    /// The underlying printing of every raw and graded row for one game; nil
+    /// where a row does not name one it can be checked by.
+    func ownedPrintingIDs(game: CardGame) throws -> [String?] {
         let raw = game.rawValue
         let rawCard = CollectionItemKind.rawCard.rawValue
+        let gradedCard = CollectionItemKind.gradedCard.rawValue
         return try modelContext.fetch(FetchDescriptor<CollectedCard>(
-            predicate: #Predicate { $0.game == raw && $0.itemKindRaw == rawCard }
-        )).map(\.providerID)
+            predicate: #Predicate { $0.game == raw && ($0.itemKindRaw == rawCard || $0.itemKindRaw == gradedCard) }
+        )).map(\.underlyingPrintingID)
     }
 }
 
 /// Whether reverting the Yu-Gi-Oh! v2 activation is safe for this collection
 /// (rollback beyond revision 1, step 2): the reverted build reads only its
-/// bundled seed, so every owned Yu-Gi-Oh! printing must be in it. Counts
-/// only; no printing IDs leave the device.
+/// bundled seed, so every owned Yu-Gi-Oh! printing must be in it. Raw and
+/// graded cards both count, by their underlying printing. A row whose printing
+/// cannot be identified makes the revert unsafe rather than being skipped.
+/// Counts only; no printing IDs leave the device.
 struct YuGiOhRollbackCompatibility: Codable, Equatable, Sendable {
     var ownedPrintingCount: Int
     var outsideBundledSeedCount: Int
+    /// Rows with no printing ID that can be checked against the seed.
+    var unverifiableRowCount: Int
     var revertIsSafe: Bool
 
-    init(ownedPrintingIDs: some Sequence<String>, seedPrintingIDs: Set<UUID>) {
-        let owned = Set(ownedPrintingIDs)
-        ownedPrintingCount = owned.count
-        outsideBundledSeedCount = owned.filter { id in
-            guard let uuid = UUID(uuidString: id) else { return true }
-            return !seedPrintingIDs.contains(uuid)
-        }.count
-        revertIsSafe = outsideBundledSeedCount == 0
+    init(ownedPrintingIDs: some Sequence<String?>, seedPrintingIDs: Set<UUID>) {
+        var printings = Set<UUID>()
+        var unverifiable = 0
+        for id in ownedPrintingIDs {
+            if let id, let uuid = UUID(uuidString: id) {
+                printings.insert(uuid)
+            } else {
+                unverifiable += 1
+            }
+        }
+        ownedPrintingCount = printings.count
+        outsideBundledSeedCount = printings.subtracting(seedPrintingIDs).count
+        unverifiableRowCount = unverifiable
+        revertIsSafe = outsideBundledSeedCount == 0 && unverifiableRowCount == 0
     }
 
     static func evaluate(container: ModelContainer) async throws -> Self {

@@ -72,7 +72,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2"})
+SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2"})
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
@@ -316,6 +316,22 @@ def read_catalog_envelope(path, limit):
     return raw, payload
 
 
+YUGIOH_PUBLICATION_ANCHOR = Path(__file__).resolve().parents[1] / "publisher/yugioh/v2-publication-anchor.json"
+
+
+def yugioh_original_anchor_arguments(path=YUGIOH_PUBLICATION_ANCHOR):
+    """Verifier arguments that trust only revision 1's pinned v1 anchor.
+
+    A seed refresh replaces the bundled catalog.json, so the bundle no longer
+    proves that app builds still holding revision 1's catalog can install the
+    candidate. This second verification does, independently of the bundle.
+    """
+    anchor = json.loads(Path(path).read_bytes())["legacyV1AnchorSHA256"]
+    if not isinstance(anchor, str) or not SHA256_RE.fullmatch(anchor):
+        raise PublishError("The pinned Yu-Gi-Oh! publication anchor must be a lowercase SHA-256")
+    return ["--legacy-v1-anchor", anchor]
+
+
 def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     """Trusted fresh-install anchor for the Swift verifier.
 
@@ -323,6 +339,8 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     the signed hosted manifest the app bundles. Magic has no v1 card catalog:
     its app bundles the signed manifest of a published revision, so later
     revisions must name that envelope digest, and only revision 1 may stand alone.
+    Lorcana always anchors to the digest of the seed the app bundles, from
+    revision 1 on; it has no genesis release.
     """
     if game == "yugioh":
         if bundle is None or genesis:
@@ -332,6 +350,12 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
         if not SHA256_RE.fullmatch(bundled_anchor):
             raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
         return ["--bundle", str(bundle), "--bundled-anchor", bundled_anchor]
+    if game == "lorcana":
+        if bundle is not None or genesis or not bundled_anchor:
+            raise PublishError("Lorcana sharded publication anchors to --sharded-bundled-anchor")
+        if not SHA256_RE.fullmatch(bundled_anchor):
+            raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
+        return ["--bundled-anchor", bundled_anchor]
     if game != "magic" or bundle is not None or bool(bundled_anchor) == genesis:
         raise PublishError("Magic sharded publication needs exactly one of --sharded-bundled-anchor "
                            "or --sharded-genesis")
@@ -345,12 +369,27 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
 
 
 def validate_sharded_catalog_content(site, namespace):
-    """Check what the Swift verifier leaves to the game: Magic shard contents.
+    """Check what the Swift verifier leaves to the game: Magic and Lorcana shard contents.
 
     The verifier checks signatures, ancestry and digests for every sharded
-    game but parses only Yu-Gi-Oh! shards, so a signed Magic tree with
-    inconsistent rows would otherwise reach R2.
+    game but parses only Yu-Gi-Oh! shards, so a signed Magic or Lorcana tree
+    with inconsistent rows would otherwise reach R2.
     """
+    if namespace == "lorcana/v2":
+        from lorcana_catalog_v2 import reassemble_lorcana_v2
+        from catalog_sharding import verify_sharded_tree
+
+        limits = limits_for_game("lorcana")
+        _, pointer = read_catalog_envelope(site / namespace / "current.json", limits.maximum_pointer_bytes)
+        try:
+            manifest, shards = verify_sharded_tree(
+                site, manifest_path=site / pointer["manifestPath"], limits=limits,
+                allow_unverified_envelope_structure=True,
+            )
+            reassemble_lorcana_v2(manifest, shards)
+        except (ValueError, KeyError, TypeError) as error:
+            raise PublishError(f"Lorcana v2 catalog content is invalid: {error}") from error
+        return
     if namespace != "magic/v2":
         return
     from build_magic_catalog import validate_magic_v2_assembled
@@ -780,6 +819,8 @@ def main(argv=None):
     parser.add_argument("--sharded-verifier", type=Path, help="Swift catalog publisher used to verify a v2 release")
     parser.add_argument("--sharded-keys", type=Path, help="Pinned production public keys for sharded catalog verification")
     parser.add_argument("--sharded-bundle", type=Path, help="Trusted v1 seed for the Yu-Gi-Oh! upgrade anchor")
+    parser.add_argument("--sharded-publication-anchor", type=Path, default=YUGIOH_PUBLICATION_ANCHOR,
+                        help="Yu-Gi-Oh!: pinned revision 1 v1 anchor every candidate must also chain to")
     parser.add_argument("--sharded-bundled-anchor",
                         help="Magic: SHA-256 of the signed manifest envelope the app bundles")
     parser.add_argument("--sharded-genesis", action="store_true",
@@ -845,13 +886,17 @@ def main(argv=None):
                                                   args.sharded_genesis, catalog_metadata["revision"])
                 if not (args.sharded_verifier and args.sharded_keys):
                     raise PublishError("Sharded publication requires the Swift verifier, public keys and bundled anchor")
-                verified = subprocess.run([
-                    str(args.sharded_verifier), "verify-v2", "--expected-game", game, "--require-production-key",
-                    "true", "--keys", str(args.sharded_keys), "--site-root", str(site), *anchor,
-                    "--expected-revision", str(catalog_metadata["revision"]),
-                ], check=False, capture_output=True, text=True)
-                if verified.returncode != 0:
-                    raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
+                anchor_sets = [anchor]
+                if game == "yugioh":
+                    anchor_sets.append(yugioh_original_anchor_arguments(args.sharded_publication_anchor))
+                for anchor_arguments in anchor_sets:
+                    verified = subprocess.run([
+                        str(args.sharded_verifier), "verify-v2", "--expected-game", game, "--require-production-key",
+                        "true", "--keys", str(args.sharded_keys), "--site-root", str(site), *anchor_arguments,
+                        "--expected-revision", str(catalog_metadata["revision"]),
+                    ], check=False, capture_output=True, text=True)
+                    if verified.returncode != 0:
+                        raise PublishError(f"Swift sharded-catalog verification failed: {verified.stderr.strip()}")
                 validate_sharded_catalog_content(site, args.primary_catalog)
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")

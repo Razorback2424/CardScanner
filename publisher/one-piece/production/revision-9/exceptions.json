@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "detail": "OP18-093",
+   "evidence": {
+    "marketProductID": "735247",
+    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
+   },
+   "game": "one-piece",
+   "identity": "OP18-093_p1",
+   "reason": "multipleStandardArtworksNeedConvention",
+   "set": "OP-18"
+  },
+  {
+   "detail": "OP18-093",
+   "evidence": {
+    "marketProductID": "735246",
+    "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
+   },
+   "game": "one-piece",
+   "identity": "OP18-093_p2",
+   "reason": "multipleStandardArtworksNeedConvention",
+   "set": "OP-18"
+  }
+ ],
+ "source": {
+  "bandai": {
+   "byteCount": 577208,
+   "observedAt": "2026-12-02T21:02:01.671057+00:00",
+   "payloadSHA256": "949c5f1a01532368ec4ac213361fef20d6a595b062fdc745270abdfc723bcec1",
+   "rawFile": "bandai-569118.html",
+   "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118"
+  },
+  "baselinePayloadSHA256": "6e14b923923af51df2272f195e7f80308f1700052f7aaede2eff6e3910cf588c",
+  "candidatePayloadSHA256": "812b1b2a8093d08d9bc34e2dee171f2e9d2ae9f6ae8e19e8c962b0874130b7fa",
+  "eventPrices": {
+   "byteCount": 11241,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "a95555b947281e80ff352c2bad245bcfe19d4ccaf03040997a9485623854e4fd",
+   "rawFile": "68-24834-prices.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24834/prices"
+  },
+  "eventProducts": {
+   "byteCount": 92532,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "13e10fa657a976812c18ed6b8abcafe40efded677947416a536469720a6dae82",
+   "rawFile": "68-24834-products.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24834/products"
+  },
+  "prices": {
+   "byteCount": 25165,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "279ad34d2be238ad39c9a5c87b825ab8583685c32d75d0630957fa47f1df913f",
+   "rawFile": "68-24833-prices.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/prices"
+  },
+  "products": {
+   "byteCount": 207664,
+   "observedAt": "2026-12-02T21:01:07+00:00",
+   "payloadSHA256": "2c030fff2a08a080e698bc4b801ae6523cde4cd5874f97955e36f9121a5593f7",
+   "rawFile": "68-24833-products.json",
+   "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/products"
+  },
+  "upstreamBuild": "2026-12-02T20:05:44+0000"
+ },
+ "summary": {
+  "byGame": {
+   "one-piece": 2
+  },
+  "byReason": {
+   "one-piece": {
+    "multipleStandardArtworksNeedConvention": 2
+   }
+  },
+  "bySet": {
+   "one-piece": {
+    "OP-18": 2
+   }
+  },
+  "total": 2
+ },
+ "version": 1
+}

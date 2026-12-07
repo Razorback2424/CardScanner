@@ -20,7 +20,7 @@ on:
       - "scripts/tests/test_one_piece_base_market_mappings.py"
       - "scripts/prepare_one_piece_op18_market.py"
       - "scripts/tests/test_one_piece_op18_market.py"
-      - "publisher/one-piece/production/revision-8/**"
+      - "publisher/one-piece/production/revision-9/**"
       - "scripts/capture_one_piece_products.py"
       - "scripts/discover_one_piece_products.py"
       - "scripts/audit_one_piece_coverage.py"

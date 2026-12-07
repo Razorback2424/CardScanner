@@ -19,7 +19,7 @@ import r2_catalog_publish as r2
 from catalog_sharding import build_manifest_payload, build_pointer_payload, canonical_bytes, encode_url, sha256_hex
 import market_price_feeds as feeds
 import market_price_v2 as v2
-import yugioh_v2_publication as yugioh_publication
+import publish_catalog
 
 PUBLIC = "https://catalog-staging.example.test"
 
@@ -638,19 +638,20 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
     def test_yugioh_archive_transfers_only_the_approved_revision(self):
         first, _ = self.stage_sharded_catalog(1)
         second, metadata = self.stage_sharded_catalog(2, predecessor=first)
-        (second / "yugioh/v2/previous.json").write_bytes((first / yugioh_publication.POINTER).read_bytes())
+        yugioh = publish_catalog.GAMES["yugioh"]
+        (second / "yugioh/v2/previous.json").write_bytes((first / yugioh.pointer).read_bytes())
         metadata_path = self.root / "metadata.json"
         metadata_path.write_bytes(feeds.packed(metadata))
         archive = self.root / "candidate.zip"
-        yugioh_publication.pack(second, metadata_path, archive)
+        publish_catalog.pack(yugioh, second, metadata_path, archive)
         unpacked = self.root / "unpacked"
-        yugioh_publication.unpack(archive, unpacked)
-        self.assertEqual((unpacked / yugioh_publication.METADATA).read_bytes(), metadata_path.read_bytes())
+        publish_catalog.unpack(yugioh, archive, unpacked)
+        self.assertEqual((unpacked / publish_catalog.METADATA).read_bytes(), metadata_path.read_bytes())
         r2.validate_primary_catalog_plan(r2.plan(unpacked / "site", self.rules), metadata)
         with ZipFile(archive, "a") as zip_file:
             zip_file.writestr("../unexpected.json", b"{}")
         with self.assertRaisesRegex(ValueError, "unexpected or missing files"):
-            yugioh_publication.unpack(archive, self.root / "rejected")
+            publish_catalog.unpack(yugioh, archive, self.root / "rejected")
 
     def stage_catalog(self, name, namespace, revision, payload, *, previous_revision=None, previous_pointer=None,
                       extra_files=(), scope_groups=None):
@@ -868,13 +869,19 @@ class ShardedAnchorArgumentTests(unittest.TestCase):
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, "a" * 64, False, 3),
                          ["--bundled-anchor", "a" * 64])
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, None, True, 1), ["--genesis", "true"])
+        # Lorcana anchors to its bundled seed digest, revision 1 included.
+        self.assertEqual(r2.sharded_anchor_arguments("lorcana", None, "c" * 64, False, 1),
+                         ["--bundled-anchor", "c" * 64])
 
     def test_rejects_missing_mixed_or_late_genesis_anchors(self):
         for arguments in (("yugioh", None, None, False, 4), ("yugioh", Path("/s"), None, True, 4),
                           ("yugioh", None, "a" * 64, False, 4), ("yugioh", Path("/s"), "A" * 64, False, 4),
                           ("magic", None, None, False, 2), ("magic", None, "a" * 64, True, 1),
                           ("magic", Path("/s"), "a" * 64, False, 2), ("magic", None, None, True, 2),
-                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2)):
+                          ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2),
+                          ("lorcana", None, None, False, 1), ("lorcana", None, None, True, 1),
+                          ("lorcana", None, "a" * 64, True, 1), ("lorcana", Path("/s"), "a" * 64, False, 1),
+                          ("lorcana", None, "A" * 64, False, 1)):
             with self.subTest(arguments=arguments), self.assertRaises(r2.PublishError):
                 r2.sharded_anchor_arguments(*arguments)
 

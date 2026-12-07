@@ -1,6 +1,10 @@
 # Offline catalog delivery · completion plan
 
-**Status** · current, 2026-12-06. Reconciled against `origin/main` after [PR #126](https://github.com/Razorback2424/CardScanner/pull/126), open PRs #96–#129, the `integration/pokemon-price-authority-and-scanner-band` branch, and the live `catalog.scan-stash.com` evidence in the [Stage 4 cutover reconciliation](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06). This document is the sequence to close the migration. The [delivery plan](offline-catalog-delivery-plan.md) and its stage documents still govern each requirement; nothing here redesigns them.
+**Status** · current, 2026-12-07. Reconciled against `origin/main` at
+`498b5a3f`, the [Yu-Gi-Oh! revision 2 live readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07)
+and the [Stage 4 cutover evidence](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06).
+The [delivery plan](offline-catalog-delivery-plan.md) and its stage documents
+still govern each requirement.
 
 **Governing rules** (owner, 2026-12-06):
 - Finish the approved plan plus owner amendments, with no redesign or scope expansion.
@@ -26,17 +30,17 @@ The ledger has four states:
 | 3.6 · memory candidates G, H′, I (#96–#110) | Waived (O3, 2026-12-06) | Stacked drafts. The consolidated #110 conflicts with `main`. Measured simulator gain: about 487 → 426 MB peak. They are optimizations toward an aspirational target, not gates. See owner decision O3. |
 | 3.7 · Yu-Gi-Oh! authority cutover, collection upgrade test, offline relaunch | Complete except device evidence (waived, O2) | [#127](https://github.com/Razorback2424/CardScanner/pull/127) and the activation [#128](https://github.com/Razorback2424/CardScanner/pull/128) merged 2026-12-07. |
 | 3.7 · Yu-Gi-Oh! v2 revision 1 published and verified | Complete | #124; [handoff](yugioh-v2-first-publication.md). |
-| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 | Partial | B1 (revision M + 1 builder with the app's transition rules) and B3 (owned-printing count in the diagnostics export) merged in [#131](https://github.com/Razorback2424/CardScanner/pull/131). B2 (bundled-seed refresh, #133) is done. B3's publication check, `scripts/catalog_compatibility.py`, runs in the publication workflow; see [Rollback beyond revision 1](yugioh-v2-first-publication.md#rollback-beyond-revision-1). An owner-signed rehearsal of B1 and B2 remains. |
-| 3.8 · Lorcana on the v2 channel | Outstanding | Bundled plain JSON; hosted updates have never been wired. |
-| 3.8 · One Piece on the v2 channel | Outstanding | Live on the signed v1 envelope channel; the newest checked-in production candidate is `publisher/one-piece/production/revision-8`. |
+| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 | Partial | The revision M + 1 builder, signed-seed refresh and owned-printing checks are on `main` (#131, #133–#135, #143). Owner-signed revision 2 is live and all prior printing identities resolve. The quote audit, draft revision 3 and remaining acceptance checks are in the [revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07). |
+| 3.8 · Lorcana on the v2 channel | Partial | C1 implementation and local acceptance merged in [#139](https://github.com/Razorback2424/CardScanner/pull/139). Production pin, publication and activation remain; see [C1 status](#c1--lorcana-status-2026-12-07). |
+| 3.8 · One Piece on the v2 channel | Partial | Signed v1 revision 8 is live. [Revision 9](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147) passed signed-artifact preflight and awaits publication approval. [#141](https://github.com/Razorback2424/CardScanner/pull/141) losslessly round-trips the exact signed revision 9 envelope into 67 v2 shards. C2 rollout uses the final published v1 baseline after C1. |
 | 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Outstanding | Live on the signed v1 pointer and snapshot; the newest checked-in production payload is `publisher/pokemon/production/revision-25`. |
 | 3.9 · Stage 3 budget and device sign-off | Outstanding | Needs the device protocol, or an explicit owner waiver for each stage. |
-| 4.0–4.9 · Magic builder, ledger, reader, seed, channel, pricing, Browse, scan, publication | Complete or Ready | #125 and #126 are on `main`. The ledger (8,556 rows, every row dispositioned), D9 holds, daily refresh and outage reporting are in #127. Seed growth is 3.42%, with no cold-launch regression (simulator). |
-| 4.10 · Magic cutover and acceptance | Ready | The activation is [#129](https://github.com/Razorback2424/CardScanner/pull/129). Shadow parity is automated in `magic-catalog.yml`. The device gate is owner item O2. |
+| 4.0–4.9 · Magic builder, ledger, reader, seed, channel, pricing, Browse, scan, publication | Complete | #125–#127 are on `main`. The ledger (8,556 rows, every row dispositioned), D9 holds, daily refresh and outage reporting landed in #127. Seed growth was 3.42%, with no cold-launch regression in the simulator measurements. |
+| 4.10 · Magic cutover and acceptance | Complete, initial device evidence waived | [#129](https://github.com/Razorback2424/CardScanner/pull/129) activated `remote-authority` on December 7. Shadow parity is automated in `magic-catalog.yml`. The O2 waiver applies to this initial activation. |
 | P5 · Scryfall data rules | Owner decision recorded, one question open | [Assessment](offline-catalog-delivery-stage-4.md#p5--scryfall-data-rules-assessment-owner-2026-12-06). Public redistribution of processed catalog files is still ambiguous. |
-| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Outstanding | Each game has its own publication path today: `yugioh-v2-publication.yml`, `magic-catalog.yml`, `one-piece-catalog.yml`, `pokemon-catalog.yml`, and the price jobs in `yugioh-catalog.yml`. |
+| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared workflow published Yu-Gi-Oh! revision 2. Magic's daily refresh uses the shared tool. Separate price publication and the later game rollouts remain open. |
 | Stage 5 · remove superseded code, formats, caches, workflows and migration config | Outstanding | Ordered per game below. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
-| Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Outstanding | — |
+| Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Partial | The [reference](../catalog-delivery.md) is on `main`. Archiving superseded per-game hosting sections remains open. |
 
 **Baseline versus regression.** One failure in the #127 CI run, `JustTCGContractTests.testExactMagicProductLookupAcrossAllReviewedReleaseFamilies`, was an interaction with the ported D9 table, not a baseline failure. The contract test now runs with an empty hold table. A new test pins the hold for the ten reviewed proofs the ledger flags (`4f97b619`); those ten rows are listed for the next ledger pass. The known full-suite baseline failures (LR03 centering, StoreKit and others) are tracked in the [documentation audit](documentation_audit.md) and are not migration regressions.
 
@@ -71,7 +75,7 @@ A2 and A3 are independent. Each reverts on its own.
 
 | PR | Content | Acceptance |
 | --- | --- | --- |
-| B1 | **v2 corrective publication.** `yugioh_v2_publication.py` (later `publish_catalog.py yugioh`) builds revision N+1 from a known-good revision's content. It uses the existing builder, signing and R2 publisher. `catalog_roll_forward.py` stays v1-only. | Script tests show three things. A bad revision N is followed by N+1 with N−1's printings. `YuGiOhCatalog.validateTransition` accepts N → N+1, so nothing is dropped or re-identified and capture dates don't go backwards. A publisher dry run verifies the signed tree. |
+| B1 | **v2 corrective publication.** `yugioh_catalog_v2.py build` prepares revision N+1 and `publish_catalog.py yugioh` verifies the signed candidate and publishes it to R2. `catalog_roll_forward.py` stays v1-only. | The app verifies the transition, with all prior printing identities preserved and a capture date that does not go backwards. A publisher dry run verifies the signed tree. |
 | B2 | **Bundled-seed refresh.** The app can bundle the signed v2 tree of an approved hosted revision. The bootstrap then trusts that signed manifest, verified against the production pin, as its anchor. The v1 `legacyV1AnchorSHA256` path stays valid for revision 1. | Native tests cover several cases: launching fresh offline from a refreshed seed, upgrading from a revision-1 install, and hosted revisions at, above and below the seed's revision. The parity, bundle and cold-launch gates pass. |
 | B3 | **Owned-printing compatibility check.** A tool and CI step fail a publication, or a rollback revert, when any printing in the collection baseline, or in a supplied redacted ID list, would stop resolving in the target catalog. | Unit tests cover both outcomes; the check is wired into the Yu-Gi-Oh! publication workflow. |
 
@@ -96,6 +100,52 @@ The order puts the lowest risk first:
 | C3 | Pokémon | Moves from the v1 pointer and snapshot. Brings `finish-coverage.json` and the finish certifications (battle decks, Delta Reign, prize packs, McDonald's) into the channel. TCGdex stays the price provider. The price-authority and scanner-band integration branch stays separate. |
 | C4 | Stage 3 sign-off | Bundle and storage totals across all five games, plus the device protocol (O2). |
 
+#### C1 · Lorcana status (2026-12-07)
+
+Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af87923` and stacked on #138. Not merged.
+
+**Done (steps 1–6):**
+- **Builder.** `scripts/lorcana_catalog_v2.py` shards the reviewed seed (`discovery.json` plus `market.json`) with `catalog_sharding.py`. It writes a metadata shard, a canonical-card shard, the exact `discovery.json` bytes as a supplement, and one shard per provider set code: 20 shards in all. There is no hosted v1 to transition from. Approved revision 1 anchors to the app's generated bundled manifest through `checkpointBaseSHA256`. Revision N + 1 names its parent and is refused when it breaks the app's `LorcanaPhysicalCatalog.validateTransition` rules. `catalog_parity.py lorcana` now reads v2 trees, published manifests and the app seed.
+- **Pin slot.** `LorcanaCatalogV2Keys.productionPins` is empty. While it is empty the bootstrap builds no channel, so production use is refused. Tests sign with a fixed test key. No production key exists (O4).
+- **Seed.** The "Generate Lorcana v2 Seed" build phase writes `LorcanaCatalogV2Seed`: the unsigned bundled manifest plus raw-DEFLATE shards, as Magic's seed does. The plain `LorcanaCatalogSeed` stays bundled and remains the authority until activation and the D4 removal. Simulator Debug app: 739,572 KB → 741,424 KB, **+0.25%** (simulator).
+- **Reader and modes.** `LorcanaCatalogV2` rebuilds the same records and hands them to the unchanged `LorcanaDiscoveryCatalog`. The seed reproduces the plain catalog's discovery and registry generations exactly. `LorcanaCatalogV2Coordinator` runs `shadowValidation`, which downloads and checks revisions without installing them, or `remoteAuthority`, which installs only after the collection accepts. `LORCANA_CATALOG_V2_ENABLED` and `LORCANA_CATALOG_V2_ROLLOUT_MODE` are unset in every configuration, so v2 is off.
+- **Gates.** Parity against the plain seed reports no change: 19 sets and 3,576 printings across the app seed, the tree and the published manifest. `CollectionPrintingBaselineTests` resolves all holdable Lorcana printings from both the plain seed and the v2 seed. `LorcanaCatalogV2Tests` covers the collection upgrade with an offline relaunch, plus these drills: fresh offline install, provider 509 and timeout, corrupt pointer, manifest and shard, unanchored and unpinned revisions, dropped printings, low disk, and interrupted activation reconciled on relaunch.
+
+- **Seed refresh and ancestry.** A committed `LorcanaCatalogSeed/hosted-manifest.json` (an approved hosted revision's signed manifest) makes the build bundle that exact envelope, and the build fails unless the committed seed rebuilds its payload exactly. The app verifies it against the production pin and treats its revision as the baseline: an older revision never installs, a stored older revision is superseded, and a pointer naming the bundled revision downloads nothing. Every revision carries all earlier revisions in `ancestors` and keeps the generated seed's `checkpointBaseSHA256`, so installs anchored to either seed keep updating. Python and Swift tests cover the generated-seed install upgrading to a refreshed app, a fresh install of the refreshed app, rollback refusal and an unpinned bundled signature.
+- **No double decode.** In remote authority the launch prewarm and registration use only the v2 seed (`LorcanaCatalogV2Seed.main`); the plain catalog is never decoded. Shadow validation and v2-off keep the plain catalog as authority and prewarm it, as before. Without a production pin, authority mode falls back to the plain catalog, and the prewarm follows that.
+- **Shared publication (D1).** Stacked on #138: `publish_catalog.py lorcana` (pin read from `LorcanaCatalogV2Keys.productionPins`, refusing while empty; anchor from `lorcana_catalog_v2.py anchor`, so a refreshed seed is picked up; no genesis), `lorcana/v2` in the R2 publisher and cache purge namespaces, Lorcana shard-content validation in `validate_sharded_catalog_content`, and `lorcana` in `catalog-publication.yml`. No Lorcana-specific workflow.
+- **Integration against main.** The shared publisher contains Lorcana support
+  and independently verifies the original Yu-Gi-Oh! revision 1 anchor.
+  ProfileLocal simulator tests at `92f50afb` recorded 257 tests, zero failures
+  and seven skips in the Lorcana and shared-channel selection. This included
+  the signed-seed refresh, ancestry, authority-only decode, offline upgrade
+  and failure drills. The subsequent main merge changes no app or test source.
+- **Measurements (simulator only, Debug builds, iPhone 17 simulator on iOS 27.0; no device timing).**
+  - Cold launch, v2 off against the pre-C1 app, 1 uncounted warm-up plus 6 launches each, first log entry to `Launch.bind`: median 6,585 ms (range 5,203–10,084) before and 5,806 ms (5,198–8,103) after, inside the run-to-run spread. `Launch.catalogPrepare game=lorcana`: median 511 ms before and 464 ms after. One Piece's preparation (about 6 s here) is the critical path, not Lorcana.
+  - Lorcana decode, 5 decodes per process, two processes each (`LorcanaCatalogV2BenchmarkTests`, opt-in): plain catalog median 1,392 and 1,370 ms, footprint +357 and +370 MB; v2 seed (inflate, verify, decode) 1,314 and 1,325 ms, +324 and +339 MB. The seed costs no more than the plain catalog, so authority mode is no slower than today once the double decode is gone. The footprint figures include allocator retention across the five decodes and are for comparison only.
+  - Replaceable storage: 14.5 MB with one revision active and 29.1 MB at the update peak (active plus a fully changed staged revision), far below 300 MB.
+  - Bundle: +0.25%, unchanged.
+- **ProfileLocal Release simulator verification.** The pre-C1 app was
+  249,582,886 logical bytes and the C1 app was 251,417,509 logical bytes
+  (`c33a64ea`), an increase of 0.735%. The 20 compressed seed shards and
+  manifest occupy 1,598,067 bundled bytes. The Release seed manifest lists
+  15,181,354 decoded shard bytes per generation, or 30,362,708 bytes for two
+  full generations before store metadata. The packaged Release seed passed
+  full parity against the plain source with 19 sets and 3,576 printings.
+  With v2 off, five cold launches per build measured first app log to the
+  first completion of `Launch.contentViewInit`. The first pass medians were
+  3,490 ms baseline and 4,191 ms C1. The reverse-order repeat was 4,427 ms
+  baseline and 4,303 ms C1. One repeat C1 launch emitted no marker during
+  the 16-second collection window and was rerun. The first-pass increase
+  did not reproduce. These measurements cover content-view initialization in
+  Release on the simulator. The signed authority mode and physical-device
+  protocol remain activation gates.
+
+**Remaining before activation:**
+1. **O4.** Generate the Lorcana production key, commit only its public pin in `LorcanaCatalogV2Keys.productionPins`, and sign revision 1 from `build --status approved --bundled-seed-dir TradingCardScanner/LorcanaCatalogSeed`. Publish it with `publish_catalog.py lorcana` and the shared workflow (dry run, then publish).
+2. **Activation PR.** Needs owner approval (O1-style), the sequential activation order, and the device gate or its own waiver (O2, not waived for Track C). Device cold launch and memory are still unmeasured.
+3. **O6.** See the Lorcana finding below. The data-use questions remain open and must be resolved before public release.
+
 ### Track D · Stage 5 consolidation
 
 | PR | Content | Gate |
@@ -107,6 +157,34 @@ The order puts the lowest risk first:
 | D5 | Shared v1 infrastructure: `SignedCatalogReleaseStore`, `SignedCatalogUpdateClient`, v1 envelope types and `restore_*` hosting scripts. | Only after D4 for every v1 game, plus an inventory of the historical releases that clients, ancestry chains and audit evidence still need. |
 | D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
+
+**D1/D7 progress (2026-12-07).**
+
+Yu-Gi-Oh! revision 2 published successfully through the shared workflow
+([production run 47870860212](https://github.com/Razorback2424/CardScanner/actions/runs/47870860212),
+[approved dry run 47867002219](https://github.com/Razorback2424/CardScanner/actions/runs/47867002219)).
+This satisfied the operational gate. [#147](https://github.com/Razorback2424/CardScanner/pull/147)
+retired the standalone publisher.
+Track B remains open. The comparison with the signed revision 1 tree found
+150 missing provider quotes. Hold the revision 2 bundled seed and D2 pending
+the price reconciliation and the remaining Track B checks. See the
+[revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
+The [production handoff](offline-catalog-production-handoff.md) records the
+exact Yu-Gi-Oh! revision 3 signing inputs, the verified One Piece revision 9
+publication inputs and the separate Lorcana key and publication steps.
+
+Done:
+- [`docs/catalog-delivery.md`](../catalog-delivery.md), the shared publishing tool `scripts/publish_catalog.py` and the shared workflow `catalog-publication.yml` cover Yu-Gi-Oh! and Magic.
+- Magic's daily R2 publish step calls the tool.
+
+Change from the plan: the tool has no `--local` flag. Its commands run the same locally and in Actions, so a flag would add nothing.
+
+Added 2026-12-07, owner-approved: local publication is a permanent supported fallback, for when Actions runners are unavailable or GitHub leaves runs queued that it will not cancel or delete. `scripts/publish_catalog_locally.sh` runs the existing workflow steps on the owner's Mac. It keeps the same approval, signed-input, ancestry, pointer-last and verification guards. A recorded GitHub write freeze replaces the Actions concurrency group. The procedure is in [Catalog delivery](../catalog-delivery.md#publication).
+
+Still open:
+- The price publication workflow.
+- Archiving the per-game hosting sections under `docs/legacy/`.
 
 ## Owner decisions and actions
 
@@ -129,5 +207,10 @@ The owner approved O1 and waived O2, and delegated O3–O7 to the project manage
 - **O3 · closed, not merged.** The One Piece candidates (#98, #99, #106, #109) close as superseded by C2. The Yu-Gi-Oh! candidates (#96, #97, #103) close as deferred and reopen only if device testing shows memory pressure or termination. #110 closes as a validation branch. The branches stay.
 - **O4 · generated per game at publication.** Each Track C group gets a dedicated production key when its first publication is ready. This follows the Magic and Yu-Gi-Oh! precedent: the private half goes only to the publishing secret and an owner-held offline backup, and only the public pin is committed. The owner is told where the backup is before the first signed publication.
 - **O5 · conditionally approved.** Retire Firebase Hosting no earlier than 2027-01-05, and only after the dependency sweep finds no remaining hosting references. Historical releases are exported to an archive before shutdown and are not deleted. Functions, Firestore and App Check stay. The sweep and inventory are reported before the hosting site is disabled.
+- **O6 · Lorcana finding (2026-12-07, not a compliance claim).** The shipped Lorcana catalog does not use Lorcast. Lorcast feeds only the offline review capture `capture_lorcana_sources.py`. The catalog's sources are LorcanaJSON (card records), TCGCSV category 71 (products and market mappings, already an open O6 question), and image URLs on the Ravensburger and TCGplayer CDNs, which the catalog links to but does not copy.
+  - **LorcanaJSON:** its repository is MIT-licensed, but the README says the repository holds only the generator code. The site states no license for the data files.
+  - **Lorcast:** the API documentation encourages caching but says nothing about redistribution.
+  - **Ravensburger:** both LorcanaJSON and Lorcast say they operate under Ravensburger's Community Code. That policy (effective 2023-05-10) is a conduct policy and grants no data or image licence. Both sites also say they are "expressly prohibited from charging you to use or access this content".
+  - **Result:** no reviewed source grants redistribution of the derived signed shards. Before Lorcana's public release, ask LorcanaJSON (and Ravensburger, for card text and images) in writing, alongside the open TCGCSV question. Single-user activation is not blocked.
 - **O6 · proceed, with checks before public release.** Activation proceeds; the open questions block public release, not activation. Before public release, request written clarification from Scryfall on public processed catalog files and from TCGCSV on commercial use. The owner sends both requests from drafts. Each Track C game includes a review of its source's terms (Lorcast, TCGdex, and YGOPRODeck for the Yu-Gi-Oh! source) before its publication. Meanwhile no new bundled TCGCSV snapshots ship.
 - **O7 · keep the holds; resolve each row on evidence.** The ten rows stay held, so no vendor lookup runs for them. This trades a little price coverage for never showing a wrong product's price. In the next ledger pass, each row is checked against the TCGplayer product page and Scryfall's mapping. Whichever source the evidence supports wins: the reviewed proof or the ledger row is corrected, and the hold is lifted only for rows that resolve.

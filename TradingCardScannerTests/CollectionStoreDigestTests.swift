@@ -74,6 +74,47 @@ final class CollectionStoreDigestTests: XCTestCase {
         XCTAssertFalse(json.contains(addedLater), "Counts only; printing IDs stay on the device")
     }
 
+    func testYuGiOhRollbackCheckCountsGradedCardsByTheirUnderlyingPrinting() async throws {
+        let seedIDs = try YuGiOhBundledLaunch.seedPrintingIDs()
+        let inSeed = try XCTUnwrap(seedIDs.first).uuidString.lowercased()
+        let addedLater = "0f0f0f0f-0000-4000-8000-000000000002"
+        let container = try makeContainer()
+        let context = container.mainContext
+        func graded(_ key: String, printing: String?) -> CollectedCard {
+            let card = CollectedCard(collectionKey: key, game: .yuGiOh, providerID: key, name: "Fixture",
+                setName: "Fixture", setCode: "FIX", cardNumber: "FIX-EN001", rarity: "Common",
+                imageURL: nil, thumbnailURL: nil, variant: .normal, variantResolution: .userConfirmed)
+            card.itemKindRaw = CollectionItemKind.gradedCard.rawValue
+            card.catalogProviderID = printing
+            return card
+        }
+
+        context.insert(graded("graded:yugioh:\(inSeed):g:psa-10", printing: inSeed))
+        try context.save()
+        let safe = try await YuGiOhRollbackCompatibility.evaluate(container: container)
+        XCTAssertEqual(safe.ownedPrintingCount, 1)
+        XCTAssertEqual(safe.unverifiableRowCount, 0)
+        XCTAssertEqual(safe.revertIsSafe, true)
+
+        context.insert(graded("graded:yugioh:\(addedLater):g:cgc-9", printing: addedLater))
+        try context.save()
+        let outside = try await YuGiOhRollbackCompatibility.evaluate(container: container)
+        XCTAssertEqual(outside.outsideBundledSeedCount, 1)
+        XCTAssertEqual(outside.revertIsSafe, false)
+
+        // A graded row with no underlying printing cannot be checked, so the revert is not safe.
+        let legacy = try makeContainer()
+        legacy.mainContext.insert(graded("graded:yugioh:legacy:g:bgs-9.5", printing: nil))
+        try legacy.mainContext.save()
+        let unknown = try await YuGiOhRollbackCompatibility.evaluate(container: legacy)
+        XCTAssertEqual(unknown.ownedPrintingCount, 0)
+        XCTAssertEqual(unknown.unverifiableRowCount, 1)
+        XCTAssertEqual(unknown.revertIsSafe, false)
+
+        // A raw row whose ID is not a printing UUID is unverifiable too.
+        XCTAssertFalse(YuGiOhRollbackCompatibility(ownedPrintingIDs: ["not-a-uuid"], seedPrintingIDs: seedIDs).revertIsSafe)
+    }
+
     private let storeID = UUID(uuidString: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE")!
     private let fixedDate = Date(timeIntervalSinceReferenceDate: 1234)
 

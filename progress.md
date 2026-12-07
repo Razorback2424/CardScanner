@@ -1,3 +1,117 @@
+# 2026-12-07 — Local publication of Yu-Gi-Oh! revision 3 and the One Piece revision 9 backup
+
+GitHub refused to cancel or delete two queued runs, so `scripts/publish_catalog_locally.sh freeze`
+left the five production environments with a branch rule no ref can match and disabled the
+production-writing workflows. Dry runs from the publication commit reproduced the reviewed
+receipts byte for byte. Yu-Gi-Oh! revision 3 (pointer `adc68c2c…`, parent revision 2) is live on
+both hosts. All 644 shards and the manifest hash-check, and the pointer is served `no-cache`. The
+One Piece revision 9 R2 objects were unchanged. Firebase now serves revision 9 (`5fe6bcd0…`) and
+its price scope.
+
+The local readiness check could not read Cloud Monitoring: the Keychain Firebase account lacks
+`roles/monitoring.viewer`. The scheduled readiness workflow, dispatched afterwards in strict mode
+(run `47938217819`), reported READY. `thaw` restored every environment and workflow to its
+recorded state. The two queued runs cannot regress production: the publisher moves a pointer
+only from its predecessor or to itself.
+
+# 2026-12-07 — Catalog production handoff
+
+[#147](https://github.com/Razorback2424/CardScanner/pull/147) retired the old
+Yu-Gi-Oh! workflow. [#139](https://github.com/Razorback2424/CardScanner/pull/139)
+merged the Lorcana implementation with activation disabled. The 20-shard
+unsigned Lorcana revision 1 matched the bundled catalog, and the Swift
+publisher signed and verified it in a test-key rehearsal. The production
+pin is still empty.
+
+Revision 2's quote retention matched by printing, edition and evidence
+kind, so 149 listing-only replacements never matched their old market
+quotes. A separately reviewed record occupied the one remaining edition
+slot. The complete-set regression covers missing and changed slots as
+well as new quotes. The signed revision 1 and 2 trees and unsigned revision
+3 tree contain 58,567, 58,417 and 58,566 non-null quotes respectively.
+Exactly 149 observations changed between revisions 2 and 3. All 149 match
+revision 1 in full, and Unlimited Inaba White Rabbit is the sole approved
+exception. #142 moves directly to verified revision 3.
+
+One Piece signing run `47878028147` passed. The independently verified
+revision 9 envelope passed local publication staging and round-trips through
+the existing 67-shard C2 builder. Production publication awaits approval.
+See the [owner handoff](docs/plans/offline-catalog-production-handoff.md)
+for the exact signing and publication inputs.
+
+# 2026-12-07 — One Piece revision 9 signed publication preflight
+
+Signing run `47878028147` succeeded. The production pin, reviewed payload,
+recomputed verification manifest and transition from the revision 8
+served by both hosts all matched. The signed envelope is 49.55 MiB and
+its payload is 37.16 MiB. Local staging generated the one-piece/v1 market
+scope and R2 metadata. The existing C2 builder round-tripped the signed
+release exactly through 67 shards. Production publication awaits approval.
+
+# 2026-12-07 — Lorcana C1 Release verification
+
+The packaged Lorcana v2 seed passed full parity for 19 sets and 3,576
+printings. ProfileLocal Release simulator bundle growth was 0.735%.
+The first content-view initialization comparison showed a slower C1
+median, which did not reproduce in the reverse-order repeat. The
+focused Swift run counted 257 tests, zero failures and seven skips.
+See the [C1 acceptance evidence](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07).
+
+# 2026-12-07 — Track C1: Lorcana seed refresh, single decode, shared publication and measurements (PR #139, not merged)
+
+The bundled Lorcana seed can now be an approved signed hosted revision. A committed `hosted-manifest.json` is bundled only if the committed seed rebuilds it exactly. The app pins it, treats its revision as the baseline, and keeps ancestry reachable from both the generated and the refreshed seed. Remote authority now prewarms and decodes only the v2 seed. Lorcana joins #138's `publish_catalog.py` and `catalog-publication.yml`; there is no new workflow. Simulator measurements:
+- Cold launch with v2 off: median 5,806 ms, against 6,585 ms before C1 (within the run-to-run spread).
+- Seed decode: 1.3 s, no slower than the plain catalog's 1.4 s.
+- Storage peak during an update: 29.1 MB.
+
+The O4 key, revision 1 and activation (owner approval and the O2 device gate) remain. The O6 data-use questions stay open until public release. No device evidence.
+
+# 2026-12-07 — Track C1: Lorcana on the v2 channel (steps 1–6, not merged)
+
+Branch `claude/lorcana-v2-channel-0bc4b1` from `main` at `5af87923`. It adds the Lorcana v2 builder `scripts/lorcana_catalog_v2.py`, a generated bundled v2 seed (+0.25% app size, simulator Debug), and the `LorcanaCatalogV2` reader, coordinator and bootstrap. It also adds an empty production pin slot that refuses production use (O4). The plain bundled catalog stays the authority, and v2 is off in every configuration. Parity reports no printing, mapping or finish change across 3,576 printings. `CollectionPrintingBaselineTests` passes from both seeds, and `LorcanaCatalogV2Tests` covers the collection upgrade and the failure drills. The O6 review found that no Lorcana source grants redistribution of derived shards. Signing, publication and activation remain; see the [C1 status](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07). No device evidence.
+
+# 2026-12-07 — Yu-Gi-Oh! revision 2 readback and price audit
+
+The shared workflow published the approved revision 2. Both R2 hostnames
+matched the signed pointer and manifest. The Swift verifier accepted the
+production signatures and both trusted anchor checks. Revision 2 adds 103
+printings and preserves the identities of all 47,956 prior printings. The
+signed-catalog comparison found 150 missing prior market quotes and no added
+quotes. The bundled seed and D2 remain pending. See the
+[readback](docs/plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+
+The [local-first rule](https://github.com/Razorback2424/CardScanner/pull/144)
+merged after readback. The signed revision 8 One Piece live envelope matched
+the reviewed revision 9 candidate's predecessor. [PR #146](https://github.com/Razorback2424/CardScanner/pull/146)
+merged after its One Piece and market checks passed. The cancelled Pokémon
+job was reproduced at `24c12e34`: 94 package tests, zero failures, one skip,
+plus the Release publisher build, hosting configuration and recorded fixture
+validation. [Signing run 47878028147](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147)
+passed both validation jobs and reached the required reviewer gate.
+All publication jobs were skipped.
+
+The revision 2 seed PR passed the Release simulator bundle budget at
+0.046% growth. Median startup to content-view initialization was 3,428 ms,
+compared with 3,490 ms on the baseline. The offline-ingestion regression
+passed after updating the assertions for the reviewed catalog additions.
+
+# 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
+
+Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
+- Revision 1's v1 anchor is pinned in `publisher/yugioh/v2-publication-anchor.json`. The builder, the R2 publisher and the publication workflow verify every candidate against it, separately from the refreshable `catalog.json`. A script test signs revision 1, revision 2, a seed refresh and revision 3 with the real Swift publisher.
+- The rollback check counts graded cards by their underlying printing. A row it cannot verify makes the revert unsafe.
+- Python's transition check now matches Swift's for unchanged generations and reviewed same-snapshot corrections. Both run `TestFixtures/YuGiOhDelivery/transition-cases.json`.
+- The seed build phase reruns when `hosted-manifest.json` is added, changed or removed.
+- Only authority channels skip downloading the release their seed bundles; shadow validation still downloads and checks it.
+
+# 2026-12-07 — One Piece stamped-finish upgrade
+
+The event-stamp reconciler gained a reviewed upgrade path: a stamped printing an earlier run added as known-unpriced is verified as Normal once its marketplace group lists one Normal lane and the card passes every card-level check again. Replayed against the retained TCGCSV build `2026-12-02T20:05:44+0000`, it verified the 75 OP-18 4th Anniversary gold-stamped singles and Shave (`OP07-094`). `catalog_parity.py one-piece` shows only those 76 printings changed. The [revision 8 candidate](publisher/one-piece/production/revision-8/README.md) is 37.16 MiB of 40 MiB and still unsigned, with 2 ledger rows left (Sleeptids `OP18-093`). Certification is unchanged at 2,682 of 2,969 cards. One Piece Python tests pass; nothing was run on a device.
+
+# 2026-12-02 — One Piece OP-18 certification pass
+
+On a fresh complete TCGCSV capture (build `2026-12-02T20:05:44+0000`) and Bandai capture, the retail replay verified 38 of the 40 OP-18 presentations that the pricing step left as Browse discoveries. A new reviewed title rule covers "(Alternate Art) (Gold)" and "(Holy Knights of God Super-Alt Art)", and each pairing was photo-reviewed. The coverage certifier then certified 118 of 119 OP-18 cards (92 before) and 2,682 of 2,969 cards overall, with none lost and no existing printing, finish or mapping changed. The replacement [revision 8 candidate](publisher/one-piece/production/revision-8/README.md) is 37.07 MiB of 40 MiB and is not signed. Still open: Sleeptids `OP18-093` (three Rare artworks with no catalog convention) and the 75 stamped release-event singles (provisional, now with Normal lanes). One Piece Python tests pass; nothing was run on a device.
+
 # 2026-12-06 — Offline catalog delivery completion plan
 
 Reconciled the approved plan, owner decisions, `main`, open PRs #96–#129 and live evidence into the [completion plan](docs/plans/offline-catalog-delivery-completion.md). It classifies each remaining requirement and sets the sequence:

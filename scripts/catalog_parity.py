@@ -2,7 +2,8 @@
 """Compare complete local catalog exports.
 
 Pass a Yu-Gi-Oh catalog.json, a One Piece release envelope or payload, or a
-Lorcana seed directory containing discovery.json and market.json. Pass the
+Lorcana seed directory containing discovery.json and market.json (or a Lorcana
+v2 tree, published manifest or app seed). Pass the
 repository root for Pokémon or a retained Scryfall sets and JSONL directory
 for Magic.
 
@@ -121,11 +122,20 @@ def one_piece(path):
     }
 
 
+def _load_lorcana(path):
+    """A seed directory of plain JSON, or a v2 tree, published manifest or app seed."""
+    if path.is_dir() and (path / "discovery.json").is_file():
+        discovery_path = path / "discovery.json"
+        discovery_bytes = discovery_path.read_bytes()
+        return discovery_bytes, decode_json(discovery_bytes, str(discovery_path)), read_json(path / "market.json")
+    from lorcana_catalog_v2 import load_and_reassemble_lorcana_v2
+
+    discovery_bytes, market = load_and_reassemble_lorcana_v2(path)
+    return discovery_bytes, decode_json(discovery_bytes, f"{path} discovery shard"), market
+
+
 def lorcana(path):
-    discovery_path = path / "discovery.json"
-    discovery_bytes = discovery_path.read_bytes()
-    discovery = decode_json(discovery_bytes, str(discovery_path))
-    market = read_json(path / "market.json")
+    discovery_bytes, discovery, market = _load_lorcana(path)
     if discovery["schemaVersion"] != 1 or market["schemaVersion"] != 2:
         raise ValueError("Unsupported Lorcana discovery or physical catalog")
     discovery_hash = sha256(discovery_bytes).hexdigest()
