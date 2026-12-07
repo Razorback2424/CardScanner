@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""A published Yu-Gi-Oh! printing keeps its card when upstream passcodes change."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build_yugioh_catalog as builder  # noqa: E402
+
+P1 = "00000000-0000-4000-8000-000000000001"
+P2 = "00000000-0000-4000-8000-000000000002"
+OLD = "aaaaaaaa-0000-4000-8000-000000000000"
+NEW = "bbbbbbbb-0000-4000-8000-000000000000"
+
+
+def card(identifier, name, passcode=None):
+    return {"id": identifier, "n": name, "pc": [passcode] if passcode else [], "sourceID": passcode,
+            "imageIDs": [passcode] if passcode else []}
+
+
+class KeepPublishedCardsTests(unittest.TestCase):
+    def previous(self, name="Odd-Eyes"):
+        return {"cards": [card(OLD, name)], "printings": [{"id": P1, "k": 0}]}
+
+    def seed(self, *printings, name="Odd-Eyes"):
+        return {"generation": "g", "cards": [card(NEW, name, 75787708)],
+                "printings": [{"id": pid, "k": 0} for pid in printings]}
+
+    def test_a_card_that_gains_its_passcode_keeps_its_published_uuid_with_the_new_evidence(self):
+        seed = self.seed(P1)
+        self.assertEqual(builder.keep_published_cards(seed, self.previous()), [P1])
+        self.assertEqual(seed["cards"], [{"id": OLD, "n": "Odd-Eyes", "pc": [75787708], "sourceID": 75787708,
+                                          "imageIDs": [75787708]}])
+        self.assertEqual(seed["printings"], [{"id": P1, "k": 0}])
+        self.assertNotEqual(seed["generation"], "g")
+
+    def test_a_new_printing_stays_on_the_new_card_and_the_published_record_is_unchanged(self):
+        seed = self.seed(P1, P2)
+        builder.keep_published_cards(seed, self.previous())
+        cards = {entry["id"]: entry for entry in seed["cards"]}
+        self.assertEqual(cards[OLD], card(OLD, "Odd-Eyes"))
+        self.assertEqual(cards[seed["cards"][seed["printings"][1]["k"]]["id"]]["id"], NEW)
+        self.assertEqual(seed["cards"][seed["printings"][0]["k"]]["id"], OLD)
+
+    def test_a_different_name_never_copies_evidence(self):
+        seed = self.seed(P1, name="Odd-Eyes Pendulum")
+        builder.keep_published_cards(seed, self.previous())
+        self.assertEqual(seed["cards"], [card(OLD, "Odd-Eyes")])
+
+    def test_nothing_changes_without_a_parent_or_a_move(self):
+        seed = self.seed(P1)
+        self.assertEqual(builder.keep_published_cards(seed, None), [])
+        unchanged = {"cards": [card(NEW, "Odd-Eyes")], "printings": [{"id": P1, "k": 0}]}
+        self.assertEqual(builder.keep_published_cards(seed, unchanged), [])
+        self.assertEqual(seed["generation"], "g")
+
+
+if __name__ == "__main__":
+    unittest.main()

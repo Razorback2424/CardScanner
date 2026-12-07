@@ -124,6 +124,25 @@ class YuGiOhV2RevisionChainTests(unittest.TestCase):
         self.assertTrue(ygo_v2._preserves_identity(new[ref], old[ref]))
         self.assertFalse(ygo_v2._preserves_identity({**new[PRINT_1_UUID], "productID": 1}, old[PRINT_1_UUID]))
 
+    def test_later_revisions_inherit_the_revision_one_anchor_after_a_seed_refresh(self) -> None:
+        _, first = _publish(self.site, self.genesis, self.bundled, 1)
+        # After a refresh the app's catalog.json is revision 2's, not the revision 1 anchor.
+        refreshed = self.site.parent / "refreshed-seed.json"
+        refreshed.write_text(json.dumps(self._later()))
+        status, error = _publish(self.site, self._later(), refreshed, 2, parent=first)
+        self.assertEqual(status, 1)
+        self.assertIn("different v1 anchor", str(error))
+
+        source = self.site.parent / "input-inherit.json"
+        source.write_text(json.dumps(self._later()))
+        tree = self.site.parent / "tree-inherit"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(ygo_v2.main(["build", "--input", str(source), "--output-dir", str(tree),
+                                          "--revision", "2", "--status", "approved", "--review-id", "r",
+                                          "--parent-manifest", str(first)]), 0)
+        payload = json.loads((tree / "manifest.json").read_bytes())
+        self.assertEqual(payload["legacyV1AnchorSHA256"], sharding.sha256_hex(self.bundled.read_bytes()))
+
     def test_approved_later_revision_requires_its_parent(self) -> None:
         source = self.site.parent / "input.json"
         source.write_text(json.dumps(self._later()))

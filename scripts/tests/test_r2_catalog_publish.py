@@ -862,12 +862,16 @@ class ShardedAnchorArgumentTests(unittest.TestCase):
     def test_yugioh_anchors_to_its_v1_seed_and_magic_to_its_bundled_manifest(self):
         seed = Path("/seed.json")
         self.assertEqual(r2.sharded_anchor_arguments("yugioh", seed, None, False, 4), ["--bundle", str(seed)])
+        # After a seed refresh the app also bundles a signed hosted manifest.
+        self.assertEqual(r2.sharded_anchor_arguments("yugioh", seed, "b" * 64, False, 4),
+                         ["--bundle", str(seed), "--bundled-anchor", "b" * 64])
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, "a" * 64, False, 3),
                          ["--bundled-anchor", "a" * 64])
         self.assertEqual(r2.sharded_anchor_arguments("magic", None, None, True, 1), ["--genesis", "true"])
 
     def test_rejects_missing_mixed_or_late_genesis_anchors(self):
         for arguments in (("yugioh", None, None, False, 4), ("yugioh", Path("/s"), None, True, 4),
+                          ("yugioh", None, "a" * 64, False, 4), ("yugioh", Path("/s"), "A" * 64, False, 4),
                           ("magic", None, None, False, 2), ("magic", None, "a" * 64, True, 1),
                           ("magic", Path("/s"), "a" * 64, False, 2), ("magic", None, None, True, 2),
                           ("magic", None, "A" * 64, False, 2), ("pokemon", None, "a" * 64, False, 2)):

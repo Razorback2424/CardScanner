@@ -787,6 +787,55 @@ def all_printings(seed):
     return seed["printings"] + seed.get("referencePrintings", [])
 
 
+def keep_published_cards(seed, previous):
+    """Keep every published printing on the card it was published with.
+
+    The app refuses a revision that moves a held printing to another card
+    (`YuGiOhCatalog.validateTransition`). Card UUIDs derive from the upstream
+    passcode, so a card that gains or changes its primary passcode would
+    otherwise get a new UUID. The published card stays. Evidence learned since
+    fills only the fields its record left empty, and only when the card it
+    replaces is no longer used. Returns the moved printing IDs and updates the
+    generation.
+    """
+    if not previous:
+        return []
+    prior = {row["id"]: previous["cards"][row["k"]] for row in all_printings(previous)}
+    cards = seed["cards"]
+    rows = all_printings(seed)
+    card_of = {row["id"]: cards[row["k"]]["id"] for row in rows}
+    moved = sorted(pid for pid, cid in card_of.items() if pid in prior and prior[pid]["id"] != cid)
+    if not moved:
+        return []
+    by_id = {card["id"]: card for card in cards}
+    replaced = {}
+    for pid in moved:
+        published = prior[pid]
+        replaced.setdefault(published["id"], set()).add(card_of[pid])
+        card_of[pid] = published["id"]
+        by_id.setdefault(published["id"], dict(published))
+    used = set(card_of.values())
+    for published_id, sources in replaced.items():
+        abandoned = [by_id[cid] for cid in sorted(sources) if cid not in used]
+        if len(abandoned) == 1:
+            record = by_id[published_id]
+            source = abandoned[0]
+            if norm(record["n"]) == norm(source["n"]):
+                if record.get("sourceID") is None:
+                    record["sourceID"] = source.get("sourceID")
+                for field in ("pc", "imageIDs"):
+                    if not record.get(field):
+                        record[field] = list(source.get(field) or [])
+    ordered = sorted((by_id[cid] for cid in used), key=lambda card: card["id"])
+    indices = {card["id"]: index for index, card in enumerate(ordered)}
+    seed["cards"] = ordered
+    for row in rows:
+        row["k"] = indices[card_of[row["id"]]]
+    seed["generation"] = ""
+    seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]
+    return moved
+
+
 def catalog_regressions(seed, parent):
     if parent is None:
         return {}
@@ -1016,6 +1065,7 @@ def main():
         previous_references={x["id"]: x for x in previous.get("referencePrintings", [])} if previous else None,
         reviewed_dates=release_dates, passcode_corrections=printing_corrections.get("canonicalPasscodes"),
         product_hashes=product_hashes)
+    stats["keptPublishedCard"] = len(keep_published_cards(seed, previous))
     stats["releaseCalendar"] = {"url": calendar["url"], "sha256": calendar["sha256"],
                                 "datedGroups": sum(bool(group["d"]) for group in seed["sets"])}
     stats["printingInventoryDriftGroups"] = sorted({p["groupID"] for p in profiles} - {i["groupID"] for i in inventories})

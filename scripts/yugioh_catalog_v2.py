@@ -687,10 +687,13 @@ def load_parent_release(parent_manifest: Path, revision: int) -> tuple[dict[str,
         parent_manifest.parents[3], manifest_path=parent_manifest, limits=limits,
         allow_unverified_envelope_structure=True,
     )
+    if not payload.get("legacyV1AnchorSHA256"):
+        raise ValueError("The parent manifest has no v1 anchor to carry forward")
     ancestry = {
         "parent_revision": payload["revision"],
         "parent_manifest_sha256": digest,
         "ancestors": {**payload.get("ancestors", {}), str(payload["revision"]): digest},
+        "legacy_v1_anchor_sha256": payload["legacyV1AnchorSHA256"],
     }
     return ancestry, validate_yugioh_v2_assembled(manifest, shards)
 
@@ -839,8 +842,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build":
         if args.bundled_v1 is not None and args.status != "approved":
             parser.error("--bundled-v1 requires approved status")
-        if args.parent_manifest is not None and (args.status != "approved" or args.bundled_v1 is None):
-            parser.error("--parent-manifest requires approved status and --bundled-v1")
+        if args.parent_manifest is not None and args.status != "approved":
+            parser.error("--parent-manifest requires approved status")
         if args.status == "approved" and args.revision > 1 and args.parent_manifest is None:
             parser.error("Approved revisions above 1 require --parent-manifest")
         if args.hosted_manifest is not None and not args.app_bundle:
@@ -862,8 +865,17 @@ def main(argv: list[str] | None = None) -> int:
             args.bundled_v1.read_bytes() if args.bundled_v1 else None
         )
         ancestry: dict[str, Any] = {}
+        legacy_anchor = sha256_hex(anchor_bytes) if anchor_bytes is not None else None
         if args.parent_manifest is not None:
             ancestry, parent_catalog = load_parent_release(args.parent_manifest, args.revision)
+            # Every revision keeps revision 1's v1 anchor. After a seed refresh the
+            # app's catalog.json is a later revision's, so the parent is the source.
+            inherited = ancestry.pop("legacy_v1_anchor_sha256")
+            if legacy_anchor is not None and legacy_anchor != inherited:
+                print("Refusing a revision with a different v1 anchor from its parent; omit --bundled-v1 "
+                      "after a seed refresh", file=sys.stderr)
+                return 1
+            legacy_anchor = inherited
             problems = transition_problems(parent_catalog, v1)
             if problems:
                 print("Refusing a revision the app would reject: " + "; ".join(problems), file=sys.stderr)
@@ -883,7 +895,7 @@ def main(argv: list[str] | None = None) -> int:
                 revision=args.revision,
                 status=args.status,
                 review_id=args.review_id,
-                legacy_v1_anchor_sha256=sha256_hex(anchor_bytes) if anchor_bytes is not None else None,
+                legacy_v1_anchor_sha256=legacy_anchor,
                 **ancestry,
             )
         if args.app_bundle:

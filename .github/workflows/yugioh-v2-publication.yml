@@ -83,9 +83,18 @@ jobs:
           bash scripts/build_yugioh_publisher.sh "$work/catalog-publisher"
           metadata="$work/candidate/catalog-publish-metadata.json"
           revision="$(jq -er .revision "$metadata")"
+          # After a seed refresh the app also anchors to the signed hosted manifest it bundles.
+          anchor_args=()
+          hosted=TradingCardScanner/YuGiOhCatalogSeed/hosted-manifest.json
+          if [[ -f "$hosted" ]]; then
+            anchor_args=(--bundled-anchor "$(shasum -a 256 "$hosted" | cut -d' ' -f1)")
+          fi
           "$work/catalog-publisher" verify-v2 --expected-game yugioh --require-production-key true \
             --keys "$work/keys.json" --site-root "$work/candidate/site" \
-            --bundle TradingCardScanner/YuGiOhCatalogSeed/catalog.json --expected-revision "$revision"
+            --bundle TradingCardScanner/YuGiOhCatalogSeed/catalog.json "${anchor_args[@]}" \
+            --expected-revision "$revision"
+          # No held printing may stop resolving (completion plan B3).
+          python3 scripts/catalog_compatibility.py yugioh --target "$work/candidate/site"
           jq -nS --arg assetId "$ASSET_ID" --arg bucket "$R2_BUCKET_NAME" \
             --arg accountSHA256 "$(printf '%s' "$R2_ACCOUNT_ID" | shasum -a 256 | cut -d' ' -f1)" \
             --arg archiveSHA256 "$(shasum -a 256 "$work/candidate.zip" | cut -d' ' -f1)" \
@@ -129,6 +138,10 @@ jobs:
               args=() ;;
             *) exit 1 ;;
           esac
+          hosted=TradingCardScanner/YuGiOhCatalogSeed/hosted-manifest.json
+          if [[ -f "$hosted" ]]; then
+            args+=(--sharded-bundled-anchor "$(shasum -a 256 "$hosted" | cut -d' ' -f1)")
+          fi
           python3 scripts/r2_catalog_publish.py --primary-catalog yugioh/v2 \
             --site "$work/candidate/site" --catalog-metadata "$work/candidate/catalog-publish-metadata.json" \
             --public-base "$STAGING_ORIGIN" --sharded-verifier "$work/catalog-publisher" \
