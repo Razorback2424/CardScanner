@@ -1,10 +1,4 @@
-"""Production catalog activation stays an explicit, reviewed change.
-
-Every setting the Magic and Yu-Gi-Oh! v2 runtimes read must reach the app's
-Info.plist, and production must keep both channels off until the owner approves
-activation. The activation commit changes the expectations below together with
-the xcconfig values and the Release gate in `.github/workflows/ios-release-gate.yml`.
-"""
+"""Keep the reviewed production catalog settings in sync with the app and Release gate."""
 from pathlib import Path
 import plistlib
 import re
@@ -22,6 +16,9 @@ EXPECTED_PRODUCTION = {
     "YUGIOH_CATALOG_V2_ENABLED": "YES",
     "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
     "YUGIOH_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
+    "LORCANA_CATALOG_V2_ENABLED": "YES",
+    "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+    "LORCANA_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
 }
 PINS = {
     "MAGIC_CATALOG_PINNED_KEYS": "magic-production-",
@@ -53,7 +50,7 @@ class CatalogActivationConfigTests(unittest.TestCase):
         for key in [*EXPECTED_PRODUCTION, *PINS]:
             self.assertEqual(plist.get(key), f"$({key})", key)
 
-    def test_production_keeps_magic_and_yugioh_v2_off_until_approved(self):
+    def test_production_uses_the_reviewed_channel_settings(self):
         settings = production_settings()
         for key, expected in EXPECTED_PRODUCTION.items():
             self.assertEqual(settings.get(key), expected, key)
