@@ -158,3 +158,45 @@ class OnePieceCoverageTests(unittest.TestCase):
         wrong = {**evidence, "printedEvidence": {**fields, "matchedBandaiImageSHA256": "b" * 64}}
         with self.assertRaisesRegex(ValueError, "does not match"):
             applying_reviewed_additions(baseline, {**additions, "observations": [wrong]})
+
+    def test_stamped_listing_with_a_normal_lane_promotes_only_its_known_unpriced_printing(self):
+        listing = "https://tcgcsv.com/tcgplayer/68/24834/products"
+        alias = {"provider": "tcgplayer", "sourceID": "733323"}
+        unpriced = {"id": "old-listing", "kind": "catalog", "language": "en", "alias": alias, "sourceURL": listing,
+                    "productEvidence": ["event:op18"],
+                    "printedEvidence": {"sourceRole": "marketplace-event-stamp-listing", "number": "OP18-023",
+                                        "stamp": "Gold stamp", "marketplaceFinishLanes": "none"}}
+        printing = {"id": "stamped", "artworkID": "art", "language": "en", "releaseID": "event:op18",
+                    "canonicalCardID": "one-piece:en:OP18-023", "stamp": "Gold stamp", "status": "provisional",
+                    "supportedVariantIDs": [], "sourceAliases": [{"provider": "bandai", "sourceID": "event:op18:OP18-023"}, alias],
+                    "review": {"reference": "event", "evidence": [{"kind": "printedIdentity", "observationID": "old-listing"}]}}
+        baseline = {"registry": {"canonicalCards": [{"id": "one-piece:en:OP18-023", "printedNumber": "OP18-023"}],
+                                 "products": [], "artworks": [{"id": "art", "imageSHA256": "a" * 64}],
+                                 "variants": [{"id": "normal"}, {"id": "foil"}], "printings": [printing]},
+                    "observations": [unpriced], "inventories": []}
+        fields = {"sourceRole": "marketplace-event-stamp-listing", "number": "OP18-023", "stamp": "Gold stamp",
+                  "finishVariantID": "normal", "matchedBandaiImageSHA256": "a" * 64}
+        evidence = {"id": "new-listing", "kind": "catalog", "language": "en", "alias": alias, "sourceURL": listing,
+                    "productEvidence": ["event:op18"], "printedEvidence": fields}
+        additions = {"artworks": [], "printings": [], "observations": [evidence], "inventories": [],
+                     "finishUpdates": [{"printingID": "stamped", "observationID": "new-listing"}]}
+        updated = applying_reviewed_additions(baseline, additions)
+        self.assertEqual(applying_reviewed_additions(updated, additions), updated)
+        [new] = updated["registry"]["printings"]
+        self.assertEqual((new["status"], new["supportedVariantIDs"], new["sourceAliases"], new["stamp"]),
+                         ("verified", ["normal"], printing["sourceAliases"], "Gold stamp"))
+        self.assertEqual(new["review"]["evidence"][-1]["detail"],
+                         "The marketplace lists only a Normal finish lane for this stamped card.")
+        for changed in ({"stamp": "Silver stamp"}, {"finishVariantID": "foil"}, {"marketplaceFinishLanes": "none"},
+                        {"number": "OP18-024"}, {"matchedBandaiImageSHA256": "b" * 64}):
+            wrong = {**evidence, "printedEvidence": {**fields, **changed}}
+            with self.assertRaisesRegex(ValueError, "does not match", msg=str(changed)):
+                applying_reviewed_additions(baseline, {**additions, "observations": [wrong]})
+        other_product = {**evidence, "alias": {"provider": "tcgplayer", "sourceID": "999999"}}
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            applying_reviewed_additions(baseline, {**additions, "observations": [other_product]})
+        # A provisional printing held for any reason other than a missing price stays held.
+        held = {**baseline, "observations": [{**unpriced, "printedEvidence": {
+            k: v for k, v in unpriced["printedEvidence"].items() if k != "marketplaceFinishLanes"}}]}
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            applying_reviewed_additions(held, additions)
