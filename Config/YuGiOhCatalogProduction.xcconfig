@@ -1,12 +1,12 @@
 // Public Yu-Gi-Oh! catalog settings used by release tooling and production builds.
-// Production activation of the signed v2 channel is a separate, owner-approved
-// change: set YUGIOH_CATALOG_V2_ENABLED = YES and
-// YUGIOH_CATALOG_V2_ROLLOUT_MODE = remoteAuthority, then update the matching
-// expectations in .github/workflows/ios-release-gate.yml and
-// scripts/tests/test_catalog_activation_config.py in the same commit.
+// Production runs the signed v2 channel in remote authority. To roll back,
+// revert the activation commit, which also restores the expectations in
+// .github/workflows/ios-release-gate.yml and
+// scripts/tests/test_catalog_activation_config.py. Before reverting after
+// revision 1, follow docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1.
 // `/$()/` keeps the xcconfig parser from treating the URL's `//` as a comment.
 YUGIOH_CATALOG_BASE_URL = https:/$()/catalog.scan-stash.com
-YUGIOH_CATALOG_V2_ENABLED = NO
-YUGIOH_CATALOG_V2_ROLLOUT_MODE = disabled
+YUGIOH_CATALOG_V2_ENABLED = YES
+YUGIOH_CATALOG_V2_ROLLOUT_MODE = remoteAuthority
 // Public Ed25519 pin. The app expects padded standard Base64.
 YUGIOH_CATALOG_PINNED_KEYS = yugioh-production-2026-12-06-01:7PsmYDdNH5SMdRodD373iEXw4s9BEpiSRJNOysh/Nss=

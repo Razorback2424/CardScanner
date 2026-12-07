@@ -626,8 +626,9 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
     }
 
     @MainActor
-    func testYuGiOhCatalogV2BootstrapIsDisabledByDefaultAndForegroundHookIsSafe() async {
-        XCTAssertFalse(YuGiOhCatalogV2Bootstrap.isEnabled())
+    func testYuGiOhCatalogV2BootstrapIsActivatedInRemoteAuthorityAndForegroundHookIsSafe() async throws {
+        XCTAssertTrue(YuGiOhCatalogV2Bootstrap.isEnabled())
+        XCTAssertEqual(try YuGiOhCatalogV2Bootstrap.rolloutMode(), .remoteAuthority)
         let container = try? CardGameRuntimeContainer(runtimes: [])
         await container?.refreshCatalogsOnForeground()
     }

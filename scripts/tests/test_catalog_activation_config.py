@@ -19,8 +19,8 @@ EXPECTED_PRODUCTION = {
     "MAGIC_CATALOG_V2_ENABLED": "NO",
     "MAGIC_CATALOG_ROLLOUT_MODE": "legacy-live",
     "MAGIC_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
-    "YUGIOH_CATALOG_V2_ENABLED": "NO",
-    "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "disabled",
+    "YUGIOH_CATALOG_V2_ENABLED": "YES",
+    "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
     "YUGIOH_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
 }
 PINS = {
