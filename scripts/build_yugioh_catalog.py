@@ -790,26 +790,42 @@ def all_printings(seed):
 def keep_published_prices(seed, previous):
     """Ship no new bundled TCGCSV price snapshot (completion plan decision O6).
 
-    Until commercial licensing for mirrored prices is settled, every provider
-    quote a published printing carried stays exactly as published, with its
-    snapshot hash and timestamp. A provider observation that was never
-    published keeps its membership evidence but no quote. Independently
-    reviewed receipts are the owner's own evidence and are left alone.
+    Retain the exact published market observation for a still-admitted
+    edition, including its snapshot hash and timestamp. New provider
+    observations keep their membership evidence with no quote.
+    Independently reviewed evidence takes precedence in its edition's slot.
     Returns how many observations changed.
     """
     if not previous:
         return 0
-    prior = {(row["id"], m["e"], m["t"]): m for row in all_printings(previous) for m in row.get("m") or []}
+    prior = {row["id"]: {m["e"]: m for m in row.get("m") or []} for row in all_printings(previous)}
     changed = 0
     for row in all_printings(seed):
-        for m in row.get("m") or []:
+        published_by_edition = prior.get(row["id"], {})
+        memberships = row.get("m") or []
+        for index, m in enumerate(memberships):
             if m["t"] == "independentlyReviewed":
                 continue
-            published = prior.get((row["id"], m["e"], m["t"]))
-            fields = {key: published[key] for key in ("q", "h", "s", "st")} if published else {"q": None}
-            if any(m.get(key) != value for key, value in fields.items()):
-                m.update(fields)
+            published = published_by_edition.get(m["e"])
+            if published and (published["t"] == m["t"] or (
+                    published["t"] == "providerMarket" and published.get("q") is not None)):
+                # The catalog has one observation per edition. A listing-only
+                # refresh must retain the published market observation in that slot.
+                replacement = dict(published)
+            else:
+                replacement = {**m, "q": None}
+            if m != replacement:
+                memberships[index] = replacement
                 changed += 1
+        retained_editions = {m["e"] for m in memberships}
+        for edition in row.get("e", []):
+            published = published_by_edition.get(edition)
+            if (edition not in retained_editions and published
+                    and published["t"] == "providerMarket" and published.get("q") is not None):
+                memberships.append(dict(published))
+                changed += 1
+        if memberships:
+            row["m"] = memberships
     if changed:
         seed["generation"] = ""
         seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]

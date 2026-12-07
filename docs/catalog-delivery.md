@@ -1,0 +1,92 @@
+# Catalog delivery
+
+**Status:** current reference, 2026-12-07 (completion plan D1/D7). Stages,
+gates and owner decisions live in the [completion plan](plans/offline-catalog-delivery-completion.md).
+This page describes how delivery works; each later D PR updates it.
+
+## Format
+
+Every channel game publishes the same signed, sharded v2 layout:
+
+| Object | Path | Cache-Control |
+| --- | --- | --- |
+| Pointer, signed | `<game>/v2/current.json` | `no-cache` |
+| Manifest, signed and content-addressed | `<game>/v2/manifests/<sha256>.json` | `public,max-age=31536000,immutable` |
+| Shard, content-addressed | `<game>/v2/shards/<sha256>.json` | `public,max-age=31536000,immutable` |
+
+- Signed objects are Ed25519 envelopes: `keyID`, Base64URL `payload` and `signature`.
+- The pointer names the revision, generation, policy version and the manifest's digest and size.
+- The manifest names the parent revision, the parent manifest digest, the ancestry and every shard's digest and size.
+- Paths, cache rules and validation are defined in `scripts/r2_catalog_publish.py` (`HostingRules.headers`) and `TradingCardScanner/Services/CatalogChannelWire.swift`.
+
+**Hosts.** `catalog.scan-stash.com` and `catalog-staging.scan-stash.com` both serve the same R2 bucket, `scanstash-catalog-prod`. Publishing to "staging" is therefore a production change.
+
+## Client rules
+
+`CatalogReleaseChannel` checks the pointer, then installs a revision only when all of these hold:
+- **Signed by the game's pinned production key.**
+- **Never older:** the revision is not lower than the accepted one.
+- **Traceable ancestry:** it descends from the active revision. A fresh install instead needs it to descend from an anchor the app bundles: the bundled seed's signed manifest, or the Yu-Gi-Oh! v1 seed digest.
+
+If the hosted revision is the bundled seed itself, the app downloads nothing. A failed check leaves the accepted catalog in place.
+
+Prices are separate from catalog delivery. A quote is **current** for 24 hours. After that it is **stale**, labelled "Updated N days ago". After 30 days it is a **historical estimate**. A failed refresh never overwrites a price (`PriceDisplay.freshness`).
+
+## Publication
+
+One tool and one workflow cover every channel game:
+
+- `scripts/publish_catalog.py <game> keys | pack | unpack | verify | publish`
+  - Game differences are data in its `GAMES` table: namespace, production pin, trusted anchors, and whether the held-printing compatibility check applies.
+  - `verify` runs the Swift verifier and, for Yu-Gi-Oh!, `catalog_compatibility.py`. A held printing that would stop resolving fails it.
+  - Yu-Gi-Oh! is verified twice: once against the anchors the current app seed provides, and once against only the pinned revision-1 anchor in `publisher/yugioh/v2-publication-anchor.json`. `publish` does the same through `r2_catalog_publish.py`. Builds that still bundle revision 1's catalog can therefore always install a new revision, even after a seed refresh.
+  - `publish` also rebuilds what the Swift verifier does not parse: Magic and Lorcana shard contents (`validate_sharded_catalog_content`). Lorcana revisions that drop or re-identify a printing are refused earlier, by `lorcana_catalog_v2.py build`, and again by the app.
+  - `publish` wraps `r2_catalog_publish.py`. It writes immutable objects first, moves the pointer last, then reads everything back. Without `--dry-run` it writes to production.
+  - The commands work the same on a workstation and in Actions. Credentials come from the environment.
+- `.github/workflows/catalog-publication.yml` is for owner-signed releases:
+  1. The owner uploads `<game>-v2-candidate.zip` to a draft release.
+  2. A `dry-run` dispatch verifies it read-only and keeps a receipt.
+  3. A `publish` dispatch must name that dry run's ID and its exact pointer digest.
+- Magic's daily CI-signed release (`magic-catalog.yml`) publishes through the same tool.
+- **Local publication** is the supported fallback when Actions cannot run. `scripts/publish_catalog_locally.sh` runs the same steps as `catalog-publication.yml` (v2 games) and as `one-piece-catalog.yml`'s publish and Firebase backup jobs (One Piece v1), on the owner's Mac, with the same tools. It adds no publishing logic. The procedure:
+  1. `freeze` records the production-writing workflows' states and disables them. It also records five environments, then leaves each with one branch rule that no Git ref can match (it contains `..`) and no administrator bypass: `r2-catalog-production`, `pokemon-catalog-production`, `one-piece-catalog-production`, `magic-catalog-production` and `magic-catalog-production-auto`. These are the only environments holding R2, cache-purge or Firebase deploy credentials, and every such secret is environment-scoped. A GitHub job that starts while frozen fails before it can read them, so a run GitHub refuses to cancel or delete cannot block local publication.
+  2. `<game> dry-run` verifies the signed input read-only and writes a receipt. v2 games take `--asset-id`; One Piece takes the signing run ID and its reviewed digests.
+  3. After owner approval, `<game> publish` repeats the dry run with `--approved-receipt` and `--approved-pointer`. It refuses unless all of the following hold:
+     - the freeze verifies, and no started job of any workflow that can use a frozen environment remains;
+     - the checkout is clean and matches `origin/main` apart from the script;
+     - the receipt comes from a successful dry run on the same commit and matches byte for byte.
+  4. `thaw` restores each environment's recorded settings and branch rules and each workflow's recorded state. It checks the result against the record.
+- Credentials for local publication come from the login keychain: `scanstash-r2-access-key-id`, `scanstash-r2-secret-access-key`, `scanstash-cloudflare-cache-purge-token` and `scanstash-firebase-service-account` (One Piece only; its rollback-readiness check also needs `roles/monitoring.viewer`). Non-secret settings come from the `r2-catalog-production` environment variables. Evidence (logs, receipts, the freeze record) is kept under `/Volumes/T7/CodexBuild/catalog-publication-evidence` and is never committed.
+- A per-game workflow is removed only after the shared workflow has published that game once.
+
+## Keys
+
+| Game | Pin | Signing |
+| --- | --- | --- |
+| Yu-Gi-Oh! | `YUGIOH_CATALOG_PINNED_KEYS` in `Config/YuGiOhCatalogProduction.xcconfig` | Owner signs locally with `sign-v2`. The key is never committed or handled by agents. |
+| Magic | `MAGIC_CATALOG_PINNED_KEYS` in `Config/MagicCatalogProduction.xcconfig` | CI secret `MAGIC_CATALOG_SIGNING_KEY` ([runbook](plans/magic_catalog_key_handling_runbook.md)) |
+| Lorcana | `LorcanaCatalogV2Keys.productionPins` in `TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift`, empty until O4; `publish_catalog.py lorcana` refuses while it is empty | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+| One Piece v2, Pokémon v2 | Added with each Track C group | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+
+Production key IDs must start with `<game>-production-`.
+
+## Budgets
+
+These apply per stage under the [device protocol](plans/offline-catalog-delivery-plan.md):
+- The app bundle grows by 5% or less.
+- Replaceable catalog and price storage stays under 300 MB.
+- Cold launch does not regress.
+
+## Rollback
+
+The app never moves backwards, so a bad hosted revision is fixed forward. A client defect is handled by reverting the activation commit. The rules and the bundled-seed refresh are in [Yu-Gi-Oh! rollback beyond revision 1](plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
+
+## Games
+
+| Game | Delivery today | Trusted fresh-install anchor | Next |
+| --- | --- | --- | --- |
+| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
+| Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
+| Lorcana | Bundled catalog only; v2 (`lorcana/v2`) built and off by default | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | O4 key, revision 1, activation (C1) |
+| One Piece | Signed v1 envelope | Added in C2 | C2 |
+| Pokémon | v1 pointer and snapshot | Added in C3 | C3 |

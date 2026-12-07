@@ -89,7 +89,7 @@ catalog less accurate or less stable.
 
 | Game | Last measured | Open | Next target |
 | --- | --- | --- | --- |
-| [One Piece](#one-piece) | Revision 8 candidate, 2026-12-02 | 115 rows in the revision 8 ledger | Sign revision 8; verify the 75 OP-18 stamped singles |
+| [One Piece](#one-piece) | Revision 8 candidate after the stamped-finish upgrade, 2026-12-07 | 2 rows in the revision 8 ledger; OP-18 118 of 119 cards certified | Sign revision 8; Sleeptids convention |
 | [Pokémon](#pokémon) | Combined overlay, 2026-11-21 | 3,852 rows | Unified Minds (`sm11`) finish conflicts |
 | [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
 | [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
@@ -113,27 +113,31 @@ and the other reviewed files the publisher guide names.
 - Tiered promos are one printing per tier.
 - True gaps (no price, no photo) do not make a set partial.
 
-**State (2026-12-02):**
-- Revision 7 is live, with 2,670 of 2,969 cards certified and 173 true
-  exceptions. Its evidence is on the SSD in `OnePieceReprintCertify-20261118/`.
-- The [revision 8 candidate](../publisher/one-piece/production/revision-8/README.md)
-  is staged on `main` but not yet signed. It adds 119 exact OP-18 base
-  mappings from the post-release TCGCSV build, which replaces the earlier
-  presale data. Its [exception ledger](../publisher/one-piece/production/revision-8/exceptions.json)
-  has 115 rows:
-  - 75 `stampAndFinishNeedVerification`: stamped singles in TCGCSV group
-    `24834` whose only published image is the sealed pack.
-  - 40 `physicalPrintingNeedsVerification`: additional presentations,
-    including reprints, from Bandai's post-release checklist.
+**State (2026-12-07):**
+- Revision 8 is live: the pricing-only OP-18 release, with 119 exact OP-18
+  base mappings. Revision 7's evidence is on the SSD in
+  `OnePieceReprintCertify-20261118/`.
+- The [revision 9 candidate](../publisher/one-piece/production/revision-9/README.md)
+  is staged on `main` but not yet signed. It builds on live revision 8. Its
+  content was first built on revision 7 and numbered 8, then renumbered
+  without changing any content. It adds 38 verified OP-18 parallels and SP
+  printings and certifies 118 of 119 OP-18 cards (2,682 of 2,969 overall).
+  The stamped-finish upgrade verified 76 known-unpriced stamped printings as
+  Normal: the 75 OP-18 singles in group `24834` and Shave (`OP07-094`). Its
+  [exception ledger](../publisher/one-piece/production/revision-9/exceptions.json)
+  has 2 rows, both `multipleStandardArtworksNeedConvention`: Sleeptids
+  (`OP18-093`) has three Rare artworks, each its own TCGplayer product.
+- A candidate always builds on the live revision and takes the next
+  number. Check `one-piece/v1/current.json` before numbering one.
 
 **Next targets:**
-1. Sign and publish revision 8 through the protected workflow. Check the
-   payload against the 40 MiB cap with the preflight first.
-2. Find printing evidence for the 75 stamped OP-18 singles: a photo or
-   listing per stamp and finish.
-3. Classify the 40 new OP-18 presentations with the existing reprint and
-   tier resolvers.
-4. **Open owner decision:** whether premium-collection and anniversary
+1. Sign and publish revision 9 through the protected workflow. Check the
+   payload against the 40 MiB cap with the preflight first (37.16 MiB).
+2. **Sleeptids convention.** Decide how a release holds several standard
+   artworks of one card (treatment label per artwork), following the
+   collector principle. TCGplayer names them by the card's speech-bubble
+   quote. Then add the two printings and certify `OP18-093`.
+3. **Open owner decision:** whether premium-collection and anniversary
    reissues that share base art are the same printing.
 
 ## Pokémon
@@ -427,6 +431,7 @@ The current state is in each game's section above.
 | 2026-11-21 | Pokémon | Aquapolis and Skyridge H-numbered titles | 4,485 → 4,374 (fresh capture) |
 | 2026-11-21 | Pokémon | Combined overlay of the three passes | 4,485 → 3,852 |
 | 2026-12-02 | One Piece | Revision 8 OP-18 pricing candidate (#120) | 119 OP-18 mappings; 115-row exception ledger |
+| 2026-12-02 | One Piece | OP-18 certification pass | 38 printings verified; OP-18 92 → 118 of 119 certified; ledger 115 → 77 |
 
 ## Evidence on the SSD
 
@@ -434,7 +439,7 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 
 | Game | Folders |
 | --- | --- |
-| One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/` |
+| One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/`, `OnePieceOP18Certify-20261202/` (complete TCGCSV and Bandai captures, coverage and certification reports) |
 | Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |

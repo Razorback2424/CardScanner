@@ -32,6 +32,10 @@ from catalog_sharding import (
 GAME = "yugioh"
 # A committed signed hosted manifest that replaces the generated bundled seed manifest.
 HOSTED_SEED_MANIFEST_NAME = "hosted-manifest.json"
+# Revision 1's v1 anchor, pinned apart from the bundled seed, whose catalog.json a refresh replaces.
+# Every approved revision and every refreshed seed must carry exactly this anchor, so app builds
+# that still bundle revision 1's catalog keep installing later revisions.
+PUBLICATION_ANCHOR = Path(__file__).resolve().parents[1] / "publisher/yugioh/v2-publication-anchor.json"
 VALID_EDITIONS = frozenset({"yugioh1stEdition", "yugiohUnlimited", "yugiohLimited"})
 VALID_MEMBERSHIP_TYPES = frozenset({"providerMarket", "providerListing", "independentlyReviewed"})
 
@@ -725,6 +729,14 @@ def load_hosted_seed_manifest(path: Path) -> tuple[bytes, dict[str, Any]]:
     return raw, payload
 
 
+def publication_anchor(path: Path = PUBLICATION_ANCHOR) -> str:
+    """The pinned v1 anchor of the published Yu-Gi-Oh! revision 1."""
+    anchor = json.loads(_read_limited(path, 4096))["legacyV1AnchorSHA256"]
+    if not isinstance(anchor, str) or not re.fullmatch(r"[0-9a-f]{64}", anchor):
+        raise ValueError("The Yu-Gi-Oh! publication anchor must be a lowercase SHA-256")
+    return anchor
+
+
 def hosted_seed_build_arguments(payload: Mapping[str, Any]) -> dict[str, Any]:
     """The `build_yugioh_v2_from_v1` arguments that reproduce a hosted manifest."""
     return {
@@ -765,8 +777,50 @@ def _preserves_identity(new: Mapping[str, Any], old: Mapping[str, Any]) -> bool:
     return new["productID"] == old["productID"] and new["marketGroupID"] == old["marketGroupID"]
 
 
+_EDITION_ORDER = {"yugioh1stEdition": 0, "yugiohUnlimited": 1, "yugiohLimited": 2}
+_MEMBERSHIP_FIELDS = ("e", "t", "q", "h", "s", "st")
+_FAMILY_FIELDS = ("rule", "url", "sha256", "count", "capturedAt", "productsSHA256", "groupID", "codePrefix",
+                  "language", "rarities")
+
+
+def _set_info(row: Mapping[str, Any]) -> tuple:
+    """The fields of `YuGiOhCatalog.SetInfo`."""
+    return row["g"], row["n"], row["a"], row["d"], row.get("ref")
+
+
+def decoded_printings(document: Mapping[str, Any]) -> dict[str, tuple]:
+    """Every field `YuGiOhCatalog.Printing` decodes and compares, by printing ID.
+
+    Same-generation catalogs must be equal on exactly these values, as the app's
+    `printingByID == printingByID` requires; row keys the app ignores are left out.
+    """
+    cards = document["cards"]
+    sets = {row["g"]: _set_info(row) for row in document["sets"]}
+    result: dict[str, tuple] = {}
+    for is_reference, key in ((False, "printings"), (True, "referencePrintings")):
+        for row in document.get(key) or []:
+            card = cards[row["k"]]
+            family = row.get("pf")
+            result[str(row["id"]).lower()] = (
+                row["c"], sets[row["g"]], (str(card["id"]).lower(), card["n"], frozenset(card["pc"])), is_reference,
+                row["r"], row.get("art"), row.get("p"), row["pn"],
+                (row.get("pg") or row["g"]) if row.get("p") is not None else None,
+                row.get("vr"), row.get("on"), row.get("dn"),
+                tuple(sorted(row["e"], key=_EDITION_ORDER.__getitem__)), row["ec"], row.get("ee"), tuple(row["pe"]),
+                tuple(tuple(m.get(field) for field in _MEMBERSHIP_FIELDS) for m in row.get("m") or []),
+                row.get("ir"), row.get("canonicalLink"),
+                None if family is None else tuple(
+                    tuple(family[f]) if f == "rarities" else family.get(f) for f in _FAMILY_FIELDS),
+                row.get("img"),
+            )
+    return result
+
+
 def transition_problems(old: Mapping[str, Any], new: Mapping[str, Any], *, reviewed_same_snapshot: bool = False) -> list[str]:
-    """Mirror of `YuGiOhCatalog.validateTransition`: why an app holding `old` would refuse `new`."""
+    """Mirror of `YuGiOhCatalog.validateTransition`: why an app holding `old` would refuse `new`.
+
+    `TestFixtures/YuGiOhDelivery/transition-cases.json` holds the cases both implementations must agree on.
+    """
     problems = []
     old_at = parse_iso_utc(old["capturedAt"], field_name="capturedAt")
     new_at = parse_iso_utc(new["capturedAt"], field_name="capturedAt")
@@ -776,8 +830,9 @@ def transition_problems(old: Mapping[str, Any], new: Mapping[str, Any], *, revie
     elif not (same_generation or new_at > old_at or reviewed_same_snapshot):
         problems.append("new generation without a later capturedAt")
     old_ids, new_ids = printing_identities(old), printing_identities(new)
-    if same_generation and (new_at != old_at or new_ids != old_ids
-                            or {row["g"]: row for row in new["sets"]} != {row["g"]: row for row in old["sets"]}
+    if same_generation and (new_at != old_at or decoded_printings(new) != decoded_printings(old)
+                            or {row["g"]: _set_info(row) for row in new["sets"]}
+                            != {row["g"]: _set_info(row) for row in old["sets"]}
                             or set(new["autoEligibleCodes"]) != set(old["autoEligibleCodes"])
                             or set(new["incompleteCodes"]) != set(old["incompleteCodes"])):
         problems.append("same generation with different content")
@@ -834,6 +889,8 @@ def main(argv: list[str] | None = None) -> int:
                          help="Replace the generated app resource with a bundled manifest and its shards")
     build_p.add_argument("--hosted-manifest", type=Path,
                          help="With --app-bundle: bundle this signed approved manifest, rebuilt exactly from --input")
+    build_p.add_argument("--publication-anchor", type=Path, default=PUBLICATION_ANCHOR,
+                         help="Pinned revision 1 v1 anchor that approved revisions and refreshed seeds must carry")
 
     verify_p = subparsers.add_parser("verify", help="Verify a v2 sharded Yu-Gi-Oh! catalog directory")
     verify_p.add_argument("--input-dir", type=Path, required=True)
@@ -876,13 +933,21 @@ def main(argv: list[str] | None = None) -> int:
                       "after a seed refresh", file=sys.stderr)
                 return 1
             legacy_anchor = inherited
-            problems = transition_problems(parent_catalog, v1)
+            problems = transition_problems(parent_catalog, v1, reviewed_same_snapshot=True)
             if problems:
                 print("Refusing a revision the app would reject: " + "; ".join(problems), file=sys.stderr)
                 return 1
+        if args.status == "approved" and legacy_anchor != publication_anchor(args.publication_anchor):
+            print("Refusing an approved revision whose v1 anchor is not the pinned revision 1 anchor "
+                  f"in {args.publication_anchor}", file=sys.stderr)
+            return 1
         hosted_raw: bytes | None = None
         if args.hosted_manifest is not None:
             hosted_raw, hosted_payload = load_hosted_seed_manifest(args.hosted_manifest)
+            if hosted_payload["legacyV1AnchorSHA256"] != publication_anchor(args.publication_anchor):
+                print("Refusing the refreshed seed: its manifest does not carry the pinned revision 1 anchor",
+                      file=sys.stderr)
+                return 1
             manifest, shard_bytes = build_yugioh_v2_from_v1(v1, **hosted_seed_build_arguments(hosted_payload))
             if canonical_bytes(validate_manifest_payload(manifest, limits=limits_for_game(GAME))) != \
                     canonical_bytes(hosted_payload):

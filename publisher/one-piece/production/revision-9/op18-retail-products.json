@@ -1,0 +1,7 @@
+{"schemaVersion": 1, "reviewDate": "2026-12-02", "reviewStatus": "post-release-marketplace-evidence",
+ "products": [{"productID": "product:bandai-series:569118", "label": "The Dominance of God [OP-18]",
+   "releaseDate": "2026-11-20", "prefix": "OP18", "manufacturerCaptureID": "bandai-op18",
+   "manufacturerListURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118",
+   "retailerGroupID": "24833", "retailerStartURL": "https://coretcg.com/Products/0/68/24833/The-Dominance-of-God?l=144&stockStatus=0",
+   "retailerCaptureFiles": ["op18-retailer-all.html"],
+   "cards": [{"printedNumber": "OP18-001", "artworkAlias": "OP18-001", "isReprint": false, "excludedArtworkAliases": []}]}]}

@@ -19,6 +19,7 @@ on:
       - "scripts/catalog_hosting_cache.py"
       - "scripts/cloudflare_cache.py"
       - "scripts/r2_catalog_publish.py"
+      - "scripts/publish_catalog.py"
       - "scripts/verify_hosting_cache.py"
       - "scripts/market_price_feeds.py"
       - "scripts/market_price_rollback.py"
@@ -40,6 +41,7 @@ on:
       - "scripts/tests/test_classify_magic_catalog_change.py"
       - "scripts/tests/test_verify_magic_shadow_parity.py"
       - "scripts/tests/test_r2_catalog_publish.py"
+      - "scripts/tests/test_publish_catalog.py"
       - "scripts/tests/test_catalog_release_preflight.py"
       - "scripts/tests/test_magic_publication_environment.py"
       - "scripts/tests/test_magic_catalog_workflow.py"
@@ -124,7 +126,7 @@ jobs:
       - name: Test Magic v2 release preparation and publication tools
         run: |
           export MAGIC_CATALOG_PUBLISHER="$(swift build -c release --package-path MagicCatalogCore --show-bin-path)/magic-catalog-publisher"
-          for suite in test_magic_v2_release test_build_magic_catalog test_classify_magic_catalog_change test_verify_magic_shadow_parity test_r2_catalog_publish test_catalog_release_preflight; do
+          for suite in test_magic_v2_release test_publish_catalog test_build_magic_catalog test_classify_magic_catalog_change test_verify_magic_shadow_parity test_r2_catalog_publish test_catalog_release_preflight; do
             python3 -m unittest discover -s scripts/tests -p "$suite.py" -v
           done
       - name: Verify the committed genesis pointer and seed
@@ -1071,17 +1073,16 @@ jobs:
           : "${AWS_SECRET_ACCESS_KEY:?Set R2_SECRET_ACCESS_KEY in r2-catalog-production}"
           work="$RUNNER_TEMP/magic-v2-publication"
           report="$RUNNER_TEMP/magic-v2-cache-verification.json"
+          mode=()
           if [[ "$GENESIS" == true ]]; then
-            mode=(--sharded-genesis)
-          else
-            anchor="$(shasum -a 256 TradingCardScanner/MagicCatalogV2Seed/manifest.json | awk '{print $1}')"
-            mode=(--sharded-bundled-anchor "$anchor")
+            mode=(--genesis)
           fi
           rc=0
-          python3 scripts/r2_catalog_publish.py --primary-catalog magic/v2 \
-            --site "$work/site" --catalog-metadata "$work/catalog-publish-metadata.json" \
-            --public-base "$MAGIC_V2_PRODUCTION_ORIGIN" --sharded-verifier "$RUNNER_TEMP/catalog-publisher" \
-            --sharded-keys "$RUNNER_TEMP/keys.json" --cache-report "$report" --verify-all "${mode[@]}" || rc=$?
+          # The shared tool supplies the pin and the bundled-seed anchor (completion plan D1).
+          python3 scripts/publish_catalog.py magic publish \
+            --site "$work/site" --metadata "$work/catalog-publish-metadata.json" \
+            --public-base "$MAGIC_V2_PRODUCTION_ORIGIN" --publisher "$RUNNER_TEMP/catalog-publisher" \
+            --cache-report "$report" "${mode[@]}" || rc=$?
           if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
           status="$(jq -er .cacheStatus "$report")"
           echo 'origin_verified=true' >> "$GITHUB_OUTPUT"
