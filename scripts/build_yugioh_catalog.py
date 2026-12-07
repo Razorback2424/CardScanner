@@ -787,6 +787,35 @@ def all_printings(seed):
     return seed["printings"] + seed.get("referencePrintings", [])
 
 
+def keep_published_prices(seed, previous):
+    """Ship no new bundled TCGCSV price snapshot (completion plan decision O6).
+
+    Until commercial licensing for mirrored prices is settled, every provider
+    quote a published printing carried stays exactly as published, with its
+    snapshot hash and timestamp. A provider observation that was never
+    published keeps its membership evidence but no quote. Independently
+    reviewed receipts are the owner's own evidence and are left alone.
+    Returns how many observations changed.
+    """
+    if not previous:
+        return 0
+    prior = {(row["id"], m["e"], m["t"]): m for row in all_printings(previous) for m in row.get("m") or []}
+    changed = 0
+    for row in all_printings(seed):
+        for m in row.get("m") or []:
+            if m["t"] == "independentlyReviewed":
+                continue
+            published = prior.get((row["id"], m["e"], m["t"]))
+            fields = {key: published[key] for key in ("q", "h", "s", "st")} if published else {"q": None}
+            if any(m.get(key) != value for key, value in fields.items()):
+                m.update(fields)
+                changed += 1
+    if changed:
+        seed["generation"] = ""
+        seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]
+    return changed
+
+
 def keep_published_cards(seed, previous):
     """Keep every published printing on the card it was published with.
 
@@ -1066,6 +1095,7 @@ def main():
         reviewed_dates=release_dates, passcode_corrections=printing_corrections.get("canonicalPasscodes"),
         product_hashes=product_hashes)
     stats["keptPublishedCard"] = len(keep_published_cards(seed, previous))
+    stats["keptPublishedPrices"] = keep_published_prices(seed, previous)
     stats["releaseCalendar"] = {"url": calendar["url"], "sha256": calendar["sha256"],
                                 "datedGroups": sum(bool(group["d"]) for group in seed["sets"])}
     stats["printingInventoryDriftGroups"] = sorted({p["groupID"] for p in profiles} - {i["groupID"] for i in inventories})
