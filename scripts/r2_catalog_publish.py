@@ -319,14 +319,19 @@ def read_catalog_envelope(path, limit):
 def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     """Trusted fresh-install anchor for the Swift verifier.
 
-    Yu-Gi-Oh! anchors to its bundled v1 seed. Magic has no v1 card catalog: its
-    app bundles the signed manifest of a published revision, so later revisions
-    must name that envelope digest, and only revision 1 may stand alone.
+    Yu-Gi-Oh! anchors to its bundled v1 seed, and after a seed refresh also to
+    the signed hosted manifest the app bundles. Magic has no v1 card catalog:
+    its app bundles the signed manifest of a published revision, so later
+    revisions must name that envelope digest, and only revision 1 may stand alone.
     """
     if game == "yugioh":
-        if bundle is None or bundled_anchor or genesis:
-            raise PublishError("Yu-Gi-Oh! sharded publication anchors only to --sharded-bundle")
-        return ["--bundle", str(bundle)]
+        if bundle is None or genesis:
+            raise PublishError("Yu-Gi-Oh! sharded publication anchors to --sharded-bundle")
+        if not bundled_anchor:
+            return ["--bundle", str(bundle)]
+        if not SHA256_RE.fullmatch(bundled_anchor):
+            raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
+        return ["--bundle", str(bundle), "--bundled-anchor", bundled_anchor]
     if game != "magic" or bundle is not None or bool(bundled_anchor) == genesis:
         raise PublishError("Magic sharded publication needs exactly one of --sharded-bundled-anchor "
                            "or --sharded-genesis")
