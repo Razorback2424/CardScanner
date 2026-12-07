@@ -396,7 +396,10 @@ struct CardGameRuntimeContainer: Sendable {
         // this preparation (launch or an explicit retry) reads the seed again.
         YuGiOhCatalog.bundledStore.discardFailedLoad()
         do {
-            modules.append(try measured(.lorcana) { try LorcanaDiscoveryCatalog.bundledMarket.get().runtime })
+            modules.append(try measured(.lorcana) {
+                // Off by default; any v2 failure keeps the plain bundled catalog.
+                try LorcanaCatalogV2Bootstrap.configuredRuntime() ?? LorcanaDiscoveryCatalog.bundledMarket.get().runtime
+            })
         } catch {
             Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
                 .error("Lorcana discovery seed rejected; existing games remain available")
