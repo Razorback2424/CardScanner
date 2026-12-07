@@ -108,6 +108,19 @@ The order puts the lowest risk first:
 | D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
 
+**D1/D7 progress (2026-12-07).**
+
+Done:
+- [`docs/catalog-delivery.md`](../catalog-delivery.md), the shared publishing tool `scripts/publish_catalog.py` and the shared workflow `catalog-publication.yml` cover Yu-Gi-Oh! and Magic.
+- Magic's daily R2 publish step calls the tool.
+
+Change from the plan: the tool has no `--local` flag. Its commands run the same locally and in Actions, so a flag would add nothing.
+
+Still open:
+- The price publication workflow.
+- Archiving the per-game hosting sections under `docs/legacy/`.
+- Removing `yugioh-v2-publication.yml` once `catalog-publication.yml` has published Yu-Gi-Oh! once.
+
 ## Owner decisions and actions
 
 | ID | Item | Needed before |
