@@ -1530,7 +1530,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\nset -- \nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

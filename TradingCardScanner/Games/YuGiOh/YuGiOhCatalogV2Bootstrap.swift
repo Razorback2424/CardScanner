@@ -180,9 +180,11 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         continuations.removeValue(forKey: id)
     }
 
+    /// Hosted revisions below this are never installed: neither an older
+    /// persisted v1 release nor a refreshed seed's own revision is undone.
     private func legacyBaselineRevision() async -> Int? {
         await loadLegacyV1FallbackIfNeeded()
-        return legacyV1Revision
+        return [legacyV1Revision, bundledFallback.publicationRevision].compactMap { $0 }.max()
     }
 
     private func legacyBaselineAnchors() async -> Set<String> {
@@ -269,8 +271,10 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         do {
             let baselineCatalog = activeCatalog
             let baselineRevision = activeRevision
-            decoded = try await channel.withLastAcknowledgedRelease { release in
+            decoded = try await channel.withLastAcknowledgedRelease { release -> (YuGiOhCatalog, Int, GameCatalogSnapshot)? in
                 let revision = release.pointer.payload.revision
+                // A refreshed seed supersedes the older release an earlier build installed.
+                guard revision >= baselineRevision else { return nil }
                 let catalog = try Self.decodeCatalog(
                     manifest: release.manifest,
                     shardURLsByID: release.shardURLsByID,
@@ -497,6 +501,10 @@ enum YuGiOhCatalogV2Bootstrap {
         let seedManifest = try YuGiOhBundledLaunch.verifiedSeedManifest(bundle: bundle)
         guard let legacyAnchorSHA256 = seedManifest.payload.legacyV1AnchorSHA256 else {
             throw ConfigurationError.seed
+        }
+        var bundled = bundled
+        if let revision = YuGiOhBundledLaunch.seedRevision(seedManifest) {
+            bundled.publicationRevision = revision
         }
 
         let rootBase = applicationSupportURL

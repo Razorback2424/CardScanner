@@ -30,6 +30,8 @@ from catalog_sharding import (
 )
 
 GAME = "yugioh"
+# A committed signed hosted manifest that replaces the generated bundled seed manifest.
+HOSTED_SEED_MANIFEST_NAME = "hosted-manifest.json"
 VALID_EDITIONS = frozenset({"yugioh1stEdition", "yugiohUnlimited", "yugiohLimited"})
 VALID_MEMBERSHIP_TYPES = frozenset({"providerMarket", "providerListing", "independentlyReviewed"})
 
@@ -701,6 +703,39 @@ def _read_limited(path: Path, limit: int) -> bytes:
     return raw
 
 
+def load_hosted_seed_manifest(path: Path) -> tuple[bytes, dict[str, Any]]:
+    """Read the signed manifest of an approved hosted revision to bundle as the seed.
+
+    Checks the envelope framing only; the app verifies the signature against
+    its production pin before trusting the bundled seed, and the build fails
+    unless the committed v1 catalog rebuilds exactly this manifest's payload.
+    """
+    limits = limits_for_game(GAME)
+    raw = _read_limited(path, limits.maximum_manifest_bytes)
+    payload = validate_manifest_payload(json.loads(validate_signed_envelope_bytes(
+        raw, game=GAME, require_production_key=True, max_bytes=limits.maximum_manifest_bytes,
+    )), limits=limits)
+    if payload["game"] != GAME or payload["status"] != "approved":
+        raise ValueError("A refreshed Yu-Gi-Oh! seed must be an approved hosted revision")
+    if not payload.get("legacyV1AnchorSHA256"):
+        raise ValueError("A refreshed Yu-Gi-Oh! seed must keep its v1 anchor")
+    return raw, payload
+
+
+def hosted_seed_build_arguments(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """The `build_yugioh_v2_from_v1` arguments that reproduce a hosted manifest."""
+    return {
+        "revision": payload["revision"],
+        "status": payload["status"],
+        "review_id": payload.get("reviewID"),
+        "parent_revision": payload.get("parentRevision"),
+        "parent_manifest_sha256": payload.get("parentManifestSHA256"),
+        "checkpoint_base_sha256": payload.get("checkpointBaseSHA256"),
+        "legacy_v1_anchor_sha256": payload["legacyV1AnchorSHA256"],
+        "ancestors": payload.get("ancestors"),
+    }
+
+
 def printing_identities(document: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     """The identity fields `YuGiOhCatalog.Printing.preservesIdentity` compares, by printing ID."""
     cards = document["cards"]
@@ -794,6 +829,8 @@ def main(argv: list[str] | None = None) -> int:
                          help="Published yugioh/v2/manifests/<sha256>.json of revision N, for revision N + 1")
     build_p.add_argument("--app-bundle", action="store_true",
                          help="Replace the generated app resource with a bundled manifest and its shards")
+    build_p.add_argument("--hosted-manifest", type=Path,
+                         help="With --app-bundle: bundle this signed approved manifest, rebuilt exactly from --input")
 
     verify_p = subparsers.add_parser("verify", help="Verify a v2 sharded Yu-Gi-Oh! catalog directory")
     verify_p.add_argument("--input-dir", type=Path, required=True)
@@ -806,6 +843,8 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--parent-manifest requires approved status and --bundled-v1")
         if args.status == "approved" and args.revision > 1 and args.parent_manifest is None:
             parser.error("Approved revisions above 1 require --parent-manifest")
+        if args.hosted_manifest is not None and not args.app_bundle:
+            parser.error("--hosted-manifest requires --app-bundle")
         if args.app_bundle:
             if args.status != "bundled":
                 parser.error("--app-bundle requires bundled status")
@@ -813,7 +852,7 @@ def main(argv: list[str] | None = None) -> int:
                 parser.error("--output-dir cannot contain the publisher input")
             if args.output_dir.is_symlink() or (args.output_dir.exists() and (
                 not args.output_dir.is_dir()
-                or any(child.name not in {"catalog.json", "manifest.json", GAME}
+                or any(child.name not in {"catalog.json", "manifest.json", HOSTED_SEED_MANIFEST_NAME, GAME}
                        for child in args.output_dir.iterdir())
             )):
                 parser.error("--output-dir contains files outside the generated Yu-Gi-Oh! seed")
@@ -829,20 +868,33 @@ def main(argv: list[str] | None = None) -> int:
             if problems:
                 print("Refusing a revision the app would reject: " + "; ".join(problems), file=sys.stderr)
                 return 1
-        manifest, shard_bytes = build_yugioh_v2_from_v1(
-            v1,
-            revision=args.revision,
-            status=args.status,
-            review_id=args.review_id,
-            legacy_v1_anchor_sha256=sha256_hex(anchor_bytes) if anchor_bytes is not None else None,
-            **ancestry,
-        )
+        hosted_raw: bytes | None = None
+        if args.hosted_manifest is not None:
+            hosted_raw, hosted_payload = load_hosted_seed_manifest(args.hosted_manifest)
+            manifest, shard_bytes = build_yugioh_v2_from_v1(v1, **hosted_seed_build_arguments(hosted_payload))
+            if canonical_bytes(validate_manifest_payload(manifest, limits=limits_for_game(GAME))) != \
+                    canonical_bytes(hosted_payload):
+                print("Refusing the refreshed seed: the committed catalog does not rebuild the hosted "
+                      f"revision {hosted_payload['revision']} manifest exactly", file=sys.stderr)
+                return 1
+        else:
+            manifest, shard_bytes = build_yugioh_v2_from_v1(
+                v1,
+                revision=args.revision,
+                status=args.status,
+                review_id=args.review_id,
+                legacy_v1_anchor_sha256=sha256_hex(anchor_bytes) if anchor_bytes is not None else None,
+                **ancestry,
+            )
         if args.app_bundle:
             args.output_dir.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=args.output_dir.parent, prefix=".yugioh-seed-") as scratch:
                 tree = Path(scratch) / "seed"
                 write_sharded_tree(tree, manifest=manifest, shard_bytes_by_path=shard_bytes,
                                    write_immutable_manifest=False)
+                if hosted_raw is not None:
+                    # The app trusts the signed envelope itself, so bundle its exact bytes.
+                    (tree / "manifest.json").write_bytes(hosted_raw)
                 if args.output_dir.exists():
                     shutil.rmtree(args.output_dir)
                 tree.rename(args.output_dir)
