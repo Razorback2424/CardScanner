@@ -487,7 +487,7 @@ actor JustTCGTransport {
         if let key { request.setValue(key, forHTTPHeaderField: "x-api-key") }
         // Cloudflare fronts this API and rejects a default client User-Agent
         // with error 1010 — a 403 that reads exactly like an auth failure.
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         if body != nil {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")

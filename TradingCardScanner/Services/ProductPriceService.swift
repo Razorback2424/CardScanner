@@ -391,7 +391,7 @@ actor ProductPriceService {
         // Cloudflare fronts this API and rejects a default client User-Agent
         // with error 1010 — a 403 that reads exactly like an authentication
         // failure. `TCGdexService` sets one for the same reason.
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
         try checkAllowance(await budget.availability(lane: lane))

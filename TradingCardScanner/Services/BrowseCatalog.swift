@@ -3382,7 +3382,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         request.timeoutInterval = 12
         request.cachePolicy = .useProtocolCachePolicy
         if scryfall {
-            request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+            request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
             request.setValue("application/json;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
         }
         return request

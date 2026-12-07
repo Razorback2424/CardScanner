@@ -385,7 +385,7 @@ struct PokemonTCGAPIService: PokemonBulkPriceSource, PokemonSecondarySetSource, 
 
             var request = URLRequest(url: url)
             request.timeoutInterval = 12
-            request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+            request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
 
             guard let data = try await dataRetryingTransientFailures(for: request) else {
@@ -450,7 +450,7 @@ struct PokemonTCGAPIService: PokemonBulkPriceSource, PokemonSecondarySetSource, 
             .appendingPathComponent(encodedID)
         var request = URLRequest(url: url)
         request.timeoutInterval = timeout
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
         guard let data = try await dataRetryingTransientFailures(for: request) else {
@@ -544,7 +544,7 @@ struct PokemonTCGAPIService: PokemonBulkPriceSource, PokemonSecondarySetSource, 
         guard let url = components.url else { throw TCGdexError.invalidURL }
         var request = URLRequest(url: url)
         request.timeoutInterval = 10
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse,
@@ -1017,7 +1017,7 @@ struct ScryfallService: Sendable {
         var request = URLRequest(url: url)
         request.timeoutInterval = 8
         request.cachePolicy = ignoringCache ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy
-        request.setValue("TradingCardScanner/0.1 (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue(ScanStashUserAgent.value, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json;q=0.9,*/*;q=0.8", forHTTPHeaderField: "Accept")
         return request
     }

@@ -2058,6 +2058,14 @@ final class PriceRefreshSnapshotSliceTests: XCTestCase {
                        "A mismatched response is a provider fault, not a miss for these cards")
     }
 
+    func testProviderUserAgentNamesScanStashItsVersionAndWebsite() {
+        XCTAssertEqual(ScanStashUserAgent.make(info: ["CFBundleShortVersionString": "1.2", "CFBundleVersion": "34"]),
+                       "ScanStash/1.2 (build 34; iOS; +https://scan-stash.com)")
+        XCTAssertEqual(ScanStashUserAgent.make(info: [:]), "ScanStash/unknown (iOS; +https://scan-stash.com)")
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        XCTAssertEqual(ScanStashUserAgent.value.hasPrefix("ScanStash/\(version ?? "unknown") "), true)
+    }
+
     func testOneUnreachableMagicBatchReportsAnOutageButOneUnreachablePokemonCardDoesNot() {
         func outcome(_ game: CardGame, _ result: PriceFetchOutcome.Result) -> PriceFetchOutcome {
             .init(printing: .init(game: game, printingID: UUID().uuidString, setCode: "TST", importedIdentity: nil),
