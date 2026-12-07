@@ -518,6 +518,40 @@ final class YuGiOhCandidateDeliveryTests: XCTestCase {
         XCTAssertEqual(fallback.catalog.generation, bundle.generation)
     }
 
+    /// The cases `scripts/tests/test_yugioh_transition_fixtures.py` also runs, so the
+    /// publisher's transition check and the app's agree.
+    func testSharedTransitionFixtureCases() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "transition-cases", withExtension: "json", subdirectory: "YuGiOhDelivery"))
+        let fixture = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let base = try XCTUnwrap(fixture["base"])
+        let cases = try XCTUnwrap(fixture["cases"] as? [[String: Any]])
+        XCTAssertGreaterThanOrEqual(cases.count, 10)
+        func applying(_ value: Any, path: ArraySlice<Any>, edit: [String: Any]) -> Any? {
+            guard let step = path.first else { return (edit["remove"] as? Bool) == true ? nil : edit["value"] }
+            if var object = value as? [String: Any], let key = step as? String {
+                object[key] = applying(object[key] ?? NSNull(), path: path.dropFirst(), edit: edit)
+                return object
+            }
+            if var array = value as? [Any], let index = step as? Int {
+                if let replaced = applying(array[index], path: path.dropFirst(), edit: edit) { array[index] = replaced } else { array.remove(at: index) }
+                return array
+            }
+            return value
+        }
+        let old = try YuGiOhCatalog(data: JSONSerialization.data(withJSONObject: base))
+        for testCase in cases {
+            let name = try XCTUnwrap(testCase["name"] as? String)
+            var document: Any = base
+            for edit in try XCTUnwrap(testCase["edits"] as? [[String: Any]]) {
+                document = try XCTUnwrap(applying(document, path: ArraySlice(try XCTUnwrap(edit["path"] as? [Any])), edit: edit), name)
+            }
+            let new = try YuGiOhCatalog(data: JSONSerialization.data(withJSONObject: document))
+            let reviewed = try XCTUnwrap(testCase["reviewedSameSnapshot"] as? Bool)
+            let accepted = (try? YuGiOhCatalog.validateTransition(from: old, to: new, reviewedSameSnapshot: reviewed)) != nil
+            XCTAssertEqual(accepted, try XCTUnwrap(testCase["accepted"] as? Bool), name)
+        }
+    }
+
     func testSignedStaleIdentityDriftUnknownKeysAndFutureCandidatesFailClosed() throws {
         let key = Curve25519.Signing.PrivateKey()
         let original = try YuGiOhFixture.catalog()

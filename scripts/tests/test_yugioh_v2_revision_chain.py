@@ -19,13 +19,21 @@ import yugioh_catalog_v2 as ygo_v2  # noqa: E402
 from test_catalog_sharding import PRINT_1_UUID, _sample_v1_catalog  # noqa: E402
 
 
+def pin_anchor(bundled: Path) -> Path:
+    """A publication anchor file pinning `bundled` as revision 1's v1 catalog."""
+    path = bundled.parent / f"{bundled.stem}-publication-anchor.json"
+    path.write_text(json.dumps({"legacyV1AnchorSHA256": sharding.sha256_hex(bundled.read_bytes())}))
+    return path
+
+
 def _publish(site: Path, catalog: dict, bundled: Path, revision: int, parent: Path | None = None) -> tuple[int, Path]:
     """Build an approved revision and store a structurally signed manifest, as R2 serves it."""
     source = site.parent / f"input-{revision}.json"
     source.write_text(json.dumps(catalog))
     tree = site.parent / f"tree-{revision}"
     arguments = ["build", "--input", str(source), "--output-dir", str(tree), "--revision", str(revision),
-                 "--status", "approved", "--review-id", f"review-{revision}", "--bundled-v1", str(bundled)]
+                 "--status", "approved", "--review-id", f"review-{revision}", "--bundled-v1", str(bundled),
+                 "--publication-anchor", str(pin_anchor(bundled))]
     if parent is not None:
         arguments += ["--parent-manifest", str(parent)]
     stderr = io.StringIO()
@@ -139,7 +147,8 @@ class YuGiOhV2RevisionChainTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(ygo_v2.main(["build", "--input", str(source), "--output-dir", str(tree),
                                           "--revision", "2", "--status", "approved", "--review-id", "r",
-                                          "--parent-manifest", str(first)]), 0)
+                                          "--parent-manifest", str(first),
+                                          "--publication-anchor", str(pin_anchor(self.bundled))]), 0)
         payload = json.loads((tree / "manifest.json").read_bytes())
         self.assertEqual(payload["legacyV1AnchorSHA256"], sharding.sha256_hex(self.bundled.read_bytes()))
 

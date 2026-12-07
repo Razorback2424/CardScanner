@@ -1,0 +1,455 @@
+{
+ "description": "Shared Yu-Gi-Oh! catalog transition cases. scripts/tests/test_yugioh_transition_fixtures.py and YuGiOhIntegrationTests.testSharedTransitionFixtureCases both apply each case's edits to `base` and expect `accepted`.",
+ "base": {
+  "schemaVersion": 1,
+  "generation": "yugioh-en-sample1234",
+  "capturedAt": "2026-11-21T18:54:00Z",
+  "policyVersion": "yugioh-provider-membership-v1-2026-10-21",
+  "sets": [
+   {
+    "g": 100,
+    "n": "Alpha Set",
+    "a": "ALPH",
+    "d": "2024-01-01"
+   },
+   {
+    "g": 200,
+    "n": "Beta Set",
+    "a": "BETA",
+    "d": "2025-02-01"
+   },
+   {
+    "g": -1,
+    "n": "Ref Only",
+    "a": "REFS",
+    "d": "2023-05-01",
+    "ref": "promo-ref"
+   }
+  ],
+  "cards": [
+   {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "n": "Blue-Eyes",
+    "pc": [
+     89631139
+    ]
+   },
+   {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "n": "Dark Magician",
+    "pc": [
+     46986414
+    ]
+   }
+  ],
+  "printings": [
+   {
+    "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+    "c": "ALPH-EN001",
+    "g": 100,
+    "k": 0,
+    "r": "Ultra Rare",
+    "art": null,
+    "p": 50001,
+    "pn": "Blue-Eyes",
+    "e": [
+     "yugioh1stEdition",
+     "yugiohUnlimited"
+    ],
+    "ec": true,
+    "ee": "konami-checklist",
+    "pe": [
+     "yugioh1stEdition"
+    ],
+    "m": [
+     {
+      "e": "yugioh1stEdition",
+      "t": "providerMarket",
+      "q": 12.5,
+      "h": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "s": "2026-11-20T00:00:00Z",
+      "st": "providerSnapshot"
+     },
+     {
+      "e": "yugiohUnlimited",
+      "t": "providerListing",
+      "h": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "s": "2026-11-20T00:00:00Z"
+     }
+    ],
+    "ir": null,
+    "canonicalLink": "linked",
+    "correspondence": "verified"
+   },
+   {
+    "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+    "c": "BETA-EN001",
+    "g": 200,
+    "k": 1,
+    "r": "Common",
+    "art": null,
+    "p": 50002,
+    "pn": "Dark Magician",
+    "e": [
+     "yugiohUnlimited"
+    ],
+    "ec": true,
+    "ee": "konami-checklist",
+    "pe": [
+     "yugiohUnlimited"
+    ],
+    "m": [
+     {
+      "e": "yugiohUnlimited",
+      "t": "providerMarket",
+      "q": 0.75,
+      "h": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "s": "2026-11-19T12:00:00Z",
+      "st": "providerSnapshot"
+     }
+    ],
+    "ir": null,
+    "canonicalLink": "linked"
+   }
+  ],
+  "referencePrintings": [
+   {
+    "id": "cccccccc-cccc-4ccc-8ccc-ccccccccccc3",
+    "c": "REFS-EN001",
+    "g": -1,
+    "k": 0,
+    "r": "Promo",
+    "art": null,
+    "pn": "Blue-Eyes",
+    "e": [
+     "yugiohLimited"
+    ],
+    "ec": false,
+    "pe": [],
+    "m": [
+     {
+      "e": "yugiohLimited",
+      "t": "independentlyReviewed",
+      "h": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "s": "2026-11-18T00:00:00Z"
+     }
+    ],
+    "ir": null,
+    "canonicalLink": "linked"
+   }
+  ],
+  "incompleteCodes": [
+   "REFS-EN001"
+  ],
+  "autoEligibleCodes": [
+   "ALPH-EN001"
+  ]
+ },
+ "cases": [
+  {
+   "name": "unchanged catalog, same generation",
+   "reviewedSameSnapshot": false,
+   "edits": [],
+   "accepted": true
+  },
+  {
+   "name": "same generation: a field the app ignores (correspondence) changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "printings",
+      0,
+      "correspondence"
+     ],
+     "value": "reviewed"
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "name": "same generation: printing image changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "printings",
+      0,
+      "img"
+     ],
+     "value": "https://images.example/alpha_200w.jpg"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "same generation: card name changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "cards",
+      0,
+      "n"
+     ],
+     "value": "Blue-Eyes White Dragon"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "same generation: membership quote changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "printings",
+      1,
+      "m",
+      0,
+      "q"
+     ],
+     "value": 0.8
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "same generation: set name changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "sets",
+      0,
+      "n"
+     ],
+     "value": "Alpha Set (corrected)"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "same generation: auto-eligible codes change",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "autoEligibleCodes"
+     ],
+     "value": [
+      "ALPH-EN001",
+      "BETA-EN001"
+     ]
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "same generation: editions reordered only",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "printings",
+      0,
+      "e"
+     ],
+     "value": [
+      "yugiohUnlimited",
+      "yugioh1stEdition"
+     ]
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "name": "new generation, same capture, not reviewed",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-corrected5678"
+    },
+    {
+     "path": [
+      "sets",
+      0,
+      "n"
+     ],
+     "value": "Alpha Set (corrected)"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "reviewed same-snapshot correction of display fields",
+   "reviewedSameSnapshot": true,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-corrected5678"
+    },
+    {
+     "path": [
+      "sets",
+      0,
+      "n"
+     ],
+     "value": "Alpha Set (corrected)"
+    },
+    {
+     "path": [
+      "printings",
+      0,
+      "img"
+     ],
+     "value": "https://images.example/alpha_200w.jpg"
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "name": "reviewed same-snapshot correction that changes a printing identity",
+   "reviewedSameSnapshot": true,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-corrected5678"
+    },
+    {
+     "path": [
+      "printings",
+      1,
+      "r"
+     ],
+     "value": "Rare"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "reviewed same-snapshot correction that drops a printing",
+   "reviewedSameSnapshot": true,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-corrected5678"
+    },
+    {
+     "path": [
+      "printings",
+      1
+     ],
+     "remove": true
+    },
+    {
+     "path": [
+      "autoEligibleCodes"
+     ],
+     "value": [
+      "ALPH-EN001"
+     ]
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "reviewed same-snapshot correction that moves capture backwards",
+   "reviewedSameSnapshot": true,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-corrected5678"
+    },
+    {
+     "path": [
+      "capturedAt"
+     ],
+     "value": "2026-11-20T00:00:00Z"
+    }
+   ],
+   "accepted": false
+  },
+  {
+   "name": "later capture: display metadata changes",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-later5678"
+    },
+    {
+     "path": [
+      "capturedAt"
+     ],
+     "value": "2026-12-10T00:00:00Z"
+    },
+    {
+     "path": [
+      "printings",
+      0,
+      "img"
+     ],
+     "value": "https://images.example/alpha_200w.jpg"
+    },
+    {
+     "path": [
+      "cards",
+      0,
+      "n"
+     ],
+     "value": "Blue-Eyes White Dragon"
+    }
+   ],
+   "accepted": true
+  },
+  {
+   "name": "later capture: reference printing gains a market binding",
+   "reviewedSameSnapshot": false,
+   "edits": [
+    {
+     "path": [
+      "generation"
+     ],
+     "value": "yugioh-en-later5678"
+    },
+    {
+     "path": [
+      "capturedAt"
+     ],
+     "value": "2026-12-10T00:00:00Z"
+    },
+    {
+     "path": [
+      "referencePrintings",
+      0,
+      "p"
+     ],
+     "value": 50003
+    },
+    {
+     "path": [
+      "referencePrintings",
+      0,
+      "pg"
+     ],
+     "value": 100
+    }
+   ],
+   "accepted": true
+  }
+ ]
+}

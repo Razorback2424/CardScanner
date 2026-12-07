@@ -146,14 +146,15 @@ Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
 **Gaps before removing the v1 path (Stage 5):**
 - **Revision M + 1 (done 2026-12-06, not yet rehearsed against staging).** `yugioh_catalog_v2.py build --status approved --revision <M+1> --review-id <review> --parent-manifest <site>/yugioh/v2/manifests/<M's digest>.json --input <corrected v1 catalog>` builds it:
   - It names revision M as its parent, carries M's ancestry plus M itself, and inherits revision 1's v1 anchor from M. Both followers of the channel and fresh installs accept it. `--bundled-v1` is optional; if given, it must match that anchor. After a seed refresh the app's `catalog.json` is a later revision's, so omit it.
-  - Before building, it rebuilds M from the published tree and applies the app's `validateTransition` rules: no dropped printing, no identity change, and no capture date earlier than M's.
+  - Before building, it rebuilds M from the published tree and applies the app's `validateTransition` rules: no dropped printing, no identity change, and no capture date earlier than M's. A revision that keeps M's generation must match M in every field the app decodes; a later capture, or a reviewed same-snapshot correction, may change display fields. Python and Swift run the same cases from `TestFixtures/YuGiOhDelivery/transition-cases.json`.
+  - An approved revision must carry revision 1's v1 anchor, pinned in `publisher/yugioh/v2-publication-anchor.json`. The pin does not change when the bundled seed is refreshed.
   - Sign it with `sign-v2` and prepare R2 metadata with revision M as predecessor. Then publish through the same dry run and approval as revision 1.
   - Still open: a staging rehearsal with an app that follows the channel. `catalog_roll_forward.py` stays v1-only.
 - **Bundled-seed refresh (done 2026-12-07).** An app build can bundle approved hosted revision K. A build reverted to it then covers every printing up to K. It needs two committed files in `TradingCardScanner/YuGiOhCatalogSeed/`:
   1. Replace `catalog.json` with the exact v1 catalog revision K was built from.
   2. Add `hosted-manifest.json`, a byte-for-byte copy of `yugioh/v2/manifests/<K's digest>.json` from the published site.
 
-  The seed build phase then rebuilds K's shards from `catalog.json`. It fails unless they reproduce the signed payload exactly, and it bundles the signed envelope unchanged. No shard files are committed.
+  The seed build phase then rebuilds K's shards from `catalog.json`. It reruns when `hosted-manifest.json` is added, changed or removed, including in incremental builds, and it refuses a manifest whose v1 anchor is not the pinned revision 1 anchor. It fails unless they reproduce the signed payload exactly, and it bundles the signed envelope unchanged. No shard files are committed.
 
   At launch, the app verifies that envelope against the production pin. That signed manifest becomes the install anchor, and K becomes the lowest revision the channel installs:
   - Hosted revisions below K are refused, and K itself is accepted.
@@ -161,14 +162,16 @@ Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
   - An install that already followed revision 1 launches on the newer seed and continues from there.
   - The v1 anchor of revision 1 stays in the manifest, so the legacy v1 migration still verifies.
 
-  Rebuild the app after a refresh, and run `Stage3YuGiOhDeliveryDrillTests` and the parity tests. Known cost: a fresh install still downloads revision K once, although it matches the bundled seed. Magic's signed seed behaves the same way.
+  Rebuild the app after a refresh, and run `Stage3YuGiOhDeliveryDrillTests` and the parity tests. An authority build skips downloading the release its seed already bundles. A shadow-validation build still downloads and checks it, because that check is the purpose of shadow mode.
 - **Publication compatibility check (done 2026-12-07, completion plan B3).** `scripts/catalog_compatibility.py yugioh --target <catalog>` fails when any printing in the reviewed collection baseline (`TestFixtures/CollectionPrintingBaseline/yugioh.txt.zlib`), or in a supplied redacted ID list (`--ids`, one UUID per line), is missing from the target. The target can be a v1 `catalog.json`, a v2 tree, a published site or a content-addressed manifest. The publication workflow runs it on every candidate before the dry run or publish.
   - For a revert, run it with `--target` set to the bundled seed of the build you would ship. That is its `YuGiOhCatalogSeed/catalog.json`, which after a refresh is revision K's catalog.
   - The app's own check below covers the printings a particular collection holds.
   - After a seed refresh the workflow also passes the bundled signed manifest's digest as an anchor, so revision K + 1 verifies.
+  - The workflow and `r2_catalog_publish.py` then run `verify-v2` a second time with only the pinned revision 1 anchor, so every candidate must still install on builds that bundle revision 1's catalog.
 - **Owned-printing check (done 2026-12-06).** Settings → Diagnostics → Export Sync Diagnostics now includes `yugiohRollback`:
-  - `ownedPrintingCount` and `outsideBundledSeedCount` give the owned Yu-Gi-Oh! printings, and how many of them are outside this build's bundled seed.
-  - `revertIsSafe` is true when that second count is zero.
+  - `ownedPrintingCount` and `outsideBundledSeedCount` give the owned Yu-Gi-Oh! printings, and how many of them are outside this build's bundled seed. Raw and graded cards both count; a graded card counts by its underlying printing.
+  - `unverifiableRowCount` counts raw or graded rows that name no printing ID the check can verify, such as a graded row saved without its underlying printing.
+  - `revertIsSafe` is true only when both `outsideBundledSeedCount` and `unverifiableRowCount` are zero.
   - The export contains counts only. Read it before step 2.
   - On the publication side, the revision M + 1 build refuses any revision that drops a printing an app may hold.
 

@@ -229,6 +229,16 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         }
     }
 
+    func testTheShadowStoreStillDownloadsTheHostedReleaseItShadows() async throws {
+        let shadow = try coordinator(.localShadow)
+        server.publish(bundled)
+        let result = await shadow.refresh(force: true)
+        XCTAssertNotEqual(result, .alreadyCurrent(revision: 1), "Shadow mode never takes the bundled-seed shortcut")
+        XCTAssertGreaterThan(server.requestCount, 1, "The manifest and shards are downloaded and verified")
+        let current = await revision(shadow)
+        XCTAssertEqual(current, 1)
+    }
+
     func testAHostedRevisionThatDoesNotListTheBundledEnvelopeAsAncestorIsRejected() async throws {
         let unrelated = try MagicDrillFixture.release(revision: 1, replacing: [
             "supplement:printing-families": Data(#"{"families":{}}"#.utf8),

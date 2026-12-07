@@ -93,6 +93,11 @@ jobs:
             --keys "$work/keys.json" --site-root "$work/candidate/site" \
             --bundle TradingCardScanner/YuGiOhCatalogSeed/catalog.json "${anchor_args[@]}" \
             --expected-revision "$revision"
+          # Independently of the refreshable seed: builds still bundling revision 1's catalog must chain too.
+          "$work/catalog-publisher" verify-v2 --expected-game yugioh --require-production-key true \
+            --keys "$work/keys.json" --site-root "$work/candidate/site" \
+            --legacy-v1-anchor "$(jq -er .legacyV1AnchorSHA256 publisher/yugioh/v2-publication-anchor.json)" \
+            --expected-revision "$revision"
           # No held printing may stop resolving (completion plan B3).
           python3 scripts/catalog_compatibility.py yugioh --target "$work/candidate/site"
           jq -nS --arg assetId "$ASSET_ID" --arg bucket "$R2_BUCKET_NAME" \

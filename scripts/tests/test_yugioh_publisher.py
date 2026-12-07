@@ -3,9 +3,11 @@
 RFC 8032 test vector only; these bytes must never become production pins.
 """
 import base64
+import contextlib
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -520,6 +522,88 @@ class YuGiOhPublisherTests(unittest.TestCase):
             0,
         )
         self.assertEqual(pointer_path.read_bytes(), rev2_pointer_bytes)
+
+    def test_v2_revision_1_to_2_seed_refresh_then_3_through_the_publishing_tools(self):
+        """Builder, sign-v2 and verify-v2 as the owner and the publication workflow run them."""
+        scripts_dir = Path(__file__).resolve().parents[1]
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import catalog_sharding
+        import yugioh_catalog_v2 as ygo_v2
+
+        # The parent loader requires a production-named key; reuse the RFC 8032 vector under that name.
+        key_id = "yugioh-production-fixture"
+        keys = json.loads(self.keys.read_text())
+        self.keys.write_text(json.dumps({key_id: keys["yugioh-fixture"]}))
+        pinned = self.root / "publication-anchor.json"
+        pinned_sha = hashlib.sha256(self.bundle.read_bytes()).hexdigest()
+        pinned.write_text(json.dumps({"legacyV1AnchorSHA256": pinned_sha}))
+        site = self.root / "chain-site"
+        manifests = site / "yugioh/v2/manifests"
+
+        def build(arguments):
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as error:
+                status = ygo_v2.main(["build", *arguments, "--publication-anchor", str(pinned)])
+            self.assertEqual(status, 0, error.getvalue())
+
+        def release(revision, catalog, parent=None, **anchor):
+            source = self.root / f"chain-input-{revision}.json"
+            source.write_text(json.dumps(catalog))
+            tree = self.root / f"chain-tree-{revision}"
+            build(["--input", str(source), "--output-dir", str(tree), "--revision", str(revision),
+                   "--status", "approved", "--review-id", f"chain-review-{revision}",
+                   *(["--parent-manifest", str(parent)] if parent else ["--bundled-v1", str(self.bundle)])])
+            for shard in (tree / "yugioh/v2/shards").iterdir():
+                target = site / "yugioh/v2/shards" / shard.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(shard.read_bytes())
+            unsigned = self.root / f"chain-unsigned-{revision}.json"
+            unsigned.write_bytes(catalog_sharding.canonical_bytes(json.loads((tree / "manifest.json").read_bytes())))
+            signed = self.run_tool("sign-v2", manifest=unsigned, key_id=key_id, private_key_file=self.private,
+                                   site_root=site, published_at=f"2026-12-0{revision}T00:00:00Z", **anchor)
+            self.assertEqual((signed.returncode, signed.stdout.strip()), (0, str(revision)), signed.stderr)
+            pointer = json.loads(catalog_sharding.validate_signed_envelope_bytes(
+                (site / "yugioh/v2/current.json").read_bytes(), game="yugioh", require_production_key=True,
+                max_bytes=catalog_sharding.limits_for_game("yugioh").maximum_pointer_bytes))
+            return manifests / f"{pointer['manifestSHA256']}.json"
+
+        def later(revision, day):
+            catalog = copy.deepcopy(self.seed)
+            catalog["generation"] = f"yugioh-en-chain-{revision}"
+            catalog["capturedAt"] = f"2026-10-{day}T00:00:00Z"
+            return catalog
+
+        first = release(1, self.seed, bundle=self.bundle)
+        second_catalog = later(2, 21)
+        second = release(2, second_catalog, parent=first, bundle=self.bundle)
+
+        # Refresh the bundled seed to revision 2, as committed: its catalog plus the signed manifest.
+        seed_source = self.root / "YuGiOhCatalogSeed"
+        seed_source.mkdir()
+        (seed_source / "catalog.json").write_text(json.dumps(second_catalog))
+        (seed_source / ygo_v2.HOSTED_SEED_MANIFEST_NAME).write_bytes(second.read_bytes())
+        build(["--app-bundle", "--input", str(seed_source / "catalog.json"),
+               "--hosted-manifest", str(seed_source / ygo_v2.HOSTED_SEED_MANIFEST_NAME),
+               "--output-dir", str(self.root / "app" / "YuGiOhCatalogSeed")])
+        hosted_anchor = hashlib.sha256(second.read_bytes()).hexdigest()
+
+        third = release(3, later(3, 22), parent=second, bundle=seed_source / "catalog.json",
+                        bundled_anchor=hosted_anchor)
+        payload = json.loads(catalog_sharding.decode_url(json.loads(third.read_bytes())["payload"]))
+        self.assertEqual(payload["legacyV1AnchorSHA256"], pinned_sha)
+        self.assertEqual(payload["ancestors"], {"1": first.stem, "2": second.stem})
+
+        # The workflow's two verifications: the refreshed seed, then the pinned anchor alone.
+        refreshed = self.run_tool("verify-v2", site_root=site, expected_revision=3,
+                                  bundle=seed_source / "catalog.json", bundled_anchor=hosted_anchor)
+        self.assertEqual(refreshed.returncode, 0, refreshed.stderr)
+        original = self.run_tool("verify-v2", site_root=site, expected_revision=3, legacy_v1_anchor=pinned_sha)
+        self.assertEqual(original.returncode, 0, original.stderr)
+        # The refreshed catalog alone is not an anchor for revision 3, and a wrong pin fails closed.
+        self.assertNotEqual(self.run_tool("verify-v2", site_root=site, expected_revision=3,
+                                          bundle=seed_source / "catalog.json").returncode, 0)
+        self.assertNotEqual(self.run_tool("verify-v2", site_root=site, expected_revision=3,
+                                          legacy_v1_anchor="f" * 64).returncode, 0)
 
 
 if __name__ == "__main__":

@@ -66,6 +66,9 @@ actor CatalogReleaseChannel {
     private let bundledAnchorSHA256: String?
     private let legacyV1AnchorSHA256: String?
     private let bundledCapturedAt: Date?
+    /// Whether a pointer naming the signed bundled seed may skip its download.
+    /// Never in shadow validation, whose job is to fetch and check the hosted release.
+    private let skipsDownloadOfBundledRelease: Bool
     private let minimumBaselineRevision: (@Sendable () async -> Int?)?
     private let additionalLegacyV1Anchors: (@Sendable () async -> Set<String>)?
     private let cooldown: TimeInterval
@@ -95,6 +98,7 @@ actor CatalogReleaseChannel {
         bundledAnchorSHA256: String? = nil,
         legacyV1AnchorSHA256: String? = nil,
         bundledCapturedAt: Date? = nil,
+        skipsDownloadOfBundledRelease: Bool = true,
         minimumBaselineRevision: (@Sendable () async -> Int?)? = nil,
         additionalLegacyV1Anchors: (@Sendable () async -> Set<String>)? = nil,
         cooldown: TimeInterval = 15 * 60,
@@ -115,6 +119,7 @@ actor CatalogReleaseChannel {
         self.bundledAnchorSHA256 = bundledAnchorSHA256
         self.legacyV1AnchorSHA256 = legacyV1AnchorSHA256
         self.bundledCapturedAt = bundledCapturedAt
+        self.skipsDownloadOfBundledRelease = skipsDownloadOfBundledRelease && rolloutMode == .remoteAuthority
         self.minimumBaselineRevision = minimumBaselineRevision
         self.additionalLegacyV1Anchors = additionalLegacyV1Anchors
         self.cooldown = cooldown
@@ -413,7 +418,8 @@ actor CatalogReleaseChannel {
                 (baselineRev.map { slot.release.payload.revision >= $0 } ?? true) ? slot : nil
             }
             // A signed bundled seed is this exact release: there is nothing to download.
-            if effectiveActiveSlot == nil, !pendingAck,
+            // Shadow validation still downloads and checks it.
+            if skipsDownloadOfBundledRelease, effectiveActiveSlot == nil, !pendingAck,
                let bundledAnchorSHA256,
                verifiedPointer.payload.manifestSHA256 == bundledAnchorSHA256 {
                 lastCheckedAt = now()

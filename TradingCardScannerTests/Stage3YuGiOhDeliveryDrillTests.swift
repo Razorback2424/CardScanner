@@ -797,9 +797,10 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
                                      publicationRevision: YuGiOhBundledLaunch.seedRevision(manifest))
         }
 
-        func coordinator(root: URL, configuration: URLSessionConfiguration) -> YuGiOhCatalogV2Coordinator {
+        func coordinator(root: URL, configuration: URLSessionConfiguration,
+                         rolloutMode: CatalogChannelRolloutMode = .remoteAuthority) -> YuGiOhCatalogV2Coordinator {
             YuGiOhCatalogV2Coordinator(rootURL: root, endpoint: DrillFixture.endpoint,
-                keys: [DrillFixture.keyID: pub], requireProductionKey: false, rolloutMode: .remoteAuthority,
+                keys: [DrillFixture.keyID: pub], requireProductionKey: false, rolloutMode: rolloutMode,
                 bundledFallback: seed, bundledAnchorSHA256: rel2SHA, legacyV1AnchorSHA256: v1Anchor,
                 configuration: configuration)
         }
@@ -858,6 +859,20 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         let next = await fresh.catalog()
         XCTAssertEqual(next.generation, "yugioh-en-seed-r3")
         XCTAssertEqual(next.publicationRevision, 3)
+    }
+
+    func testShadowValidationStillDownloadsAndChecksTheReleaseTheSeedBundles() async throws {
+        let fixture = try RefreshedSeedFixture()
+        let server = DrillServer()
+        let config = makeSessionConfig(server: server)
+        let shadow = fixture.coordinator(root: root.appendingPathComponent("seed-shadow"), configuration: config,
+                                         rolloutMode: .shadowValidation)
+        await server.publish(fixture.rel2, etag: "\"r2\"")
+        let before = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
+        let result = await shadow.refresh(force: true)
+        XCTAssertEqual(result, .shadowValidated(revision: 2), "Shadow mode must not take the bundled-seed shortcut")
+        let after = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
+        XCTAssertEqual(after, before + 1, "The hosted manifest is downloaded and verified")
     }
 
     func testInstallThatFollowedRevisionOneUpgradesToTheRefreshedSeedAndOnward() async throws {

@@ -1,3 +1,12 @@
+# 2026-12-07 — Yu-Gi-Oh! v2 review fixes before the revision 2 rehearsal
+
+Addressed the review findings on #131, #133 and #134; see the [publication plan](docs/plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).
+- Revision 1's v1 anchor is pinned in `publisher/yugioh/v2-publication-anchor.json`. The builder, the R2 publisher and the publication workflow verify every candidate against it, separately from the refreshable `catalog.json`. A script test signs revision 1, revision 2, a seed refresh and revision 3 with the real Swift publisher.
+- The rollback check counts graded cards by their underlying printing. A row it cannot verify makes the revert unsafe.
+- Python's transition check now matches Swift's for unchanged generations and reviewed same-snapshot corrections. Both run `TestFixtures/YuGiOhDelivery/transition-cases.json`.
+- The seed build phase reruns when `hosted-manifest.json` is added, changed or removed.
+- Only authority channels skip downloading the release their seed bundles; shadow validation still downloads and checks it.
+
 # 2026-12-07 — One Piece stamped-finish upgrade
 
 The event-stamp reconciler gained a reviewed upgrade path: a stamped printing an earlier run added as known-unpriced is verified as Normal once its marketplace group lists one Normal lane and the card passes every card-level check again. Replayed against the retained TCGCSV build `2026-12-02T20:05:44+0000`, it verified the 75 OP-18 4th Anniversary gold-stamped singles and Shave (`OP07-094`). `catalog_parity.py one-piece` shows only those 76 printings changed. The [revision 8 candidate](publisher/one-piece/production/revision-8/README.md) is 37.16 MiB of 40 MiB and still unsigned, with 2 ledger rows left (Sleeptids `OP18-093`). Certification is unchanged at 2,682 of 2,969 cards. One Piece Python tests pass; nothing was run on a device.
