@@ -208,8 +208,10 @@ enum LorcanaCatalogV2Keys {
     }
 
     /// Key ID (`lorcana-production-<date>-<nn>`) to its raw Ed25519 public key in
-    /// base64url. Intentionally empty: see owner item O4.
-    static let productionPins: [String: String] = [:]
+    /// base64url. Rollout is controlled independently by the bootstrap configuration.
+    static let productionPins: [String: String] = [
+        "lorcana-production-2026-12-07-01": "nZSopgyB1adDP6jpoBod6JVuOAYLC7jY4J2QwB-bfwo",
+    ]
 
     static func productionKeys(pins: [String: String] = productionPins) throws -> [String: Curve25519.Signing.PublicKey] {
         guard !pins.isEmpty else { throw PinError.productionKeyNotProvisioned }

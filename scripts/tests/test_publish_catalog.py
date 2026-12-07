@@ -106,9 +106,14 @@ class LorcanaPublicationTests(unittest.TestCase):
     setUp = PublishCatalogTests.setUp
     run_with_fake_tools = PublishCatalogTests.run_with_fake_tools
 
-    def test_lorcana_pin_slot_refuses_until_a_key_is_provisioned(self):
-        self.assertEqual(tool.main(["lorcana", "keys", str(self.root / "keys.json")]), 2)
+    def test_lorcana_pin_slot_refuses_empty_and_exports_the_production_pin(self):
+        output = self.root / "keys.json"
+        self.assertEqual(tool.main(["lorcana", "keys", str(output)]), 0)
+        self.assertEqual(list(json.loads(output.read_text())), ["lorcana-production-2026-12-07-01"])
         source = self.root / "LorcanaCatalogV2.swift"
+        source.write_text("static let productionPins: [String: String] = [:]")
+        with self.assertRaisesRegex(ValueError, "No Lorcana production key"):
+            tool.lorcana_keys(source)
         pin = "B" * 43
         source.write_text('static let productionPins: [String: String] = [\n    "lorcana-production-2026-12-07-01": "%s",\n]' % pin)
         self.assertEqual(list(tool.lorcana_keys(source)), ["lorcana-production-2026-12-07-01"])
