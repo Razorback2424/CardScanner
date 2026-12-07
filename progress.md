@@ -1,3 +1,7 @@
+# 2026-12-07 — Track C1: Lorcana on the v2 channel (steps 1–6, not merged)
+
+Branch `claude/lorcana-v2-channel-0bc4b1` from `main` at `5af87923`. It adds the Lorcana v2 builder `scripts/lorcana_catalog_v2.py`, a generated bundled v2 seed (+0.25% app size, simulator Debug), and the `LorcanaCatalogV2` reader, coordinator and bootstrap. It also adds an empty production pin slot that refuses production use (O4). The plain bundled catalog stays the authority, and v2 is off in every configuration. Parity reports no printing, mapping or finish change across 3,576 printings. `CollectionPrintingBaselineTests` passes from both seeds, and `LorcanaCatalogV2Tests` covers the collection upgrade and the failure drills. The O6 review found that no Lorcana source grants redistribution of derived shards. Signing, publication, seed refresh and activation remain; see the [C1 status](docs/plans/offline-catalog-delivery-completion.md#c1--lorcana-status-2026-12-07). No device evidence.
+
 # 2026-12-06 — Offline catalog delivery completion plan
 
 Reconciled the approved plan, owner decisions, `main`, open PRs #96–#129 and live evidence into the [completion plan](docs/plans/offline-catalog-delivery-completion.md). It classifies each remaining requirement and sets the sequence:
