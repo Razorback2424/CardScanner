@@ -130,6 +130,24 @@ gh api --paginate repos/Razorback2424/CardScanner/releases |
 The packer selects the current signed pointer and the immutable files named
 by its manifest, even if the local signer retains older release files.
 
+## Rollback beyond revision 1
+
+Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
+
+**What the app enforces.** The channel refuses a pointer whose revision is lower than the one it accepted (`CatalogReleaseChannel`). `YuGiOhCatalog.validateTransition` refuses any revision that drops a printing, changes an existing printing's identity, or moves the capture date backwards. So a client never returns to an earlier revision's content, and a printing it has accepted stays in its catalog. Rolling the R2 pointer back does nothing for clients that already moved.
+
+**1. A bad hosted revision: fix forward.** Publish revision M + 1 through the normal dry-run and approval. It keeps every printing and identity of revision M and corrects the faulty non-identity fields, such as names, set metadata or images. Its capture date is not earlier than M's. A wrongly added printing cannot be withdrawn from clients that accepted it. It can only be corrected in place. This is why the dry-run review of added printings is the main control.
+
+**2. A client defect in the v2 runtime: revert the activation commit.** The build falls back to the bundled catalog. The accepted v2 store stays on disk and is reused if v2 is turned back on. This is clean only when every owned Yu-Gi-Oh! printing exists in the bundled seed. While the hosted revision equals the seed, as revision 1 does, that always holds. After that:
+- before reverting, check that no owned Yu-Gi-Oh! row names a printing outside that build's bundled seed. If one does, fix the runtime forward instead.
+
+**3. A hosting outage.** The accepted catalog keeps working offline. Stop publication by withholding approval, then restore R2 or point DNS back to Firebase within its rollback window. No client change is needed.
+
+**Gaps before removing the v1 path (Stage 5):**
+- `scripts/catalog_roll_forward.py` prepares Yu-Gi-Oh! v1 candidates only. Extend it to build a v2 revision M + 1 from a corrected v1 input, with the v1 anchor and revision M as parent, and rehearse it against staging with an app following the channel.
+- Design a bundled-seed refresh, so a reverted build covers printings added after revision 1. Hosted manifests anchor to the exact bundled v1 bytes (`legacyV1AnchorSHA256`), so a new seed must stay anchored to the live chain. This is not just a checklist step.
+- Automate the owned-printing check in step 2, for example in the diagnostics export.
+
 ## Build and exercise the physical iPhone acceptance app
 
 On December 6, Xcode built and development-signed the separate

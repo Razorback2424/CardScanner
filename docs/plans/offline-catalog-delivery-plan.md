@@ -341,7 +341,7 @@ Original H's failed run h-h1 is preserved separately (`profile/h-h1-failed-harne
 
 ## Stage 4: offline Magic catalog (Scryfall prices stay)
 
-Approved implementation plan (owner approved D1–D9 on 2026-12-03): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md). The reader and publication workflow are on `main` (#125, #126), and revision 1 is live on R2. The [2026-12-06 cutover reconciliation](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) lists what that branch ports, the activation change, and the owner items that remain: the Scryfall data-rules review (P5) and activation approval.
+Approved implementation plan (owner approved D1–D9 on 2026-12-03): [`offline-catalog-delivery-stage-4.md`](offline-catalog-delivery-stage-4.md). The reader and publication workflow are on `main` (#125, #126), and revision 1 is live on R2. The [2026-12-06 cutover reconciliation](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) lists what that branch ports, the activation change, and the owner's Scryfall data-rules assessment (P5), and the per-game activation change that still needs owner approval.
 
 - New `scripts/build_magic_catalog.py` reads Scryfall's daily bulk `default-cards` file, reusing the streaming approach in `ScryfallBulkCardIndex`. It produces English paper printings as per-set shards and ships through the channel.
 - Browse and scan read the local signed catalog. Scryfall stays the **price** provider (and the image source) through the shared price store and freshness model.

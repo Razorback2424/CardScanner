@@ -8,7 +8,7 @@ Branch `codex/stage-cutover-readiness` ports what did not reach `main`:
 - The Yu-Gi-Oh! authority-cutover collection drill.
 - The `Info.plist` keys without which no build could turn on Yu-Gi-Oh! v2. Production defaults stay off for both games, and the Release gate and a new static test check every activation setting.
 
-Remaining owner items: the Scryfall data-rules review (P5) and per-game activation approval. The [Stage 4 plan](docs/plans/offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) records the table, the activation change, rollback, and Stage 5 entry.
+Owner items: per-game activation approval. The owner's P5 assessment and the Yu-Gi-Oh! rollback strategy beyond revision 1 are recorded; redistribution of processed catalog files remains an open question for Scryfall. The [Stage 4 plan](docs/plans/offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06) records the table, the activation change, rollback, and Stage 5 entry.
 
 # 2026-11-30 — Stage 3 memory acceptance revised by owner
 

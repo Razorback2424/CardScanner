@@ -46,15 +46,32 @@ One commit per game. Each changes two lines in its xcconfig and the matching exp
 
 **Rollback.** Revert the commit and reinstall. Yu-Gi-Oh! returns to its bundled catalog and Magic to `legacy-live`. Neither switch rewrites a collection row, and prices stay with the existing providers: Scryfall for Magic, the v2 mirror for Yu-Gi-Oh!. Magic loses nothing on rollback, because `legacy-live` resolves any Scryfall ID live. For Yu-Gi-Oh!, rollback is clean only while the active hosted revision matches the bundled seed, as revision 1 does. Once a hosted revision adds printings the bundle lacks, fix forward with a new revision instead of reverting.
 
+### P5 · Scryfall data rules assessment (owner, 2026-12-06)
+
+The owner judged the Stage 4 use consistent with the approach the app already follows for Scryfall data:
+
+- **Free access.** Magic catalog data and Scryfall prices stay free to every user. No Browse, scan, price or Magic catalog code checks the Collector Tools entitlement; it gates features the app develops itself.
+- **Sources disclosed.** Each quote names Scryfall as its source (`PriceRecord`). Images still load from Scryfall unchanged, with no cropping or watermarks.
+- **Value added.** Monetization covers the app's own features: scanning, collection management, and Collector Tools. The catalog adds offline delivery, collection-safe identities, printing families and routing on top of Scryfall's fields.
+- **Agent string.** Requests now identify as `ScanStash/<version> (build <n>; iOS; +https://scan-stash.com)`, built from the installed app's version (`ScanStashUserAgent`). This replaces the static `TradingCardScanner/0.1 (iOS)`.
+
+**Remaining ambiguity: public redistribution of processed catalog files.** The signed Magic manifest and shards on R2 are public. Anyone with the URL can download them without the app. They are a transformed subset in the app's delivery format, not a copy of Scryfall's bulk file. But Scryfall's rules bar data being "simply" repackaged or republished, and do not say where an app's own offline delivery format stands. This is not resolved by engineering. Until Scryfall confirms it or the owner decides otherwise:
+
+- the files are not described, linked or offered anywhere as a dataset;
+- they carry no data beyond what the app reads;
+- each app version identifies itself in the agent string.
+
+Asking Scryfall directly is the way to close this; that is an owner action. Not verified here: whether the app shows a general "card data from Scryfall" credit outside price sources. Add one to the data-sources disclosure if it does not.
+
 ### Owner items before activation
 
-1. **P5, Scryfall data rules (Magic).** Not recorded as reviewed. The signed Magic catalog, built from Scryfall bulk data, is already public on R2. Confirm the use fits Scryfall's rules (no paywall, not a simple republication, added value) before activating Magic, and say whether the static agent string `TradingCardScanner/0.1 (iOS)` is acceptable.
-2. **Activation approval**, per game, for the change above.
-3. **Device checks**, waived for the current stage on December 6: the next due phone-to-R2 price refresh (Stage 2), and one offline launch after installing each activated build.
+1. **Activation approval**, per game, for the change above.
+2. **Device checks**, waived for the current stage on December 6: the next due phone-to-R2 price refresh (Stage 2), and one offline launch after installing each activated build.
+3. **Optional:** confirm the redistribution question with Scryfall (P5 above).
 
 ### Stage 5 entry
 
-Stage 5 removes a legacy path only after its replacement is active in production. Nothing qualifies until the activation commits ship. Then, in order: the Yu-Gi-Oh! v1 hosted-delivery code that never shipped; Magic `legacy-live`, the v1 set-descriptor release path, the live Browse page cache and `ResolvedMagicCardCache`; and Firebase Hosting after its 30-day rollback window closes. The single-user app has no older installed builds to wait for beyond the owner's phone. Pokémon, One Piece and Lorcana stay on their current delivery until Stage 3.8 and 3.9 move them to the channel. Stage 5 does not wait for that rollout.
+Stage 5 removes a legacy path only after its replacement is active in production. For Yu-Gi-Oh!, it also waits for the gaps listed under [rollback beyond revision 1](yugioh-v2-first-publication.md#rollback-beyond-revision-1). Shared infrastructure that Pokémon, One Piece or Lorcana still use stays, including `SignedCatalogReleaseStore`, the v1 envelope types, the price mirror and the hosting workflows. Their migrations under Stage 3.8 and 3.9 remain planned work. Nothing qualifies until the activation commits ship. Then, in order: the Yu-Gi-Oh! v1 hosted-delivery code that never shipped; Magic `legacy-live`, the v1 set-descriptor release path, the live Browse page cache and `ResolvedMagicCardCache`. Retiring Firebase Hosting is not game-specific: it is the rollback host for every game, so it is a separate owner decision after its 30-day window. The single-user app has no older installed builds to wait for beyond the owner's phone. Game-specific cleanup does not wait for those migrations.
 
 ## Implementation evidence before cutover work
 
