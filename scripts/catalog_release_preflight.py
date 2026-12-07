@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -120,6 +121,25 @@ def describe(result: dict) -> str:
             f"headroom {result['headroomBytes'] / MIB:.2f} MiB — {result['status']}")
 
 
+# The One Piece signer refuses a payload dated more than five minutes ahead of its clock
+# (CatalogSignature.swift). Revision 8 was first built with a later timestamp and only
+# failed when the protected signing run started.
+FUTURE_TOLERANCE = timedelta(minutes=5)
+
+
+def future_dated(payload: Path, now: datetime | None = None) -> str | None:
+    """Describe a One Piece payload that the signer would refuse as a future release."""
+    stamp = json.loads(payload.read_bytes()).get("generatedAt")
+    if not isinstance(stamp, str):
+        return None
+    generated = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    now = now or datetime.now(timezone.utc)
+    if generated > now + FUTURE_TOLERANCE:
+        return (f"generatedAt {stamp} is in the future; the signer refuses a release dated more than "
+                f"5 minutes ahead. Sign after that time, or rebuild with an earlier --generated-at")
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--game", required=True, choices=sorted({*BUDGET_SOURCES, *SHARDED_LIMIT_GAMES}))
@@ -139,6 +159,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.payload:
             results.append(check(args.game, "payload", args.payload.stat().st_size, args.margin, args.root))
+            if args.game == "one-piece" and (problem := future_dated(args.payload)):
+                print(f"::error::{problem}", file=sys.stderr)
+                return 1
         if args.envelope:
             results.append(check(args.game, "envelope", args.envelope.stat().st_size, args.margin, args.root))
             if "payload" in BUDGET_SOURCES[args.game]:

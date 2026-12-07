@@ -13,6 +13,18 @@ MIB = 1024 * 1024
 
 
 class PreflightTests(unittest.TestCase):
+    def test_a_future_dated_one_piece_payload_is_refused_before_signing(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 7, 14, 49, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as temp:
+            payload = Path(temp) / "candidate.json"
+            payload.write_text(json.dumps({"generatedAt": "2026-12-07T18:00:00Z"}))
+            self.assertIn("in the future", preflight.future_dated(payload, now))
+            payload.write_text(json.dumps({"generatedAt": "2026-12-07T14:53:00Z"}))
+            self.assertIsNone(preflight.future_dated(payload, now))
+            payload.write_text(json.dumps({"generatedAt": "2026-12-02T22:00:00Z"}))
+            self.assertIsNone(preflight.future_dated(payload, now))
+
     def test_budgets_come_from_the_swift_readers(self):
         self.assertEqual(preflight.budget("one-piece", "payload"), 40 * MIB)
         self.assertEqual(preflight.budget("one-piece", "envelope"), 64 * MIB)
