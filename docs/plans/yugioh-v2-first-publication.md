@@ -144,7 +144,11 @@ Decided 2026-12-06. Required before any Yu-Gi-Oh! legacy path is removed.
 **3. A hosting outage.** The accepted catalog keeps working offline. Stop publication by withholding approval, then restore R2 or point DNS back to Firebase within its rollback window. No client change is needed.
 
 **Gaps before removing the v1 path (Stage 5):**
-- `scripts/catalog_roll_forward.py` prepares Yu-Gi-Oh! v1 candidates only. Extend it to build a v2 revision M + 1 from a corrected v1 input, with the v1 anchor and revision M as parent, and rehearse it against staging with an app following the channel.
+- **Revision M + 1 (done 2026-12-06, not yet rehearsed against staging).** `yugioh_catalog_v2.py build --status approved --revision <M+1> --review-id <review> --bundled-v1 <app seed catalog.json> --parent-manifest <site>/yugioh/v2/manifests/<M's digest>.json --input <corrected v1 catalog>` builds it:
+  - It names revision M as its parent, carries M's ancestry plus M itself, and keeps the bundled v1 anchor, so both followers of the channel and fresh installs accept it.
+  - Before building, it rebuilds M from the published tree and applies the app's `validateTransition` rules: no dropped printing, no identity change, and no capture date earlier than M's.
+  - Sign it with `sign-v2` and prepare R2 metadata with revision M as predecessor. Then publish through the same dry run and approval as revision 1.
+  - Still open: a staging rehearsal with an app that follows the channel. `catalog_roll_forward.py` stays v1-only.
 - Design a bundled-seed refresh, so a reverted build covers printings added after revision 1. Hosted manifests anchor to the exact bundled v1 bytes (`legacyV1AnchorSHA256`), so a new seed must stay anchored to the live chain. This is not just a checklist step.
 - Automate the owned-printing check in step 2, for example in the diagnostics export.
 
