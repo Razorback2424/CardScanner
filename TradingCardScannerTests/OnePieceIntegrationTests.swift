@@ -140,7 +140,12 @@ final class OnePieceIntegrationTests: XCTestCase {
         let envelope = try JSONDecoder().decode(OnePieceCatalogReleaseEnvelope.self, from: v1Bytes)
         let settings = try OnePieceCatalogBootstrapConfiguration.configured(bundle: .main)
         let v1 = try OnePieceCatalogSignature.verify(envelope, trustedKeys: settings.keys)
-        let v2 = try OnePieceCatalogV2.bundledRelease()
+        // The bundled v2 seed is the signed revision 1 and verifies only under the v2 pin.
+        let v2Keys = try OnePieceCatalogBootstrapConfiguration(mode: .remoteAuthority,
+            pinnedKeys: Bundle.main.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_PINNED_KEYS") as? String,
+            baseURL: "https://catalog.scan-stash.com").keys
+        let v2 = try OnePieceCatalogV2.bundledRelease(keys: v2Keys)
+        XCTAssertNotNil(v2.manifest.envelope)
         XCTAssertEqual(v2.manifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(v1Bytes))
         XCTAssertEqual(v2.release, v1.release)
         XCTAssertEqual(CatalogChannelWire.sha256Hex(try v2.release.canonicalData()), v1.payloadFingerprint)

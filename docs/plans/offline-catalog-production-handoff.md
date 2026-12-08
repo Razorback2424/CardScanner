@@ -272,8 +272,13 @@ sequence against the scoped-namespace table the metadata step enforces.
 own approved dry run. The v1 envelope stays served through its rollback
 window.
 
+**Published, 2026-12-08.** Revision 1 is live on both hosts: 68 immutable
+objects and pointer `a77abd00…`, all read back byte-identical. The price scope
+write was refused by a publisher bug, which #167 fixes. The scope follows in a
+retry that writes only that object.
+
 After publication, the signed revision 1 manifest is committed as
-`TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json`. The build then
+`TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json` (`54fce004…`). The build then
 bundles that signed seed, which remote authority requires. Activation sets
 `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR that
 needs owner approval and the One Piece device gate or an explicit waiver.

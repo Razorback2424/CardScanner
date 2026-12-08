@@ -1,3 +1,7 @@
-// Public pin for the dedicated One Piece v2 production key. v2 stays off
-// until ONE_PIECE_CATALOG_V2_ROLLOUT_MODE is set at activation.
+// Public pin for the dedicated One Piece v2 production key. v2 remote
+// authority reads the bundled signed revision 1 seed
+// (OnePieceCatalogSeed/hosted-manifest.json) and follows
+// catalog.scan-stash.com/one-piece/v2. Rollback: revert the rollout mode, and
+// v1 revision 9 becomes authority again.
 ONE_PIECE_CATALOG_V2_PINNED_KEYS = one-piece-production-v2-2026-12-08-01:se43PcVzhLjGIv7oPA6mM8P1ayxZPjb45CTjj_XyBJs
+ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority
