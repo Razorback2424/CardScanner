@@ -1,3 +1,13 @@
+# 2026-12-08 — Hosting retirement inventory (D5, D6 preparation)
+
+[`docs/plans/hosting-retirement-inventory.md`](docs/plans/hosting-retirement-inventory.md)
+records every remaining Firebase Hosting dependency and the historical
+releases D5 and D6 must keep. Every production configuration already points the
+app at `catalog.scan-stash.com`. Three allowlists still accept the `web.app`
+origin. A live check found identical Pokémon and One Piece v1 pointers on both
+hosts. The Hosting price copy trails R2 by a day. Hosting stays until at least
+2027-01-05; Functions, Firestore and App Check stay.
+
 # 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
 
 The app can now read Pokémon from the shared v2 channel. v2 stays off until
