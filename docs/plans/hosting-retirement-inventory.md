@@ -93,26 +93,36 @@ store** only once no game reads a v1 pointer. It must keep the envelope
 Pokémon and One Piece still read v1 pointers, so D5 waits for both
 activations.
 
-## D4 for Lorcana (approved 2026-12-08)
+## D4 for Lorcana (done 2026-12-08)
 
 Lorcana runs on v2 remote authority (#151). It never had a hosted v1 release,
-and its v2 trust anchor is the generated v2 seed, so no v1 anchor needs to
-survive. Production never constructs its v1 delivery path. Only the
-Debug-only `LorcanaLocalReviewKit` (`DEBUG && LOCAL_ONLY_SIGNING`) and tests
-do:
+and its v2 trust anchor is the generated v2 seed, so no v1 anchor needed to
+survive. The v1 coordinator, update client, release store, envelope and
+signature are removed. The Debug review routes and the collection-authority
+tests now activate reviewed physical manifests through
+`LorcanaReviewCatalogSource`, a Debug-only in-memory source. It keeps the
+revision, collision and transition rules and fetches, signs and stores
+nothing. Signature, durable-store and fetch tests went with the code they
+covered; the v2 drills in `LorcanaCatalogV2Tests` cover delivery. One Piece and
+Pokémon D4 wait for their activations.
 
-| Removable | Used by |
-| --- | --- |
-| `LorcanaCatalogCoordinator.swift` (coordinator, `LorcanaCatalogUpdateClient`, `LorcanaCatalogUpdateFetching`) | `LorcanaGameRuntime` and `LorcanaPriceAdapter` optional `coordinator` parameters, the review kit, tests |
-| `LorcanaCatalogReleaseStore.swift` | Review kit, tests |
-| `LorcanaCatalogRelease.swift` (v1 envelope, signature) | Review kit, tests (`LorcanaDiscoveryCatalogTests` checks the signature size limits only) |
+## D4 for One Piece and Pokémon (prepared; waits for each activation)
 
-The removal PR also drops the optional `coordinator` from the runtime and
-price adapter. It either moves the review kit onto the v2 reader or removes
-it, and replaces `LorcanaCatalogActivationTests` with the v2 drills that
-`LorcanaCatalogV2Tests` already runs. Ownership and pricing tests that build
-the kit move to the v2 seed. One Piece and Pokémon D4 wait for their
-activations.
+Each removal lands only after that game's v2 activation and its device gate or
+waiver, and after the v1 rollback window (the v1 pointer keeps being served
+until D6). Until then these files remain the live authority.
+
+| Game | Removable after activation | Keep |
+| --- | --- | --- |
+| One Piece | `OnePieceCatalogCoordinator.swift`, `OnePieceCatalogReleaseStore.swift`, `OnePieceCatalogUpdateClient.swift`, the v1 modes in `OnePieceCatalogRollout.swift`, the `web.app` entry in `OnePieceCatalogBootstrap.swift` (D6) | The bundled signed revision 9 envelope (the v2 `legacyV1AnchorSHA256`), `OnePieceCatalogCore` signature types the seed check uses, `OnePieceCatalogRegistry` |
+| Pokémon | The v1 pointer path in `PokemonCatalogCoordinator.swift`, `PokemonCatalogReleaseStore.swift`, `PokemonCatalogUpdateClient.swift`, the v1 modes in `PokemonCatalogRollout.swift`, the repository `PokemonChecklistSnapshot/` publisher inputs once v2 publication owns them | `legacy-v1-release.json` in the seed and the v1 envelope types needed to read it (confirm against the seed check before removing `PokemonCatalogSignatureVerifier`), `PokemonCatalogAssets`, `PokemonCatalogCore` while the publisher uses it |
+
+## D5 constraint found 2026-12-08
+
+`CatalogReleaseChannel`, the shared v2 channel every game uses, is built on
+`SignedCatalogReleaseStore`. Yu-Gi-Oh!'s `YuGiOhCandidateRelease` uses it as
+well. D5 therefore removes only the v1 users of that store and of
+`SignedCatalogUpdateClient`; the store itself stays.
 
 ## Order
 

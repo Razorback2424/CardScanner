@@ -509,18 +509,13 @@ final class LorcanaPricingTests: XCTestCase {
         return try ModelContainer(for: schema, configurations: config)
     }
     private func runtimes(_ registry: LorcanaCatalogRegistry, source: any LorcanaMarketPriceSource,
-                          coordinator: LorcanaCatalogCoordinator? = nil) throws -> CardGameRuntimeContainer {
+                          coordinator: LorcanaReviewCatalogSource? = nil) throws -> CardGameRuntimeContainer {
         let runtime = LorcanaGameRuntime(registry: registry, coordinator: coordinator).runtime
         return try .init(runtimes: [.init(descriptor: .init(game: .lorcana, displayName: "Disney Lorcana", sortOrder: 3,
             capabilities: [.scan, .browse, .pricing, .collectionWrite]), variantPolicy: runtime.variantPolicy,
             pricing: LorcanaPriceAdapter(registry: registry, coordinator: coordinator, source: source),
             recognizer: runtime.recognizer, catalog: runtime.catalog, browse: runtime.browse, importer: runtime.importer,
             priceAuthority: runtime.priceAuthority, activationSource: coordinator, requiresLaunchActivation: false)])
-    }
-    private func signed(_ manifest: LorcanaPhysicalCatalogManifest, revision: Int,
-                        key: Curve25519.Signing.PrivateKey) throws -> LorcanaCatalogReleaseEnvelope {
-        try LorcanaCatalogSignature.sign(.init(schemaVersion: 1, gameID: "lorcana", revision: revision,
-            generatedAt: now, catalog: manifest), keyID: "lorcana-pricing-fixture", privateKey: key)
     }
     private func waitUntil(_ predicate: () -> Bool) async -> Bool {
         for _ in 0..<300 {
@@ -726,14 +721,10 @@ final class LorcanaPricingTests: XCTestCase {
         XCTAssertNil(missing.lastFailureAt)
     }
 
-    func testSignedWithdrawalRejectsInFlightQuoteAndPreservesManualValues() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let key = Curve25519.Signing.PrivateKey(), initial = try manifest(mappings: [mapping()])
+    func testWithdrawalRejectsInFlightQuoteAndPreservesManualValues() async throws {
+        let initial = try manifest(mappings: [mapping()])
         let registry = try LorcanaCatalogRegistry(manifest: initial)
-        let store = try LorcanaCatalogReleaseStore(root: root, keys: ["lorcana-pricing-fixture": key.publicKey],
-            bundledEnvelope: signed(initial, revision: 1, key: key), now: now)
-        let coordinator = LorcanaCatalogCoordinator(store: store), source = LorcanaTestPriceSource(), container = try container()
+        let coordinator = try LorcanaReviewCatalogSource(manifest: initial), source = LorcanaTestPriceSource(), container = try container()
         let runtimes = try await runtimes(registry, source: source, coordinator: coordinator).bound(to: container)
         let service = runtimes.makePriceQuoteService(), printing = id().uuidString.lowercased()
         let quote = try await service.refreshStoredPrinting(game: .lorcana, printingID: printing, variant: .foil)
@@ -747,7 +738,7 @@ final class LorcanaPricingTests: XCTestCase {
         let old = Task { try await service.refreshStoredPrinting(game: .lorcana, printingID: printing, variant: .foil) }
         for _ in 0..<300 { if await source.calls == 2 { break }; try await Task.sleep(for: .milliseconds(10)) }
         let calls = await source.calls; XCTAssertEqual(calls, 2)
-        guard case .activated = await coordinator.activate(try signed(manifest(), revision: 2, key: key), now: now) else { return XCTFail() }
+        guard case .activated = await coordinator.activate(try manifest(), revision: 2) else { return XCTFail() }
         let snapshot = await runtimes.runtime(for: .lorcana)?.activationSource?.currentSnapshot()
         XCTAssertTrue(snapshot?.priceAuthority?.identityByPriceKey.isEmpty == true)
         await source.resume()

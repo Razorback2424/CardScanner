@@ -31,8 +31,8 @@ BUDGET_SOURCES = {
         "payload": ("PokemonCatalogCore/Sources/PokemonCatalogCore/CatalogSnapshot.swift", "maximumPublishedBytes"),
     },
     "lorcana": {
-        "payload": ("TradingCardScanner/Games/Lorcana/LorcanaCatalogRelease.swift", "maximumPayloadBytes"),
-        "envelope": ("TradingCardScanner/Games/Lorcana/LorcanaCatalogRelease.swift", "maximumEnvelopeBytes"),
+        # The v1 envelope limits left with the v1 release types (D4); v2 limits
+        # come from the shared channel.
         "manifest": ("TradingCardScanner/Games/Lorcana/LorcanaCatalogRegistry.swift", "maximumManifestBytes"),
     },
     "yugioh": {

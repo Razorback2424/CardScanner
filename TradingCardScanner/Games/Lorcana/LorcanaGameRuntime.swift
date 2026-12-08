@@ -212,14 +212,14 @@ struct LorcanaVariantPolicy: GameVariantPolicy {
 #if DEBUG
 struct LorcanaGameRuntime: Sendable {
     let registry: LorcanaCatalogRegistry
-    var coordinator: LorcanaCatalogCoordinator? = nil
+    var coordinator: LorcanaReviewCatalogSource? = nil
     var pricingEnabled = true
     private var collectionWrites = false
-    init(registry: LorcanaCatalogRegistry, coordinator: LorcanaCatalogCoordinator? = nil) {
+    init(registry: LorcanaCatalogRegistry, coordinator: LorcanaReviewCatalogSource? = nil) {
         self.registry = registry; self.coordinator = coordinator
     }
     #if DEBUG && LOCAL_ONLY_SIGNING
-    init(reviewedRegistry registry: LorcanaCatalogRegistry, coordinator: LorcanaCatalogCoordinator,
+    init(reviewedRegistry registry: LorcanaCatalogRegistry, coordinator: LorcanaReviewCatalogSource,
          collectionWrites: Bool) {
         self.registry = registry; self.coordinator = coordinator; self.collectionWrites = collectionWrites
     }

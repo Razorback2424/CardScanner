@@ -24,7 +24,7 @@ struct LorcanaPriceAdapter: GamePriceAdapter {
     let game = CardGame.lorcana
     let registry: LorcanaCatalogRegistry
     #if DEBUG
-    var coordinator: LorcanaCatalogCoordinator? = nil
+    var coordinator: LorcanaReviewCatalogSource? = nil
     #endif
     /// The Lorcana v2 channel (Track C1): quotes follow its active revision.
     var activationSource: (any GameCatalogActivationSource)? = nil

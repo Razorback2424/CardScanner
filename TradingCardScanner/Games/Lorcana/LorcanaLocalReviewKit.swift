@@ -1,15 +1,12 @@
 #if DEBUG && LOCAL_ONLY_SIGNING
-import CryptoKit
 import Foundation
 import SwiftData
 
 /// Explicit development injection. Nothing is registered with production defaults,
-/// fetched or signed by a committed private key. Writes require an explicit opt-in
+/// fetched or signed; the reviewed manifest is activated in memory. Writes require an explicit opt-in
 /// and an isolated on-device/in-memory model container at the call site.
 struct LorcanaLocalReviewKit: Sendable {
-    let seed: LorcanaCatalogReleaseEnvelope
-    let publicKey: Data
-    let coordinator: LorcanaCatalogCoordinator
+    let coordinator: LorcanaReviewCatalogSource
     let runtime: CardGameRuntime
     private let registry: LorcanaCatalogRegistry
     private let root: URL
@@ -41,17 +38,11 @@ struct LorcanaLocalReviewKit: Sendable {
         guard ["LorcanaLocalReview", "LorcanaPricingReview"].contains(storageDirectory) else {
             throw ValidationError.invalidStorageDirectory
         }
-        let key = Curve25519.Signing.PrivateKey(), keyID = "lorcana-local-review"
-        let seed = try LorcanaCatalogSignature.sign(.init(schemaVersion: 1, gameID: CardGame.lorcana.rawValue,
-            revision: 1, generatedAt: now, catalog: manifest), keyID: keyID, privateKey: key)
-        let keys = [keyID: key.publicKey]
-        let verified = try LorcanaCatalogSignature.verify(seed, trustedKeys: keys, now: now)
-        let store = try LorcanaCatalogReleaseStore(root: root.appendingPathComponent(storageDirectory, isDirectory: true)
-            .appendingPathComponent("CatalogReleases", isDirectory: true), keys: keys, bundledEnvelope: seed, now: now)
-        let coordinator = LorcanaCatalogCoordinator(store: store)
-        return .init(seed: seed, publicKey: key.publicKey.rawRepresentation, coordinator: coordinator,
-            runtime: LorcanaGameRuntime(registry: verified.registry, coordinator: coordinator).runtime,
-            registry: verified.registry, root: root.standardizedFileURL, allowsCollectionWrites: allowCollectionWrites,
+        let registry = try LorcanaCatalogRegistry(manifest: manifest)
+        let coordinator = try LorcanaReviewCatalogSource(manifest: manifest)
+        return .init(coordinator: coordinator,
+            runtime: LorcanaGameRuntime(registry: registry, coordinator: coordinator).runtime,
+            registry: registry, root: root.standardizedFileURL, allowsCollectionWrites: allowCollectionWrites,
             storageDirectory: storageDirectory)
     }
 }
