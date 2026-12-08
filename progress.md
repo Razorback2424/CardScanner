@@ -12,7 +12,10 @@ The staging `live` check (v1 releases, price builds, pointers, v1 prices) and pr
 pricing and v1 paths were unchanged. Evidence is in `/Volumes/T7/CodexBuild/stage3-device-session-20261208/`.
 
 The combined device session is prepared: a baseline at `13aad8ac` and a candidate tree `03457711` (#169 on #168 on
-`main`). Both are signed as the separate "ScanStash Test" app, so the owner's real collection is never touched.
+`main`). Both install as the owner's app, through the backup-verified installer. No install or deletion starts until
+backup B0 has passed the installer's checks, an independent verification and a simulator restore rehearsal. The
+owner's data is restored from B0 after the offline fresh-install test. The owner accepted the iPhone 15 Pro Max
+coverage limitation.
 The owner accepted that a later One Piece or Pokémon revision arriving on device is not tested on device; the
 simulator drills and a real signed Magic update on the shared channel cover it. The runbook records that this
 baseline measures only the activation increment, and that the final configuration, with legacy removals, gets its
