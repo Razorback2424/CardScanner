@@ -1,3 +1,23 @@
+# 2026-12-08 — v2 cache rules live on both hosts; combined device session prepared
+
+The owner applied the #170 cache rules in Cloudflare: staging first, then production. Rule 1, then rules 3
+and 4, were each checked as they propagated. `verify_hosting_cache.py v2-edge` passed on both hosts, with 41 checks
+each:
+- every v2 manifest and shard is a cache hit;
+- pointers and the One Piece v2 scope are never cached;
+- all three nonce parameters bypass the edge;
+- missing objects return uncached 404s.
+
+The staging `live` check (v1 releases, price builds, pointers, v1 prices) and production spot checks of
+pricing and v1 paths were unchanged. Evidence is in `/Volumes/T7/CodexBuild/stage3-device-session-20261208/`.
+
+The combined device session is prepared: a baseline at `13aad8ac` and a candidate tree `03457711` (#169 on #168 on
+`main`). Both are signed as the separate "ScanStash Test" app, so the owner's real collection is never touched.
+The owner accepted that a later One Piece or Pokémon revision arriving on device is not tested on device; the
+simulator drills and a real signed Magic update on the shared channel cover it. The runbook records that this
+baseline measures only the activation increment, and that the final configuration, with legacy removals, gets its
+own bundle, storage, launch and regression check.
+
 # 2026-12-08 — Edge caching for every v2 catalog; Stage 3 runbook updated
 
 The Cloudflare cache rules now cover all five v2 catalog namespaces, on both staging and production:
