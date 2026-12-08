@@ -41,9 +41,8 @@ from urllib.parse import quote
 from urllib.request import Request, build_opener
 
 from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, validate_signed_envelope_bytes
-from cloudflare_cache import CacheVerificationError, PRIMARY_CATALOG_NAMESPACES, purge_and_verify
+from cloudflare_cache import CacheVerificationError, PRIMARY_CATALOG_NAMESPACES, SCOPED_CATALOG_NAMESPACES, purge_and_verify
 from market_price_feeds import (
-    CATALOG_NAMESPACES,
     MAX_SCOPE_BYTES,
     NAMESPACE,
     R2_ORIGIN,
@@ -72,8 +71,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2"})
-SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
+SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2", "one-piece/v2"})
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
 MAX_READBACK_RETRIES = 3
@@ -146,6 +144,8 @@ class HostingRules:
     def headers(self, relative):
         for namespace in SHARDED_NAMESPACES:
             if relative == f"{namespace}/current.json":
+                return "application/json", "no-cache"
+            if namespace in SCOPED_CATALOG_NAMESPACES and relative == f"{namespace}/{SCOPE_FILE}":
                 return "application/json", "no-cache"
             if re.fullmatch(rf"{namespace}/(?:manifests|shards)/[0-9a-f]{{64}}\.json", relative):
                 return "application/json", "public,max-age=31536000,immutable"
@@ -350,9 +350,9 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
         if not SHA256_RE.fullmatch(bundled_anchor):
             raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
         return ["--bundle", str(bundle), "--bundled-anchor", bundled_anchor]
-    if game == "lorcana":
+    if game in {"lorcana", "one-piece"}:
         if bundle is not None or genesis or not bundled_anchor:
-            raise PublishError("Lorcana sharded publication anchors to --sharded-bundled-anchor")
+            raise PublishError(f"{game} sharded publication anchors to --sharded-bundled-anchor")
         if not SHA256_RE.fullmatch(bundled_anchor):
             raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
         return ["--bundled-anchor", bundled_anchor]
@@ -375,6 +375,16 @@ def validate_sharded_catalog_content(site, namespace):
     game but parses only Yu-Gi-Oh! shards, so a signed Magic or Lorcana tree
     with inconsistent rows would otherwise reach R2.
     """
+    if namespace == "one-piece/v2":
+        from market_price_feeds import catalog_scope
+
+        try:
+            expected = catalog_scope(None, site, "one-piece", namespace=namespace)
+            if (site / namespace / SCOPE_FILE).read_bytes() != expected:
+                raise ValueError("Price scope differs from the staged v2 catalog")
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            raise PublishError(f"One Piece v2 catalog content is invalid: {error}") from error
+        return
     if namespace == "lorcana/v2":
         from lorcana_catalog_v2 import reassemble_lorcana_v2
         from catalog_sharding import verify_sharded_tree

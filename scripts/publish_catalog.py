@@ -131,6 +131,47 @@ def lorcana_anchors(genesis: bool) -> tuple[list[str], list[str]]:
     return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
 
 
+def one_piece_keys(config: Path) -> dict[str, str]:
+    name = "ONE_PIECE_CATALOG_V2_PINNED_KEYS"
+    settings = [line.partition("=")[2].strip() for line in config.read_text().splitlines()
+                if line.partition("=")[0].strip() == name]
+    if len(settings) != 1 or not settings[0]:
+        raise ValueError("No One Piece v2 production key is pinned yet (owner item O4)")
+    v1_lines = (config.parent / "OnePieceCatalogProduction.xcconfig").read_text().splitlines()
+    v1_keys = [line.partition("=")[2].strip() for line in v1_lines
+               if line.partition("=")[0].strip() == "ONE_PIECE_CATALOG_PINNED_KEYS"]
+    def decode(value: str) -> bytes:
+        return base64.b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True)
+
+    forbidden = {decode(value.split(":", 1)[1]) for setting in v1_keys for value in setting.split(",")}
+    keys = {}
+    for value in settings[0].split(","):
+        key_id, public = (part.strip() for part in value.split(":", 1))
+        decoded = decode(public)
+        if not re.fullmatch(r"one-piece-production-v2-[a-z0-9][a-z0-9-]{0,34}", key_id):
+            raise ValueError("Invalid One Piece v2 production key ID")
+        if key_id in keys or len(decoded) != 32 or decoded in forbidden:
+            raise ValueError("Invalid, duplicate or reused One Piece v2 production pin")
+        keys[key_id] = base64.b64encode(decoded).decode("ascii")
+    return keys
+
+
+def one_piece_anchors(genesis: bool) -> tuple[list[str], list[str]]:
+    if genesis:
+        raise ValueError("One Piece revision 1 anchors to its bundled seed")
+    from one_piece_catalog_v2 import build_one_piece_v2
+    from catalog_sharding import canonical_bytes, sha256_hex
+
+    seed_dir = ROOT / "TradingCardScanner/OnePieceCatalogSeed"
+    signed = seed_dir / "hosted-manifest.json"
+    if signed.is_file():
+        anchor = file_sha256(signed)
+    else:
+        seed, _ = build_one_piece_v2((seed_dir / "one-piece-catalog-release.json").read_bytes())
+        anchor = sha256_hex(canonical_bytes(seed))
+    return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
+
+
 @dataclass(frozen=True)
 class Game:
     namespace: str
@@ -154,6 +195,8 @@ GAMES = {
     # The app and the builder refuse a revision that drops or re-identifies a printing.
     "lorcana": Game("lorcana/v2", ROOT / "TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift", lorcana_keys,
                     lorcana_anchors, False),
+    "one-piece": Game("one-piece/v2", ROOT / "Config/OnePieceCatalogV2Production.xcconfig",
+                      one_piece_keys, one_piece_anchors, False),
 }
 
 
@@ -179,9 +222,15 @@ def pack(game: Game, site: Path, metadata_path: Path, output: Path) -> None:
         local = site / path
         if local.stat().st_size != size or sha256(local) != digest:
             raise ValueError(f"Signed tree does not match manifest at {path}")
+    mutable = [game.pointer]
+    if metadata["scopeSHA256"] is not None:
+        scope = f"{game.namespace}/market-price-scope.json"
+        if sha256(site / scope) != metadata["scopeSHA256"]:
+            raise ValueError("Price scope does not match metadata")
+        mutable.append(scope)
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         archive.writestr(METADATA, raw)
-        for path in [*metadata["immutableFiles"], game.pointer]:
+        for path in [*metadata["immutableFiles"], *mutable]:
             archive.write(site / path, f"site/{path}")
 
 
@@ -198,8 +247,13 @@ def unpack(game: Game, archive_path: Path, output: Path) -> None:
         raw = archive.read(METADATA)
         metadata = metadata_document(game, raw)
         names = {f"site/{path}" for path in [*metadata["immutableFiles"], game.pointer]}
+        scope = f"site/{game.namespace}/market-price-scope.json" if metadata["scopeSHA256"] is not None else None
+        if scope is not None:
+            names.add(scope)
         if set(sizes) != names | {METADATA}:
             raise ValueError("Publication archive contains unexpected or missing files")
+        if scope is not None and hashlib.sha256(archive.read(scope)).hexdigest() != metadata["scopeSHA256"]:
+            raise ValueError("Archived price scope does not match metadata")
         output.mkdir()
         (output / METADATA).write_bytes(raw)
         for name in sorted(names):

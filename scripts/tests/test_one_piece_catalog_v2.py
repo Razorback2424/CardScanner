@@ -13,8 +13,12 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from catalog_sharding import canonical_bytes, encode_url, sha256_hex, verify_sharded_tree  # noqa: E402
+from catalog_sharding import (build_pointer_payload, canonical_bytes, encode_url, sha256_hex,  # noqa: E402
+                              verify_sharded_tree, write_sharded_tree)
+import market_price_feeds as feeds  # noqa: E402
 import one_piece_catalog_v2 as op  # noqa: E402
+import publish_catalog as publication  # noqa: E402
+import r2_catalog_publish as r2  # noqa: E402
 
 SEED = ROOT / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json"
 
@@ -73,6 +77,56 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 op.main(args)
             self.assertEqual((output / "manifest.json").read_bytes(), envelope(manifest))
+
+    def test_reviewed_v2_scope_survives_the_shared_publication_package(self):
+        manifest, shards = op.build_one_piece_v2(self.raw, revision=1, status="approved", review_id="fixture",
+                                                checkpoint_base_sha256=sha256_hex(canonical_bytes(self.manifest)))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            site = root / "site"
+            write_sharded_tree(site, manifest=manifest, shard_bytes_by_path=shards)
+            signed_manifest = envelope(manifest)
+            manifest_digest = sha256_hex(signed_manifest)
+            namespace = "one-piece/v2"
+            relative = f"{namespace}/manifests/{manifest_digest}.json"
+            (site / relative).write_bytes(signed_manifest)
+            pointer = envelope(build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
+                                                     published_at=manifest["capturedAt"]))
+            (site / namespace / "current.json").write_bytes(pointer)
+            feeds.write_catalog_scopes(ROOT, site, "one-piece", namespace=namespace)
+            scope = (site / namespace / feeds.SCOPE_FILE).read_bytes()
+            v1_scope = feeds.catalog_scope(ROOT, site, "one-piece")
+            self.assertEqual(feeds.validate_catalog_scope(scope, "one-piece"),
+                             feeds.validate_catalog_scope(v1_scope, "one-piece"))
+            self.assertEqual(json.loads(scope)["pointerSHA256"], sha256_hex(pointer))
+            self.assertEqual(json.loads(scope)["catalogSHA256"], manifest_digest)
+            r2.validate_sharded_catalog_content(site, namespace)
+            captured = root / "captured"
+            yugioh_scope = feeds.catalog_scope(ROOT, site, "yugioh")
+
+            def fetch(url, maximum, *, absent_ok=False):
+                path = url.removeprefix(feeds.R2_ORIGIN + "/")
+                if path == f"{namespace}/current.json":
+                    return pointer
+                if path == f"{namespace}/{feeds.SCOPE_FILE}":
+                    return scope
+                if path == f"yugioh/v1/{feeds.SCOPE_FILE}":
+                    return yugioh_scope
+                self.assertEqual(path, "yugioh/v1/current.json")
+                self.assertTrue(absent_ok)
+                return None
+
+            feeds.capture_r2_scopes(captured, fetch, one_piece_v2=True)
+            feeds.confirm_r2_scopes(captured, fetch)
+            self.assertEqual((captured / namespace / feeds.SCOPE_FILE).read_bytes(), scope)
+            self.assertFalse((captured / "one-piece/v1").exists())
+            metadata = root / publication.METADATA
+            metadata.write_bytes(r2.packed(r2.build_catalog_metadata(site, namespace, revision=1)))
+            archive = root / "release.zip"
+            output = root / "unpacked"
+            publication.pack(publication.GAMES["one-piece"], site, metadata, archive)
+            publication.unpack(publication.GAMES["one-piece"], archive, output)
+            self.assertEqual((output / "site" / namespace / feeds.SCOPE_FILE).read_bytes(), scope)
 
     def test_a_changed_printing_rewrites_only_its_set_shard(self):
         payload = copy.deepcopy(self.payload)

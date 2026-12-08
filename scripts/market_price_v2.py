@@ -9,7 +9,7 @@ import re
 
 from market_price_feeds import (
     CATALOG_NAMESPACES, FEED_PATH, MAX_FILE_BYTES, MAX_SCOPE_BYTES,
-    MAX_SITE_BYTES, NAMESPACE, SCOPE_FILE, digest, instant, packed,
+    MAX_SITE_BYTES, NAMESPACE, SCOPE_FILE, captured_scope_namespace, digest, instant, packed,
     read_site, validate_catalog_scope,
 )
 
@@ -115,7 +115,10 @@ def stage(site, *, retain_history=False):
     files["index.json"] = index_raw
     # Bind the catalog scopes to this price build as well. The legacy scope
     # paths remain untouched for old clients and catalog publishing.
-    scope_files = {path: bounded(site / namespace / SCOPE_FILE, MAX_SCOPE_BYTES) for path, namespace in SCOPES.items()}
+    scope_files = {
+        f"scopes/{game}.json": bounded(site / captured_scope_namespace(site, game) / SCOPE_FILE, MAX_SCOPE_BYTES)
+        for game in CATALOG_NAMESPACES
+    }
     scopes = validate_scopes(files, scope_files)
     files.update(scope_files)
     pointer = pointer_for(json.loads(index_raw)["sourceBuild"],

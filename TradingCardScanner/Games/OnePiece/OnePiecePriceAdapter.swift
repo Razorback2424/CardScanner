@@ -37,6 +37,7 @@ struct OnePiecePriceAdapter: GamePriceAdapter {
     let game = CardGame.onePiece
     let registry: OnePieceCatalogRegistry
     var coordinator: OnePieceCatalogCoordinator? = nil
+    var v2Coordinator: OnePieceCatalogV2Coordinator? = nil
     var source: any OnePieceMarketPriceSource = OnePieceTCGCSVPriceSource.shared
     var allowsProviderFallback: Bool { false }
     var supportsStoredPrintingRefresh: Bool { true }
@@ -62,6 +63,7 @@ struct OnePiecePriceAdapter: GamePriceAdapter {
     }
 
     private func currentRegistry() async -> OnePieceCatalogRegistry {
+        if let v2Coordinator { return await v2Coordinator.registry() }
         guard let coordinator else { return registry }
         await coordinator.loadPersistedOrBundled()
         return await coordinator.registry ?? registry

@@ -47,6 +47,7 @@ from catalog_sharding import (
     sha256_hex,
     validate_manifest_payload,
     validate_signed_envelope_bytes,
+    verify_sharded_tree,
     write_sharded_tree,
 )
 
@@ -190,6 +191,26 @@ def assemble(manifest: Mapping[str, Any], shards: Mapping[str, bytes]) -> dict[s
     payload.update(registry=registry, observations=observations,
                    indexes=documents["indexes"]["indexes"], inventories=documents["inventories"]["inventories"])
     return payload
+
+
+def load_staged_release(site: Path, pointer: Mapping[str, Any]) -> tuple[dict[str, Any], bytes]:
+    """Validate the tree and rebuild the payload named by an authenticated pointer."""
+    path = pointer["manifestPath"]
+    digest = pointer["manifestSHA256"]
+    if path != f"{GAME}/v2/manifests/{digest}.json" or not isinstance(digest, str) or (
+        len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
+    ):
+        raise ValueError("Invalid One Piece v2 manifest path")
+    manifest_path = site / path
+    manifest, shards = verify_sharded_tree(site, manifest_path=manifest_path, limits=limits_for_game(GAME),
+                                          allow_unverified_envelope_structure=True)
+    manifest_bytes = manifest_path.read_bytes()
+    if manifest["game"] != GAME or manifest["status"] != "approved" or (
+        manifest["revision"] != pointer["revision"] or len(manifest_bytes) != pointer["manifestBytes"]
+        or sha256_hex(manifest_bytes) != digest
+    ):
+        raise ValueError("One Piece v2 pointer does not match its signed manifest")
+    return assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]}), manifest_bytes
 
 
 def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes]) -> None:

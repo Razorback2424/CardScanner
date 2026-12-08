@@ -144,7 +144,7 @@ class LorcanaPublicationTests(unittest.TestCase):
         self.assertIn("lorcana/v2", r2_catalog_publish.SHARDED_NAMESPACES)
         self.assertIn("lorcana/v2", cloudflare_cache.PRIMARY_CATALOG_NAMESPACES)
         workflow = (ROOT / ".github/workflows/catalog-publication.yml").read_text()
-        self.assertIn("options: [yugioh, magic, lorcana]", workflow)
+        self.assertIn("options: [yugioh, magic, lorcana, one-piece]", workflow)
 
 
 if __name__ == "__main__":

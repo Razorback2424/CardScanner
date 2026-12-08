@@ -14,6 +14,21 @@ enum OnePieceCatalogV2 {
         case missingShard(String)
     }
 
+    static func validateTransition(from prior: OnePieceCatalogRegistry, to next: OnePieceCatalogRegistry) throws {
+        guard prior.release != next.release else { return }
+        try OnePieceCatalogCandidateValidator.validate(next.release, previous: prior.release)
+    }
+
+    static func registry(release: OnePieceCatalogRelease, manifest: VerifiedCatalogManifest) -> OnePieceCatalogRegistry {
+        #if LOCAL_ONLY_SIGNING
+        let includeRecordedArtwork = true
+        #else
+        let includeRecordedArtwork = false
+        #endif
+        return OnePieceCatalogRegistry(release: release, generation: manifest.payload.generation,
+            retrievedAt: .now, includeRecordedArtwork: includeRecordedArtwork)
+    }
+
     private protocol Shard: Decodable {
         var schemaVersion: Int { get }
     }
@@ -161,5 +176,161 @@ enum OnePieceCatalogV2 {
             inventories: inventories, indexes: indexes)
         try OnePieceCatalogCandidateValidator.validate(release)
         return release
+    }
+}
+
+/// Applies the same One Piece runtime adapters to a collection-authorized v2 snapshot.
+actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
+    nonisolated let game: CardGame = .onePiece
+
+    private final class Bridge: @unchecked Sendable {
+        weak var coordinator: OnePieceCatalogV2Coordinator?
+    }
+
+    private let channel: CatalogReleaseChannel
+    private let capabilities: CardGameCapabilities
+    private let legacySource: (any GameCatalogActivationSource)?
+    private var active: OnePieceCatalogRegistry
+    private var snapshot: GameCatalogSnapshot
+    private var initialLoad: Task<Void, Never>?
+    private var deferredLaunchRefresh = false
+    private weak var authorization: CollectionAuthorizedActivationSource?
+    private var continuations: [UUID: AsyncStream<GameCatalogSnapshot>.Continuation] = [:]
+
+    init(root: URL, endpoint: URL, keys: [String: Curve25519.Signing.PublicKey],
+         mode: CatalogChannelRolloutMode, bundledManifest: VerifiedCatalogManifest,
+         baseline: OnePieceCatalogRegistry, capabilities: CardGameCapabilities,
+         legacySource: (any GameCatalogActivationSource)? = nil,
+         configuration: URLSessionConfiguration = .ephemeral, requireProductionKey: Bool = true) {
+        active = baseline
+        self.capabilities = capabilities
+        self.legacySource = legacySource
+        let seedRevision = bundledManifest.envelope.map { _ in bundledManifest.payload.revision }
+        snapshot = Self.makeSnapshot(baseline, revision: seedRevision ?? 0, capabilities: capabilities)
+        let bridge = Bridge()
+        channel = CatalogReleaseChannel(game: OnePieceCatalogV2.game, rootURL: root, endpoint: endpoint,
+            keys: keys, requireProductionKey: requireProductionKey, rolloutMode: mode,
+            bundledAnchorSHA256: bundledManifest.manifestEnvelopeSHA256,
+            legacyV1AnchorSHA256: bundledManifest.payload.legacyV1AnchorSHA256,
+            bundledCapturedAt: CatalogChannelWire.parseISOUTC(bundledManifest.payload.capturedAt),
+            minimumBaselineRevision: seedRevision == nil ? nil : { seedRevision }, configuration: configuration,
+            validateTransition: { [bridge] _, staged in
+                let current = await bridge.coordinator?.unrestoredRegistry() ?? baseline
+                try OnePieceCatalogV2.validateTransition(from: current,
+                    to: Self.decode(manifest: staged.manifest, files: staged.shardURLsByID))
+            }, onActivate: { [bridge] activated in
+                await bridge.coordinator?.accept(activated) ?? false
+            })
+        bridge.coordinator = self
+    }
+
+    private var needsAuthorization: Bool { channel.rolloutMode == .remoteAuthority && authorization == nil }
+
+    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        authorization = source
+        await legacySource?.bindAuthorizedSource(source)
+        if deferredLaunchRefresh {
+            deferredLaunchRefresh = false
+            Task { await self.refreshAtLaunch() }
+        }
+    }
+
+    func registry() async -> OnePieceCatalogRegistry {
+        await restoreIfNeeded()
+        return active
+    }
+
+    private func unrestoredRegistry() -> OnePieceCatalogRegistry { active }
+
+    func currentSnapshot() async -> GameCatalogSnapshot? {
+        if let legacySource { return await legacySource.currentSnapshot() }
+        await restoreIfNeeded()
+        return snapshot
+    }
+
+    func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot> {
+        if let legacySource { return await legacySource.activationSnapshots() }
+        let id = UUID()
+        let (events, continuation) = AsyncStream.makeStream(of: GameCatalogSnapshot.self, bufferingPolicy: .bufferingNewest(1))
+        continuations[id] = continuation
+        continuation.onTermination = { [weak self] _ in Task { await self?.removeContinuation(id) } }
+        return events
+    }
+
+    func refreshAtLaunch() async {
+        await legacySource?.refreshAtLaunch()
+        if needsAuthorization {
+            deferredLaunchRefresh = true
+            return
+        }
+        await restoreIfNeeded()
+        _ = await channel.refreshAtLaunch()
+    }
+
+    func refreshOnForeground() async {
+        await legacySource?.refreshOnForeground()
+        guard !needsAuthorization else { return }
+        await restoreIfNeeded()
+        _ = await channel.refreshOnForeground()
+    }
+
+    private func restoreIfNeeded() async {
+        guard channel.rolloutMode == .remoteAuthority, !needsAuthorization else { return }
+        if let initialLoad { return await initialLoad.value }
+        let load = Task { await self.restore() }
+        initialLoad = load
+        await load.value
+    }
+
+    private func restore() async {
+        let baseline = active
+        guard let persisted = try? await channel.withLastAcknowledgedRelease({ activated in
+            let registry = try Self.decode(manifest: activated.manifest, files: activated.shardURLsByID)
+            try OnePieceCatalogV2.validateTransition(from: baseline, to: registry)
+            return (registry, activated.pointer.payload.revision)
+        }), persisted.1 > snapshot.revision else { return }
+        install(persisted.0, snapshot: Self.makeSnapshot(persisted.0, revision: persisted.1, capabilities: capabilities))
+    }
+
+    private func accept(_ activated: CatalogActivatedRelease) async -> Bool {
+        await restoreIfNeeded()
+        guard activated.pointer.payload.revision > snapshot.revision, let authorization,
+              let next = try? Self.decode(manifest: activated.manifest, files: activated.shardURLsByID) else { return false }
+        do {
+            try OnePieceCatalogV2.validateTransition(from: active, to: next)
+        } catch {
+            return false
+        }
+        let candidate = Self.makeSnapshot(next, revision: activated.pointer.payload.revision, capabilities: capabilities)
+        guard await authorization.installSnapshot(candidate) else { return false }
+        install(next, snapshot: candidate)
+        return true
+    }
+
+    private func install(_ next: OnePieceCatalogRegistry, snapshot: GameCatalogSnapshot) {
+        active = next
+        self.snapshot = snapshot
+        for continuation in continuations.values { continuation.yield(snapshot) }
+    }
+
+    private func removeContinuation(_ id: UUID) {
+        continuations.removeValue(forKey: id)
+    }
+
+    private static func decode(manifest: VerifiedCatalogManifest, files: [String: URL]) throws -> OnePieceCatalogRegistry {
+        let release = try OnePieceCatalogV2.release(manifest: manifest) { entry in
+            guard let url = files[entry.id] else { throw OnePieceCatalogV2.LoadError.missingShard(entry.id) }
+            return try Data(contentsOf: url, options: .mappedIfSafe)
+        }
+        return OnePieceCatalogV2.registry(release: release, manifest: manifest)
+    }
+
+    private static func makeSnapshot(_ registry: OnePieceCatalogRegistry, revision: Int,
+                                     capabilities: CardGameCapabilities) -> GameCatalogSnapshot {
+        .init(revision: revision, catalog: OnePieceCatalogAdapter(registry: registry),
+              recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
+              variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
+              importer: OnePieceImportAdapter(registry: registry),
+              priceAuthority: OnePiecePriceAdapter.priceAuthority(registry), capabilities: capabilities)
     }
 }
