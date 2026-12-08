@@ -274,8 +274,9 @@ window.
 
 **Published, 2026-12-08.** Revision 1 is live on both hosts: 68 immutable
 objects and pointer `a77abd00…`, all read back byte-identical. The price scope
-write was refused by a publisher bug, which #167 fixes. The scope follows in a
-retry that writes only that object.
+write was refused by a publisher bug, which #167 fixes. After #167 merged, a
+retry from `a264b8d3` wrote only that object. Both hosts serve the scope byte-identical,
+and the v1 pointer and scope are unchanged.
 
 After publication, the signed revision 1 manifest is committed as
 `TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json` (`54fce004…`). The build then

@@ -38,8 +38,9 @@ preparation reads the `one-piece/v2` scope (`capture-r2-scopes
 --one-piece-v2`). The drills keep their unsigned baseline: the fixture rebuilds
 the unsigned seed from the signed payload and checks that it hashes to the
 anchor `b2c8f414…` that production signed. The 10 One Piece v2 tests and 956
-One Piece–adjacent tests pass on the simulator, with 1 skipped. The PR merges only after the v2 price scope is live
-and the One Piece device gate passes; the gate is not waived.
+One Piece–adjacent tests pass on the simulator, with 1 skipped. The v2 price scope went live the same day,
+in a retry from `a264b8d3` that wrote only that object. The PR merges only after the One Piece device gate
+passes (not waived) and the owner approves.
 
 # 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
 
