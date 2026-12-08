@@ -545,15 +545,15 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         self.rules = r2.HostingRules.load(ROOT / "firebase.json")
         self.bucket = FakeBucket()
 
-    def stage_sharded_catalog(self, revision, predecessor=None):
-        site = self.root / f"sharded-{revision}"
-        namespace = "yugioh/v2"
+    def stage_sharded_catalog(self, revision, predecessor=None, namespace="yugioh/v2"):
+        site = self.root / f"sharded-{namespace.replace('/', '-')}-{revision}"
+        game = namespace.split("/")[0]
         timestamp = "2026-12-03T00:00:00Z"
 
         def envelope(payload):
             # The transport tests exercise the verified artifact's structure.
             # Signature verification is exercised by the native publisher.
-            return canonical_bytes({"keyID": "yugioh-production-fixture",
+            return canonical_bytes({"keyID": f"{game}-production-fixture",
                                     "payload": encode_url(canonical_bytes(payload)),
                                     "signature": encode_url(bytes(64))})
 
@@ -563,7 +563,7 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         shard_hash = sha256_hex(shard_data)
         shard = f"{namespace}/shards/{shard_hash}.json"
         manifest = build_manifest_payload(
-            game="yugioh", revision=revision, status="approved", generation=f"fixture-{revision}",
+            game=game, revision=revision, status="approved", generation=f"fixture-{revision}",
             policy_version="fixture", captured_at=timestamp, review_id="fixture",
             parent_revision=revision - 1 if predecessor else None, parent_manifest_sha256=previous_manifest,
             summary={"printingCount": 1},
@@ -574,6 +574,11 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         pointer = build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest, published_at=timestamp)
         files = {shard: shard_data, pointer["manifestPath"]: signed_manifest,
                  f"{namespace}/current.json": envelope(pointer)}
+        if namespace in r2.SCOPED_CATALOG_NAMESPACES:
+            files[f"{namespace}/market-price-scope.json"] = canonical_bytes({
+                "schemaVersion": 1, "game": game, "revision": revision,
+                "pointerSHA256": sha256_hex(files[f"{namespace}/current.json"]),
+                "catalogSHA256": shard_hash, "groups": [[revision, [[1, ["Normal"]]]]]})
         for key, data in files.items():
             path = site / key
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -582,6 +587,30 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
             site, namespace, revision, previous_revision=revision - 1 if predecessor else None,
             previous_pointer_path=previous_path, rules=self.rules,
         )
+
+    def test_a_scoped_sharded_catalog_writes_its_scope_after_the_pointer_on_first_and_later_revisions(self):
+        """One Piece v2 is sharded and price-scoped. Its first production publish
+        moved the pointer, then conditioned the new scope on the pointer's ETag
+        and was refused. Each object's write condition is its own state."""
+        first, metadata = self.stage_sharded_catalog(1, namespace="one-piece/v2")
+        self.publish_catalog(first, metadata)
+        pointer, scope = "one-piece/v2/current.json", "one-piece/v2/market-price-scope.json"
+        self.assertEqual(self.bucket.puts[-2:], [pointer, scope])
+        self.assertEqual(self.bucket.objects[scope]["body"], (first / scope).read_bytes())
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first, namespace="one-piece/v2")
+        self.publish_catalog(second, next_metadata)
+        self.assertEqual(self.bucket.puts[-2:], [pointer, scope])
+        self.assertEqual(self.bucket.objects[scope]["body"], (second / scope).read_bytes())
+
+    def test_a_retry_after_the_pointer_moved_writes_only_the_missing_scope(self):
+        site, metadata = self.stage_sharded_catalog(1, namespace="one-piece/v2")
+        scope = "one-piece/v2/market-price-scope.json"
+        objects = [item for item in r2.plan(site, self.rules) if item["key"] != scope]
+        r2.publish(objects, self.bucket, PUBLIC, fetch=self.bucket.fetch, log=lambda _: None)
+        self.assertNotIn(scope, self.bucket.objects)
+        before = list(self.bucket.puts)
+        self.publish_catalog(site, metadata)
+        self.assertEqual(self.bucket.puts[len(before):], [scope])
 
     def test_sharded_catalog_verifies_all_references_and_writes_pointer_last(self):
         first, metadata = self.stage_sharded_catalog(1)

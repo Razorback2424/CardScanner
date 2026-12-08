@@ -1,3 +1,19 @@
+# 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
+
+The approved One Piece v2 revision 1 (asset 851198063, pointer `a77abd00…`)
+was published locally from `546cba2b` under a verified GitHub write freeze.
+All 68 immutable objects and the signed pointer read back byte-identical on
+both hosts, at plain and cache-busted URLs. The v1 pointer and v1 price scope
+did not change. The run then stopped before writing
+`one-piece/v2/market-price-scope.json`. For a sharded namespace,
+`r2_catalog_publish.py` conditioned every write in the pointer and scope tiers
+on the pointer's ETag, so R2 refused the new scope (412). `one-piece/v2` is the
+first sharded namespace with a price scope. Only the pointer tier uses that
+condition now; the scope uses its own state. Tests cover a first publish, a
+later revision, and a retry that writes only the missing scope. Nothing
+reads the v2 scope until activation, and the freeze was lifted with every
+workflow and environment restored.
+
 # 2026-12-08 — Pokémon v2 pin committed; One Piece signing recovered
 
 The owner generated the dedicated Pokémon v2 key. Its public pin
