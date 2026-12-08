@@ -1,3 +1,13 @@
+# 2026-12-08 — One Piece v2 production pin committed
+
+The owner generated the dedicated One Piece v2 key. Its public pin
+`one-piece-production-v2-2026-12-08-01` is in
+`Config/OnePieceCatalogV2Production.xcconfig`. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE`
+stays unset, so v1 remains authority. With this pin, the steps up to the
+public-key export pass. They cover the bundled-release and unsigned-manifest
+hashes, the anchor `b2c8f414…`, and parity at 7,031 → 7,031 printings. The
+next step is owner-run signing with `scripts/sign-and-pack.sh one-piece`.
+
 # 2026-12-08 — One Piece v2 revision 1 ready to sign
 
 [#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles the signed
