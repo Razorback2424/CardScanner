@@ -131,29 +131,59 @@ def lorcana_anchors(genesis: bool) -> tuple[list[str], list[str]]:
     return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
 
 
-def one_piece_keys(config: Path) -> dict[str, str]:
-    name = "ONE_PIECE_CATALOG_V2_PINNED_KEYS"
+def _dedicated_v2_keys(config: Path, *, setting: str, v1_config: str, v1_setting: str, prefix: str,
+                       label: str, owner_item: str) -> dict[str, str]:
+    """The pinned v2 production keys, which must not reuse the game's v1 key."""
     settings = [line.partition("=")[2].strip() for line in config.read_text().splitlines()
-                if line.partition("=")[0].strip() == name]
+                if line.partition("=")[0].strip() == setting]
     if len(settings) != 1 or not settings[0]:
-        raise ValueError("No One Piece v2 production key is pinned yet (owner item O4)")
-    v1_lines = (config.parent / "OnePieceCatalogProduction.xcconfig").read_text().splitlines()
-    v1_keys = [line.partition("=")[2].strip() for line in v1_lines
-               if line.partition("=")[0].strip() == "ONE_PIECE_CATALOG_PINNED_KEYS"]
+        raise ValueError(f"No {label} v2 production key is pinned yet (owner item {owner_item})")
+    v1_lines = (config.parent / v1_config).read_text().splitlines()
+    v1_keys = [line.partition("=")[2].strip() for line in v1_lines if line.partition("=")[0].strip() == v1_setting]
+
     def decode(value: str) -> bytes:
         return base64.b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True)
 
-    forbidden = {decode(value.split(":", 1)[1]) for setting in v1_keys for value in setting.split(",")}
+    forbidden = {decode(value.split(":", 1)[1]) for line in v1_keys for value in line.split(",")}
     keys = {}
     for value in settings[0].split(","):
         key_id, public = (part.strip() for part in value.split(":", 1))
         decoded = decode(public)
-        if not re.fullmatch(r"one-piece-production-v2-[a-z0-9][a-z0-9-]{0,34}", key_id):
-            raise ValueError("Invalid One Piece v2 production key ID")
+        if not re.fullmatch(rf"{prefix}[a-z0-9][a-z0-9-]{{0,34}}", key_id):
+            raise ValueError(f"Invalid {label} v2 production key ID")
         if key_id in keys or len(decoded) != 32 or decoded in forbidden:
-            raise ValueError("Invalid, duplicate or reused One Piece v2 production pin")
+            raise ValueError(f"Invalid, duplicate or reused {label} v2 production pin")
         keys[key_id] = base64.b64encode(decoded).decode("ascii")
     return keys
+
+
+def one_piece_keys(config: Path) -> dict[str, str]:
+    return _dedicated_v2_keys(config, setting="ONE_PIECE_CATALOG_V2_PINNED_KEYS",
+                              v1_config="OnePieceCatalogProduction.xcconfig",
+                              v1_setting="ONE_PIECE_CATALOG_PINNED_KEYS", prefix="one-piece-production-v2-",
+                              label="One Piece", owner_item="O4")
+
+
+def pokemon_keys(config: Path) -> dict[str, str]:
+    return _dedicated_v2_keys(config, setting="POKEMON_CATALOG_V2_PINNED_KEYS",
+                              v1_config="PokemonCatalogProduction.xcconfig",
+                              v1_setting="POKEMON_CATALOG_PINNED_KEYS", prefix="pokemon-production-v2-",
+                              label="Pokémon", owner_item="O4")
+
+
+def pokemon_anchors(genesis: bool) -> tuple[list[str], list[str]]:
+    if genesis:
+        raise ValueError("Pokémon revision 1 anchors to its bundled seed")
+    from pokemon_catalog_v2 import HOSTED_MANIFEST, build_pokemon_v2, read_inputs
+    from catalog_sharding import canonical_bytes, sha256_hex
+
+    signed = ROOT / HOSTED_MANIFEST
+    if signed.is_file():
+        anchor = file_sha256(signed)
+    else:
+        seed, _ = build_pokemon_v2(read_inputs(ROOT))
+        anchor = sha256_hex(canonical_bytes(seed))
+    return ["--bundled-anchor", anchor], ["--sharded-bundled-anchor", anchor]
 
 
 def one_piece_anchors(genesis: bool) -> tuple[list[str], list[str]]:
@@ -197,6 +227,8 @@ GAMES = {
                     lorcana_anchors, False),
     "one-piece": Game("one-piece/v2", ROOT / "Config/OnePieceCatalogV2Production.xcconfig",
                       one_piece_keys, one_piece_anchors, False),
+    "pokemon": Game("pokemon/v2", ROOT / "Config/PokemonCatalogV2Production.xcconfig",
+                    pokemon_keys, pokemon_anchors, False),
 }
 
 

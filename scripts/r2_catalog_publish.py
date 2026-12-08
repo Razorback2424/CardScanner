@@ -71,7 +71,7 @@ TIER_NAMES = (
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
 INDEX_PATHS = {"market-prices/v1/index.json"}
-SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2", "one-piece/v2"})
+SHARDED_NAMESPACES = frozenset({"yugioh/v2", "magic/v2", "lorcana/v2", "one-piece/v2", "pokemon/v2"})
 DEFAULT_TYPES = {".json": "application/json", ".txt": "text/plain; charset=utf-8"}
 MAX_READBACK_BYTES = 128 * 1024 * 1024
 MAX_READBACK_RETRIES = 3
@@ -339,8 +339,8 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
     the signed hosted manifest the app bundles. Magic has no v1 card catalog:
     its app bundles the signed manifest of a published revision, so later
     revisions must name that envelope digest, and only revision 1 may stand alone.
-    Lorcana always anchors to the digest of the seed the app bundles, from
-    revision 1 on; it has no genesis release.
+    Lorcana, One Piece and Pokémon always anchor to the digest of the seed the
+    app bundles, from revision 1 on; they have no genesis release.
     """
     if game == "yugioh":
         if bundle is None or genesis:
@@ -350,7 +350,7 @@ def sharded_anchor_arguments(game, bundle, bundled_anchor, genesis, revision):
         if not SHA256_RE.fullmatch(bundled_anchor):
             raise PublishError("--sharded-bundled-anchor must be a lowercase SHA-256")
         return ["--bundle", str(bundle), "--bundled-anchor", bundled_anchor]
-    if game in {"lorcana", "one-piece"}:
+    if game in {"lorcana", "one-piece", "pokemon"}:
         if bundle is not None or genesis or not bundled_anchor:
             raise PublishError(f"{game} sharded publication anchors to --sharded-bundled-anchor")
         if not SHA256_RE.fullmatch(bundled_anchor):
@@ -384,6 +384,16 @@ def validate_sharded_catalog_content(site, namespace):
                 raise ValueError("Price scope differs from the staged v2 catalog")
         except (ValueError, KeyError, TypeError, OSError) as error:
             raise PublishError(f"One Piece v2 catalog content is invalid: {error}") from error
+        return
+    if namespace == "pokemon/v2":
+        from pokemon_catalog_v2 import load_staged_release, validate_assembled
+
+        _, pointer = read_catalog_envelope(site / namespace / "current.json",
+                                           limits_for_game("pokemon").maximum_pointer_bytes)
+        try:
+            validate_assembled(load_staged_release(site, pointer)[0])
+        except (ValueError, KeyError, TypeError) as error:
+            raise PublishError(f"Pokémon v2 catalog content is invalid: {error}") from error
         return
     if namespace == "lorcana/v2":
         from lorcana_catalog_v2 import reassemble_lorcana_v2

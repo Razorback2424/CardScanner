@@ -28,6 +28,14 @@ Shards:
 
 List rows keep their published position so order survives the round trip.
 The release envelope's SHA-256 becomes `legacyV1AnchorSHA256`.
+
+Commands (all read the bundled inputs under `--repo`):
+- `check [--output-dir DIR]` proves the round trip and can keep the unsigned tree;
+- `bundle-seed --output-dir DIR [--hosted-manifest FILE]` writes the app seed
+  (manifest plus raw-DEFLATE shards). With a hosted manifest it rebuilds that
+  exact signed revision or fails;
+- `candidate --output-dir DIR --review-id ID` writes unsigned revision 1,
+  anchored to the seed the app generates from the same inputs.
 """
 
 from __future__ import annotations
@@ -35,8 +43,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 from typing import Any, Mapping
+import zlib
 
 from catalog_sharding import (
     CatalogV2Limits,
@@ -47,6 +58,7 @@ from catalog_sharding import (
     sha256_hex,
     validate_manifest_payload,
     validate_signed_envelope_bytes,
+    verify_sharded_tree,
     write_sharded_tree,
 )
 
@@ -55,6 +67,9 @@ POLICY_VERSION = "pokemon-checklist-1"
 SHARD_SCHEMA_VERSION = 1
 RELEASE_ROOT = Path("TradingCardScanner/PokemonCatalogRelease")
 CHECKLIST_ROOT = Path("TradingCardScanner/PokemonChecklistSnapshot")
+# The signed seed manifest, once published. It sits outside the bundled folders
+# so the generated seed, not this file, is what ships.
+HOSTED_MANIFEST = Path("TradingCardScanner/PokemonCatalogV2/hosted-manifest.json")
 RELEASE_KEYS = frozenset({"cardRaritySHA256", "catalogKind", "checklistInputSHA256", "generatedAt",
                           "revision", "schemaVersion", "sets"})
 SNAPSHOT_KEYS = frozenset({"cardRarities", "checklistInputs", "checklists", "directoryFingerprint",
@@ -85,16 +100,15 @@ def read_inputs(repo: Path) -> dict[str, Any]:
 
 
 def release_payload(envelope: bytes) -> dict[str, Any]:
-    payload = json.loads(validate_signed_envelope_bytes(envelope, game=GAME))
-    require_allowed_keys(payload, required=RELEASE_KEYS, allowed=RELEASE_KEYS, context="pokemon.release")
-    if payload["catalogKind"] != "pokemon" or payload["schemaVersion"] != 1:
+    return json.loads(validate_signed_envelope_bytes(envelope, game=GAME))
+
+
+def validate_documents(release: Mapping[str, Any], snapshot: Mapping[str, Any], checklist: Mapping[str, Any],
+                       resources: Mapping[str, Any], finish: Mapping[str, Any]) -> None:
+    """The cross-file bindings a release, its snapshot and the checklist directory must keep."""
+    require_allowed_keys(release, required=RELEASE_KEYS, allowed=RELEASE_KEYS, context="pokemon.release")
+    if release["catalogKind"] != "pokemon" or release["schemaVersion"] != 1:
         raise ValueError("Unsupported Pokémon release")
-    return payload
-
-
-def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
-    release = release_payload(inputs["envelope"])
-    snapshot, checklist = inputs["snapshot"], inputs["checklist"]
     require_allowed_keys(snapshot, required=SNAPSHOT_KEYS, allowed=SNAPSHOT_KEYS, context="pokemon.snapshot")
     require_allowed_keys(checklist, required=CHECKLIST_KEYS, allowed=CHECKLIST_KEYS, context="pokemon.checklist")
     if snapshot["schemaVersion"] != 1 or checklist["schemaVersion"] != 1:
@@ -106,11 +120,22 @@ def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
                         ("entries", [row["providerSetID"] for row in snapshot["entries"]])):
         if sorted(keys) != sorted(signed):
             raise ValueError(f"Pokémon snapshot {label} do not match the signed sets")
-    resources = [entry["resource"] for entry in checklist["entries"]]
-    if len(resources) != len(set(resources)) or set(resources) != set(inputs["resources"]):
+    names = [entry["resource"] for entry in checklist["entries"]]
+    if len(names) != len(set(names)) or set(names) != set(resources):
         raise ValueError("Pokémon checklist resources must be unique and present")
-    if set(inputs["finish"]) != set(FINISH_FILES):
+    if set(finish) != set(FINISH_FILES):
         raise ValueError("Missing Pokémon finish evidence")
+
+
+def validate_assembled(documents: Mapping[str, Any]) -> None:
+    """Check a reassembled v2 tree before it reaches R2."""
+    validate_documents(documents["release"], documents["snapshot"], documents["checklist"],
+                       documents["resources"], documents["finish"])
+
+
+def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
+    release = release_payload(inputs["envelope"])
+    validate_documents(release, inputs["snapshot"], inputs["checklist"], inputs["resources"], inputs["finish"])
     return release
 
 
@@ -248,14 +273,97 @@ def expected(inputs: Mapping[str, Any]) -> dict[str, Any]:
             "checklist": inputs["checklist"], "resources": inputs["resources"], "finish": inputs["finish"]}
 
 
+def load_staged_release(site: Path, pointer: Mapping[str, Any]) -> tuple[dict[str, Any], bytes]:
+    """Validate the tree and rebuild the inputs named by an authenticated pointer."""
+    path = pointer["manifestPath"]
+    digest = pointer["manifestSHA256"]
+    if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest) or (
+        path != f"{GAME}/v2/manifests/{digest}.json"
+    ):
+        raise ValueError("Invalid Pokémon v2 manifest path")
+    manifest_path = site / path
+    manifest, shards = verify_sharded_tree(site, manifest_path=manifest_path, limits=limits_for_game(GAME),
+                                          allow_unverified_envelope_structure=True)
+    manifest_bytes = manifest_path.read_bytes()
+    if manifest["game"] != GAME or manifest["status"] != "approved" or (
+        manifest["revision"] != pointer["revision"] or len(manifest_bytes) != pointer["manifestBytes"]
+        or sha256_hex(manifest_bytes) != digest
+    ):
+        raise ValueError("Pokémon v2 pointer does not match its signed manifest")
+    return assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]}), manifest_bytes
+
+
+def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes]) -> None:
+    """Package the manifest and raw-DEFLATE shards as a generated app resource."""
+    if output.is_symlink() or (output.exists() and (
+        not output.is_dir() or any(child.name not in {"manifest.json", GAME} for child in output.iterdir())
+    )):
+        raise ValueError("Output contains files outside the generated Pokémon seed")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".pokemon-seed-") as scratch:
+        tree = Path(scratch) / "seed"
+        (tree / GAME / "v2" / "shards").mkdir(parents=True)
+        (tree / "manifest.json").write_bytes(manifest_bytes)
+        for path, raw in shards.items():
+            compressor = zlib.compressobj(level=9, wbits=-zlib.MAX_WBITS)
+            (tree / (path + ".deflate")).write_bytes(compressor.compress(raw) + compressor.flush())
+        if output.exists():
+            shutil.rmtree(output)
+        tree.rename(output)
+
+
+def hosted_manifest(path: Path) -> dict[str, Any]:
+    limits = limits_for_game(GAME)
+    with path.open("rb") as stream:
+        raw = stream.read(limits.maximum_manifest_bytes + 1)
+    hosted = validate_manifest_payload(json.loads(
+        validate_signed_envelope_bytes(raw, max_bytes=limits.maximum_manifest_bytes)), limits=limits)
+    if hosted["game"] != GAME or hosted["status"] != "approved":
+        raise ValueError("--hosted-manifest must carry an approved Pokémon revision")
+    return hosted
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["check"])
+    parser.add_argument("command", choices=["check", "bundle-seed", "candidate"])
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--output-dir", type=Path, help="Write the checked unsigned tree here")
+    parser.add_argument("--output-dir", type=Path, help="Write the checked tree or the compressed app seed")
+    parser.add_argument("--hosted-manifest", type=Path, help="With bundle-seed, rebuild this exact signed v2 seed")
+    parser.add_argument("--review-id", help="With candidate, the review that approved revision 1")
     args = parser.parse_args(argv)
+    if args.command == "candidate" and (args.output_dir is None or not args.review_id):
+        parser.error("candidate requires --output-dir and --review-id")
+    if args.command == "bundle-seed" and args.output_dir is None:
+        parser.error("bundle-seed requires --output-dir")
+    if args.hosted_manifest and args.command != "bundle-seed":
+        parser.error("--hosted-manifest requires bundle-seed")
+    if args.output_dir and args.repo.resolve().is_relative_to(args.output_dir.resolve()):
+        parser.error("--output-dir cannot contain the bundled inputs")
     inputs = read_inputs(args.repo)
-    manifest, shards = build_pokemon_v2(inputs)
+    if args.hosted_manifest:
+        try:
+            hosted = hosted_manifest(args.hosted_manifest)
+        except ValueError as error:
+            parser.error(str(error))
+        manifest, shards = build_pokemon_v2(inputs, revision=hosted["revision"], status="approved",
+            review_id=hosted.get("reviewID"), parent_revision=hosted.get("parentRevision"),
+            parent_manifest_sha256=hosted.get("parentManifestSHA256"),
+            checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
+            legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
+        if canonical_bytes(manifest) != canonical_bytes(hosted):
+            parser.error("the Pokémon seed does not rebuild the hosted manifest")
+        manifest_bytes = args.hosted_manifest.read_bytes()
+    elif args.command == "candidate":
+        # Revision 1 anchors to the seed the app generates from these same
+        # inputs, so installs of that seed accept it.
+        seed, _ = build_pokemon_v2(inputs)
+        manifest, shards = build_pokemon_v2(inputs, revision=1, status="approved", review_id=args.review_id,
+            checkpoint_base_sha256=sha256_hex(canonical_bytes(seed)),
+            legacy_v1_anchor_sha256=seed.get("legacyV1AnchorSHA256"))
+        manifest_bytes = canonical_bytes(manifest)
+    else:
+        manifest, shards = build_pokemon_v2(inputs)
+        manifest_bytes = canonical_bytes(manifest)
     if canonical_bytes(assemble(manifest, shards)) != canonical_bytes(expected(inputs)):
         print("Pokémon v2 shards do not reassemble the v1 inputs", file=sys.stderr)
         return 1
@@ -264,7 +372,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Lossless: {len(manifest['shards'])} shards, {manifest['totalShardBytes']} bytes, largest {largest}, "
           f"{summary['checklistSets']} checklist sets, {summary['printings']} printings, "
           f"v1 revision {summary['v1Revision']}")
-    if args.output_dir is not None:
+    if args.command == "bundle-seed":
+        write_seed(args.output_dir, manifest_bytes, shards)
+    elif args.output_dir is not None:
         print(f"Unsigned tree: {write_sharded_tree(args.output_dir, manifest=manifest, shard_bytes_by_path=shards)}")
     return 0
 

@@ -59,8 +59,6 @@ class CatalogParityTests(unittest.TestCase):
 
         manifest, shards = pk.build_pokemon_v2(pk.read_inputs(ROOT))
         baseline = parity.pokemon(ROOT)
-        self.assertIn("marketplaceMappings", baseline)
-        del baseline["marketplaceMappings"]
         with tempfile.TemporaryDirectory() as folder:
             write_sharded_tree(Path(folder), manifest=manifest, shard_bytes_by_path=shards)
             self.assertEqual(parity.compare(baseline, parity.pokemon(Path(folder))), [])

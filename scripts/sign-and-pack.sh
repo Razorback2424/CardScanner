@@ -3,8 +3,8 @@
 # docs/plans/offline-catalog-production-handoff.md, on the owner's Mac.
 #
 #   YGO_PRODUCTION_KEY_RAW=<path> LORCANA_PRODUCTION_KEY_RAW=<path> \
-#     ONE_PIECE_V2_PRODUCTION_KEY_RAW=<path> \
-#     bash scripts/sign-and-pack.sh yugioh lorcana one-piece
+#     ONE_PIECE_V2_PRODUCTION_KEY_RAW=<path> POKEMON_V2_PRODUCTION_KEY_RAW=<path> \
+#     bash scripts/sign-and-pack.sh yugioh lorcana one-piece pokemon
 #
 # Each game takes the raw 32-byte Ed25519 private-key file for its pinned
 # production key. The key never enters the checkout or the candidate
@@ -15,12 +15,13 @@
 set -euo pipefail
 umask 077
 
-[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana|one-piece [...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana|one-piece|pokemon [...]" >&2; exit 2; }
 for game in "$@"; do
   case "$game" in
     yugioh) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
     lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
     one-piece) : "${ONE_PIECE_V2_PRODUCTION_KEY_RAW:?Set ONE_PIECE_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
+    pokemon) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
     *) echo "Unsupported game: $game" >&2; exit 2 ;;
   esac
 done
@@ -131,6 +132,35 @@ print(p.one_piece_anchors(False)[0][1])')
     "$work/one-piece-v2-candidate.zip"
   summary+=("one-piece $work")
   shasum -a 256 "$work/site/one-piece/v2/current.json" "$work/one-piece-v2-candidate.zip"
+}
+sign_pokemon() {
+  local review=$handoff/pokemon-v2-revision-1-preflight
+  local work; work=$(mktemp -d "$review/production.XXXXXXXX")
+  # The final signed v1 release, revision 26, is the C3 baseline the app bundles.
+  printf '%s  %s\n' \
+    e797ba33c218467c9fef35d1a0baa433f0161b0e25c3cc124b929ee91bdd49f5 "$review/unsigned/manifest.json" \
+    | shasum -a 256 -c
+  local anchor; anchor=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import publish_catalog as p
+print(p.pokemon_anchors(False)[0][1])')
+  test "$anchor" = 98f553231903346a27b73998c51622b89713705c3b1a67c08f4cccb725a4b8a6
+  python3 scripts/catalog_parity.py pokemon --before . --after "$review/unsigned"
+  cp -R "$review/unsigned" "$work/site"
+  # Refuses an empty pin and any reuse of the v1 production key.
+  python3 scripts/publish_catalog.py pokemon keys "$work/public-keys.json"
+  local key_id; key_id=$(python3 -c 'import json, sys; keys = json.load(open(sys.argv[1]))
+assert len(keys) == 1, "pin exactly one Pokémon v2 key"; print(*keys)' "$work/public-keys.json")
+  "$publisher" sign-v2 --expected-game pokemon --require-production-key true \
+    --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+    --bundled-anchor "$anchor" --key-id "$key_id" \
+    --private-key-file "$POKEMON_V2_PRODUCTION_KEY_RAW" --site-root "$work/site"
+  python3 scripts/publish_catalog.py pokemon verify --site "$work/site" --expected-revision 1 \
+    --publisher "$publisher"
+  python3 scripts/r2_catalog_publish.py --site "$work/site" \
+    --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace pokemon/v2 --revision 1
+  python3 scripts/publish_catalog.py pokemon pack "$work/site" "$work/catalog-publish-metadata.json" \
+    "$work/pokemon-v2-candidate.zip"
+  summary+=("pokemon $work")
+  shasum -a 256 "$work/site/pokemon/v2/current.json" "$work/pokemon-v2-candidate.zip"
 }
 
 for game in "$@"; do

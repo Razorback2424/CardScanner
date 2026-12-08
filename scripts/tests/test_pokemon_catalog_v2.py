@@ -8,11 +8,17 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from catalog_sharding import canonical_bytes, sha256_hex, verify_sharded_tree  # noqa: E402
+from catalog_sharding import canonical_bytes, encode_url, sha256_hex, verify_sharded_tree  # noqa: E402
 import pokemon_catalog_v2 as pk  # noqa: E402
+
+
+def envelope(payload):
+    return canonical_bytes({"keyID": "pokemon-production-fixture", "payload": encode_url(canonical_bytes(payload)),
+                            "signature": encode_url(bytes(64))})
 
 
 class PokemonCatalogV2Tests(unittest.TestCase):
@@ -84,6 +90,67 @@ class PokemonCatalogV2Tests(unittest.TestCase):
             self.assertReassembles(self.inputs, manifest,
                                    {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
             self.assertFalse((root / "pokemon/v2/current.json").exists())
+
+
+    def test_bundle_seed_retains_the_manifest_and_every_shard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "PokemonCatalogV2Seed"
+            self.assertEqual(pk.main(["bundle-seed", "--repo", str(ROOT), "--output-dir", str(root)]), 0)
+            self.assertEqual((root / "manifest.json").read_bytes(), canonical_bytes(self.manifest))
+            for path, raw in self.shards.items():
+                self.assertEqual(zlib.decompress((root / (path + ".deflate")).read_bytes(), -zlib.MAX_WBITS), raw)
+            (root / "stray.txt").write_text("x")
+            with self.assertRaises(ValueError):
+                pk.main(["bundle-seed", "--repo", str(ROOT), "--output-dir", str(root)])
+
+    def test_refreshed_seed_rebuilds_the_approved_inputs_and_preserves_the_envelope(self):
+        manifest, _ = pk.build_pokemon_v2(self.inputs, revision=1, status="approved", review_id="fixture",
+                                          checkpoint_base_sha256=sha256_hex(canonical_bytes(self.manifest)))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            hosted = root / "hosted-manifest.json"
+            hosted.write_bytes(envelope(manifest))
+            output = root / "PokemonCatalogV2Seed"
+            args = ["bundle-seed", "--repo", str(ROOT), "--output-dir", str(output), "--hosted-manifest", str(hosted)]
+            self.assertEqual(pk.main(args), 0)
+            self.assertEqual((output / "manifest.json").read_bytes(), hosted.read_bytes())
+            hosted.write_bytes(envelope({**manifest, "generation": "different-review"}))
+            with self.assertRaises(SystemExit):
+                pk.main(args)
+            self.assertEqual((output / "manifest.json").read_bytes(), envelope(manifest))
+
+    def test_candidate_is_the_approved_revision_1_anchored_to_the_bundled_seed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(pk.main(["candidate", "--repo", str(ROOT), "--output-dir", str(root),
+                                      "--review-id", "pokemon-v2-genesis-test"]), 0)
+            manifest, shards = verify_sharded_tree(root)
+            self.assertEqual((manifest["status"], manifest["revision"], manifest["reviewID"]),
+                             ("approved", 1, "pokemon-v2-genesis-test"))
+            self.assertEqual(manifest["checkpointBaseSHA256"], sha256_hex(canonical_bytes(self.manifest)))
+            self.assertEqual(manifest["legacyV1AnchorSHA256"], sha256_hex(self.inputs["envelope"]))
+            self.assertEqual(manifest["shards"], self.manifest["shards"])
+            self.assertReassembles(self.inputs, manifest,
+                                   {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+            with self.assertRaises(SystemExit):
+                pk.main(["candidate", "--repo", str(ROOT), "--output-dir", str(root)])
+
+    def test_staged_release_must_match_its_pointer(self):
+        manifest, shards = pk.build_pokemon_v2(self.inputs, revision=1, status="approved", review_id="fixture")
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            from catalog_sharding import write_sharded_tree
+            path = write_sharded_tree(site, manifest=manifest, shard_bytes_by_path=shards)
+            raw = path.read_bytes()
+            digest = sha256_hex(raw)
+            pointer = {"manifestPath": f"pokemon/v2/manifests/{digest}.json", "manifestSHA256": digest,
+                       "manifestBytes": len(raw), "revision": 1}
+            assembled, manifest_bytes = pk.load_staged_release(site, pointer)
+            self.assertEqual(manifest_bytes, raw)
+            self.assertEqual(canonical_bytes(assembled), canonical_bytes(pk.expected(self.inputs)))
+            for bad in ({"revision": 2}, {"manifestBytes": len(raw) + 1}, {"manifestPath": "magic/v2/x.json"}):
+                with self.assertRaises(ValueError):
+                    pk.load_staged_release(site, {**pointer, **bad})
 
 
 if __name__ == "__main__":

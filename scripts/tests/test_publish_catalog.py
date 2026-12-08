@@ -100,6 +100,43 @@ class PublishCatalogTests(unittest.TestCase):
         self.assertEqual((code, calls), (2, []))
 
 
+class DedicatedV2KeyTests(unittest.TestCase):
+    """One Piece and Pokémon v2 need their own pinned key, never the game's v1 key."""
+
+    V1 = {"one-piece": ("OnePieceCatalogProduction.xcconfig", "ONE_PIECE_CATALOG_PINNED_KEYS",
+                        "ONE_PIECE_CATALOG_V2_PINNED_KEYS", "one-piece-production-v2-", tool.one_piece_keys),
+          "pokemon": ("PokemonCatalogProduction.xcconfig", "POKEMON_CATALOG_PINNED_KEYS",
+                      "POKEMON_CATALOG_V2_PINNED_KEYS", "pokemon-production-v2-", tool.pokemon_keys)}
+
+    @staticmethod
+    def encode(raw: bytes) -> str:
+        import base64
+        return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+    def parse(self, game: str, pin: str):
+        v1_file, v1_setting, setting, _, keys = self.V1[game]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / v1_file).write_text(f"{v1_setting} = v1-key:{self.encode(bytes(range(32)))}\n")
+            (root / "v2.xcconfig").write_text(f"// pin\n{setting} = {pin}\n")
+            return keys(root / "v2.xcconfig")
+
+    def test_a_dedicated_pin_parses_and_v1_reuse_or_bad_ids_are_refused(self):
+        fresh = self.encode(bytes([7] * 32))
+        for game, (_, _, _, prefix, _) in self.V1.items():
+            with self.subTest(game=game):
+                self.assertEqual(list(self.parse(game, f"{prefix}2026-12-08-01:{fresh}")), [f"{prefix}2026-12-08-01"])
+                for pin in ("", f"{prefix}2026-12-08-01:{self.encode(bytes(range(32)))}",
+                            f"{game}-production-2026-12-08-01:{fresh}", f"{prefix}x:{self.encode(bytes(31))}",
+                            f"{prefix}a:{fresh},{prefix}a:{fresh}"):
+                    with self.assertRaises(ValueError):
+                        self.parse(game, pin)
+
+    def test_the_committed_pokemon_pin_is_still_empty(self):
+        with self.assertRaisesRegex(ValueError, "No Pokémon v2 production key is pinned yet"):
+            tool.pokemon_keys(tool.GAMES["pokemon"].pin_file)
+
+
 class LorcanaPublicationTests(unittest.TestCase):
     """Lorcana joins the shared tool: an empty pin refuses, and the anchor is what the app bundles."""
 
@@ -144,7 +181,7 @@ class LorcanaPublicationTests(unittest.TestCase):
         self.assertIn("lorcana/v2", r2_catalog_publish.SHARDED_NAMESPACES)
         self.assertIn("lorcana/v2", cloudflare_cache.PRIMARY_CATALOG_NAMESPACES)
         workflow = (ROOT / ".github/workflows/catalog-publication.yml").read_text()
-        self.assertIn("options: [yugioh, magic, lorcana, one-piece]", workflow)
+        self.assertIn("options: [yugioh, magic, lorcana, one-piece, pokemon]", workflow)
 
 
 if __name__ == "__main__":
