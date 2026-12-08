@@ -274,7 +274,7 @@ enum PokemonReviewedEnergyCatalog {
     }
 
     static let unnumberedFamilies: [String: UnnumberedFamily] = {
-        guard let url = Bundle.main.resourceURL?.appendingPathComponent("PokemonChecklistSnapshot/\(unnumberedResource)"),
+        guard let url = PokemonCatalogAssets.url(unnumberedResource),
               let data = try? Data(contentsOf: url),
               let table = try? JSONDecoder().decode(UnnumberedTable.self, from: data), table.schemaVersion == 1,
               Set(table.families.map(\.providerSetID)).count == table.families.count,

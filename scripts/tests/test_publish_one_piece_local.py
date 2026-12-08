@@ -4,6 +4,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -120,6 +121,16 @@ class SafeguardTests(unittest.TestCase):
         deploying = {path.name for path in WORKFLOW.glob('*.yml')
                      if 'scanstash-catalog-production-hosting' in path.read_text()}
         self.assertEqual(deploying, set(local.SHARED_SITE_WORKFLOWS))
+
+    def test_run_check_still_covers_runs_from_before_the_price_workflow_move(self):
+        self.assertIn('yugioh-catalog.yml', local.HISTORICAL_SHARED_SITE_WORKFLOWS)
+        checked = []
+        def fake_gh(args):
+            checked.append(args[args.index('--workflow') + 1])
+            return []
+        with mock.patch.object(local, 'gh_json', fake_gh):
+            local.check_github_runs(False)
+        self.assertEqual(set(checked), set(local.SHARED_SITE_WORKFLOWS) | {'yugioh-catalog.yml'})
 
 
 if __name__ == '__main__':

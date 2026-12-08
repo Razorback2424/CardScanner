@@ -50,7 +50,7 @@ enum PokemonM26Catalog {
 
     private static let table: Resource? = {
         let numbers = Set((1...officialCount).map { String(format: "%03d/%03d", $0, officialCount) })
-        guard let url = Bundle.main.url(forResource: resource, withExtension: "json"),
+        guard let url = PokemonCatalogAssets.url(resource + ".json"),
               let bytes = try? Data(contentsOf: url),
               let decoded = try? JSONDecoder().decode(Resource.self, from: bytes),
               decoded.schemaVersion == 1, decoded.groupID == groupID, decoded.setCode == setCode,

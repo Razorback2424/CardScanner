@@ -62,7 +62,7 @@ enum PokemonFinishCoverage {
     }
 
     static let standardVariantIDs: Set<String> = {
-        guard let url = Bundle.main.url(forResource: "finish-coverage-variants", withExtension: "json", subdirectory: "PokemonChecklistSnapshot"),
+        guard let url = PokemonCatalogAssets.url("finish-coverage-variants.json"),
               let data = try? Data(contentsOf: url),
               let ids = try? JSONDecoder().decode([String].self, from: data),
               !ids.contains(PhysicalVariant.jumbo.id), !ids.contains(PhysicalVariant.firstEdition.id) else { return [] }
@@ -70,7 +70,7 @@ enum PokemonFinishCoverage {
     }()
 
     static let sets: [String: CertifiedSet] = {
-        guard let url = Bundle.main.url(forResource: "finish-coverage", withExtension: "json", subdirectory: "PokemonChecklistSnapshot"),
+        guard let url = PokemonCatalogAssets.url("finish-coverage.json"),
               let data = try? Data(contentsOf: url) else { return [:] }
         return decodeSets(from: data)
     }()
@@ -154,8 +154,7 @@ enum PokemonFinishMinimumCatalog {
     }
 
     private static let projection: ProjectionTable? = {
-        guard let url = Bundle.main.url(forResource: "legacy-finish-evidence", withExtension: "json",
-                                        subdirectory: "PokemonChecklistSnapshot"),
+        guard let url = PokemonCatalogAssets.url("legacy-finish-evidence.json"),
               let data = try? Data(contentsOf: url),
               let table = try? JSONDecoder().decode(ProjectionTable.self, from: data),
               table.schemaVersion == 1 else { return nil }
@@ -176,8 +175,7 @@ enum PokemonFinishMinimumCatalog {
     ]
 
     static let entries: [String: Entry] = {
-        let url = Bundle.main.url(forResource: "finish-minimums", withExtension: "json",
-                                  subdirectory: "PokemonChecklistSnapshot")
+        let url = PokemonCatalogAssets.url("finish-minimums.json")
         let data = url.flatMap { try? Data(contentsOf: $0) }
         let retained = data.flatMap { try? JSONDecoder().decode([String: Entry].self, from: $0) } ?? [:]
         return retained.filter { id, entry in id == entry.setID + "-" + entry.number }

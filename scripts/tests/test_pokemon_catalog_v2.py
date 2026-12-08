@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -55,11 +56,24 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         entry = inputs["checklist"]["entries"][0]
         rows = inputs["resources"][entry["resource"]]
         rows[0] = {**rows[0], "name": rows[0]["name"] + " (changed)"}
+        inputs["resourceText"][entry["resource"]] = json.dumps(rows)
         manifest, shards = pk.build_pokemon_v2(inputs)
         before = {row["id"]: row["sha256"] for row in self.manifest["shards"]}
         after = {row["id"]: row["sha256"] for row in manifest["shards"]}
         self.assertEqual([sid for sid in after if after[sid] != before[sid]], [f"set:{entry['providerID']}"])
         self.assertReassembles(inputs, manifest, shards)
+
+    def test_checklist_and_finish_files_keep_their_exact_bytes(self):
+        # Finish evidence pins the SHA-256 of specific checklist files' bytes.
+        assembled = pk.assemble(self.manifest, self.shards)
+        for name, text in assembled["resourceText"].items():
+            self.assertEqual(text.encode("utf-8"), (ROOT / pk.CHECKLIST_ROOT / name).read_bytes(), name)
+        for name, text in assembled["finishText"].items():
+            self.assertEqual(text.encode("utf-8"), (ROOT / pk.finish_path(name)).read_bytes(), name)
+        pinned = self.inputs["finish"]["legacy-finish-evidence.json"]["aggregateChecklistSources"]
+        self.assertTrue(pinned)
+        for name, digest in pinned.items():
+            self.assertEqual(sha256_hex(assembled["resourceText"][name].encode("utf-8")), digest, name)
 
     def test_finish_evidence_and_rarities_are_carried(self):
         assembled = pk.assemble(self.manifest, self.shards)
@@ -73,12 +87,19 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checklists do not match"):
             pk.build_pokemon_v2(broken)
         broken = copy.deepcopy(self.inputs)
-        broken["resources"].pop(next(iter(broken["resources"])))
+        name = next(iter(broken["resources"]))
+        broken["resources"].pop(name)
+        broken["resourceText"].pop(name)
         with self.assertRaisesRegex(ValueError, "resources"):
             pk.build_pokemon_v2(broken)
         broken = copy.deepcopy(self.inputs)
         broken["finish"].pop("finish-coverage.json")
+        broken["finishText"].pop("finish-coverage.json")
         with self.assertRaisesRegex(ValueError, "finish evidence"):
+            pk.build_pokemon_v2(broken)
+        broken = copy.deepcopy(self.inputs)
+        broken["finishText"].pop("finish-coverage.json")
+        with self.assertRaisesRegex(ValueError, "text must match"):
             pk.build_pokemon_v2(broken)
 
     def test_check_writes_a_verified_unsigned_tree(self):
@@ -99,6 +120,13 @@ class PokemonCatalogV2Tests(unittest.TestCase):
             self.assertEqual((root / "manifest.json").read_bytes(), canonical_bytes(self.manifest))
             for path, raw in self.shards.items():
                 self.assertEqual(zlib.decompress((root / (path + ".deflate")).read_bytes(), -zlib.MAX_WBITS), raw)
+            # The signed v1 release ships beside the shards as the legacy anchor.
+            legacy = (root / pk.LEGACY_RELEASE).read_bytes()
+            self.assertEqual(legacy, self.inputs["envelope"])
+            self.assertEqual(sha256_hex(legacy), self.manifest["legacyV1AnchorSHA256"])
+            with self.assertRaises(ValueError):
+                pk.write_seed(root, canonical_bytes(self.manifest), self.shards, b"{}",
+                              self.manifest["legacyV1AnchorSHA256"])
             (root / "stray.txt").write_text("x")
             with self.assertRaises(ValueError):
                 pk.main(["bundle-seed", "--repo", str(ROOT), "--output-dir", str(root)])

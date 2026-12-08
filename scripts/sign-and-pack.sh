@@ -138,11 +138,11 @@ sign_pokemon() {
   local work; work=$(mktemp -d "$review/production.XXXXXXXX")
   # The final signed v1 release, revision 26, is the C3 baseline the app bundles.
   printf '%s  %s\n' \
-    e797ba33c218467c9fef35d1a0baa433f0161b0e25c3cc124b929ee91bdd49f5 "$review/unsigned/manifest.json" \
+    85a91ac575b49da21e787852d81b35bd3eea1be1536aeab78fed4973700af715 "$review/unsigned/manifest.json" \
     | shasum -a 256 -c
   local anchor; anchor=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import publish_catalog as p
 print(p.pokemon_anchors(False)[0][1])')
-  test "$anchor" = 98f553231903346a27b73998c51622b89713705c3b1a67c08f4cccb725a4b8a6
+  test "$anchor" = b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b
   python3 scripts/catalog_parity.py pokemon --before . --after "$review/unsigned"
   cp -R "$review/unsigned" "$work/site"
   # Refuses an empty pin and any reuse of the v1 production key.

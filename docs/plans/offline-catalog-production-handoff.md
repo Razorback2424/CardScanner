@@ -266,18 +266,25 @@ Price preparation then binds One Piece to the `one-piece/v2` scope with
 **Not yet signed.** The candidate is the bundled signed v1 release,
 revision 26 (envelope SHA-256
 `62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec`), which
-is also the hosted v1 revision. Its checklist inputs travel in the same
-shards. `scripts/pokemon_catalog_v2.py candidate` wrote the unsigned tree to
+is also the hosted v1 revision. Its checklist inputs, checklist directory,
+finish evidence and the five finish certifications travel in the same shards. `scripts/pokemon_catalog_v2.py candidate` wrote the unsigned tree to
 `/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207/pokemon-v2-revision-1-preflight/unsigned`
 with review ID `pokemon-v2-genesis-2026-12-08`:
 
 | Check | Value |
 | --- | --- |
-| Unsigned manifest SHA-256 | `e797ba33c218467c9fef35d1a0baa433f0161b0e25c3cc124b929ee91bdd49f5` |
-| Bundled-seed anchor (`checkpointBaseSHA256`) | `98f553231903346a27b73998c51622b89713705c3b1a67c08f4cccb725a4b8a6` |
+| Unsigned manifest SHA-256 | `85a91ac575b49da21e787852d81b35bd3eea1be1536aeab78fed4973700af715` |
+| Bundled-seed anchor (`checkpointBaseSHA256`) | `b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b` |
 | `legacyV1AnchorSHA256` | the revision 26 envelope above |
-| Shards | 203, 18,752,662 bytes |
+| Shards | 203, 22,112,985 bytes |
 | Parity against the checkout | 157 → 157 sets, 32,428 → 32,428 printings, no change |
+
+Sign only this regenerated candidate. The #160 preflight (unsigned manifest
+`e797ba33…`, anchor `98f55323…`, 18,752,662 shard bytes) predates the exact
+checklist bytes and certifications and is superseded. It was overwritten in
+place on 2026-12-08, and the on-disk `manifest.json` hashes to `85a91ac5…`.
+`sign-and-pack.sh pokemon` checks both hashes above and refuses any other
+tree.
 
 Pokémon v2 needs its own key (O4). The app and `publish_catalog.py pokemon
 keys` refuse an empty pin, any key ID outside `pokemon-production-v2-…`, and
@@ -301,9 +308,10 @@ run with `game=pokemon`, and its own approval.
 
 After publication, the signed revision 1 manifest is committed as
 `TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`, so the build
-bundles the signed seed that remote authority requires. Until the app reads
-checklist assets from the channel, it refuses any v2 revision that changes the
-checklist directory. That change and removal of the bundled v1 inputs ship in
-the same release group, before activation. Activation sets
-`POKEMON_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR that
-needs owner approval and the Pokémon device gate.
+bundles the signed seed that remote authority requires. The app reads every
+checklist, finish evidence and certification file from the seed or the
+installed revision, never from bundled v1 copies. A revision that changes them
+installs for the next launch. Activation sets
+`POKEMON_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR. It waits
+for One Piece activation, the signed seed, publication and the Pokémon device
+gate.

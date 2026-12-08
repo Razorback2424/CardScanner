@@ -223,6 +223,23 @@ class Stage2ParallelLedgerTests(unittest.TestCase):
         self.assertEqual(summary["failureCount"], 0)
         self.assertEqual(summary["gaps"], [])
 
+    def test_price_runs_count_across_the_workflow_move(self) -> None:
+        runs = _full_seven_day_runs()
+        # The last three days publish from the dedicated workflow; the Yu-Gi-Oh!
+        # workflow keeps running candidate-only builds on the same schedule.
+        for index in (5, 6, 7):
+            runs[index]["path"] = ".github/workflows/market-price-publication.yml"
+        runs.append(_make_yugioh_run(9100, "2026-12-04T16:15:00Z", publish_conclusion="ABSENT",
+                                     inventory_conclusion="ABSENT", firebase_conclusion="ABSENT"))
+        summary = ledger.evaluate_parallel_window(runs, now_iso="2026-12-05T15:38:07Z")
+        self.assertEqual(summary["gateStatus"], "PASSED")
+        self.assertEqual(summary["verifiedPricePublishes"], 7)
+        self.assertEqual(summary["failureCount"], 0)
+        self.assertEqual(
+            {r["workflow"] for r in summary["yugiohRuns"] if r["classification"] == "verified_enforced"},
+            {"yugioh-catalog.yml", "market-price-publication.yml"})
+        self.assertTrue(any(r["classification"] == "candidate_only" for r in summary["yugiohRuns"]))
+
     def test_candidate_only_yugioh_runs_do_not_count_toward_price_days(self) -> None:
         runs = _full_seven_day_runs()
         runs[-2] = _make_yugioh_run(

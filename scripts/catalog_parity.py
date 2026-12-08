@@ -203,9 +203,9 @@ def _pokemon_tree(path):
 def pokemon(path):
     """Pokémon catalog records from a checkout, or from a v2 tree.
 
-    A v2 tree carries only catalog content. The marketplace mappings live in the
-    publisher and app sources, so a tree reports those of the checkout this
-    script runs from: a tree can neither change nor drop them.
+    A v2 tree carries the finish certifications with its catalog content and
+    reports them as its own. The reviewed TCGCSV mapping lives in app source, so
+    a tree reports the checkout's: a tree can neither change nor drop it.
     """
     if (path / "manifest.json").is_file() and not (path / "TradingCardScanner").is_dir():
         documents = _pokemon_tree(path)
@@ -254,7 +254,8 @@ def pokemon(path):
               "signedPrintings": signed_printings, "signedChecklists": snapshot["checklists"],
               "rarities": snapshot["cardRarities"], "finishEvidence": supplementary}
     sources = audit or Audit(Path(__file__).resolve().parents[1])
-    mappings = {name: sources.json(f"publisher/pokemon-{name}.json")
+    mappings = {name: (audit.json(f"publisher/pokemon-{name}.json") if audit
+                       else finish(f"pokemon-{name}.json"))
                 for name in ("battle-deck-finishes", "deck-exclusive-normals", "delta-reign-printings",
                              "mcdonalds-2026", "prize-pack-printings")}
     mappings["reviewedTCGCSV"] = sources.text("TradingCardScanner/Services/PokemonTCGCSVMapping.swift")

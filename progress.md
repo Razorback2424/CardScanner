@@ -7,6 +7,55 @@ app at `catalog.scan-stash.com`. Three allowlists still accept the `web.app`
 origin. A live check found identical Pokémon and One Piece v1 pointers on both
 hosts. The Hosting price copy trails R2 by a day. Hosting stays until at least
 2027-01-05; Functions, Firestore and App Check stay.
+# 2026-12-08 — Price publication in its own workflow
+
+The R2 price publish, the R2 build inventory and the Firebase price backup
+moved unchanged from `yugioh-catalog.yml` to `market-price-publication.yml`,
+with the same schedule, inputs, environments and concurrency groups.
+`yugioh-catalog.yml` keeps only the catalog candidate build. The local
+publication write freeze, the One Piece shared-site check, the rollback
+readiness and price rollback tests now name the new workflow. The freeze and
+started-job checks keep `yugioh-catalog.yml` until 2027-01-08. Its runs from
+before the move still hold the price jobs, and GitHub can re-run them for 30
+days. The migration is not operationally complete until the first scheduled
+run of the new workflow is verified: R2 delivery, cache verification and the
+Firebase backup. The Stage 2
+ledger counts price runs from both files, so earlier runs in its window still
+count. All 728 script tests pass, with 8 skipped.
+# 2026-12-08 — Magnificent Maestros quote lanes reconciled (#159)
+
+The 2026-12-06 capture recorded a TCGplayer market price for MAMS-EN005,
+MAMS-EN011 and MAMS-EN016. Their membership moved to `providerMarket`, and
+decision O6 withholds the quote. All 12 listed Grand Master Rares remain
+quote-less and priced for First Edition, so the catalog needed no change. The
+test now counts both provider lanes and pins the three market observations.
+`YuGiOhResolutionTests` passed all 25 tests on the simulator.
+# 2026-12-08 — Pokémon checklists, finish evidence and certifications from v2 (C3)
+
+Every Pokémon checklist, finish evidence and finish certification file now
+comes from the v2 seed or, under remote authority, the installed revision. The
+five certifications (battle decks, deck-exclusive normals, Delta Reign,
+McDonald's 2026, prize packs) join the `finish-evidence` shard. Checklist and
+finish files travel as exact text. `legacy-finish-evidence.json` pins the
+SHA-256 of specific checklist files, and a re-serialized copy silently dropped
+those reviewed repairs: the first regression run showed 28 failures across
+finish evidence, Delta Reign, McDonald's 2026 and collector-scope Browse.
+`PokemonCatalogAssets` writes a revision's files once, keyed by manifest
+SHA-256. In ReleaseLocal on the simulator, that one-time materialization took
+0.90 s off the main thread on a revision's first launch. Later launches
+resolve in about 10 ms. Matched ReleaseLocal cold launches show no regression:
+the 12-launch median was 3,423 ms on main and 3,382 ms with this change. A revision that changes the
+files installs for the next launch, so the registry and the files switch
+together. The app no longer bundles `PokemonChecklistSnapshot/`, the v1
+snapshot or the certification files. The seed keeps the signed v1 envelope as
+the v1 baseline and rollback anchor. The ReleaseLocal app drops from 289,792 KB
+to 270,628 KB (−6.6%). The repository copies stay as v1 publisher inputs until
+activation. The revision 1 preflight was regenerated (unsigned manifest
+`85a91ac5…`, anchor `b2009131…`, 22,112,985 shard bytes); parity is unchanged
+at 32,428 printings. 1,653 app tests across the Pokémon, Browse, pricing,
+scanner, collection and app-surface suites pass with 3 skipped, and 117 script
+tests pass. Simulator evidence only; activation still waits for One Piece and
+the device gate.
 
 # 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
 
