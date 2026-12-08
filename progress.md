@@ -1,3 +1,14 @@
+# 2026-12-08 — One Piece v2 revision 1 ready to sign
+
+[#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles the signed
+revision 9 v1 seed as the v2 genesis baseline, adds the reader, bootstrap and
+signing step, and documents key generation. Simulator evidence: 209 focused
+tests passed, plus the fixed EB05 check. Storage peaks at 74.6 MB. In
+ReleaseLocal the bundle grows 8.55% and the launch seed decode adds 370 ms.
+Both exceed budget until v2 authority retires the v1 seed, so the owner
+decides whether to accept this. The key, publication, activation and device
+gate remain open.
+
 # 2026-12-07 — Local publication of Yu-Gi-Oh! revision 3 and the One Piece revision 9 backup
 
 GitHub refused to cancel or delete two queued runs, so `scripts/publish_catalog_locally.sh freeze`
