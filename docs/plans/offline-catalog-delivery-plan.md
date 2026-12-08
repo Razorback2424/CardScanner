@@ -3,7 +3,7 @@
 **Status** · current plan, updated 2026-11-30. Owner decision: the 400 MB peak is now an optimization objective, not an exit gate. The physical-device acceptance protocol below replaces the old numeric memory gate.
 - **Stage 1:** Code merged ([#62](https://github.com/Razorback2424/CardScanner/pull/62), [#63](https://github.com/Razorback2424/CardScanner/pull/63), [#64](https://github.com/Razorback2424/CardScanner/pull/64)); Blaze-era origin inventory, rollback rehearsal, production price publish, and populated simulator memory measurements recorded in [`offline-catalog-delivery-stage-1.md`](offline-catalog-delivery-stage-1.md). Stage 1 simulator memory remains the provisional comparison baseline; the former `< 400 MB` exit gate was retired by the owner on 2026-11-30 in favor of measured device stability. Explicit build marker recheck fixes are tracked in PR #80 (merged) and PR #87.
 - **Stage 2:** **Live on Cloudflare R2 (2026-12-06).** PR #122 (`081825ee`, merged as `9164c425`) activated production `v2` pricing and is installed on the owner's iPhone; all 8 Cloudflare cache rules are active, `catalog.scan-stash.com` serves from R2 with verified price/catalog/cache parity, and `FIREBASE_QUOTA_MODE=strict` is enabled for the 30-day Firebase rollback window (next phone-to-R2 price refresh will be observed when due). See [`r2-price-v2-client.md`](r2-price-v2-client.md).
-- **Stage 3:** Revised architecture approved; Yu-Gi-Oh pilot underway across **PR 3.1–3.9** (**PR 3.1 merged** in [#86](https://github.com/Razorback2424/CardScanner/pull/86)). Stage 3 work stays isolated from Stage 2 production DNS, active hosting workflows, and deployed Cloudflare cache rules.
+- **Stage 3:** Yu-Gi-Oh! v2 revision 1 is live on the owner-approved shared R2 bucket. The iPhone acknowledged the signed release and the owner confirmed the collection reopened offline. On December 6 the owner skipped the remaining manual checks for the current single-user stage and directed implementation to continue. Production app activation remains disabled. [Revision 1 handoff](yugioh-v2-first-publication.md).
 
 **Owner decisions recorded here:**
 - Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase.
@@ -132,7 +132,7 @@ The host changes while the served catalog and price formats stay the same. Live 
   7. **PR 3.7:** Yu-Gi-Oh offline → authority cutover & collection migration upgrade test.
   8. **PR 3.8:** Channel rollout to Lorcana and One Piece (one PR each after pilot passes parity, drills, physical-device stability and the `< 300 MB` storage budget).
   9. **PR 3.9:** Channel rollout to Pokémon (including `finish-coverage.json`), Stage 3 budget & device sign-off.
-- **Isolation:** While Stage 2's 7-day observation and cutover remain open, Stage 3 PRs do not alter production DNS, active hosting workflows, `Config/Cloudflare/`, or `.xcconfig` production defaults.
+- **Delivery:** Revision 1 uses the existing shared bucket and production DNS. The iPhone acceptance build opts in locally. Production app defaults stay disabled during implementation.
 
 ### PR 3.7 cutover preparation, December 3
 
@@ -140,11 +140,18 @@ The host changes while the served catalog and price formats stay the same. Live 
 - A local approved-format release signed with a disposable test key verified against the bundled v1 anchor and matched all 687 sets and 47,956 printings. The signed tree contains 643 shards. The R2 publisher now checks the Swift signature verifier, exact shard membership, public readback, and conditional writes ahead of v2 pointer activation. The rehearsal exercised these checks without uploading the release.
 - Local builds can point `YUGIOH_CATALOG_BASE_URL` at `https://catalog-staging.scan-stash.com` with `YUGIOH_CATALOG_V2_ENABLED=YES`, `YUGIOH_CATALOG_V2_ROLLOUT_MODE=remoteAuthority`, and a dedicated non-secret `YUGIOH_CATALOG_PINNED_KEYS` value. Staging origin access is limited to local signing builds. Release defaults stay disabled while Stage 2 cutover and Stage 3 physical-device acceptance are open.
 - For the first approved staging revision, build with `yugioh_catalog_v2.py build --status approved --review-id <review> --bundled-v1 <exact-app-v1-seed>`. Copy only the content-addressed shards into the staged site's `yugioh/v2/shards/`. The standalone publisher's `sign-v2` writes the signed manifest and pointer using the dedicated key and the same `--bundle` input. Prepare R2 metadata with `--write-catalog-metadata`, then run `r2_catalog_publish.py --primary-catalog yugioh/v2` with the metadata, Swift verifier, public keys, and trusted seed. A first publication must establish its immutable objects before activating the pointer.
-- The staging and production Yu-Gi-Oh! v2 pointers returned HTTP 404 on December 3. A dedicated signing key, a real pending staging update, isolated physical-device provisioning, and owner-approved deployment remain open.
+- At the December 3 checkpoint, staging and production Yu-Gi-Oh! v2 pointers returned HTTP 404. The dedicated signing key, a real pending staging update, isolated physical-device provisioning, and owner-approved deployment were still pending.
+
+The December 6 [revision 1 handoff](yugioh-v2-first-publication.md) records
+the dedicated pin, exact seed parity, signed R2 publication and remaining
+physical iPhone gates.
 
 ### Stage 3 physical-device acceptance (owner decision, November 30)
 
-**This section is the current authority.** All dated benchmark sections below retain their historical results and then-current gate language; they do not reinstate the retired 400 MB gate. No further catalog restructuring solely to reach 400 MB. Finish existing candidates, consolidate, verify, then continue the delivery plan when the required gates pass. Investigate memory again only on measured device instability, sustained growth, memory pressure or meaningful regression. No merging without owner approval.
+**December 6 owner decision.** The remaining manual device checks are skipped
+for the current implementation stage. The November 30 protocol below stays
+available for a later rollout decision. Only observed device results count
+as passed.
 
 | Criterion | Required evidence / pass condition |
 | --- | --- |

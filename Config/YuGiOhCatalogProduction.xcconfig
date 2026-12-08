@@ -1,0 +1,2 @@
+// Public Ed25519 pin. The app expects padded standard Base64.
+YUGIOH_CATALOG_PINNED_KEYS = yugioh-production-2026-12-06-01:7PsmYDdNH5SMdRodD373iEXw4s9BEpiSRJNOysh/Nss=

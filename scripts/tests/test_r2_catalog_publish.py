@@ -12,6 +12,7 @@ import shutil
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -19,6 +20,7 @@ import r2_catalog_publish as r2
 from catalog_sharding import build_manifest_payload, build_pointer_payload, canonical_bytes, encode_url, sha256_hex
 import market_price_feeds as feeds
 import market_price_v2 as v2
+import yugioh_v2_publication as yugioh_publication
 
 PUBLIC = "https://catalog-staging.example.test"
 
@@ -738,6 +740,37 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         with self.assertRaisesRegex(r2.PublishError, "concurrent replacement"):
             self.publish_catalog(second, next_metadata)
         self.assertEqual(self.bucket.objects[pointer]["body"], (first / pointer).read_bytes())
+
+    def test_sharded_dry_run_checks_predecessor_without_uploading(self):
+        first, metadata = self.stage_sharded_catalog(1)
+        second, next_metadata = self.stage_sharded_catalog(2, predecessor=first)
+        expected = r2.plan(second, self.rules)
+        with self.assertRaisesRegex(r2.PublishError, "missing; refusing implicit re-baseline"):
+            r2.publish(expected, self.bucket, PUBLIC, dry_run=True, fetch=self.bucket.fetch,
+                       catalog_metadata=next_metadata)
+        self.assertEqual(self.bucket.puts, [])
+        self.publish_catalog(first, metadata)
+        self.bucket.puts.clear()
+        r2.publish(expected, self.bucket, PUBLIC, dry_run=True, fetch=self.bucket.fetch,
+                   catalog_metadata=next_metadata)
+        self.assertEqual(self.bucket.puts, [])
+
+    def test_yugioh_archive_transfers_only_the_approved_revision(self):
+        first, _ = self.stage_sharded_catalog(1)
+        second, metadata = self.stage_sharded_catalog(2, predecessor=first)
+        (second / "yugioh/v2/previous.json").write_bytes((first / yugioh_publication.POINTER).read_bytes())
+        metadata_path = self.root / "metadata.json"
+        metadata_path.write_bytes(feeds.packed(metadata))
+        archive = self.root / "candidate.zip"
+        yugioh_publication.pack(second, metadata_path, archive)
+        unpacked = self.root / "unpacked"
+        yugioh_publication.unpack(archive, unpacked)
+        self.assertEqual((unpacked / yugioh_publication.METADATA).read_bytes(), metadata_path.read_bytes())
+        r2.validate_primary_catalog_plan(r2.plan(unpacked / "site", self.rules), metadata)
+        with ZipFile(archive, "a") as zip_file:
+            zip_file.writestr("../unexpected.json", b"{}")
+        with self.assertRaisesRegex(ValueError, "unexpected or missing files"):
+            yugioh_publication.unpack(archive, self.root / "rejected")
 
     def stage_catalog(self, name, namespace, revision, payload, *, previous_revision=None, previous_pointer=None,
                       extra_files=(), scope_groups=None):

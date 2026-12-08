@@ -1074,13 +1074,10 @@ struct CatalogCardDetailView: View {
             .buttonStyle(.plain)
             if let destination {
                 CardDetailListDivider()
-                Link(destination: destination.url) {
+                TCGplayerMarketplaceLink(destination: destination.url, accessibilityTitle: destination.accessibilityLabel) {
                     CardDetailListRow(title: destination.title, systemImage: "cart", isExternal: true)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(destination.accessibilityLabel)
-                .accessibilityHint("Opens TCGplayer in your browser.")
-                .accessibilityIdentifier("card-detail-tcgplayer-link")
             }
         }
     }

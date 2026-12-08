@@ -1038,6 +1038,14 @@ struct TradeReviewSheet: View {
 
     private func entryRow(_ entry: TradeEntry) -> some View {
         let moveTitle: LocalizedStringResource = "Switch side"
+        let destination = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan)
+        let outbound = destination.flatMap {
+            TCGplayerOutboundLink(destination: $0.url,
+                trackingURL: entry.unitPrice == nil ? nil : TCGplayerOutboundLink.approvedTrackingURL)
+        }
+        let marketplaceLabel = destination.map {
+            TCGplayerAffiliateDisclosure.accessibilityLabel($0.accessibilityLabel, isAffiliate: outbound?.isAffiliate == true)
+        }
         return DisclosureGroup {
             quantityControl(entry)
             if let details = priceDetails(entry) {
@@ -1074,7 +1082,7 @@ struct TradeReviewSheet: View {
                         }
                     }
                     .padding(.trailing, 4)
-                let stacked = dynamicTypeSize >= .xxxLarge
+                let stacked = dynamicTypeSize >= .xxxLarge || outbound?.isAffiliate == true
                 let layout = stacked
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
                     : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
@@ -1102,13 +1110,14 @@ struct TradeReviewSheet: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    entryPrice(entry, alignment: stacked ? .leading : .trailing)
+                    entryPrice(entry, alignment: stacked ? .leading : .trailing,
+                        outbound: outbound, marketplaceLabel: marketplaceLabel)
                 }
             }
             .accessibilityElement(children: .combine)
             .accessibilityActions {
-                if let link = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan) {
-                    Button(link.accessibilityLabel) { openURL(link.url) }
+                if let outbound, let marketplaceLabel {
+                    Button(marketplaceLabel) { openURL(outbound.url) }
                 }
             }
         }
@@ -1149,7 +1158,8 @@ struct TradeReviewSheet: View {
         }
     }
 
-    private func entryPrice(_ entry: TradeEntry, alignment: HorizontalAlignment) -> some View {
+    private func entryPrice(_ entry: TradeEntry, alignment: HorizontalAlignment,
+                            outbound: TCGplayerOutboundLink?, marketplaceLabel: String?) -> some View {
         let unitPrice = entry.unitPrice
         return VStack(alignment: alignment, spacing: 3) {
             if let price = unitPrice {
@@ -1157,8 +1167,11 @@ struct TradeReviewSheet: View {
                     .font(.system(.body, design: .rounded).weight(.semibold).monospacedDigit())
                 // Only an exact product page; a search could show the wrong
                 // card. Tapping the price is how you check the price.
-                if let link = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan) {
-                    Button { openURL(link.url) } label: {
+                if let outbound, let marketplaceLabel {
+                    if outbound.isAffiliate {
+                        TCGplayerAffiliateDisclosure()
+                    }
+                    Button { openURL(outbound.url) } label: {
                         HStack(spacing: 3) {
                             amount
                             Image(systemName: "arrow.up.right")
@@ -1170,7 +1183,7 @@ struct TradeReviewSheet: View {
                     }
                     .buttonStyle(.borderless)
                     .foregroundStyle(.primary)
-                    .accessibilityLabel(link.accessibilityLabel)
+                    .accessibilityLabel(marketplaceLabel)
                 } else {
                     amount
                 }

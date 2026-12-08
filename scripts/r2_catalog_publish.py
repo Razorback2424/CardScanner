@@ -612,7 +612,7 @@ def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, v
     sharded_catalog = catalog_metadata is not None and catalog_metadata["namespace"] in SHARDED_NAMESPACES
     if catalog_metadata is not None:
         validate_primary_catalog_plan(objects, catalog_metadata)
-        if not dry_run:
+        if sharded_catalog or not dry_run:
             check_catalog_activation(catalog_metadata, store, public_base, fetch)
     for current in range(len(TIER_NAMES)):
         items = [item for item in objects if item["tier"] == current]

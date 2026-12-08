@@ -254,6 +254,53 @@ enum TCGplayerLinkBuilder {
     }
 }
 
+/// Resolves a link for a marketplace action. Its URL is scoped to navigation.
+struct TCGplayerOutboundLink {
+    let url: URL
+    let isAffiliate: Bool
+
+    // Opt in for public distribution only after confirming the API Link creative's
+    // permitted destinations and ScanStash's iOS placement with TCGplayer/Impact.
+    static let approvedTrackingURL: String? = {
+        #if TCGPLAYER_AFFILIATE_APPROVED && !DEBUG && !LOCAL_ONLY_SIGNING && !targetEnvironment(simulator)
+        return "https://partner.tcgplayer.com/c/8272760/1830156/21018"
+        #else
+        return nil
+        #endif
+    }()
+
+    init?(destination: URL, trackingURL: String? = TCGplayerOutboundLink.approvedTrackingURL) {
+        let destinationString = destination.absoluteString
+        guard TCGplayerLinkBuilder.providerURL(destinationString) != nil else { return nil }
+        let path = destination.path(percentEncoded: false).split(separator: "/")
+        guard !path.contains("."), !path.contains("..") else { return nil }
+
+        let redirect = trackingURL.flatMap { Self.redirect(base: $0, destination: destinationString) }
+        url = redirect ?? destination
+        isAffiliate = redirect != nil
+    }
+
+    private static func redirect(base: String, destination: String) -> URL? {
+        guard var components = URLComponents(string: base),
+              components.scheme == "https", components.host == "partner.tcgplayer.com",
+              components.user == nil, components.password == nil, components.port == nil,
+              components.query == nil, components.fragment == nil else { return nil }
+
+        let path = components.percentEncodedPath.split(separator: "/", omittingEmptySubsequences: false)
+        guard path.count == 5, path[0].isEmpty, path[1] == "c",
+              path.dropFirst(2).allSatisfy({ id in
+                  !id.isEmpty && id.utf8.allSatisfy { (48...57).contains($0) }
+              }) else { return nil }
+
+        // Impact decodes u once. Escape existing percent escapes and every
+        // reserved character so the destination's original bytes survive.
+        let unreserved = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        guard let encoded = destination.addingPercentEncoding(withAllowedCharacters: unreserved) else { return nil }
+        components.percentEncodedQuery = "u=\(encoded)"
+        return components.url
+    }
+}
+
 /// Recovers the marketplace product for a Pokémon card resolved from the
 /// on-device checklist.
 ///

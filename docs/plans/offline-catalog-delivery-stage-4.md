@@ -1,8 +1,28 @@
 # Offline catalog delivery · Stage 4 implementation plan (Magic)
 
-**Status** · implementation in progress, 2026-12-05. The owner approved D1–D9 and directed completion of the Stage 2 and Stage 3 cutover prerequisites before Magic rollout continues. The integration branch bundles the signed genesis catalog, and the daily publication workflow is implemented locally. See the [parent delivery plan](offline-catalog-delivery-plan.md#stage-4-offline-magic-catalog-scryfall-prices-stay), [Magic reconciliation runbook](../catalog-reconciliation-agent-runbook.md#magic), and [verification log](#verification-log).
+**Status · December 6, 2026.** Yu-Gi-Oh! v2 revision 1 is live on R2.
+The iPhone acknowledged revision 1 and the collection reopened offline.
+The owner skipped further manual device checks for the current stage and
+directed Magic implementation to continue. The existing workflow and
+signed genesis were ported to the local `codex/magic-v2-publication`
+worktree based on `main`. Swift signature verification and the R2 plan
+reproduced the original revision 1 metadata byte for byte. Twelve focused
+Python suites and 21 MagicCatalogCore tests passed in that checkout.
+[PR #125](https://github.com/Razorback2424/CardScanner/pull/125) passed all
+nine CI jobs that ran and merged into `main` at `a388f478`. Both R2
+hostnames returned 404 for the Magic v2 pointer before dispatch.
+`MAGIC_V2_PUBLISHING` is enabled and
+[genesis run 47711221273](https://github.com/Razorback2424/CardScanner/actions/runs/47711221273)
+passed the protected `magic-catalog-production` approval, published the
+exact signed revision 1 and verified all 981 R2 objects. Canonical cache
+verification passed on the production host. Independent canonical and
+cache-bypassed pointer readback, plus manifest and shard readback, matched
+the signed artifacts on both R2 hostnames. The production app stays on
+`legacy-live`. [Stage 3 evidence](yugioh-v2-first-publication.md).
 
 ## Implementation evidence before cutover work
+
+- **Signed genesis handoff, 2026-12-06, working tree base `1bcfe714`.** Reconstructed the site from the bundled signed seed and original pointer. Swift signature and ancestry verification, packed-seed verification, the Magic content validator, and the local R2 plan passed for 980 immutable objects and one pointer. The package is on the external SSD under `YuGiOh-v2-20261206.t0CvOW/magic-stage4-genesis`. Both R2 hostnames returned 404 for the Magic v2 pointer at this checkpoint.
 
 - **Stage 4 remaining engineering items (PR 4.5, 4.7, 4.10), 2026-12-05, uncommitted (on `504f7047`, dirty).** Simulator and offline evidence only; no device or R2 run.
   - PR 4.5 cleanup: `MagicCatalogV2Coordinator` removes any superseded `local-shadow/` store best-effort when loading in `.localAuthority`, protecting the `< 300 MB` replaceable-storage budget after the shadow period.
@@ -235,7 +255,7 @@ PRs 4.0–4.4 build tools, formats and readers behind flags and can start now. P
 
 | # | Prerequisite | Why |
 | --- | --- | --- |
-| P1 | Stage 3 pilot exit: PR 3.7 (Yu-Gi-Oh! offline → authority cutover and collection-migration upgrade test) merged, with Yu-Gi-Oh! device acceptance recorded | Magic reuses `CatalogReleaseChannel`, `CatalogShardStore` and the activation acknowledgement. They must be proven in production on one game first. |
+| P1 | Stage 3 signed activation and offline collection reopening recorded. The owner skipped additional manual device checks for the current implementation stage on December 6. | Magic reuses `CatalogReleaseChannel`, `CatalogShardStore` and the activation acknowledgement. The Yu-Gi-Oh! pilot exercised them using the shared R2 bucket. |
 | P2 | Stage 2 R2 production cutover complete | Magic v2 objects publish to R2 only. No new Firebase-hosted catalog paths. |
 | P3 | Provision a dedicated Magic Ed25519 key in the Magic publication environments and replace the Pokémon pin. The [key handling runbook](magic_catalog_key_handling_runbook.md) now specifies `magic-production-YYYY-MM-DD-01`. Its Firebase secret steps expire after P2. | `CatalogChannelWire` and `catalog_sharding.py` enforce the game's production key ID prefix. The same dedicated key ID also works with the v1 verifier. |
 | P4 | 2026-12-03 price-refresh review fixes merged | Stage 4 changes the Magic branch of the same refresh code. |
@@ -464,32 +484,28 @@ The R2 publisher verifies the exact manifest and shard list before advancing `ma
 #### Owner cutover steps (P2, Magic v2)
 
 1. Complete the [Stage 2 DNS cutover](r2-price-v2-client.md#release-distribution-dns-cutover-and-abort-sequence) and satisfy the Stage 4 entry gates before enabling publication. Apply the checked-in [Cloudflare cache rules](../../Config/Cloudflare/catalog-cache-rules.json) to staging and production. Confirm the R2 production bucket and cache credentials are scoped to the intended environments.
-2. Use the existing R2 bucket for two checks. Before dispatch, probe conditional writes on a disposable object outside `magic/v2` using the R2 S3 endpoint and two different local probe bodies. Measure compression on `catalog-staging.scan-stash.com` using `SHARD_PATH` from a verified Magic v2 manifest. If genesis has yet to publish, run the compression commands after step 3.
-
-   ```bash
-   curl -fsS -H 'Accept-Encoding: identity' -D - -o /dev/null -w 'wire_bytes=%{size_download}\n' \
-     "https://catalog-staging.scan-stash.com/$SHARD_PATH"
-   curl -fsS --compressed -D - -o /dev/null -w 'wire_bytes=%{size_download}\n' \
-     "https://catalog-staging.scan-stash.com/$SHARD_PATH"
-
-   probe="cutover-probes/magic-v2-$(uuidgen).txt"
-   r2=(aws --endpoint-url "$R2_S3_ENDPOINT" --region auto s3api)
-   etag="$("${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
-     --body "$PROBE_ORIGINAL" --if-none-match '*' --query ETag --output text)"
-   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
-     --body "$PROBE_UPDATED" --if-none-match '*'  # Expect HTTP 412.
-   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
-     --body "$PROBE_UPDATED" --if-match "$etag"   # Expect success.
-   "${r2[@]}" put-object --bucket "$R2_BUCKET_NAME" --key "$probe" \
-     --body "$PROBE_ORIGINAL" --if-match "$etag"  # Expect HTTP 412.
-   "${r2[@]}" delete-object --bucket "$R2_BUCKET_NAME" --key "$probe"
-   ```
-
-3. After the workflow lands on `main`, set the repository variable `MAGIC_V2_PUBLISHING=enabled`. Dispatch the [Magic workflow](../../.github/workflows/magic-catalog.yml) with `publish_v2_genesis` and approve it in `magic-catalog-production`.
-4. Confirm origin and canonical cache verification for revision 1. It must match the signed app bundle before any build containing that seed ships. Once genesis is live, scheduled auto changes publish without approval. Review-class changes require `publish_v2` and owner review.
-5. To stop future Magic v2 jobs, unset the variable. Cancel any already-running v2 job separately.
+2. Use the existing publication job. Yu-Gi-Oh! revision 1 verified the
+   shared bucket's conditional create path for a first sharded publication.
+   The Magic genesis also uses conditional create. Later Magic updates
+   use the publisher's ETag and predecessor checks.
+3. After the workflow lands on `main` and the entry gates pass, set the
+   repository variable `MAGIC_V2_PUBLISHING=enabled`. Dispatch the
+   [Magic workflow](../../.github/workflows/magic-catalog.yml) with
+   `publish_v2_genesis` and approve it in `magic-catalog-production`.
+4. Confirm origin and canonical cache verification for revision 1. It must
+   match the signed app bundle before any build containing that seed ships.
+   Compare identity and compressed transfer sizes on an actual published
+   Magic shard from the verified manifest. Once genesis is live, scheduled
+   auto changes publish without approval. Review-class changes require
+   `publish_v2` and owner review.
+5. To stop future Magic v2 jobs, unset the variable. Cancel any already-running
+   v2 job separately.
 
 ### PR 4.10 · Shadow period, cutover and acceptance
+
+For the current implementation stage, use automated parity and regression
+evidence. The manual device steps below remain available for a future
+rollout decision.
 
 1. **Automated shadow comparison.** A CI job resolves every printing in the same-day capture through the local reader: set directory, Browse membership, scan resolution by set and collector number, and routing kind. It compares the results with what the `legacy-live` code derives from the same Scryfall rows. This is the full-coverage evidence and needs no live API traffic.
 2. **Device shadow period.** Run local shadow on internal and TestFlight builds for an agreed period, proposed at 7 days.
