@@ -23,7 +23,9 @@ struct LorcanaTCGCSVPriceSource: LorcanaMarketPriceSource {
 struct LorcanaPriceAdapter: GamePriceAdapter {
     let game = CardGame.lorcana
     let registry: LorcanaCatalogRegistry
+    #if DEBUG
     var coordinator: LorcanaCatalogCoordinator? = nil
+    #endif
     /// The Lorcana v2 channel (Track C1): quotes follow its active revision.
     var activationSource: (any GameCatalogActivationSource)? = nil
     var source: any LorcanaMarketPriceSource = LorcanaTCGCSVPriceSource()
@@ -54,10 +56,14 @@ struct LorcanaPriceAdapter: GamePriceAdapter {
             }
             return catalog.registry
         }
-        guard let coordinator else { return registry }
-        guard let snapshot = await coordinator.currentSnapshot(),
-              let catalog = snapshot.catalog as? LorcanaCatalogAdapter else { throw PriceQuoteError.providerUnavailable }
-        return catalog.registry
+        #if DEBUG
+        if let coordinator {
+            guard let snapshot = await coordinator.currentSnapshot(),
+                  let catalog = snapshot.catalog as? LorcanaCatalogAdapter else { throw PriceQuoteError.providerUnavailable }
+            return catalog.registry
+        }
+        #endif
+        return registry
     }
 
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup {
