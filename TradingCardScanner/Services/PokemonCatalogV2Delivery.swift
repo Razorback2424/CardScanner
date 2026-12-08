@@ -1,0 +1,69 @@
+import CryptoKit
+import Foundation
+import PokemonCatalogCore
+
+/// Pokémon delivery through the shared v2 channel (completion plan C3).
+///
+/// - Shadow validation keeps the signed v1 pointer as authority. Hosted v2
+///   revisions are downloaded, reassembled and checked, never installed.
+/// - Remote authority replaces the v1 pointer. Launch starts from the last
+///   acknowledged revision or the signed bundled seed, and each hosted
+///   revision installs through the same checklist staging as v1.
+///
+/// A revision's inner release revision must increase, so every consumer of
+/// `PokemonCatalogCoordinator.revision` keeps its v1 meaning.
+struct PokemonCatalogV2Delivery: Sendable {
+    let mode: CatalogChannelRolloutMode
+    let rootURL: URL
+    let endpoint: URL?
+    let keys: [String: Curve25519.Signing.PublicKey]
+    let requireProductionKey: Bool
+    let bundledManifest: VerifiedCatalogManifest
+    /// Inflates and reassembles the bundled seed. Called only when no
+    /// installed revision matches, so a normal launch never decodes shards.
+    let loadBundled: @Sendable () throws -> PokemonCatalogV2.Contents
+    /// The checklist directory the app reads. A revision that changes it is
+    /// refused until the app reads the checklist from the channel.
+    let bundledChecklistFingerprint: @Sendable () throws -> String
+    var cooldown: TimeInterval = 15 * 60
+    var shardStore: CatalogShardStore?
+
+    var channelRoot: URL {
+        rootURL.appendingPathComponent(mode == .shadowValidation ? "shadow" : "authority", isDirectory: true)
+    }
+
+    /// The release already staged for the installed revision.
+    struct Installed: Codable, Equatable, Sendable {
+        let manifestEnvelopeSHA256: String
+        let release: PokemonCatalogRelease
+    }
+
+    var installedURL: URL { channelRoot.appendingPathComponent("installed-release.json") }
+
+    func loadInstalled() -> Installed? {
+        guard let data = try? Data(contentsOf: installedURL) else { return nil }
+        return try? PokemonCatalogJSON.decode(Installed.self, from: data)
+    }
+
+    func saveInstalled(_ installed: Installed) throws {
+        try FileManager.default.createDirectory(at: channelRoot, withIntermediateDirectories: true)
+        try PokemonCatalogJSON.encode(installed).write(to: installedURL, options: [.atomic, .completeFileProtection])
+    }
+}
+
+enum PokemonCatalogV2TransitionError: Error, Equatable, CustomStringConvertible {
+    case revisionNotNewer(received: Int, current: Int)
+    case checklistDirectoryChanged
+    case rejected(String)
+
+    var description: String {
+        switch self {
+        case let .revisionNotNewer(received, current):
+            return "Pokémon v2 release revision \(received) is not newer than \(current)"
+        case .checklistDirectoryChanged:
+            return "Pokémon v2 revision changes the checklist directory, which this app reads from its bundle"
+        case let .rejected(message):
+            return "Pokémon v2 refresh rejected: \(message)"
+        }
+    }
+}

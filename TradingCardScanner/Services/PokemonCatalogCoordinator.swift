@@ -44,6 +44,8 @@ actor PokemonCatalogCoordinator {
     private let diagnostics: PokemonCatalogRolloutDiagnostics
     private let bundledRelease: PokemonBundledCatalogRelease?
     private let now: @Sendable () -> Date
+    private let v2: PokemonCatalogV2Delivery?
+    private let v2Channel: CatalogReleaseChannel?
 
     // MARK: - State
 
@@ -59,6 +61,16 @@ actor PokemonCatalogCoordinator {
     private var automaticRefreshTask: Task<RefreshResult, Never>?
     private var automaticRefreshRetryAfter: Date?
     static let automaticRefreshFailureCooldown: TimeInterval = 5 * 60
+    /// The last hosted v2 revision that passed validation, kept so activation
+    /// does not reassemble the same shards twice.
+    private var v2Validated: PokemonCatalogV2.Contents?
+    private var v2InstalledManifestSHA256: String?
+    private var v2LastEvent: ActivationEvent?
+    private var v2BundledChecklistFingerprint: String?
+
+    private final class V2Bridge: @unchecked Sendable {
+        weak var coordinator: PokemonCatalogCoordinator?
+    }
 
     // MARK: - Init
 
@@ -70,6 +82,8 @@ actor PokemonCatalogCoordinator {
         rolloutMode: PokemonCatalogRolloutMode = .configured,
         diagnostics: PokemonCatalogRolloutDiagnostics = .shared,
         bundledRelease: PokemonBundledCatalogRelease? = nil,
+        v2: PokemonCatalogV2Delivery? = nil,
+        v2Configuration: URLSessionConfiguration = .ephemeral,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.store = store
@@ -81,7 +95,34 @@ actor PokemonCatalogCoordinator {
         self.bundledRelease = bundledRelease
         self.now = now
         self.activeRevision = nil
+        let bridge = V2Bridge()
+        if let v2, v2.mode != .disabled {
+            let seed = v2.bundledManifest
+            let seedRevision = seed.envelope.map { _ in seed.payload.revision }
+            self.v2 = v2
+            v2Channel = CatalogReleaseChannel(
+                game: PokemonCatalogV2.game, rootURL: v2.channelRoot, endpoint: v2.endpoint, keys: v2.keys,
+                requireProductionKey: v2.requireProductionKey, rolloutMode: v2.mode,
+                bundledAnchorSHA256: seed.manifestEnvelopeSHA256,
+                legacyV1AnchorSHA256: seed.payload.legacyV1AnchorSHA256,
+                bundledCapturedAt: CatalogChannelWire.parseISOUTC(seed.payload.capturedAt),
+                minimumBaselineRevision: seedRevision == nil ? nil : { seedRevision },
+                cooldown: v2.cooldown, configuration: v2Configuration, shardStore: v2.shardStore, now: now,
+                validateTransition: { [bridge] _, staged in
+                    guard let coordinator = bridge.coordinator else { throw CancellationError() }
+                    try await coordinator.validateV2(manifest: staged.manifest, files: staged.shardURLsByID)
+                },
+                onActivate: { [bridge] activated in
+                    await bridge.coordinator?.acceptV2(activated) ?? false
+                })
+        } else {
+            self.v2 = nil
+            v2Channel = nil
+        }
+        bridge.coordinator = self
     }
+
+    private var usesV2Authority: Bool { v2?.mode == .remoteAuthority }
 
     // MARK: - Public interface
 
@@ -158,6 +199,13 @@ actor PokemonCatalogCoordinator {
                 loadState,
                 "mode=\(rolloutMode.rawValue)"
             )
+        }
+
+        if usesV2Authority {
+            let usedPersistedRelease = await loadV2Authority()
+            await diagnostics.recordLaunchLoad(mode: rolloutMode, duration: Date().timeIntervalSince(start),
+                usedPersistedRelease: usedPersistedRelease)
+            return
         }
 
         // During the measured rollout the bundled seed is the authority. Do
@@ -252,6 +300,21 @@ actor PokemonCatalogCoordinator {
     func refresh() async -> RefreshResult {
         await loadPersistedOrBundled()
         await diagnostics.recordRefreshStarted(mode: rolloutMode)
+        if usesV2Authority { return await refreshV2() }
+        let result = await refreshV1()
+        await refreshV2Shadow()
+        return result
+    }
+
+    /// Shadow validation downloads and checks hosted v2 revisions while the
+    /// v1 pointer stays authoritative. Nil when shadow validation is off.
+    @discardableResult
+    func refreshV2Shadow() async -> CatalogChannelRefreshResult? {
+        guard let v2Channel, v2?.mode == .shadowValidation else { return nil }
+        return await v2Channel.refresh()
+    }
+
+    private func refreshV1() async -> RefreshResult {
 
         guard !keys.isEmpty else {
             let error = PokemonCatalogSignatureVerifier.VerificationError.noPinnedKeysConfigured
@@ -448,6 +511,160 @@ actor PokemonCatalogCoordinator {
             )
             return .activated(event)
         }
+    }
+
+    // MARK: - v2 authority
+
+    /// Installs the last acknowledged revision, or the bundled seed when none
+    /// is acknowledged. The staged release is reused when it matches, so a
+    /// normal launch decodes no shards.
+    private func loadV2Authority() async -> Bool {
+        guard let v2, let v2Channel else { return false }
+        let acknowledged = await v2Channel.withLastAcknowledgedRelease { $0.manifest.manifestEnvelopeSHA256 }
+        let wanted = acknowledged ?? v2.bundledManifest.manifestEnvelopeSHA256
+        if let installed = v2.loadInstalled(), installed.manifestEnvelopeSHA256 == wanted,
+           (try? PokemonCatalogRegistry.validate(installed.release)) != nil,
+           await installedChecklistIsActive(installed.release) {
+            activeRegistry = PokemonCatalogRegistry(release: installed.release, includingBundledReviewedSets: true)
+            activeRevision = installed.release.revision
+            v2InstalledManifestSHA256 = wanted
+            return acknowledged != nil
+        }
+        do {
+            let contents: PokemonCatalogV2.Contents?
+            if acknowledged != nil {
+                contents = try await v2Channel.withLastAcknowledgedRelease {
+                    try PokemonCatalogV2.contents(manifest: $0.manifest, files: $0.shardURLsByID)
+                }
+            } else {
+                contents = try v2.loadBundled()
+            }
+            if let contents, try await installV2(contents, emitsEvent: false) {
+                return acknowledged != nil
+            }
+        } catch {
+            Self.logger.error("Pokémon v2 release failed to load: \(String(describing: error), privacy: .public)")
+        }
+        if acknowledged != nil, let bundled = try? v2.loadBundled(), (try? await installV2(bundled, emitsEvent: false)) == true {
+            return false
+        }
+        activeRegistry = store.recoverFromBundledSeed()
+        activeRevision = nil
+        Self.logger.error("Pokémon v2 seed unavailable; using the compiled seed registry")
+        return false
+    }
+
+    private func installedChecklistIsActive(_ release: PokemonCatalogRelease) async -> Bool {
+        guard release.checklistInputSHA256 != nil else { return true }
+        return await checklistStore.activateSignedSnapshot(for: release)
+    }
+
+    private func refreshV2() async -> RefreshResult {
+        guard let v2Channel else { return .notModified }
+        v2LastEvent = nil
+        switch await v2Channel.refresh() {
+        case .activated:
+            if let event = v2LastEvent { return .activated(event) }
+            return .notModified
+        case .rejected(let message):
+            let error = PokemonCatalogV2TransitionError.rejected(message)
+            await diagnostics.recordRejection(error)
+            return .rejected(error)
+        case .disabled, .throttled, .notModified, .alreadyCurrent, .shadowValidated, .pendingActivation:
+            return .notModified
+        }
+    }
+
+    /// Runs before the channel commits a hosted revision, in both modes.
+    fileprivate func validateV2(manifest: VerifiedCatalogManifest, files: [String: URL]) async throws {
+        if usesV2Authority { await loadPersistedOrBundled() }
+        let contents = try PokemonCatalogV2.contents(manifest: manifest, files: files)
+        try checkV2Transition(to: contents)
+        v2Validated = contents
+    }
+
+    fileprivate func acceptV2(_ activated: CatalogActivatedRelease) async -> Bool {
+        guard usesV2Authority else { return false }
+        await loadPersistedOrBundled()
+        let sha = activated.manifest.manifestEnvelopeSHA256
+        if sha == v2InstalledManifestSHA256 { return true }
+        do {
+            let contents: PokemonCatalogV2.Contents
+            if let validated = v2Validated, validated.manifest.manifestEnvelopeSHA256 == sha {
+                contents = validated
+            } else {
+                contents = try PokemonCatalogV2.contents(manifest: activated.manifest, files: activated.shardURLsByID)
+            }
+            v2Validated = nil
+            return try await installV2(contents, emitsEvent: true)
+        } catch {
+            await diagnostics.recordRejection(error)
+            Self.logger.warning("Pokémon v2 activation failed: \(String(describing: error), privacy: .public)")
+            return false
+        }
+    }
+
+    private func checkV2Transition(to contents: PokemonCatalogV2.Contents) throws {
+        let sha = contents.manifest.manifestEnvelopeSHA256
+        if sha == v2InstalledManifestSHA256 { return }
+        // In shadow mode `activeRevision` is the v1 authority's; the channel
+        // already orders hosted revisions by pointer revision and ancestry.
+        if usesV2Authority, let activeRevision, contents.release.revision <= activeRevision {
+            throw PokemonCatalogV2TransitionError.revisionNotNewer(received: contents.release.revision,
+                                                                   current: activeRevision)
+        }
+        // The seed is generated from the bundled checklist itself.
+        guard let v2, sha != v2.bundledManifest.manifestEnvelopeSHA256 else { return }
+        if v2BundledChecklistFingerprint == nil { v2BundledChecklistFingerprint = try v2.bundledChecklistFingerprint() }
+        guard contents.checklistFingerprint == v2BundledChecklistFingerprint else {
+            throw PokemonCatalogV2TransitionError.checklistDirectoryChanged
+        }
+    }
+
+    /// The v1 activation steps without the v1 release store: stage the signed
+    /// checklist, switch to it, then publish the registry.
+    private func installV2(_ contents: PokemonCatalogV2.Contents, emitsEvent: Bool) async throws -> Bool {
+        guard let v2 else { return false }
+        let sha = contents.manifest.manifestEnvelopeSHA256
+        if sha == v2InstalledManifestSHA256 { return true }
+        try checkV2Transition(to: contents)
+        let activationStart = Date()
+        let release = contents.release
+        let newRegistry = contents.registry()
+        if release.checklistInputSHA256 != nil, !checklistStore.hasStagedSignedSnapshot(for: release) {
+            let snapshot = try PokemonMasterSetChecklistBuilder.buildSigned(
+                try contents.checklistInputs(), registry: newRegistry, generatedAt: release.generatedAt)
+            try await checklistStore.stageSignedSnapshot(snapshot, for: release)
+        }
+        try Task.checkCancellation()
+        // Actor reentrancy allows a newer activation to publish meanwhile.
+        if let activeRevision, release.revision <= activeRevision, v2InstalledManifestSHA256 != nil { return false }
+        if release.checklistInputSHA256 != nil || activeRegistry.checklistInputSHA256 != nil {
+            guard await checklistStore.activateSignedSnapshot(for: release) else {
+                throw PokemonChecklistError.malformedSnapshot
+            }
+        }
+        try v2.saveInstalled(.init(manifestEnvelopeSHA256: sha, release: release))
+        let previous = activeRevision
+        let event = ActivationEvent(
+            revision: release.revision, previousRevision: previous, registry: newRegistry,
+            changedOfficialCountSetIDs: officialCountChanges(from: activeRegistry, to: newRegistry, release: release),
+            contentChangedProviderSetIDs: providerContentChanges(from: activeRegistry, release: release))
+        activeRegistry = newRegistry
+        activeRevision = release.revision
+        v2InstalledManifestSHA256 = sha
+        if release.checklistInputSHA256 != nil {
+            await checklistStore.removeStagedRevisions(olderThan: previous ?? release.revision)
+        }
+        guard emitsEvent else { return true }
+        v2LastEvent = event
+        for continuation in continuations.values { continuation.yield(event) }
+        Self.logger.info("Activated Pokémon v2 revision \(contents.revision) (release \(release.revision))")
+        await diagnostics.recordActivation(
+            revision: release.revision, diskBytes: await store.diskUsageBytes(),
+            memoryFootprintBytes: PokemonCatalogRolloutDiagnostics.currentMemoryFootprintBytes(),
+            duration: Date().timeIntervalSince(activationStart))
+        return true
     }
 
     // MARK: - Consumer invalidation
