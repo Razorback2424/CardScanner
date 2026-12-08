@@ -1,3 +1,27 @@
+# 2026-12-08 — Edge caching for every v2 catalog; Stage 3 runbook updated
+
+The Cloudflare cache rules now cover all five v2 catalog namespaces, on both staging and production:
+- **Immutable rule:** gains the Lorcana, One Piece and Pokémon v2 manifests and shards.
+- **Bypass rule:** gains their pointers and the One Piece v2 price scope.
+- **Nonce rule:** gains their prefixes.
+
+Rule order, error-response no-store and pricing paths are unchanged. The repository now records the production
+rules as active, as they have been since the 2026-12-06 cutover. The static check requires staging and production
+to differ only by hostname, and it derives the required v2 paths from the publisher's own namespace list.
+
+A new read-only `verify_hosting_cache.py v2-edge` checks both hosts:
+- pointers and scopes are never cached;
+- manifests and shards become edge hits;
+- nonce readbacks bypass the edge;
+- missing objects return uncached 404s.
+
+Before the change it fails at `lorcana/v2` (`DYNAMIC`); restricted to Yu-Gi-Oh! and Magic it passes on both hosts.
+The owner applies the rules in the Dashboard, following `docs/plans/r2-cache-verification.md`.
+
+The Stage 3 runbook now records both catalogs as signed and published. It adds the two pricing acceptance runs and
+combines the One Piece and Pokémon device gates with final C4 acceptance: one baseline build, one candidate build
+and one device session.
+
 # 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
 
 The approved One Piece v2 revision 1 (asset 851198063, pointer `a77abd00…`)
