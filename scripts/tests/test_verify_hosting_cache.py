@@ -57,12 +57,12 @@ class StaticHostingCacheVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected rule IDs or order"):
             verify.verify_static(ROOT / "firebase.json", p2)
 
-        # 3. Activating production cutover template prematurely is rejected.
-        prod_on = copy.deepcopy(spec)
-        prod_on["production_cutover_template"]["activated"] = True
-        p3 = self.root / "prod-on.json"
-        p3.write_text(json.dumps(prod_on))
-        with self.assertRaisesRegex(ValueError, "activated=false"):
+        # 3. Production rules are live since the 2026-12-06 cutover; marking them inactive is rejected.
+        prod_off = copy.deepcopy(spec)
+        prod_off["production"]["activated"] = False
+        p3 = self.root / "prod-off.json"
+        p3.write_text(json.dumps(prod_off))
+        with self.assertRaisesRegex(ValueError, "be active"):
             verify.verify_static(ROOT / "firebase.json", p3)
 
         # 4. Removing Firebase Functions or Firestore config is rejected.
@@ -111,16 +111,72 @@ class StaticHostingCacheVerificationTests(unittest.TestCase):
             verify.verify_static(ROOT / "firebase.json", p_staging)
 
         bad_prod = copy.deepcopy(spec)
-        bad_prod["production_cutover_template"]["rules"][3]["expression"] = (
-            bad_prod["production_cutover_template"]["rules"][3]["expression"].replace(
+        bad_prod["production"]["rules"][3]["expression"] = (
+            bad_prod["production"]["rules"][3]["expression"].replace(
                 'http.request.uri.query contains "&v2r="',
                 'contains(http.request.uri.query, "&v2r=")',
             )
         )
         p_prod = self.root / "bad-prod-contains.json"
         p_prod.write_text(json.dumps(bad_prod))
-        with self.assertRaisesRegex(ValueError, "infix operator"):
+        with self.assertRaisesRegex(ValueError, "infix operator|differ only by hostname"):
             verify.verify_static(ROOT / "firebase.json", p_prod)
+
+    def test_every_v2_namespace_caches_content_and_bypasses_pointers_scopes_and_nonces(self):
+        spec = json.loads((ROOT / "Config/Cloudflare/catalog-cache-rules.json").read_text())
+        for section in ("staging", "production"):
+            rules = spec[section]["rules"]
+            host = spec[section]["hostname"]
+            for namespace in sorted(r2.SHARDED_NAMESPACES):
+                for kind in ("manifests", "shards"):
+                    path = f"/{namespace}/{kind}/{'f' * 64}.json"
+                    matched, eff = verify.evaluate_ruleset(rules, host=host, path=path)
+                    self.assertEqual(matched, ["immutable-catalog-and-price-builds"], path)
+                    self.assertEqual(eff["edge_ttl"]["status_code_ttl"][0]["value"], -1, path)
+                    for param in ("r2v", "v2r", "publication_check"):
+                        _, eff = verify.evaluate_ruleset(rules, host=host, path=path, query=f"{param}=1")
+                        self.assertIs(eff["cache"], False, f"{path}?{param}")
+                matched, eff = verify.evaluate_ruleset(rules, host=host, path=f"/{namespace}/current.json")
+                self.assertEqual(matched, ["mutable-pointers-scopes-and-markers"], namespace)
+            matched, _ = verify.evaluate_ruleset(rules, host=host, path="/one-piece/v2/market-price-scope.json")
+            self.assertEqual(matched, ["mutable-pointers-scopes-and-markers"])
+            # Unmanaged siblings under a v2 namespace match nothing, so they keep Cloudflare's defaults.
+            matched, eff = verify.evaluate_ruleset(rules, host=host, path="/pokemon/v2/other.json")
+            self.assertEqual((matched, eff), ([], None))
+
+        def rejected(mutate, message):
+            bad = copy.deepcopy(spec)
+            for section in ("staging", "production"):
+                rules = bad[section]["rules"]
+                mutate(rules)
+            path = self.root / "bad.json"
+            path.write_text(json.dumps(bad))
+            with self.assertRaisesRegex(ValueError, message):
+                verify.verify_static(ROOT / "firebase.json", path)
+
+        def drop(index, text):
+            def mutate(rules):
+                self.assertIn(text, rules[index]["expression"])
+                rules[index]["expression"] = rules[index]["expression"].replace(text, "")
+            return mutate
+
+        rejected(drop(0, ' or starts_with(http.request.uri.path, "/pokemon/v2/shards/")'),
+                 "immutable path /pokemon/v2/shards/")
+        rejected(drop(2, ' "/one-piece/v2/market-price-scope.json"'),
+                 "mutable path /one-piece/v2/market-price-scope.json")
+        rejected(drop(2, ' "/lorcana/v2/current.json"'), "mutable path /lorcana/v2/current.json")
+        rejected(drop(3, ' or starts_with(http.request.uri.path, "/lorcana/v2/")'), "nonce query /lorcana/v2/")
+
+        # Staging and production must not drift apart, even where each still covers the required paths.
+        drift = copy.deepcopy(spec)
+        drift["production"]["rules"][0]["expression"] = drift["production"]["rules"][0]["expression"].replace(
+            ' or starts_with(http.request.uri.path, "/pokemon/v2/shards/")',
+            ' or starts_with(http.request.uri.path, "/pokemon/v2/shards/")'
+            ' or starts_with(http.request.uri.path, "/pokemon/v3/shards/")')
+        path = self.root / "drift.json"
+        path.write_text(json.dumps(drift))
+        with self.assertRaisesRegex(ValueError, "differ only by hostname"):
+            verify.verify_static(ROOT / "firebase.json", path)
 
 
 class LiveHostingCacheVerificationTests(unittest.TestCase):
@@ -305,6 +361,18 @@ class LiveHostingCacheVerificationTests(unittest.TestCase):
         result = verify.inspect_deployed_cloudflare_rules(zone, read_token, opener=Opener(spec))
         self.assertEqual(result["matchedRuleCount"], 4)
 
+        # Production is inspected from the same zone; staging rules alone do not satisfy it.
+        prod = json.loads((ROOT / "Config/Cloudflare/catalog-cache-rules.json").read_text())["production"]["rules"]
+        both = copy.deepcopy(spec) + copy.deepcopy(prod)
+        prod_result = verify.inspect_deployed_cloudflare_rules(zone, read_token, opener=Opener(both),
+                                                               section="production")
+        self.assertEqual((prod_result["hostname"], prod_result["matchedRuleCount"]), ("catalog.scan-stash.com", 4))
+        stale_prod = copy.deepcopy(spec) + copy.deepcopy(prod)
+        stale_prod[4]["expression"] = stale_prod[4]["expression"].replace(
+            ' or starts_with(http.request.uri.path, "/pokemon/v2/shards/")', "")
+        with self.assertRaisesRegex(ValueError, "production rules for catalog.scan-stash.com"):
+            verify.inspect_deployed_cloudflare_rules(zone, read_token, opener=Opener(stale_prod), section="production")
+
         # Dashboard-normalized whitespace in expressions and extra API default keys in action_parameters must pass.
         dashboard_normalized = copy.deepcopy(spec)
         dashboard_normalized[0]["expression"] = "  " + dashboard_normalized[0]["expression"].replace(" and ", "  and\n ")
@@ -326,6 +394,96 @@ class LiveHostingCacheVerificationTests(unittest.TestCase):
         }]
         with self.assertRaisesRegex(ValueError, "Overlapping zone Cache Rule"):
             verify.inspect_deployed_cloudflare_rules(zone, read_token, opener=Opener(with_catchall))
+
+
+class V2EdgeVerificationTests(unittest.TestCase):
+    """Read-only v2 edge check: content hits, pointers/scopes/nonces bypass, missing objects never cached."""
+
+    HOST = "https://catalog.scan-stash.com"
+
+    def setUp(self):
+        self.objects = {}
+        self.cached = set()
+        self.behaviour = {}
+        for namespace in sorted(r2.SHARDED_NAMESPACES):
+            shard = feeds.packed({"namespace": namespace})
+            shard_sha = hashlib.sha256(shard).hexdigest()
+            shard_path = f"{namespace}/shards/{shard_sha}.json"
+            manifest = _signed_envelope(1, {"shards": [{"path": shard_path, "sha256": shard_sha}]})
+            manifest_sha = hashlib.sha256(manifest).hexdigest()
+            self.objects[f"{namespace}/current.json"] = (
+                _signed_envelope(1, {"manifestSHA256": manifest_sha}), "no-cache")
+            self.objects[f"{namespace}/manifests/{manifest_sha}.json"] = (manifest, "public,max-age=31536000,immutable")
+            self.objects[shard_path] = (shard, "public,max-age=31536000,immutable")
+        self.objects["one-piece/v2/market-price-scope.json"] = (b"{}", "no-cache")
+
+    def fetch(self, url, extra_headers=None):
+        parts = urlsplit(url)
+        key = parts.path.lstrip("/")
+        mode = self.behaviour.get(key)
+        if key not in self.objects:
+            return 404, {"cf-cache-status": mode or "BYPASS"}, b""
+        body, cache_control = self.objects[key]
+        if parts.query:
+            status = mode if mode == "HIT" else "DYNAMIC"
+        elif cache_control == "no-cache":
+            status = mode or "DYNAMIC"
+        else:
+            status = mode or ("HIT" if key in self.cached else "MISS")
+            self.cached.add(key)
+        headers = {"cache-control": cache_control, "content-type": "application/json",
+                   "cf-cache-status": status, "etag": '"e"'}
+        if extra_headers and extra_headers.get("If-None-Match") == '"e"':
+            return 304, headers, b""
+        return 200, headers, body
+
+    def run_check(self, **kwargs):
+        return verify.verify_v2_edge((self.HOST,), fetch=self.fetch, nonce_fetch=self.fetch,
+                                     sleep=lambda _: None, **kwargs)
+
+    def test_all_five_namespaces_pass_when_the_edge_behaves(self):
+        report = self.run_check()
+        classes = [check["pathClass"] for check in report["hosts"][self.HOST]]
+        self.assertEqual(classes.count("immutable"), 10)
+        self.assertEqual(classes.count("nonce"), 15)
+        self.assertEqual(classes.count("missing"), 10)
+        self.assertEqual(classes.count("mutable"), 6)  # five pointers and the One Piece v2 scope
+        self.assertEqual(report["skipped"], [])
+
+    def test_uncached_content_is_a_failure(self):
+        manifest = next(k for k in self.objects if k.startswith("pokemon/v2/manifests/"))
+        self.behaviour[manifest] = "DYNAMIC"
+        with self.assertRaisesRegex(ValueError, "did not demonstrate Cloudflare edge caching.*pokemon/v2/manifests"):
+            self.run_check()
+
+    def test_a_cached_pointer_or_scope_is_a_failure(self):
+        for key in ("lorcana/v2/current.json", "one-piece/v2/market-price-scope.json"):
+            self.behaviour = {key: "HIT"}
+            with self.assertRaisesRegex(ValueError, f"not bypassed.*{key}|{key}.*not bypassed"):
+                self.run_check()
+
+    def test_a_cached_nonce_readback_is_a_failure(self):
+        shard = next(k for k in self.objects if k.startswith("one-piece/v2/shards/"))
+        self.behaviour[shard] = "HIT"
+        with self.assertRaisesRegex(ValueError, "Nonce request .*one-piece/v2/shards/.* was not bypassed"):
+            self.run_check()
+
+    def test_a_negatively_cached_missing_object_is_a_failure(self):
+        self.behaviour[f"magic/v2/shards/{'0' * 64}.json"] = "HIT"
+        with self.assertRaisesRegex(ValueError, "negatively cached"):
+            self.run_check()
+
+    def test_an_unpublished_namespace_is_skipped_unless_required(self):
+        for key in [k for k in self.objects if k.startswith("lorcana/v2/")]:
+            del self.objects[key]
+        report = self.run_check(required=())
+        self.assertEqual(report["skipped"], [f"{self.HOST}/lorcana/v2"])
+        with self.assertRaisesRegex(ValueError, "HTTP 404"):
+            self.run_check()
+
+    def test_only_the_two_catalog_hosts_are_checked(self):
+        with self.assertRaisesRegex(ValueError, "limited to"):
+            verify.verify_v2_edge(("https://scan-stash.com",), fetch=self.fetch)
 
 
 if __name__ == "__main__":
