@@ -516,12 +516,16 @@ actor PokemonCatalogCoordinator {
 
     // MARK: - v2 authority
 
-    /// Installs the last acknowledged revision, or the bundled seed when none
-    /// is acknowledged. The staged release is reused when it matches, so a
-    /// normal launch decodes no shards.
+    /// Installs the last acknowledged revision while it is newer than the
+    /// bundled seed, otherwise the seed, as One Piece does. The staged release
+    /// is reused when it matches, so a normal launch decodes no shards.
     private func loadV2Authority() async -> Bool {
         guard let v2, let v2Channel else { return false }
-        let acknowledged = await v2Channel.withLastAcknowledgedRelease { $0.manifest.manifestEnvelopeSHA256 }
+        let bundledRevision = v2.bundledManifest.payload.revision
+        // `PokemonCatalogAssets.resolve` applies the same rule to this launch's files.
+        let acknowledged = await v2Channel.withLastAcknowledgedRelease { release -> String? in
+            release.manifest.payload.revision > bundledRevision ? release.manifest.manifestEnvelopeSHA256 : nil
+        } ?? nil
         let wanted = acknowledged ?? v2.bundledManifest.manifestEnvelopeSHA256
         if let installed = v2.loadInstalled(), installed.manifestEnvelopeSHA256 == wanted,
            installed.checklistFingerprint == v2.activeAssets()?.fingerprint,
@@ -547,7 +551,10 @@ actor PokemonCatalogCoordinator {
         } catch {
             Self.logger.error("Pokémon v2 release failed to load: \(String(describing: error), privacy: .public)")
         }
-        if acknowledged != nil, let bundled = try? v2.loadBundled(), (try? await installV2(bundled, emitsEvent: false)) == true {
+        // A revision installed for the next launch already names its files.
+        // Installing the seed now would rewrite that marker on every launch.
+        if acknowledged != nil, v2PendingManifestSHA256 != wanted, let bundled = try? v2.loadBundled(),
+           (try? await installV2(bundled, emitsEvent: false)) == true {
             return false
         }
         activeRegistry = store.recoverFromBundledSeed()

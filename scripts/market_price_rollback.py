@@ -226,7 +226,13 @@ def _recent_missing_builds(r2_builds, retained, active_build, cutoff, fetch):
 
 
 def prepare(site, r2_builds, expected, fetch=read_http, *,
-            retention_days=DEFAULT_FIREBASE_RETENTION_DAYS, state_file=None):
+            retention_days=DEFAULT_FIREBASE_RETENTION_DAYS, state_file=None, scopes_root=None):
+    """Reproduce the verified R2 build for the Firebase backup.
+
+    `scopes_root` is the verified primary price artifact. Its captured scopes
+    (v2 for activated games) are the ones the build was prepared with; the
+    backup site keeps only the v1 scopes for rollback clients.
+    """
     primary = v2.validate_pointer(expected)
     confirm_primary_pointer(expected, fetch)
     history_path = site / HISTORY
@@ -245,7 +251,7 @@ def prepare(site, r2_builds, expected, fetch=read_http, *,
         v2.write_build(site / BUILDS / build, files)
         fetched.add(build)
     confirm_preserved(site, fetch)
-    candidate = v2.stage(site, retain_history=True)
+    candidate = v2.stage(site, retain_history=True, scopes_root=scopes_root)
     if packed(candidate) != expected:
         raise ValueError("Firebase backup input does not reproduce the verified R2 build")
     confirm_primary_pointer(expected, fetch)
@@ -464,6 +470,8 @@ def main():
     parser.add_argument("--site-root", required=True, type=Path)
     parser.add_argument("--r2-inventory", type=Path)
     parser.add_argument("--primary-pointer", type=Path)
+    parser.add_argument("--scopes-root", type=Path,
+                        help="The verified primary price artifact whose captured scopes built the R2 prices")
     parser.add_argument("--prefer-r2", action="store_true")
     parser.add_argument("--retention-days", type=int, default=DEFAULT_FIREBASE_RETENTION_DAYS)
     parser.add_argument("--state-file", type=Path)
@@ -477,14 +485,15 @@ def main():
     )
     args = parser.parse_args()
     if args.action == "prepare":
-        if args.r2_inventory is None or args.primary_pointer is None:
-            parser.error("prepare requires --r2-inventory and --primary-pointer")
+        if args.r2_inventory is None or args.primary_pointer is None or args.scopes_root is None:
+            parser.error("prepare requires --r2-inventory, --primary-pointer and --scopes-root")
         prepare(
             args.site_root,
             inventory_ids(args.r2_inventory),
             v2.bounded(args.primary_pointer, v2.MAX_POINTER_BYTES),
             retention_days=args.retention_days,
             state_file=args.state_file,
+            scopes_root=args.scopes_root,
         )
     elif args.action == "sync-r2":
         if args.r2_inventory is None:
