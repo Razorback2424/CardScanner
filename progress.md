@@ -1,3 +1,16 @@
+# 2026-12-08 — One Piece v2 activation prepared (not merged)
+
+The signed revision 1 manifest (`54fce004…`) is now the bundled seed
+`OnePieceCatalogSeed/hosted-manifest.json`. The build phase rebuilds exactly
+that manifest. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority`. The
+Release gate checks the mode, the v2 pin and the bundled manifest hash. Price
+preparation reads the `one-piece/v2` scope (`capture-r2-scopes
+--one-piece-v2`). The drills keep their unsigned baseline: the fixture rebuilds
+the unsigned seed from the signed payload and checks that it hashes to the
+anchor `b2c8f414…` that production signed. The 10 One Piece v2 tests and 956
+One Piece–adjacent tests pass on the simulator, with 1 skipped. The PR merges only after the v2 price scope is live
+and the One Piece device gate passes; the gate is not waived.
+
 # 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
 
 The approved One Piece v2 revision 1 (asset 851198063, pointer `a77abd00…`)
