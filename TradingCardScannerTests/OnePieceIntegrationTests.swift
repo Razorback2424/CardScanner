@@ -3830,6 +3830,44 @@ final class OnePieceIntegrationTests: XCTestCase {
         XCTAssertEqual(current?.revision, 3)
     }
 
+    /// Audit D4: a launch-time bind that meets a busy collection waits it out
+    /// instead of marking the game unavailable for the session.
+    func testLaunchBindWaitsOutABusyCollectionInsteadOfDisablingTheGame() async throws {
+        let first = try registry(count: 1)
+        let snapshot = GameCatalogSnapshot(revision: 1, catalog: OnePieceCatalogAdapter(registry: first),
+            recognizer: OnePieceRecognitionAdapter(profile: .init(registry: first)),
+            variantPolicy: OnePieceVariantPolicy(registry: first))
+        let container = try failureContainer(at: failureRoot("BusyLaunchBind"))
+        try failureRuntimes(first).configureCollectionAuthority(for: container, configurePricing: false)
+        let state = OnePieceTestSessionState()
+        let publication = CollectionAuthorizedActivationSource(source: OnePieceSnapshotTestSource(snapshot),
+            container: container, isCurrent: { state.isCurrent })
+        let exclusive = try CollectionWriteSerializer.beginExclusive()
+        // Longer than the 1.5 s main-thread wait that used to disable the game.
+        let release = Task { @MainActor in
+            try await Task.sleep(for: .seconds(2))
+            CollectionWriteSerializer.endExclusive(exclusive)
+        }
+        let start = ContinuousClock.now
+        let bound = await publication.currentSnapshot()
+        try await release.value
+        XCTAssertEqual(bound?.revision, 1)
+        XCTAssertGreaterThanOrEqual(ContinuousClock.now - start, .seconds(2))
+
+        // A retired storage session stops waiting and publishes nothing.
+        let stale = CollectionAuthorizedActivationSource(source: OnePieceSnapshotTestSource(snapshot),
+            container: container, isCurrent: { state.isCurrent })
+        let held = try CollectionWriteSerializer.beginExclusive()
+        defer { CollectionWriteSerializer.endExclusive(held) }
+        let retire = Task { @MainActor in
+            try await Task.sleep(for: .milliseconds(300))
+            state.isCurrent = false
+        }
+        let abandoned = await stale.currentSnapshot()
+        try await retire.value
+        XCTAssertNil(abandoned)
+    }
+
     func testBusyCatalogPublicationDoesNotOutliveItsStorageSession() async throws {
         let first = try registry(count: 1)
         let second = try registry(count: 2, revision: 2)

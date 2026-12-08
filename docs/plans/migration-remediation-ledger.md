@@ -1,0 +1,86 @@
+# Migration remediation ledger
+
+**Status:** current — 2026-12-08. The authoritative backlog is the owner's
+consolidated migration audit (2026-12-08), which reconciles the independent
+audit, its verification and the implementation agent's response. This
+ledger tracks every finding in it, including those the reviewer's
+reconciled summary omitted, with evidence, status, tests, limits and
+deferrals. Update a row when its status changes; do not delete rows.
+
+Statuses: **open**, **investigating**, **fixed (branch)**, **merged**,
+**not a defect** (with evidence), **deferred** (with owner decision).
+
+Scope limits from the owner: no proactive cache population, no unrelated
+features; conditional findings are reproduced before any change; measured
+performance only; Group 4 retirement waits for the rollback window
+(review 2027-01-05) and explicit approval.
+
+## Group 1 — complete the migration (blocks activation)
+
+| ID | Finding | Status | Evidence and change | Tests | Limits / deferrals |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Firebase backup cannot reproduce a v2-scoped price build | fixed (branch, #175) | Observed in run [48166454832](https://github.com/Razorback2424/CardScanner/actions/runs/48166454832): `v2 price groups do not match authorized catalog scope: yugioh`. `market_price_rollback.py prepare --scopes-root` stages from the verified primary artifact's captured scopes; the restaged pointer must still equal R2's byte for byte. Backup v1 scopes unchanged. | `test_price_publication_pipeline` (fails without the fix); rollback, feeds, publish, hosting, readiness suites | Live verification pending the next run after merge |
+| D2 | Pokémon seed update and recovery loop | fixed (branch, #175) | Reproduced by trace: asset resolver and coordinator chose revisions by different rules, so a missing installed directory made each launch rewrite the install marker and fall back to the compiled registry; a hosted revision also outranked a newer bundled seed. Both now use One Piece's rule (hosted only while newer than the seed); markers record their revision; a next-launch install is not overwritten by the seed fallback. | `PokemonCatalogV2Tests` missing-files and newer-seed cases; both fail with the old selection rules restored. Full `PokemonCatalogV2Tests` and `OnePieceIntegrationTests` pass (131, 1 live-feed skip) | Disk-full and concurrent replacement stay under R5 |
+| D4 | Catalog unavailable after initial-launch contention | fixed (branch) | Observed on One Piece (2026-12-08 device session evidence). `CollectionAuthorizedActivationSource.currentSnapshot()` waited ≤ 1.5 s on the main thread, then the game was unavailable for the session. It now retries a busy collection without blocking the main thread, re-reads the newest revision, stops for a retired storage session, and gives up after 10 s. | `OnePieceIntegrationTests.testLaunchBindWaitsOutABusyCollectionInsteadOfDisablingTheGame` fails on the old code. Lorcana, Magic, release-channel and launch actor suites pass | 10 s bound is a judgment, not a measurement |
+| N1 | No end-to-end pricing regression test | fixed (branch, #175) | Offline pipeline test: capture both v2 scopes, prepare, stage, prices-only R2 plan, backup v1 scopes, scope checks, exact build reproduction, legacy group coverage. | `scripts/tests/test_price_publication_pipeline.py` | Uses in-memory R2, not live hosts |
+
+Group 1 acceptance (owner checklist): backup reproduces the verified R2
+build; Pokémon seed-update and recovery tests pass; contention no longer
+disables catalogs; legacy price coverage intact (live check 2026-12-08:
+the v2 scope contains all 613 legacy groups, 46,829 products and their
+finishes; the published v1 feed carries all 613); production and staging
+endpoints serve the verified build; rollback READY; #168 and #169 merged;
+combined v2 pricing publication passes.
+
+## Group 2 — correctness and reliability
+
+| ID | Finding | Status | Notes |
+| --- | --- | --- | --- |
+| D3 | Obsolete Magic v1 scheduled jobs | open | Disable superseded publication; keep required validation |
+| D5 | Stale storage-session bindings | open | Reproduce the race first |
+| D6 | Confirmed price misses not persisted | open | Priority: price accuracy. Do not treat transient failures as confirmed misses |
+| D7 | Clock rollback and future timestamps | open | |
+| D8 | Permissive publisher CLI parsing | open | Reject unknown arguments and invalid booleans; fail closed |
+| D9 | Interrupted publication freeze recovery | open | |
+| D10 | Inconsistent maximum price-group limits | open | |
+| D12 | Installer catalog reporting | open | #173 fixed v2 seed reporting; verify persisted slots and post-install copies before the next device install |
+| D13a | Obsolete Yu-Gi-Oh! parent retrieval | open | |
+| D13b | Divergent One Piece local publisher | open | |
+| R2 | Dual-host cache verification | open | Price workflow verifies staging only |
+| R3 | HTTP outages classed as generic provider failures | open | |
+| R4 | Recovery ancestry and pending activation | investigating | Establish the trust boundary first |
+| R5 | Pokémon disk-full and concurrent asset replacement | open | Where reproducible |
+| R6 | Missing Yu-Gi-Oh! authorization guards | open | |
+| R7 | Historical price labeling after a failed refresh | open | |
+| R8 | Dropped persistence writes | investigating | Separate acceptable cache losses from history or confirmed-miss losses |
+| R9 | Local publishing lock and credential handling | open | |
+| R10 | Inconsistent verification between games | open | Also Group 3 |
+| R11 | Incremental build, pricing race, injected clock | open | Demonstrated defects only |
+| A4 | Catalog pointer and price-scope publication ordering | open | Scope before pointer; test interruption, first publication, several revisions and conditional writes |
+| N2 | Yu-Gi-Oh! scope projection lacks signature verification | open | `yugioh_v2_scope` checks hashes, sizes and structure, not the Ed25519 signature. Address with N3 |
+
+## Group 3 — performance, efficiency and simplification
+
+| ID | Finding | Status | Notes |
+| --- | --- | --- | --- |
+| A1 | Sequential shard downloads, repeated integrity sweeps | open | Measure first; keep full SHA-256 |
+| A2 | Multiple decoded catalog generations in memory | open | Measure |
+| A3 | Unbounded reference quote storage | deferred | Input to the planned offline-caching project; no speculative database move |
+| D13c | Pokémon validated-content retention | open | |
+| R1 | Repeated scans of historical R2 price builds | open | |
+| N3 | Full Yu-Gi-Oh! catalog download per scope projection (up to 4 per run) | open | Compact, signature-verified, pointer-bound scope; with N2 |
+| — | Dead code and maintainability candidates (shared seed helpers, One Piece owner resources, Yu-Gi-Oh! `baselineCatalogProvider`, Magic rollout scaffolding, pricing helpers, ModelContext allocations, Pokémon v2 diagnostics, signing tools, cache verification across five games, documentation) | open | Reference-checked removals only |
+
+## Group 4 — legacy retirement (deferred)
+
+| ID | Item | Status |
+| --- | --- | --- |
+| D11 | R2 publisher reads `firebase.json` hosting rules | open (preparatory work authorized now) |
+| — | One Piece, Pokémon and shared v1 delivery removal; Firebase Hosting retirement; archive hosting docs | deferred to the 2027-01-05 review and owner approval |
+
+Unchanged deferrals: Firebase Hosting rollback until at least 2027-01-05;
+Firebase Functions, Firestore and App Check stay; historical releases,
+keys and recovery artifacts stay; `SignedCatalogReleaseStore` stays where v2
+depends on it; destructive fresh-install, extended memory and device
+benchmarking before public release; provider licensing before public
+release; proactive offline caching is a separate project.
