@@ -14,16 +14,10 @@
 		A00904E1 /* mee-primary.json in Resources */ = {isa = PBXBuildFile; fileRef = B00904E1; };
 		A00904E2 /* mee-reviewed-products.json in Resources */ = {isa = PBXBuildFile; fileRef = B00904E2; };
 		A00904E3 /* catalog-input.json in Resources */ = {isa = PBXBuildFile; fileRef = B00904E3; };
-		A00904E4 /* pokemon-battle-deck-finishes.json in Resources */ = {isa = PBXBuildFile; fileRef = B00904E4; };
-		A00904E5 /* pokemon-deck-exclusive-normals.json in Resources */ = {isa = PBXBuildFile; fileRef = B00904E5; };
-		F35A00000000000000000007 /* pokemon-mcdonalds-2026.json in Resources */ = {isa = PBXBuildFile; fileRef = F35B00000000000000000007; };
-		F35A00000000000000000009 /* pokemon-delta-reign-printings.json in Resources */ = {isa = PBXBuildFile; fileRef = F35B00000000000000000009; };
-		F35A0000000000000000000B /* pokemon-prize-pack-printings.json in Resources */ = {isa = PBXBuildFile; fileRef = F35B0000000000000000000B; };
 		D704E6EDC8D949928AA039F1 /* OnePieceAvailabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D704E6EDC8D949928AA039F2; };
 		F11D00000000000000000090 /* OnePieceOwnerCatalog in Resources */ = {isa = PBXBuildFile; fileRef = F11D00000000000000000091 /* OnePieceOwnerCatalog */; };
 		FA11B0000000000000000001 /* discovery-previews-v1.json in Resources */ = {isa = PBXBuildFile; fileRef = FA11B0000000000000000002 /* discovery-previews-v1.json */; };
 		FA11B0000000000000000003 /* one-piece-printing-rarities.json in Resources */ = {isa = PBXBuildFile; fileRef = FA11B0000000000000000004 /* one-piece-printing-rarities.json */; };
-		F11D00000000000000000094 /* PokemonCatalogRelease in Resources */ = {isa = PBXBuildFile; fileRef = F11D00000000000000000095 /* PokemonCatalogRelease */; };
 		F11D00000000000000000092 /* one-piece-catalog-release.json in Resources */ = {isa = PBXBuildFile; fileRef = F11D00000000000000000093 /* one-piece-catalog-release.json */; };
 		C3E5AA85BC8B473097553E69 /* CardCenteringPixelKernels.c in Sources */ = {isa = PBXBuildFile; fileRef = E5288EF6040F4AFFB5EC0161 /* CardCenteringPixelKernels.c */; settings = {COMPILER_FLAGS = "-O2 -ffp-contract=off"; }; };
 		A0010070 /* CollectionActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010070 /* CollectionActivity.swift */; };
@@ -272,7 +266,6 @@
 		A00100C2 /* CatalogSetTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C2 /* CatalogSetTile.swift */; };
 		A0010053 /* CatalogCardDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010053 /* CatalogCardDetailView.swift */; };
 		A00100C0 /* PokemonChecklistSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C0 /* PokemonChecklistSnapshot.swift */; };
-		A00100C1 /* PokemonChecklistSnapshot in Resources */ = {isa = PBXBuildFile; fileRef = B00100C1 /* PokemonChecklistSnapshot */; };
 		A00100E0 /* MagicTreatmentSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100E0 /* MagicTreatmentSnapshot.swift */; };
 		A00200E0 /* MagicTreatmentSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200E0 /* MagicTreatmentSnapshotTests.swift */; };
 		A00200E1 /* MagicTreatmentSnapshot in Resources */ = {isa = PBXBuildFile; fileRef = B00100E1 /* MagicTreatmentSnapshot */; };
@@ -406,6 +399,7 @@
 		E70A00000000000000000002 /* PokemonCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70B00000000000000000002; };
 		E70A00000000000000000003 /* PokemonCatalogV2Delivery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70B00000000000000000003; };
 		E70A00000000000000000004 /* PokemonCatalogV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70B00000000000000000004; };
+		E70A00000000000000000005 /* PokemonCatalogAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70B00000000000000000005; };
 		F32A00000000000000000001 /* OnePiecePriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32B00000000000000000001; };
 		F33A00000000000000000001 /* CollectionAuthorizedActivationSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000001; };
 		F33A00000000000000000002 /* LoadOnce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000002; };
@@ -839,6 +833,7 @@
 		E70B00000000000000000002 /* PokemonCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pokemon/PokemonCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		E70B00000000000000000003 /* PokemonCatalogV2Delivery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonCatalogV2Delivery.swift; sourceTree = "<group>"; };
 		E70B00000000000000000004 /* PokemonCatalogV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonCatalogV2Tests.swift; sourceTree = "<group>"; };
+		E70B00000000000000000005 /* PokemonCatalogAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonCatalogAssets.swift; sourceTree = "<group>"; };
 		F32B00000000000000000001 /* OnePiecePriceAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePiecePriceAdapter.swift; sourceTree = "<group>"; };
 		F33B00000000000000000001 /* CollectionAuthorizedActivationSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/CollectionAuthorizedActivationSource.swift; sourceTree = "<group>"; };
 		F33B00000000000000000002 /* LoadOnce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/LoadOnce.swift; sourceTree = "<group>"; };
@@ -1071,6 +1066,7 @@
 				B001011D /* PokemonCatalogUpdateClient.swift */,
 				B001011E /* PokemonCatalogCoordinator.swift */,
 				E70B00000000000000000003 /* PokemonCatalogV2Delivery.swift */,
+				E70B00000000000000000005 /* PokemonCatalogAssets.swift */,
 				B001011F /* PokemonCatalogRollout.swift */,
 				B0010121 /* MagicCatalogRelease.swift */,
 				B0010122 /* MagicCatalogRegistry.swift */,
@@ -1490,12 +1486,6 @@
 			files = (
 				A0010045 /* Assets.xcassets in Resources */,
 				A0010072 /* PrivacyInfo.xcprivacy in Resources */,
-				A00100C1 /* PokemonChecklistSnapshot in Resources */,
-				A00904E4 /* pokemon-battle-deck-finishes.json in Resources */,
-				A00904E5 /* pokemon-deck-exclusive-normals.json in Resources */,
-				F35A00000000000000000007 /* pokemon-mcdonalds-2026.json in Resources */,
-				F35A00000000000000000009 /* pokemon-delta-reign-printings.json in Resources */,
-				F35A0000000000000000000B /* pokemon-prize-pack-printings.json in Resources */,
 				A00100E4 /* MagicTreatmentCatalog in Resources */,
 				A0010128 /* MagicCatalogSeed in Resources */,
 				F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */,
@@ -1504,7 +1494,6 @@
 				F11D00000000000000000090 /* OnePieceOwnerCatalog in Resources */,
 				FA11B0000000000000000001 /* discovery-previews-v1.json in Resources */,
 				FA11B0000000000000000003 /* one-piece-printing-rarities.json in Resources */,
-				F11D00000000000000000094 /* PokemonCatalogRelease in Resources */,
 				F11D00000000000000000092 /* one-piece-catalog-release.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1605,6 +1594,11 @@
 				"$(SRCROOT)/TradingCardScanner/PokemonCatalogRelease",
 				"$(SRCROOT)/TradingCardScanner/PokemonChecklistSnapshot",
 				"$(SRCROOT)/TradingCardScanner/PokemonCatalogV2",
+				"$(SRCROOT)/publisher/pokemon-battle-deck-finishes.json",
+				"$(SRCROOT)/publisher/pokemon-deck-exclusive-normals.json",
+				"$(SRCROOT)/publisher/pokemon-delta-reign-printings.json",
+				"$(SRCROOT)/publisher/pokemon-mcdonalds-2026.json",
+				"$(SRCROOT)/publisher/pokemon-prize-pack-printings.json",
 			);
 			dependencyFile = "$(DERIVED_FILE_DIR)/pokemon-seed.d";
 			name = "Generate Pokemon v2 Seed";
@@ -1613,7 +1607,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\nhosted=\"$SRCROOT/TradingCardScanner/PokemonCatalogV2/hosted-manifest.json\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_0\" bundle-seed --repo \"$SRCROOT\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\n{\n  printf '%s:' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\"\n  for f in \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\"; do printf ' %s' \"$(esc \"$f\")\"; done\n  if [ -f \"$hosted\" ]; then printf ' %s' \"$(esc \"$hosted\")\"; fi\n  find \"$SRCROOT/TradingCardScanner/PokemonCatalogRelease\" \"$SRCROOT/TradingCardScanner/PokemonChecklistSnapshot\" -type f -name '*.json' | sort | while IFS= read -r f; do printf ' %s' \"$(esc \"$f\")\"; done\n  printf '\\n'\n} > \"$DERIVED_FILE_DIR/pokemon-seed.d\"\n";
+			shellScript = "set -eu\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\nhosted=\"$SRCROOT/TradingCardScanner/PokemonCatalogV2/hosted-manifest.json\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_0\" bundle-seed --repo \"$SRCROOT\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\n{\n  printf '%s:' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\"\n  for f in \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\"; do printf ' %s' \"$(esc \"$f\")\"; done\n  if [ -f \"$hosted\" ]; then printf ' %s' \"$(esc \"$hosted\")\"; fi\n  { find \"$SRCROOT/TradingCardScanner/PokemonCatalogRelease\" \"$SRCROOT/TradingCardScanner/PokemonChecklistSnapshot\" -type f -name '*.json'; ls \"$SRCROOT\"/publisher/pokemon-battle-deck-finishes.json \"$SRCROOT\"/publisher/pokemon-deck-exclusive-normals.json \"$SRCROOT\"/publisher/pokemon-delta-reign-printings.json \"$SRCROOT\"/publisher/pokemon-mcdonalds-2026.json \"$SRCROOT\"/publisher/pokemon-prize-pack-printings.json; } | sort | while IFS= read -r f; do printf ' %s' \"$(esc \"$f\")\"; done\n  printf '\\n'\n} > \"$DERIVED_FILE_DIR/pokemon-seed.d\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1682,6 +1676,7 @@
 				A001011D /* PokemonCatalogUpdateClient.swift in Sources */,
 				A001011E /* PokemonCatalogCoordinator.swift in Sources */,
 				E70A00000000000000000001, E70A00000000000000000002, E70A00000000000000000003,
+				E70A00000000000000000005,
 				A001011F /* PokemonCatalogRollout.swift in Sources */,
 				A0010121 /* MagicCatalogRelease.swift in Sources */,
 				A0010122 /* MagicCatalogRegistry.swift in Sources */,

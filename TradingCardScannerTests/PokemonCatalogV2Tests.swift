@@ -83,9 +83,49 @@ private enum PokemonV2Fixture {
         try XCTUnwrap(seed.manifest.payload.shards.first { shard in
             guard shard.kind == .set, let data = seed.shardsByID[shard.id],
                   let document = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let rows = document["checklistRows"] as? [String: Any] else { return false }
-            return rows.values.contains { ($0 as? [Any])?.isEmpty == false }
+                  let files = document["checklistFiles"] as? [String: String] else { return false }
+            return files.values.contains { (try? rows($0))?.isEmpty == false }
         })
+    }
+
+    static func rows(_ text: String) throws -> [[String: Any]] {
+        try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [[String: Any]])
+    }
+
+    /// Rewrites one exact-text file inside a shard document.
+    static func editText(_ text: String, _ change: (inout Any) -> Void) -> String {
+        var value = try! JSONSerialization.jsonObject(with: Data(text.utf8))
+        change(&value)
+        return String(decoding: try! JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]), as: UTF8.self)
+    }
+
+    /// Renames the first row of the first non-empty checklist file in a set shard.
+    static func renameFirstRow(_ document: inout [String: Any]) {
+        var files = document["checklistFiles"] as! [String: String]
+        let name = files.keys.sorted().first { (try? rows(files[$0]!))?.isEmpty == false }!
+        files[name] = editText(files[name]!) { value in
+            var list = value as! [[String: Any]]
+            list[0]["name"] = "Renamed"
+            value = list
+        }
+        document["checklistFiles"] = files
+    }
+
+    /// A renamed checklist row and one battle deck certification removed.
+    static func checklistAndCertificationEdits(_ seed: Seed) throws -> [String: Data?] {
+        let set = try checklistSet(seed)
+        return [
+            set.id: try edit(seed, set.id) { renameFirstRow(&$0) },
+            "finish-evidence": try edit(seed, "finish-evidence") { document in
+                var files = document["files"] as! [String: String]
+                files["pokemon-battle-deck-finishes.json"] = editText(files["pokemon-battle-deck-finishes.json"]!) {
+                    var deck = $0 as! [String: Any]
+                    deck["entries"] = (deck["entries"] as! [Any]).dropLast().map { $0 }
+                    $0 = deck
+                }
+                document["files"] = files
+            },
+        ]
     }
 
     /// The meta shard with a later inner release revision.
@@ -182,10 +222,15 @@ final class PokemonCatalogV2Tests: XCTestCase {
         return configuration
     }
 
+    private var assetsBase: URL { root.appendingPathComponent("assets") }
+
     /// A coordinator whose bundled seed is `bundled` (the real unsigned seed by default).
+    /// Each call is one launch: it resolves that launch's checklist files.
     private func coordinator(
         mode: CatalogChannelRolloutMode, server: PokemonV2Server, bundled: PokemonV2Server.Release? = nil
     ) throws -> PokemonCatalogCoordinator {
+        let assets = try PokemonCatalogAssets.resolve(bundle: .main, base: assetsBase,
+                                                      usesInstalled: mode == .remoteAuthority)
         let seed = try PokemonV2Fixture.seed.get()
         let (_, pub) = try PokemonV2Fixture.keys()
         let manifest = try bundled.map { try PokemonV2Fixture.verified($0, pub: pub) } ?? seed.manifest
@@ -196,8 +241,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
             mode: mode, rootURL: root.appendingPathComponent("v2"), endpoint: PokemonV2Fixture.endpoint,
             keys: [PokemonV2Fixture.keyID: pub], requireProductionKey: true, bundledManifest: manifest,
             loadBundled: { try PokemonCatalogV2.contents(manifest: manifest) { shards[$0.id]! } },
-            bundledChecklistFingerprint: { try PokemonCatalogV2.bundledChecklistFingerprint() },
-            cooldown: 0)
+            assetsBase: assetsBase, activeAssets: { assets }, cooldown: 0)
         let configuration = session(server)
         return PokemonCatalogCoordinator(
             store: PokemonCatalogReleaseStore(root: root.appendingPathComponent("v1")),
@@ -219,10 +263,10 @@ final class PokemonCatalogV2Tests: XCTestCase {
         XCTAssertEqual(seed.manifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(envelopeBytes))
         XCTAssertEqual(seed.manifest.payload.summary, ["checklistSets": .int(157), "printings": .int(32_428),
                                                        "signedSets": .int(78), "v1Revision": .int(26)])
-        let snapshotURL = try XCTUnwrap(bundled.checklistURL)
+        let snapshotURL = try XCTUnwrap(bundled.checklist())
         XCTAssertEqual(try seed.contents.checklistInputs(),
                        try PokemonCatalogUpdateClient.checklistInputs(from: Data(contentsOf: snapshotURL), for: v1))
-        XCTAssertEqual(seed.contents.checklistFingerprint, try PokemonCatalogV2.bundledChecklistFingerprint())
+        XCTAssertEqual(seed.contents.checklistFingerprint, PokemonCatalogAssets.current?.fingerprint)
         XCTAssertEqual(Set(seed.contents.checklistFiles.keys.filter { !$0.hasPrefix("sets/") }),
                        PokemonCatalogV2.finishFiles.union(["manifest.json"]))
     }
@@ -350,26 +394,20 @@ final class PokemonCatalogV2Tests: XCTestCase {
         XCTAssertEqual(after.registry.revision, before.registry.revision)
     }
 
-    func testShadowRejectsARevisionThatChangesTheChecklistDirectory() async throws {
+    func testShadowValidatesChangedChecklistsAndCertificationsWithoutInstallingThem() async throws {
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, _) = try PokemonV2Fixture.keys()
-        let set = try PokemonV2Fixture.checklistSet(seed)
-        let edited = try PokemonV2Fixture.edit(seed, set.id) { document in
-            var rows = document["checklistRows"] as! [String: Any]
-            let name = rows.keys.sorted().first { !(rows[$0] as! [Any]).isEmpty }!
-            var list = rows[name] as! [[String: Any]]
-            list[0]["name"] = "Renamed"
-            rows[name] = list
-            document["checklistRows"] = rows
-        }
         let server = PokemonV2Server()
         await server.publish(try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv,
-                                                          replacing: [set.id: edited]))
+                                                          replacing: try PokemonV2Fixture.checklistAndCertificationEdits(seed)))
         let coordinator = try coordinator(mode: .shadowValidation, server: server)
         await coordinator.loadPersistedOrBundled()
-        guard case .rejected = await coordinator.refreshV2Shadow() else {
-            return XCTFail("A changed checklist directory must not validate")
-        }
+        let before = await coordinator.activeCatalog
+        let result = await coordinator.refreshV2Shadow()
+        XCTAssertEqual(result, .shadowValidated(revision: 1))
+        let after = await coordinator.activeCatalog
+        XCTAssertEqual(after.revision, before.revision)
+        XCTAssertNil(PokemonCatalogAssets.installedManifestSHA256(base: assetsBase))
     }
 
     func testAuthorityInstallsANewerReleaseAndRelaunchesOffline() async throws {
@@ -411,7 +449,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
         XCTAssertEqual(restored.revision, 27)
     }
 
-    func testAuthorityRefusesAStaleReleaseOrAChangedChecklist() async throws {
+    func testAuthorityRefusesAStaleRelease() async throws {
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, _) = try PokemonV2Fixture.keys()
         let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
@@ -426,20 +464,108 @@ final class PokemonCatalogV2Tests: XCTestCase {
         guard case .rejected = await coordinator.refresh() else { return XCTFail("A stale release must not install") }
         let afterStale = await coordinator.activeCatalog
         XCTAssertEqual(afterStale.revision, 26)
+    }
 
-        let set = try PokemonV2Fixture.checklistSet(seed)
-        let changed = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv,
-            replacing: ["meta": try PokemonV2Fixture.meta(seed, releaseRevision: 27),
-                        set.id: try PokemonV2Fixture.edit(seed, set.id) { document in
-                            var rows = document["checklistRows"] as! [String: Any]
-                            let name = rows.keys.sorted().first { !(rows[$0] as! [Any]).isEmpty }!
-                            rows[name] = (rows[name] as! [Any]).dropLast().map { $0 }
-                            document["checklistRows"] = rows
-                        }],
-            releaseRevision: 27, parent: (1, r1.pointer.manifestSHA256))
-        await server.publish(changed)
-        _ = await coordinator.refresh()
-        let afterChanged = await coordinator.activeCatalog
-        XCTAssertEqual(afterChanged.revision, 26)
+    // MARK: - Checklist files
+
+    func testSeedChecklistFilesAreWrittenOnceAndReused() throws {
+        let seed = try PokemonV2Fixture.seed.get()
+        let first = try PokemonCatalogAssets.resolve(bundle: .main, base: assetsBase, usesInstalled: false)
+        XCTAssertEqual(first.fingerprint, seed.contents.checklistFingerprint)
+        for (name, data) in seed.contents.checklistFiles {
+            XCTAssertEqual(try Data(contentsOf: first.root.appendingPathComponent(name)), data, name)
+        }
+        XCTAssertEqual(try Data(contentsOf: first.root.appendingPathComponent(PokemonCatalogAssets.snapshotFile)),
+                       seed.contents.snapshot)
+        for certification in ["pokemon-battle-deck-finishes.json", "pokemon-deck-exclusive-normals.json",
+                              "pokemon-delta-reign-printings.json", "pokemon-mcdonalds-2026.json",
+                              "pokemon-prize-pack-printings.json"] {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: first.root.appendingPathComponent(certification).path))
+        }
+        // Finish evidence applies its reviewed repairs only to these exact bytes.
+        let evidence = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+            first.root.appendingPathComponent("legacy-finish-evidence.json"))) as? [String: Any])
+        let pinned = try XCTUnwrap(evidence["aggregateChecklistSources"] as? [String: String])
+        XCTAssertFalse(pinned.isEmpty)
+        for (name, digest) in pinned {
+            let bytes = try Data(contentsOf: first.root.appendingPathComponent(name))
+            XCTAssertEqual(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined(), digest, name)
+        }
+        // A second launch reuses the files; a stale revision's directory is
+        // removed and an installed pointer to a missing revision is ignored.
+        let stale = assetsBase.appendingPathComponent(String(repeating: "a", count: 64))
+        try FileManager.default.createDirectory(at: stale, withIntermediateDirectories: true)
+        try PokemonCatalogAssets.markInstalled(String(repeating: "b", count: 64), base: assetsBase)
+        let second = try PokemonCatalogAssets.resolve(bundle: .main, base: assetsBase, usesInstalled: true)
+        XCTAssertEqual(second, first)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: stale.path))
+    }
+
+    func testAuthorityInstallsChangedChecklistsAndCertificationsAtTheNextLaunch() async throws {
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, _) = try PokemonV2Fixture.keys()
+        let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
+        var edits = try PokemonV2Fixture.checklistAndCertificationEdits(seed)
+        edits["meta"] = try PokemonV2Fixture.meta(seed, releaseRevision: 27)
+        let r2 = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv, replacing: edits,
+                                              releaseRevision: 27, parent: (1, r1.pointer.manifestSHA256))
+        let server = PokemonV2Server()
+        await server.publish(r1)
+        let first = try coordinator(mode: .remoteAuthority, server: server, bundled: r1)
+        await first.loadPersistedOrBundled()
+        let seedAssets = try XCTUnwrap(PokemonCatalogAssets.existing(
+            base: assetsBase, manifestSHA256: seed.manifest.manifestEnvelopeSHA256))
+
+        func rows(_ directory: PokemonCatalogAssets.Directory) throws -> [[String: Any]] {
+            let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                directory.root.appendingPathComponent("manifest.json"))) as? [String: Any])
+            return try (manifest["entries"] as? [[String: Any]] ?? []).flatMap { entry in
+                let name = try XCTUnwrap(entry["resource"] as? String)
+                return try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                    directory.root.appendingPathComponent(name))) as? [[String: Any]])
+            }
+        }
+        func identities(_ rows: [[String: Any]]) -> [String] {
+            rows.map { "\($0["providerID"] ?? "")|\(($0["masterSetVariant"] as? [String: Any])?["id"] ?? "")" }
+                .sorted()
+        }
+        func deckEntries(_ directory: PokemonCatalogAssets.Directory) throws -> Int {
+            let file = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
+                directory.root.appendingPathComponent("pokemon-battle-deck-finishes.json"))) as? [String: Any])
+            return (file["entries"] as? [Any])?.count ?? 0
+        }
+        let before = try rows(seedAssets), seedDeckEntries = try deckEntries(seedAssets)
+
+        // This launch keeps its catalog and files; the revision waits for the next launch.
+        await server.publish(r2)
+        guard case .notModified = await first.refresh() else { return XCTFail("Revision 2 must wait for relaunch") }
+        let unchanged = await first.activeCatalog
+        XCTAssertEqual(unchanged.revision, 26)
+        XCTAssertEqual(PokemonCatalogAssets.installedManifestSHA256(base: assetsBase), r2.pointer.manifestSHA256)
+        guard case .notModified = await first.refresh() else { return XCTFail("The pending revision is current") }
+
+        // The next launch, offline, reads revision 2's catalog and files together.
+        await server.publish(nil)
+        let second = try coordinator(mode: .remoteAuthority, server: server, bundled: r1)
+        await second.loadPersistedOrBundled()
+        let relaunched = await second.activeCatalog
+        XCTAssertEqual(relaunched.revision, 27)
+        XCTAssertEqual(relaunched.registry.revision, 27)
+        let assets = try XCTUnwrap(PokemonCatalogAssets.existing(base: assetsBase,
+                                                                 manifestSHA256: r2.pointer.manifestSHA256))
+        XCTAssertNotEqual(assets.fingerprint, seedAssets.fingerprint)
+
+        let after = try rows(assets)
+        XCTAssertEqual(identities(after), identities(before), "Printing identities must survive the update")
+        XCTAssertEqual(after.filter { $0["name"] as? String == "Renamed" }.count, 1)
+        XCTAssertEqual(try deckEntries(assets), seedDeckEntries - 1)
+
+        // A later launch keeps revision 2 and drops the seed's files.
+        let third = try coordinator(mode: .remoteAuthority, server: server, bundled: r1)
+        await third.loadPersistedOrBundled()
+        let kept = await third.activeCatalog
+        XCTAssertEqual(kept.revision, 27)
+        XCTAssertNil(PokemonCatalogAssets.existing(base: assetsBase,
+                                                   manifestSHA256: seed.manifest.manifestEnvelopeSHA256))
     }
 }

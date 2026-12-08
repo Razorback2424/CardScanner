@@ -7,14 +7,14 @@ import os
 /// two-slot activation checks as a downloaded release.
 struct PokemonBundledCatalogRelease: Sendable {
     let envelopeURL: URL
-    let checklistURL: URL?
+    /// Resolved when the release installs, so constructing it reads no catalog files.
+    let checklist: @Sendable () -> URL?
 
+    /// The signed v1 release the bundled seed anchors, with the snapshot from
+    /// this launch's catalog files.
     static func packaged(in bundle: Bundle = .main) -> Self? {
-        guard let envelope = bundle.url(forResource: "catalog-release", withExtension: "json",
-                                        subdirectory: "PokemonCatalogRelease") else { return nil }
-        return .init(envelopeURL: envelope,
-                     checklistURL: bundle.url(forResource: "pokemon-catalog-snapshot", withExtension: "json",
-                                              subdirectory: "PokemonCatalogRelease"))
+        guard let envelope = PokemonCatalogV2.packagedLegacyRelease(bundle: bundle) else { return nil }
+        return .init(envelopeURL: envelope, checklist: { PokemonCatalogAssets.url(PokemonCatalogAssets.snapshotFile) })
     }
 }
 
@@ -65,8 +65,9 @@ actor PokemonCatalogCoordinator {
     /// does not reassemble the same shards twice.
     private var v2Validated: PokemonCatalogV2.Contents?
     private var v2InstalledManifestSHA256: String?
+    /// A revision whose checklist files differ from this launch's, installed for the next launch.
+    private var v2PendingManifestSHA256: String?
     private var v2LastEvent: ActivationEvent?
-    private var v2BundledChecklistFingerprint: String?
 
     private final class V2Bridge: @unchecked Sendable {
         weak var coordinator: PokemonCatalogCoordinator?
@@ -259,7 +260,7 @@ actor PokemonCatalogCoordinator {
             let envelope = try JSONDecoder().decode(PokemonCatalogReleaseEnvelope.self, from: data)
             let verified = try verifyAndBuildRegistry(envelope)
             guard activeRevision.map({ verified.release.revision > $0 }) ?? true else { return }
-            let checklistURL = bundledRelease.checklistURL
+            let checklistURL = bundledRelease.checklist()
             let result = await activate(envelope: envelope, verified: verified) { release in
                 guard let checklistURL else { throw PokemonChecklistError.malformedSnapshot }
                 return try PokemonCatalogUpdateClient.checklistInputs(from: Data(contentsOf: checklistURL), for: release)
@@ -523,6 +524,7 @@ actor PokemonCatalogCoordinator {
         let acknowledged = await v2Channel.withLastAcknowledgedRelease { $0.manifest.manifestEnvelopeSHA256 }
         let wanted = acknowledged ?? v2.bundledManifest.manifestEnvelopeSHA256
         if let installed = v2.loadInstalled(), installed.manifestEnvelopeSHA256 == wanted,
+           installed.checklistFingerprint == v2.activeAssets()?.fingerprint,
            (try? PokemonCatalogRegistry.validate(installed.release)) != nil,
            await installedChecklistIsActive(installed.release) {
             activeRegistry = PokemonCatalogRegistry(release: installed.release, includingBundledReviewedSets: true)
@@ -587,7 +589,7 @@ actor PokemonCatalogCoordinator {
         guard usesV2Authority else { return false }
         await loadPersistedOrBundled()
         let sha = activated.manifest.manifestEnvelopeSHA256
-        if sha == v2InstalledManifestSHA256 { return true }
+        if sha == v2InstalledManifestSHA256 || sha == v2PendingManifestSHA256 { return true }
         do {
             let contents: PokemonCatalogV2.Contents
             if let validated = v2Validated, validated.manifest.manifestEnvelopeSHA256 == sha {
@@ -613,12 +615,6 @@ actor PokemonCatalogCoordinator {
             throw PokemonCatalogV2TransitionError.revisionNotNewer(received: contents.release.revision,
                                                                    current: activeRevision)
         }
-        // The seed is generated from the bundled checklist itself.
-        guard let v2, sha != v2.bundledManifest.manifestEnvelopeSHA256 else { return }
-        if v2BundledChecklistFingerprint == nil { v2BundledChecklistFingerprint = try v2.bundledChecklistFingerprint() }
-        guard contents.checklistFingerprint == v2BundledChecklistFingerprint else {
-            throw PokemonCatalogV2TransitionError.checklistDirectoryChanged
-        }
     }
 
     /// The v1 activation steps without the v1 release store: stage the signed
@@ -631,10 +627,18 @@ actor PokemonCatalogCoordinator {
         let activationStart = Date()
         let release = contents.release
         let newRegistry = contents.registry()
-        if release.checklistInputSHA256 != nil, !checklistStore.hasStagedSignedSnapshot(for: release) {
-            let snapshot = try PokemonMasterSetChecklistBuilder.buildSigned(
-                try contents.checklistInputs(), registry: newRegistry, generatedAt: release.generatedAt)
-            try await checklistStore.stageSignedSnapshot(snapshot, for: release)
+        try await stageV2Checklist(contents, registry: newRegistry)
+        // Checklist files and finish certifications are read once per launch,
+        // so a revision that changes them switches over at the next launch.
+        if let assets = v2.activeAssets(),
+           v2PendingManifestSHA256 != nil || assets.fingerprint != contents.checklistFingerprint {
+            try PokemonCatalogAssets.materialize(contents, base: v2.assetsBase)
+            try v2.saveInstalled(.init(manifestEnvelopeSHA256: sha, release: release,
+                                       checklistFingerprint: contents.checklistFingerprint))
+            try PokemonCatalogAssets.markInstalled(sha, base: v2.assetsBase)
+            v2PendingManifestSHA256 = sha
+            Self.logger.info("Installed Pokémon v2 revision \(contents.revision) for the next launch")
+            return emitsEvent
         }
         try Task.checkCancellation()
         // Actor reentrancy allows a newer activation to publish meanwhile.
@@ -644,7 +648,8 @@ actor PokemonCatalogCoordinator {
                 throw PokemonChecklistError.malformedSnapshot
             }
         }
-        try v2.saveInstalled(.init(manifestEnvelopeSHA256: sha, release: release))
+        try v2.saveInstalled(.init(manifestEnvelopeSHA256: sha, release: release,
+                                   checklistFingerprint: contents.checklistFingerprint))
         let previous = activeRevision
         let event = ActivationEvent(
             revision: release.revision, previousRevision: previous, registry: newRegistry,
@@ -665,6 +670,15 @@ actor PokemonCatalogCoordinator {
             memoryFootprintBytes: PokemonCatalogRolloutDiagnostics.currentMemoryFootprintBytes(),
             duration: Date().timeIntervalSince(activationStart))
         return true
+    }
+
+    private func stageV2Checklist(_ contents: PokemonCatalogV2.Contents,
+                                  registry: PokemonCatalogRegistry) async throws {
+        let release = contents.release
+        guard release.checklistInputSHA256 != nil, !checklistStore.hasStagedSignedSnapshot(for: release) else { return }
+        let snapshot = try PokemonMasterSetChecklistBuilder.buildSigned(
+            try contents.checklistInputs(), registry: registry, generatedAt: release.generatedAt)
+        try await checklistStore.stageSignedSnapshot(snapshot, for: release)
     }
 
     // MARK: - Consumer invalidation

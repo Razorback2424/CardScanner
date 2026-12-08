@@ -12,9 +12,15 @@ enum PokemonCatalogV2 {
     static let game = "pokemon"
     static let policyVersion = "pokemon-checklist-1"
     static let seedDirectory = "PokemonCatalogV2Seed"
+    /// The signed v1 release the seed anchors, kept for v1 authority and rollback.
+    static let legacyReleaseFile = "legacy-v1-release.json"
+    /// Checklist-wide finish evidence and the finish certifications. They travel
+    /// in the channel, so a catalog update can change any of them.
     static let finishFiles: Set<String> = [
         "finish-coverage-variants.json", "finish-coverage.json", "finish-minimums.json",
         "legacy-finish-evidence.json", "reviewed-artwork-printings.json", "reviewed-unnumbered-energy.json",
+        "pokemon-battle-deck-finishes.json", "pokemon-deck-exclusive-normals.json",
+        "pokemon-delta-reign-printings.json", "pokemon-mcdonalds-2026.json", "pokemon-prize-pack-printings.json",
     ]
 
     enum LoadError: Error, Equatable {
@@ -67,7 +73,40 @@ enum PokemonCatalogV2 {
     static func bundledContents(bundle: Bundle = .main, keys: [String: Curve25519.Signing.PublicKey] = [:]) throws
         -> Contents {
         let (manifest, root) = try bundledManifest(bundle: bundle, keys: keys)
-        return try contents(manifest: manifest) { entry in
+        return try seedContents(manifest: manifest, root: root)
+    }
+
+    /// The seed as packaged, for reading its checklist files whatever the rollout
+    /// mode. The app's code signature covers the bundle, so a signed seed is read
+    /// without the v2 key; its shards still match the manifest by SHA-256 and its
+    /// release must still authenticate the checklist inputs.
+    static func packagedManifest(bundle: Bundle = .main) throws -> VerifiedCatalogManifest {
+        guard let root = bundle.url(forResource: seedDirectory, withExtension: nil) else { throw LoadError.missingSeed }
+        let raw = try read(root.appendingPathComponent("manifest.json"),
+                           limit: CatalogV2Limits.forGame(game).maximumManifestBytes)
+        guard let envelope = try? JSONDecoder().decode(CatalogSignedEnvelope.self, from: raw) else {
+            return try CatalogChannelWire.verifyUnsignedManifest(raw, expectedGame: game)
+        }
+        guard let payload = CatalogChannelWire.decodeURL(envelope.payload) else { throw LoadError.invalidManifest }
+        let manifest = try CatalogChannelWire.verifyUnsignedManifest(payload, expectedGame: game,
+                                                                    expectedState: .approved)
+        return VerifiedCatalogManifest(envelope: envelope, payload: manifest.payload, rawBytes: raw,
+                                       manifestEnvelopeSHA256: CatalogChannelWire.sha256Hex(raw),
+                                       keyID: envelope.keyID)
+    }
+
+    static func packagedContents(bundle: Bundle = .main) throws -> Contents {
+        guard let root = bundle.url(forResource: seedDirectory, withExtension: nil) else { throw LoadError.missingSeed }
+        return try seedContents(manifest: packagedManifest(bundle: bundle), root: root)
+    }
+
+    /// The signed v1 release envelope the seed names as `legacyV1AnchorSHA256`.
+    static func packagedLegacyRelease(bundle: Bundle = .main) -> URL? {
+        bundle.url(forResource: legacyReleaseFile, withExtension: nil, subdirectory: seedDirectory)
+    }
+
+    private static func seedContents(manifest: VerifiedCatalogManifest, root: URL) throws -> Contents {
+        try contents(manifest: manifest) { entry in
             let compressed = try read(root.appendingPathComponent(entry.path + ".deflate"),
                                       limit: entry.bytes + entry.bytes / 100 + 64)
             return try MagicCatalogV2Seed.inflateShard(compressed, expectedSize: entry.bytes)
@@ -156,16 +195,16 @@ enum PokemonCatalogV2 {
 
         guard var release = meta["release"] as? Object, var snapshot = meta["snapshot"] as? Object,
               var checklist = meta["checklist"] as? Object,
-              let finishFilesObject = finish["files"] as? Object,
+              let finishFilesObject = finish["files"] as? [String: String],
               var rarities = unassigned["rarities"] as? Object else { throw LoadError.invalidShard("meta") }
         release["sets"] = try ordered("signedSet", value: "row")
 
-        var inputs: Object = [:], checklists: Object = [:], resources: [String: Any] = [:]
+        var inputs: Object = [:], checklists: Object = [:], resources: [String: String] = [:]
         for set in sets {
             let id = set["__id"] as? String ?? ""
             guard let provider = set["providerID"] as? String,
                   let setRarities = set["rarities"] as? Object,
-                  let rows = set["checklistRows"] as? Object else { throw LoadError.invalidShard(id) }
+                  let rows = set["checklistFiles"] as? [String: String] else { throw LoadError.invalidShard(id) }
             if let input = set["signedInput"] as? Object { inputs[provider] = input }
             if let signed = set["signedChecklist"], !(signed is NSNull) { checklists[provider] = signed }
             for (card, rarity) in setRarities {
@@ -196,17 +235,20 @@ enum PokemonCatalogV2 {
         } catch {
             throw LoadError.invalidShard("meta")
         }
-        let printings = resources.values.reduce(0) { $0 + (($1 as? [Any])?.count ?? 0) }
+        // The publisher counts printings; recounting would decode every file again.
         guard payload.capturedAt == release["generatedAt"] as? String,
-              payload.summary == ["checklistSets": .int(checklistEntries.count), "printings": .int(printings),
-                                  "signedSets": .int(decodedRelease.sets.count),
-                                  "v1Revision": .int(decodedRelease.revision)] else {
+              payload.summary.count == 4, payload.summary["printings"] != nil,
+              payload.summary["checklistSets"] == .int(checklistEntries.count),
+              payload.summary["signedSets"] == .int(decodedRelease.sets.count),
+              payload.summary["v1Revision"] == .int(decodedRelease.revision) else {
             throw LoadError.invalidManifest
         }
 
+        // Checklist and finish files travel as their exact text: finish evidence
+        // pins the SHA-256 of specific checklist files' bytes.
         var files: [String: Data] = ["manifest.json": try json(checklist)]
-        for (name, value) in resources { files[name] = try json(value) }
-        for (name, value) in finishFilesObject { files[name] = try json(value) }
+        for (name, text) in resources { files[name] = Data(text.utf8) }
+        for (name, text) in finishFilesObject { files[name] = Data(text.utf8) }
         let contents = Contents(manifest: manifest, release: decodedRelease, snapshot: try json(snapshot),
                                 checklistFiles: files,
                                 checklistFingerprint: try fingerprint(checklist: checklist, resources: resources,
@@ -225,28 +267,8 @@ enum PokemonCatalogV2 {
 
     // MARK: - Checklist directory identity
 
-    /// The bundled checklist directory's fingerprint, comparable with `Contents.checklistFingerprint`.
-    static func bundledChecklistFingerprint(bundle: Bundle = .main) throws -> String {
-        guard let root = bundle.url(forResource: "PokemonChecklistSnapshot", withExtension: nil) else {
-            throw LoadError.missingSeed
-        }
-        func object(_ name: String) throws -> Any {
-            try JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent(name)),
-                                             options: [.fragmentsAllowed])
-        }
-        guard let checklist = try object("manifest.json") as? Object,
-              let entries = checklist["entries"] as? [Object] else { throw LoadError.missingSeed }
-        var resources: [String: Any] = [:]
-        for entry in entries {
-            guard let name = entry["resource"] as? String, isChecklistResource(name) else { throw LoadError.missingSeed }
-            resources[name] = try object(name)
-        }
-        var finish: Object = [:]
-        for name in finishFiles { finish[name] = try object(name) }
-        return try fingerprint(checklist: checklist, resources: resources, finish: finish)
-    }
-
-    private static func fingerprint(checklist: Object, resources: [String: Any], finish: Object) throws -> String {
+    private static func fingerprint(checklist: Object, resources: [String: String],
+                                    finish: [String: String]) throws -> String {
         CatalogChannelWire.sha256Hex(try json(["checklist": checklist, "resources": resources, "finish": finish]))
     }
 

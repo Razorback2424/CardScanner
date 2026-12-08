@@ -64,7 +64,7 @@ enum PokemonDeltaReignCatalog {
     }
 
     static let cards: [Card] = {
-        guard let url = Bundle.main.url(forResource: resource, withExtension: "json"),
+        guard let url = PokemonCatalogAssets.url(resource + ".json"),
               let data = try? Data(contentsOf: url),
               let table = try? JSONDecoder().decode(Resource.self, from: data), table.schemaVersion == 1 else { return [] }
         let ids = Set(["me06-021", "me06-075"] + (111...117).map { "mep-\($0)" })
