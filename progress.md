@@ -1,3 +1,12 @@
+# 2026-12-08 — Magnificent Maestros quote lanes reconciled (#159)
+
+The 2026-12-06 capture recorded a TCGplayer market price for MAMS-EN005,
+MAMS-EN011 and MAMS-EN016. Their membership moved to `providerMarket`, and
+decision O6 withholds the quote. All 12 listed Grand Master Rares remain
+quote-less and priced for First Edition, so the catalog needed no change. The
+test now counts both provider lanes and pins the three market observations.
+`YuGiOhResolutionTests` passed all 25 tests on the simulator.
+
 # 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
 
 The app can now read Pokémon from the shared v2 channel. v2 stays off until

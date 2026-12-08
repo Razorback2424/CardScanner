@@ -2631,9 +2631,13 @@ final class YuGiOhResolutionTests: XCTestCase {
         XCTAssertTrue(release.allSatisfy { $0.editions == [.first] && $0.canonicalLinkStatus == "linked" })
         let grandMaster = release.filter { $0.displayRarity == "Grand Master Rare" }
         XCTAssertEqual(grandMaster.count, 18)
-        // TCGplayer lists 12 of them since the 2026-11-19 snapshot, still without a market quote.
+        // TCGplayer lists 12 of them, none with a bundled quote. The 2026-12-06 capture
+        // saw a market price for three; decision O6 keeps that membership without the quote.
         XCTAssertTrue(grandMaster.allSatisfy { $0.membership.allSatisfy { $0.q == nil } })
-        XCTAssertEqual(grandMaster.filter { $0.membership.first?.t == "providerListing" && $0.pricedEditions == [.first] }.count, 12)
+        let listed = grandMaster.filter { ["providerListing", "providerMarket"].contains($0.membership.first?.t) }
+        XCTAssertEqual(listed.filter { $0.pricedEditions == [.first] }.count, 12)
+        XCTAssertEqual(Set(listed.filter { $0.membership.first?.t == "providerMarket" }.map(\.code)),
+                       ["MAMS-EN005", "MAMS-EN011", "MAMS-EN016"])
         XCTAssertEqual(grandMaster.filter { $0.membership.first?.t == "independentlyReviewed" && $0.pricedEditions.isEmpty }.count, 6)
 
         let code = "MAMS-EN001"
