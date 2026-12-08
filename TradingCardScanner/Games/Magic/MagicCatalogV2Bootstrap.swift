@@ -53,6 +53,7 @@ enum MagicCatalogV2Bootstrap {
         return nil
     }
 
+    static let productionBaseURL = URL(string: "https://catalog.scan-stash.com")!
     static let stagingBaseURL = URL(string: "https://catalog-staging.scan-stash.com")!
 
     /// The site the v2 pointer is read from. Local-signing builds may point at
@@ -62,10 +63,7 @@ enum MagicCatalogV2Bootstrap {
            [stagingBaseURL.absoluteString, stagingBaseURL.absoluteString + "/"].contains(raw) {
             return stagingBaseURL
         }
-        if let raw, let url = URL(string: raw), MagicCatalogUpdateClient.isAllowedOrigin(url) {
-            return url
-        }
-        return MagicCatalogUpdateClient.productionBaseURL
+        return productionBaseURL
     }
 
     static func originBase(bundle: Bundle) -> URL {
