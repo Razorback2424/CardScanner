@@ -69,6 +69,8 @@ jobs:
           set -euo pipefail
           plist="$RUNNER_TEMP/ios-release-derived-data/Build/Products/Release-iphonesimulator/TradingCardScanner.app/Info.plist"
           test -f "$plist"
+          test -f "$(dirname "$plist")/LorcanaCatalogV2Seed/manifest.json"
+          test ! -e "$(dirname "$plist")/LorcanaCatalogSeed"
           xcodebuild -showBuildSettings \
             -project TradingCardScanner.xcodeproj \
             -scheme TradingCardScanner \
@@ -105,6 +107,9 @@ jobs:
               "YUGIOH_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
               "YUGIOH_CATALOG_PINNED_KEYS": "yugioh-production-2026-12-06-01:7PsmYDdNH5SMdRodD373iEXw4s9BEpiSRJNOysh/Nss=",
               "YUGIOH_CATALOG_V2_ENABLED": "YES",
+              "LORCANA_CATALOG_V2_ENABLED": "YES",
+              "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+              "LORCANA_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
               "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
               "TCGCSV_PRICE_BASE_URL": expected_price_urls[selected],
               "JUSTTCG_PROXY_BASE_URL": "",

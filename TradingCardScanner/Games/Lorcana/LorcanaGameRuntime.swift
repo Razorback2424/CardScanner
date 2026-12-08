@@ -209,6 +209,7 @@ struct LorcanaVariantPolicy: GameVariantPolicy {
 
 /// Explicit research injection only; appDefaults does not register this module.
 /// Collection writes are available only through the explicit isolated debug kit.
+#if DEBUG
 struct LorcanaGameRuntime: Sendable {
     let registry: LorcanaCatalogRegistry
     var coordinator: LorcanaCatalogCoordinator? = nil
@@ -238,3 +239,4 @@ struct LorcanaGameRuntime: Sendable {
               requiresLaunchActivation: false)
     }
 }
+#endif
