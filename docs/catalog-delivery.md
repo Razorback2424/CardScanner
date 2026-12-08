@@ -85,7 +85,7 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 
 | Game | Delivery today | Trusted fresh-install anchor | Next |
 | --- | --- | --- | --- |
-| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
+| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Signed revision 3 `hosted-manifest.json` and the original v1 publication anchor for older installs | D2 cleanup approval |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
 | Lorcana | v2 remote authority at `lorcana/v2`, revision 1 | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | D4 cleanup approval |
 | One Piece | Signed v1 revision 9 on R2 and Firebase Hosting | Added in C2 | C2 |

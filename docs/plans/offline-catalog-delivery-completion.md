@@ -180,11 +180,14 @@ Yu-Gi-Oh! revision 2 published successfully through the shared workflow
 [approved dry run 47867002219](https://github.com/Razorback2424/CardScanner/actions/runs/47867002219)).
 This satisfied the operational gate. [#147](https://github.com/Razorback2424/CardScanner/pull/147)
 retired the standalone publisher.
-Both hosts now serve Yu-Gi-Oh! revision 3. Comparing all three signed trees
+Both hosts serve Yu-Gi-Oh! revision 3. Comparing all three signed trees
 confirmed that revision 3 restored 149 exact historical quotes. The
 independently reviewed Unlimited Inaba White Rabbit evidence is the sole
-approved exception. Track B still requires the revision 3 seed refresh and
-its acceptance before D2.
+approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142)
+bundles the signed revision 3 seed and closes Track B. ProfileLocal ran 76
+focused tests with zero failures and one live-price skip. The matched ReleaseLocal
+simulator bundle grew 0.046% and median launch to content initialization was
+4.970 s before and 4.863 s after. D2 still requires separate cleanup approval.
 
 The [production handoff](offline-catalog-production-handoff.md) records the
 completed publications and their original inputs. One Piece revision 9 and its

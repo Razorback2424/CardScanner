@@ -1,3 +1,13 @@
+# 2026-12-07 — Yu-Gi-Oh! Track B accepted
+
+[#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the
+exact reviewed revision 3 source and its signed hosted manifest. All 644
+shards rebuilt against that manifest. Quote reconciliation and collection
+compatibility passed. ProfileLocal ran 76 focused tests with zero failures
+and one opt-in live-price skip. In ReleaseLocal the bundle grew 0.046% and
+six measured launches per seed had median times of 4.970 s before and
+4.863 s after. D2 remains a separate cleanup decision.
+
 # 2026-12-07 — Lorcana revision 1 published and activated
 
 The formal local dry run on `782ba5a6` matched the reviewed asset
