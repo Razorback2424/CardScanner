@@ -9,7 +9,7 @@ import re
 
 from market_price_feeds import (
     CATALOG_NAMESPACES, FEED_PATH, MAX_FILE_BYTES, MAX_SCOPE_BYTES,
-    MAX_SITE_BYTES, NAMESPACE, SCOPE_FILE, captured_scope_namespace, digest, instant, packed,
+    MAX_SITE_BYTES, MAX_V2_FILES, NAMESPACE, SCOPE_FILE, captured_scope_namespace, digest, instant, packed,
     read_site, validate_catalog_scope,
 )
 
@@ -43,7 +43,7 @@ def validate_pointer(raw):
         raise ValueError("Invalid v2 price pointer")
     instant(pointer["sourceBuild"])
     rows = pointer["files"]
-    if not isinstance(rows, list) or not 5 <= len(rows) <= 20_000:
+    if not isinstance(rows, list) or not 6 <= len(rows) <= MAX_V2_FILES:
         raise ValueError("Invalid v2 price manifest")
     seen = set()
     total = 0

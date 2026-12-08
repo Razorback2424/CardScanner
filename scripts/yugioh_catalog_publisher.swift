@@ -15,10 +15,30 @@ enum YuGiOhCatalogPublisher {
     static func run() throws {
         let args = Array(CommandLine.arguments.dropFirst())
         guard let command = args.first, args.count % 2 == 1 else { throw Failure.arguments }
+        // D8: an unknown or misspelt option must fail, never be ignored.
+        let known: Set<String> = [
+            "--bundle", "--bundled-anchor", "--bundled-manifest", "--catalog", "--expected-game",
+            "--expected-revision", "--genesis", "--input", "--key-id", "--keys", "--legacy-v1-anchor", "--manifest",
+            "--output", "--parent-release", "--pointer", "--private-key-file", "--published-at",
+            "--require-production-key", "--review-id", "--revision", "--site-root", "--status",
+        ]
         var options: [String: String] = [:]
         for index in stride(from: 1, to: args.count, by: 2) {
-            guard args[index].hasPrefix("--"), options[args[index]] == nil else { throw Failure.arguments }
+            guard known.contains(args[index]), options[args[index]] == nil else { throw Failure.arguments }
             options[args[index]] = args[index + 1]
+        }
+        for name in ["--genesis", "--require-production-key"] {
+            guard options[name].map({ $0 == "true" || $0 == "false" }) ?? true else { throw Failure.arguments }
+        }
+        // Booleans accept only "true" or "false". Production-key enforcement
+        // defaults to on, so an omitted flag fails closed.
+        func flag(_ name: String, default defaultValue: Bool) throws -> Bool {
+            switch options["--" + name] {
+            case nil: return defaultValue
+            case "true": return true
+            case "false": return false
+            default: throw Failure.arguments
+            }
         }
         func required(_ name: String) throws -> String {
             guard let value = options["--" + name], !value.isEmpty else { throw Failure.arguments }
@@ -129,7 +149,7 @@ enum YuGiOhCatalogPublisher {
         case "sign-v2":
             let game = options["--expected-game"] ?? "yugioh"
             let expectedState = try publicationState(options["--status"] ?? CatalogChannelPublicationState.approved.rawValue)
-            let requireProductionKey = (options["--require-production-key"] ?? "false") == "true"
+            let requireProductionKey = try flag("require-production-key", default: true)
             let limits = CatalogV2Limits.forGame(game)
             let manifestRaw = try read(file("manifest"), limit: limits.maximumManifestBytes)
             let unsignedManifest = try CatalogChannelWire.verifyUnsignedManifest(
@@ -289,7 +309,7 @@ enum YuGiOhCatalogPublisher {
         case "verify-v2":
             let game = options["--expected-game"] ?? "yugioh"
             let expectedState = try publicationState(options["--status"] ?? CatalogChannelPublicationState.approved.rawValue)
-            let requireProductionKey = (options["--require-production-key"] ?? "false") == "true"
+            let requireProductionKey = try flag("require-production-key", default: true)
             let limits = CatalogV2Limits.forGame(game)
             let siteRoot = try file("site-root")
             let pointerURL = options["--pointer"].map { URL(fileURLWithPath: $0) }
@@ -342,7 +362,13 @@ enum YuGiOhCatalogPublisher {
         guard expectedState == .approved else { return }
         // Magic's first revision has nothing to chain to: it is the revision
         // the app bundles, and every later revision must name its envelope.
-        if options["--genesis"] == "true" {
+        let genesis: Bool
+        switch options["--genesis"] {
+        case nil, "false": genesis = false
+        case "true": genesis = true
+        default: throw Failure.arguments
+        }
+        if genesis {
             let payload = manifest.payload
             guard game == "magic", payload.revision == 1, payload.parentRevision == nil,
                   payload.parentManifestSHA256 == nil, payload.ancestors?.isEmpty ?? true,

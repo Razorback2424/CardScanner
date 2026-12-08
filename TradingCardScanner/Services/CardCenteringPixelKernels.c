@@ -190,3 +190,68 @@ void TCSCenteringForeground(const TCSCenteringPixel *lab, int width, int height,
         }
     }
 }
+
+static TCSCenteringPixel mixPixel(TCSCenteringPixel first, TCSCenteringPixel second, float amount) {
+    return (TCSCenteringPixel){
+        first.l + (second.l - first.l) * amount,
+        first.a + (second.a - first.a) * amount,
+        first.b + (second.b - first.b) * amount
+    };
+}
+
+static TCSCenteringPixel sampleBilinearPixel(const TCSCenteringPixel *pixels, int width, int height,
+                                             double px, double py) {
+    double maxX = (double)(width - 1);
+    double maxY = (double)(height - 1);
+    double x = px < 0.0 ? 0.0 : (px > maxX ? maxX : px);
+    double y = py < 0.0 ? 0.0 : (py > maxY ? maxY : py);
+    int lowerX = (int)floor(x);
+    int lowerY = (int)floor(y);
+    if (lowerX < 0) lowerX = 0;
+    if (lowerX >= width) lowerX = width - 1;
+    if (lowerY < 0) lowerY = 0;
+    if (lowerY >= height) lowerY = height - 1;
+    int upperX = lowerX + 1 < width ? lowerX + 1 : width - 1;
+    int upperY = lowerY + 1 < height ? lowerY + 1 : height - 1;
+    float xAmount = (float)(x - (double)lowerX);
+    float yAmount = (float)(y - (double)lowerY);
+    int lowerRow = lowerY * width;
+    int upperRow = upperY * width;
+    TCSCenteringPixel top = mixPixel(pixels[lowerRow + lowerX], pixels[lowerRow + upperX], xAmount);
+    TCSCenteringPixel bottom = mixPixel(pixels[upperRow + lowerX], pixels[upperRow + upperX], xAmount);
+    return mixPixel(top, bottom, yAmount);
+}
+
+void TCSCenteringProfileScores(const TCSCenteringPixel *pixels, int width, int height,
+                              const double *originX, const double *originY, size_t sampleCount,
+                              double normalX, double normalY,
+                              const double *previousDistances, const double *currentDistances,
+                              size_t depthCount, double distanceScale,
+                              double supportThresholdFraction,
+                              double *scores, double *supports, double *scratchValues) {
+    if (sampleCount == 0 || depthCount == 0 || width <= 0 || height <= 0) return;
+    for (size_t index = 0; index < depthCount; index++) {
+        double prevDist = previousDistances[index];
+        double currDist = currentDistances[index];
+        double prevDX = normalX * prevDist;
+        double prevDY = normalY * prevDist;
+        double currDX = normalX * currDist;
+        double currDY = normalY * currDist;
+        for (size_t s = 0; s < sampleCount; s++) {
+            double ox = originX[s];
+            double oy = originY[s];
+            TCSCenteringPixel previous = sampleBilinearPixel(pixels, width, height, ox + prevDX, oy + prevDY);
+            TCSCenteringPixel current = sampleBilinearPixel(pixels, width, height, ox + currDX, oy + currDY);
+            scratchValues[s] = (double)pixelDistance(previous, current) * distanceScale;
+        }
+        double score = TCSCenteringMedianDouble(scratchValues, sampleCount);
+        scores[index] = score;
+        double scaled = score * supportThresholdFraction;
+        double supportThreshold = scaled > 1.5 ? scaled : 1.5;
+        size_t supported = 0;
+        for (size_t s = 0; s < sampleCount; s++) {
+            if (scratchValues[s] >= supportThreshold) supported++;
+        }
+        supports[index] = (double)supported / (double)sampleCount;
+    }
+}

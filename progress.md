@@ -1,3 +1,49 @@
+# 2026-12-08 — Migration consolidation: Group 1 fixes, integrations and archives
+
+- Group 1 ([#175](https://github.com/Razorback2424/CardScanner/pull/175)):
+  - D1 + N1: the Firebase price backup restages the v2 build from the verified primary artifact's scopes. An offline end-to-end pipeline test covers it.
+  - D2: Pokémon v2 assets and catalog pick one revision.
+  - D4: launch bind waits out a busy collection instead of disabling the game.
+  - Each regression test fails on the old code.
+- Group 2:
+  - D6 ([#179](https://github.com/Razorback2424/CardScanner/pull/179)): Price Check now records confirmed price misses from the quote's own source.
+  - D12 ([#180](https://github.com/Razorback2424/CardScanner/pull/180)): the installer reports v2 seeds and acknowledged channel releases, and normalizes the after-launch copy.
+- Group 4 preparation (D11, [#178](https://github.com/Razorback2424/CardScanner/pull/178)): R2 response headers move to `publisher/r2-hosting-rules.json`, with a parity check against `firebase.json`.
+- Integrated:
+  - #145, the future-dated release preflight;
+  - the scanner band ([#177](https://github.com/Razorback2424/CardScanner/pull/177));
+  - centering v1 (#172);
+  - share images without captions (#123);
+  - the installer `--no-launch` option, two test-guide lines and twelve 2026-12-06 progress entries from the primary checkout.
+- The TCGplayer affiliate links are preserved as draft [#176](https://github.com/Razorback2424/CardScanner/pull/176), inactive behind an unset approval flag.
+- Pokémon price authority: [proposal](docs/plans/pokemon-price-authority-v2-proposal.md) for the owner's decision. The branch has the machinery but no mapping data. The live v1 release never carried mappings, so v2 had nothing to carry.
+- Thirty-four archive tags under `archive/2026-12-08/` preserve every branch, stash and uncommitted change not integrated; see the [inventory](docs/plans/consolidation-archive-inventory.md).
+- Evidence is local only: simulator iPhone 17 / iOS 27.0, ProfileLocal and script suites. No device install was made.
+
+# 2026-12-08 — Centering v1 reliability, latency, and release-gate improvements (isolated draft branch)
+
+Isolated centering work on `feat/centering-v1-improvements` (based on `origin/main` at `9828c895`), kept separate from offline catalog activation work for independent evaluation after catalog device acceptance.
+
+**Genuine reliability, speed, and UX improvements:**
+- **Outer/inner detection bug fixes (`CardCenteringAnalyzer.swift`):**
+  1. `frameEnclosedCard` now checks `.max()` across all four corners (`<= 0.02`) instead of `.min()`, preventing a single tight photo margin from mistaking the physical card for a crop boundary and promoting its printed inner border to the red outer quad.
+  2. `registeredBackTemplate` Magic-back identity gate now requires a dark outer border (`outerBorderBrightness <= 0.35`) and non-bright interior (`centralPatchBrightness <= 0.62`), preventing bright yellow/orange front cards from false-matching `magic-back-classic-v1`.
+  3. `innerQuadFromProfiles` now checks `scores[index - 1]` at the `0.02` boundary and clamps `coherentFit` so `depth` stays in `[0.02, 0.12]` and `depth - radiusNormalized >= 0.015`, preventing inner lines from drifting outward into the outer cut edge.
+- **3-of-4 partial inner-frame recovery (`CardCenteringAnalyzer.swift`):** When 3 sides have strong consensus (`>= 0.30` each, mean `>= 0.38`) and neither Vision nor scalar found a complete 4-sided inner frame, estimates the 4th starting edge from the opposite border, marks `.declined`, and discloses the estimate.
+- **Bit-exact C Lab profile kernel (`CardCenteringPixelKernels.c/.h`, `TCSCenteringProfileScores`):** Moves the 4 × 320 × 240 bilinear Lab profile loop from Swift into C, cutting simulator `REQ-022` wall time from `0.557 s` median / `0.609 s` max to **`0.402 s` median / `0.439 s` max** while passing `testOptimizedCalculationsMatchReferenceGeometryAndProfiles` bit-exact.
+- **UI polish & dead Release code cleanup (`CardCenteringView.swift`, `CardCenteringMeasurement.swift`, `CardCenteringAnalyzer.swift`):** Cached decoded source `UIImage` per `imageRevision` in `nativeDetailCrop(in:)`; dimmed `"Measuring…"` view during photo replacement; stopped auto-expanding `Exact Values` steppers; guarded ~780 lines of `#if DEBUG`/test-only centering code out of Release builds.
+- **New regression tests (`CenteringExportTests.swift`):** Added `testThreeOfFourInnerBordersRecoverStartingFrameAndStayDeclined` and `testHighContrastOuterEdgeDoesNotPullInnerBorderIntoOuterCut`.
+
+**Reductions in default test coverage (explicitly opt-in, not counted as passing when skipped):**
+- `RUN_CENTERING_RESEARCH_TESTS=1`: Quarantines `CenteringPrintPilotTests` (45 DEBUG-only print-reference pilot tests), `CenteringBoundaryResolverExperimentTests` (3 supplied-layout experiments), and `testDevelopmentAblationsRecordRecallSelectionAbstentionAndFullRatioError` (36-config ablation matrix).
+- `RUN_CENTERING_SIMULATOR_TIMING_GATE=1`: Moves `testREQ022AnalysisPerformanceOverAllFixtures` simulator wall-clock assertion behind opt-in; real latency is gated on physical iPhone.
+- `RUN_HISTORICAL_DISPUTED_GT_GATE=1`: Keeps `IMG_0347`, `IMG_0348`, and `IMG_0780` analyzed, geometry-checked, and logged in `testInitialGuidesMatchExistingDevelopmentAnnotations`, while making their raw historical `<= 2.0 pp` assertions opt-in pending independent re-annotation; `IMG_0351` is gated on curvature warning + declined confidence; the 5 undisputed flat fixtures (`IMG_0349`, `IMG_0350`, `IMG_0352`, `IMG_0781`, `IMG_0783`) remain hard-gated at `<= 2.0 pp` and `IMG_0782` remains hard-gated at `nil` inner frame.
+- Published [Centering v1 Release Gate](docs/release/centering-v1-release-gate.md) and indexed it in [docs/README.md](docs/README.md).
+
+**Verification & remaining limitations:**
+- Simulator runs performed against the pre-isolation working tree (`1bcfe714` dirty, `TradingCardScanner-ProfileLocal`, iOS 27.0 Simulator `088BA8A3-C59A-47D3-91D1-A8111F1E62B2`): `CardCenteringAnalyzerTests` 26/26, `CardCenteringGroundTruthTests` 15/15, `CardCenteringInvariantTests` (`INV-1`, bit-exact reference match, `REQ-022` timing, `REQ-043` front negative class) passed, `CenteringExportTests` 64/64, `CenteringReviewTests` 10/10, `CenteringSpatialMeasurementTests` 13/13; `ReleaseLocal` simulator build succeeded; visual zoomed-corner checks on two real white-background Pokémon cards (Pikachu `LR 41.0/59.0, TB 50.1/49.9` and Mew `LR 45.7/54.3, TB 54.2/45.8`) confirmed red outer and cyan inner alignment.
+- Remaining limitations: physical iPhone acceptance (`J08`, `DEVICE-PENDING-1..5`, 15–20 real-card smoke test, on-device latency) and independent re-annotation of `IMG_0347`/`IMG_0348`/`IMG_0780` remain open; branch has not yet been re-tested after rebasing onto `9828c895`.
+
 # 2026-12-08 — Combined device session: candidate installed on the owner's iPhone
 
 - Backups B0, B1 and B2 of the owner's full app container were taken and verified on the T7 SSD; B0's full restore was rehearsed in the simulator. The original installed build is preserved read-only.
@@ -433,6 +479,146 @@ Addressed the review findings on #131, #133 and #134; see the [publication plan]
 # 2026-12-07 — One Piece stamped-finish upgrade
 
 The event-stamp reconciler gained a reviewed upgrade path: a stamped printing an earlier run added as known-unpriced is verified as Normal once its marketplace group lists one Normal lane and the card passes every card-level check again. Replayed against the retained TCGCSV build `2026-12-02T20:05:44+0000`, it verified the 75 OP-18 4th Anniversary gold-stamped singles and Shave (`OP07-094`). `catalog_parity.py one-piece` shows only those 76 printings changed. The [revision 8 candidate](publisher/one-piece/production/revision-8/README.md) is 37.16 MiB of 40 MiB and still unsigned, with 2 ledger rows left (Sleeptids `OP18-093`). Certification is unchanged at 2,682 of 2,969 cards. One Piece Python tests pass; nothing was run on a device.
+
+# 2026-12-06 — Magic v2 revision 1 published and verified on R2
+
+[Magic genesis run 47711221273](https://github.com/Razorback2424/CardScanner/actions/runs/47711221273)
+completed after the protected owner approval on `main` at `a388f478`.
+It verified all 980 immutable objects and the pointer at R2 and passed
+the production canonical cache check. Independent canonical and nonce
+pointer checks, signed manifest readback and one sampled shard matched the
+original artifact on both R2 hostnames. The production app remains
+in `legacy-live`. [Stage 4 evidence](docs/plans/offline-catalog-delivery-stage-4.md).
+
+# 2026-12-06 — Merged Magic v2 publication and queued the protected genesis
+
+[PR #125](https://github.com/Razorback2424/CardScanner/pull/125) merged to
+`main` at `a388f478` with nine passing CI jobs. Verified the existing
+`magic-catalog-production` reviewer gate, including disabled administrator
+bypass and its `main` restriction. Both R2 hosts returned 404 for the Magic
+v2 pointer before dispatch. Enabled the existing workflow toggle and queued
+[genesis run 47711221273](https://github.com/Razorback2424/CardScanner/actions/runs/47711221273).
+Its validation passed and the protected job is waiting for owner review.
+The production app stays on `legacy-live`.
+
+# 2026-12-06 — Magic v2 publication PR passed CI
+
+[PR #125](https://github.com/Razorback2424/CardScanner/pull/125) is
+open and mergeable at `38b75a79`. All nine jobs that ran passed, including
+the Release pin check and a successful retry of the iOS regression suite.
+The signed seed matches the original bytes. The workflow remains pending
+merge and protected publication.
+
+# 2026-12-06 — Prepared the established Magic workflow on main
+
+The owner skipped the remaining manual device checks for the current
+single-user stage. Ported the existing Magic workflow, signed genesis seed
+and required publisher changes to the local `codex/magic-v2-publication`
+worktree at `.worktrees/magic-v2-publication`, based on `cf0174f9`.
+The signed genesis reproduced the existing release metadata byte for byte.
+Twelve focused Python suites, 21 MagicCatalogCore tests and static hosting
+policy passed. Live Magic pointers still returned 404 and both existing
+Magic signing environments listed the required secret names. Magic app
+configuration stays on `legacy-live`. The worktree is local and publication
+remains behind the protected workflow.
+[Stage 4 plan](docs/plans/offline-catalog-delivery-stage-4.md).
+
+# 2026-12-06 — Confirmed the collection opens offline after Yu-Gi-Oh! activation
+
+The owner's post-activation screenshot shows a populated Collection screen
+in Airplane Mode, with cached artwork, finishes and saved prices.
+[Device evidence](docs/plans/yugioh-v2-first-publication.md).
+
+# 2026-12-06 — Verified Yu-Gi-Oh! v2 revision 1 activation on iPhone
+
+After reconnecting, the in-place `ReleaseLocal` iPhone build finished all
+643 shards and acknowledged revision 1 at 1:16:40 p.m. Mountain time. The
+on-device receipt matched the live signed pointer's key ID, signature and
+manifest digest. The v2 catalog directory held 36,319,061 bytes. Offline
+relaunch, ownership and price continuity and the Stage 3 physical
+stability workload remain open. [Device evidence](docs/plans/yugioh-v2-first-publication.md).
+
+# 2026-12-06 — Yu-Gi-Oh! offline card detail observed on iPhone
+
+The owner's Airplane Mode screenshot showed the S-Force Signify detail
+for `CORI-EN020`, Common, with the saved $0.10 price, an artwork placeholder
+and the offline history message. A read-only device listing confirmed no
+v2 activation acknowledgement at this checkpoint. Portfolio and owned
+edition and quantity still need verification, followed by reconnect and
+persisted activation. [Device evidence](docs/plans/yugioh-v2-first-publication.md).
+
+# 2026-12-06 — Yu-Gi-Oh! v2 revision 1 live and iPhone upgraded in place
+
+[Dry run 47692663922](https://github.com/Razorback2424/CardScanner/actions/runs/47692663922)
+and [publication 47693311360](https://github.com/Razorback2424/CardScanner/actions/runs/47693311360)
+passed on `main` at `cf0174f9`. Independent canonical and cache-bypassed
+readbacks at both R2 hostnames matched the signed pointer. The existing
+ScanStash development app on the iPhone 15 Pro Max was backed up and
+upgraded under its original ID with a staging-enabled `ReleaseLocal` build
+from integration base `1bcfe714` (dirty checkout). The installer checksummed
+the backup and prepared the restore set. After installation, all 12
+collection SQLite files still matched the backup and the app had no
+activation acknowledgement. First launch remains pending for the offline
+drill. All 16 installer tests and 11 Magic workflow tests passed. Magic's
+already-signed genesis independently verified again. Its live workflow
+dispatch awaits the Stage 3 device gate and integration on `main`.
+[Device and publication evidence](docs/plans/yugioh-v2-first-publication.md).
+
+# 2026-12-06 — Prepared permanent Yu-Gi-Oh! v2 publication workflow
+
+Added a manual GitHub Actions workflow that reuses the shared
+`r2-catalog-production` environment and R2 lock. A dry run checks the live
+predecessor without uploading. Publish requires a separate dispatch with
+the successful dry-run ID and reviewed pointer digest. The verified
+revision 1 ZIP was staged as GitHub draft release asset `841737706`.
+The 46 R2 tests passed, and a mocked approval check covered six acceptance
+and rejection cases. The workflow awaits merge to `main` before any live
+dry run. See the [GitHub publication procedure](docs/plans/yugioh-v2-first-publication.md#publish-through-github-actions).
+
+# 2026-12-06 — Confirmed shared R2 target and prepared the Magic genesis
+
+The owner confirmed and accepted first publication to the shared
+`scanstash-catalog-prod` bucket. Checked the deployed GitHub workflows and
+confirmed they have no signed Yu-Gi-Oh! v2 dispatch and no deployed Magic
+genesis dispatch. The Mac's default AWS profile reported an expired
+session. The revised [Yu-Gi-Oh! handoff](docs/plans/yugioh-v2-first-publication.md)
+provides the authenticated dry-run, upload and readback commands for the
+existing bucket. The paired iPhone refused to install the separate
+acceptance app because its three free developer-profile slots were in use.
+Production app rollout stays off. Independently verified the signed Magic
+genesis, packed seed, shard content and R2 plan for 980 immutable objects
+and one pointer. Neither namespace was uploaded.
+
+# 2026-12-06 — Independently verified signed Yu-Gi-Oh! v2 revision 1
+
+Verified the owner-signed pointer and manifest against the production pin
+and exact retained v1 seed. The signed manifest matches the reviewed
+unsigned payload. Fresh R2 metadata matched the owner's metadata byte for
+byte, and the local publisher plan contains 644 immutable objects and one
+pointer in `yugioh/v2`. Canonical and nonce requests returned 404 on staging,
+production and Firebase rollback. Cloudflare account access is required to
+establish the bucket mapping before a live staging dry run or publication.
+The separate `ReleaseLocal` acceptance app built with an Apple development
+signature and a profile covering the paired iPhone 15 Pro Max. The built
+app's staging URL, public pin, and embedded seed were verified. The
+physical acceptance run remains pending.
+See the [revision 1 handoff](docs/plans/yugioh-v2-first-publication.md).
+
+# 2026-12-06 — Yu-Gi-Oh! v2 revision 1 prepared for owner signing
+
+Configured the dedicated Yu-Gi-Oh! verification pin and built the unsigned
+approved-format revision 1 against the exact retained v1 seed at working
+tree base `1bcfe714`. The 643 shards passed strict verification, parity for
+687 sets and 47,956 printings, and app release size preflight. The publisher,
+sharding, preflight and R2 publisher suites passed 68 tests. The app's Swift
+wire verifier accepted the unsigned manifest and seed anchor. An unsigned
+generic iOS `ReleaseLocal` build passed with a separate staging app ID, the
+staging origin and the same embedded seed anchor and shard descriptors.
+The `Release` build settings resolve the pin with Yu-Gi-Oh! rollout off. The staging,
+production and Firebase rollback v2 pointers all returned 404 on canonical
+and nonce requests. Authenticated bucket isolation, owner signing, staging
+publication and physical acceptance remain open. See the
+[revision 1 handoff](docs/plans/yugioh-v2-first-publication.md).
 
 # 2026-12-02 — One Piece OP-18 certification pass
 

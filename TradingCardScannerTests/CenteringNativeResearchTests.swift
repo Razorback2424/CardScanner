@@ -8,6 +8,13 @@ import XCTest
 /// The same view model that publishes guides to the Centering screen loads
 /// the original camera bytes. Photo review points enter only after analysis.
 @MainActor final class CenteringPrintPilotTests: XCTestCase {
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        try XCTSkipUnless(
+            ProcessInfo.processInfo.environment["RUN_CENTERING_RESEARCH_TESTS"] == "1",
+            "DEBUG-only print-reference research pilot (dispositioned outside Release v1); set RUN_CENTERING_RESEARCH_TESTS=1 to run."
+        )
+    }
     private func resource(_ name: String, type: String, folder: String) throws -> Data {
         try Data(
             contentsOf: XCTUnwrap(
@@ -1417,6 +1424,13 @@ import XCTest
 /// Bounded experiment: supplied layout regions, unchanged pixel fitter. Review
 /// bands below check boundary identity only; they are not precision annotations.
 final class CenteringBoundaryResolverExperimentTests: XCTestCase {
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        try XCTSkipUnless(
+            ProcessInfo.processInfo.environment["RUN_CENTERING_RESEARCH_TESTS"] == "1",
+            "Bounded supplied-layout research experiment (dispositioned outside Release v1); set RUN_CENTERING_RESEARCH_TESTS=1 to run."
+        )
+    }
     private struct Case {
         let name: String
         let plan: CardCenteringAnalyzer.ReferenceWindowPlan
@@ -1991,6 +2005,10 @@ final class CenteringNativeResearchTests: XCTestCase {
     /// All ten already-exposed development fixtures, including the unmeasurable
     /// front. No HOLDOUT-INTERIM bytes or outcomes enter this evaluation.
     func testDevelopmentAblationsRecordRecallSelectionAbstentionAndFullRatioError() throws {
+        try XCTSkipUnless(
+            ProcessInfo.processInfo.environment["RUN_CENTERING_RESEARCH_TESTS"] == "1",
+            "Opt-in 36-config native ablation benchmark (dispositioned outside Release v1); set RUN_CENTERING_RESEARCH_TESTS=1 to run."
+        )
         struct GroundTruth: Decodable {
             let cardOuterQuad: [[Double]]
             let innerQuad: [[Double]]?

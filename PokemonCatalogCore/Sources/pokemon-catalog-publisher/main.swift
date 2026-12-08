@@ -138,7 +138,7 @@ struct PokemonCatalogPublisherMain {
         )
         let generatedAt = try parseDate(options.value("--generated-at"))
         let fixture: PokemonCatalogProviderFixture
-        if options.value("--live") == "true" {
+        if try options.bool("--live") {
             let client = PokemonCatalogTCGdexProviderClient()
             let directory = try await client.fetchDirectory()
             let secondaryClient = PokemonCatalogSecondaryProviderClient()
@@ -292,7 +292,7 @@ struct PokemonCatalogPublisherMain {
             )
         }
         let fixtureForBuild: PokemonCatalogProviderFixture
-        if options.value("--live") == "true" {
+        if try options.bool("--live") {
             fixtureForBuild = fixture
         } else {
             fixtureForBuild = await enrichRecordedFixture(fixture)
@@ -724,6 +724,26 @@ struct PokemonCatalogPublisherMain {
 private struct CLIOptions {
     private let values: [String: String]
 
+    static let known: Set<String> = [
+        "--active-release",
+        "--candidate-root",
+        "--change-class",
+        "--discovery-policy",
+        "--environment",
+        "--expected-revision",
+        "--fixture-dir",
+        "--generated-at",
+        "--input",
+        "--live",
+        "--path",
+        "--report",
+        "--revision",
+        "--site-root",
+        "--trusted-keys",
+        "--trusted-keys-file",
+    ]
+
+
     init(_ arguments: [String]) throws {
         var values: [String: String] = [:]
         var index = 0
@@ -732,10 +752,22 @@ private struct CLIOptions {
             guard flag.hasPrefix("--"), index + 1 < arguments.count else {
                 throw CLIError.message("expected a value after \(flag)")
             }
+            // D8: refuse misspelt and repeated options instead of ignoring them.
+            guard Self.known.contains(flag) else { throw CLIError.message("unknown option \(flag)") }
+            guard values[flag] == nil else { throw CLIError.message("repeated option \(flag)") }
             values[flag] = arguments[index + 1]
             index += 2
         }
         self.values = values
+    }
+
+    /// "true" or "false" only; anything else is an error, never a silent false.
+    func bool(_ name: String) throws -> Bool {
+        switch values[name] {
+        case nil, "false": return false
+        case "true": return true
+        case let other?: throw CLIError.message("\(name) must be true or false, not \(other)")
+        }
     }
 
     func value(_ flag: String) -> String? { values[flag] }
