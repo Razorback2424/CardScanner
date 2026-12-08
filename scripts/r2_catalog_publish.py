@@ -700,9 +700,11 @@ def publish(objects, store, public_base, *, fetch=fetch_public, dry_run=False, v
         if catalog_metadata is not None and current in (POINTER, CATALOG_SCOPE) and not dry_run:
             # Recheck active catalog pointer and predecessor after immutable upload/readback.
             active = check_catalog_activation(catalog_metadata, store, public_base, fetch)
-            if sharded_catalog:
-                # The ETag condition must come from this recheck, so the tier
-                # may hold only the namespace's single pointer.
+            if sharded_catalog and current == POINTER:
+                # The pointer's ETag condition must come from this recheck, so
+                # the tier may hold only the namespace's single pointer. The
+                # scope tier keeps its own state: conditioning the scope on the
+                # pointer's ETag refuses every write of a new scope.
                 if len(items) != 1:
                     raise PublishError(f"Sharded catalog tier {TIER_NAMES[current]} expects one pointer, "
                                        f"found {len(items)}")
