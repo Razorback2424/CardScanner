@@ -10,17 +10,22 @@ unchanged:
   inputs, checklists and card rarities those digests bind;
 - `PokemonChecklistSnapshot/`, the checklist directory with each set's rows,
   finish coverage, finish minimums, legacy finish evidence and the reviewed
-  artwork and energy lists.
+  artwork and energy lists;
+- the finish certifications in `publisher/`: battle deck finishes, deck-exclusive
+  normals, Delta Reign, McDonald's 2026 and prize pack printings.
 
 Every record moves to a shard unchanged, and `assemble` rebuilds all three
-inputs exactly (JSON value equality). That round trip is the C3 carry-over
+inputs exactly (JSON value equality). Checklist files and finish files travel
+as their exact text, so the app writes them back byte for byte: finish
+evidence pins the SHA-256 of specific checklist files. That round trip is the C3 carry-over
 check for printing IDs, finish certifications and `finish-coverage.json`.
 Marketplace mappings live in app code and publisher inputs, not in these
 files, so they are untouched.
 
 Shards:
 - `meta` (metadata): the three headers;
-- `finish-evidence` (supplement): the six checklist-wide finish files;
+- `finish-evidence` (supplement): the six checklist-wide finish files and the
+  five finish certifications;
 - `unassigned-rarities` (supplement): rarities for cards no set lists;
 - `set:<providerID>` (set): that provider set's checklist entries and rows,
   its signed set row, checklist input, checklist, snapshot entry and the
@@ -32,7 +37,7 @@ The release envelope's SHA-256 becomes `legacyV1AnchorSHA256`.
 Commands (all read the bundled inputs under `--repo`):
 - `check [--output-dir DIR]` proves the round trip and can keep the unsigned tree;
 - `bundle-seed --output-dir DIR [--hosted-manifest FILE]` writes the app seed
-  (manifest plus raw-DEFLATE shards). With a hosted manifest it rebuilds that
+  (manifest, raw-DEFLATE shards and the signed v1 release it anchors). With a hosted manifest it rebuilds that
   exact signed revision or fails;
 - `candidate --output-dir DIR --review-id ID` writes unsigned revision 1,
   anchored to the seed the app generates from the same inputs.
@@ -75,27 +80,48 @@ RELEASE_KEYS = frozenset({"cardRaritySHA256", "catalogKind", "checklistInputSHA2
 SNAPSHOT_KEYS = frozenset({"cardRarities", "checklistInputs", "checklists", "directoryFingerprint",
                            "entries", "generatedAt", "rulesVersion", "schemaVersion"})
 CHECKLIST_KEYS = frozenset({"directoryFingerprint", "entries", "generatedAt", "rulesVersion", "schemaVersion"})
-FINISH_FILES = ("finish-coverage-variants.json", "finish-coverage.json", "finish-minimums.json",
-                "legacy-finish-evidence.json", "reviewed-artwork-printings.json",
-                "reviewed-unnumbered-energy.json")
+CHECKLIST_FINISH_FILES = ("finish-coverage-variants.json", "finish-coverage.json", "finish-minimums.json",
+                          "legacy-finish-evidence.json", "reviewed-artwork-printings.json",
+                          "reviewed-unnumbered-energy.json")
+# Finish certifications the app reads beside the checklist directory. They travel
+# in the channel so a catalog update can change them without an app update.
+CERTIFICATION_FILES = ("pokemon-battle-deck-finishes.json", "pokemon-deck-exclusive-normals.json",
+                       "pokemon-delta-reign-printings.json", "pokemon-mcdonalds-2026.json",
+                       "pokemon-prize-pack-printings.json")
+CERTIFICATION_ROOT = Path("publisher")
+FINISH_FILES = CHECKLIST_FINISH_FILES + CERTIFICATION_FILES
+
+
+def finish_path(name: str) -> Path:
+    return (CERTIFICATION_ROOT if name in CERTIFICATION_FILES else CHECKLIST_ROOT) / name
 
 
 def read_inputs(repo: Path) -> dict[str, Any]:
     """Read the three bundled Pokémon v1 inputs from a checkout."""
     envelope = (repo / RELEASE_ROOT / "catalog-release.json").read_bytes()
     checklist = json.loads((repo / CHECKLIST_ROOT / "manifest.json").read_bytes())
-    resources = {}
+    resource_text = {}
     for entry in checklist.get("entries", []):
         resource = entry["resource"]
         if not resource.startswith("sets/") or "/" in resource[5:] or ".." in resource:
             raise ValueError(f"Unexpected Pokémon checklist resource: {resource!r}")
-        resources[resource] = json.loads((repo / CHECKLIST_ROOT / resource).read_bytes())
+        resource_text[resource] = (repo / CHECKLIST_ROOT / resource).read_bytes().decode("utf-8")
+    finish_text = {name: (repo / finish_path(name)).read_bytes().decode("utf-8") for name in FINISH_FILES}
     return {
         "envelope": envelope,
         "snapshot": json.loads((repo / RELEASE_ROOT / "pokemon-catalog-snapshot.json").read_bytes()),
         "checklist": checklist,
-        "resources": resources,
-        "finish": {name: json.loads((repo / CHECKLIST_ROOT / name).read_bytes()) for name in FINISH_FILES},
+        **decoded_files(resource_text, finish_text),
+    }
+
+
+def decoded_files(resource_text: Mapping[str, str], finish_text: Mapping[str, str]) -> dict[str, Any]:
+    """Exact file text, as shards carry it, with the values it decodes to."""
+    return {
+        "resourceText": dict(resource_text),
+        "finishText": dict(finish_text),
+        "resources": {name: json.loads(text) for name, text in resource_text.items()},
+        "finish": {name: json.loads(text) for name, text in finish_text.items()},
     }
 
 
@@ -135,6 +161,8 @@ def validate_assembled(documents: Mapping[str, Any]) -> None:
 
 def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
     release = release_payload(inputs["envelope"])
+    if set(inputs["resourceText"]) != set(inputs["resources"]) or set(inputs["finishText"]) != set(inputs["finish"]):
+        raise ValueError("Pokémon checklist and finish text must match their decoded files")
     validate_documents(release, inputs["snapshot"], inputs["checklist"], inputs["resources"], inputs["finish"])
     return release
 
@@ -172,14 +200,14 @@ def build_pokemon_v2(
 
     def bucket(provider_id: str) -> dict[str, Any]:
         return sets.setdefault(provider_id, {
-            "checklistEntries": [], "checklistRows": {}, "signedSet": None, "signedInput": None,
+            "checklistEntries": [], "checklistFiles": {}, "signedSet": None, "signedInput": None,
             "signedChecklist": None, "snapshotEntry": None, "rarities": {},
         })
 
     for position, entry in enumerate(checklist["entries"]):
         target = bucket(entry["providerID"])
         target["checklistEntries"].append({"position": position, "entry": entry})
-        target["checklistRows"][entry["resource"]] = inputs["resources"][entry["resource"]]
+        target["checklistFiles"][entry["resource"]] = inputs["resourceText"][entry["resource"]]
     for position, row in enumerate(release["sets"]):
         bucket(row["providerSetID"])["signedSet"] = {"position": position, "row": row}
     for position, row in enumerate(snapshot["entries"]):
@@ -209,7 +237,7 @@ def build_pokemon_v2(
                                                       "schemaVersion")},
     }
     _shard(entries, blobs, "meta", "metadata", meta)
-    _shard(entries, blobs, "finish-evidence", "supplement", {"files": dict(inputs["finish"])})
+    _shard(entries, blobs, "finish-evidence", "supplement", {"files": dict(inputs["finishText"])})
     _shard(entries, blobs, "unassigned-rarities", "supplement", {"rarities": unassigned})
     for provider_id in sorted(sets):
         _shard(entries, blobs, f"set:{provider_id}", "set", {"providerID": provider_id, **sets[provider_id]},
@@ -262,15 +290,19 @@ def assemble(manifest: Mapping[str, Any], shards: Mapping[str, bytes]) -> dict[s
     )
     checklist = dict(meta["checklist"])
     checklist["entries"] = ordered("checklistEntries", "entry")
-    resources = {name: rows for doc in set_documents for name, rows in doc["checklistRows"].items()}
-    return {"release": release, "snapshot": snapshot, "checklist": checklist, "resources": resources,
-            "finish": documents["finish-evidence"]["files"]}
+    resource_text = {name: text for doc in set_documents for name, text in doc["checklistFiles"].items()}
+    finish_text = documents["finish-evidence"]["files"]
+    if not all(isinstance(text, str) for text in [*resource_text.values(), *finish_text.values()]):
+        raise ValueError("Pokémon checklist and finish files must travel as text")
+    return {"release": release, "snapshot": snapshot, "checklist": checklist,
+            **decoded_files(resource_text, finish_text)}
 
 
 def expected(inputs: Mapping[str, Any]) -> dict[str, Any]:
     """The values `assemble` must reproduce."""
     return {"release": release_payload(inputs["envelope"]), "snapshot": inputs["snapshot"],
-            "checklist": inputs["checklist"], "resources": inputs["resources"], "finish": inputs["finish"]}
+            "checklist": inputs["checklist"], "resourceText": inputs["resourceText"],
+            "finishText": inputs["finishText"], "resources": inputs["resources"], "finish": inputs["finish"]}
 
 
 def load_staged_release(site: Path, pointer: Mapping[str, Any]) -> tuple[dict[str, Any], bytes]:
@@ -293,10 +325,21 @@ def load_staged_release(site: Path, pointer: Mapping[str, Any]) -> tuple[dict[st
     return assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]}), manifest_bytes
 
 
-def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes]) -> None:
-    """Package the manifest and raw-DEFLATE shards as a generated app resource."""
+LEGACY_RELEASE = "legacy-v1-release.json"
+SEED_ENTRIES = frozenset({"manifest.json", GAME, LEGACY_RELEASE})
+
+
+def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes], legacy_release: bytes,
+               legacy_anchor: str | None) -> None:
+    """Package the manifest, raw-DEFLATE shards and the signed v1 release as a generated app resource.
+
+    The app keeps the signed v1 envelope as its v1-authority baseline and rollback
+    anchor; it must be the release the manifest names in `legacyV1AnchorSHA256`.
+    """
+    if sha256_hex(legacy_release) != legacy_anchor:
+        raise ValueError("The bundled v1 release is not the seed's legacy anchor")
     if output.is_symlink() or (output.exists() and (
-        not output.is_dir() or any(child.name not in {"manifest.json", GAME} for child in output.iterdir())
+        not output.is_dir() or any(child.name not in SEED_ENTRIES for child in output.iterdir())
     )):
         raise ValueError("Output contains files outside the generated Pokémon seed")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -304,6 +347,7 @@ def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes])
         tree = Path(scratch) / "seed"
         (tree / GAME / "v2" / "shards").mkdir(parents=True)
         (tree / "manifest.json").write_bytes(manifest_bytes)
+        (tree / LEGACY_RELEASE).write_bytes(legacy_release)
         for path, raw in shards.items():
             compressor = zlib.compressobj(level=9, wbits=-zlib.MAX_WBITS)
             (tree / (path + ".deflate")).write_bytes(compressor.compress(raw) + compressor.flush())
@@ -373,7 +417,7 @@ def main(argv: list[str] | None = None) -> int:
           f"{summary['checklistSets']} checklist sets, {summary['printings']} printings, "
           f"v1 revision {summary['v1Revision']}")
     if args.command == "bundle-seed":
-        write_seed(args.output_dir, manifest_bytes, shards)
+        write_seed(args.output_dir, manifest_bytes, shards, inputs["envelope"], manifest.get("legacyV1AnchorSHA256"))
     elif args.output_dir is not None:
         print(f"Unsigned tree: {write_sharded_tree(args.output_dir, manifest=manifest, shard_bytes_by_path=shards)}")
     return 0

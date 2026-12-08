@@ -49,7 +49,7 @@ enum PokemonBattleDeckFinishCatalog {
     static let normalEntries = load("pokemon-deck-exclusive-normals", printings: [.normal])
 
     private static func load(_ name: String, printings: [Printing]) -> [Entry] {
-        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
+        guard let url = PokemonCatalogAssets.url(name + ".json"),
               let data = try? Data(contentsOf: url),
               let resource = try? JSONDecoder().decode(Resource.self, from: data),
               resource.schemaVersion == 1,

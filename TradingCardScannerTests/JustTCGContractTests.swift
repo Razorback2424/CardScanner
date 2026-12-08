@@ -857,8 +857,7 @@ final class JustTCGContractTests: XCTestCase {
         for set in MagicCatalogRegistry.bundledSeed.descriptors where set.browseEnabled {
             requested.append((.magic, set.code, set.displayName))
         }
-        let manifestURL = try XCTUnwrap(Bundle.main.url(forResource: "manifest", withExtension: "json",
-            subdirectory: "PokemonChecklistSnapshot"))
+        let manifestURL = try XCTUnwrap(PokemonCatalogAssets.url("manifest.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
         let entries = try XCTUnwrap(manifest["entries"] as? [[String: Any]])
         var seen = Set<String>()

@@ -195,7 +195,7 @@ struct PokemonReviewedMarketProduct: Sendable {
     }
 
     private static let prizePacks: [String: [Self]] = {
-        guard let url = Bundle.main.url(forResource: "pokemon-prize-pack-printings", withExtension: "json"),
+        guard let url = PokemonCatalogAssets.url("pokemon-prize-pack-printings.json"),
               let data = try? Data(contentsOf: url),
               let resource = try? JSONDecoder().decode(PrizePackResource.self, from: data),
               resource.schemaVersion == 1, resource.groupID == 22880,

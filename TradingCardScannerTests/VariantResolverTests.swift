@@ -327,7 +327,7 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testLegacyAggregateRepairRequiresBundledOriginPathAndExactBytes() async throws {
-        let bundle = try XCTUnwrap(Bundle.main.url(forResource: "PokemonChecklistSnapshot", withExtension: nil))
+        let bundle = try XCTUnwrap(PokemonCatalogAssets.current?.root)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let manifest = try decoder.decode(PokemonChecklistSnapshotManifest.self,
@@ -602,7 +602,7 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testRegenerationUsesNativeWriterAndPreservesProviderFingerprints() async throws {
-        let source = try XCTUnwrap(Bundle.main.url(forResource: "PokemonChecklistSnapshot", withExtension: nil))
+        let source = try XCTUnwrap(PokemonCatalogAssets.current?.root)
         let output = FileManager.default.temporaryDirectory.appendingPathComponent("Pokemon-Finish-Minimum-Generated")
         if FileManager.default.fileExists(atPath: output.path) { try FileManager.default.removeItem(at: output) }
         try FileManager.default.copyItem(at: source, to: output)
@@ -1272,7 +1272,7 @@ final class VariantResolverTests: XCTestCase {
     }
 
     func testCertifiedFinishCoverageIsCompleteAndConsistent() throws {
-        let bundle = try XCTUnwrap(Bundle.main.url(forResource: "PokemonChecklistSnapshot", withExtension: nil))
+        let bundle = try XCTUnwrap(PokemonCatalogAssets.current?.root)
         let data = try Data(contentsOf: bundle.appendingPathComponent("finish-coverage.json"))
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let sourceSets = try XCTUnwrap(json["sets"] as? [String: Any])

@@ -50,8 +50,7 @@ enum PokemonReviewedArtworkCatalog {
     }
 
     private static let families: [Family] = {
-        guard let url = Bundle.main.url(forResource: "reviewed-artwork-printings", withExtension: "json",
-                                        subdirectory: "PokemonChecklistSnapshot"),
+        guard let url = PokemonCatalogAssets.url("reviewed-artwork-printings.json"),
               let data = try? Data(contentsOf: url), let table = try? JSONDecoder().decode(Table.self, from: data),
               table.schemaVersion == 1 else { return [] }
         let allIDs = table.families.flatMap { $0.printings.map(\.providerID) }
