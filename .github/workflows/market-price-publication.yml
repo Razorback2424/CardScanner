@@ -63,7 +63,7 @@ jobs:
       - name: Prepare prices using only the upstream feed and active R2 catalog scopes
         run: |
           site="$RUNNER_TEMP/r2-price-candidate/site"
-          python3 scripts/market_price_feeds.py capture-r2-scopes --site-root "$site"
+          python3 scripts/market_price_feeds.py capture-r2-scopes --site-root "$site" --one-piece-v2
           python3 scripts/market_price_feeds.py prepare --cache-dir "$RUNNER_TEMP/market-price-source" \
             --catalog-scopes "$site" --site-root "$site" --report "$RUNNER_TEMP/r2-price-candidate/report.json"
       - name: Publish immutable R2 prices, read back legacy prices and verify Cloudflare cache

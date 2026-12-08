@@ -1,3 +1,94 @@
+# 2026-12-08 — v2 cache rules live on both hosts; combined device session prepared
+
+The owner applied the #170 cache rules in Cloudflare: staging first, then production. Rule 1, then rules 3
+and 4, were each checked as they propagated. `verify_hosting_cache.py v2-edge` passed on both hosts, with 41 checks
+each:
+- every v2 manifest and shard is a cache hit;
+- pointers and the One Piece v2 scope are never cached;
+- all three nonce parameters bypass the edge;
+- missing objects return uncached 404s.
+
+The staging `live` check (v1 releases, price builds, pointers, v1 prices) and production spot checks of
+pricing and v1 paths were unchanged. Evidence is in `/Volumes/T7/CodexBuild/stage3-device-session-20261208/`.
+
+The combined device session is prepared: a baseline at `13aad8ac` and a candidate tree `03457711` (#169 on #168 on
+`main`). Both install as the owner's app, through the backup-verified installer. No install or deletion starts until
+backup B0 has passed the installer's checks, an independent verification and a simulator restore rehearsal. The
+owner's data is restored from B0 after the offline fresh-install test. The owner accepted the iPhone 15 Pro Max
+coverage limitation.
+The owner accepted that a later One Piece or Pokémon revision arriving on device is not tested on device; the
+simulator drills and a real signed Magic update on the shared channel cover it. The runbook records that this
+baseline measures only the activation increment, and that the final configuration, with legacy removals, gets its
+own bundle, storage, launch and regression check.
+
+# 2026-12-08 — Edge caching for every v2 catalog; Stage 3 runbook updated
+
+The Cloudflare cache rules now cover all five v2 catalog namespaces, on both staging and production:
+- **Immutable rule:** gains the Lorcana, One Piece and Pokémon v2 manifests and shards.
+- **Bypass rule:** gains their pointers and the One Piece v2 price scope.
+- **Nonce rule:** gains their prefixes.
+
+Rule order, error-response no-store and pricing paths are unchanged. The repository now records the production
+rules as active, as they have been since the 2026-12-06 cutover. The static check requires staging and production
+to differ only by hostname, and it derives the required v2 paths from the publisher's own namespace list.
+
+A new read-only `verify_hosting_cache.py v2-edge` checks both hosts:
+- pointers and scopes are never cached;
+- manifests and shards become edge hits;
+- nonce readbacks bypass the edge;
+- missing objects return uncached 404s.
+
+Before the change it fails at `lorcana/v2` (`DYNAMIC`); restricted to Yu-Gi-Oh! and Magic it passes on both hosts.
+The owner applies the rules in the Dashboard, following `docs/plans/r2-cache-verification.md`.
+
+The Stage 3 runbook now records both catalogs as signed and published. It adds the two pricing acceptance runs and
+combines the One Piece and Pokémon device gates with final C4 acceptance: one baseline build, one candidate build
+and one device session.
+
+# 2026-12-08 — One Piece v2 pricing path traced; two breaks fixed
+
+Switching price preparation to `capture-r2-scopes --one-piece-v2` would have
+broken two later steps in `market-price-publication.yml`:
+
+- **R2 price publish.** `r2_catalog_publish.py --primary-prices` refused any
+  planned key under a sharded namespace before it filtered to
+  `market-prices/`, and the candidate now holds
+  `one-piece/v2/market-price-scope.json`. It now filters first.
+- **Firebase backup.** `check-catalog-scopes` compared v1 scope paths in the
+  restored site with the candidate, which no longer has a One Piece v1 scope.
+  It now checks the v1 scope against the backup site and the v2 scope against
+  R2's active `one-piece/v2` scope. It still requires the v1 scope that the
+  restore script writes for v1 rollback clients.
+
+The rest of the path reads only paths that do not change. These steps use v1
+paths on both sides, and those stay as they are: `confirm-r2-scopes`, the
+Firebase readback, `rollback_readiness.py` and
+`verify-firebase-catalogs`. Price builds carry `scopes/one-piece.json`,
+validated against their own price groups. Today the v2 scope equals the v1
+scope in all 52 groups and 3,066 products and lanes, so prices do not
+change. A new test runs the whole v2-scoped path: R2 publish (only
+`market-prices/` written; the build's scope is the v2 scope), the backup
+scope check, build-history paths, and refusal when the R2 scope moves or
+the v1 rollback scope is missing. It fails without either fix.
+
+The Cloudflare check found that the cache rules cover Yu-Gi-Oh! v2 and Magic v2
+immutable objects but not Lorcana, One Piece or Pokémon v2, which are
+`DYNAMIC`. This is recorded in `docs/catalog-delivery.md` and left unchanged.
+
+# 2026-12-08 — One Piece v2 activation prepared (not merged)
+
+The signed revision 1 manifest (`54fce004…`) is now the bundled seed
+`OnePieceCatalogSeed/hosted-manifest.json`. The build phase rebuilds exactly
+that manifest. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority`. The
+Release gate checks the mode, the v2 pin and the bundled manifest hash. Price
+preparation reads the `one-piece/v2` scope (`capture-r2-scopes
+--one-piece-v2`). The drills keep their unsigned baseline: the fixture rebuilds
+the unsigned seed from the signed payload and checks that it hashes to the
+anchor `b2c8f414…` that production signed. The 10 One Piece v2 tests and 956
+One Piece–adjacent tests pass on the simulator, with 1 skipped. The v2 price scope went live the same day,
+in a retry from `a264b8d3` that wrote only that object. The PR merges only after the One Piece device gate
+passes (not waived) and the owner approves.
+
 # 2026-12-08 — Pokémon v2 revision 1 published; activation prepared (not merged)
 
 The approved Pokémon v2 revision 1 (asset 851216712, archive `05b7f915…`, pointer `8e3f7cf7…`) was published

@@ -15,6 +15,8 @@ The machine-readable ruleset specification lives in [`Config/Cloudflare/catalog-
 | Immutable catalog releases | `/v1/releases/**`, `/magic/v1/releases/**`, `/one-piece/v1/releases/**`, `/yugioh/v1/releases/**` | `public,max-age=31536000,immutable` | Cache eligible, respect origin TTL & browser TTL, disable stale-while-updating | `status_code_ttl` `value: -1` (`no-store`) |
 | Immutable v2 price builds & receipts | `/market-prices/v2/builds/**` (including extensionless `products`/`prices`, `index.json`, `scopes/*.json`, `last-updated.txt`), `/market-prices/v2/verified-builds/*.json` | `public,max-age=31536000,immutable` | Cache eligible (do not rely on default file-extension rules), respect origin TTL & browser TTL | `status_code_ttl` `value: -1` (`no-store`) |
 | Legacy v1 price files | `/market-prices/v1/index.json`, `/market-prices/v1/tcgplayer/**` (extensionless) | `public,max-age=300` | Explicit edge bypass (`cache: false`) so legacy v1 clients never mix a new `last-updated.txt` with 300s edge-cached group files | Not cached |
+| Immutable v2 catalog content | `/{yugioh,magic,lorcana,one-piece,pokemon}/v2/manifests/**`, `…/v2/shards/**` (content-addressed) | `public,max-age=31536000,immutable` | Cache eligible, same settings as immutable catalog releases (rule 1) | `status_code_ttl` `value: -1` (`no-store`) |
+| Mutable v2 catalog pointers and scopes | `/{yugioh,magic,lorcana,one-piece,pokemon}/v2/current.json`, `/one-piece/v2/market-price-scope.json` | `no-cache` | Explicit edge bypass (`cache: false`, rule 3) | Not cached |
 | Mutable catalog pointers & scopes | `/v1/current.json`, `/magic/v1/current.json`, `/one-piece/v1/current.json`, `/yugioh/v1/current.json`, `/one-piece/v1/market-price-scope.json`, `/yugioh/v1/market-price-scope.json` | `no-cache` | Explicit edge bypass (`cache: false`), preserve conditional revalidation (`If-None-Match`) | Not cached |
 | Mutable pricing metadata | `/market-prices/v2/latest.json`, `/market-prices/v2/history.json` (if exposed), `/market-prices/v1/last-updated.txt` | `no-cache` | Explicit edge bypass (`cache: false`) | Not cached |
 | Publisher verification requests | Any managed catalog or pricing path with `?r2v=`, `?v2r=`, or `?publication_check=` | Origin header preserved | Explicit edge bypass (`cache: false`) overriding cacheable rules | Not cached |
@@ -51,9 +53,57 @@ curl --fail --silent --show-error \
 
 To apply `staging.rules` via the Cloudflare API, merge the 4 rule objects into the zone's `http_request_cache_settings` ruleset while preserving any unrelated zone rules outside `catalog-staging.scan-stash.com`.
 
-### Later Production Hostname Configuration (Not Activated Yet)
+### Production hostname
 
-`Config/Cloudflare/catalog-cache-rules.json` also includes `production_cutover_template` (`hostname: "catalog.scan-stash.com"`, `activated: false`). The [cutover runbook](r2-price-v2-client.md#release-distribution-dns-cutover-and-abort-sequence) governs deployment of those rules and production DNS.
+`Config/Cloudflare/catalog-cache-rules.json` keeps the production rules under `production` (`hostname: "catalog.scan-stash.com"`, `activated: true`). They have been live since the [2026-12-06 cutover](r2-price-v2-client.md). The static check requires the staging and production rules to differ only by hostname.
+
+### December 2026 update: every v2 catalog namespace
+
+Until this update the rules covered only `yugioh/v2` and `magic/v2`. On 2026-12-08 the Lorcana, One Piece and Pokémon v2 manifests and shards returned `cf-cache-status: DYNAMIC` on both hosts, so every request went to R2. The objects and their `immutable` headers were correct; only the edge hit rate suffered. The update changes three rules on each host and nothing else:
+
+| Rule | Change |
+| --- | --- |
+| 1 `immutable-catalog-and-price-builds` | Adds `/lorcana/v2/`, `/one-piece/v2/` and `/pokemon/v2/` `manifests/` and `shards/`. Settings unchanged, including `400–599` = Do not cache. |
+| 2 `legacy-v1-market-prices` | Unchanged. |
+| 3 `mutable-pointers-scopes-and-markers` | Adds `/lorcana/v2/current.json`, `/one-piece/v2/current.json`, `/pokemon/v2/current.json` and `/one-piece/v2/market-price-scope.json`. |
+| 4 `publisher-verification-nonce-bypass` | Adds the `/lorcana/v2/`, `/one-piece/v2/` and `/pokemon/v2/` prefixes, so all five v2 namespaces are covered. Stays last. |
+
+Rule order, actions and every other path stay as they were, so pricing behavior does not change.
+
+**Apply (owner, Cloudflare Dashboard).** Change staging first, verify it, then production. Avoid the minutes around a running catalog or price publication; a rule edit does not touch R2 objects, so a publication already finished is unaffected.
+
+1. From a checkout of the merged commit, print the exact expressions to paste (the JSON escapes quotes; this prints them ready to paste):
+
+   ```bash
+   python3 -c 'import json; d = json.load(open("Config/Cloudflare/catalog-cache-rules.json")); [print("---", s, "/", r["id"], "\n" + r["expression"] + "\n") for s in ("staging", "production") for r in d[s]["rules"]]'
+   ```
+
+2. In the Cloudflare Dashboard, open the `scan-stash.com` zone → **Caching** → **Cache Rules**. The list should show eight rules: four whose expressions start with `(http.host eq "catalog-staging.scan-stash.com")` and four for `catalog.scan-stash.com`. Note their order before editing.
+3. Edit the staging `immutable-catalog-and-price-builds` rule: under **When incoming requests match…** choose **Edit expression**, replace the whole expression with the printed `staging / immutable-catalog-and-price-builds` text, and **Save**. Leave the cache eligibility, Edge TTL, Browser TTL, status-code TTL and serve-stale settings as they are.
+4. Do the same for the staging `mutable-pointers-scopes-and-markers` and `publisher-verification-nonce-bypass` rules. Do not edit `legacy-v1-market-prices`. Do not reorder; the nonce bypass must remain the last staging rule.
+5. Verify staging (read-only GETs, no credentials):
+
+   ```bash
+   python3 scripts/verify_hosting_cache.py v2-edge --host https://catalog-staging.scan-stash.com
+   ```
+
+6. Repeat steps 3–4 for the four production rules with the `production / …` expressions, then verify both hosts:
+
+   ```bash
+   python3 scripts/verify_hosting_cache.py v2-edge --report /Volumes/T7/CodexBuild/catalog-publication-evidence/v2-edge-after.json
+   ```
+
+7. Optional: with the read-only rules token used by `r2-cache-verification.yml`, add `--inspect-cloudflare-rules` to compare all eight deployed rules with the repository, in order.
+
+**What `v2-edge` checks.** For every v2 namespace on each host:
+- `current.json` and any price scope are never cached (`DYNAMIC` or `BYPASS`, `no-cache`, conditional revalidation still works).
+- The live manifest and one of its shards return the published bytes and become `HIT` on repeated GETs.
+- Nonce readbacks (`?r2v=`, `?v2r=`, `?publication_check=`) bypass the edge on the manifest, the shard and the pointer.
+- A missing manifest and a missing shard return `404` twice and are never cached.
+
+Before the update it fails at the first uncached namespace (`lorcana/v2`); with only `yugioh/v2` and `magic/v2` it passed on both hosts on 2026-12-08.
+
+**Rollback.** Paste the previous expressions back, printed the same way from the commit before this change. Nothing else needs undoing.
 
 ## 3. Credentials & Least-Privilege Permissions
 

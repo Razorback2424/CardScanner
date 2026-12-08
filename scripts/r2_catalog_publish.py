@@ -923,13 +923,14 @@ def main(argv=None):
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
         objects = plan(site, HostingRules.load(args.firebase_config))
+        if args.primary_prices:
+            # Scope files are authoritative catalog inputs on R2. This job only
+            # reads them, including a sharded namespace's scope (one-piece/v2).
+            objects = [item for item in objects if item["key"].startswith("market-prices/")]
         sharded_prefixes = tuple(namespace + "/" for namespace in SHARDED_NAMESPACES)
         if (any(item["key"].startswith(sharded_prefixes) for item in objects)
                 and args.primary_catalog not in SHARDED_NAMESPACES):
             raise PublishError("Use --primary-catalog to publish a verified sharded namespace")
-        if args.primary_prices:
-            # Scope files are authoritative catalog inputs on R2. This job only reads them.
-            objects = [item for item in objects if item["key"].startswith("market-prices/")]
         if args.recover_cache_only:
             if catalog_metadata is not None:
                 validate_primary_catalog_plan(objects, catalog_metadata)
