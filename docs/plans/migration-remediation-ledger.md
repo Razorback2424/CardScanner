@@ -38,7 +38,7 @@ combined v2 pricing publication passes.
 | --- | --- | --- | --- |
 | D3 | Obsolete Magic v1 scheduled jobs | open | Disable superseded publication; keep required validation |
 | D5 | Stale storage-session bindings | open | Reproduce the race first |
-| D6 | Confirmed price misses not persisted | open | Priority: price accuracy. Do not treat transient failures as confirmed misses |
+| D6 | Confirmed price misses not persisted | fixed (branch `claude/d6-confirmed-price-miss`) | Only Browse recorded confirmed misses. A Price Check that got an exact `.unavailable(source)` from the quote's own source left the disproved amount promotable, so Browse showed it as current after relaunch. `recordPriceCheck` now records the miss with the same longer accuracy-write budget. Unattributed gaps, other sources, replays and failures do not. A newer same-source price clears it. New `QuoteCacheTests` case fails on the old code; QuoteCache (49) and Browse/refresh/history (149) suites pass |
 | D7 | Clock rollback and future timestamps | open | |
 | D8 | Permissive publisher CLI parsing | open | Reject unknown arguments and invalid booleans; fail closed |
 | D9 | Interrupted publication freeze recovery | open | |
