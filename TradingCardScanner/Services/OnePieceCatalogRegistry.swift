@@ -4,7 +4,9 @@ import OnePieceCatalogCore
 /// Immutable verified generation, indexed once at activation. Camera-frame
 /// parsing and canonical lookup never scan the physical-printing corpus.
 struct OnePieceCatalogRegistry: Sendable {
-    let verifiedRelease: OnePieceVerifiedCatalogRelease
+    let release: OnePieceCatalogRelease
+    let generation: String
+    let retrievedAt: Date
     let canonicalByPrintedNumber: [String: OnePieceCanonicalCard]
     let canonicalByID: [String: OnePieceCanonicalCard]
     let recognitionPrefixes: [String]
@@ -22,13 +24,17 @@ struct OnePieceCatalogRegistry: Sendable {
     static let noPhotoEvidenceField = "marketplacePhoto"
     /// Known printings held only for a marketplace gap; they do not make a set partial.
     var knownGapPrintingIDs: Set<UUID> { knownUnpricedPrintingIDs.union(knownNoPhotoPrintingIDs) }
-    var generation: String { verifiedRelease.payloadFingerprint }
-    var retrievedAt: Date { verifiedRelease.verifiedAt }
     var supportedNumbers: Set<String> { Set(canonicalByPrintedNumber.keys) }
 
     init(verifiedRelease: OnePieceVerifiedCatalogRelease, includeRecordedArtwork: Bool = false) {
-        self.verifiedRelease = verifiedRelease
-        let release = verifiedRelease.release
+        self.init(release: verifiedRelease.release, generation: verifiedRelease.payloadFingerprint,
+                  retrievedAt: verifiedRelease.verifiedAt, includeRecordedArtwork: includeRecordedArtwork)
+    }
+
+    init(release: OnePieceCatalogRelease, generation: String, retrievedAt: Date, includeRecordedArtwork: Bool = false) {
+        self.release = release
+        self.generation = generation
+        self.retrievedAt = retrievedAt
         // The first scanner/catalog adapter exposes the reviewed English scope.
         // Number recognition alone still leaves physical language unconfirmed.
         canonicalByPrintedNumber = Dictionary(uniqueKeysWithValues: release.registry.canonicalCards

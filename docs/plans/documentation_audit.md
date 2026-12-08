@@ -6,6 +6,26 @@ QA checklists, and simulator evidence so that an old “pending” note is not
 mistaken for a current defect—and a real validation gap is not lost in the
 history.
 
+## December 7, 2026 — catalog migration
+
+The [catalog delivery reference](../catalog-delivery.md) describes the live
+channels. The [completion plan](offline-catalog-delivery-completion.md)
+tracks activation and cleanup gates. The earlier signing and deployment
+commands in the [production handoff](offline-catalog-production-handoff.md)
+are historical. Those three publications are complete. The Stage 3 device
+protocol records the initial Yu-Gi-Oh! and Magic waivers and the separate
+Lorcana waiver.
+
+**December 8 reconciliation (`main@b21969d2`).** The completion plan's
+requirement ledger contradicted its own narrative: it still listed Yu-Gi-Oh!
+recovery as partial after #142, One Piece revision 9 as awaiting publication,
+Pokémon and Stage 5 removal as outstanding, and the Magic D3 worktree as
+empty. The ledger rows now follow the narrative and the merged PRs (#142,
+#147, #150, #151, #153), and the open PRs (#140, #141, #154) are named as
+open. The C2 and C3 inventory from #140 now lives once, in the completion
+plan. The One Piece seed README described revision 4; #141 bundles
+revision 9 and updates it.
+
 ## November 20, 2026 — source-bound documentation reconciliation
 
 **Baseline:** `main@146161c92ad2`, after PRs

@@ -134,6 +134,18 @@ private final class OnePieceRecoveryReadGate: @unchecked Sendable {
 
 @MainActor
 final class OnePieceIntegrationTests: XCTestCase {
+    func testPackagedV2SeedExactlyMatchesTheSignedV1Seed() throws {
+        let resource = try XCTUnwrap(Bundle.main.url(forResource: "one-piece-catalog-release", withExtension: "json"))
+        let v1Bytes = try Data(contentsOf: resource)
+        let envelope = try JSONDecoder().decode(OnePieceCatalogReleaseEnvelope.self, from: v1Bytes)
+        let settings = try OnePieceCatalogBootstrapConfiguration.configured(bundle: .main)
+        let v1 = try OnePieceCatalogSignature.verify(envelope, trustedKeys: settings.keys)
+        let v2 = try OnePieceCatalogV2.bundledRelease()
+        XCTAssertEqual(v2.manifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(v1Bytes))
+        XCTAssertEqual(v2.release, v1.release)
+        XCTAssertEqual(CatalogChannelWire.sha256Hex(try v2.release.canonicalData()), v1.payloadFingerprint)
+    }
+
     func testDiscoveryPreviewURLRejectsUntrustedValues() throws {
         let good = "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png?261016"
         XCTAssertNotNil(OnePieceBrowseAdapter.validPreviewURL(good))
@@ -620,7 +632,7 @@ final class OnePieceIntegrationTests: XCTestCase {
     func testLocalOwnerReviewRotationRequiresAnExplicitMatchingPublicPin() throws {
         let registry = try registry(), old = Curve25519.Signing.PrivateKey(), rotated = Curve25519.Signing.PrivateKey()
         let keyID = "one-piece-owner-review-r2"
-        let envelope = try OnePieceCatalogSignature.sign(registry.verifiedRelease.release, keyID: keyID, privateKey: rotated)
+        let envelope = try OnePieceCatalogSignature.sign(registry.release, keyID: keyID, privateKey: rotated)
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -641,7 +653,7 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testOwnerCatalogUsesNormalStorageAndRetainsVerifiedAuthorityForOrdinaryBuilds() throws {
         let registry = try registry(), key = Curve25519.Signing.PrivateKey()
-        let envelope = try OnePieceCatalogSignature.sign(registry.verifiedRelease.release,
+        let envelope = try OnePieceCatalogSignature.sign(registry.release,
             keyID: "one-piece-local-review", privateKey: key)
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceOwner-\(UUID())")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -716,10 +728,10 @@ final class OnePieceIntegrationTests: XCTestCase {
         let config = try OnePieceCatalogBootstrapConfiguration(mode: .remoteAuthority, pinnedKeys: pin, baseURL: origin)
         XCTAssertEqual(config.endpoint?.path, "/one-piece/v1/current.json")
         XCTAssertThrowsError(try OnePieceCatalogBootstrap.runtime(configuration: config, seed: nil))
-        let wrong = try OnePieceCatalogSignature.sign(registry.verifiedRelease.release, keyID: keyID,
+        let wrong = try OnePieceCatalogSignature.sign(registry.release, keyID: keyID,
             privateKey: Curve25519.Signing.PrivateKey())
         XCTAssertThrowsError(try OnePieceCatalogBootstrap.runtime(configuration: config, seed: JSONEncoder().encode(wrong), now: now))
-        let envelope = try OnePieceCatalogSignature.sign(registry.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(registry.release, keyID: keyID, privateKey: key)
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceBootstrap-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.runtime(configuration: config,
@@ -741,7 +753,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let config = try OnePieceCatalogBootstrapConfiguration(mode: .remoteValidationOnly,
             pinnedKeys: "\(keyID):\(key.publicKey.rawRepresentation.base64EncodedString())",
             baseURL: "https://catalog.scan-stash.com", collectionWrites: true)
-        let envelope = try OnePieceCatalogSignature.sign(registry.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(registry.release, keyID: keyID, privateKey: key)
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceValidationBootstrap-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.runtime(configuration: config,
@@ -785,39 +797,40 @@ final class OnePieceIntegrationTests: XCTestCase {
             .allSatisfy { $0.imageURL != nil })
         let op18 = try XCTUnwrap(sets.first { $0.name.contains("[OP-18]") })
         XCTAssertEqual(op18.code, "OP18")
-        XCTAssertEqual(op18.cardCount, 119)
+        // Revision 9 certifies OP-18, so its cards are collectible rather than previews.
+        XCTAssertEqual(op18.cardCount, 159)
         XCTAssertEqual(op18.artworkFallbackURLs?.count, 3)
         let localOP18Cards = try await browse.completeLocalCards(in: op18)
         let op18Cards = try XCTUnwrap(localOP18Cards)
-        XCTAssertEqual(op18Cards.count, 119)
-        XCTAssertTrue(op18Cards.allSatisfy { $0.imageURL != nil && $0.collectionAvailabilityNotice == "Printing needs review" })
-        let previewDetails = try await browse.details(for: try XCTUnwrap(op18Cards.first))
-        XCTAssertNotNil(previewDetails.collectionWriteUnavailableReason)
+        XCTAssertEqual(op18Cards.count, 159)
+        let certifiedOP18 = op18Cards.filter { $0.collectionAvailabilityNotice == nil }
+        XCTAssertFalse(certifiedOP18.isEmpty)
+        let op18Details = try await browse.details(for: try XCTUnwrap(certifiedOP18.first))
+        XCTAssertNil(op18Details.collectionWriteUnavailableReason)
         let localEB05Cards = try await browse.completeLocalCards(in: eb05)
         let allEB05 = try XCTUnwrap(localEB05Cards)
-        // Discovery presentations now have distinct identities and previews,
-        // instead of collapsing all artwork for one number into a blank tile.
-        let unresolvedEB05006 = allEB05.filter {
-            $0.collectorNumber == "EB05-006" && $0.collectionAvailabilityNotice == "Printing needs review"
-        }
-        XCTAssertEqual(unresolvedEB05006.count, 3)
-        XCTAssertEqual(Set(unresolvedEB05006.map(\.providerID)).count, 3)
-        XCTAssertTrue(unresolvedEB05006.allSatisfy { $0.imageURL != nil })
+        // The EB05-006 discovery previews resolved into certified printings.
+        let eb05006 = allEB05.filter { $0.collectorNumber == "EB05-006" }
+        XCTAssertFalse(eb05006.isEmpty)
+        XCTAssertTrue(eb05006.allSatisfy { $0.collectionAvailabilityNotice != "Printing needs review" })
+        XCTAssertEqual(Set(eb05006.map(\.providerID)).count, eb05006.count)
         let op18Search = try await browse.search(query: "OP18", setIDs: [op18.catalogID], cursor: nil)
         XCTAssertEqual(op18Search.items.count, 60)
         XCTAssertNotNil(op18Search.nextCursor)
 
         // The production release keeps every owner printing identity, so an
         // existing collection keeps its links when the owner build moves to it.
+        // The bundled seed is the final signed v1 revision 9, the C2 baseline.
         let production = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter).registry
         let owner = try XCTUnwrap(XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime()).catalog as? OnePieceCatalogAdapter).registry
-        XCTAssertEqual(production.verifiedRelease.release.revision, 4)
+        XCTAssertEqual(production.release.revision, 9)
         let eb05Printings = production.printingByID.values.filter { $0.releaseID == eb05.providerID }
-        XCTAssertEqual(eb05Printings.count, 64)
-        XCTAssertTrue(eb05Printings.allSatisfy { $0.marketMappings.contains { $0.status == .exact } })
-        XCTAssertEqual(Set(production.printingByID.keys), Set(owner.printingByID.keys))
+        XCTAssertEqual(eb05Printings.count, 96)
+        // Revision 9 verifies every EB05 printing, so the set is no longer partial.
+        XCTAssertTrue(eb05Printings.allSatisfy { $0.status == .verified })
+        XCTAssertTrue(Set(owner.printingByID.keys).isSubset(of: Set(production.printingByID.keys)))
         XCTAssertTrue(Set(owner.artworkURLByID.keys).isSubset(of: Set(production.artworkURLByID.keys)))
-        XCTAssertEqual(production.printingByID.count, 4383)
+        XCTAssertEqual(production.printingByID.count, 7031)
     }
     private var now: Date { ISO8601DateFormatter().date(from: date)! }
 
@@ -947,7 +960,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceSnapshot-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
         func envelope(_ registry: OnePieceCatalogRegistry) throws -> OnePieceCatalogReleaseEnvelope {
-            try OnePieceCatalogSignature.sign(registry.verifiedRelease.release, keyID: keyID, privateKey: key)
+            try OnePieceCatalogSignature.sign(registry.release, keyID: keyID, privateKey: key)
         }
         let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey],
             bundledEnvelope: envelope(first), now: now)
@@ -1018,7 +1031,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         XCTAssertEqual(page.items.count, 2)
         XCTAssertEqual(page.items.filter { $0.collectionAvailabilityNotice == nil }.map(\.providerID), [candidate.id])
         XCTAssertNil(selected.card.thumbnailImageURL, "Review asset rights do not authorize app image distribution")
-        XCTAssertTrue(registry.verifiedRelease.release.indexes.automaticCandidateIDsByCanonicalID.isEmpty)
+        XCTAssertTrue(registry.release.indexes.automaticCandidateIDsByCanonicalID.isEmpty)
         XCTAssertFalse(OnePieceGameRuntime(registry: registry).runtime.descriptor.capabilities.contains(.collectionWrite))
     }
 
@@ -1065,7 +1078,7 @@ final class OnePieceIntegrationTests: XCTestCase {
             XCTAssertFalse(release.detail.contains("corroborated by the retailer"))
 
             let finish = try XCTUnwrap(evidence.first { $0.kind == .finish })
-            let observation = try XCTUnwrap(registry.verifiedRelease.release.observations.first {
+            let observation = try XCTUnwrap(registry.release.observations.first {
                 $0.id == finish.observationID
             })
             XCTAssertEqual(observation.alias.provider, "bandai")
@@ -1154,7 +1167,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let key = Curve25519.Signing.PrivateKey()
-        let envelope = try OnePieceCatalogSignature.sign(reviewed.verifiedRelease.release,
+        let envelope = try OnePieceCatalogSignature.sign(reviewed.release,
             keyID: "one-piece-local-review", privateKey: key)
         let seed = root.appendingPathComponent("review-seed.json")
         try JSONEncoder().encode(envelope).write(to: seed)
@@ -2101,7 +2114,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let key = Curve25519.Signing.PrivateKey(), keyID = "one-piece-authority-fixture"
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceAuthority-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
         let raw = try CardGameRuntimeContainer(runtimes: [OnePieceGameRuntime(registry: first,
@@ -2128,7 +2141,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         XCTAssertTrue(prices.save())
         let stream = await publication.activationSnapshots()
         var iterator = stream.makeAsyncIterator()
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
         let next = await iterator.next()
         let published = try XCTUnwrap(next)
@@ -2195,7 +2208,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let first = try registry(complete: false)
         let second = try registry(complete: false, revision: 2, firstStatus: .quarantined)
         func snapshot(_ registry: OnePieceCatalogRegistry) -> GameCatalogSnapshot {
-            .init(revision: registry.verifiedRelease.release.revision,
+            .init(revision: registry.release.revision,
                 catalog: OnePieceCatalogAdapter(registry: registry),
                 recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
                 variantPolicy: OnePieceVariantPolicy(registry: registry),
@@ -3052,7 +3065,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let keyID = "one-piece-shared-import-fixture"
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceImport-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
         let runtime = CardGameRuntime(descriptor: .init(game: .onePiece, displayName: "Writable fixture", sortOrder: 0,
@@ -3064,7 +3077,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         environment.cardGameRuntimes = runtimes
         let shared = try XCTUnwrap(environment.cardGameRuntimes)
         let normalizer = shared.makeCollectionNormalizer() // Created before activation, like a view-owned service.
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
         let adapters = await shared.currentImportAdapters()
         XCTAssertEqual(adapters.adapter(for: .onePiece)?.generation, OnePieceImportAdapter(registry: second).generation)
@@ -3164,8 +3177,9 @@ final class OnePieceIntegrationTests: XCTestCase {
 
     func testOwnerArtworkOptInUsesExactRecordedImagesAcrossRetainedCorpus() async throws {
         let reviewed = try reviewedAwardRegistry()
-        let owner = OnePieceCatalogRegistry(verifiedRelease: reviewed.verifiedRelease, includeRecordedArtwork: true)
-        XCTAssertEqual(owner.artworkURLByID.count, reviewed.verifiedRelease.release.registry.artworks.count)
+        let owner = OnePieceCatalogRegistry(release: reviewed.release, generation: reviewed.generation,
+                                            retrievedAt: reviewed.retrievedAt, includeRecordedArtwork: true)
+        XCTAssertEqual(owner.artworkURLByID.count, reviewed.release.registry.artworks.count)
         XCTAssertEqual(owner.generation, reviewed.generation)
         let adapter = OnePieceBrowseAdapter(registry: owner)
         for set in try await adapter.sets() {
@@ -3176,7 +3190,7 @@ final class OnePieceIntegrationTests: XCTestCase {
                 XCTAssertEqual(card.imageURL, owner.artworkURLByID[printing.artworkID])
             }
         }
-        XCTAssertTrue(reviewed.verifiedRelease.release.registry.artworks.allSatisfy { $0.referenceImageURL == nil })
+        XCTAssertTrue(reviewed.release.registry.artworks.allSatisfy { $0.referenceImageURL == nil })
     }
 
     func testRecordedArtworkRequiresExactReferenceHashAndManufacturerImage() {
@@ -3234,7 +3248,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let keyID = "one-piece-browse-fixture"
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceBrowse-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
         let runtimes = try CardGameRuntimeContainer(runtimes: [
@@ -3256,7 +3270,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         model.searchText = "Fixture Shanks"
         let searched = await waitUntil { model.lanes[.onePiece]?.cards.count == 2 }
         XCTAssertTrue(searched)
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
         let sets = try await browse.sets(for: .onePiece)
         XCTAssertEqual(sets.count, 3)
@@ -3286,7 +3300,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let keyID = "one-piece-activation-fixture"
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("OnePieceLive-\(UUID())")
         defer { try? FileManager.default.removeItem(at: root) }
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root, keys: [keyID: key.publicKey],
                                                   bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
@@ -3306,7 +3320,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let filed = await waitUntil { !model.unresolvedScans.isEmpty }
         XCTAssertTrue(filed)
         let rowID = try XCTUnwrap(model.unresolvedScans.first?.id)
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else {
             return XCTFail("Expected durable activation")
         }
@@ -3438,7 +3452,7 @@ final class OnePieceIntegrationTests: XCTestCase {
     }
 
     func testIncompleteNumberRecoversAfterRelaunchWithALaterVerifiedCatalog() async throws {
-        let first = try registry(), previous = first.verifiedRelease.release, state = previous.registry
+        let first = try registry(), previous = first.release, state = previous.registry
         let number = "OP01-999"
         let canonical = OnePieceCanonicalCard(printedNumber: number, language: "en", name: "Later fixture card")
         let productID = "fixture-release-0"
@@ -3850,7 +3864,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let root = failureRoot("Withdrawal")
         let container = try failureContainer(at: root)
         let key = Curve25519.Signing.PrivateKey(), keyID = "one-piece-save-failure-fixture"
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let releaseStore = try OnePieceCatalogReleaseStore(root: root.appendingPathComponent("catalog"),
             keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: releaseStore)
@@ -3895,7 +3909,7 @@ final class OnePieceIntegrationTests: XCTestCase {
             }
         }
         defer { observation.cancel() }
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
         await fulfillment(of: [failedSave], timeout: 5)
         await fulfillment(of: [rejectedPublication], timeout: 0.1)
@@ -4047,7 +4061,7 @@ final class OnePieceIntegrationTests: XCTestCase {
     func testSerializedWriterRejectsRetiredExplicitIdentityWithoutChangingHistoricalOwnership() async throws {
         let first = try registry()
         for disposition in ["removed", "superseded", "provisional", "conflicted", "quarantined"] {
-            let release = first.verifiedRelease.release
+            let release = first.release
             var document = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(release.registry)) as? [String: Any])
             var printings = try XCTUnwrap(document["printings"] as? [[String: Any]])
             if disposition != "removed" {
@@ -4117,13 +4131,13 @@ final class OnePieceIntegrationTests: XCTestCase {
         try await catalog.validateAcquisition(candidate.acquisitionIdentifier,
             printingID: candidate.card.physicalPrintingID, automatic: true)
         let key = Curve25519.Signing.PrivateKey(), keyID = "one-piece-final-authority-fixture"
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root.appendingPathComponent("catalog"),
             keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
         let publication = CollectionAuthorizedActivationSource(source: coordinator, container: container)
         _ = await publication.currentSnapshot()
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail() }
         let installed = await publication.currentSnapshot()
         XCTAssertEqual(installed?.revision, 2)
@@ -4168,7 +4182,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         model.start(context: container.mainContext, startCamera: false, shouldRefreshMagicDirectory: false)
         defer { model.viewDisappeared() }
         let key = Curve25519.Signing.PrivateKey(), keyID = "one-piece-retained-acquisition-fixture"
-        let seed = try OnePieceCatalogSignature.sign(first.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let seed = try OnePieceCatalogSignature.sign(first.release, keyID: keyID, privateKey: key)
         let store = try OnePieceCatalogReleaseStore(root: root.appendingPathComponent("catalog"),
             keys: [keyID: key.publicKey], bundledEnvelope: seed, now: now)
         let coordinator = OnePieceCatalogCoordinator(store: store)
@@ -4194,7 +4208,7 @@ final class OnePieceIntegrationTests: XCTestCase {
             XCTAssertTrue(failed)
             XCTAssertEqual(try failureSnapshot(container), [])
         }
-        let envelope = try OnePieceCatalogSignature.sign(second.verifiedRelease.release, keyID: keyID, privateKey: key)
+        let envelope = try OnePieceCatalogSignature.sign(second.release, keyID: keyID, privateKey: key)
         guard case .activated = await coordinator.activateEnvelope(envelope, now: now) else { return XCTFail("Expected activation") }
         let updated = await waitUntil { generation() == second.generation }
         XCTAssertTrue(updated)

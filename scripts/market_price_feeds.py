@@ -33,6 +33,7 @@ ORIGIN = "https://scanstash-catalog-prod.web.app"
 R2_ORIGIN = "https://catalog-staging.scan-stash.com"
 FEED_PATH = re.compile(r"tcgplayer/(2|3|68|71)/[1-9][0-9]*/(products|prices)\Z")
 CATALOG_NAMESPACES = {"one-piece": (68, "one-piece/v1"), "yugioh": (2, "yugioh/v1")}
+ONE_PIECE_V2_NAMESPACE = "one-piece/v2"
 SCOPE_FILE = "market-price-scope.json"
 MAX_SCOPE_BYTES = 4 * 1024 * 1024
 YUGIOH_LANES = {"yugioh1stEdition": "1st Edition", "yugiohUnlimited": "Unlimited", "yugiohLimited": "Limited"}
@@ -114,9 +115,12 @@ def yugioh_rows(catalog):
                 yield printing.get("pg", printing["g"]), printing["p"], YUGIOH_LANES[edition]
 
 
-def catalog_scope(repo, site, game):
+def catalog_scope(repo, site, game, *, namespace=None):
     """Project an already verified staged catalog, or its bundled baseline."""
-    _, namespace = CATALOG_NAMESPACES[game]
+    default_namespace = CATALOG_NAMESPACES[game][1]
+    namespace = namespace or default_namespace
+    if namespace != default_namespace and (game, namespace) != ("one-piece", ONE_PIECE_V2_NAMESPACE):
+        raise ValueError("Unsupported catalog price scope namespace")
     pointer = site / namespace / "current.json"
     if pointer.is_file():
         pointer_bytes = pointer.read_bytes()
@@ -128,9 +132,16 @@ def catalog_scope(repo, site, game):
     else:
         pointer_bytes, revision = None, None
     if game == "one-piece":
-        catalog_bytes = pointer_bytes if pointer_bytes is not None else (
-            repo / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json").read_bytes()
-        catalog = manifest if pointer_bytes is not None else envelope_payload(json.loads(catalog_bytes))
+        if namespace == ONE_PIECE_V2_NAMESPACE:
+            from one_piece_catalog_v2 import load_staged_release
+
+            if pointer_bytes is None:
+                raise ValueError("A staged One Piece v2 pointer is required for price scope projection")
+            catalog, catalog_bytes = load_staged_release(site, manifest)
+        else:
+            catalog_bytes = pointer_bytes if pointer_bytes is not None else (
+                repo / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json").read_bytes()
+            catalog = manifest if pointer_bytes is not None else envelope_payload(json.loads(catalog_bytes))
         if catalog["catalogKind"] != "one-piece":
             raise ValueError("Invalid One Piece scope catalog")
         rows = one_piece_rows(catalog)
@@ -500,11 +511,13 @@ def check_publication_build(site, fetch=read_http):
         raise ValueError("The prepared price feed is older than the active production build")
 
 
-def write_catalog_scopes(repo, site, game=None):
+def write_catalog_scopes(repo, site, game=None, *, namespace=None):
+    if namespace is not None and game is None:
+        raise ValueError("An explicit price scope namespace requires a game")
     for selected in ([game] if game else CATALOG_NAMESPACES):
-        raw = catalog_scope(repo, site, selected)
+        raw = catalog_scope(repo, site, selected, namespace=namespace)
         validate_catalog_scope(raw, selected)
-        target = site / CATALOG_NAMESPACES[selected][1] / SCOPE_FILE
+        target = site / (namespace or CATALOG_NAMESPACES[selected][1]) / SCOPE_FILE
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
 
@@ -515,6 +528,12 @@ def check_catalog_scopes(site, prepared):
         candidate = (prepared / namespace / SCOPE_FILE).read_bytes()
         if expected != candidate:
             raise ValueError(f"The {game} price scope changed during preparation. Prepare prices again.")
+
+
+def captured_scope_namespace(site, game):
+    if game == "one-piece" and (site / ONE_PIECE_V2_NAMESPACE / SCOPE_FILE).is_file():
+        return ONE_PIECE_V2_NAMESPACE
+    return CATALOG_NAMESPACES[game][1]
 
 
 def read_r2_scope(game, namespace, fetch):
@@ -542,18 +561,23 @@ def read_r2_scope(game, namespace, fetch):
     return raw
 
 
-def capture_r2_scopes(site, fetch=read_http):
+def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False):
     """Use the scopes bound to R2's own active catalogs for primary prices."""
     for game, (_, namespace) in CATALOG_NAMESPACES.items():
+        if game == "one-piece" and one_piece_v2:
+            namespace = ONE_PIECE_V2_NAMESPACE
         relative = Path(namespace) / SCOPE_FILE
         raw = read_r2_scope(game, namespace, fetch)
+        if namespace == ONE_PIECE_V2_NAMESPACE and json.loads(raw)["revision"] is None:
+            raise ValueError("One Piece v2 scope requires a published v2 catalog")
         path = site / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
 
 
 def confirm_r2_scopes(site, fetch=read_http):
-    for game, (_, namespace) in CATALOG_NAMESPACES.items():
+    for game in CATALOG_NAMESPACES:
+        namespace = captured_scope_namespace(site, game)
         relative = Path(namespace) / SCOPE_FILE
         if read_r2_scope(game, namespace, fetch) != (site / relative).read_bytes():
             raise ValueError(f"The R2 {game} scope changed during price preparation")
@@ -583,15 +607,21 @@ def main():
     write_scopes.add_argument("--site-root", type=Path, required=True)
     write_scopes.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     write_scopes.add_argument("--game", choices=CATALOG_NAMESPACES)
+    write_scopes.add_argument("--namespace", choices=[ONE_PIECE_V2_NAMESPACE],
+                              help="Bind One Piece prices to an already verified v2 release")
     check_scopes = commands.add_parser("check-catalog-scopes")
     check_scopes.add_argument("--site-root", type=Path, required=True)
     check_scopes.add_argument("--prepared", type=Path, required=True)
     capture = commands.add_parser("capture-r2-scopes")
     capture.add_argument("--site-root", type=Path, required=True)
+    capture.add_argument("--one-piece-v2", action="store_true",
+                         help="Use the active, pointer-bound One Piece v2 price scope")
     args = parser.parse_args()
     if args.command == "prepare":
-        captures = ({game: (args.catalog_scopes / namespace / SCOPE_FILE).read_bytes()
-                     for game, (_, namespace) in CATALOG_NAMESPACES.items()} if args.catalog_scopes else None)
+        captures = ({
+            game: (args.catalog_scopes / captured_scope_namespace(args.catalog_scopes, game) / SCOPE_FILE).read_bytes()
+            for game in CATALOG_NAMESPACES
+        } if args.catalog_scopes else None)
         result = prepare(scope_from_repo(args.repo, args.verified_one_piece_envelope, scopes=captures),
                          args.cache_dir, args.site_root, yugioh_source=args.yugioh_source)
         args.report.parent.mkdir(parents=True, exist_ok=True)
@@ -604,9 +634,9 @@ def main():
     elif args.command == "check-publication-build":
         check_publication_build(args.site_root)
     elif args.command == "write-catalog-scopes":
-        write_catalog_scopes(args.repo, args.site_root, args.game)
+        write_catalog_scopes(args.repo, args.site_root, args.game, namespace=args.namespace)
     elif args.command == "capture-r2-scopes":
-        capture_r2_scopes(args.site_root)
+        capture_r2_scopes(args.site_root, one_piece_v2=args.one_piece_v2)
     else:
         check_catalog_scopes(args.site_root, args.prepared)
 

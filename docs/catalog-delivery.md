@@ -65,8 +65,9 @@ One tool and one workflow cover every channel game:
 | --- | --- | --- |
 | Yu-Gi-Oh! | `YUGIOH_CATALOG_PINNED_KEYS` in `Config/YuGiOhCatalogProduction.xcconfig` | Owner signs locally with `sign-v2`. The key is never committed or handled by agents. |
 | Magic | `MAGIC_CATALOG_PINNED_KEYS` in `Config/MagicCatalogProduction.xcconfig` | CI secret `MAGIC_CATALOG_SIGNING_KEY` ([runbook](plans/magic_catalog_key_handling_runbook.md)) |
-| Lorcana | `LorcanaCatalogV2Keys.productionPins` in `TradingCardScanner/Games/Lorcana/LorcanaCatalogV2.swift`, empty until O4; `publish_catalog.py lorcana` refuses while it is empty | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
-| One Piece v2, Pokémon v2 | Added with each Track C group | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+| Lorcana | `lorcana-production-2026-12-07-01` in `LorcanaCatalogV2Keys.productionPins` | Owner signs locally with the dedicated production key and keeps the offline backup (decision O4). |
+| One Piece v2 | `ONE_PIECE_CATALOG_V2_PINNED_KEYS` in `Config/OnePieceCatalogV2Production.xcconfig` (#141), empty until O4. The app and `publish_catalog.py one-piece` refuse an empty pin, a key ID outside `one-piece-production-v2-…` and the v1 production key | A new dedicated key; the owner keeps the offline backup (decision O4). Procedure in the [production handoff](plans/offline-catalog-production-handoff.md). |
+| Pokémon v2 | Added with C3 | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
 
 Production key IDs must start with `<game>-production-`.
 
@@ -85,8 +86,8 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 
 | Game | Delivery today | Trusted fresh-install anchor | Next |
 | --- | --- | --- | --- |
-| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Bundled v1 seed; after a seed refresh, also the signed `hosted-manifest.json` | [Quote reconciliation and seed refresh](plans/yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07) |
+| Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Signed revision 3 `hosted-manifest.json` and the original v1 publication anchor for older installs | D2 cleanup approval |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
-| Lorcana | Bundled catalog only; v2 (`lorcana/v2`) built and off by default | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | O4 key, revision 1, activation (C1) |
-| One Piece | Signed v1 envelope | Added in C2 | C2 |
+| Lorcana | v2 remote authority at `lorcana/v2`, revision 1 | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | Release cleanup done (#153); the remaining D4 removals |
+| One Piece | Signed v1 revision 9 on R2 and Firebase Hosting | v1: the bundled signed envelope. v2 (#141): the generated `OnePieceCatalogV2Seed/manifest.json` from the bundled revision 9 envelope; remote authority also requires the signed revision 1 `OnePieceCatalogSeed/hosted-manifest.json` | C2: O4 key, revision 1, activation |
 | Pokémon | v1 pointer and snapshot | Added in C3 | C3 |

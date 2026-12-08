@@ -7,3 +7,4 @@ ONE_PIECE_CATALOG_PINNED_KEYS = one-piece-production-2026-10-23-01:DS0obpkWKBur/
 // Owner-approved on 2026-11-12. The Release configuration is on-device only
 // (NO_CLOUDKIT), so no older synced client receives One Piece rows there.
 ONE_PIECE_COLLECTION_WRITES = YES
+#include "OnePieceCatalogV2Production.xcconfig"

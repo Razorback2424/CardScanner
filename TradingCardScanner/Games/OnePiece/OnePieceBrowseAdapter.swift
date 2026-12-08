@@ -45,7 +45,7 @@ struct OnePieceBrowseAdapter: GameBrowseAdapter {
 
     init(registry: OnePieceCatalogRegistry) {
         self.registry = registry
-        let release = registry.verifiedRelease.release.registry
+        let release = registry.release.registry
         var unassignedID = "one-piece:unassigned"
         while registry.productsByID[unassignedID] != nil { unassignedID += ":" }
         var memberships: [UUID: Set<String>] = [:]
@@ -60,7 +60,7 @@ struct OnePieceBrowseAdapter: GameBrowseAdapter {
             for product in products { grouped[product, default: []].append(printing) }
         }
         var discoveries: [String: [String: [OnePieceSourceObservation]]] = [:]
-        for observation in registry.verifiedRelease.release.observations where observation.isBrowseDiscovery {
+        for observation in registry.release.observations where observation.isBrowseDiscovery {
             if let product = observation.productEvidence.first, let number = observation.printedEvidence["number"] {
                 let alias = observation.printedEvidence["sourceArtworkAlias"] ?? observation.id
                 discoveries[product, default: [:]]["\(number.utf8.count):\(number)\(alias)", default: []].append(observation)

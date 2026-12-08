@@ -134,6 +134,7 @@
 		F30A0000000000000000000D /* LorcanaLocalReviewKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000D; };
 		F30A0000000000000000000E /* LorcanaCatalogActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000E; };
 		F30A00000000000000000031 /* LorcanaCatalogV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000031; };
+		F30A000000000000000000F1 /* OnePieceCatalogV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B000000000000000000F1; };
 		F30A0000000000000000000F /* LorcanaBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000F; };
 		F30A00000000000000000010 /* LorcanaImportAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000010; };
 		F30A00000000000000000011 /* LorcanaOwnershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000011; };
@@ -403,6 +404,7 @@
 		F17A00000000000000000003 /* OnePieceRecognitionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000003; };
 		F17A00000000000000000004 /* OnePieceCatalogAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000004; };
 		F17A00000000000000000005 /* OnePieceGameRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000005; };
+		F17A0000000000000000001F /* OnePieceCatalogV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B0000000000000000001F; };
 		F32A00000000000000000001 /* OnePiecePriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F32B00000000000000000001; };
 		F33A00000000000000000001 /* CollectionAuthorizedActivationSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000001; };
 		F33A00000000000000000002 /* LoadOnce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F33B00000000000000000002; };
@@ -557,6 +559,7 @@
 		F30B0000000000000000000D /* LorcanaLocalReviewKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaLocalReviewKit.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000E /* LorcanaCatalogActivationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogActivationTests.swift; sourceTree = "<group>"; };
 		F30B00000000000000000031 /* LorcanaCatalogV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogV2Tests.swift; sourceTree = "<group>"; };
+		F30B000000000000000000F1 /* OnePieceCatalogV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceCatalogV2Tests.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000F /* LorcanaBrowseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaBrowseAdapter.swift; sourceTree = "<group>"; };
 		F30B00000000000000000010 /* LorcanaImportAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaImportAdapter.swift; sourceTree = "<group>"; };
 		F30B00000000000000000011 /* LorcanaOwnershipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaOwnershipTests.swift; sourceTree = "<group>"; };
@@ -833,6 +836,7 @@
 		F17B00000000000000000003 /* OnePieceRecognitionAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceRecognitionAdapter.swift; sourceTree = "<group>"; };
 		F17B00000000000000000004 /* OnePieceCatalogAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceCatalogAdapter.swift; sourceTree = "<group>"; };
 		F17B00000000000000000005 /* OnePieceGameRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceGameRuntime.swift; sourceTree = "<group>"; };
+		F17B0000000000000000001F /* OnePieceCatalogV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePieceCatalogV2.swift; sourceTree = "<group>"; };
 		F32B00000000000000000001 /* OnePiecePriceAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePiece/OnePiecePriceAdapter.swift; sourceTree = "<group>"; };
 		F33B00000000000000000001 /* CollectionAuthorizedActivationSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/CollectionAuthorizedActivationSource.swift; sourceTree = "<group>"; };
 		F33B00000000000000000002 /* LoadOnce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/LoadOnce.swift; sourceTree = "<group>"; };
@@ -965,6 +969,7 @@
 				F17B00000000000000000003,
 				F17B00000000000000000004,
 				F17B00000000000000000005,
+				F17B0000000000000000001F,
 				F32B00000000000000000001,
 				F33B00000000000000000001,
 				F33B00000000000000000002,
@@ -1267,6 +1272,7 @@
 				F30B00000000000000000009,
 				F30B0000000000000000000E,
 				F30B00000000000000000031,
+				F30B000000000000000000F1,
 				F30B00000000000000000011,
 				F30B00000000000000000013,
 				F30B00000000000000000016 /* LorcanaPricingTests.swift */,
@@ -1365,6 +1371,7 @@
 				C0010003 /* Resources */,
 				F40C00000000000000000001 /* Generate Yu-Gi-Oh! Seed */,
 				F30C00000000000000000001 /* Generate Lorcana v2 Seed */,
+				F17C00000000000000000020 /* Generate One Piece v2 Seed */,
 			);
 			buildRules = (
 			);
@@ -1564,6 +1571,26 @@
 			shellPath = /bin/sh;
 			shellScript = "set -eu\nseed=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")\"\nset -- \nif [ -f \"$seed/hosted-manifest.json\" ]; then set -- --hosted-manifest \"$seed/hosted-manifest.json\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_2\" build --app-bundle --seed-dir \"$seed\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\n";
 		};
+		F17C00000000000000000020 /* Generate One Piece v2 Seed */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json",
+				"$(SRCROOT)/scripts/one_piece_catalog_v2.py",
+				"$(SRCROOT)/scripts/catalog_sharding.py",
+				"$(SRCROOT)/TradingCardScanner/OnePieceCatalogSeed",
+			);
+			dependencyFile = "$(DERIVED_FILE_DIR)/one-piece-seed.d";
+			name = "Generate One Piece v2 Seed";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/OnePieceCatalogV2Seed",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\ndeps=\"$(esc \"$SCRIPT_INPUT_FILE_0\") $(esc \"$SCRIPT_INPUT_FILE_1\") $(esc \"$SCRIPT_INPUT_FILE_2\")\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; deps=\"$deps $(esc \"$hosted\")\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" bundle-seed --release \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nprintf '%s: %s\\n' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\" \"$deps\" > \"$DERIVED_FILE_DIR/one-piece-seed.d\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1726,6 +1753,7 @@
 				F17A00000000000000000003,
 				F17A00000000000000000004,
 				F17A00000000000000000005,
+				F17A0000000000000000001F,
 				F15A00000000000000000001 /* LegacyResolvedCard.swift in Sources */,
 				F15A00000000000000000002 /* ResolvedCatalogCard.swift in Sources */,
 				F14A00000000000000000001 /* GamePriceAdapter.swift in Sources */,
@@ -1883,6 +1911,7 @@
 				F30A00000000000000000009,
 				F30A0000000000000000000E,
 				F30A00000000000000000031,
+				F30A000000000000000000F1,
 				F30A00000000000000000011,
 				F30A00000000000000000013,
 				F30A00000000000000000016 /* LorcanaPricingTests.swift in Sources */,

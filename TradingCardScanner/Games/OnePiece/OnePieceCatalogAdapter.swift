@@ -121,7 +121,7 @@ struct OnePieceCatalogAdapter: GameCatalogAdapter {
         // Explicit selection remains available for the verified printing only.
         // Owner policy (2026-10-05): a sole certified printing resolves within
         // the English catalog like Pokémon/Magic, without a language tap.
-        let automatic = registry.verifiedRelease.release.indexes.automaticCandidateIDsByCanonicalID[card.id]
+        let automatic = registry.release.indexes.automaticCandidateIDsByCanonicalID[card.id]
         if eligible.count == 1, automatic == [eligible[0].id] {
             return .resolved(try resolution(for: eligible[0], canonical: card))
         }

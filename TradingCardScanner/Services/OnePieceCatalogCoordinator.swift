@@ -37,13 +37,13 @@ actor OnePieceCatalogCoordinator {
         self.store = store; self.client = client; self.rolloutMode = rolloutMode
     }
     var registry: OnePieceCatalogRegistry? { activeRegistry }
-    var revision: Int? { activeRegistry?.verifiedRelease.release.revision }
+    var revision: Int? { activeRegistry?.release.revision }
 
     func snapshot(_ registry: OnePieceCatalogRegistry) -> GameCatalogSnapshot {
         if let cachedSnapshot, cachedSnapshot.catalog.generation == registry.generation {
             return cachedSnapshot
         }
-        let snapshot = GameCatalogSnapshot(revision: registry.verifiedRelease.release.revision,
+        let snapshot = GameCatalogSnapshot(revision: registry.release.revision,
             catalog: OnePieceCatalogAdapter(registry: registry),
             recognizer: OnePieceRecognitionAdapter(profile: .init(registry: registry)),
             variantPolicy: OnePieceVariantPolicy(registry: registry), browse: OnePieceBrowseAdapter(registry: registry),
@@ -139,10 +139,10 @@ actor OnePieceCatalogCoordinator {
             // Install the actual durable head after the await. A concurrent
             // higher revision cannot be overwritten by this caller's candidate.
             let next = stored.registry
-            guard revision.map({ next.verifiedRelease.release.revision > $0 }) ?? true else { return .notModified }
+            guard revision.map({ next.release.revision > $0 }) ?? true else { return .notModified }
             let oldPrefixes = activeRegistry?.recognitionPrefixes ?? []
             let newPrefixes = next.recognitionPrefixes
-            let event = ActivationEvent(registry: next, revision: next.verifiedRelease.release.revision,
+            let event = ActivationEvent(registry: next, revision: next.release.revision,
                 previousRevision: revision, recognitionVocabularyChanged: oldPrefixes != newPrefixes)
             activeRegistry = next
             for continuation in continuations.values { continuation.yield(event) }

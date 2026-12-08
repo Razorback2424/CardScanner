@@ -1,9 +1,18 @@
 # Offline catalog production handoff
 
-**Status** · December 7, 2026. These are the reviewed inputs for the next
-production actions. The [completion plan](offline-catalog-delivery-completion.md)
-governs rollout order. Run the signing commands from a clean checkout of
-current `main` on the owner's Mac.
+**Historical publication inputs** · December 7, 2026. Yu-Gi-Oh! revision 3,
+One Piece v1 revision 9 and Lorcana revision 1 are live. The One Piece Firebase
+backup and [strict readiness run](https://github.com/Razorback2424/CardScanner/actions/runs/47938217819)
+are complete. Lorcana publication used asset `847051842` and pointer SHA-256
+`2a415dfc71bd3b6135986c4ece1a06f8643db900936b939eadad708036cf5572`.
+Both Lorcana hosts passed readback and the GitHub write freeze was lifted.
+The separate Lorcana activation merged in
+[#151](https://github.com/Razorback2424/CardScanner/pull/151).
+See the [completion plan](offline-catalog-delivery-completion.md) for the
+remaining rollout work.
+
+The following commands and identifiers record the reviewed inputs and original
+procedure for these releases.
 
 ## Batched signing
 
@@ -171,3 +180,77 @@ with `game=lorcana` and `operation=dry-run`. Lorcana revision 1 is anchored
 to the bundled seed. Leave the genesis override unused. Publication requires
 its own approved dry run and dispatch. App activation is a separate change
 with its own owner approval and device evidence or waiver.
+
+## One Piece v2 revision 1
+
+**Not yet signed.** The candidate is the final signed v1 release, revision 9
+(envelope SHA-256
+`5fe6bcd0a2e48110191849e81becf301a2cf1a4abd758e9cb18658d3a64a5809`), which
+the app now bundles. `scripts/one_piece_catalog_v2.py candidate` wrote the
+unsigned tree to
+`/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207/one-piece-v2-revision-1-preflight/unsigned`:
+
+| Check | Value |
+| --- | --- |
+| Unsigned manifest SHA-256 | `43f7bba3adcdf3f76296409951480662f29fd91d6c02cf388fde1806e43f8f80` |
+| Bundled-seed anchor (`checkpointBaseSHA256`) | `b2c8f414879c16822dab7cef4e93d00d1a18c9d3c8b2936ad3f49019cc1e0ed1` |
+| `legacyV1AnchorSHA256` | the revision 9 envelope above |
+| Shards | 67 (62 sets), 38,969,407 bytes; 2,969 cards, 7,031 printings |
+| Parity against the signed v1 release | 185 → 185 products, 7,031 → 7,031 printings, no change |
+
+One Piece v2 needs its own key (O4). The app and `publish_catalog.py
+one-piece keys` refuse an empty pin, any key ID outside
+`one-piece-production-v2-…`, and the v1 production key
+`one-piece-production-2026-10-23-01`. Never reuse the v1 key.
+
+Generate the key on the owner's Mac in a new owner-only directory outside the
+checkout, and keep an offline backup of the raw private key. The command
+prints only the public pin.
+
+```bash
+set -euo pipefail
+umask 077
+owner_keys=$(mktemp -d "$HOME/one-piece-v2-production-key.XXXXXXXX")
+swift - "$owner_keys/one-piece-v2-ed25519.raw" <<'SWIFT'
+import CryptoKit
+import Foundation
+
+let key = Curve25519.Signing.PrivateKey()
+try key.rawRepresentation.write(
+    to: URL(fileURLWithPath: CommandLine.arguments[1]),
+    options: .withoutOverwriting
+)
+let pin = key.publicKey.rawRepresentation.base64EncodedString()
+    .replacingOccurrences(of: "+", with: "-")
+    .replacingOccurrences(of: "/", with: "_")
+    .replacingOccurrences(of: "=", with: "")
+print(pin)
+SWIFT
+```
+
+Send only the printed pin. It goes in `Config/OnePieceCatalogV2Production.xcconfig`
+as `ONE_PIECE_CATALOG_V2_PINNED_KEYS = one-piece-production-v2-2026-12-08-01:<pin>`
+(Base64URL, so `//` never starts an xcconfig comment). The pin merges through
+normal review with `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE` still unset, so v1 stays
+authority. Once it is on `main`:
+
+```bash
+ONE_PIECE_V2_PRODUCTION_KEY_RAW=<raw key path> bash scripts/sign-and-pack.sh one-piece
+```
+
+The script checks the bundled release, the unsigned manifest and the anchor
+by hash, reruns parity, signs, verifies with the shared publisher and packs
+the ZIP. It uploads nothing. Upload the ZIP to a GitHub draft release and run
+[Catalog v2 publication](../../.github/workflows/catalog-publication.yml) with
+`game=one-piece` and `operation=dry-run`, or the
+[local fallback](../catalog-delivery.md#publication). Publication needs its
+own approved dry run. The v1 envelope stays served through its rollback
+window.
+
+After publication, the signed revision 1 manifest is committed as
+`TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json`. The build then
+bundles that signed seed, which remote authority requires. Activation sets
+`ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR that
+needs owner approval and the One Piece device gate or an explicit waiver.
+Price preparation then binds One Piece to the `one-piece/v2` scope with
+`market_price_feeds.py capture-r2-scopes --one-piece-v2`.
