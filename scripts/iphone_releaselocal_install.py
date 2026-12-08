@@ -364,11 +364,13 @@ def catalog_report(container: Path | None, app: Path) -> list[dict]:
                  else "bundled signed release",
                  "counts": f"{len(pokemon.get('sets', []))} sets"})
 
-    magic = json.loads((app / "MagicCatalogSeed/catalog.json").read_text())
+    magic_seed = app / "MagicCatalogSeed/catalog.json"
+    magic = json.loads(magic_seed.read_text()) if magic_seed.is_file() else {}
     stored = slot("BrowseCatalogCache/MagicCatalogReleases/magic-catalog-release-current.json")
     rows.append({"game": "Magic", "packaged": magic.get("revision"),
                  "persistedCurrent": (stored or {}).get("revision"),
-                 "active": max(r for r in (magic.get("revision"), (stored or {}).get("revision")) if r is not None),
+                 "active": max((r for r in (magic.get("revision"), (stored or {}).get("revision")) if r is not None),
+                               default=None),
                  "source": "persisted signed release" if stored else "bundled seed",
                  "counts": f"{len(magic.get('sets', []))} sets"})
 
@@ -389,9 +391,11 @@ def catalog_report(container: Path | None, app: Path) -> list[dict]:
             # Signed v2 manifest: card counts live in the shards, so report its revision and shard count.
             ygo = _envelope_payload(ygo_manifest) or {}
             counts = f"revision {ygo.get('revision')}, {len(ygo.get('shards', []))} shards"
-    else:
+    elif (ygo_dir / "catalog.json").is_file():
         ygo = json.loads((ygo_dir / "catalog.json").read_text())
         counts = f"{len(ygo.get('cards', []))} cards, {len(ygo.get('printings', []))} printings"
+    else:
+        ygo, counts = {}, "no seed"
     rows.append({"game": "Yu-Gi-Oh", "packaged": ygo.get("generation"), "persistedCurrent": None,
                  "active": ygo.get("generation"), "source": "bundled seed", "counts": counts})
 
@@ -409,7 +413,62 @@ def catalog_report(container: Path | None, app: Path) -> list[dict]:
         rows.append({"game": "Lorcana", "packaged": lorcana.get("revision"), "persistedCurrent": None,
                      "active": lorcana.get("revision"), "source": "bundled signed v2 seed",
                      "counts": f"revision {lorcana.get('revision')}, {len(lorcana.get('shards', []))} shards"})
-    return rows
+    return [_with_v2_channel(row, app, support) for row in rows]
+
+
+# Bundled v2 seed directory and the path keyword of each game's channel root.
+V2_SEEDS = {
+    "Pokémon": ("PokemonCatalogV2Seed", "pokemon"),
+    "Magic": ("MagicCatalogV2Seed", "magic"),
+    "One Piece": ("OnePieceCatalogV2Seed", "onepiece"),
+    "Yu-Gi-Oh": ("YuGiOhCatalogSeed", "yugioh"),
+    "Lorcana": ("LorcanaCatalogV2Seed", "lorcana"),
+}
+
+
+def _v2_channels(support: Path | None, keyword: str) -> list[dict]:
+    """Acknowledged activations of one game's v2 channels. Shadow channels only
+    validate, so they never count as active. Each entry names its slot file's
+    revision so a mismatch with the acknowledgement is visible."""
+    if not support or not support.is_dir():
+        return []
+    found = []
+    for ack_path in sorted(support.rglob("activation-ack.json")):
+        parts = [part.lower().replace("-", "").replace("_", "") for part in ack_path.relative_to(support).parts[:-1]]
+        if not any(keyword in part for part in parts) or any("shadow" in part for part in parts):
+            continue
+        try:
+            ack = json.loads(ack_path.read_text())
+        except (OSError, ValueError):
+            found.append({"path": str(ack_path.relative_to(support)), "revision": None, "error": "unreadable"})
+            continue
+        slot = _envelope_payload(ack_path.parent / "slots/current.json") or {}
+        found.append({"path": str(ack_path.parent.relative_to(support)), "revision": ack.get("revision"),
+                      "manifestSHA256": ack.get("manifestSHA256"), "slotRevision": slot.get("revision")})
+    return found
+
+
+def _with_v2_channel(row: dict, app: Path, support: Path | None) -> dict:
+    """For a game the build ships as a signed v2 seed, report that seed and the
+    device's acknowledged v2 release instead of the retired v1 files. The app
+    uses an acknowledged release only while it is newer than the seed."""
+    seed_dir, keyword = V2_SEEDS[row["game"]]
+    manifest = app / seed_dir / "manifest.json"
+    seed = _envelope_payload(manifest) if manifest.is_file() else None
+    if not seed or "revision" not in seed or "shards" not in seed:
+        return row
+    packaged = seed["revision"]
+    channels = _v2_channels(support, keyword)
+    acknowledged = max((c["revision"] for c in channels if isinstance(c.get("revision"), int)), default=None)
+    uses_hosted = acknowledged is not None and acknowledged > packaged
+    notes = [f"{c['path']}: ack {c.get('revision')}, slot {c.get('slotRevision')}" for c in channels
+             if c.get("error") or c.get("slotRevision") != c.get("revision")]
+    return {**row, "packaged": packaged, "persistedCurrent": acknowledged,
+            "active": acknowledged if uses_hosted else packaged,
+            "source": "acknowledged hosted v2 release" if uses_hosted else "bundled signed v2 seed",
+            "counts": f"revision {packaged}, {len(seed['shards'])} shards"
+                      + (f"; check {'; '.join(notes)}" if notes else ""),
+            "v2Channels": channels}
 
 
 def print_catalog_report(rows: list[dict]) -> None:
@@ -534,6 +593,7 @@ def install(device: str, backup_root: Path, app_path: Path) -> None:
                   "--source", APP_SUPPORT, "--destination", str(after_copy / APP_SUPPORT)], timeout=3600)
     if result.returncode != 0:
         raise Refused(f"After-launch copy failed: {result.stderr.strip()[:400]}")
+    normalize_copy(after_copy / APP_SUPPORT)
     if not (after_copy / REQUIRED_STORE).is_file():
         raise Refused("After launch the collection store is missing; restore from the backup")
     rows = catalog_report(after_copy, app_path)
