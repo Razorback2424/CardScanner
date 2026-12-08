@@ -302,6 +302,28 @@ class AtomicPriceV2Tests(unittest.TestCase):
         self.assertTrue(all(key.startswith("market-prices/") for key in self.bucket.puts))
         self.assertEqual(len(reads), 2 * 2 * len(feeds.CATALOG_NAMESPACES))
 
+    def test_primary_prices_read_v2_scopes_without_touching_sharded_catalogs(self):
+        """Prices prepared from yugioh/v2 and one-piece/v2 publish only market-prices/ keys."""
+        site, pointer = self.fixture("v2-scoped", marker=feeds.stamp())
+        shutil.rmtree(site / v2.V2)
+        for game, namespace in feeds.V2_SCOPE_NAMESPACES.items():
+            scope = site / namespace / feeds.SCOPE_FILE
+            scope.parent.mkdir(parents=True)
+            shutil.move(site / feeds.CATALOG_NAMESPACES[game][1] / feeds.SCOPE_FILE, scope)
+
+        def publish(*args, **options):
+            return real_publish(*args, **options, log=lambda _: None,
+                                fetch=lambda url: self.bucket.fetch(PUBLIC + url.removeprefix(feeds.R2_ORIGIN)))
+
+        real_publish = r2.publish
+        with patch.object(r2, "AwsCliStore", return_value=self.bucket), patch.object(r2, "publish", side_effect=publish), \
+                patch.object(r2, "confirm_r2_scopes", side_effect=lambda root: None), \
+                patch.object(feeds, "build_opener", side_effect=AssertionError("Unexpected network request")):
+            self.assertEqual(r2.main(["--primary-prices", "--site", str(site), "--public-base", feeds.R2_ORIGIN,
+                                     "--bucket", "fixture", "--account-id", "a" * 32]), 0)
+        self.assertTrue(self.bucket.puts)
+        self.assertTrue(all(key.startswith("market-prices/") for key in self.bucket.puts))
+
     def test_interrupted_catalog_sync_can_reuse_the_scope_bound_to_active_catalog(self):
         site, pointer = self.fixture("prior")
         key = "one-piece/v1/market-price-scope.json"

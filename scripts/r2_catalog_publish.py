@@ -185,7 +185,7 @@ def tier(relative, cache_control):
     raise PublishError(f"Unclassified mutable object {relative}; add it to a publication tier")
 
 
-def plan(site, rules):
+def plan(site, rules, *, prices_only=False):
     site = Path(site)
     if not site.is_dir():
         raise PublishError(f"Site tree not found: {site}")
@@ -197,6 +197,11 @@ def plan(site, rules):
             continue
         relative = path.relative_to(site).as_posix()
         if rules.ignored(relative):
+            continue
+        if prices_only and not relative.startswith("market-prices/"):
+            # Scope files are authoritative catalog inputs on R2. The price job
+            # only reads them, including a v2 namespace's scope (one-piece/v2,
+            # yugioh/v2), so they are never planned, given headers or uploaded.
             continue
         content_type, cache_control = rules.headers(relative)
         objects.append({"key": relative, "path": path, "sha256": sha256(path), "size": path.stat().st_size,
@@ -922,14 +927,11 @@ def main(argv=None):
                 validate_sharded_catalog_content(site, args.primary_catalog)
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
-        objects = plan(site, HostingRules.load(args.firebase_config))
+        objects = plan(site, HostingRules.load(args.firebase_config), prices_only=args.primary_prices)
         sharded_prefixes = tuple(namespace + "/" for namespace in SHARDED_NAMESPACES)
         if (any(item["key"].startswith(sharded_prefixes) for item in objects)
                 and args.primary_catalog not in SHARDED_NAMESPACES):
             raise PublishError("Use --primary-catalog to publish a verified sharded namespace")
-        if args.primary_prices:
-            # Scope files are authoritative catalog inputs on R2. This job only reads them.
-            objects = [item for item in objects if item["key"].startswith("market-prices/")]
         if args.recover_cache_only:
             if catalog_metadata is not None:
                 validate_primary_catalog_plan(objects, catalog_metadata)
