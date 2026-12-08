@@ -1,3 +1,12 @@
+# 2026-12-08 — Hosting retirement inventory (D5, D6 preparation)
+
+[`docs/plans/hosting-retirement-inventory.md`](docs/plans/hosting-retirement-inventory.md)
+records every remaining Firebase Hosting dependency and the historical
+releases D5 and D6 must keep. Every production configuration already points the
+app at `catalog.scan-stash.com`. Three allowlists still accept the `web.app`
+origin. A live check found identical Pokémon and One Piece v1 pointers on both
+hosts. The Hosting price copy trails R2 by a day. Hosting stays until at least
+2027-01-05; Functions, Firestore and App Check stay.
 # 2026-12-08 — Price publication in its own workflow
 
 The R2 price publish, the R2 build inventory and the Firebase price backup

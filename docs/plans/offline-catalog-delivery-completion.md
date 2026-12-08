@@ -189,7 +189,7 @@ Implementation [#139](https://github.com/Razorback2424/CardScanner/pull/139), pr
 | D3 | Magic legacy removal: the `legacy-live` and `remote-validation-only` modes, the `MagicCatalogCoordinator` v1 release store and update client, and shadow parity. | Requires A3 merged and the device gate or waiver. Owner approval. |
 | D4 | Per-game removals for Lorcana, One Piece and Pokémon after each C group: the superseded coordinators, release stores, update clients and envelope types. | Owner approval for each. |
 | D5 | Shared v1 infrastructure: `SignedCatalogReleaseStore`, `SignedCatalogUpdateClient`, v1 envelope types and `restore_*` hosting scripts. | Only after D4 for every v1 game, plus an inventory of the historical releases that clients, ancestry chains and audit evidence still need. |
-| D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
+| D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. The dependency sweep and inventory are in [Hosting retirement inventory](hosting-retirement-inventory.md) (2026-12-08). |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
 
 **D2 status (2026-12-08).** The standalone v1 coordinator, its
@@ -259,7 +259,7 @@ Still open:
 | O2 | Device gate: run the November 30 protocol or record a separate explicit waiver. Yu-Gi-Oh!, Magic and Lorcana have their recorded waivers. | One Piece, Pokémon and final Stage 3 acceptance |
 | O3 | 3.6 memory candidates. Recommendation: close the One Piece candidates (#98, #99, #106, #109) as superseded by C2. Keep the Yu-Gi-Oh! ones (#96, #97, #103) closed unless the device protocol shows memory pressure or termination. Close #110 as a validation branch. | Before C2 starts |
 | O4 | Dedicated production signing keys and pins for Lorcana, One Piece v2 and Pokémon v2. Generated and held by the owner; never committed. | Each C group's publication |
-| O5 | Approve Firebase Hosting retirement after the window, plus the historical-release inventory | D6 |
+| O5 | Approve Firebase Hosting retirement after the window, plus the [historical-release inventory](hosting-retirement-inventory.md) | D6 |
 | O6 | **Data-use questions (not verified compliance).** Scryfall: public redistribution of processed catalog files (P5). TCGCSV: commercial licensing for mirrored prices; no new bundled TCGCSV snapshots ship meanwhile. YGOPRODeck, Lorcast and TCGdex: the catalog data terms for redistributed signed shards were not reviewed in this pass. | Before public release; not a blocker for single-user activation |
 | O7 | The ten Magic ledger rows that disagree with the reviewed direct-product proofs (Stage 4, owner item 4) | Next ledger pass |
 
