@@ -580,7 +580,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
 
     /// Launches with `bundled` as the app's seed until a launch is current:
     /// the first launch may install a revision for the next one.
-    private func launch(_ server: PokemonV2Server, bundled: PokemonV2Server.Release) async throws -> Int {
+    private func launch(_ server: PokemonV2Server, bundled: PokemonV2Server.Release) async throws -> Int? {
         let coordinator = try coordinator(mode: .remoteAuthority, server: server, bundled: bundled, appBundlesSeed: true)
         await coordinator.loadPersistedOrBundled()
         return await coordinator.activeCatalog.revision

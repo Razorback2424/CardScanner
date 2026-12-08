@@ -195,10 +195,31 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
         return snapshot
     }
 
+    /// How long launch binding waits out a busy collection before reporting
+    /// the game unavailable for this session.
+    static let busyCollectionWait: Duration = .seconds(10)
+
     func currentSnapshot() async -> GameCatalogSnapshot? {
         guard isCurrent() else { return nil }
-        guard let snapshot = await source.currentSnapshot() else { return accepted }
-        return try? accept(snapshot)
+        guard var snapshot = await source.currentSnapshot() else { return accepted }
+        // Launch binding marks a game unavailable for the whole session when
+        // this returns nil. A collection that is only busy (another launch
+        // write, an import) is waited out as `activationSnapshots` does:
+        // without holding the main thread, re-reading the newest revision,
+        // and bounded so a long import cannot stall launch.
+        let deadline = ContinuousClock.now + Self.busyCollectionWait
+        while true {
+            do {
+                return try accept(snapshot, timeout: .immediate)
+            } catch CollectionStoreError.collectionBusy {
+                guard ContinuousClock.now < deadline else { return nil }
+                do { try await Task.sleep(for: .milliseconds(100)) } catch { return nil }
+                guard isCurrent() else { return nil }
+                if let latest = await source.currentSnapshot() { snapshot = latest }
+            } catch {
+                return nil
+            }
+        }
     }
 
     /// Synchronous main-actor acknowledgement seam for PR 3.3+ release channels:
