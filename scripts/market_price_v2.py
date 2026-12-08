@@ -101,8 +101,13 @@ def validate_scopes(paths, scope_files):
     return scopes
 
 
-def stage(site, *, retain_history=False):
-    """Return the staged pointer; keep v1 and its capture receipts byte-identical."""
+def stage(site, *, retain_history=False, scopes_root=None):
+    """Return the staged pointer; keep v1 and its capture receipts byte-identical.
+
+    `scopes_root` names the tree whose captured scopes the prices were
+    prepared with. The Firebase backup passes the verified primary artifact,
+    because its own site carries only the v1 scopes kept for rollback clients.
+    """
     from catalog_parity import MIRROR_CATEGORIES, mirror_priced_products
 
     site = Path(site)
@@ -115,8 +120,10 @@ def stage(site, *, retain_history=False):
     files["index.json"] = index_raw
     # Bind the catalog scopes to this price build as well. The legacy scope
     # paths remain untouched for old clients and catalog publishing.
+    scopes_root = site if scopes_root is None else Path(scopes_root)
     scope_files = {
-        f"scopes/{game}.json": bounded(site / captured_scope_namespace(site, game) / SCOPE_FILE, MAX_SCOPE_BYTES)
+        f"scopes/{game}.json": bounded(scopes_root / captured_scope_namespace(scopes_root, game) / SCOPE_FILE,
+                                       MAX_SCOPE_BYTES)
         for game in CATALOG_NAMESPACES
     }
     scopes = validate_scopes(files, scope_files)

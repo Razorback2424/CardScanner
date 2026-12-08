@@ -16,11 +16,14 @@ enum PokemonCatalogAssets {
         /// `PokemonCatalogV2.Contents.checklistFingerprint` of the files inside.
         let fingerprint: String
         let root: URL
+        /// The channel revision; nil for a directory written before it was recorded.
+        var revision: Int? = nil
     }
 
     private struct Marker: Codable {
         let manifestSHA256: String
         let fingerprint: String
+        let revision: Int?
     }
 
     /// The signed v1 snapshot, kept beside the checklist directory it belongs to.
@@ -65,23 +68,29 @@ enum PokemonCatalogAssets {
 
     // MARK: - Resolution
 
-    /// The installed revision's directory when `usesInstalled` and it is complete,
-    /// otherwise the bundled seed's, written on first use.
+    /// The installed revision's directory when `usesInstalled`, it is complete
+    /// and it is newer than the bundled seed; otherwise the seed's, written on
+    /// first use.
     static func resolve(bundle: Bundle, base: URL, usesInstalled: Bool) throws -> Directory {
+        try resolve(seed: PokemonCatalogV2.packagedManifest(bundle: bundle),
+                    loadSeed: { try PokemonCatalogV2.packagedContents(bundle: bundle) },
+                    base: base, usesInstalled: usesInstalled)
+    }
+
+    /// The coordinator applies the same rule (`loadV2Authority`), so after an
+    /// app update with a newer seed, or when an installed directory is
+    /// missing, both pick one revision and neither rewrites the other's marker.
+    static func resolve(seed manifest: VerifiedCatalogManifest, loadSeed: () throws -> PokemonCatalogV2.Contents,
+                        base: URL, usesInstalled: Bool) throws -> Directory {
+        let seed = manifest.manifestEnvelopeSHA256
         let installed = usesInstalled ? installedManifestSHA256(base: base) : nil
-        if let installed, let directory = existing(base: base, manifestSHA256: installed) {
+        if let installed, let directory = existing(base: base, manifestSHA256: installed),
+           installed == seed || (directory.revision ?? .min) > manifest.payload.revision {
             prune(base: base, keeping: [installed])
             return directory
         }
-        let manifest = try PokemonCatalogV2.packagedManifest(bundle: bundle)
-        let seed = manifest.manifestEnvelopeSHA256
-        let directory: Directory
-        if let existing = existing(base: base, manifestSHA256: seed) {
-            directory = existing
-        } else {
-            directory = try materialize(PokemonCatalogV2.packagedContents(bundle: bundle), base: base)
-        }
-        prune(base: base, keeping: Set([seed, installedManifestSHA256(base: base)].compactMap { $0 }))
+        let directory = try existing(base: base, manifestSHA256: seed) ?? materialize(loadSeed(), base: base)
+        prune(base: base, keeping: Set([seed, installed].compactMap { $0 }))
         return directory
     }
 
@@ -89,7 +98,9 @@ enum PokemonCatalogAssets {
     @discardableResult
     static func materialize(_ contents: PokemonCatalogV2.Contents, base: URL) throws -> Directory {
         let sha = contents.manifest.manifestEnvelopeSHA256
-        if let existing = existing(base: base, manifestSHA256: sha) { return existing }
+        // A directory written before revisions were recorded is rewritten once,
+        // so `resolve` can order it against the bundled seed.
+        if let existing = existing(base: base, manifestSHA256: sha), existing.revision != nil { return existing }
         let fileManager = FileManager.default
         try fileManager.createDirectory(at: base, withIntermediateDirectories: true)
         var baseURL = base
@@ -108,9 +119,11 @@ enum PokemonCatalogAssets {
         }
         try contents.snapshot.write(to: scratch.appendingPathComponent(snapshotFile))
         let directory = Directory(manifestSHA256: sha, fingerprint: contents.checklistFingerprint,
-                                  root: base.appendingPathComponent(sha, isDirectory: true))
+                                  root: base.appendingPathComponent(sha, isDirectory: true),
+                                  revision: contents.revision)
         // The marker is written last: a directory without it is never used.
-        try JSONEncoder().encode(Marker(manifestSHA256: sha, fingerprint: directory.fingerprint))
+        try JSONEncoder().encode(Marker(manifestSHA256: sha, fingerprint: directory.fingerprint,
+                                        revision: directory.revision))
             .write(to: scratch.appendingPathComponent(markerFile))
         let final = directory.root
         if fileManager.fileExists(atPath: final.path) { try fileManager.removeItem(at: final) }
@@ -136,7 +149,8 @@ enum PokemonCatalogAssets {
         guard let data = try? Data(contentsOf: root.appendingPathComponent(markerFile)),
               let marker = try? JSONDecoder().decode(Marker.self, from: data),
               marker.manifestSHA256 == manifestSHA256 else { return nil }
-        return Directory(manifestSHA256: manifestSHA256, fingerprint: marker.fingerprint, root: root)
+        return Directory(manifestSHA256: manifestSHA256, fingerprint: marker.fingerprint, root: root,
+                         revision: marker.revision)
     }
 
     /// Removes directories of revisions neither in use nor installed, and abandoned scratch.

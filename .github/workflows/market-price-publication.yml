@@ -256,6 +256,7 @@ jobs:
           python3 -u scripts/market_price_rollback.py prepare --site-root publisher/site \
             --r2-inventory "$inventory" \
             --primary-pointer publisher/price-candidate/site/market-prices/v2/latest.json \
+            --scopes-root publisher/price-candidate/site \
             --state-file "$RUNNER_TEMP/firebase-v2-deploy-state.json"
           firebase deploy --only hosting:production --project "$FIREBASE_PROJECT_ID" --non-interactive
       - name: Verify published bytes from the origin
