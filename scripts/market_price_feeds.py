@@ -34,6 +34,12 @@ R2_ORIGIN = "https://catalog-staging.scan-stash.com"
 FEED_PATH = re.compile(r"tcgplayer/(2|3|68|71)/[1-9][0-9]*/(products|prices)\Z")
 CATALOG_NAMESPACES = {"one-piece": (68, "one-piece/v1"), "yugioh": (2, "yugioh/v1")}
 ONE_PIECE_V2_NAMESPACE = "one-piece/v2"
+YUGIOH_V2_NAMESPACE = "yugioh/v2"
+# Games whose prices may be prepared from their v2 catalog. The legacy scope
+# stays on R2 and in the Firebase backup for v1 rollback clients.
+V2_SCOPE_NAMESPACES = {"one-piece": ONE_PIECE_V2_NAMESPACE, "yugioh": YUGIOH_V2_NAMESPACE}
+MAX_V2_POINTER_BYTES = 64 * 1024
+MAX_V2_SHARDS = 4096
 SCOPE_FILE = "market-price-scope.json"
 MAX_SCOPE_BYTES = 4 * 1024 * 1024
 YUGIOH_LANES = {"yugioh1stEdition": "1st Edition", "yugiohUnlimited": "Unlimited", "yugiohLimited": "Limited"}
@@ -155,6 +161,10 @@ def catalog_scope(repo, site, game, *, namespace=None):
         else:
             catalog_bytes = (repo / "TradingCardScanner/YuGiOhCatalogSeed/catalog.json").read_bytes()
         rows = yugioh_rows(json.loads(catalog_bytes))
+    return scope_document(game, revision, catalog_bytes, pointer_bytes, rows)
+
+
+def scope_document(game, revision, catalog_bytes, pointer_bytes, rows):
     groups = {}
     for group, product, lane in rows:
         groups.setdefault(group, {}).setdefault(product, set()).add(lane)
@@ -163,6 +173,54 @@ def catalog_scope(repo, site, game, *, namespace=None):
                 "groups": [[group, [[product, sorted(lanes)] for product, lanes in sorted(products.items())]]
                            for group, products in sorted(groups.items())]}
     return packed(document)
+
+
+def yugioh_v2_scope(fetch):
+    """Project the price scope from R2's active Yu-Gi-Oh! v2 catalog.
+
+    The v2 publication carries no scope object, so this rebuilds one from
+    the approved pointer, the manifest it names (size and SHA-256) and every
+    shard (hash-verified and globally validated). The result is bound to the
+    pointer bytes, so a later pointer change is detected exactly as it is for
+    a published scope.
+    """
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+    from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, verify_sharded_tree
+    from yugioh_catalog_v2 import validate_yugioh_v2_assembled
+
+    pointer_bytes = fetch(f"{R2_ORIGIN}/{YUGIOH_V2_NAMESPACE}/current.json", MAX_V2_POINTER_BYTES)
+    pointer = envelope_payload(json.loads(pointer_bytes))
+    if pointer.get("game") != "yugioh" or pointer.get("status") != "approved":
+        raise ValueError("The R2 Yu-Gi-Oh v2 pointer is not an approved Yu-Gi-Oh release")
+    manifest_path = pointer["manifestPath"]
+    if manifest_path != f"{YUGIOH_V2_NAMESPACE}/manifests/{pointer['manifestSHA256']}.json":
+        raise ValueError("Invalid Yu-Gi-Oh v2 manifest path")
+    manifest_bytes = fetch(f"{R2_ORIGIN}/{manifest_path}", pointer["manifestBytes"])
+    manifest = envelope_payload(json.loads(manifest_bytes))
+    validate_pointer_manifest_pair(pointer, manifest, manifest_bytes)
+    if len(manifest["shards"]) > MAX_V2_SHARDS:
+        raise ValueError("The Yu-Gi-Oh v2 manifest names too many shards")
+    with tempfile.TemporaryDirectory(prefix="yugioh-v2-scope-") as scratch:
+        root = Path(scratch)
+        target = root / manifest_path
+        target.parent.mkdir(parents=True)
+        target.write_bytes(manifest_bytes)
+        if any(not entry["path"].startswith(f"{YUGIOH_V2_NAMESPACE}/shards/") for entry in manifest["shards"]):
+            raise ValueError("Invalid Yu-Gi-Oh v2 shard path")
+        (root / YUGIOH_V2_NAMESPACE / "shards").mkdir(parents=True)
+
+        def download(entry):
+            (root / entry["path"]).write_bytes(fetch(f"{R2_ORIGIN}/{entry['path']}", entry["bytes"]))
+
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            list(pool.map(download, manifest["shards"]))
+        # As for One Piece v2 prices: the manifest is bound to the approved
+        # pointer by size and SHA-256, and every shard by its manifest hash.
+        verified, shards = verify_sharded_tree(root, manifest_path=target, limits=limits_for_game("yugioh"),
+                                               allow_unverified_envelope_structure=True)
+        catalog = validate_yugioh_v2_assembled(verified, shards)
+    return scope_document("yugioh", pointer["revision"], manifest_bytes, pointer_bytes, yugioh_rows(catalog))
 
 
 def validate_catalog_scope(raw, game):
@@ -511,11 +569,19 @@ def check_publication_build(site, fetch=read_http):
         raise ValueError("The prepared price feed is older than the active production build")
 
 
-def write_catalog_scopes(repo, site, game=None, *, namespace=None):
+def write_catalog_scopes(repo, site, game=None, *, namespace=None, fetch=read_http):
     if namespace is not None and game is None:
         raise ValueError("An explicit price scope namespace requires a game")
     for selected in ([game] if game else CATALOG_NAMESPACES):
-        raw = catalog_scope(repo, site, selected, namespace=namespace)
+        legacy = CATALOG_NAMESPACES[selected][1]
+        if (selected == "yugioh" and namespace in (None, legacy)
+                and not (site / legacy / "current.json").is_file()):
+            # D2 retired yugioh/v1 publication, and the bundled seed has moved
+            # on to v2 revisions. Keep R2's verified legacy scope for v1
+            # rollback clients rather than projecting a new one from the seed.
+            raw = read_r2_scope(selected, legacy, fetch)
+        else:
+            raw = catalog_scope(repo, site, selected, namespace=namespace)
         validate_catalog_scope(raw, selected)
         target = site / (namespace or CATALOG_NAMESPACES[selected][1]) / SCOPE_FILE
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -525,10 +591,10 @@ def write_catalog_scopes(repo, site, game=None, *, namespace=None):
 def check_catalog_scopes(site, prepared, fetch=read_http):
     """Confirm each scope the prices were prepared with is still authoritative.
 
-    A v1 scope must equal the one the backup site carries. A One Piece price
-    build prepared from `one-piece/v2` must still match R2's active v2 scope.
-    The backup site keeps the v1 scope for v1 rollback clients and does not
-    host the v2 catalog.
+    A v1 scope must equal the one the backup site carries. A price build
+    prepared from a v2 catalog must still match R2's active v2 scope. The
+    backup site keeps the v1 scope for v1 rollback clients and does not host
+    the v2 catalog.
     """
     for game, (_, namespace) in CATALOG_NAMESPACES.items():
         backup = (site / namespace / SCOPE_FILE).read_bytes()
@@ -540,12 +606,15 @@ def check_catalog_scopes(site, prepared, fetch=read_http):
 
 
 def captured_scope_namespace(site, game):
-    if game == "one-piece" and (site / ONE_PIECE_V2_NAMESPACE / SCOPE_FILE).is_file():
-        return ONE_PIECE_V2_NAMESPACE
+    v2 = V2_SCOPE_NAMESPACES.get(game)
+    if v2 is not None and (site / v2 / SCOPE_FILE).is_file():
+        return v2
     return CATALOG_NAMESPACES[game][1]
 
 
 def read_r2_scope(game, namespace, fetch):
+    if (game, namespace) == ("yugioh", YUGIOH_V2_NAMESPACE):
+        return yugioh_v2_scope(fetch)
     pointer = fetch(f"{R2_ORIGIN}/{namespace}/current.json", 65 * 1024 * 1024, absent_ok=True)
     expected = digest(pointer) if pointer is not None else None
     raw = fetch(f"{R2_ORIGIN}/{namespace}/{SCOPE_FILE}", MAX_SCOPE_BYTES, absent_ok=True)
@@ -570,11 +639,13 @@ def read_r2_scope(game, namespace, fetch):
     return raw
 
 
-def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False):
+def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False, yugioh_v2=False):
     """Use the scopes bound to R2's own active catalogs for primary prices."""
     for game, (_, namespace) in CATALOG_NAMESPACES.items():
         if game == "one-piece" and one_piece_v2:
             namespace = ONE_PIECE_V2_NAMESPACE
+        if game == "yugioh" and yugioh_v2:
+            namespace = YUGIOH_V2_NAMESPACE
         relative = Path(namespace) / SCOPE_FILE
         raw = read_r2_scope(game, namespace, fetch)
         if namespace == ONE_PIECE_V2_NAMESPACE and json.loads(raw)["revision"] is None:
@@ -625,6 +696,8 @@ def main():
     capture.add_argument("--site-root", type=Path, required=True)
     capture.add_argument("--one-piece-v2", action="store_true",
                          help="Use the active, pointer-bound One Piece v2 price scope")
+    capture.add_argument("--yugioh-v2", action="store_true",
+                         help="Project the Yu-Gi-Oh price scope from R2's active, verified v2 catalog")
     args = parser.parse_args()
     if args.command == "prepare":
         captures = ({
@@ -645,7 +718,7 @@ def main():
     elif args.command == "write-catalog-scopes":
         write_catalog_scopes(args.repo, args.site_root, args.game, namespace=args.namespace)
     elif args.command == "capture-r2-scopes":
-        capture_r2_scopes(args.site_root, one_piece_v2=args.one_piece_v2)
+        capture_r2_scopes(args.site_root, one_piece_v2=args.one_piece_v2, yugioh_v2=args.yugioh_v2)
     else:
         check_catalog_scopes(args.site_root, args.prepared)
 
