@@ -22,7 +22,7 @@ device criterion.
 | One Piece on v2 | Signed and published 2026-12-08: revision 1, pointer `a77abd00…`, manifest `54fce004…`, plus the `one-piece/v2` price scope. Activation #168 is a draft: device gate (O2, not waived) and owner approval |
 | Pokémon on v2 | Signed and published 2026-12-08: revision 1, pointer `8e3f7cf7…`, manifest `0845f4b1…`. Activation #169 is a draft: merges after #168 (O1), device gate (O2, not waived) and owner approval |
 | Price publication workflow | `market-price-publication.yml` (#163). Two runs need verifying; see [Pricing acceptance](#pricing-acceptance) |
-| Edge caching | Cache rules for every v2 namespace: owner applies them in Cloudflare, then `verify_hosting_cache.py v2-edge` passes on both hosts. See [the update](../plans/r2-cache-verification.md#december-2026-update-every-v2-catalog-namespace) |
+| Edge caching | Done 2026-12-08: the owner applied the rules for every v2 namespace on staging, then production. `verify_hosting_cache.py v2-edge` passed on both hosts (41 checks each). The staging `live` check and production pricing and v1 spot checks were unchanged. See [the update](../plans/r2-cache-verification.md#december-2026-update-every-v2-catalog-namespace) |
 
 Final acceptance waits until every row above is done. The three earlier
 waivers covered their initial activations only; final Stage 3 acceptance
@@ -61,34 +61,63 @@ Build one combined candidate from `main` after the Pokémon activation, using
 ReleaseLocal. Record the SHA, the configuration and each game's active v2
 revision and manifest SHA-256.
 
-## One device session for O2 One Piece, O2 Pokémon and C4
+## One device session for O2 One Piece, O2 Pokémon and the C4 device protocol
 
-The two activation gates and final Stage 3 acceptance use the same protocol on
-the same device. They can share one baseline build, one candidate build and
-one device session. Running them separately would mean three candidate builds
-and three sessions that measure mostly the same thing.
+The two activation gates and the device part of final Stage 3 acceptance use
+the same protocol on the same device. They share one baseline build, one
+candidate build and one device session. Running them separately would mean
+three sessions that measure mostly the same behaviour.
+
+**What the baseline measures.** The baseline is `main` just before the
+activations. The comparison therefore measures the **incremental impact of
+activating One Piece and Pokémon**, not the whole Stage 3 migration. It must
+never be reported as a whole-migration result. Whole-migration size, storage
+and launch criteria are checked against the original pre-Stage-3 baseline in
+[Final configuration](#final-configuration).
 
 **Builds (two in total).**
 - *Baseline:* `main` before #168, ReleaseLocal. Every game on its pre-activation configuration.
-- *Candidate:* #169 rebased onto #168, built locally from that tree as ReleaseLocal. It is the configuration that will ship: all five games on v2. Record the tree hash (`git rev-parse HEAD^{tree}`).
+- *Candidate:* #169 rebased onto #168, built locally from that tree as ReleaseLocal: all five games on v2. Record the tree hash (`git rev-parse HEAD^{tree}`).
+- *Data protection:* both builds install as the owner's real app (`com.seankeller.CardScanner`) through the backup-verified installer ([iPhone acceptance](iphone-releaselocal-acceptance.md)). A side-by-side test app is ruled out by the three-app limit on free developer profiles. The protections:
+  - **Backup B0 first.** Before any install or deletion, B0 must pass every installer check: whole container, device listing match, SQLite integrity, checksums, read-only, restore set.
+  - **Independent check.** B0 is re-verified on its own: checksums, integrity, and row counts for cards, history, inventory events, price records and settings.
+  - **Restore rehearsal.** B0 is restored into a simulator container and opened by the baseline build, which must show the owner's recorded card count and value.
+  - **No collection writes during the tests.** Scans are cancelled and Browse is read-only.
+  - **Restore after the destructive step.** After the offline fresh install, the owner's data is restored from B0, and a final backup is compared with B0.
+  - **Keychain.** Its items are outside any container backup, and iOS keeps them across a same-bundle reinstall.
+  - **No exact-binary rollback.** The exact build installed before the session cannot be reinstalled, so its binary cannot be retrieved. Restoring means the original data under the baseline or candidate, both of which open it.
 
 **Session order.**
 1. Install the baseline and populate the disposable collection fixture with One Piece, Pokémon and the other games (protocol step 1). Record baseline launches, scan, Browse and footprints (steps 2–3).
 2. Install the candidate over it without deleting the app. This is the cutover drill for both games at once: both collections must survive, with no orphaned or duplicated rows. Then run an offline relaunch.
 3. Run the repeated-use loops, the footprints, the responsiveness comparison and the Jetsam and crash review once (steps 2–4). The workload already covers every game, so the numbers serve both gates and C4.
 4. Offline and live update (step 5):
-   - *Fresh offline seed launch:* delete the app, enable airplane mode, then install and launch the candidate. One Piece and Pokémon must load their signed revision 1 seeds; their bundled seed is the live revision.
+   - *Fresh offline seed launch:* with B0 verified, enable airplane mode, delete the app, then install and launch the candidate. One Piece and Pokémon must load their signed revision 1 seeds; their bundled seed is the live revision.
+   - *Populated offline cold launch:* still offline, restore the owner's user data from B0, leaving out the replaceable downloaded catalog state, and cold-launch.
    - *Real pending update:* Magic bundles revision 1, and production serves revision 2 (as of 2026-12-08). Reconnect with the app open and record the generation accepted, the consumers switching, an offline relaunch keeping it, and the update-peak storage. This exercises the same `CatalogReleaseChannel` path that One Piece and Pokémon use, with a real signed revision and no production change.
-   - *One Piece and Pokémon updates:* no newer signed revision exists, and none will be created for this run. Record their live-update step as **not tested on device**, with simulator drill evidence (`OnePieceCatalogV2Tests`, `PokemonCatalogV2Tests`). Accepting that is an owner decision; the alternative is waiting for the next natural revision of either game.
+   - *One Piece and Pokémon updates:* no newer signed revision exists, and none is created for this run, either artificially or by additional signing. Their later-revision update on device is recorded as **not tested on device — accepted by the owner on 2026-12-08**. That narrow gap is covered by the simulator drills (`OnePieceCatalogV2Tests`, `PokemonCatalogV2Tests`) and by the real signed Magic update above on the shared channel. Every other device requirement for both games still applies.
 5. Simulator record: one matched run of the same two builds (the table below).
 
 **How results map to merges.**
 - *#168:* merges on the One Piece rows and owner approval.
 - *#169:* rebased on `main` after #168 merges. It may use the same evidence only if its tree hash equals the candidate's tree hash. Otherwise, rebuild and rerun the affected checks.
-- *C4:* uses the same evidence if `main` after both merges has the same tree hash, apart from documentation. Any code change in between means a new candidate.
+- *C4:* reuses the session's behavioural device evidence for the code it covers: cutover, repeated use, memory growth, pressure, offline seed launches and the update drill. C4 is still not complete until the [final configuration](#final-configuration), with the legacy removals, passes its own checks.
 - *If Pokémon fails:* #168 can still merge on its One Piece evidence, but nothing ships until the release group is complete (see above). After the Pokémon fix, rerun the session on the new candidate.
 
-**Owner involvement.** Two things only: running the session on the device, and signing off. That includes accepting the coverage gap if the oldest supported iPhone is unavailable, and deciding the One Piece and Pokémon live-update item above. Everything else is prepared beforehand: builds, fixture list, commands and evidence folders.
+**Owner involvement.** Two things: running the session on the device, and signing off. The device-coverage gap is accepted: the session runs on an iPhone 15 Pro Max rather than the oldest supported model, which the owner accepted on 2026-12-08. Builds, the fixture list, commands and evidence folders are prepared beforehand. All Mac-side steps (installs, launch timing, memory recording, storage readings) are run for the owner.
+
+## Final configuration
+
+The shipping configuration also removes the eligible legacy v1 consumers and seeds (D4 and D5 for One Piece and Pokémon). That changes bundle size, storage, launch work and code paths, so it gets its own check before C4 sign-off:
+
+| Requirement | Check on the final configuration | Compared with |
+| --- | --- | --- |
+| Bundle | `du -sk` of the ReleaseLocal `.app` | The original pre-Stage-3 build (at most 5% growth per stage), and the activation candidate |
+| Storage | Application Support after first launch and at the update peak | Below 300 MB |
+| Launch | Matched simulator cold launches, plus five device cold launches to usable Portfolio | No regression against the original baseline or the activation candidate |
+| Regression | Full app test target, script suite, parity for each game, and one device loop with an offline relaunch | No failures; parity unchanged |
+
+Results from the activation session that removals cannot affect are reused, with their source recorded. Anything a removal touches is measured again on the final build.
 
 ## Simulator record (one matched run, for the record only)
 
