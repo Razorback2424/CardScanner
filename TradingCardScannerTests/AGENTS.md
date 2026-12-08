@@ -75,5 +75,5 @@ Select classes (or `<Class>/<testMethod>`) by changed behavior; widen to neighbo
 
 - Record source SHA (plus whether the tree was dirty), configuration, destination, selected tests, result bundle path, failures, and skips.
 - A filtered run is not complete-target evidence; say which it is.
-- Opt-in checks are gated by environment (for example `RUN_NATIVE_REFINEMENT_BENCHMARK`, `TCS_ENTITLED_INTEGRATION`). A skipped test provides no passing evidence for its behavior.
+- Opt-in checks are gated by environment (for example `RUN_NATIVE_REFINEMENT_BENCHMARK`, `RUN_CENTERING_RESEARCH_TESTS`, `RUN_CENTERING_SIMULATOR_TIMING_GATE`, `RUN_HISTORICAL_DISPUTED_GT_GATE`, `TCS_ENTITLED_INTEGRATION`). A skipped test provides no passing evidence for its behavior.
 - When a test fails, check the product contract (the relevant guide and current plan) before changing either the expectation or production code. Do not record current pass counts in this file.

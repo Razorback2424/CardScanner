@@ -38,5 +38,12 @@ void TCSCenteringForeground(const TCSCenteringPixel *lab, int width, int height,
                            TCSCenteringPixel background, float threshold,
                            long *columnCounts, long *rowCounts,
                            long *firstForeground, long *lastForeground);
+void TCSCenteringProfileScores(const TCSCenteringPixel *pixels, int width, int height,
+                              const double *originX, const double *originY, size_t sampleCount,
+                              double normalX, double normalY,
+                              const double *previousDistances, const double *currentDistances,
+                              size_t depthCount, double distanceScale,
+                              double supportThresholdFraction,
+                              double *scores, double *supports, double *scratchValues);
 
 #endif
