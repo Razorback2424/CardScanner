@@ -15,6 +15,7 @@ Subcommands
 Usage (all paths absolute; BACKUP_ROOT should be on the external SSD):
   scripts/iphone_releaselocal_install.py backup  --device UDID --backup-root DIR
   scripts/iphone_releaselocal_install.py install --device UDID --backup-root DIR --app PATH.app
+  Add --no-launch to install for an offline first-launch test.
   scripts/iphone_releaselocal_install.py catalog-report --container DIR --app PATH.app
 
 What "verified" means (every check must pass, otherwise exit non-zero):
@@ -563,7 +564,7 @@ def restore_instructions(device: str, run_dir: Path) -> str:
 """
 
 
-def install(device: str, backup_root: Path, app_path: Path) -> None:
+def install(device: str, backup_root: Path, app_path: Path, *, launch: bool = True) -> None:
     app_summary = check_app(app_path, device)
     print("App checks passed:", json.dumps(app_summary))
     run_dir = backup(device, backup_root)
@@ -579,6 +580,9 @@ def install(device: str, backup_root: Path, app_path: Path) -> None:
                                          work / "apps-after.json"))
     if after is None:
         raise Refused("Install reported success but the app is not listed afterwards")
+    if not launch:
+        print(f"Installed without launching. Backup: {run_dir}  Install logs: {work}")
+        return
 
     result = run(["xcrun", "devicectl", "device", "process", "launch", "--device", device, BUNDLE_ID])
     (work / "launch.log").write_text(result.stdout + result.stderr)
@@ -611,6 +615,7 @@ def main(argv: list[str]) -> int:
         p.add_argument("--backup-root", required=True, type=Path)
         if name == "install":
             p.add_argument("--app", required=True, type=Path)
+            p.add_argument("--no-launch", action="store_true", help="Leave the app closed after installing")
     p = sub.add_parser("catalog-report")
     p.add_argument("--container", type=Path)
     p.add_argument("--app", required=True, type=Path)
@@ -619,7 +624,7 @@ def main(argv: list[str]) -> int:
         if args.command == "backup":
             backup(args.device, args.backup_root)
         elif args.command == "install":
-            install(args.device, args.backup_root, args.app)
+            install(args.device, args.backup_root, args.app, launch=not args.no_launch)
         else:
             print_catalog_report(catalog_report(args.container, args.app))
     except (Refused, subprocess.TimeoutExpired) as refusal:

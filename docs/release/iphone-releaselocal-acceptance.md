@@ -20,6 +20,14 @@ APP="<DerivedData>/Build/Products/ReleaseLocal-iphoneos/TradingCardScanner.app" 
   scripts/install_releaselocal_on_iphone.sh
 ```
 
+For an offline first-launch drill, run the same verified in-place install
+without opening the app.
+
+```bash
+python3 -I scripts/iphone_releaselocal_install.py install --device "$DEVICE_ID" \
+  --backup-root "$BACKUP_DIR" --app "$APP" --no-launch
+```
+
 Prerequisites: the app is signed (the keychain must allow `codesign` to use
 the development key), the phone is connected, unlocked, trusted and in
 Developer Mode, and the installed app is a development build. A TestFlight or

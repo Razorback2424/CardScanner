@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import iphone_releaselocal_install as tool  # noqa: E402
@@ -159,6 +160,30 @@ class BackupTreeTests(unittest.TestCase):
         tool.make_read_only(self.container)
         with self.assertRaises(PermissionError):
             (self.container / SUPPORT / "default.store").write_bytes(b"")
+
+
+class InstallTests(unittest.TestCase):
+    def test_no_launch_still_requires_a_verified_backup_and_installs_in_place(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(tool, "INSTALLED", False), \
+                patch.object(tool, "check_app", return_value={}), \
+                patch.object(tool, "backup", side_effect=tool.Refused("backup failed")) as backup, \
+                patch.object(tool, "run") as run, patch.object(tool, "devicectl_json") as status:
+            root = Path(temp)
+            app = root / "TradingCardScanner.app"
+            with self.assertRaisesRegex(tool.Refused, "backup failed"):
+                tool.install("device", root, app, launch=False)
+            run.assert_not_called()
+
+            backup.side_effect = None
+            backup.return_value = root / "backed-up"
+            run.return_value.returncode = 0
+            run.return_value.stdout = run.return_value.stderr = ""
+            status.return_value = {"result": {"apps": [{"bundleIdentifier": tool.BUNDLE_ID}]}}
+            tool.install("device", root, app, launch=False)
+            run.assert_called_once_with(
+                ["xcrun", "devicectl", "device", "install", "app", "--device", "device", str(app)], timeout=1800
+            )
+            self.assertTrue(tool.INSTALLED)
 
 
 class NormalizeCopyTests(unittest.TestCase):
