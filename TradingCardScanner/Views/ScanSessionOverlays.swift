@@ -373,7 +373,7 @@ struct HeldDuplicateOfferView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
-                ScannerStatusBadge(tone: .added, systemName: "checkmark", size: 30)
+                ScannerStatusBadge(tone: .recognized, systemName: "doc.on.doc.fill", size: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Already added")
                         .font(.subheadline.weight(.semibold))

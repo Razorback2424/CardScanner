@@ -738,6 +738,13 @@ final class ScannerDebugVisionOverlay: ObservableObject {
 }
 #endif
 
+/// Discrete camera-side band state published from `visionQueue` only on change.
+enum ScannerBandActivity: Equatable, Sendable {
+    case ready
+    case reading
+    case duplicateHeld
+}
+
 /// Main-actor-owned values that the scanner publishes to SwiftUI.
 ///
 /// The scanner itself deliberately remains queue-oriented: AVFoundation owns a
@@ -755,6 +762,7 @@ final class CardScannerUIState: ObservableObject {
     /// ultra wide, so the toggle must not offer one.
     @Published private(set) var availableLenses: [CameraLens] = []
     @Published private(set) var scanAssistance: ScanAssistance = .none
+    @Published private(set) var bandActivity: ScannerBandActivity = .ready
     @Published private(set) var scanLight: ScanLightState = .unsupported
     /// Non-nil only after the label has earned its own confirmation window.
     @Published private(set) var slabFraming: GradedSlabEvidence?
@@ -798,6 +806,11 @@ final class CardScannerUIState: ObservableObject {
     func setScanAssistance(_ assistance: ScanAssistance) {
         guard scanAssistance != assistance else { return }
         scanAssistance = assistance
+    }
+
+    func setBandActivity(_ activity: ScannerBandActivity) {
+        guard bandActivity != activity else { return }
+        bandActivity = activity
     }
 
     func setScanLight(_ state: ScanLightState) {
@@ -993,9 +1006,13 @@ final class CardScanner: NSObject, ObservableObject {
     /// a second after this delay before its sheet can return.
     private static let priceCheckRecheckDelay: TimeInterval = 1.25
     private var didAnnounceLatchHold = false
+    private var heldRepeatBlockedByPartialRead = false
     private var activeHeldRepeatAuthorization: HeldRepeatAuthorization?
     private var heldRepeatExpiryWorkItem: DispatchWorkItem?
     private var latchEncounterID: UUID?
+    private var consumedEncounterIDs: [ScanSuppressionKey: UUID] = [:]
+    private var currentBandActivity: ScannerBandActivity = .ready
+    private var consecutiveEmptyBandFrames = 0
     private var lastAnnouncedPlausible: ScanSubject?
     private var profile: RecognitionProfile = .pokemonOnly
     private var subjectMode: ScanSubjectMode = .raw
@@ -1076,7 +1093,7 @@ final class CardScanner: NSObject, ObservableObject {
 
     /// Consecutive readings of an already-consumed card before the UI mentions it.
     /// Long enough that simply finishing a movement never triggers it.
-    private static let latchHoldHintMatches = 8
+    private static let latchHoldHintMatches = 3
 
     private struct AssistanceTextMetrics: Sendable {
         let textPixelHeight: Float?
@@ -1352,6 +1369,8 @@ final class CardScanner: NSObject, ObservableObject {
             self.markTrackerContinuityLost()
             self.cancelHeldRepeatAuthorizationOnVisionQueue()
             self.clearActiveSlab(cause: .lifecycle)
+            self.consecutiveEmptyBandFrames = 0
+            self.setBandActivityOnVisionQueue(.ready)
         }
         sessionQueue.async { [weak self] in
             self?.stopCaptureOnSessionQueue()
@@ -1559,6 +1578,8 @@ final class CardScanner: NSObject, ObservableObject {
             }
             self.isPaused = true
             self.cancelHeldRepeatAuthorizationOnVisionQueue()
+            self.consecutiveEmptyBandFrames = 0
+            self.setBandActivityOnVisionQueue(.ready)
         }
     }
 
@@ -1593,6 +1614,20 @@ final class CardScanner: NSObject, ObservableObject {
         }
     }
 
+    /// Confirms the encounter still owns the latch before showing its offer.
+    func checkHeldPresentation(
+        encounterID: UUID,
+        suppressionKey: ScanSuppressionKey,
+        completion: @escaping (Bool) -> Void
+    ) {
+        visionQueue.async { [weak self] in
+            let isHeld = self?.latchEncounterID == encounterID
+                && self?.latch.latched?.suppressionKey == suppressionKey
+                && self?.heldRepeatBlockedByPartialRead == false
+            DispatchQueue.main.async { completion(isHeld) }
+        }
+    }
+
     /// Verifies a held-card offer against the latch on the vision queue. A
     /// successful tap is an explicit permit for one next confirmation, not a
     /// claim that the old presentation physically exited.
@@ -1618,7 +1653,7 @@ final class CardScanner: NSObject, ObservableObject {
             } else if self.isPaused {
                 self.recordDiagnostic("heldRepeatAuthorizationRejectedWhilePaused")
                 result = .rejected(.recognitionPaused)
-            } else if self.activeHeldRepeatAuthorization != nil ||
+            } else if self.activeHeldRepeatAuthorization != nil || self.heldRepeatBlockedByPartialRead ||
                         self.latch.latched?.suppressionKey != authorization.expectedSuppressionKey {
                 self.recordDiagnostic("heldRepeatAuthorizationRejected")
                 result = .rejected(.cardChanged)
@@ -1705,12 +1740,27 @@ final class CardScanner: NSObject, ObservableObject {
     /// Keeps a suppressed candidate from becoming a new continuity chain. The
     /// latch remains engaged, so repeated OCR for the same visible card stays
     /// suppressed without any persistence knowledge in `CardScanner`.
-    func keepPresentationSuppressed(encounterID: UUID) {
+    func keepPresentationSuppressed(
+        encounterID: UUID,
+        rebindLatchTo committedEncounterID: UUID? = nil,
+        suppressionKey: ScanSuppressionKey? = nil
+    ) {
         visionQueue.async { [weak self] in
-            guard let self,
-                  self.trackerEncounterID == encounterID,
-                  case .provisional = self.trackerLifecycle else { return }
-            self.markTrackerContinuityLost()
+            guard let self else { return }
+            if self.trackerEncounterID == encounterID,
+               case .provisional = self.trackerLifecycle {
+                self.markTrackerContinuityLost()
+            }
+            if let committedEncounterID,
+               let suppressionKey,
+               self.latchEncounterID == encounterID,
+               self.latch.latched?.suppressionKey == suppressionKey {
+                self.latchEncounterID = committedEncounterID
+                self.consumedEncounterIDs[suppressionKey] = committedEncounterID
+                self.didAnnounceLatchHold = false
+                self.setBandActivityOnVisionQueue(.duplicateHeld)
+                self.announceLatchHoldIfNeeded(force: true)
+            }
         }
     }
 
@@ -1753,6 +1803,7 @@ final class CardScanner: NSObject, ObservableObject {
         visionQueue.async { [weak self] in
             guard let self else { return }
             self.latch.releaseAndForget()
+            self.consumedEncounterIDs.removeAll()
             self.resetConfirmationWindow()
             self.didAnnounceLatchHold = false
         }
@@ -1799,6 +1850,7 @@ final class CardScanner: NSObject, ObservableObject {
         let releasedCurrentLatch = released?.suppressionKey == key
         let encounterID = releasedCurrentLatch ? latchEncounterID : nil
         latch.forget(key)
+        consumedEncounterIDs.removeValue(forKey: key)
         if encounterID != nil {
             latchEncounterID = nil
             postCommitLabelWatch = nil
@@ -2541,12 +2593,14 @@ final class CardScanner: NSObject, ObservableObject {
         // A sustained successfully read empty band is the physical exit boundary
         // for an unconfirmed card. OCR failures never advance this timer.
         if parsed == nil, footerLines.isEmpty {
+            consecutiveEmptyBandFrames += 1
             if let since = unconfirmedEmptySince, now - since >= latch.minimumAbsenceBeforeRelatch {
                 confirmationWindow.reset()
             } else if unconfirmedEmptySince == nil {
                 unconfirmedEmptySince = now
             }
         } else {
+            consecutiveEmptyBandFrames = 0
             unconfirmedEmptySince = nil
         }
 
@@ -2584,7 +2638,10 @@ final class CardScanner: NSObject, ObservableObject {
 
         switch decision {
         case .holdingLatch:
+            heldRepeatBlockedByPartialRead = false
             announceLatchHoldIfNeeded()
+            let isCatalogMiss = latch.latched?.suppressionKey == catalogMissSuppressionKey
+            setBandActivityOnVisionQueue(isCatalogMiss ? .ready : .duplicateHeld)
 
         case let .forwardSubject(observation):
             if isLateSlabCertificationRefinement {
@@ -2593,6 +2650,8 @@ final class CardScanner: NSObject, ObservableObject {
                 // same physical presentation, so it must not become a second
                 // event.
                 resetConfirmationWindow()
+                let isCatalogMiss = latch.latched?.suppressionKey == catalogMissSuppressionKey
+                setBandActivityOnVisionQueue(isCatalogMiss ? .ready : .duplicateHeld)
                 return
             }
 
@@ -2607,12 +2666,26 @@ final class CardScanner: NSObject, ObservableObject {
                 updateSlabLabelPromptIfDue(at: now)
                 _ = confirmationWindow.observeSubject(nil)
                 announceLatchHoldIfNeeded()
+                let hasCardEvidence = observation != nil || !footerLines.isEmpty
+                if hasCardEvidence {
+                    setBandActivityOnVisionQueue(.reading)
+                } else if consecutiveEmptyBandFrames >= 2 {
+                    setBandActivityOnVisionQueue(.ready)
+                }
                 return
             }
 
             announcePlausible(observation, at: now)
 
-            guard let confirmed = confirmationWindow.observeSubject(observation) else { return }
+            guard let confirmed = confirmationWindow.observeSubject(observation) else {
+                let hasCardEvidence = observation != nil || !footerLines.isEmpty
+                if hasCardEvidence {
+                    setBandActivityOnVisionQueue(.reading)
+                } else if consecutiveEmptyBandFrames >= 2 {
+                    setBandActivityOnVisionQueue(.ready)
+                }
+                return
+            }
             PerformanceSignpost.emitEvent("twoFrameConfirmation", "ordinary")
 
             if let replaced = latch.replaceHeldCertifiedSlab(with: confirmed) {
@@ -2640,19 +2713,47 @@ final class CardScanner: NSObject, ObservableObject {
 
             // Confirmed, but the same physical card may simply never have left.
             guard latch.admits(confirmed) else {
-                // This is suppression, not a new scanning boundary. Preserve
-                // the plausible marker so a held duplicate does not keep
-                // restarting speculative catalog work.
+                // This is suppression, not a new scanning boundary. Re-engage
+                // the remembered printing so the user sees duplicate state and
+                // can authorize another copy if it is genuinely a second copy.
                 confirmationWindow.reset()
+                let previousLatched = latch.latched
+                let previousEncounterID = latchEncounterID
+                if let suppressed = latch.reengageSuppressed(matching: confirmed) {
+                    let exactRead = suppressed.suppressionKey == confirmed.suppressionKey
+                    if let previousLatched,
+                       previousLatched.suppressionKey != suppressed.suppressionKey || (!exactRead && didAnnounceLatchHold) {
+                        postCommitLabelWatch = nil
+                        if activeHeldRepeatAuthorization != nil {
+                            terminateHeldRepeatAuthorization(outcome: .cancelled)
+                        }
+                        emitLatchRelease(
+                            encounterID: previousEncounterID,
+                            suppressionKey: previousLatched.suppressionKey
+                        )
+                    }
+                    latchEncounterID = consumedEncounterIDs[suppressed.suppressionKey]
+                    heldRepeatBlockedByPartialRead = !exactRead
+                    didAnnounceLatchHold = false
+                    if exactRead {
+                        announceLatchHoldIfNeeded(force: true)
+                    }
+                    let isCatalogMiss = suppressed.suppressionKey == catalogMissSuppressionKey
+                    setBandActivityOnVisionQueue(isCatalogMiss ? .ready : .duplicateHeld)
+                }
                 return
             }
 
             latch.engage(on: confirmed, at: now)
+            heldRepeatBlockedByPartialRead = false
             latchEncounterID = nil
             didAnnounceLatchHold = false
             historicalAttempt = nil
             let encounterID = UUID()
             latchEncounterID = encounterID
+            consumedEncounterIDs[confirmed.suppressionKey] = encounterID
+            pruneConsumedEncounterIDs()
+            setBandActivityOnVisionQueue(.reading)
             if subjectMode == .slab {
                 PerformanceSignpost.emitEvent(
                     "slabEncounterAdmitted",
@@ -2683,10 +2784,12 @@ final class CardScanner: NSObject, ObservableObject {
                 updateSlabLabelPromptIfDue(at: now)
                 _ = confirmationWindow.observeSubject(nil)
                 announceLatchHoldIfNeeded()
+                setBandActivityOnVisionQueue(.reading)
                 return
             }
 
             announcePlausible(observation, at: now)
+            setBandActivityOnVisionQueue(.reading)
 
             guard let confirmed = confirmationWindow.observeSubject(observation) else { return }
             PerformanceSignpost.emitEvent("twoFrameConfirmation", "held-repeat")
@@ -2707,6 +2810,8 @@ final class CardScanner: NSObject, ObservableObject {
             historicalAttempt = nil
             let encounterID = UUID()
             latchEncounterID = encounterID
+            consumedEncounterIDs[confirmed.suppressionKey] = encounterID
+            pruneConsumedEncounterIDs()
             if let pixelBuffer {
                 seedTracker(
                     encounterID: encounterID,
@@ -2774,6 +2879,8 @@ final class CardScanner: NSObject, ObservableObject {
             let updated = ScanSubject(identifier: latched.identifier, slab: evidence,
                 inferredNameReadings: latched.inferredNameReadings, printedEdition: latched.printedEdition)
             guard latch.refineLatchedSlab(to: updated) else { return }
+            consumedEncounterIDs[updated.suppressionKey] = encounterID
+            pruneConsumedEncounterIDs()
             DispatchQueue.main.async { [weak self] in
                 self?.onGradedSlabCertificationRefined?(encounterID, latched, updated)
             }
@@ -3821,10 +3928,11 @@ final class CardScanner: NSObject, ObservableObject {
         }
     }
 
-    private func announceLatchHoldIfNeeded() {
-        guard !didAnnounceLatchHold,
-              latch.heldMatchCount >= Self.latchHoldHintMatches,
-              let latched = latch.latched else { return }
+    private func announceLatchHoldIfNeeded(force: Bool = false) {
+        guard !didAnnounceLatchHold, !heldRepeatBlockedByPartialRead,
+              force || latch.heldMatchCount >= Self.latchHoldHintMatches,
+              let latched = latch.latched,
+              latched.suppressionKey != catalogMissSuppressionKey else { return }
 
         didAnnounceLatchHold = true
         recordDiagnostic("heldDuplicateOffer")
@@ -3832,6 +3940,17 @@ final class CardScanner: NSObject, ObservableObject {
         DispatchQueue.main.async { [weak self] in
             self?.onLatchHolding?(latched, encounterID)
         }
+    }
+
+    private func pruneConsumedEncounterIDs() {
+        let validKeys = latch.consumedKeys
+        consumedEncounterIDs = consumedEncounterIDs.filter { validKeys.contains($0.key) }
+    }
+
+    private func setBandActivityOnVisionQueue(_ activity: ScannerBandActivity) {
+        guard currentBandActivity != activity else { return }
+        currentBandActivity = activity
+        updateUI { $0.setBandActivity(activity) }
     }
 
     private func emitLatchRelease(
@@ -3852,12 +3971,15 @@ final class CardScanner: NSObject, ObservableObject {
     /// Callers must be on `visionQueue`.
     private func resetObservationState() {
         unconfirmedEmptySince = nil
+        heldRepeatBlockedByPartialRead = false
+        consecutiveEmptyBandFrames = 0
         markTrackerContinuityLost()
         consecutiveVisionFailures = 0
         rebuildTextRequests()
         updateUI { $0.setRecognitionFailed(false) }
         resetConfirmationWindow()
         latch.releaseAndForget()
+        consumedEncounterIDs.removeAll()
         cancelHeldRepeatAuthorizationOnVisionQueue()
         clearActiveSlab(cause: .lifecycle)
         latchEncounterID = nil
@@ -3865,6 +3987,7 @@ final class CardScanner: NSObject, ObservableObject {
         historicalAttempt = nil
         magicHistoricalWindow.reset()
         magicHistoricalLiveWindow.reset()
+        setBandActivityOnVisionQueue(.ready)
     }
 
     private func recordDiagnostic(_ event: String) {
