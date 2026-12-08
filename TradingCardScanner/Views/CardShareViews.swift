@@ -10,8 +10,9 @@ import UIKit
 //   price, an optional asking price, and the 3-month trend when there is
 //   enough history to state one.
 //
-// Both images follow one portrait composition: artwork, identity, rarity,
-// value below a hairline, then quieter printing details and attribution.
+// Both images use a portrait composition with artwork, identity, and value,
+// then quieter printing details and attribution. Collection prices sit near
+// the name so a cropped conversation preview is more likely to show them.
 
 enum CardShareStyle {
     /// The image is drawn at this size in points and rendered at 3x, giving a
@@ -302,22 +303,6 @@ struct CollectionShareImage: View {
         (price ?? finishes.lazy.compactMap(\.price).first)?.sourceLine(now: now)
     }
 
-    private func priceAmount(_ price: CardSharePrice) -> some View {
-        Text(price.formattedAmount())
-            .font(.system(size: 27, weight: .heavy))
-            .tracking(-0.5)
-            .monospacedDigit()
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-    }
-
-    private func priceBasis(_ price: CardSharePrice) -> some View {
-        Text(price.basis)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(CardShareStyle.tertiaryText)
-            .lineLimit(1)
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             if artwork != nil {
@@ -329,7 +314,8 @@ struct CollectionShareImage: View {
             }
 
             // Artwork gives up room first; the facts never do.
-            ShareIdentityBlock(identity: finishes.isEmpty ? identity : identity.replacingFinish(nil), accent: accent)
+            ShareIdentityBlock(identity: finishes.isEmpty ? identity : identity.replacingFinish(nil), accent: accent,
+                price: finishes.isEmpty ? price : nil)
                 .layoutPriority(1)
 
             if artwork == nil {
@@ -342,23 +328,6 @@ struct CollectionShareImage: View {
                     .padding(.top, 14)
                     .overlay(alignment: .top) { ShareHairline() }
                     .padding(.top, 14)
-            } else if let price {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        priceAmount(price)
-                        Spacer(minLength: 0)
-                        priceBasis(price)
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        priceAmount(price)
-                        priceBasis(price)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .layoutPriority(1)
-                .padding(.top, 14)
-                .overlay(alignment: .top) { ShareHairline() }
-                .padding(.top, 14)
             }
 
             ShareFooter(printing: identity.edition, source: footerSource)
@@ -698,6 +667,7 @@ private struct ShareFinishSheen: View {
 private struct ShareIdentityBlock: View {
     let identity: CardShareIdentity
     let accent: ArtworkAccent?
+    var price: CardSharePrice? = nil
 
     /// `CardDetailIdentityHeader`'s dark-mode set link, before artwork colour.
     static let fallbackSetTint = Color(red: 0.30, green: 0.75, blue: 0.79)
@@ -705,6 +675,22 @@ private struct ShareIdentityBlock: View {
     private var setTint: Color {
         if let accent, !accent.isNeutral { return accent.ink }
         return Self.fallbackSetTint
+    }
+
+    private func priceAmount(_ price: CardSharePrice) -> some View {
+        Text(price.formattedAmount())
+            .font(.system(size: 27, weight: .heavy))
+            .tracking(-0.5)
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+    }
+
+    private func priceBasis(_ price: CardSharePrice) -> some View {
+        Text(price.basis)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(CardShareStyle.tertiaryText)
+            .lineLimit(1)
     }
 
     var body: some View {
@@ -719,6 +705,23 @@ private struct ShareIdentityBlock: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.bottom, 2)
+            if let price {
+                // Keep the amount with the name, rather than below the
+                // metadata where tall image previews can crop it away.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        priceAmount(price)
+                        Spacer(minLength: 0)
+                        priceBasis(price)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        priceAmount(price)
+                        priceBasis(price)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.bottom, 3)
+            }
             if identity.displaySetName != nil || designation != nil {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -1273,7 +1276,7 @@ struct CollectionShareSheet: View {
                         artworkAttempt += 1
                     }
                 }
-                CardShareButton(rendered: rendered, title: identity?.name ?? "", message: summary)
+                CardShareButton(rendered: rendered, title: identity?.name ?? "")
             }
             .padding(.horizontal, 20)
             .padding(.top, 4)
@@ -1542,7 +1545,7 @@ struct BuyCheckShareSheet: View {
                         artworkAttempt += 1
                     }
                 }
-                CardShareButton(rendered: rendered, title: identity.name, message: summary)
+                CardShareButton(rendered: rendered, title: identity.name)
             }
             .padding(.horizontal, 20)
             .padding(.top, 4)
@@ -1707,12 +1710,11 @@ private struct CardSharePreview<Content: View>: View {
 private struct CardShareButton: View {
     let rendered: UIImage?
     let title: String
-    let message: String
 
     var body: some View {
         if let rendered {
             let image = Image(uiImage: rendered)
-            ShareLink(item: image, message: Text(message), preview: SharePreview(title, image: image)) {
+            ShareLink(item: image, preview: SharePreview(title, image: image)) {
                 label(text: "Share")
             }
             .buttonStyle(.plain)

@@ -407,6 +407,29 @@ final class CardShareRenderTests: XCTestCase {
         }
     }
 
+    // The Messages screenshot motivating this change shows a centered crop
+    // close to 3:4, rather than the full 9:16 export. Attach both versions
+    // for visual review; this is not a guarantee of Messages' crop behavior.
+    func testCollectionConversationPreviewWithAndWithoutPrice() throws {
+        let rare = CardShareIdentity(name: "Pikachu ex", setCode: "30C", setName: "30th Celebration",
+            number: CardShareNumber("150/128"), badge: .finish("Holo"),
+            rarity: CardShareRarity(raw: "Special Illustration Rare", game: .pokemon))
+        for includesPrice in [true, false] {
+            let name = includesPrice ? "conversation-priced" : "conversation-unpriced"
+            let image = try checkExport(CollectionShareImage(identity: rare,
+                price: includesPrice ? price : nil, artwork: artwork(),
+                showsFinishSheen: true, now: now), name: name)
+            let full = try XCTUnwrap(image.cgImage)
+            let height = full.width * 4 / 3
+            let rect = CGRect(x: 0, y: (full.height - height) / 2, width: full.width, height: height)
+            let crop = try XCTUnwrap(full.cropping(to: rect))
+            let attachment = XCTAttachment(image: UIImage(cgImage: crop))
+            attachment.name = name + "-center-crop"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
     func testCollectionExportsEveryOwnedFinishWithAndWithoutPrices() throws {
         let labels = ["Normal", "Holo", "Reverse Holo", "Poké Ball", "Master Ball", "Cosmos Holo"]
         let lines = labels.enumerated().map { index, label in
