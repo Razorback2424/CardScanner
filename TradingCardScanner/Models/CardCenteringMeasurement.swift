@@ -669,6 +669,7 @@ struct CardCenteringRasterOrientation {
     }
 }
 
+#if DEBUG
 struct CardCenteringNativeSideEvidence: Codable, Equatable {
     let version: Int
     let frame: String
@@ -720,6 +721,7 @@ struct CardCenteringNativeLineCandidateEvidence: Codable, Equatable {
     let medianContrastRGB: Double
     let rejectionReasons: [String]
 }
+#endif
 
 enum CardCenteringPrecisionSide: String, Codable, CaseIterable, Identifiable {
     case left, top, right, bottom
@@ -989,9 +991,11 @@ struct CardCenteringMeasurement: Equatable {
         guard reviewState == .userConfirmed else { return detectionNotes }
         return detectionNotes.filter { !CardCenteringDetectionNote.isResolvedByReview($0) }
     }
+#if DEBUG
     /// Immutable evidence for the automatic proposal, not the person's later
     /// edited geometry and not a calibrated physical accuracy interval.
     var nativeRefinementEvidence: [CardCenteringNativeSideEvidence]? = nil
+#endif
     let inputRecord: CardCenteringInputRecord?
     private(set) var boundaryCandidates: [CardCenteringBoundaryCandidate]
     private(set) var referenceDefinition: CardCenteringReferenceDefinition

@@ -3996,4 +3996,81 @@ final class CardCenteringAnalyzerTests: XCTestCase {
         )
         XCTAssertEqual(analysis.measurement.coordinateMapping, analysis.coordinateMapping)
     }
+
+    func testThreeOfFourInnerBordersRecoverStartingFrameAndStayDeclined() throws {
+        // Construct a clean 5:7 card with crisp left/top/right borders, while the
+        // bottom artwork bleeds all the way to the card's bottom edge (no shallow
+        // bottom transition). 3-of-4 recovery should still propose a usable inner
+        // frame without claiming confident automatic certainty.
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 60, y: 70, width: 480, height: 672)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor(white: 0.12, alpha: 1).setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            UIColor(red: 0.92, green: 0.90, blue: 0.84, alpha: 1).setFill()
+            context.fill(card)
+            // Open-bottom printed border: crisp dark lines along left, top, and
+            // right at 26/34/26 px inset, with no bottom border line at all.
+            // Vision finds no closed inner rectangle, scalar pins at the open
+            // bottom, and 3-of-4 profile recovery estimates the bottom guide.
+            UIColor(red: 0.12, green: 0.20, blue: 0.36, alpha: 1).setFill()
+            context.fill(CGRect(x: card.minX + 26, y: card.minY + 34, width: 10, height: card.height - 68))
+            context.fill(CGRect(x: card.maxX - 36, y: card.minY + 34, width: 10, height: card.height - 68))
+            context.fill(CGRect(x: card.minX + 26, y: card.minY + 34, width: card.width - 52, height: 10))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad, "3 strong borders should still propose a starting inner frame")
+        XCTAssertTrue(measurement.hasValidFrameGeometry)
+        XCTAssertFalse(measurement.canReportRatios)
+        XCTAssertEqual(measurement.confidence.state, .declined)
+        XCTAssertTrue(
+            measurement.warnings.contains { $0.contains("estimated from the opposite border") },
+            "3-of-4 recovery should disclose the estimated edge: \(measurement.warnings)"
+        )
+    }
+
+    func testHighContrastOuterEdgeDoesNotPullInnerBorderIntoOuterCut() throws {
+        // White background + dark speckled gray border + yellow interior
+        // (mirrors modern holo/silver-border Pokémon cards on light surfaces).
+        // coherentFit must stay on the gray->yellow printed border (~26/34 px),
+        // never drifting outward onto the white->gray outer cut edge.
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 40, y: 40, width: 520, height: 728)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            UIColor(white: 0.32, alpha: 1).setFill()
+            context.fill(card)
+            // Subtle inner-border texture speckles inside the gray border.
+            UIColor(white: 0.45, alpha: 1).setFill()
+            for row in stride(from: Int(card.minY) + 4, to: Int(card.maxY) - 4, by: 6) {
+                for col in stride(from: Int(card.minX) + 4, to: Int(card.maxX) - 4, by: 6) {
+                    if (row + col) % 12 == 0 {
+                        context.fill(CGRect(x: col, y: row, width: 2, height: 2))
+                    }
+                }
+            }
+            UIColor(red: 0.96, green: 0.86, blue: 0.25, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.minX + 26,
+                y: card.minY + 34,
+                width: card.width - 52,
+                height: card.height - 68
+            ))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad)
+        XCTAssertEqual(measurement.leftBorderDistance, 26, accuracy: 4)
+        XCTAssertEqual(measurement.rightBorderDistance, 26, accuracy: 4)
+        XCTAssertEqual(measurement.topBorderDistance, 34, accuracy: 4)
+        XCTAssertEqual(measurement.bottomBorderDistance, 34, accuracy: 4)
+    }
 }
