@@ -1,5 +1,15 @@
 # Yu-Gi-Oh! implementation and verification
 
+**Magnificent Maestros market observations — 2026-12-08 (issue #159).**
+Twelve of the 18 Grand Master Rares remain TCGplayer-listed for First
+Edition. The 2026-12-06 capture behind signed revision 2 recorded a market
+price for MAMS-EN005, MAMS-EN011 and MAMS-EN016. Their membership therefore
+moved from `providerListing` to `providerMarket`. Decision O6 ships no new
+bundled quote, so the catalog correctly keeps these memberships without a
+quote. No listing was lost: revisions 1 through 3 carry the same 12 listed
+and 6 independently reviewed printings. The test now counts both
+quote-less provider lanes and pins the three market observations.
+
 **Regional, prize and Magnificent Maestros reconciliation — 2026-11-12.**
 The bundle now contains 47,956 printings, of which 47,917 have a selectable
 edition. The 435 new entries include 267 Magnificent Maestros printings,
