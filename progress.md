@@ -1,3 +1,28 @@
+# 2026-12-08 — Pokémon checklists, finish evidence and certifications from v2 (C3)
+
+Every Pokémon checklist, finish evidence and finish certification file now
+comes from the v2 seed or, under remote authority, the installed revision. The
+five certifications (battle decks, deck-exclusive normals, Delta Reign,
+McDonald's 2026, prize packs) join the `finish-evidence` shard. Checklist and
+finish files travel as exact text. `legacy-finish-evidence.json` pins the
+SHA-256 of specific checklist files, and a re-serialized copy silently dropped
+those reviewed repairs: the first regression run showed 28 failures across
+finish evidence, Delta Reign, McDonald's 2026 and collector-scope Browse.
+`PokemonCatalogAssets` writes a revision's files once, keyed by manifest
+SHA-256. That takes 0.77 s on the first launch of a build in the Debug
+simulator, and later launches resolve in 4 ms. A revision that changes the
+files installs for the next launch, so the registry and the files switch
+together. The app no longer bundles `PokemonChecklistSnapshot/`, the v1
+snapshot or the certification files. The seed keeps the signed v1 envelope as
+the v1 baseline and rollback anchor. The ReleaseLocal app drops from 291,096 KB
+to 271,384 KB. The repository copies stay as v1 publisher inputs until
+activation. The revision 1 preflight was regenerated (unsigned manifest
+`85a91ac5…`, anchor `b2009131…`, 22,112,985 shard bytes); parity is unchanged
+at 32,428 printings. 1,653 app tests across the Pokémon, Browse, pricing,
+scanner, collection and app-surface suites pass with 3 skipped, and 117 script
+tests pass. Simulator evidence only; activation still waits for One Piece and
+the device gate.
+
 # 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
 
 The app can now read Pokémon from the shared v2 channel. v2 stays off until

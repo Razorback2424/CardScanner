@@ -5,6 +5,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        // Pokémon checklist files are written from the bundled seed on the
+        // first launch of a build; start that before any screen needs them.
+        PokemonCatalogAssets.prepare()
         PerformanceSignpost.measureLaunch("Launch.backgroundTaskRegistration") {
             BackgroundPriceRefresh.register()
         }
