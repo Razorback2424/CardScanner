@@ -26,6 +26,7 @@ extension UIImage {
 /// oriented-native until acceptance. Used by the disabled development path
 /// and the native detail loupe; it cannot establish physical boundary truth.
 enum CardCenteringNativeRefiner {
+#if DEBUG
     enum Strategy: String, Codable {
         case legacySinglePeak = "native_v1_single_peak"
         case coherentCandidates = "native_v2_coherent_candidates"
@@ -37,6 +38,7 @@ enum CardCenteringNativeRefiner {
         let geometryOrientedNative: [CardCenteringPoint]
         let source: String
     }
+#endif
     struct Crop {
         let image: UIImage
         let originOrientedNative: CardCenteringPoint
@@ -93,6 +95,7 @@ enum CardCenteringNativeRefiner {
         return Crop(image: rendered, originOrientedNative: origin, width: cg.width, height: cg.height, rgba: bytes)
     }
 
+#if DEBUG
     struct Result {
         let inner: CardCenteringQuad?
         let evidence: [CardCenteringNativeSideEvidence]
@@ -270,8 +273,10 @@ enum CardCenteringNativeRefiner {
         guard !values.isEmpty else { return 0 }
         let sorted = values.sorted(); return sorted[sorted.count / 2]
     }
+#endif
 }
 
+#if DEBUG
 extension CardCenteringNativeRefiner {
     private struct Peak {
         let progress: Double
@@ -541,6 +546,7 @@ extension CardCenteringNativeRefiner {
         if fits.count > limit { fits.removeLast(fits.count - limit) }
     }
 }
+#endif
 
 enum CardCenteringAnalyzerError: LocalizedError {
     case unreadableImage
@@ -1690,7 +1696,8 @@ enum CardCenteringAnalyzer {
                 InnerProfileResult(
                     quad: scaled($0.quad, x: scalar.outputScaleX, y: scalar.outputScaleY),
                     support: $0.support,
-                    hasCurvedEdge: $0.hasCurvedEdge
+                    hasCurvedEdge: $0.hasCurvedEdge,
+                    inferredSide: $0.inferredSide
                 )
             }
         } else {
@@ -1758,7 +1765,7 @@ enum CardCenteringAnalyzer {
             detectedInnerReference = .artWindow
             detectedInnerSupport = 0.5
             innerSource = .scalarInner
-        } else if let profileInnerResult {
+        } else if let profileInnerResult, profileInnerResult.inferredSide == nil {
             detectedInnerQuad = profileInnerResult.quad
             detectedInnerReference = .artWindow
             detectedInnerSupport = profileInnerResult.support
@@ -1788,6 +1795,20 @@ enum CardCenteringAnalyzer {
             detectedInnerReference = .artWindow
             detectedInnerSupport = 0.5
             innerSource = .scalarInner
+        } else if let profileInnerResult {
+            // 3-of-4 partial profile recovery: only used when neither Vision nor
+            // scalar produced a complete 4-sided inner frame, so a user still gets
+            // 3 accurate starting edges instead of starting from scratch.
+            detectedInnerQuad = profileInnerResult.quad
+            detectedInnerReference = .artWindow
+            detectedInnerSupport = profileInnerResult.support
+            innerSource = .profile
+            if profileInnerResult.hasCurvedEdge {
+                notes.append(CardCenteringDetectionNote.curvedPrintedBorder)
+            }
+            if profileInnerResult.inferredSide != nil {
+                notes.append("One inner edge was estimated from the opposite border. Check and adjust if needed.")
+            }
         } else {
             detectedInnerQuad = nil
             detectedInnerReference = .none
@@ -1821,9 +1842,9 @@ enum CardCenteringAnalyzer {
         if detectedInnerQuad == nil, !notes.contains(where: { $0.contains("inner reference") }) {
             notes.append(CardCenteringDetectionNote.noGradeableInnerReference)
         }
-        var nativeEvidence: [CardCenteringNativeSideEvidence]? = nil
         try Task.checkCancellation()
 #if DEBUG
+        var nativeEvidence: [CardCenteringNativeSideEvidence]? = nil
         var nativeLocalRefinementSeconds: Double? = nil
         if Self.activeDiagnostics?.options.nativeLocalRefinementEnabled == true,
            let selected = detectedInnerQuad {
@@ -1891,7 +1912,8 @@ enum CardCenteringAnalyzer {
             outer: finalOuterQuad,
             inner: finalInnerQuad,
             innerSupport: finalInnerSupport,
-            innerIsApproximation: innerSource == .profile && profileInnerResult?.hasCurvedEdge == true,
+            innerIsApproximation: innerSource == .profile
+                && (profileInnerResult?.hasCurvedEdge == true || profileInnerResult?.inferredSide != nil),
             notes: notes,
             rectification: finalRectification
         )
@@ -1947,7 +1969,9 @@ enum CardCenteringAnalyzer {
         let detectorPositionalConsistency = measurement.positionalConsistency
 #endif
         measurement.refreshWarnings()
+#if DEBUG
         measurement.nativeRefinementEvidence = nativeEvidence
+#endif
         try Task.checkCancellation()
 #if DEBUG
         stageTimings.resultConstruction += CFAbsoluteTimeGetCurrent() - resultStart
@@ -3724,11 +3748,14 @@ enum CardCenteringAnalyzer {
         let frameEnclosedCard = quads.indices.dropFirst().filter { candidateIndex in
             let frame = quads[0]
             let candidate = quads[candidateIndex]
+            // Every corner of a true image-frame crop boundary sits on an image
+            // edge; checking `.min()` previously allowed a single tight margin
+            // on a normally framed card to promote its printed border to outer.
             let frameMargin = frame.points.map { point in
                 let horizontal = min(point.x, Double(width) - point.x) / Double(max(width, 1))
                 let vertical = min(point.y, Double(height) - point.y) / Double(max(height, 1))
                 return min(horizontal, vertical)
-            }.min() ?? 1
+            }.max() ?? 1
             let areaRatio = abs(polygonArea(candidate.points)) / max(largestArea, .ulpOfOne)
             let candidateAspectResidual = aspectResidual(candidate)
             let candidateCenter = midpoint(candidate.points)
@@ -4066,6 +4093,15 @@ enum CardCenteringAnalyzer {
 
     private enum ProfileSide: Int, CaseIterable {
         case left, top, right, bottom
+
+        var opposite: ProfileSide {
+            switch self {
+            case .left: .right
+            case .right: .left
+            case .top: .bottom
+            case .bottom: .top
+            }
+        }
     }
 
     private struct ProfileFrame {
@@ -4124,6 +4160,7 @@ enum CardCenteringAnalyzer {
         let quad: CardCenteringQuad
         let support: Double
         var hasCurvedEdge = false
+        var inferredSide: ProfileSide? = nil
     }
 
     private struct ProfileEdgeFit {
@@ -4171,6 +4208,7 @@ enum CardCenteringAnalyzer {
         let score: Double
     }
 
+#if DEBUG
     private struct FrontBottomCandidate {
         let line: GeometryLine
         let geometry: [CardCenteringPoint]
@@ -4184,7 +4222,6 @@ enum CardCenteringAnalyzer {
         let alternatives: [FrontBottomCandidate]
     }
 
-#if DEBUG
     private struct FrontJointSelectionResult {
         let quad: CardCenteringQuad
         let candidate: FrontBottomCandidate
@@ -4238,6 +4275,11 @@ enum CardCenteringAnalyzer {
             (0.10, 0.25), (0.10, 0.50), (0.10, 0.75),
             (0.90, 0.25), (0.90, 0.50), (0.90, 0.75)
         ])
+        let outerBorder = averageRGB(at: [
+            (0.02, 0.25), (0.02, 0.50), (0.02, 0.75),
+            (0.98, 0.25), (0.98, 0.50), (0.98, 0.75)
+        ])
+        let outerBorderBrightness = luminance(outerBorder)
         let top = averageRGB(at: [(0.50, 0.10)])
         let centre = averageRGB(at: [(0.50, 0.50)])
         let lowerCentre = averageRGB(at: [(0.50, 0.90)])
@@ -4279,7 +4321,13 @@ enum CardCenteringAnalyzer {
         if winner.kind == .pokemonClassic {
             secondaryGatePassed = centralPatchBrightness >= 0.42
         } else {
-            secondaryGatePassed = centralPatchWarmth >= 35 && edgeBlueDominance <= -8
+            // Classic Magic backs have a dark black outer border and a dark
+            // brown Deckmaster interior. Requiring dark border + non-bright
+            // interior prevents warm yellow/orange front cards from matching.
+            secondaryGatePassed = centralPatchWarmth >= 35
+                && edgeBlueDominance <= -8
+                && outerBorderBrightness <= 0.35
+                && centralPatchBrightness <= 0.62
         }
 #if DEBUG
         Self.registeredBackIdentityDiagnosticSink?(CardCenteringBackIdentityDiagnostic(
@@ -4618,6 +4666,7 @@ enum CardCenteringAnalyzer {
         )
     }
 
+#if DEBUG
     /// Finds coherent horizontal inner transitions over the full front-card
     /// depth range. It deliberately emits a ledger of alternatives and leaves
     /// joint semantic selection to the later REQ-044 phase; generating the
@@ -4776,7 +4825,6 @@ enum CardCenteringAnalyzer {
             return lhsScore < rhsScore
         }) else { return nil }
 
-#if DEBUG
         if let candidateLedger = Self.activeCandidateLedger {
             for alternative in alternatives {
                 candidateLedger.append(
@@ -4794,12 +4842,10 @@ enum CardCenteringAnalyzer {
                 )
             }
         }
-#endif
 
         return FrontBottomCandidateResult(candidate: selected, alternatives: alternatives)
     }
 
-#if DEBUG
     /// One bounded REQ-044 experiment: retain the independently selected
     /// profile/semantic edges, replace only the front-bottom edge with each
     /// generated art-window candidate, and rank the resulting quads with the
@@ -5058,34 +5104,72 @@ enum CardCenteringAnalyzer {
             }
             var scores = [Double](repeating: 0, count: depthSampleCount)
             var supports = [Double](repeating: 0, count: depthSampleCount)
-            for index in normalizedDepths.indices {
-                let depth = normalizedDepths[index]
-                let previousDepth = max(normalizedDepthStart, depth - radiusNormalized)
-                let currentDepth = min(normalizedDepthEnd, depth + radiusNormalized)
-                var values: [Double] = []
-                values.reserveCapacity(samples)
-                for sampleIndex in 0..<samples {
-                    let progress = progressValues[sampleIndex]
-                    let previous = samplePixel(
-                        pixels,
-                        width: width,
-                        height: height,
-                        at: frame.map { $0.point(origin: origins![sampleIndex], distance: previousDistances![index]) }
-                            ?? point(side: side, progress: progress, normalizedDepth: previousDepth)
-                    )
-                    let current = samplePixel(
-                        pixels,
-                        width: width,
-                        height: height,
-                        at: frame.map { $0.point(origin: origins![sampleIndex], distance: currentDistances![index]) }
-                            ?? point(side: side, progress: progress, normalizedDepth: currentDepth)
-                    )
-                    values.append(Double(distance(previous, current)) * distanceScale)
+            if let frame, let origins, let previousDistances, let currentDistances {
+                let originX = origins.map(\.x)
+                let originY = origins.map(\.y)
+                var scratchValues = [Double](repeating: 0, count: samples)
+                pixels.withUnsafeBufferPointer { pixelBuffer in
+                    originX.withUnsafeBufferPointer { oxBuffer in
+                        originY.withUnsafeBufferPointer { oyBuffer in
+                            previousDistances.withUnsafeBufferPointer { prevBuffer in
+                                currentDistances.withUnsafeBufferPointer { currBuffer in
+                                    scores.withUnsafeMutableBufferPointer { scoreBuffer in
+                                        supports.withUnsafeMutableBufferPointer { supportBuffer in
+                                            scratchValues.withUnsafeMutableBufferPointer { scratchBuffer in
+                                                TCSCenteringProfileScores(
+                                                    pixelBuffer.baseAddress,
+                                                    Int32(width),
+                                                    Int32(height),
+                                                    oxBuffer.baseAddress,
+                                                    oyBuffer.baseAddress,
+                                                    samples,
+                                                    frame.normalX,
+                                                    frame.normalY,
+                                                    prevBuffer.baseAddress,
+                                                    currBuffer.baseAddress,
+                                                    depthSampleCount,
+                                                    distanceScale,
+                                                    numericalParameters.profileSupportThresholdFraction,
+                                                    scoreBuffer.baseAddress,
+                                                    supportBuffer.baseAddress,
+                                                    scratchBuffer.baseAddress
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
-                let score = values.isEmpty ? 0 : median(values)
-                scores[index] = score
-                let supportThreshold = max(1.5, score * numericalParameters.profileSupportThresholdFraction)
-                supports[index] = Double(values.filter { $0 >= supportThreshold }.count) / Double(samples)
+            } else {
+                for index in normalizedDepths.indices {
+                    let depth = normalizedDepths[index]
+                    let previousDepth = max(normalizedDepthStart, depth - radiusNormalized)
+                    let currentDepth = min(normalizedDepthEnd, depth + radiusNormalized)
+                    var values: [Double] = []
+                    values.reserveCapacity(samples)
+                    for sampleIndex in 0..<samples {
+                        let progress = progressValues[sampleIndex]
+                        let previous = samplePixel(
+                            pixels,
+                            width: width,
+                            height: height,
+                            at: point(side: side, progress: progress, normalizedDepth: previousDepth)
+                        )
+                        let current = samplePixel(
+                            pixels,
+                            width: width,
+                            height: height,
+                            at: point(side: side, progress: progress, normalizedDepth: currentDepth)
+                        )
+                        values.append(Double(distance(previous, current)) * distanceScale)
+                    }
+                    let score = values.isEmpty ? 0 : median(values)
+                    scores[index] = score
+                    let supportThreshold = max(1.5, score * numericalParameters.profileSupportThresholdFraction)
+                    supports[index] = Double(values.filter { $0 >= supportThreshold }.count) / Double(samples)
+                }
             }
 
             let valid = scores.indices.filter {
@@ -5106,8 +5190,8 @@ enum CardCenteringAnalyzer {
             )
             let candidates = valid.filter { index in
                 scores[index] >= threshold
-                    && scores[index] >= scores[max(valid.first ?? index, index - 1)]
-                    && scores[index] >= scores[min(valid.last ?? index, index + 1)]
+                    && scores[index] >= scores[max(0, index - 1)]
+                    && scores[index] >= scores[min(scores.count - 1, index + 1)]
                     && supports[index] >= 0.24
             }
             let shallow = candidates.filter {
@@ -5133,6 +5217,9 @@ enum CardCenteringAnalyzer {
             func coherentFit(at index: Int) -> ProfileEdgeFit? {
                 let anchor = normalizedDepths[index]
                 let localRadius = 4 * radiusNormalized
+                let minimumSearchDepth = requestedBand?.lowerBound ?? 0.02
+                let maximumSearchDepth = requestedBand?.upperBound ?? 0.12
+                let minimumBeforeDepth = requestedBand == nil ? 0.015 : normalizedDepthStart
                 let progress = (0..<31).map { progressStart + progressSpan * Double($0) / 30 }
                 typealias Observation = (point: CardCenteringPoint, strength: Double, bin: Int, progress: Double, depth: Double)
                 var observations: [Observation] = []
@@ -5140,7 +5227,9 @@ enum CardCenteringAnalyzer {
                     var best: (point: CardCenteringPoint, strength: Double, score: Double, depth: Double)?
                     for step in -12...12 {
                         let depth = anchor + localRadius * Double(step) / 12
-                        guard depth >= normalizedDepthStart, depth <= normalizedDepthEnd else { continue }
+                        guard depth >= max(normalizedDepthStart, minimumSearchDepth),
+                              depth <= min(normalizedDepthEnd, maximumSearchDepth),
+                              depth - radiusNormalized >= minimumBeforeDepth else { continue }
                         let before = samplePixel(pixels, width: width, height: height,
                             at: point(side: side, progress: along, normalizedDepth: depth - radiusNormalized))
                         let after = samplePixel(pixels, width: width, height: height,
@@ -5376,12 +5465,34 @@ enum CardCenteringAnalyzer {
         var supports: [ProfileSide: Double] = [:]
         var observedLines: [ProfileSide: GeometryLine] = [:]
         var hasCurvedEdge = false
+        var missingSides: [ProfileSide] = []
         for side in ProfileSide.allCases {
-            guard let result = profile(for: side) else { return nil }
-            depths[side] = result.depth
-            supports[side] = result.support
-            observedLines[side] = result.line
-            hasCurvedEdge = hasCurvedEdge || result.isCurved
+            if let result = profile(for: side) {
+                depths[side] = result.depth
+                supports[side] = result.support
+                observedLines[side] = result.line
+                hasCurvedEdge = hasCurvedEdge || result.isCurved
+            } else {
+                missingSides.append(side)
+            }
+        }
+        var inferredSide: ProfileSide?
+        if missingSides.count == 1,
+           let missingSide = missingSides.first,
+           let oppositeDepth = depths[missingSide.opposite],
+           (0.02...0.12).contains(oppositeDepth) {
+            let foundSupports = ProfileSide.allCases.compactMap { $0 == missingSide ? nil : supports[$0] }
+            let averageFoundSupport = foundSupports.reduce(0, +) / Double(max(foundSupports.count, 1))
+            guard foundSupports.count == 3,
+                  foundSupports.allSatisfy({ $0 >= 0.30 }),
+                  averageFoundSupport >= 0.38 else {
+                return nil
+            }
+            depths[missingSide] = oppositeDepth
+            supports[missingSide] = 0.24
+            inferredSide = missingSide
+        } else if !missingSides.isEmpty {
+            return nil
         }
 
         let edgeProgress = stride(from: 0.15, through: 0.85, by: 0.05).map { Double($0) }
@@ -5457,7 +5568,12 @@ enum CardCenteringAnalyzer {
             recordFailure(nil, "profile_support_too_low", profileSupport: support)
             return nil
         }
-        return InnerProfileResult(quad: inner, support: support, hasCurvedEdge: hasCurvedEdge)
+        return InnerProfileResult(
+            quad: inner,
+            support: support,
+            hasCurvedEdge: hasCurvedEdge,
+            inferredSide: inferredSide
+        )
     }
 
     private static func interpolate(

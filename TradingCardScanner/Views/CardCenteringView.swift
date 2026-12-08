@@ -110,6 +110,7 @@ final class CardCenteringViewModel: ObservableObject {
 
     @Published private(set) var nativeSourceData: Data?
     private var nativeDetailCache: (revision: Int, rect: CGRect, crop: CardCenteringNativeRefiner.Crop)?
+    private var nativeSourceImageCache: (revision: Int, image: UIImage)?
     @Published private(set) var precisionEditReason: String?
     private var precisionUndo: CardCenteringMeasurement?
     private var precisionStart: CardCenteringMeasurement?
@@ -367,6 +368,7 @@ final class CardCenteringViewModel: ObservableObject {
 
         nativeSourceData = nil
         nativeDetailCache = nil
+        nativeSourceImageCache = nil
         precisionUndo = nil
         precisionStart = nil
         precisionEditReason = nil
@@ -429,13 +431,27 @@ final class CardCenteringViewModel: ObservableObject {
     var canUndoPrecisionEdit: Bool { precisionUndo != nil }
     var canResetPrecisionEdits: Bool { precisionStart.map { $0 != measurement } ?? false }
 
+    func releaseNativeDetailCache() {
+        nativeDetailCache = nil
+        nativeSourceImageCache = nil
+    }
+
     func nativeDetailCrop(in rect: CGRect) -> CardCenteringNativeRefiner.Crop? {
         guard let data = nativeSourceData, !rect.isNull, !rect.isInfinite else { return nil }
         let key = rect.integral
         if let cached = nativeDetailCache, cached.revision == imageRevision, cached.rect == key { return cached.crop }
-        let crop = autoreleasepool { () -> CardCenteringNativeRefiner.Crop? in
-            guard let source = UIImage(data: data) else { return nil }
-            return CardCenteringNativeRefiner.crop(source: source, orientedRect: key)
+        let source: UIImage?
+        if let cachedSource = nativeSourceImageCache, cachedSource.revision == imageRevision {
+            source = cachedSource.image
+        } else if let decoded = UIImage(data: data) {
+            nativeSourceImageCache = (imageRevision, decoded)
+            source = decoded
+        } else {
+            source = nil
+        }
+        guard let source else { return nil }
+        let crop = autoreleasepool {
+            CardCenteringNativeRefiner.crop(source: source, orientedRect: key)
         }
         if let crop { nativeDetailCache = (imageRevision, key, crop) }
         return crop
@@ -1123,6 +1139,18 @@ private struct GuidedCardCenteringView: View {
                         }
                     }
                 }
+            } else if let image = model.image, model.isAnalyzing {
+                ZStack {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(0.35)
+                        .padding()
+                    ProgressView("Measuring…")
+                        .padding(20)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 CenteringStartScreen(
                     isAnalyzing: model.isAnalyzing,
@@ -1202,12 +1230,6 @@ private struct GuidedCardCenteringView: View {
         .onChange(of: model.selectedPhoto) {
             Task { await model.loadSelectedPhoto() }
         }
-        .onChange(of: model.measurement?.canReportRatios) { _, canReport in
-            if canReport == false {
-                isOuterExpanded = true
-                isInnerExpanded = true
-            }
-        }
 #if DEBUG
         .task {
             let arguments = ProcessInfo.processInfo.arguments
@@ -1272,6 +1294,7 @@ private struct GuidedCardCenteringView: View {
         }
         .onDisappear {
             model.retireExportFile()
+            model.releaseNativeDetailCache()
             exportURL = nil
             exportedSnapshot = nil
         }
@@ -2820,6 +2843,7 @@ private struct CenteringMetric: View {
     }
 }
 
+#if DEBUG
 /// The image/guide composition is kept as a separate internal view so its
 /// transform can be exercised with injected geometry without invoking the
 /// detector.
@@ -2895,3 +2919,4 @@ struct CardCenteringImage: View {
         .allowsHitTesting(false)
     }
 }
+#endif
