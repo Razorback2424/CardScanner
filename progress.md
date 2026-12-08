@@ -1,3 +1,39 @@
+# 2026-12-08 — Requirement ledger reconciled with GitHub
+
+The completion ledger now matches `main` at `b21969d2`. Yu-Gi-Oh! Track B
+is marked complete. One Piece stays Partial: its v2 genesis work, including
+the rev 9 seed refresh, is in [#141](https://github.com/Razorback2424/CardScanner/pull/141).
+Pokémon stays Partial at inventory. The Stage 5 publication and removal rows
+are Partial. A single C3 Pokémon section replaces the preparation text from
+[#140](https://github.com/Razorback2424/CardScanner/pull/140). The ledger also
+records the Yu-Gi-Oh! D2 inventory and the Magic D3 status in
+[#154](https://github.com/Razorback2424/CardScanner/pull/154). The key and
+delivery tables in `docs/catalog-delivery.md` now list the One Piece v2 and
+Pokémon v2 rows.
+
+# 2026-12-07 — Yu-Gi-Oh! Track B accepted
+
+[#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the
+exact reviewed revision 3 source and its signed hosted manifest. All 644
+shards rebuilt against that manifest. Quote reconciliation and collection
+compatibility passed. ProfileLocal ran 76 focused tests with zero failures
+and one opt-in live-price skip. In ReleaseLocal the bundle grew 0.046% and
+six measured launches per seed had median times of 4.970 s before and
+4.863 s after. D2 remains a separate cleanup decision.
+
+# 2026-12-07 — Lorcana revision 1 published and activated
+
+The formal local dry run on `782ba5a6` matched the reviewed asset
+`847051842` and pointer digest `2a415dfc…`. After owner approval,
+publication uploaded the 20 shards, signed manifest and pointer.
+Both hosts served the same signed revision and bundled ancestry anchor.
+The pointer was served `no-cache` and the 21 immutable objects passed
+size, hash and cache checks on both hosts. Thaw restored all five
+workflows and deployment environments. The owner separately approved
+activation and waived Lorcana's device gate. [#151](https://github.com/Razorback2424/CardScanner/pull/151)
+merged after all ten focused ProfileLocal tests and four configuration
+checks passed.
+
 # 2026-12-07 — Local publication of Yu-Gi-Oh! revision 3 and the One Piece revision 9 backup
 
 GitHub refused to cancel or delete two queued runs, so `scripts/publish_catalog_locally.sh freeze`

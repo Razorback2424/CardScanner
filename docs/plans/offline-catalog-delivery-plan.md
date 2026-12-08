@@ -150,10 +150,12 @@ physical iPhone gates.
 
 ### Stage 3 physical-device acceptance (owner decision, November 30)
 
-**December 6 owner decision.** The remaining manual device checks are skipped
-for the current implementation stage. The November 30 protocol below stays
-available for a later rollout decision. Only observed device results count
-as passed.
+**Owner decisions.** The December 6 waiver covered the initial Yu-Gi-Oh! and
+Magic activations. A separate December 7 waiver covered Lorcana. One Piece,
+Pokémon and final Stage 3 acceptance require the protocol below or their own
+explicit waiver. The
+[completion plan](offline-catalog-delivery-completion.md#owner-decisions-and-actions)
+records the active decisions.
 
 | Criterion | Required evidence / pass condition |
 | --- | --- |

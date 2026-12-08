@@ -1,8 +1,9 @@
 # Offline catalog delivery · completion plan
 
-**Status** · current, 2026-12-07. Reconciled against `origin/main` at
-`498b5a3f`, the [Yu-Gi-Oh! revision 2 live readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07)
-and the [Stage 4 cutover evidence](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06).
+**Status** · current, 2026-12-08. Reconciled against `origin/main` at
+`b21969d2` (after #142 and #153), the open PRs #140, #141 and #154, the
+[production handoff](offline-catalog-production-handoff.md) and the
+[Stage 4 cutover evidence](offline-catalog-delivery-stage-4.md#cutover-reconciliation-against-main-2026-12-06).
 The [delivery plan](offline-catalog-delivery-plan.md) and its stage documents
 still govern each requirement.
 
@@ -30,16 +31,16 @@ The ledger has four states:
 | 3.6 · memory candidates G, H′, I (#96–#110) | Waived (O3, 2026-12-06) | Stacked drafts. The consolidated #110 conflicts with `main`. Measured simulator gain: about 487 → 426 MB peak. They are optimizations toward an aspirational target, not gates. See owner decision O3. |
 | 3.7 · Yu-Gi-Oh! authority cutover, collection upgrade test, offline relaunch | Complete except device evidence (waived, O2) | [#127](https://github.com/Razorback2424/CardScanner/pull/127) and the activation [#128](https://github.com/Razorback2424/CardScanner/pull/128) merged 2026-12-07. |
 | 3.7 · Yu-Gi-Oh! v2 revision 1 published and verified | Complete | #124; [handoff](yugioh-v2-first-publication.md). |
-| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 | Partial | The revision M + 1 builder, signed-seed refresh and owned-printing checks are on `main` (#131, #133–#135, #143). Owner-signed revision 2 is live and all prior printing identities resolve. The quote audit, draft revision 3 and remaining acceptance checks are in the [revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07). |
-| 3.8 · Lorcana on the v2 channel | Partial | C1 implementation and local acceptance merged in [#139](https://github.com/Razorback2424/CardScanner/pull/139). Production pin, publication and activation remain; see [C1 status](#c1--lorcana-status-2026-12-07). |
-| 3.8 · One Piece on the v2 channel | Partial | Signed v1 revision 8 is live. [Revision 9](https://github.com/Razorback2424/CardScanner/actions/runs/47878028147) passed signed-artifact preflight and awaits publication approval. [#141](https://github.com/Razorback2424/CardScanner/pull/141) losslessly round-trips the exact signed revision 9 envelope into 67 v2 shards. C2 rollout uses the final published v1 baseline after C1. |
-| 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Outstanding | Live on the signed v1 pointer and snapshot; the newest checked-in production payload is `publisher/pokemon/production/revision-25`. |
+| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 (Track B) | Complete | Builder, seed refresh and owned-printing checks (#131, #133–#135, #143). Revision 3 is live on both hosts with all 644 shards verified and the 149 historical quotes restored; Unlimited Inaba White Rabbit is the one approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the signed revision 3 seed (manifest `3ab1ed66…`); bundle +0.046%, no launch regression (simulator). |
+| 3.8 · Lorcana on the v2 channel | Activated, device gate waived for Lorcana | Both hosts serve signed revision 1 and [#151](https://github.com/Razorback2424/CardScanner/pull/151) enabled remote authority. See [C1 status](#c1--lorcana-status-2026-12-07). |
+| 3.8 · One Piece on the v2 channel | Partial (C2 steps 1, 3–6 ready in #141) | Final signed v1 revision 9 (`5fe6bcd0…`) is live on R2 and backed up to Firebase; strict rollback readiness passed. [#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles revision 9 as the seed, generates its lossless 67-shard v2 seed, and adds the reader, shadow and authority coordinator, drills and shared-publisher support. Remaining: O4 key, revision 1 signing and publication, the signed seed, activation (O1) and the device gate or waiver (O2). See [C2 status](#c2--one-piece-status-2026-12-08). |
+| 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Partial (inventory only) | Live on the signed v1 pointer and snapshot. The carry-over inventory is in [#140](https://github.com/Razorback2424/CardScanner/pull/140); no builder, reader or seed exists yet. |
 | 3.9 · Stage 3 budget and device sign-off | Outstanding | Needs the device protocol, or an explicit owner waiver for each stage. |
 | 4.0–4.9 · Magic builder, ledger, reader, seed, channel, pricing, Browse, scan, publication | Complete | #125–#127 are on `main`. The ledger (8,556 rows, every row dispositioned), D9 holds, daily refresh and outage reporting landed in #127. Seed growth was 3.42%, with no cold-launch regression in the simulator measurements. |
 | 4.10 · Magic cutover and acceptance | Complete, initial device evidence waived | [#129](https://github.com/Razorback2424/CardScanner/pull/129) activated `remote-authority` on December 7. Shadow parity is automated in `magic-catalog.yml`. The O2 waiver applies to this initial activation. |
 | P5 · Scryfall data rules | Owner decision recorded, one question open | [Assessment](offline-catalog-delivery-stage-4.md#p5--scryfall-data-rules-assessment-owner-2026-12-06). Public redistribution of processed catalog files is still ambiguous. |
-| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared workflow published Yu-Gi-Oh! revision 2. Magic's daily refresh uses the shared tool. Separate price publication and the later game rollouts remain open. |
-| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Outstanding | Ordered per game below. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
+| Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared tool published Yu-Gi-Oh! revisions 2 and 3 and Lorcana revision 1 (Actions or the local fallback, #150). Magic's daily refresh uses it. One Piece joins in #141. Separate price publication and Pokémon remain open. |
+| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Partial | Done: the standalone Yu-Gi-Oh! v2 publisher (#147) and Lorcana's duplicate plain catalog and local-review delivery code in Release (#153). In progress: Magic D3 (#154, draft). Outstanding: D2, the rest of D4, D5. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
 | Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Partial | The [reference](../catalog-delivery.md) is on `main`. Archiving superseded per-game hosting sections remains open. |
 
 **Baseline versus regression.** One failure in the #127 CI run, `JustTCGContractTests.testExactMagicProductLookupAcrossAllReviewedReleaseFamilies`, was an interaction with the ported D9 table, not a baseline failure. The contract test now runs with an empty hold table. A new test pins the hold for the ten reviewed proofs the ledger flags (`4f97b619`); those ten rows are listed for the next ledger pass. The known full-suite baseline failures (LR03 centering, StoreKit and others) are tracked in the [documentation audit](documentation_audit.md) and are not migration regressions.
@@ -73,6 +74,8 @@ A2 and A3 are independent. Each reverts on its own.
 
 ### Track B · Yu-Gi-Oh! recovery (before any Yu-Gi-Oh! legacy removal)
 
+**Complete.** B1–B3 are on `main`; #142 closed the track on 2026-12-07.
+
 | PR | Content | Acceptance |
 | --- | --- | --- |
 | B1 | **v2 corrective publication.** `yugioh_catalog_v2.py build` prepares revision N+1 and `publish_catalog.py yugioh` verifies the signed candidate and publishes it to R2. `catalog_roll_forward.py` stays v1-only. | The app verifies the transition, with all prior printing identities preserved and a capture date that does not go backwards. A publisher dry run verifies the signed tree. |
@@ -102,17 +105,18 @@ The order puts the lowest risk first:
 
 #### C1 · Lorcana status (2026-12-07)
 
-Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af87923` and stacked on #138. Not merged.
+Implementation [#139](https://github.com/Razorback2424/CardScanner/pull/139), production pin [#149](https://github.com/Razorback2424/CardScanner/pull/149) and the local publisher's seed anchor fix [#150](https://github.com/Razorback2424/CardScanner/pull/150) are merged.
 
 **Done (steps 1–6):**
 - **Builder.** `scripts/lorcana_catalog_v2.py` shards the reviewed seed (`discovery.json` plus `market.json`) with `catalog_sharding.py`. It writes a metadata shard, a canonical-card shard, the exact `discovery.json` bytes as a supplement, and one shard per provider set code: 20 shards in all. There is no hosted v1 to transition from. Approved revision 1 anchors to the app's generated bundled manifest through `checkpointBaseSHA256`. Revision N + 1 names its parent and is refused when it breaks the app's `LorcanaPhysicalCatalog.validateTransition` rules. `catalog_parity.py lorcana` now reads v2 trees, published manifests and the app seed.
-- **Pin slot.** `LorcanaCatalogV2Keys.productionPins` is empty. While it is empty the bootstrap builds no channel, so production use is refused. Tests sign with a fixed test key. No production key exists (O4).
+- **Production pin.** `LorcanaCatalogV2Keys.productionPins` includes `lorcana-production-2026-12-07-01`. The owner signed revision 1 with its dedicated key.
 - **Seed.** The "Generate Lorcana v2 Seed" build phase writes `LorcanaCatalogV2Seed`: the unsigned bundled manifest plus raw-DEFLATE shards, as Magic's seed does. The plain `LorcanaCatalogSeed` stays bundled and remains the authority until activation and the D4 removal. Simulator Debug app: 739,572 KB → 741,424 KB, **+0.25%** (simulator).
-- **Reader and modes.** `LorcanaCatalogV2` rebuilds the same records and hands them to the unchanged `LorcanaDiscoveryCatalog`. The seed reproduces the plain catalog's discovery and registry generations exactly. `LorcanaCatalogV2Coordinator` runs `shadowValidation`, which downloads and checks revisions without installing them, or `remoteAuthority`, which installs only after the collection accepts. `LORCANA_CATALOG_V2_ENABLED` and `LORCANA_CATALOG_V2_ROLLOUT_MODE` are unset in every configuration, so v2 is off.
+- **Reader and modes.** `LorcanaCatalogV2` rebuilds the same records and hands them to the unchanged `LorcanaDiscoveryCatalog`. The seed reproduces the plain catalog's discovery and registry generations exactly. `LorcanaCatalogV2Coordinator` can run `shadowValidation`, which downloads and checks revisions without installing them. Production uses `remoteAuthority` and installs a revision only after the collection accepts it.
 - **Gates.** Parity against the plain seed reports no change: 19 sets and 3,576 printings across the app seed, the tree and the published manifest. `CollectionPrintingBaselineTests` resolves all holdable Lorcana printings from both the plain seed and the v2 seed. `LorcanaCatalogV2Tests` covers the collection upgrade with an offline relaunch, plus these drills: fresh offline install, provider 509 and timeout, corrupt pointer, manifest and shard, unanchored and unpinned revisions, dropped printings, low disk, and interrupted activation reconciled on relaunch.
 
 - **Seed refresh and ancestry.** A committed `LorcanaCatalogSeed/hosted-manifest.json` (an approved hosted revision's signed manifest) makes the build bundle that exact envelope, and the build fails unless the committed seed rebuilds its payload exactly. The app verifies it against the production pin and treats its revision as the baseline: an older revision never installs, a stored older revision is superseded, and a pointer naming the bundled revision downloads nothing. Every revision carries all earlier revisions in `ancestors` and keeps the generated seed's `checkpointBaseSHA256`, so installs anchored to either seed keep updating. Python and Swift tests cover the generated-seed install upgrading to a refreshed app, a fresh install of the refreshed app, rollback refusal and an unpinned bundled signature.
 - **No double decode.** In remote authority the launch prewarm and registration use only the v2 seed (`LorcanaCatalogV2Seed.main`); the plain catalog is never decoded. Shadow validation and v2-off keep the plain catalog as authority and prewarm it, as before. Without a production pin, authority mode falls back to the plain catalog, and the prewarm follows that.
+- **Release cleanup (D4, part).** [#153](https://github.com/Razorback2424/CardScanner/pull/153) removed the duplicate plain Lorcana catalog and the local-review delivery code from Release and ReleaseLocal. Debug keeps the parity inputs and review fixtures on purpose.
 - **Shared publication (D1).** Stacked on #138: `publish_catalog.py lorcana` (pin read from `LorcanaCatalogV2Keys.productionPins`, refusing while empty; anchor from `lorcana_catalog_v2.py anchor`, so a refreshed seed is picked up; no genesis), `lorcana/v2` in the R2 publisher and cache purge namespaces, Lorcana shard-content validation in `validate_sharded_catalog_content`, and `lorcana` in `catalog-publication.yml`. No Lorcana-specific workflow.
 - **Integration against main.** The shared publisher contains Lorcana support
   and independently verifies the original Yu-Gi-Oh! revision 1 anchor.
@@ -141,10 +145,30 @@ Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af8792
   Release on the simulator. The signed authority mode and physical-device
   protocol remain activation gates.
 
-**Remaining before activation:**
-1. **O4.** Generate the Lorcana production key, commit only its public pin in `LorcanaCatalogV2Keys.productionPins`, and sign revision 1 from `build --status approved --bundled-seed-dir TradingCardScanner/LorcanaCatalogSeed`. Publish it with `publish_catalog.py lorcana` and the shared workflow (dry run, then publish).
-2. **Activation PR.** Needs owner approval (O1-style), the sequential activation order, and the device gate or its own waiver (O2, not waived for Track C). Device cold launch and memory are still unmeasured.
-3. **O6.** See the Lorcana finding below. The data-use questions remain open and must be resolved before public release.
+**Publication.** The owner approved asset `847051842` after the formal local dry run from `782ba5a6`. Publication uploaded 20 shards, the signed manifest and the pointer. Both hosts passed signature, bundled-anchor, object hash and cache checks. Thaw restored all five workflows and deployment environments.
+
+**Activation.** The owner approved [#151](https://github.com/Razorback2424/CardScanner/pull/151) and explicitly waived Lorcana's physical-device gate. The PR passed all ten focused Swift tests and all four production-configuration checks before merging at `43d0686f`. Device cold launch and memory remain unmeasured. One Piece, Pokémon and Stage 3 still require their own device evidence or waivers. The data-use questions below remain public-release blockers.
+
+#### C2 · One Piece status (2026-12-08)
+
+[#141](https://github.com/Razorback2424/CardScanner/pull/141) holds steps 1 and 3–6; publication and activation remain.
+
+- **Baseline.** The app bundled signed revision 4 while production served revision 9, so a v2 genesis built from the bundled file would have moved installs backwards. #141 bundles the exact signed revision 9 envelope (`5fe6bcd0…`, 7,031 printings, 2,969 canonical cards). The CI parity step accepts the revision 4 → 9 changes through an exact-digest allowlist: no printing, card or product is removed. The seed holds marketplace mappings but no price values, the same kind of data revision 4 carried (O6).
+- **Builder.** `one_piece_catalog_v2.py` writes 67 shards (62 sets) and rebuilds the signed payload exactly. `candidate` writes the approved, unsigned revision 1 anchored to the bundled seed. `catalog_parity.py one-piece` reads v2 trees.
+- **Seed.** A build phase generates `OnePieceCatalogV2Seed`; a committed `hosted-manifest.json` makes it bundle that exact signed manifest.
+- **Reader and modes.** `OnePieceCatalogV2` reassembles the unchanged `OnePieceCatalogRelease` and validates it with the existing candidate validator. With `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE` unset, v1 stays authority. Shadow validation keeps v1 as authority and decodes only v1; remote authority decodes only the v2 seed and refuses to start without a signed seed. The v2 pin refuses the v1 production key.
+- **Gates (simulator).** `OnePieceCatalogV2Tests` covers the cutover of an existing collection, including raw and PSA-graded rows and a managed quote, with an offline relaunch. It also runs these drills: fresh offline install; provider 509 and timeout; corrupt pointer, manifest and shard; unanchored and unpinned revisions; a dropped set; low disk; interrupted activation reconciled on relaunch; signed-seed refresh and ancestry. Results and measurements are in #141.
+- **Price scope.** Prices stay bound to `one-piece/v1` until activation. After it, price preparation captures `one-piece/v2` (`capture-r2-scopes --one-piece-v2`). Quotes are keyed by printing and mapping identity, which the transition preserves.
+- **Remaining.** O4 key and pin; revision 1 signing, dry run and publication ([production handoff](offline-catalog-production-handoff.md), One Piece section added in #141); the signed seed; activation (O1); the device gate or a waiver (O2). The two Sleeptids OP18-093 exceptions stay ordinary maintenance.
+
+#### C3 · Pokémon preparation
+
+[#140](https://github.com/Razorback2424/CardScanner/pull/140) recorded the carry-over contract; this section supersedes its text.
+
+- **Today's delivery.** A signed `v1/current.json` pointer (`PokemonCatalogUpdateClient`), the bundled `PokemonCatalogRelease/` (signed release plus `pokemon-catalog-snapshot.json`) and `PokemonChecklistSnapshot/` (checklists, finish coverage, finish minimums, legacy finish evidence, reviewed artwork and energy lists).
+- **Baseline at `782ba5a6`.** 157 checklist sets and 32,428 printing and finish rows; 78 signed snapshot sets and 6,943 signed printing inputs; `finish-coverage.json` SHA-256 `ab6094ca0dcd27f8f68620835b001c6af6e838200b608719dd82e9f7d011e9ef`. These figures are a baseline, not a freeze: reconcile them against the final migration baseline.
+- **Carry over unchanged.** Every holdable printing ID, the finish certifications and `finish-coverage.json`, the battle deck, Delta Reign, prize pack and McDonald's decisions, and the marketplace mappings. TCGdex stays the price provider; the catalog embeds no TCGCSV prices.
+- **Separation.** The price-authority and scanner-band integration branch and the owner's uncommitted `Config/PokemonCatalogProduction.xcconfig` stay out of C3, which starts from a clean branch.
 
 ### Track D · Stage 5 consolidation
 
@@ -158,6 +182,34 @@ Branch `claude/lorcana-v2-channel-0bc4b1` (PR #139), cut from `main` at `5af8792
 | D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
 
+**D2 inventory (2026-12-08).** No D2 branch exists. In the v2 bootstrap,
+the read of an installed v1 release (`legacyV1StoreRootURL`,
+`legacyBaselineRevision`, `legacyBaselineAnchors`) still protects installs
+that hold a newer v1 revision than the bundled seed, so it stays until no
+supported client can hold one. The removal candidates are the standalone
+v1 coordinator (`YuGiOhCatalogCoordinator.swift`, `yugioh/v1` endpoint),
+the v1-only rollout modes and the `yugioh/v1` price-scope reads. The
+`yugioh/v1` hosting, restore and rollback scripts belong to D5 and D6.
+
+**D3 status (2026-12-08).** [#154](https://github.com/Razorback2424/CardScanner/pull/154)
+merges cleanly with `main`. In Release and ReleaseLocal the Magic coordinator
+always uses v2 authority and the legacy release store, update client and
+envelope activation compile only in Debug, for characterization tests. The
+workflow's legacy shadow parity step moved into `catalog_parity.py magic`,
+which now fails on any Browse, scan or routing mismatch. The rest of this
+section is the original dependency review. Remove
+`legacy-live`, `remote-validation-only` and the Magic v1 release store and
+update client together with their app callers in runtime registration,
+Browse, scanner and pricing. Verify that the signed bundled v2 seed and
+collection-gated v2 activation still serve each consumer after the move.
+Remove the workflow's legacy shadow parity step only after checking what
+its fixture proves about printing identities and exact-product authority.
+The Firebase rollback site still restores Magic v1 in the shared hosting
+pipeline. Keep those restore inputs, published history, and shared
+signed-release infrastructure through the later hosting dependency sweep.
+The initial Magic device waiver is recorded. D3 still needs owner
+approval for removal.
+
 **D1/D7 progress (2026-12-07).**
 
 Yu-Gi-Oh! revision 2 published successfully through the shared workflow
@@ -165,14 +217,18 @@ Yu-Gi-Oh! revision 2 published successfully through the shared workflow
 [approved dry run 47867002219](https://github.com/Razorback2424/CardScanner/actions/runs/47867002219)).
 This satisfied the operational gate. [#147](https://github.com/Razorback2424/CardScanner/pull/147)
 retired the standalone publisher.
-Track B remains open. The comparison with the signed revision 1 tree found
-150 missing provider quotes. Hold the revision 2 bundled seed and D2 pending
-the price reconciliation and the remaining Track B checks. See the
-[revision 2 readback](yugioh-v2-first-publication.md#revision-2-publication-and-readback-2026-12-07).
+Both hosts serve Yu-Gi-Oh! revision 3. Comparing all three signed trees
+confirmed that revision 3 restored 149 exact historical quotes. The
+independently reviewed Unlimited Inaba White Rabbit evidence is the sole
+approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142)
+bundles the signed revision 3 seed and closes Track B. ProfileLocal ran 76
+focused tests with zero failures and one live-price skip. The matched ReleaseLocal
+simulator bundle grew 0.046% and median launch to content initialization was
+4.970 s before and 4.863 s after. D2 still requires separate cleanup approval.
 
 The [production handoff](offline-catalog-production-handoff.md) records the
-exact Yu-Gi-Oh! revision 3 signing inputs, the verified One Piece revision 9
-publication inputs and the separate Lorcana key and publication steps.
+completed publications and their original inputs. One Piece revision 9 and its
+price scope match on R2 and Firebase Hosting. The [strict rollback-readiness run](https://github.com/Razorback2424/CardScanner/actions/runs/47938217819) passed all three jobs. C2 can proceed using this signed release.
 
 Done:
 - [`docs/catalog-delivery.md`](../catalog-delivery.md), the shared publishing tool `scripts/publish_catalog.py` and the shared workflow `catalog-publication.yml` cover Yu-Gi-Oh! and Magic.
@@ -190,8 +246,8 @@ Still open:
 
 | ID | Item | Needed before |
 | --- | --- | --- |
-| O1 | Approve each activation, Yu-Gi-Oh! (#128) and Magic (#129) | A2, A3 |
-| O2 | Device gate: run the November 30 protocol, or explicitly waive it for this stage. This plan does not carry the December 6 waiver forward. | A2, A3, and each Track C activation |
+| O1 | Approve each activation. Yu-Gi-Oh! (#128), Magic (#129) and Lorcana (#151) are approved and merged. | One Piece and Pokémon activations |
+| O2 | Device gate: run the November 30 protocol or record a separate explicit waiver. Yu-Gi-Oh!, Magic and Lorcana have their recorded waivers. | One Piece, Pokémon and final Stage 3 acceptance |
 | O3 | 3.6 memory candidates. Recommendation: close the One Piece candidates (#98, #99, #106, #109) as superseded by C2. Keep the Yu-Gi-Oh! ones (#96, #97, #103) closed unless the device protocol shows memory pressure or termination. Close #110 as a validation branch. | Before C2 starts |
 | O4 | Dedicated production signing keys and pins for Lorcana, One Piece v2 and Pokémon v2. Generated and held by the owner; never committed. | Each C group's publication |
 | O5 | Approve Firebase Hosting retirement after the window, plus the historical-release inventory | D6 |
@@ -203,7 +259,7 @@ Still open:
 The owner approved O1 and waived O2, and delegated O3–O7 to the project manager under the guiding principle.
 
 - **O1 · approved and merged 2026-12-07.** #127, then #128 (Yu-Gi-Oh!) and #129 (Magic), each as its own merge commit so either can be reverted alone. At the owner's direction they merged on local test evidence while the slow `ios-catalog` reruns were still pending. Every other check had passed, and the earlier runs showed only a known centering timing flake and two job timeouts with no test failures.
-- **O2 · waived for A2 and A3 only.** The November 30 device protocol is not required for the Yu-Gi-Oh! and Magic activations. The waiver does not extend to the Track C activations or the C4 sign-off. Each Track C activation needs the protocol or its own explicit waiver. No device evidence exists for these activations, so no physical-device readiness is claimed.
+- **O2 · December 6 waiver for A2 and A3.** The waiver covered the initial Yu-Gi-Oh! and Magic activations. The separate December 7 Lorcana waiver is recorded under C1. Physical-device readiness remains unmeasured for those activations.
 - **O3 · closed, not merged.** The One Piece candidates (#98, #99, #106, #109) close as superseded by C2. The Yu-Gi-Oh! candidates (#96, #97, #103) close as deferred and reopen only if device testing shows memory pressure or termination. #110 closes as a validation branch. The branches stay.
 - **O4 · generated per game at publication.** Each Track C group gets a dedicated production key when its first publication is ready. This follows the Magic and Yu-Gi-Oh! precedent: the private half goes only to the publishing secret and an owner-held offline backup, and only the public pin is committed. The owner is told where the backup is before the first signed publication.
 - **O5 · conditionally approved.** Retire Firebase Hosting no earlier than 2027-01-05, and only after the dependency sweep finds no remaining hosting references. Historical releases are exported to an archive before shutdown and are not deleted. Functions, Firestore and App Check stay. The sweep and inventory are reported before the hosting site is disabled.
