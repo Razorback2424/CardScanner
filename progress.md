@@ -1,3 +1,15 @@
+# 2026-12-08 — Pokémon v2 sharder (C3 groundwork)
+
+`scripts/pokemon_catalog_v2.py` shards the three bundled Pokémon v1 inputs into
+the shared v2 layout and rebuilds them exactly. Those inputs are the signed
+release, the snapshot its digests bind, and the checklist directory with finish
+coverage, minimums, legacy evidence and reviewed lists. The result is 203 shards
+(18.75 MB, largest 0.59 MB): one per provider set, plus metadata, finish evidence
+and unassigned rarities. It covers 157 checklist sets and 32,428 printings, from
+v1 revision 26. Marketplace mappings stay in app code and publisher inputs.
+Seven focused tests pass. The reader, seed and publication follow, in the order
+the C3 plan sets.
+
 # 2026-12-08 — One Piece v2 production pin committed
 
 The owner generated the dedicated One Piece v2 key. Its public pin
