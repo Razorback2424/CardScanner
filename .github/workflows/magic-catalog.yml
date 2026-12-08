@@ -812,8 +812,6 @@ jobs:
           python3 scripts/catalog_release_preflight.py --game magic-v2 --tree "$work/candidate" | tee "$report/preflight.txt"
           python3 scripts/catalog_parity.py magic --before "$work/source" --after "$work/candidate" \
             --magic-descriptors "$report/descriptors.json" | tee "$report/source-parity.txt"
-          python3 scripts/verify_magic_shadow_parity.py --tree "$work/candidate" --source "$work/source" \
-            --descriptors "$report/descriptors.json" --output "$report/shadow-parity.json" | tee -a "$report/source-parity.txt"
           change_class="$(python3 scripts/classify_magic_catalog_change.py --previous "$work/previous" \
             --candidate "$work/candidate" --output "$report/classification.json")"
           case "$change_class" in

@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 
 actor MagicCatalogUpdateClient {
@@ -128,3 +129,4 @@ actor MagicCatalogUpdateClient {
             .save(to: file)
     }
 }
+#endif

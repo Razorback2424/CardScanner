@@ -53,6 +53,7 @@ enum MagicCatalogV2Bootstrap {
         return nil
     }
 
+    static let productionBaseURL = URL(string: "https://catalog.scan-stash.com")!
     static let stagingBaseURL = URL(string: "https://catalog-staging.scan-stash.com")!
 
     /// The site the v2 pointer is read from. Local-signing builds may point at
@@ -62,10 +63,7 @@ enum MagicCatalogV2Bootstrap {
            [stagingBaseURL.absoluteString, stagingBaseURL.absoluteString + "/"].contains(raw) {
             return stagingBaseURL
         }
-        if let raw, let url = URL(string: raw), MagicCatalogUpdateClient.isAllowedOrigin(url) {
-            return url
-        }
-        return MagicCatalogUpdateClient.productionBaseURL
+        return productionBaseURL
     }
 
     static func originBase(bundle: Bundle) -> URL {
@@ -120,10 +118,14 @@ enum MagicCatalogV2Bootstrap {
     /// The Magic coordinator the app runs. The local catalog is built on first
     /// use, so a flagged launch does not inflate the seed before Portfolio.
     static func configuredCoordinator(bundle: Bundle = .main) -> MagicCatalogCoordinator {
+        #if DEBUG
         let mode = MagicCatalogRolloutMode.configured
         guard isEnabled(bundle: bundle), mode != .legacyLive else {
             return MagicCatalogCoordinator(rolloutMode: mode)
         }
+        #else
+        let mode = MagicCatalogRolloutMode.remoteAuthority
+        #endif
         return MagicCatalogCoordinator(rolloutMode: mode, localCatalog: {
             localCatalog(rolloutMode: mode, bundle: bundle)
         })

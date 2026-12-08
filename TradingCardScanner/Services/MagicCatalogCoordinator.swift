@@ -28,9 +28,11 @@ actor MagicCatalogCoordinator {
         case rejected(Error)
     }
 
-    private let store: MagicCatalogReleaseStore
-    private let client: MagicCatalogUpdateClient
+    #if DEBUG
+    private let store: MagicCatalogReleaseStore?
+    private let client: MagicCatalogUpdateClient?
     private let keys: [MagicCatalogSignatureVerifier.PinnedKey]
+    #endif
     private let rolloutMode: MagicCatalogRolloutMode
     private var activeRegistry: MagicCatalogRegistry
     private var activeRevision: Int?
@@ -50,9 +52,10 @@ actor MagicCatalogCoordinator {
         localAuthorityEventTask?.cancel()
     }
 
+    #if DEBUG
     init(
-        store: MagicCatalogReleaseStore = MagicCatalogReleaseStore(),
-        client: MagicCatalogUpdateClient = MagicCatalogUpdateClient(),
+        store: MagicCatalogReleaseStore? = nil,
+        client: MagicCatalogUpdateClient? = nil,
         keys: [MagicCatalogSignatureVerifier.PinnedKey] = MagicCatalogSignatureVerifier.pinnedKeys,
         rolloutMode: MagicCatalogRolloutMode = .configured,
         localCatalog: (@Sendable () -> MagicCatalogV2Coordinator?)? = nil
@@ -66,6 +69,14 @@ actor MagicCatalogCoordinator {
         // (D8). Legacy live never builds one.
         self.makeLocalCatalog = rolloutMode == .legacyLive ? nil : localCatalog
     }
+    #else
+    init(rolloutMode: MagicCatalogRolloutMode = .remoteAuthority,
+         localCatalog: (@Sendable () -> MagicCatalogV2Coordinator?)? = nil) {
+        self.rolloutMode = rolloutMode
+        self.activeRegistry = .bundledSeed
+        self.makeLocalCatalog = localCatalog
+    }
+    #endif
 
     /// Whether shadow mode runs with Magic v2 on, even if its seed failed to
     /// load. Shadow then never falls back to the unhosted v1 release.
@@ -222,7 +233,11 @@ actor MagicCatalogCoordinator {
     private func performInitialLoad() async {
         didPerformInitialLoad = true
         guard rolloutMode == .remoteAuthority else {
-            activeRegistry = store.recoverFromBundledSeed()
+            #if DEBUG
+            activeRegistry = store?.recoverFromBundledSeed() ?? .bundledSeed
+            #else
+            activeRegistry = .bundledSeed
+            #endif
             activeRevision = nil
             return
         }
@@ -235,24 +250,27 @@ actor MagicCatalogCoordinator {
                 }
                 Self.logger.info("Loaded Magic v2 catalog revision \(revision)")
             } else {
-                activeRegistry = store.recoverFromBundledSeed()
+                activeRegistry = .bundledSeed
                 activeRevision = nil
-                Self.logger.info("Using bundled Magic v1 catalog fallback")
+                Self.logger.info("Using bundled Magic set metadata fallback")
             }
             return
         }
+        #if DEBUG
+        guard let store else { return }
         await store.load(keys: keys)
         if let stored = await store.activeRelease {
             guard activeRevision.map({ stored.release.revision > $0 }) ?? true else { return }
             activeRegistry = stored.registry
             activeRevision = stored.release.revision
-            await client.useVerifiedETag(for: stored.envelope, from: store.pointerETagURL)
+            await client?.useVerifiedETag(for: stored.envelope, from: store.pointerETagURL)
             Self.logger.info("Loaded persisted Magic catalog revision \(self.activeRevision ?? 0)")
         } else if activeRevision == nil {
             activeRegistry = store.recoverFromBundledSeed()
             activeRevision = nil
             Self.logger.info("Using bundled Magic catalog seed")
         }
+        #endif
     }
 
     func refresh() async -> RefreshResult {
@@ -270,6 +288,8 @@ actor MagicCatalogCoordinator {
             guard let local = await localCatalogCoordinator() else { return .notModified }
             return await mapLocalRefreshResult(await local.refresh(), from: local)
         }
+        #if DEBUG
+        guard let store, let client else { return .notModified }
         let fetched: MagicCatalogUpdateClient.FetchResult
         do {
             fetched = try await client.fetch()
@@ -295,6 +315,9 @@ actor MagicCatalogCoordinator {
             }
             return result
         }
+        #else
+        return .notModified
+        #endif
     }
 
     func refreshAtLaunch() async {
@@ -353,7 +376,9 @@ actor MagicCatalogCoordinator {
         }
     }
 
+    #if DEBUG
     func activateEnvelope(_ envelope: MagicCatalogReleaseEnvelope) async -> RefreshResult {
+        guard let store else { return .notModified }
         await loadPersistedOrBundled()
         let verified: MagicCatalogRelease
         do {
@@ -409,6 +434,7 @@ actor MagicCatalogCoordinator {
         }
         return .activated(event)
     }
+    #endif
 
     private func publishActivatedRegistry(
         _ nextRegistry: MagicCatalogRegistry,
@@ -504,6 +530,7 @@ actor MagicCatalogCoordinator {
     }
     #endif
 
+    #if DEBUG
     private func validateAndDiscard(_ envelope: MagicCatalogReleaseEnvelope) async -> RefreshResult {
         do {
             let release = try MagicCatalogSignatureVerifier.verify(
@@ -516,6 +543,7 @@ actor MagicCatalogCoordinator {
             return .rejected(error)
         }
     }
+    #endif
 
     private func removeContinuation(id: UUID) {
         continuations.removeValue(forKey: id)

@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 import os
 
@@ -46,8 +47,7 @@ actor MagicCatalogReleaseStore {
 
     nonisolated func recoverFromBundledSeed() -> MagicCatalogRegistry { .bundledSeed }
 
-    #if DEBUG
     var currentSlotRelease: StoredRelease? { get async { await core.currentSlotRelease } }
     func reset() async { await core.reset() }
-    #endif
 }
+#endif
