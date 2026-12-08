@@ -1,3 +1,11 @@
+# 2026-12-08 — Combined device session: candidate installed on the owner's iPhone
+
+- Backups B0, B1 and B2 of the owner's full app container were taken and verified on the T7 SSD; B0's full restore was rehearsed in the simulator. The original installed build is preserved read-only.
+- Baseline (main 13aad8ac), then the candidate (2119ec27: #168 + #169), were installed under the real bundle ID with the backup-verified installer. The collection, history, inventory and price records are unchanged after both installs.
+- Candidate first launch: Pokémon v2 installed hosted manifest `0845f4b1`; One Piece v2 runs on its bundled signed revision 1.
+- Deferred by the owner to pre-release acceptance, recorded as not tested: the destructive offline fresh-install drill, extended memory testing and device benchmarking (cold-launch timings, scan and search medians).
+- No new defects. A pre-existing launch race can briefly mark One Piece unavailable on a cold first launch after an update; relaunching recovers it.
+
 # 2026-12-08 — v2 cache rules live on both hosts; combined device session prepared
 
 The owner applied the #170 cache rules in Cloudflare: staging first, then production. Rule 1, then rules 3
