@@ -91,6 +91,27 @@ store** only once no game reads a v1 pointer. It must keep the envelope
 Pokémon and One Piece still read v1 pointers, so D5 waits for both
 activations.
 
+## D4 for Lorcana (ready for approval)
+
+Lorcana runs on v2 remote authority (#151). It never had a hosted v1 release,
+and its v2 trust anchor is the generated v2 seed, so no v1 anchor needs to
+survive. Production never constructs its v1 delivery path. Only the
+Debug-only `LorcanaLocalReviewKit` (`DEBUG && LOCAL_ONLY_SIGNING`) and tests
+do:
+
+| Removable | Used by |
+| --- | --- |
+| `LorcanaCatalogCoordinator.swift` (coordinator, `LorcanaCatalogUpdateClient`, `LorcanaCatalogUpdateFetching`) | `LorcanaGameRuntime` and `LorcanaPriceAdapter` optional `coordinator` parameters, the review kit, tests |
+| `LorcanaCatalogReleaseStore.swift` | Review kit, tests |
+| `LorcanaCatalogRelease.swift` (v1 envelope, signature) | Review kit, tests (`LorcanaDiscoveryCatalogTests` checks the signature size limits only) |
+
+The removal PR also drops the optional `coordinator` from the runtime and
+price adapter. It either moves the review kit onto the v2 reader or removes
+it, and replaces `LorcanaCatalogActivationTests` with the v2 drills that
+`LorcanaCatalogV2Tests` already runs. Ownership and pricing tests that build
+the kit move to the v2 seed. One Piece and Pokémon D4 wait for their
+activations.
+
 ## Order
 
 1. Pricing consolidation: price publication moves out of `yugioh-catalog.yml`
