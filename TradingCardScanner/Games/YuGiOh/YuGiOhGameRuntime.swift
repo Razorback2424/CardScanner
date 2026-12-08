@@ -7,7 +7,6 @@ struct YuGiOhVariantPolicy: GameVariantPolicy {
 struct YuGiOhGameRuntime: Sendable {
     static let descriptor = CardGameDescriptor(game: .yuGiOh, displayName: "Yu-Gi-Oh!", sortOrder: 4, capabilities: [])
     let catalog: YuGiOhCatalog
-    var coordinator: YuGiOhCatalogCoordinator? = nil
     var activationSourceOverride: (any GameCatalogActivationSource)? = nil
     var catalogProvider: (@Sendable () async -> YuGiOhCatalog)? = nil
     /// Capabilities already established for this exact catalog, so building
@@ -29,10 +28,10 @@ struct YuGiOhGameRuntime: Sendable {
         }
         return .init(descriptor: .init(game: .yuGiOh, displayName: "Yu-Gi-Oh!", sortOrder: 4,
                 capabilities: capabilities),
-            variantPolicy: YuGiOhVariantPolicy(), pricing: YuGiOhPriceAdapter(catalog: catalog, coordinator: coordinator, catalogProvider: catalogProvider),
+            variantPolicy: YuGiOhVariantPolicy(), pricing: YuGiOhPriceAdapter(catalog: catalog, catalogProvider: catalogProvider),
             recognizer: YuGiOhRecognitionAdapter(catalog: catalog), catalog: YuGiOhCatalogAdapter(catalog: catalog),
             browse: YuGiOhBrowseAdapter(catalog: catalog), importer: YuGiOhImportAdapter(catalog: catalog),
-            priceAuthority: YuGiOhPriceAdapter.priceAuthority(catalog), activationSource: activationSourceOverride ?? coordinator, requiresLaunchActivation: false)
+            priceAuthority: YuGiOhPriceAdapter.priceAuthority(catalog), activationSource: activationSourceOverride, requiresLaunchActivation: false)
     }
 }
 

@@ -40,7 +40,7 @@ The ledger has four states:
 | 4.10 · Magic cutover and acceptance | Complete, initial device evidence waived | [#129](https://github.com/Razorback2424/CardScanner/pull/129) activated `remote-authority` on December 7. Shadow parity is automated in `magic-catalog.yml`. The O2 waiver applies to this initial activation. |
 | P5 · Scryfall data rules | Owner decision recorded, one question open | [Assessment](offline-catalog-delivery-stage-4.md#p5--scryfall-data-rules-assessment-owner-2026-12-06). Public redistribution of processed catalog files is still ambiguous. |
 | Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared tool published Yu-Gi-Oh! revisions 2 and 3 and Lorcana revision 1 (Actions or the local fallback, #150). Magic's daily refresh uses it. One Piece joins in #141. Separate price publication and Pokémon remain open. |
-| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Partial | Done: the standalone Yu-Gi-Oh! v2 publisher (#147) and Lorcana's duplicate plain catalog and local-review delivery code in Release (#153). Magic D3 (#154 and #158). Outstanding: D2, the rest of D4, D5. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
+| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Partial | Done: the standalone Yu-Gi-Oh! v2 publisher (#147) and Lorcana's duplicate plain catalog and local-review delivery code in Release (#153). Magic D3 (#154 and #158). Yu-Gi-Oh! D2 (#157). Outstanding: the rest of D4, D5. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
 | Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Partial | The [reference](../catalog-delivery.md) is on `main`. Archiving superseded per-game hosting sections remains open. |
 
 **Baseline versus regression.** One failure in the #127 CI run, `JustTCGContractTests.testExactMagicProductLookupAcrossAllReviewedReleaseFamilies`, was an interaction with the ported D9 table, not a baseline failure. The contract test now runs with an empty hold table. A new test pins the hold for the ten reviewed proofs the ledger flags (`4f97b619`); those ten rows are listed for the next ledger pass. The known full-suite baseline failures (LR03 centering, StoreKit and others) are tracked in the [documentation audit](documentation_audit.md) and are not migration regressions.
@@ -182,14 +182,18 @@ Implementation [#139](https://github.com/Razorback2424/CardScanner/pull/139), pr
 | D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
 
-**D2 inventory (2026-12-08).** No D2 branch exists. In the v2 bootstrap,
-the read of an installed v1 release (`legacyV1StoreRootURL`,
-`legacyBaselineRevision`, `legacyBaselineAnchors`) still protects installs
-that hold a newer v1 revision than the bundled seed, so it stays until no
-supported client can hold one. The removal candidates are the standalone
-v1 coordinator (`YuGiOhCatalogCoordinator.swift`, `yugioh/v1` endpoint),
-the v1-only rollout modes and the `yugioh/v1` price-scope reads. The
-`yugioh/v1` hosting, restore and rollback scripts belong to D5 and D6.
+**D2 status (2026-12-08).** The standalone v1 coordinator, its
+`yugioh/v1` delivery request and the shadow-validation source that paired
+it with v2 are removed. `YuGiOhCatalogBootstrap` keeps only the pinned-key
+and canonical-origin parsing that the v2 bootstrap uses. With v2 off, the
+app runs from the bundled seed. Kept on purpose: the read of an installed v1
+release (`legacyV1StoreRootURL`, `YuGiOhCandidateReleaseStore`), which
+protects installs holding a newer v1 revision than the bundled seed; the
+original publication anchor and ancestor checks; and the v1 envelope types
+the hosted rollback depends on. The `yugioh/v1/market-price-scope.json` path
+stays: the price workflow projects it from the bundled seed, so moving it is
+a price-workflow change for D1 and D5, not D2. The `yugioh/v1` hosting,
+restore and rollback scripts belong to D5 and D6.
 
 **D3 status (2026-12-08).** The owner approved D3. [#154](https://github.com/Razorback2424/CardScanner/pull/154)
 merged first. It made Release always use v2 authority and moved shadow parity

@@ -367,7 +367,7 @@
 		F40A00000000000000000004 /* YuGiOhGameRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000004; };
 		F40A0000000000000000000A /* YuGiOhCandidateRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000A; };
 		F40A0000000000000000000B /* YuGiOhReleaseWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000B; };
-		F40A0000000000000000000C /* YuGiOhCatalogCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000C; };
+		F40A0000000000000000000C /* YuGiOhCatalogBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000C; };
 		F40A00000000000000000005 /* YuGiOhPriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000005; };
 		F40A00000000000000000006 /* YuGiOhImportAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000006; };
 		F40A00000000000000000007 /* YuGiOhBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000007; };
@@ -795,7 +795,7 @@
 		F40B00000000000000000004 /* YuGiOhGameRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhGameRuntime.swift; sourceTree = "<group>"; };
 		F40B0000000000000000000A /* YuGiOhCandidateRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCandidateRelease.swift; sourceTree = "<group>"; };
 		F40B0000000000000000000B /* YuGiOhReleaseWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhReleaseWire.swift; sourceTree = "<group>"; };
-		F40B0000000000000000000C /* YuGiOhCatalogCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogCoordinator.swift; sourceTree = "<group>"; };
+		F40B0000000000000000000C /* YuGiOhCatalogBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogBootstrap.swift; sourceTree = "<group>"; };
 		F40B00000000000000000005 /* YuGiOhPriceAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhPriceAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000006 /* YuGiOhImportAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhImportAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000007 /* YuGiOhBrowseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhBrowseAdapter.swift; sourceTree = "<group>"; };

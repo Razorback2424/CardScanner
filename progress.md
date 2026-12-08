@@ -1,3 +1,14 @@
+# 2026-12-08 — Yu-Gi-Oh! D2 legacy removal
+
+The v1 Yu-Gi-Oh! coordinator, its delivery request and the v1/v2 shadow
+pairing are gone; the app reads only the signed v2 catalog or the bundled
+seed. The installed-v1 read, the original publication anchor, ancestor
+checks, collection compatibility and the hosted rollback inputs stay. The
+`yugioh/v1` price-scope path moves with the price workflow (D1/D5).
+Simulator evidence: Debug build; 182 focused tests with 1 skipped and 1
+failure. That failure, the Magnificent Maestros listing count, reproduces on
+`main` and is tracked in [#159](https://github.com/Razorback2424/CardScanner/issues/159).
+
 # 2026-12-08 — Magic D3 complete
 
 After #154, the owner-approved completion removes Magic's `legacy-live` and
