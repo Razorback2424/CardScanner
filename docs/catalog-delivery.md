@@ -66,8 +66,8 @@ One tool and one workflow cover every channel game:
 | Yu-Gi-Oh! | `YUGIOH_CATALOG_PINNED_KEYS` in `Config/YuGiOhCatalogProduction.xcconfig` | Owner signs locally with `sign-v2`. The key is never committed or handled by agents. |
 | Magic | `MAGIC_CATALOG_PINNED_KEYS` in `Config/MagicCatalogProduction.xcconfig` | CI secret `MAGIC_CATALOG_SIGNING_KEY` ([runbook](plans/magic_catalog_key_handling_runbook.md)) |
 | Lorcana | `lorcana-production-2026-12-07-01` in `LorcanaCatalogV2Keys.productionPins` | Owner signs locally with the dedicated production key and keeps the offline backup (decision O4). |
-| One Piece v2 | `ONE_PIECE_CATALOG_V2_PINNED_KEYS` in `Config/OnePieceCatalogV2Production.xcconfig` (#141), empty until O4. The app and `publish_catalog.py one-piece` refuse an empty pin, a key ID outside `one-piece-production-v2-…` and the v1 production key | A new dedicated key; the owner keeps the offline backup (decision O4). Procedure in the [production handoff](plans/offline-catalog-production-handoff.md). |
-| Pokémon v2 | Added with C3 | A dedicated key is generated at first publication. The owner keeps the offline backup (decision O4). |
+| One Piece v2 | `ONE_PIECE_CATALOG_V2_PINNED_KEYS` in `Config/OnePieceCatalogV2Production.xcconfig` (#141), pinned to `one-piece-production-v2-2026-12-08-01`. The app and `publish_catalog.py one-piece` refuse an empty pin, a key ID outside `one-piece-production-v2-…` and the v1 production key | A new dedicated key; the owner keeps the offline backup (decision O4). Procedure in the [production handoff](plans/offline-catalog-production-handoff.md). |
+| Pokémon v2 | `POKEMON_CATALOG_V2_PINNED_KEYS` in `Config/PokemonCatalogV2Production.xcconfig`, pinned to `pokemon-production-v2-2026-12-08-01`. The app and `publish_catalog.py pokemon` refuse an empty pin, a key ID outside `pokemon-production-v2-…` and the v1 production key | A new dedicated key; the owner keeps the offline backup (decision O4). Procedure in the [production handoff](plans/offline-catalog-production-handoff.md). |
 
 Production key IDs must start with `<game>-production-`.
 

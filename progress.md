@@ -1,3 +1,21 @@
+# 2026-12-08 — Pokémon v2 pin committed; One Piece signing recovered
+
+The owner generated the dedicated Pokémon v2 key. Its public pin
+`pokemon-production-v2-2026-12-08-01` is in
+`Config/PokemonCatalogV2Production.xcconfig`. `POKEMON_CATALOG_V2_ROLLOUT_MODE`
+stays unset, so v1 remains authority. With this pin, the steps up to the
+public-key export pass against the regenerated revision 1 candidate (unsigned
+manifest `85a91ac5…`, anchor `b2009131…`, 32,428 → 32,428 printings). The
+next step is owner-run signing with `scripts/sign-and-pack.sh pokemon`.
+
+The One Piece signing run signed and verified, then stopped at metadata: the
+script never wrote the `one-piece/v2` price scope. The signed tree was
+recovered without re-signing. It was verified again, given its pointer-bound scope
+(52 groups, the same as v1), metadata and ZIP (`6d8282ff…`, pointer
+`a77abd00…`). `sign-and-pack.sh` now writes the scope, and
+`test_sign_and_pack.py` checks each game's full signing-to-packaging sequence
+against the scoped-namespace table the metadata step enforces.
+
 # 2026-12-08 — Lorcana D4: v1 delivery code removed
 
 The completion ledger now tracks implementation, production activation,
