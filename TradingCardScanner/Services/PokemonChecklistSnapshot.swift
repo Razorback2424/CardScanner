@@ -118,9 +118,7 @@ enum PokemonBrowseFinishCatalog {
     }
 
     static let bundled = Task.detached(priority: .utility) {
-        guard let root = Bundle.main.url(forResource: "PokemonChecklistSnapshot", withExtension: nil) else {
-            return [PhysicalVariant]()
-        }
+        guard let root = PokemonCatalogAssets.current?.root else { return [PhysicalVariant]() }
         return finishes(in: root)
     }
 
@@ -295,8 +293,8 @@ enum PokemonChecklistReviewedProjection {
 }
 
 struct PokemonChecklistSnapshotManifest: Codable, Sendable, Equatable {
-    static let bundled = Bundle.main.url(forResource: "PokemonChecklistSnapshot", withExtension: nil)
-        .flatMap(Self.load(from:))
+    /// This launch's checklist manifest (see `PokemonCatalogAssets`).
+    static let bundled = PokemonCatalogAssets.current.flatMap { Self.load(from: $0.root) }
 
     static let bundledOfficialCounts = Dictionary((bundled?.entries ?? []).compactMap { entry in
         entry.officialCount.map { (entry.set.catalogID, $0) }
@@ -1124,7 +1122,13 @@ actor PokemonChecklistStore {
     static let shared = PokemonChecklistStore()
 
     private let root: URL
-    private let bundledRoot: URL?
+    private let explicitBundledRoot: URL?
+    private let usesCatalogAssets: Bool
+    /// The packaged checklist directory: this launch's `PokemonCatalogAssets`,
+    /// resolved on first use so creating the store reads no files.
+    private var bundledRoot: URL? {
+        explicitBundledRoot ?? (usesCatalogAssets ? PokemonCatalogAssets.current?.root : nil)
+    }
     private let refreshStateURL: URL
     private var downloadedManifestCache: PokemonChecklistSnapshotManifest?
     private var didLoadDownloadedManifest = false
@@ -1173,14 +1177,8 @@ actor PokemonChecklistStore {
                 .first!
                 .appendingPathComponent("BrowseCatalogCache/PokemonChecklists", isDirectory: true)
         }
-        if let bundledRoot {
-            self.bundledRoot = bundledRoot
-        } else {
-            self.bundledRoot = bundle?.url(
-                forResource: "PokemonChecklistSnapshot",
-                withExtension: nil
-            )
-        }
+        self.explicitBundledRoot = bundledRoot
+        self.usesCatalogAssets = bundledRoot == nil && bundle != nil
         self.refreshStateURL = self.root.appendingPathComponent("refresh-state.json")
     }
 
@@ -2099,12 +2097,12 @@ actor PokemonChecklistStore {
         let file = directory.appendingPathComponent(PokemonReviewedEnergyCatalog.unnumberedResource)
         var entries = FileManager.default.fileExists(atPath: file.path) ? PokemonReviewedEnergyCatalog.standaloneEntries : []
         if let m26 = PokemonM26Catalog.checklistEntry,
-           FileManager.default.fileExists(atPath: directory.deletingLastPathComponent().appendingPathComponent(m26.resource).path) {
+           FileManager.default.fileExists(atPath: directory.appendingPathComponent(m26.resource).path) {
             entries.append(m26)
         }
         if let promos = PokemonDeltaReignCatalog.bundledPromoEntry,
            !existing.contains(where: { $0.set.catalogID == promos.set.catalogID }),
-           FileManager.default.fileExists(atPath: directory.deletingLastPathComponent().appendingPathComponent(promos.resource).path) {
+           FileManager.default.fileExists(atPath: directory.appendingPathComponent(promos.resource).path) {
             entries.append(promos)
         }
         return entries

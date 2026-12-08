@@ -11,7 +11,9 @@ import PokemonCatalogCore
 ///   revision installs through the same checklist staging as v1.
 ///
 /// A revision's inner release revision must increase, so every consumer of
-/// `PokemonCatalogCoordinator.revision` keeps its v1 meaning.
+/// `PokemonCatalogCoordinator.revision` keeps its v1 meaning. A revision that
+/// changes checklist files or finish certifications is installed for the next
+/// launch, when `PokemonCatalogAssets` switches to its files.
 struct PokemonCatalogV2Delivery: Sendable {
     let mode: CatalogChannelRolloutMode
     let rootURL: URL
@@ -22,9 +24,10 @@ struct PokemonCatalogV2Delivery: Sendable {
     /// Inflates and reassembles the bundled seed. Called only when no
     /// installed revision matches, so a normal launch never decodes shards.
     let loadBundled: @Sendable () throws -> PokemonCatalogV2.Contents
-    /// The checklist directory the app reads. A revision that changes it is
-    /// refused until the app reads the checklist from the channel.
-    let bundledChecklistFingerprint: @Sendable () throws -> String
+    /// Where revisions' checklist files are written.
+    var assetsBase: URL = PokemonCatalogAssets.defaultBase
+    /// The checklist files this launch reads.
+    var activeAssets: @Sendable () -> PokemonCatalogAssets.Directory? = { PokemonCatalogAssets.current }
     var cooldown: TimeInterval = 15 * 60
     var shardStore: CatalogShardStore?
 
@@ -36,6 +39,8 @@ struct PokemonCatalogV2Delivery: Sendable {
     struct Installed: Codable, Equatable, Sendable {
         let manifestEnvelopeSHA256: String
         let release: PokemonCatalogRelease
+        /// The checklist files the release was installed with.
+        let checklistFingerprint: String
     }
 
     var installedURL: URL { channelRoot.appendingPathComponent("installed-release.json") }
@@ -53,15 +58,12 @@ struct PokemonCatalogV2Delivery: Sendable {
 
 enum PokemonCatalogV2TransitionError: Error, Equatable, CustomStringConvertible {
     case revisionNotNewer(received: Int, current: Int)
-    case checklistDirectoryChanged
     case rejected(String)
 
     var description: String {
         switch self {
         case let .revisionNotNewer(received, current):
             return "Pokémon v2 release revision \(received) is not newer than \(current)"
-        case .checklistDirectoryChanged:
-            return "Pokémon v2 revision changes the checklist directory, which this app reads from its bundle"
         case let .rejected(message):
             return "Pokémon v2 refresh rejected: \(message)"
         }
