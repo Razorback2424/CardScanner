@@ -226,17 +226,24 @@ final class PokemonCatalogV2Tests: XCTestCase {
 
     /// A coordinator whose bundled seed is `bundled` (the real unsigned seed by default).
     /// Each call is one launch: it resolves that launch's checklist files.
+    /// `appBundlesSeed` makes `bundled` the app's packaged seed for the asset
+    /// directory too, as in production, instead of the test bundle's seed.
     private func coordinator(
-        mode: CatalogChannelRolloutMode, server: PokemonV2Server, bundled: PokemonV2Server.Release? = nil
+        mode: CatalogChannelRolloutMode, server: PokemonV2Server, bundled: PokemonV2Server.Release? = nil,
+        appBundlesSeed: Bool = false
     ) throws -> PokemonCatalogCoordinator {
-        let assets = try PokemonCatalogAssets.resolve(bundle: .main, base: assetsBase,
-                                                      usesInstalled: mode == .remoteAuthority)
         let seed = try PokemonV2Fixture.seed.get()
         let (_, pub) = try PokemonV2Fixture.keys()
         let manifest = try bundled.map { try PokemonV2Fixture.verified($0, pub: pub) } ?? seed.manifest
         let shards = bundled.map { release in
             Dictionary(uniqueKeysWithValues: manifest.payload.shards.map { ($0.id, release.shardsByPath[$0.path]!) })
         } ?? seed.shardsByID
+        let assets = appBundlesSeed
+            ? try PokemonCatalogAssets.resolve(
+                seed: manifest, loadSeed: { try PokemonCatalogV2.contents(manifest: manifest) { shards[$0.id]! } },
+                base: assetsBase, usesInstalled: mode == .remoteAuthority)
+            : try PokemonCatalogAssets.resolve(bundle: .main, base: assetsBase,
+                                               usesInstalled: mode == .remoteAuthority)
         let delivery = PokemonCatalogV2Delivery(
             mode: mode, rootURL: root.appendingPathComponent("v2"), endpoint: PokemonV2Fixture.endpoint,
             keys: [PokemonV2Fixture.keyID: pub], requireProductionKey: true, bundledManifest: manifest,
@@ -568,4 +575,69 @@ final class PokemonCatalogV2Tests: XCTestCase {
         XCTAssertNil(PokemonCatalogAssets.existing(base: assetsBase,
                                                    manifestSHA256: seed.manifest.manifestEnvelopeSHA256))
     }
+
+    // MARK: - Seed updates and recovery (audit D2)
+
+    /// Launches with `bundled` as the app's seed until a launch is current:
+    /// the first launch may install a revision for the next one.
+    private func launch(_ server: PokemonV2Server, bundled: PokemonV2Server.Release) async throws -> Int {
+        let coordinator = try coordinator(mode: .remoteAuthority, server: server, bundled: bundled, appBundlesSeed: true)
+        await coordinator.loadPersistedOrBundled()
+        return await coordinator.activeCatalog.revision
+    }
+
+    /// Hosted revision 2 changes checklist files, so it installs at the next launch.
+    private func installHostedRevision2() async throws
+        -> (server: PokemonV2Server, r1: PokemonV2Server.Release, r2: PokemonV2Server.Release) {
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, _) = try PokemonV2Fixture.keys()
+        let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
+        var edits = try PokemonV2Fixture.checklistAndCertificationEdits(seed)
+        edits["meta"] = try PokemonV2Fixture.meta(seed, releaseRevision: 27)
+        let r2 = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv, replacing: edits,
+                                              releaseRevision: 27, parent: (1, r1.pointer.manifestSHA256))
+        let server = PokemonV2Server()
+        await server.publish(r1)
+        let first = try coordinator(mode: .remoteAuthority, server: server, bundled: r1, appBundlesSeed: true)
+        await first.loadPersistedOrBundled()
+        await server.publish(r2)
+        _ = await first.refresh()
+        await server.publish(nil)
+        let installed = try await launch(server, bundled: r1)
+        XCTAssertEqual(installed, 27)
+        return (server, r1, r2)
+    }
+
+    func testMissingInstalledFilesAreRestoredWithoutAlternatingMarkers() async throws {
+        let (server, r1, r2) = try await installHostedRevision2()
+        try FileManager.default.removeItem(at: assetsBase.appendingPathComponent(r2.pointer.manifestSHA256))
+
+        // This launch rewrites revision 2's files for the next launch and must
+        // not then name the seed's revision instead.
+        _ = try await launch(server, bundled: r1)
+        XCTAssertEqual(PokemonCatalogAssets.installedManifestSHA256(base: assetsBase), r2.pointer.manifestSHA256)
+        for _ in 0..<2 {
+            let revision = try await launch(server, bundled: r1)
+            XCTAssertEqual(revision, 27)
+            XCTAssertEqual(PokemonCatalogAssets.installedManifestSHA256(base: assetsBase), r2.pointer.manifestSHA256)
+        }
+    }
+
+    func testANewerBundledSeedReplacesAnOlderAcknowledgedRevision() async throws {
+        let (server, _, r2) = try await installHostedRevision2()
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, _) = try PokemonV2Fixture.keys()
+        let r3 = try PokemonV2Fixture.release(
+            seed, revision: 3, privateKey: priv, replacing: ["meta": try PokemonV2Fixture.meta(seed, releaseRevision: 28)],
+            releaseRevision: 28, parent: (2, r2.pointer.manifestSHA256))
+
+        // An app update bundles revision 3. Its files and catalog load together
+        // on the first launch, and later launches stay on them.
+        for _ in 0..<3 {
+            let revision = try await launch(server, bundled: r3)
+            XCTAssertEqual(revision, 28)
+            XCTAssertNotNil(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: r3.pointer.manifestSHA256))
+        }
+    }
 }
+
