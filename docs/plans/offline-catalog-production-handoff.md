@@ -279,6 +279,13 @@ with review ID `pokemon-v2-genesis-2026-12-08`:
 | Shards | 203, 22,112,985 bytes |
 | Parity against the checkout | 157 → 157 sets, 32,428 → 32,428 printings, no change |
 
+Sign only this regenerated candidate. The #160 preflight (unsigned manifest
+`e797ba33…`, anchor `98f55323…`, 18,752,662 shard bytes) predates the exact
+checklist bytes and certifications and is superseded. It was overwritten in
+place on 2026-12-08, and the on-disk `manifest.json` hashes to `85a91ac5…`.
+`sign-and-pack.sh pokemon` checks both hashes above and refuses any other
+tree.
+
 Pokémon v2 needs its own key (O4). The app and `publish_catalog.py pokemon
 keys` refuse an empty pin, any key ID outside `pokemon-production-v2-…`, and
 the v1 production key `pokemon-catalog-production-2026-09-18-01`. Never reuse

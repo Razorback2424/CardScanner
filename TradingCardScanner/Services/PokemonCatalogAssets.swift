@@ -27,7 +27,7 @@ enum PokemonCatalogAssets {
     static let snapshotFile = "pokemon-catalog-snapshot.json"
     private static let markerFile = ".pokemon-assets.json"
     private static let installedFile = "installed"
-    private static let logger = Logger(subsystem: "com.scan-stash.TradingCardScanner", category: "pokemonCatalogAssets")
+    private static let logger = Logger(subsystem: "TradingCardScanner", category: "Startup")
 
     static var defaultBase: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -55,7 +55,7 @@ enum PokemonCatalogAssets {
             Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_ROLLOUT_MODE") as? String)
         do {
             let directory = try resolve(bundle: .main, base: defaultBase, usesInstalled: mode == .remoteAuthority)
-            logger.info("Pokémon catalog assets ready in \(Date().timeIntervalSince(start), format: .fixed(precision: 3)) s")
+            logger.notice("Pokémon catalog assets ready in \(Date().timeIntervalSince(start), format: .fixed(precision: 3)) s")
             return directory
         } catch {
             logger.fault("Pokémon catalog assets unavailable: \(String(describing: error), privacy: .public)")

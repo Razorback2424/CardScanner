@@ -9,13 +9,15 @@ SHA-256 of specific checklist files, and a re-serialized copy silently dropped
 those reviewed repairs: the first regression run showed 28 failures across
 finish evidence, Delta Reign, McDonald's 2026 and collector-scope Browse.
 `PokemonCatalogAssets` writes a revision's files once, keyed by manifest
-SHA-256. That takes 0.77 s on the first launch of a build in the Debug
-simulator, and later launches resolve in 4 ms. A revision that changes the
+SHA-256. In ReleaseLocal on the simulator, that one-time materialization took
+0.90 s off the main thread on a revision's first launch. Later launches
+resolve in about 10 ms. Matched ReleaseLocal cold launches show no regression:
+the 12-launch median was 3,423 ms on main and 3,382 ms with this change. A revision that changes the
 files installs for the next launch, so the registry and the files switch
 together. The app no longer bundles `PokemonChecklistSnapshot/`, the v1
 snapshot or the certification files. The seed keeps the signed v1 envelope as
-the v1 baseline and rollback anchor. The ReleaseLocal app drops from 291,096 KB
-to 271,384 KB. The repository copies stay as v1 publisher inputs until
+the v1 baseline and rollback anchor. The ReleaseLocal app drops from 289,792 KB
+to 270,628 KB (−6.6%). The repository copies stay as v1 publisher inputs until
 activation. The revision 1 preflight was regenerated (unsigned manifest
 `85a91ac5…`, anchor `b2009131…`, 22,112,985 shard bytes); parity is unchanged
 at 32,428 printings. 1,653 app tests across the Pokémon, Browse, pricing,
