@@ -32,6 +32,7 @@ from cloudflare_cache import (
     BYPASS_CACHE_STATUSES,
     CLOUDFLARE_API_BASE,
     EDGE_HIT_CACHE_STATUSES,
+    SCOPED_CATALOG_NAMESPACES,
     ZONE_ID_RE,
     fetch_canonical,
 )
@@ -44,6 +45,10 @@ DEFAULT_FIREBASE = ROOT / "firebase.json"
 DEFAULT_RULES = ROOT / "Config/Cloudflare/catalog-cache-rules.json"
 ALLOWED_STAGING_ORIGIN = R2_ORIGIN
 PROBE_PREFIX = "v1/releases/_cache-probe/"
+CATALOG_HOSTS = ("https://catalog.scan-stash.com", "https://catalog-staging.scan-stash.com")
+RULE_SECTIONS = ("staging", "production")
+V2_JSON = "application/json"
+NONCE_PARAMS = ("r2v", "v2r", "publication_check")
 
 
 # ---------------------------------------------------------------------------
@@ -299,13 +304,18 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             or cf_doc.get("precedence") != "last_match_wins"):
         raise ValueError("Invalid Cloudflare cache rules header metadata")
     staging = cf_doc.get("staging") or {}
-    prod = cf_doc.get("production_cutover_template") or {}
+    prod = cf_doc.get("production") or {}
     if staging.get("hostname") != "catalog-staging.scan-stash.com" or staging.get("activated") is not True:
         raise ValueError("Staging Cloudflare ruleset must target catalog-staging.scan-stash.com and be active")
-    if prod.get("hostname") != "catalog.scan-stash.com" or prod.get("activated") is not False:
-        raise ValueError("Production Cloudflare ruleset template must target catalog.scan-stash.com with activated=false")
+    if prod.get("hostname") != "catalog.scan-stash.com" or prod.get("activated") is not True:
+        raise ValueError("Production Cloudflare ruleset must target catalog.scan-stash.com and be active")
 
-    for section_name, section in (("staging", staging), ("production_cutover_template", prod)):
+    v2_immutable = [f"/{ns}/{kind}/{'e' * 64}.json"
+                    for ns in sorted(r2.SHARDED_NAMESPACES) for kind in ("manifests", "shards")]
+    v2_pointers = [f"/{ns}/current.json" for ns in sorted(r2.SHARDED_NAMESPACES)]
+    scopes = [f"/{ns}/{SCOPE_FILE}" for ns in sorted(SCOPED_CATALOG_NAMESPACES)]
+
+    for section_name, section in (("staging", staging), ("production", prod)):
         host = section["hostname"]
         rules = section.get("rules") or []
         ids = [rule["id"] for rule in rules]
@@ -336,6 +346,7 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/market-prices/v2/builds/aabbcc/last-updated.txt",
             "/market-prices/v2/verified-builds/aabbcc.json",
             f"/{PROBE_PREFIX}probe-123.json",
+            *v2_immutable,
         ):
             matched, eff = evaluate_ruleset(rules, host=host, path=path)
             if matched != ["immutable-catalog-and-price-builds"] or eff.get("cache") is not True:
@@ -362,6 +373,8 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/market-prices/v2/latest.json",
             "/market-prices/v2/history.json",
             "/market-prices/v1/last-updated.txt",
+            *v2_pointers,
+            *scopes,
         ):
             matched, eff = evaluate_ruleset(rules, host=host, path=path)
             if matched != ["mutable-pointers-scopes-and-markers"] or eff.get("cache") is not False:
@@ -376,6 +389,9 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             "/v1/current.json",
             f"/magic/v2/shards/{'d' * 64}.json",
             "/yugioh/v2/current.json",
+            *v2_immutable,
+            *v2_pointers,
+            *scopes,
         ):
             for query in (
                 "r2v=deadbeef",
@@ -404,6 +420,12 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
             matched, eff = evaluate_ruleset(rules, host=host, path=foreign_path, query="r2v=1")
             if matched or eff is not None:
                 raise ValueError(f"{section_name}: rule leaked onto non-catalog path {foreign_path}: {matched}")
+
+    def shape(section):
+        return [(rule["expression"].replace(section["hostname"], "<host>"), rule["action_parameters"])
+                for rule in section["rules"]]
+    if shape(staging) != shape(prod):
+        raise ValueError("Staging and production Cloudflare rules must differ only by hostname")
 
     return {"firebase": "valid", "cloudflareRules": "valid", "verifiedPaths": len(expected_paths)}
 
@@ -635,13 +657,16 @@ def _params_match(deployed, expected):
     return deployed == expected
 
 
-def inspect_deployed_cloudflare_rules(zone_id, read_token, expected_rules_path=DEFAULT_RULES, *, opener=None):
-    """Read-only inspection of deployed Cloudflare Cache Rules against the repo spec."""
+def inspect_deployed_cloudflare_rules(zone_id, read_token, expected_rules_path=DEFAULT_RULES, *, opener=None,
+                                     section="staging"):
+    """Read-only inspection of one hostname's deployed Cloudflare Cache Rules against the repo spec."""
     if not zone_id or not ZONE_ID_RE.match(zone_id):
         raise ValueError("Invalid Cloudflare zone ID for rule inspection")
     if not read_token or any(ch.isspace() for ch in read_token):
         raise ValueError("Missing or malformed Cloudflare read-only rules token")
-    spec = json.loads(Path(expected_rules_path).read_text())["staging"]
+    if section not in RULE_SECTIONS:
+        raise ValueError(f"Unknown Cloudflare rules section {section!r}")
+    spec = json.loads(Path(expected_rules_path).read_text())[section]
     expected_host = spec["hostname"]
     expected_rules = spec["rules"]
     endpoint = f"{CLOUDFLARE_API_BASE}/zones/{zone_id}/rulesets/phases/http_request_cache_settings/entrypoint"
@@ -670,7 +695,7 @@ def inspect_deployed_cloudflare_rules(zone_id, read_token, expected_rules_path=D
     deployed_tokens = [_tokenize(rule.get("expression") or "") for rule in staging_deployed]
     if deployed_tokens != expected_tokens:
         raise ValueError(
-            f"Deployed Cloudflare staging rules for {expected_host} do not match spec order/expressions "
+            f"Deployed Cloudflare {section} rules for {expected_host} do not match spec order/expressions "
             f"(deployed={len(staging_deployed)}, expected={len(expected_rules)})"
         )
     for dep, exp in zip(staging_deployed, expected_rules):
@@ -832,6 +857,95 @@ def verify_live(origin=ALLOWED_STAGING_ORIGIN, *, fetch=fetch_canonical,
     return report
 
 
+def fetch_with_query(url):
+    """Fetch a public URL that carries a verification nonce, like the publisher's readback."""
+    headers = {"User-Agent": "ScanStashCatalogClientCheck/1.0", "Accept-Encoding": "identity"}
+    opener = build_opener(NoRedirects())
+    try:
+        with opener.open(Request(url, headers=headers), timeout=60) as response:
+            return response.status, {k.lower(): v for k, v in response.headers.items()}, response.read()
+    except HTTPError as error:
+        with error:
+            return error.code, {k.lower(): v for k, v in (error.headers.items() if error.headers else ())}, b""
+
+
+def verify_missing_not_cached(origin, key, *, fetch=fetch_canonical, attempts=2):
+    url = f"{origin}/{key}"
+    history = []
+    for _ in range(attempts):
+        status, headers, _ = fetch(url)
+        cf_status = headers.get("cf-cache-status", "").strip().upper()
+        if status != 404:
+            raise ValueError(f"Missing object {url} returned HTTP {status}, expected 404")
+        if cf_status in {"HIT", "STALE", "REVALIDATED", "UPDATING"}:
+            raise ValueError(f"Missing object {url} was negatively cached: cf-cache-status={cf_status}")
+        history.append(cf_status or "MISSING")
+    return {"url": url, "pathClass": "missing", "cfCacheStatusHistory": history}
+
+
+def verify_nonce_bypass(origin, key, expected_sha, param, *, fetch=fetch_with_query):
+    url = f"{origin}/{key}?{param}={secrets.token_hex(8)}"
+    status, headers, body = fetch(url)
+    cf_status = headers.get("cf-cache-status", "").strip().upper()
+    if status != 200 or hashlib.sha256(body).hexdigest() != expected_sha:
+        raise ValueError(f"Nonce readback of {origin}/{key} returned HTTP {status} or different bytes")
+    if cf_status not in BYPASS_CACHE_STATUSES:
+        raise ValueError(f"Nonce request {origin}/{key}?{param}= was not bypassed: cf-cache-status={cf_status or 'missing'!r}")
+    return {"url": f"{origin}/{key}?{param}=…", "pathClass": "nonce", "cfCacheStatus": cf_status}
+
+
+def _decode_payload(raw):
+    encoded = json.loads(raw)["payload"]
+    return json.loads(base64.b64decode(encoded + "=" * (-len(encoded) % 4), altchars=b"-_", validate=True))
+
+
+def verify_v2_edge(origins=CATALOG_HOSTS, *, fetch=fetch_canonical, nonce_fetch=fetch_with_query,
+                   sleep=time.sleep, required=None):
+    """Read-only edge check of every v2 catalog namespace on the given public hosts.
+
+    For each published namespace: the pointer (and any price scope) bypasses the edge, the manifest
+    and one shard become edge hits on repeated GETs, nonce readbacks bypass, and missing manifests and
+    shards return uncached 404s. Unpublished namespaces are skipped unless listed in `required`.
+    """
+    required = set(r2.SHARDED_NAMESPACES if required is None else required)
+    report = {"checkedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+              "hosts": {}, "skipped": []}
+    for origin in (o.rstrip("/") for o in origins):
+        if origin not in CATALOG_HOSTS:
+            raise ValueError(f"v2 edge verification is limited to {CATALOG_HOSTS}")
+        checks = []
+        for namespace in sorted(r2.SHARDED_NAMESPACES):
+            pointer_key = f"{namespace}/current.json"
+            status, _, _ = fetch(f"{origin}/{pointer_key}")
+            if status == 404 and namespace not in required:
+                report["skipped"].append(f"{origin}/{namespace}")
+                continue
+            pointer_rec, pointer_body = verify_live_mutable(origin, pointer_key, V2_JSON, fetch=fetch)
+            checks.append(pointer_rec)
+            if namespace in SCOPED_CATALOG_NAMESPACES:
+                checks.append(verify_live_mutable(origin, f"{namespace}/{SCOPE_FILE}", V2_JSON, fetch=fetch)[0])
+            pointer = _decode_payload(pointer_body)
+            manifest_sha = pointer["manifestSHA256"]
+            manifest_key = f"{namespace}/manifests/{manifest_sha}.json"
+            manifest_rec = verify_live_immutable(origin, manifest_key, manifest_sha, V2_JSON,
+                                                 fetch=fetch, sleep=sleep)
+            checks.append(manifest_rec)
+            status, _, manifest_body = fetch(f"{origin}/{manifest_key}")
+            shard = _decode_payload(manifest_body)["shards"][0]
+            if shard["path"] != f"{namespace}/shards/{shard['sha256']}.json":
+                raise ValueError(f"Unexpected shard path {shard['path']!r} in {origin}/{manifest_key}")
+            checks.append(verify_live_immutable(origin, shard["path"], shard["sha256"], V2_JSON,
+                                                fetch=fetch, sleep=sleep))
+            for (key, sha), param in zip(
+                    ((manifest_key, manifest_sha), (shard["path"], shard["sha256"]),
+                     (pointer_key, hashlib.sha256(pointer_body).hexdigest())), NONCE_PARAMS):
+                checks.append(verify_nonce_bypass(origin, key, sha, param, fetch=nonce_fetch))
+            for kind in ("manifests", "shards"):
+                checks.append(verify_missing_not_cached(origin, f"{namespace}/{kind}/{'0' * 64}.json", fetch=fetch))
+        report["hosts"][origin] = checks
+    return report
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -854,11 +968,35 @@ def main(argv=None):
     live_cmd.add_argument("--cloudflare-rules-read-token", default=os.environ.get("CLOUDFLARE_RULES_READ_TOKEN"))
     live_cmd.add_argument("--report", type=Path, help="Write structured JSON evidence report")
 
+    edge_cmd = commands.add_parser("v2-edge", help="Read-only edge cache check of every v2 catalog on both hosts")
+    edge_cmd.add_argument("--host", action="append", choices=CATALOG_HOSTS,
+                          help="Limit to one host (repeatable); default both")
+    edge_cmd.add_argument("--inspect-cloudflare-rules", action="store_true",
+                          help="Also compare both hostnames' deployed Cache Rules via a read-only token")
+    edge_cmd.add_argument("--cloudflare-zone-id", default=os.environ.get("CLOUDFLARE_ZONE_ID"))
+    edge_cmd.add_argument("--cloudflare-rules-read-token", default=os.environ.get("CLOUDFLARE_RULES_READ_TOKEN"))
+    edge_cmd.add_argument("--rules", type=Path, default=DEFAULT_RULES)
+    edge_cmd.add_argument("--report", type=Path, help="Write structured JSON evidence report")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "static":
             summary = verify_static(args.firebase_config, args.rules)
             print(f"Static hosting and Cloudflare cache policy verified ({summary['verifiedPaths']} managed paths).")
+            return 0
+        if args.command == "v2-edge":
+            report = {}
+            if args.inspect_cloudflare_rules:
+                report["cloudflareRulesInspection"] = {
+                    section: inspect_deployed_cloudflare_rules(
+                        args.cloudflare_zone_id, args.cloudflare_rules_read_token, args.rules, section=section)
+                    for section in RULE_SECTIONS}
+            report.update(verify_v2_edge(tuple(args.host or CATALOG_HOSTS)))
+            if args.report:
+                args.report.parent.mkdir(parents=True, exist_ok=True)
+                args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+            counts = {host: len(checks) for host, checks in report["hosts"].items()}
+            print(f"v2 edge cache verification passed: {counts}; skipped {report['skipped'] or 'none'}.")
             return 0
         put_object = delete_object = None
         if args.probe_missing_object:
