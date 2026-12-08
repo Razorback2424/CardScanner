@@ -37,7 +37,7 @@ PRESERVED_POINTERS = ("v1/current.json", "magic/v1/current.json", "yugioh/v1/cur
 ONE_PIECE_POINTER = "one-piece/v1/current.json"
 MARKET_SCOPES = ("one-piece/v1/market-price-scope.json", "yugioh/v1/market-price-scope.json")
 # Workflows that publish to R2 or deploy the shared Firebase backup site.
-SHARED_SITE_WORKFLOWS = ("one-piece-catalog.yml", "magic-catalog.yml", "pokemon-catalog.yml", "yugioh-catalog.yml")
+SHARED_SITE_WORKFLOWS = ("one-piece-catalog.yml", "magic-catalog.yml", "pokemon-catalog.yml", "market-price-publication.yml")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 

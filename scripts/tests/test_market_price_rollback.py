@@ -206,7 +206,7 @@ class FirebaseRollbackTests(unittest.TestCase):
             rollback.sync_r2(backup_site2, {fresh["build"]}, self.fetch)
 
     def test_workflow_can_publish_primary_prices_without_any_firebase_job(self):
-        workflow_file = Path(__file__).resolve().parents[2] / ".github/workflows/yugioh-catalog.yml"
+        workflow_file = Path(__file__).resolve().parents[2] / ".github/workflows/market-price-publication.yml"
         workflow = workflow_file.read_text()
         primary, remaining = workflow.split("\n  publish-prices-to-r2:\n", 1)[1].split("\n  inventory-r2-price-builds:\n", 1)
         self.assertNotIn("needs:", primary)

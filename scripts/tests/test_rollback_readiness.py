@@ -696,7 +696,7 @@ class ReadinessReportAndWorkflowTests(unittest.TestCase):
             "pokemon-catalog.yml",
             "one-piece-catalog.yml",
             "magic-catalog.yml",
-            "yugioh-catalog.yml",
+            "market-price-publication.yml",
         ):
             with self.subTest(workflow=name):
                 text = (WORKFLOWS / name).read_text(encoding="utf-8")

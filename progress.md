@@ -1,3 +1,14 @@
+# 2026-12-08 — Price publication in its own workflow
+
+The R2 price publish, the R2 build inventory and the Firebase price backup
+moved unchanged from `yugioh-catalog.yml` to `market-price-publication.yml`,
+with the same schedule, inputs, environments and concurrency groups.
+`yugioh-catalog.yml` keeps only the catalog candidate build. The local
+publication write freeze, the One Piece shared-site check, the rollback
+readiness and price rollback tests now name the new workflow. The Stage 2
+ledger counts price runs from both files, so earlier runs in its window still
+count. All 728 script tests pass, with 8 skipped.
+
 # 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
 
 The app can now read Pokémon from the shared v2 channel. v2 stays off until

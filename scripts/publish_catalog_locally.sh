@@ -41,7 +41,7 @@ umask 077
 REPO_SLUG=Razorback2424/CardScanner
 STAGING_ORIGIN=https://catalog-staging.scan-stash.com
 PRODUCTION_ORIGIN=https://catalog.scan-stash.com
-WRITE_WORKFLOWS=(catalog-publication.yml one-piece-catalog.yml magic-catalog.yml pokemon-catalog.yml yugioh-catalog.yml)
+WRITE_WORKFLOWS=(catalog-publication.yml one-piece-catalog.yml magic-catalog.yml pokemon-catalog.yml market-price-publication.yml)
 # Every workflow that uses a frozen environment, for the started-job check.
 CREDENTIAL_WORKFLOWS=("${WRITE_WORKFLOWS[@]}" r2-rollback-readiness.yml r2-cache-verification.yml
   r2-catalog-connectivity.yml ios-release-gate.yml)
