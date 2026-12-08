@@ -21,7 +21,137 @@ def response_body(body, encoding=None):
     return response
 
 
+def legacy_r2(scope):
+    """R2 with no yugioh/v1 pointer (D2 retired it) and its last legacy scope."""
+    def fetch(url, maximum=None, absent_ok=False):
+        if url == f"{feeds.R2_ORIGIN}/yugioh/v1/{feeds.SCOPE_FILE}":
+            return scope
+        if url == f"{feeds.R2_ORIGIN}/yugioh/v1/current.json" and absent_ok:
+            return None
+        raise AssertionError(f"Unexpected read: {url}")
+    return fetch
+
+
+def fixture_envelope(payload):
+    import catalog_sharding as sharding
+    encoded = base64.urlsafe_b64encode(sharding.canonical_bytes(payload)).decode().rstrip("=")
+    return sharding.canonical_bytes({"keyID": "yugioh-fixture", "payload": encoded,
+                                     "signature": base64.urlsafe_b64encode(bytes(64)).decode().rstrip("=")})
+
+
+def yugioh_v2_objects():
+    """A small approved Yu-Gi-Oh! v2 release laid out as R2 serves it."""
+    import importlib.util
+    import catalog_sharding as sharding
+    import yugioh_catalog_v2 as ygo_v2
+    scripts = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("ygo_scope_builder", scripts / "build_yugioh_catalog.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    f = json.loads((scripts / "fixtures/yugioh/catalog.json").read_text())
+    seed = builder.build(f["groups"], {1: f["products"]}, {1: f["prices"]}, f["cards"],
+                         {"12206212": ["Harpie's Brother"]}, {}, "2026-10-20T00:00:00Z", floor=1,
+                         price_provenance={1: {"h": "a" * 64, "s": "2026-10-20T00:00:00Z", "st": "capturedAt"}})[0]
+    manifest, shards = ygo_v2.build_yugioh_v2_from_v1(seed, revision=3, status="approved", review_id="fixture-review",
+                                                      legacy_v1_anchor_sha256="b" * 64, strict=False)
+    manifest_bytes = fixture_envelope(manifest)
+    manifest_sha = sharding.sha256_hex(manifest_bytes)
+    pointer = {key: manifest[key] for key in sharding.POINTER_ALL_KEYS if key in manifest}
+    pointer.update(manifestPath=f"yugioh/v2/manifests/{manifest_sha}.json", manifestSHA256=manifest_sha,
+                   manifestBytes=len(manifest_bytes), publishedAt="2026-10-20T00:05:00Z")
+    objects = {"yugioh/v2/current.json": fixture_envelope(pointer), pointer["manifestPath"]: manifest_bytes}
+    objects.update(shards)
+    return seed, objects
+
+
+def r2_objects(objects):
+    def fetch(url, maximum=None, absent_ok=False):
+        key = url.removeprefix(feeds.R2_ORIGIN + "/")
+        if key not in objects:
+            if absent_ok:
+                return None
+            raise AssertionError(f"Unexpected read: {url}")
+        return objects[key]
+    return fetch
+
+
 class MarketPriceFeedTests(unittest.TestCase):
+    def test_backup_keeps_r2_legacy_yugioh_scope_after_the_seed_moves_to_v2(self):
+        """Reproduces run 48152829736: the backup projected yugioh/v1 from the
+        bundled seed (now a v2 revision), so confirm-r2-scopes refused it."""
+        import catalog_hosting_cache as hosting
+        repo = Path(__file__).resolve().parents[2]
+        projected = feeds.catalog_scope(repo, self.root / "empty", "yugioh")
+        legacy = json.loads(projected)
+        legacy["groups"] = legacy["groups"][1:]
+        legacy["catalogSHA256"] = "5" * 64
+        legacy = feeds.packed(legacy)
+        one_piece = feeds.catalog_scope(repo, self.root / "empty", "one-piece")
+        r2 = legacy_r2(legacy)
+
+        def r2_with_one_piece(url, maximum=None, absent_ok=False):
+            url = url.split("?r2v=")[0]
+            if url.startswith(f"{feeds.R2_ORIGIN}/one-piece/v1/"):
+                return None if url.endswith("current.json") else one_piece
+            return r2(url, maximum, absent_ok)
+
+        site = self.root / "site"
+        feeds.write_catalog_scopes(repo, site, fetch=r2)
+        self.assertEqual((site / "yugioh/v1" / feeds.SCOPE_FILE).read_bytes(), legacy)
+        self.assertNotEqual(legacy, projected)
+        hosting.confirm_r2_scopes_match(site, fetch=r2_with_one_piece)
+
+        # A legacy scope that fails validation is never preserved.
+        with self.assertRaises(Exception):
+            feeds.write_catalog_scopes(repo, self.root / "bad", "yugioh", fetch=legacy_r2(b"{}"))
+
+    def test_yugioh_v2_scope_is_projected_from_verified_shards_and_bound_to_the_pointer(self):
+        seed, objects = yugioh_v2_objects()
+        raw = feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(objects))
+        scope = json.loads(raw)
+        self.assertEqual(scope["revision"], 3)
+        self.assertEqual(scope["pointerSHA256"], feeds.digest(objects["yugioh/v2/current.json"]))
+        self.assertEqual(feeds.validate_catalog_scope(raw, "yugioh"),
+                         feeds.validate_catalog_scope(feeds.scope_document("yugioh", None, b"", None,
+                                                                           feeds.yugioh_rows(seed)), "yugioh"))
+        shard = next(key for key in objects if "/shards/" in key)
+        tampered = dict(objects)
+        tampered[shard] = tampered[shard].replace(b"}", b" }", 1)
+        with self.assertRaises(Exception):
+            feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(tampered))
+        unapproved = dict(objects)
+        pointer = json.loads(base64.urlsafe_b64decode(
+            json.loads(objects["yugioh/v2/current.json"])["payload"] + "=="))
+        unapproved["yugioh/v2/current.json"] = fixture_envelope(pointer | {"status": "candidate"})
+        with self.assertRaisesRegex(ValueError, "not an approved"):
+            feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(unapproved))
+
+    def test_prices_prepared_from_yugioh_v2_are_checked_against_r2_and_keep_the_legacy_backup(self):
+        repo = Path(__file__).resolve().parents[2]
+        _, objects = yugioh_v2_objects()
+        objects = dict(objects)
+        legacy = feeds.catalog_scope(repo, self.root / "empty", "yugioh")
+        objects["yugioh/v1/" + feeds.SCOPE_FILE] = legacy
+        objects["one-piece/v1/" + feeds.SCOPE_FILE] = feeds.catalog_scope(repo, self.root / "empty", "one-piece")
+        fetch = r2_objects(objects)
+        prepared, site = self.root / "prepared", self.root / "site"
+        feeds.capture_r2_scopes(prepared, fetch, yugioh_v2=True)
+        self.assertEqual(feeds.captured_scope_namespace(prepared, "yugioh"), feeds.YUGIOH_V2_NAMESPACE)
+        self.assertFalse((prepared / "yugioh/v1" / feeds.SCOPE_FILE).exists())
+        feeds.write_catalog_scopes(repo, site, fetch=fetch)
+        self.assertEqual((site / "yugioh/v1" / feeds.SCOPE_FILE).read_bytes(), legacy)
+        feeds.check_catalog_scopes(site, prepared, fetch=fetch)
+        feeds.confirm_r2_scopes(prepared, fetch)
+
+        # A new v2 revision between preparation and backup invalidates the prices.
+        pointer = json.loads(base64.urlsafe_b64decode(
+            json.loads(objects["yugioh/v2/current.json"])["payload"] + "=="))
+        objects["yugioh/v2/current.json"] = fixture_envelope(pointer | {"publishedAt": "2026-10-21T00:05:00Z"})
+        with self.assertRaisesRegex(ValueError, "yugioh price scope changed"):
+            feeds.check_catalog_scopes(site, prepared, fetch=r2_objects(objects))
+        with self.assertRaisesRegex(ValueError, "yugioh scope changed"):
+            feeds.confirm_r2_scopes(prepared, r2_objects(objects))
+
     def test_bundled_scopes_round_trip_without_losing_a_product_or_finish(self):
         repo = Path(__file__).resolve().parents[2]
         captures = {game: feeds.catalog_scope(repo, self.root / "empty", game) for game in feeds.CATALOG_NAMESPACES}
@@ -35,8 +165,9 @@ class MarketPriceFeedTests(unittest.TestCase):
     def test_locked_publication_rejects_price_scope_for_superseded_catalog(self):
         repo = Path(__file__).resolve().parents[2]
         site, prepared = self.root / "stage", self.root / "prepared"
-        feeds.write_catalog_scopes(repo, prepared)
-        feeds.write_catalog_scopes(repo, site)
+        r2 = legacy_r2(feeds.catalog_scope(repo, self.root / "empty", "yugioh"))
+        feeds.write_catalog_scopes(repo, prepared, fetch=r2)
+        feeds.write_catalog_scopes(repo, site, fetch=r2)
         feeds.check_catalog_scopes(site, prepared)
         # Simulate approval of a Yu-Gi-Oh catalog between ingest and publication.
         catalog = feeds.packed({"printings": [{"p": 99, "g": 1, "e": ["yugiohLimited"]}]})
