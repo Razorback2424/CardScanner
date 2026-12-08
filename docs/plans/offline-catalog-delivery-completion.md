@@ -217,8 +217,9 @@ release (`legacyV1StoreRootURL`, `YuGiOhCandidateReleaseStore`), which
 protects installs holding a newer v1 revision than the bundled seed; the
 original publication anchor and ancestor checks; and the v1 envelope types
 the hosted rollback depends on. The `yugioh/v1/market-price-scope.json` path
-stays: the price workflow projects it from the bundled seed, so moving it is
-a price-workflow change for D1 and D5, not D2. The `yugioh/v1` hosting,
+stays for v1 rollback clients. Since #174 the Firebase backup keeps R2's
+verified copy rather than projecting it from the bundled seed, which has moved
+on to v2 revisions. Removing it is a price-workflow change for D5, not D2. The `yugioh/v1` hosting,
 restore and rollback scripts belong to D5 and D6.
 
 **D3 status (2026-12-08).** The owner approved D3. [#154](https://github.com/Razorback2424/CardScanner/pull/154)
@@ -264,7 +265,7 @@ Change from the plan: the tool has no `--local` flag. Its commands run the same 
 Added 2026-12-07, owner-approved: local publication is a permanent supported fallback, for when Actions runners are unavailable or GitHub leaves runs queued that it will not cancel or delete. `scripts/publish_catalog_locally.sh` runs the existing workflow steps on the owner's Mac. It keeps the same approval, signed-input, ancestry, pointer-last and verification guards. A recorded GitHub write freeze replaces the Actions concurrency group. The procedure is in [Catalog delivery](../catalog-delivery.md#publication).
 
 Still open:
-- The price publication workflow. Its daily jobs moved unchanged from `yugioh-catalog.yml` into [`market-price-publication.yml`](../../.github/workflows/market-price-publication.yml) (2026-12-08); `yugioh-catalog.yml` now only builds catalog candidates. The `yugioh/v1/market-price-scope.json` projection stays until D5.
+- The price publication workflow. Its daily jobs moved unchanged from `yugioh-catalog.yml` into [`market-price-publication.yml`](../../.github/workflows/market-price-publication.yml) (2026-12-08); `yugioh-catalog.yml` now only builds catalog candidates. Prices are prepared from the `yugioh/v2` scope, projected from R2's active v2 release (#174). That projection checks hashes, sizes and structure (pointer, then the manifest by size and SHA-256, then every shard by its manifest hash, then global validation); it does not yet verify the Ed25519 signatures, which the app and the publication workflow do (audit N2, with N3). The legacy `yugioh/v1/market-price-scope.json` stays on R2 and in the Firebase backup until D5.
 - Archiving the per-game hosting sections under `docs/legacy/`.
 
 ## Owner decisions and actions
