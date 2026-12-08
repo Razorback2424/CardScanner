@@ -797,39 +797,40 @@ final class OnePieceIntegrationTests: XCTestCase {
             .allSatisfy { $0.imageURL != nil })
         let op18 = try XCTUnwrap(sets.first { $0.name.contains("[OP-18]") })
         XCTAssertEqual(op18.code, "OP18")
-        XCTAssertEqual(op18.cardCount, 119)
+        // Revision 9 certifies OP-18, so its cards are collectible rather than previews.
+        XCTAssertEqual(op18.cardCount, 159)
         XCTAssertEqual(op18.artworkFallbackURLs?.count, 3)
         let localOP18Cards = try await browse.completeLocalCards(in: op18)
         let op18Cards = try XCTUnwrap(localOP18Cards)
-        XCTAssertEqual(op18Cards.count, 119)
-        XCTAssertTrue(op18Cards.allSatisfy { $0.imageURL != nil && $0.collectionAvailabilityNotice == "Printing needs review" })
-        let previewDetails = try await browse.details(for: try XCTUnwrap(op18Cards.first))
-        XCTAssertNotNil(previewDetails.collectionWriteUnavailableReason)
+        XCTAssertEqual(op18Cards.count, 159)
+        let certifiedOP18 = op18Cards.filter { $0.collectionAvailabilityNotice == nil }
+        XCTAssertFalse(certifiedOP18.isEmpty)
+        let op18Details = try await browse.details(for: try XCTUnwrap(certifiedOP18.first))
+        XCTAssertNil(op18Details.collectionWriteUnavailableReason)
         let localEB05Cards = try await browse.completeLocalCards(in: eb05)
         let allEB05 = try XCTUnwrap(localEB05Cards)
-        // Discovery presentations now have distinct identities and previews,
-        // instead of collapsing all artwork for one number into a blank tile.
-        let unresolvedEB05006 = allEB05.filter {
-            $0.collectorNumber == "EB05-006" && $0.collectionAvailabilityNotice == "Printing needs review"
-        }
-        XCTAssertEqual(unresolvedEB05006.count, 3)
-        XCTAssertEqual(Set(unresolvedEB05006.map(\.providerID)).count, 3)
-        XCTAssertTrue(unresolvedEB05006.allSatisfy { $0.imageURL != nil })
+        // The EB05-006 discovery previews resolved into certified printings.
+        let eb05006 = allEB05.filter { $0.collectorNumber == "EB05-006" }
+        XCTAssertFalse(eb05006.isEmpty)
+        XCTAssertTrue(eb05006.allSatisfy { $0.collectionAvailabilityNotice != "Printing needs review" })
+        XCTAssertEqual(Set(eb05006.map(\.providerID)).count, eb05006.count)
         let op18Search = try await browse.search(query: "OP18", setIDs: [op18.catalogID], cursor: nil)
         XCTAssertEqual(op18Search.items.count, 60)
         XCTAssertNotNil(op18Search.nextCursor)
 
         // The production release keeps every owner printing identity, so an
         // existing collection keeps its links when the owner build moves to it.
+        // The bundled seed is the final signed v1 revision 9, the C2 baseline.
         let production = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter).registry
         let owner = try XCTUnwrap(XCTUnwrap(OnePieceCatalogBootstrap.ownerRuntime()).catalog as? OnePieceCatalogAdapter).registry
-        XCTAssertEqual(production.release.revision, 4)
+        XCTAssertEqual(production.release.revision, 9)
         let eb05Printings = production.printingByID.values.filter { $0.releaseID == eb05.providerID }
-        XCTAssertEqual(eb05Printings.count, 64)
-        XCTAssertTrue(eb05Printings.allSatisfy { $0.marketMappings.contains { $0.status == .exact } })
-        XCTAssertEqual(Set(production.printingByID.keys), Set(owner.printingByID.keys))
+        XCTAssertEqual(eb05Printings.count, 96)
+        // Revision 9 verifies every EB05 printing, so the set is no longer partial.
+        XCTAssertTrue(eb05Printings.allSatisfy { $0.status == .verified })
+        XCTAssertTrue(Set(owner.printingByID.keys).isSubset(of: Set(production.printingByID.keys)))
         XCTAssertTrue(Set(owner.artworkURLByID.keys).isSubset(of: Set(production.artworkURLByID.keys)))
-        XCTAssertEqual(production.printingByID.count, 4383)
+        XCTAssertEqual(production.printingByID.count, 7031)
     }
     private var now: Date { ISO8601DateFormatter().date(from: date)! }
 

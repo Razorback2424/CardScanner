@@ -128,6 +128,25 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
             publication.unpack(publication.GAMES["one-piece"], archive, output)
             self.assertEqual((output / "site" / namespace / feeds.SCOPE_FILE).read_bytes(), scope)
 
+    def test_candidate_is_the_approved_revision_1_anchored_to_the_bundled_seed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(op.main(["candidate", "--release", str(SEED), "--output-dir", str(root),
+                                      "--review-id", "one-piece-v2-genesis-test"]), 0)
+            manifest, shards = verify_sharded_tree(root)
+            self.assertEqual(manifest["status"], "approved")
+            self.assertEqual(manifest["revision"], 1)
+            self.assertEqual(manifest["reviewID"], "one-piece-v2-genesis-test")
+            self.assertEqual(manifest["legacyV1AnchorSHA256"], sha256_hex(self.raw))
+            # The same anchor the shared publisher verifies revision 1 against.
+            self.assertEqual(["--bundled-anchor", manifest["checkpointBaseSHA256"]],
+                             publication.one_piece_anchors(False)[0])
+            self.assertEqual(manifest["shards"], self.manifest["shards"])
+            assembled = op.assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+            self.assertEqual(canonical_bytes(assembled), canonical_bytes(self.payload))
+        with self.assertRaises(SystemExit):
+            op.main(["candidate", "--release", str(SEED), "--output-dir", str(root)])
+
     def test_a_changed_printing_rewrites_only_its_set_shard(self):
         payload = copy.deepcopy(self.payload)
         printing = next(row for row in payload["registry"]["printings"] if op.card_set(row["canonicalCardID"]) == "OP06")

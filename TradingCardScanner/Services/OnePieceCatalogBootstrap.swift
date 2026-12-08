@@ -242,6 +242,11 @@ enum OnePieceCatalogBootstrap {
         return try configuredV1Runtime(bundle: bundle, configuration: configuration)
     }
 
+    private static func requireRuntime(_ runtime: CardGameRuntime?) throws -> CardGameRuntime {
+        guard let runtime else { throw OnePieceCatalogBootstrapConfiguration.ConfigurationError.missingSeed }
+        return runtime
+    }
+
     private static func configuredV1Runtime(bundle: Bundle, configuration: OnePieceCatalogBootstrapConfiguration)
         throws -> CardGameRuntime? {
         guard let url = bundle.url(forResource: "one-piece-catalog-release", withExtension: "json") else {
@@ -255,8 +260,9 @@ enum OnePieceCatalogBootstrap {
         )
     }
 
-    private static func v2Runtime(bundle: Bundle, legacy: OnePieceCatalogBootstrapConfiguration,
-                                  mode: CatalogChannelRolloutMode) throws -> CardGameRuntime {
+    static func v2Runtime(bundle: Bundle, legacy: OnePieceCatalogBootstrapConfiguration,
+                          mode: CatalogChannelRolloutMode, root: URL? = nil,
+                          configuration: URLSessionConfiguration = .ephemeral) throws -> CardGameRuntime {
         let config = try OnePieceCatalogBootstrapConfiguration(mode: .remoteAuthority,
             pinnedKeys: bundle.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_PINNED_KEYS") as? String,
             baseURL: bundle.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_BASE_URL") as? String,
@@ -266,21 +272,36 @@ enum OnePieceCatalogBootstrap {
               let host = config.endpoint?.host, host == "catalog.scan-stash.com" else {
             throw OnePieceCatalogBootstrapConfiguration.ConfigurationError.invalidOrigin
         }
-        let bundled = try OnePieceCatalogV2.bundledRelease(bundle: bundle, keys: config.keys)
-        // Authority begins only with a signed seed carrying the migration baseline.
-        guard mode != .remoteAuthority || bundled.manifest.envelope != nil else {
-            throw OnePieceCatalogV2.LoadError.invalidManifest
+        let legacyRuntime: CardGameRuntime?
+        let bundledManifest: VerifiedCatalogManifest
+        let registry: OnePieceCatalogRegistry
+        if mode == .shadowValidation {
+            // The v1 catalog stays authority. Its registry is the transition
+            // baseline, so launch decodes one catalog rather than both.
+            let v1 = try requireRuntime(configuredV1Runtime(bundle: bundle, configuration: legacy))
+            guard let baseline = (v1.catalog as? OnePieceCatalogAdapter)?.registry else {
+                throw OnePieceCatalogBootstrapConfiguration.ConfigurationError.missingSeed
+            }
+            legacyRuntime = v1
+            bundledManifest = try OnePieceCatalogV2.bundledManifest(bundle: bundle, keys: config.keys).manifest
+            registry = baseline
+        } else {
+            let bundled = try OnePieceCatalogV2.bundledRelease(bundle: bundle, keys: config.keys)
+            // Authority begins only with a signed seed carrying the migration baseline.
+            guard bundled.manifest.envelope != nil else { throw OnePieceCatalogV2.LoadError.invalidManifest }
+            legacyRuntime = nil
+            bundledManifest = bundled.manifest
+            registry = OnePieceCatalogV2.registry(release: bundled.release, manifest: bundled.manifest)
         }
-        let registry = OnePieceCatalogV2.registry(release: bundled.release, manifest: bundled.manifest)
-        let legacyRuntime = mode == .shadowValidation ? try configuredV1Runtime(bundle: bundle, configuration: legacy) : nil
         var module = OnePieceGameRuntime(registry: registry)
         if config.collectionWrites { module.capabilities.insert(.collectionWrite) }
-        let root = CatalogShardStore.defaultRoot(game: OnePieceCatalogV2.game)
+        let root = (root ?? CatalogShardStore.defaultRoot(game: OnePieceCatalogV2.game))
             .appendingPathComponent(mode == .shadowValidation ? "shadow" : "authority", isDirectory: true)
         let endpoint = URL(string: "https://catalog.scan-stash.com/one-piece/v2/current.json")!
         let coordinator = OnePieceCatalogV2Coordinator(root: root, endpoint: endpoint,
-            keys: config.keys, mode: mode, bundledManifest: bundled.manifest, baseline: registry,
-            capabilities: module.capabilities, legacySource: legacyRuntime?.activationSource)
+            keys: config.keys, mode: mode, bundledManifest: bundledManifest, baseline: registry,
+            capabilities: module.capabilities, legacySource: legacyRuntime?.activationSource,
+            configuration: configuration)
         let base = legacyRuntime ?? module.runtime
         let price = mode == .remoteAuthority && module.capabilities.contains(.pricing)
             ? OnePiecePriceAdapter(registry: registry, v2Coordinator: coordinator) : nil

@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import OnePieceCatalogCore
+import OSLog
 
 /// Reassembles the shared channel's verified shards into the existing One Piece catalog contract.
 enum OnePieceCatalogV2 {
@@ -81,20 +82,25 @@ enum OnePieceCatalogV2 {
         let observations: [OnePieceSourceObservation]
     }
 
-    static func bundledRelease(bundle: Bundle = .main, keys: [String: Curve25519.Signing.PublicKey] = [:]) throws
-        -> (manifest: VerifiedCatalogManifest, release: OnePieceCatalogRelease) {
+    /// Verifies only the bundled manifest. Shadow validation needs the seed's
+    /// anchor but keeps the v1 catalog as authority, so it decodes no shards.
+    static func bundledManifest(bundle: Bundle = .main, keys: [String: Curve25519.Signing.PublicKey] = [:]) throws
+        -> (manifest: VerifiedCatalogManifest, root: URL) {
         guard let root = bundle.url(forResource: seedDirectory, withExtension: nil) else {
             throw LoadError.missingSeed
         }
         let manifestBytes = try read(root.appendingPathComponent("manifest.json"),
                                      limit: CatalogV2Limits.forGame(game).maximumManifestBytes)
-        let manifest: VerifiedCatalogManifest
         if manifestBytes.starts(with: Data(#"{"keyID":""#.utf8)) {
-            manifest = try CatalogChannelWire.verifyManifestEnvelope(manifestBytes, expectedGame: game, keys: keys,
-                                                                     now: .distantFuture)
-        } else {
-            manifest = try CatalogChannelWire.verifyUnsignedManifest(manifestBytes, expectedGame: game)
+            return (try CatalogChannelWire.verifyManifestEnvelope(manifestBytes, expectedGame: game, keys: keys,
+                                                                  now: .distantFuture), root)
         }
+        return (try CatalogChannelWire.verifyUnsignedManifest(manifestBytes, expectedGame: game), root)
+    }
+
+    static func bundledRelease(bundle: Bundle = .main, keys: [String: Curve25519.Signing.PublicKey] = [:]) throws
+        -> (manifest: VerifiedCatalogManifest, release: OnePieceCatalogRelease) {
+        let (manifest, root) = try bundledManifest(bundle: bundle, keys: keys)
         let catalog = try release(manifest: manifest) { entry in
             let compressed = try read(root.appendingPathComponent(entry.path + ".deflate"),
                                       limit: entry.bytes + entry.bytes / 100 + 64)
@@ -187,7 +193,7 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
         weak var coordinator: OnePieceCatalogV2Coordinator?
     }
 
-    private let channel: CatalogReleaseChannel
+    let channel: CatalogReleaseChannel
     private let capabilities: CardGameCapabilities
     private let legacySource: (any GameCatalogActivationSource)?
     private var active: OnePieceCatalogRegistry
@@ -201,7 +207,8 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
          mode: CatalogChannelRolloutMode, bundledManifest: VerifiedCatalogManifest,
          baseline: OnePieceCatalogRegistry, capabilities: CardGameCapabilities,
          legacySource: (any GameCatalogActivationSource)? = nil,
-         configuration: URLSessionConfiguration = .ephemeral, requireProductionKey: Bool = true) {
+         configuration: URLSessionConfiguration = .ephemeral, requireProductionKey: Bool = true,
+         cooldown: TimeInterval = 15 * 60, shardStore: CatalogShardStore? = nil) {
         active = baseline
         self.capabilities = capabilities
         self.legacySource = legacySource
@@ -213,7 +220,8 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
             bundledAnchorSHA256: bundledManifest.manifestEnvelopeSHA256,
             legacyV1AnchorSHA256: bundledManifest.payload.legacyV1AnchorSHA256,
             bundledCapturedAt: CatalogChannelWire.parseISOUTC(bundledManifest.payload.capturedAt),
-            minimumBaselineRevision: seedRevision == nil ? nil : { seedRevision }, configuration: configuration,
+            minimumBaselineRevision: seedRevision == nil ? nil : { seedRevision }, cooldown: cooldown,
+            configuration: configuration, shardStore: shardStore,
             validateTransition: { [bridge] _, staged in
                 let current = await bridge.coordinator?.unrestoredRegistry() ?? baseline
                 try OnePieceCatalogV2.validateTransition(from: current,
@@ -274,6 +282,20 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
         _ = await channel.refreshOnForeground()
     }
 
+    @discardableResult
+    func refresh(force: Bool = false) async -> CatalogChannelRefreshResult {
+        guard !needsAuthorization else { return .disabled }
+        await restoreIfNeeded()
+        return await channel.refresh(force: force)
+    }
+
+    @discardableResult
+    func reconcilePendingActivation() async -> CatalogChannelRefreshResult {
+        guard !needsAuthorization else { return .disabled }
+        await restoreIfNeeded()
+        return await channel.reconcilePendingActivation()
+    }
+
     private func restoreIfNeeded() async {
         guard channel.rolloutMode == .remoteAuthority, !needsAuthorization else { return }
         if let initialLoad { return await initialLoad.value }
@@ -284,11 +306,19 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
 
     private func restore() async {
         let baseline = active
-        guard let persisted = try? await channel.withLastAcknowledgedRelease({ activated in
-            let registry = try Self.decode(manifest: activated.manifest, files: activated.shardURLsByID)
-            try OnePieceCatalogV2.validateTransition(from: baseline, to: registry)
-            return (registry, activated.pointer.payload.revision)
-        }), persisted.1 > snapshot.revision else { return }
+        let persisted: (OnePieceCatalogRegistry, Int)?
+        do {
+            persisted = try await channel.withLastAcknowledgedRelease({ activated in
+                let registry = try Self.decode(manifest: activated.manifest, files: activated.shardURLsByID)
+                try OnePieceCatalogV2.validateTransition(from: baseline, to: registry)
+                return (registry, activated.pointer.payload.revision)
+            })
+        } catch {
+            Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
+                .error("One Piece v2 acknowledged release failed to load: \(String(describing: error), privacy: .public)")
+            return
+        }
+        guard let persisted, persisted.1 > snapshot.revision else { return }
         install(persisted.0, snapshot: Self.makeSnapshot(persisted.0, revision: persisted.1, capabilities: capabilities))
     }
 

@@ -234,11 +234,14 @@ def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes])
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["check", "bundle-seed"])
+    parser.add_argument("command", choices=["check", "bundle-seed", "candidate"])
     parser.add_argument("--release", type=Path, required=True, help="Signed One Piece v1 release envelope")
     parser.add_argument("--output-dir", type=Path, help="Write the checked tree or the compressed app seed")
     parser.add_argument("--hosted-manifest", type=Path, help="With bundle-seed, rebuild this exact signed v2 seed")
+    parser.add_argument("--review-id", help="With candidate, the review that approved revision 1")
     args = parser.parse_args(argv)
+    if args.command == "candidate" and (args.output_dir is None or not args.review_id):
+        parser.error("candidate requires --output-dir and --review-id")
     if args.command == "bundle-seed" and args.output_dir is None:
         parser.error("bundle-seed requires --output-dir")
     if args.hosted_manifest and args.command != "bundle-seed":
@@ -262,6 +265,14 @@ def main(argv: list[str] | None = None) -> int:
             legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
         if canonical_bytes(manifest) != canonical_bytes(hosted):
             parser.error("the One Piece seed does not rebuild the hosted manifest")
+    elif args.command == "candidate":
+        # Revision 1 anchors to the seed the app generates from this same
+        # release, so installs of that seed accept it.
+        seed, _ = build_one_piece_v2(raw)
+        manifest, shards = build_one_piece_v2(raw, revision=1, status="approved", review_id=args.review_id,
+            checkpoint_base_sha256=sha256_hex(canonical_bytes(seed)),
+            legacy_v1_anchor_sha256=seed.get("legacyV1AnchorSHA256"))
+        manifest_bytes = canonical_bytes(manifest)
     else:
         manifest, shards = build_one_piece_v2(raw)
         manifest_bytes = canonical_bytes(manifest)
