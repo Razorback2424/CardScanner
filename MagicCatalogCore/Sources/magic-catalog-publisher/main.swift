@@ -118,7 +118,7 @@ struct MagicCatalogPublisherMain {
             throw CLIError.message("--generated-at must be an ISO-8601 timestamp")
         }
         let fixture: MagicCatalogProviderFixture
-        if options.value("--live") == "true" {
+        if try options.bool("--live") {
             fixture = try await MagicCatalogScryfallProviderClient().fetchDirectory()
         } else {
             let path = options.value("--input") ?? "magic-publisher/fixtures/recorded-provider.json"
@@ -310,6 +310,24 @@ struct MagicCatalogPublisherMain {
 private struct CLIOptions {
     private var values: [String: String] = [:]
 
+    static let known: Set<String> = [
+        "--active-release",
+        "--allow-removal-codes",
+        "--candidate-root",
+        "--change-class",
+        "--environment",
+        "--expected-revision",
+        "--generated-at",
+        "--input",
+        "--live",
+        "--path",
+        "--report",
+        "--revision",
+        "--site-root",
+        "--trusted-keys-file",
+    ]
+
+
     init(_ arguments: [String]) throws {
         var index = 0
         while index < arguments.count {
@@ -317,8 +335,20 @@ private struct CLIOptions {
             guard key.hasPrefix("--"), index + 1 < arguments.count else {
                 throw CLIError.message("option \(key) requires a value")
             }
+            // D8: refuse misspelt and repeated options instead of ignoring them.
+            guard Self.known.contains(key) else { throw CLIError.message("unknown option \(key)") }
+            guard values[key] == nil else { throw CLIError.message("repeated option \(key)") }
             values[key] = arguments[index + 1]
             index += 2
+        }
+    }
+
+    /// "true" or "false" only; anything else is an error, never a silent false.
+    func bool(_ name: String) throws -> Bool {
+        switch values[name] {
+        case nil, "false": return false
+        case "true": return true
+        case let other?: throw CLIError.message("\(name) must be true or false, not \(other)")
         }
     }
 

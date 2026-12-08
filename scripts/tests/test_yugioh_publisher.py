@@ -43,10 +43,26 @@ class YuGiOhPublisherTests(unittest.TestCase):
         self.site = self.root / "site"
 
     def run_tool(self, command, **options):
+        # Fixture keys are not production keys; v2 commands now require one unless told otherwise.
+        if command in ("sign-v2", "verify-v2"):
+            options.setdefault("require_production_key", "false")
         args = [self.publisher, command, "--keys", str(self.keys)]
         for key, value in options.items():
             args += ["--" + key.replace("_", "-"), str(value)]
         return subprocess.run(args, capture_output=True, text=True)
+
+    def test_unknown_options_and_loose_booleans_are_refused(self):
+        # D8: a misspelt flag or a non-literal Boolean must fail, never fall back
+        # to a weaker default; production-key enforcement is on unless disabled.
+        site = self.root / "empty-site"
+        site.mkdir()
+        for options in (dict(require_production_keys="true"), dict(require_production_key="True"),
+                        dict(require_production_key="yes"), dict(genesis="1")):
+            result = subprocess.run([self.publisher, "verify-v2", "--keys", str(self.keys), "--site-root", str(site),
+                                     *[x for k, v in options.items() for x in ("--" + k.replace("_", "-"), v)]],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0, options)
+            self.assertIn("arguments", result.stderr, options)
 
     def approve(self, revision, parent=None, seed=None):
         seed = copy.deepcopy(seed or self.seed)
