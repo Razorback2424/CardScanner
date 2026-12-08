@@ -8,6 +8,28 @@ when v2 is off. ProfileLocal ran 448 Magic, Browse, scanner, collection and
 configuration tests with 4 skipped and 0 failures. Printing parity stays in
 `catalog_parity.py magic`. Simulator evidence only.
 
+# 2026-12-08 — Pokémon v2 sharder (C3 groundwork)
+
+`scripts/pokemon_catalog_v2.py` shards the three bundled Pokémon v1 inputs into
+the shared v2 layout and rebuilds them exactly. Those inputs are the signed
+release, the snapshot its digests bind, and the checklist directory with finish
+coverage, minimums, legacy evidence and reviewed lists. The result is 203 shards
+(18.75 MB, largest 0.59 MB): one per provider set, plus metadata, finish evidence
+and unassigned rarities. It covers 157 checklist sets and 32,428 printings, from
+v1 revision 26. Marketplace mappings stay in app code and publisher inputs.
+Seven focused tests pass. The reader, seed and publication follow, in the order
+the C3 plan sets.
+
+# 2026-12-08 — One Piece v2 production pin committed
+
+The owner generated the dedicated One Piece v2 key. Its public pin
+`one-piece-production-v2-2026-12-08-01` is in
+`Config/OnePieceCatalogV2Production.xcconfig`. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE`
+stays unset, so v1 remains authority. With this pin, the steps up to the
+public-key export pass. They cover the bundled-release and unsigned-manifest
+hashes, the anchor `b2c8f414…`, and parity at 7,031 → 7,031 printings. The
+next step is owner-run signing with `scripts/sign-and-pack.sh one-piece`.
+
 # 2026-12-08 — One Piece v2 revision 1 ready to sign
 
 [#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles the signed

@@ -189,13 +189,37 @@ def lorcana(path):
     }
 
 
+def _pokemon_tree(path):
+    """A verified Pokémon v2 tree reassembled to the v1 release, snapshot and checklist."""
+    from catalog_sharding import verify_sharded_tree
+    from pokemon_catalog_v2 import assemble
+
+    manifest, shards = verify_sharded_tree(path)
+    if manifest["game"] != "pokemon":
+        raise ValueError("Unsupported Pokémon v2 tree")
+    return assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+
+
 def pokemon(path):
-    audit = Audit(path)
-    root = Path("TradingCardScanner/PokemonChecklistSnapshot")
-    release_root = Path("TradingCardScanner/PokemonCatalogRelease")
-    manifest = audit.json(root / "manifest.json")
-    release = release_payload(path / release_root / "catalog-release.json")
-    snapshot = audit.json(release_root / "pokemon-catalog-snapshot.json")
+    """Pokémon catalog records from a checkout, or from a v2 tree.
+
+    A v2 tree carries only catalog content. The marketplace mappings live in the
+    publisher and app sources, so a tree's result has no `marketplaceMappings`.
+    """
+    if (path / "manifest.json").is_file() and not (path / "TradingCardScanner").is_dir():
+        documents = _pokemon_tree(path)
+        manifest, release, snapshot = documents["checklist"], documents["release"], documents["snapshot"]
+        resource = documents["resources"].__getitem__
+        finish = documents["finish"].__getitem__
+        audit = None
+    else:
+        audit = Audit(path)
+        root = Path("TradingCardScanner/PokemonChecklistSnapshot")
+        release_root = Path("TradingCardScanner/PokemonCatalogRelease")
+        manifest = audit.json(root / "manifest.json")
+        release = release_payload(path / release_root / "catalog-release.json")
+        snapshot = audit.json(release_root / "pokemon-catalog-snapshot.json")
+        resource = finish = lambda name: audit.json(root / name)
     if release["catalogKind"] != "pokemon" or any(value["schemaVersion"] != 1
                                                   for value in (manifest, release, snapshot)):
         raise ValueError("Unsupported Pokémon release or checklist")
@@ -205,13 +229,13 @@ def pokemon(path):
         if identifier in sets:
             raise ValueError(f"Duplicate Pokémon checklist set: {identifier}")
         sets[identifier] = {key: value for key, value in entry.items() if key != "resource"}
-        rows = audit.json(root / entry["resource"])
+        rows = resource(entry["resource"])
         validate_pokemon_slots(entry, rows)
         for row in rows:
-            finish = row.get("masterSetVariant")
-            key = canonical([entry["set"]["catalogID"], row["providerID"], (finish or {}).get("id")])
+            variant = row.get("masterSetVariant")
+            key = canonical([entry["set"]["catalogID"], row["providerID"], (variant or {}).get("id")])
             printings[key] = {name: value for name, value in row.items() if name != "masterSetVariant"}
-            finishes[key] = finish
+            finishes[key] = variant
     signed_sets = indexed(release["sets"], lambda row: row["providerSetID"])
     if not sets or not printings or not signed_sets or set(snapshot["checklistInputs"]) != set(signed_sets):
         raise ValueError("Missing Pokémon checklist sets, printings or signed inputs")
@@ -224,15 +248,18 @@ def pokemon(path):
     supplementary = {}
     for filename in ("finish-minimums.json", "finish-coverage.json", "finish-coverage-variants.json",
                      "legacy-finish-evidence.json", "reviewed-artwork-printings.json", "reviewed-unnumbered-energy.json"):
-        supplementary[filename] = audit.json(root / filename)
-    mappings = {}
-    for name in ("battle-deck-finishes", "deck-exclusive-normals", "delta-reign-printings",
-                 "mcdonalds-2026", "prize-pack-printings"):
-        mappings[name] = audit.json(f"publisher/pokemon-{name}.json")
-    mappings["reviewedTCGCSV"] = audit.text("TradingCardScanner/Services/PokemonTCGCSVMapping.swift")
-    return {"sets": sets, "printings": printings, "finishes": finishes, "signedSets": signed_sets,
-            "signedPrintings": signed_printings, "signedChecklists": snapshot["checklists"],
-            "rarities": snapshot["cardRarities"], "finishEvidence": supplementary, "marketplaceMappings": mappings}
+        supplementary[filename] = finish(filename)
+    result = {"sets": sets, "printings": printings, "finishes": finishes, "signedSets": signed_sets,
+              "signedPrintings": signed_printings, "signedChecklists": snapshot["checklists"],
+              "rarities": snapshot["cardRarities"], "finishEvidence": supplementary}
+    if audit is not None:
+        mappings = {}
+        for name in ("battle-deck-finishes", "deck-exclusive-normals", "delta-reign-printings",
+                     "mcdonalds-2026", "prize-pack-printings"):
+            mappings[name] = audit.json(f"publisher/pokemon-{name}.json")
+        mappings["reviewedTCGCSV"] = audit.text("TradingCardScanner/Services/PokemonTCGCSVMapping.swift")
+        result["marketplaceMappings"] = mappings
+    return result
 
 
 def magic(path):
