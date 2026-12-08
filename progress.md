@@ -1,3 +1,16 @@
+# 2026-12-08 — Requirement ledger reconciled with GitHub
+
+The completion ledger now matches `main` at `b21969d2`. Yu-Gi-Oh! Track B
+is marked complete. One Piece stays Partial: its v2 genesis work, including
+the rev 9 seed refresh, is in [#141](https://github.com/Razorback2424/CardScanner/pull/141).
+Pokémon stays Partial at inventory. The Stage 5 publication and removal rows
+are Partial. A single C3 Pokémon section replaces the preparation text from
+[#140](https://github.com/Razorback2424/CardScanner/pull/140). The ledger also
+records the Yu-Gi-Oh! D2 inventory and the Magic D3 status in
+[#154](https://github.com/Razorback2424/CardScanner/pull/154). The key and
+delivery tables in `docs/catalog-delivery.md` now list the One Piece v2 and
+Pokémon v2 rows.
+
 # 2026-12-07 — Yu-Gi-Oh! Track B accepted
 
 [#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the
