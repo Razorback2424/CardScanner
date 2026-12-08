@@ -71,6 +71,9 @@ jobs:
           test -f "$plist"
           test -f "$(dirname "$plist")/LorcanaCatalogV2Seed/manifest.json"
           test ! -e "$(dirname "$plist")/LorcanaCatalogSeed"
+          # Pokémon v2 authority bundles exactly the signed revision 1 manifest.
+          echo "0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92  $(dirname "$plist")/PokemonCatalogV2Seed/manifest.json" \
+            | shasum -a 256 -c
           xcodebuild -showBuildSettings \
             -project TradingCardScanner.xcodeproj \
             -scheme TradingCardScanner \
@@ -111,6 +114,8 @@ jobs:
               "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
               "LORCANA_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
               "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+              "POKEMON_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+              "POKEMON_CATALOG_V2_PINNED_KEYS": "pokemon-production-v2-2026-12-08-01:eqd2-7f0_LZHoZjNl3fOXqnO2pIyaEgXKquSJYGgLTo",
               "TCGCSV_PRICE_BASE_URL": expected_price_urls[selected],
               "JUSTTCG_PROXY_BASE_URL": "",
               "PRICING_APP_CHECK_APP_ID": "",

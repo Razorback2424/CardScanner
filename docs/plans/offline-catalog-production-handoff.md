@@ -333,8 +333,13 @@ nothing. Publication then follows One Piece: a draft release, a
 [Catalog v2 publication](../../.github/workflows/catalog-publication.yml) dry
 run with `game=pokemon`, and its own approval.
 
+**Published, 2026-12-08.** Revision 1 (asset 851216712, archive `05b7f915…`)
+was published locally from `a264b8d3` under a verified write freeze. Its 204
+immutable objects and pointer `8e3f7cf7…` read back byte-identical on both
+hosts. The v1 objects are unchanged.
+
 After publication, the signed revision 1 manifest is committed as
-`TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`, so the build
+`TradingCardScanner/PokemonCatalogV2/hosted-manifest.json` (`0845f4b1…`), so the build
 bundles the signed seed that remote authority requires. The app reads every
 checklist, finish evidence and certification file from the seed or the
 installed revision, never from bundled v1 copies. A revision that changes them

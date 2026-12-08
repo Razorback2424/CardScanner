@@ -1,3 +1,17 @@
+# 2026-12-08 — Pokémon v2 revision 1 published; activation prepared (not merged)
+
+The approved Pokémon v2 revision 1 (asset 851216712, archive `05b7f915…`, pointer `8e3f7cf7…`) was published
+locally from `a264b8d3` under a verified GitHub write freeze. The new dry run's receipt was byte-identical to the
+approved one. All 204 immutable objects and the pointer read back byte-identical on both hosts at plain and
+cache-busted URLs. The One Piece v2 price scope was published in the same freeze window (only that object). The
+One Piece v1 pointer and scope are unchanged. The freeze was lifted and every workflow and environment was restored.
+
+The activation branch bundles the signed manifest (`0845f4b1…`) as `PokemonCatalogV2/hosted-manifest.json` and
+sets `POKEMON_CATALOG_V2_ROLLOUT_MODE = remoteAuthority`. The Release gate checks the mode, the v2 pin and the bundled
+manifest hash. The drills keep their unsigned baseline, rebuilt from the signed payload and checked against the
+anchor `b2009131…` that production signed. The PR merges only after One Piece activation, the Pokémon device gate
+(not waived) and owner approval.
+
 # 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
 
 The approved One Piece v2 revision 1 (asset 851198063, pointer `a77abd00…`)
