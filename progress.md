@@ -5,7 +5,41 @@ pairing are gone; the app reads only the signed v2 catalog or the bundled
 seed. The installed-v1 read, the original publication anchor, ancestor
 checks, collection compatibility and the hosted rollback inputs stay. The
 `yugioh/v1` price-scope path moves with the price workflow (D1/D5).
-Simulator evidence: Debug build and the focused Yu-Gi-Oh! suites pass.
+Simulator evidence: Debug build; 182 focused tests with 1 skipped and 1
+failure. That failure, the Magnificent Maestros listing count, reproduces on
+`main` and is tracked in [#159](https://github.com/Razorback2424/CardScanner/issues/159).
+
+# 2026-12-08 — Magic D3 complete
+
+After #154, the owner-approved completion removes Magic's `legacy-live` and
+`remote-validation-only` modes, the v1 release store and update client, and
+the in-app shadow parity ledger, comparisons and diagnostics field (−1,116
+lines). Magic answers from the signed v2 catalog, or from bundled set metadata
+when v2 is off. ProfileLocal ran 448 Magic, Browse, scanner, collection and
+configuration tests with 4 skipped and 0 failures. Printing parity stays in
+`catalog_parity.py magic`. Simulator evidence only.
+
+# 2026-12-08 — Pokémon v2 sharder (C3 groundwork)
+
+`scripts/pokemon_catalog_v2.py` shards the three bundled Pokémon v1 inputs into
+the shared v2 layout and rebuilds them exactly. Those inputs are the signed
+release, the snapshot its digests bind, and the checklist directory with finish
+coverage, minimums, legacy evidence and reviewed lists. The result is 203 shards
+(18.75 MB, largest 0.59 MB): one per provider set, plus metadata, finish evidence
+and unassigned rarities. It covers 157 checklist sets and 32,428 printings, from
+v1 revision 26. Marketplace mappings stay in app code and publisher inputs.
+Seven focused tests pass. The reader, seed and publication follow, in the order
+the C3 plan sets.
+
+# 2026-12-08 — One Piece v2 production pin committed
+
+The owner generated the dedicated One Piece v2 key. Its public pin
+`one-piece-production-v2-2026-12-08-01` is in
+`Config/OnePieceCatalogV2Production.xcconfig`. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE`
+stays unset, so v1 remains authority. With this pin, the steps up to the
+public-key export pass. They cover the bundled-release and unsigned-manifest
+hashes, the anchor `b2c8f414…`, and parity at 7,031 → 7,031 printings. The
+next step is owner-run signing with `scripts/sign-and-pack.sh one-piece`.
 
 # 2026-12-08 — One Piece v2 revision 1 ready to sign
 

@@ -34,13 +34,13 @@ The ledger has four states:
 | 3.7 · Yu-Gi-Oh! recovery beyond revision 1 (Track B) | Complete | Builder, seed refresh and owned-printing checks (#131, #133–#135, #143). Revision 3 is live on both hosts with all 644 shards verified and the 149 historical quotes restored; Unlimited Inaba White Rabbit is the one approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the signed revision 3 seed (manifest `3ab1ed66…`); bundle +0.046%, no launch regression (simulator). |
 | 3.8 · Lorcana on the v2 channel | Activated, device gate waived for Lorcana | Both hosts serve signed revision 1 and [#151](https://github.com/Razorback2424/CardScanner/pull/151) enabled remote authority. See [C1 status](#c1--lorcana-status-2026-12-07). |
 | 3.8 · One Piece on the v2 channel | Partial (C2 steps 1, 3–6 ready in #141) | Final signed v1 revision 9 (`5fe6bcd0…`) is live on R2 and backed up to Firebase; strict rollback readiness passed. [#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles revision 9 as the seed, generates its lossless 67-shard v2 seed, and adds the reader, shadow and authority coordinator, drills and shared-publisher support. Remaining: O4 key, revision 1 signing and publication, the signed seed, activation (O1) and the device gate or waiver (O2). See [C2 status](#c2--one-piece-status-2026-12-08). |
-| 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Partial (inventory only) | Live on the signed v1 pointer and snapshot. The carry-over inventory is in [#140](https://github.com/Razorback2424/CardScanner/pull/140); no builder, reader or seed exists yet. |
+| 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Partial (inventory only) | Live on the signed v1 pointer and snapshot. The lossless sharder `scripts/pokemon_catalog_v2.py` (C3 groundwork, 2026-12-08) round-trips the signed release, snapshot and checklist directory: 203 shards, 18.75 MB, 157 checklist sets, 32,428 printings, v1 revision 26. No reader or seed exists yet. |
 | 3.9 · Stage 3 budget and device sign-off | Outstanding | Needs the device protocol, or an explicit owner waiver for each stage. |
 | 4.0–4.9 · Magic builder, ledger, reader, seed, channel, pricing, Browse, scan, publication | Complete | #125–#127 are on `main`. The ledger (8,556 rows, every row dispositioned), D9 holds, daily refresh and outage reporting landed in #127. Seed growth was 3.42%, with no cold-launch regression in the simulator measurements. |
 | 4.10 · Magic cutover and acceptance | Complete, initial device evidence waived | [#129](https://github.com/Razorback2424/CardScanner/pull/129) activated `remote-authority` on December 7. Shadow parity is automated in `magic-catalog.yml`. The O2 waiver applies to this initial activation. |
 | P5 · Scryfall data rules | Owner decision recorded, one question open | [Assessment](offline-catalog-delivery-stage-4.md#p5--scryfall-data-rules-assessment-owner-2026-12-06). Public redistribution of processed catalog files is still ambiguous. |
 | Stage 5 · `scripts/publish_catalog.py <game>` plus one reusable workflow, with price publication separate | Partial | The shared tool published Yu-Gi-Oh! revisions 2 and 3 and Lorcana revision 1 (Actions or the local fallback, #150). Magic's daily refresh uses it. One Piece joins in #141. Separate price publication and Pokémon remain open. |
-| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Partial | Done: the standalone Yu-Gi-Oh! v2 publisher (#147) and Lorcana's duplicate plain catalog and local-review delivery code in Release (#153). In progress: Magic D3 (#154, draft). Outstanding: D2, the rest of D4, D5. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
+| Stage 5 · remove superseded code, formats, caches, workflows and migration config | Partial | Done: the standalone Yu-Gi-Oh! v2 publisher (#147) and Lorcana's duplicate plain catalog and local-review delivery code in Release (#153). Magic D3 (#154 and #158). Yu-Gi-Oh! D2 (#157). Outstanding: the rest of D4, D5. Shared v1 infrastructure stays until One Piece and Pokémon have migrated. |
 | Stage 5 · `docs/catalog-delivery.md`, with per-game hosting docs archived | Partial | The [reference](../catalog-delivery.md) is on `main`. Archiving superseded per-game hosting sections remains open. |
 
 **Baseline versus regression.** One failure in the #127 CI run, `JustTCGContractTests.testExactMagicProductLookupAcrossAllReviewedReleaseFamilies`, was an interaction with the ported D9 table, not a baseline failure. The contract test now runs with an empty hold table. A new test pins the hold for the ten reviewed proofs the ledger flags (`4f97b619`); those ten rows are listed for the next ledger pass. The known full-suite baseline failures (LR03 centering, StoreKit and others) are tracked in the [documentation audit](documentation_audit.md) and are not migration regressions.
@@ -195,24 +195,19 @@ stays: the price workflow projects it from the bundled seed, so moving it is
 a price-workflow change for D1 and D5, not D2. The `yugioh/v1` hosting,
 restore and rollback scripts belong to D5 and D6.
 
-**D3 status (2026-12-08).** [#154](https://github.com/Razorback2424/CardScanner/pull/154)
-merges cleanly with `main`. In Release and ReleaseLocal the Magic coordinator
-always uses v2 authority and the legacy release store, update client and
-envelope activation compile only in Debug, for characterization tests. The
-workflow's legacy shadow parity step moved into `catalog_parity.py magic`,
-which now fails on any Browse, scan or routing mismatch. The rest of this
-section is the original dependency review. Remove
-`legacy-live`, `remote-validation-only` and the Magic v1 release store and
-update client together with their app callers in runtime registration,
-Browse, scanner and pricing. Verify that the signed bundled v2 seed and
-collection-gated v2 activation still serve each consumer after the move.
-Remove the workflow's legacy shadow parity step only after checking what
-its fixture proves about printing identities and exact-product authority.
-The Firebase rollback site still restores Magic v1 in the shared hosting
-pipeline. Keep those restore inputs, published history, and shared
-signed-release infrastructure through the later hosting dependency sweep.
-The initial Magic device waiver is recorded. D3 still needs owner
-approval for removal.
+**D3 status (2026-12-08).** The owner approved D3. [#154](https://github.com/Razorback2424/CardScanner/pull/154)
+merged first. It made Release always use v2 authority and moved shadow parity
+into `catalog_parity.py magic`, which fails on any Browse, scan or routing
+mismatch. The completion PR then removed the rest. That covers the
+`legacy-live` and `remote-validation-only` modes, the Magic v1 release store
+and update client, and the in-app shadow parity ledger and diagnostics export
+field. It also removed their callers in Browse, scan, routing and runtime
+registration. Magic now answers from the signed v2 catalog, or from bundled set
+metadata when v2 is off or its seed fails to load. Kept:
+`MagicCatalogV2Coordinator`'s shadow mode, which the delivery drills use as a
+harness; the v1 envelope types and signature verifier (D5); the
+`MAGIC_CATALOG_ROLLOUT_MODE` setting the release gate checks; and the Firebase
+rollback inputs for the hosting sweep (D6).
 
 **D1/D7 progress (2026-12-07).**
 

@@ -81,17 +81,10 @@ enum MagicCatalogV2Bootstrap {
     }
 
     static func localCatalog(
-        rolloutMode: MagicCatalogRolloutMode,
         bundle: Bundle = .main,
         pinnedKeys: [MagicCatalogSignatureVerifier.PinnedKey] = MagicCatalogSignatureVerifier.pinnedKeys,
         applicationSupportURL: URL? = nil
     ) -> MagicCatalogV2Coordinator? {
-        let mode: MagicCatalogV2Coordinator.Mode
-        switch rolloutMode {
-        case .remoteValidationOnly: mode = .localShadow
-        case .remoteAuthority: mode = .localAuthority
-        case .legacyLive: return nil
-        }
         guard isEnabled(bundle: bundle) else { return nil }
         let keys = keys(pinnedKeys)
         let seed: Seed
@@ -110,7 +103,7 @@ enum MagicCatalogV2Bootstrap {
                 ?? CatalogShardStore.defaultRoot(game: "magic"),
             endpoint: seed.isSigned ? pointerURL(base: originBase(bundle: bundle)) : nil,
             keys: keys,
-            mode: mode,
+            mode: .localAuthority,
             bundled: seed.catalog
         )
     }
@@ -118,17 +111,7 @@ enum MagicCatalogV2Bootstrap {
     /// The Magic coordinator the app runs. The local catalog is built on first
     /// use, so a flagged launch does not inflate the seed before Portfolio.
     static func configuredCoordinator(bundle: Bundle = .main) -> MagicCatalogCoordinator {
-        #if DEBUG
-        let mode = MagicCatalogRolloutMode.configured
-        guard isEnabled(bundle: bundle), mode != .legacyLive else {
-            return MagicCatalogCoordinator(rolloutMode: mode)
-        }
-        #else
-        let mode = MagicCatalogRolloutMode.remoteAuthority
-        #endif
-        return MagicCatalogCoordinator(rolloutMode: mode, localCatalog: {
-            localCatalog(rolloutMode: mode, bundle: bundle)
-        })
+        MagicCatalogCoordinator(localCatalog: { localCatalog(bundle: bundle) })
     }
 
     private static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner",

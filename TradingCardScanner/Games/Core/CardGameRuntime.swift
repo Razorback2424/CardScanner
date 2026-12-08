@@ -567,8 +567,4 @@ struct CardGameRuntimeContainer: Sendable {
     func makeCardCatalog() -> CardCatalog {
         CardCatalog(magicCatalogCoordinator: legacyBindings.magic, gameCatalogAdapters: catalogAdapters)
     }
-
-    func magicShadowDiagnostics() async -> MagicCatalogShadowDiagnostics? {
-        await legacyBindings.magic?.shadowDiagnostics()
-    }
 }

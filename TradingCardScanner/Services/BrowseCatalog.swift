@@ -633,8 +633,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private func usesRemoteMagicAuthority() async -> Bool {
-        guard let coordinator = magicCatalogCoordinator,
-              await coordinator.currentRolloutMode == .remoteAuthority else { return false }
+        guard magicCatalogCoordinator != nil else { return false }
         return await localMagicBrowse() == nil
     }
 
@@ -1092,21 +1091,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
         await cache.storeMagicPrices(loaded.prices, for: cacheKey)
         await cache.storeCardPage(loaded.page, for: cacheKey)
         installMagicPrices(loaded.prices, for: loaded.page.items)
-        compareMagicShadow(loaded.page.items, on: .cardPages)
         if publishUpdate {
             yieldUpdate(game: .magic, revision: magicCatalogRevision, providerSetID: set.providerID)
         }
         return loaded.page
-    }
-
-    /// Shadow mode checks a live Magic page against the local catalog off the
-    /// caller's path, so the page shows as soon as it loads. Search checks its
-    /// first results only, so one search opens a bounded number of set shards.
-    private func compareMagicShadow(_ items: [CatalogCardSummary], on surface: MagicCatalogParitySurface) {
-        guard let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured else { return }
-        let printings = items.prefix(surface == .search ? 20 : items.count)
-            .map { (id: $0.providerID, setCode: $0.setID.providerID) }
-        Task.detached(priority: .utility) { await coordinator.compareLivePrintings(printings, on: surface) }
     }
 
     func searchCards(
@@ -1165,7 +1153,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 cursor: cursor
             )
             installMagicPrices(loaded.prices, for: loaded.page.items)
-            compareMagicShadow(loaded.page.items, on: .search)
             return loaded.page
         default: throw CardGameSupportError.unsupportedGame(game)
         }
@@ -2809,25 +2796,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 releaseDate: row.releasedAt.flatMap(FlexibleDate.parse),
                 sortRank: rows.count - index
             )
-        }
-        if let coordinator = magicCatalogCoordinator, coordinator.isLocalShadowConfigured {
-            // The local catalog is compared with the directory just loaded;
-            // scanner and routing are compared where they are used. With
-            // Magic v2 on, this never costs extra Scryfall requests, even if
-            // the seed failed to load and the bundled v1 registry stands in.
-            let local = await coordinator.parityRegistry()
-            let mismatches = local.legacyParityMismatches(scanner: [], browse: sets, routing: [:])
-            await coordinator.recordLegacyParity(mismatches.filter { $0.surface == .browse }, comparing: [.browse])
-        } else if let coordinator = magicCatalogCoordinator,
-           await coordinator.currentRolloutMode == .remoteValidationOnly,
-           let liveScanner = try? await scryfall.fetchSupportedSets(),
-           let liveRouting = try? await scryfall.fetchChildSets() {
-            let mismatches = magicCatalogRegistry.legacyParityMismatches(
-                scanner: liveScanner,
-                browse: sets,
-                routing: liveRouting
-            )
-            await coordinator.recordLegacyParity(mismatches)
         }
         return sets
     }
