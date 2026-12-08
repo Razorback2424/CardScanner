@@ -235,7 +235,10 @@ class AtomicPriceV2Tests(unittest.TestCase):
         self.rules = r2.HostingRules.load(ROOT / "firebase.json")
         self.bucket = FakeBucket()
 
-    def fixture(self, name, marker="2026-11-26T20:05:59+00:00", price=12.34, *, omit=(), withdrawn=()):
+    ONE_PIECE_V2_POINTER = b'{"fixture":"one-piece/v2 revision 1"}'
+
+    def fixture(self, name, marker="2026-11-26T20:05:59+00:00", price=12.34, *, omit=(), withdrawn=(),
+                one_piece_v2=False):
         site = self.root / name
         old = site / feeds.NAMESPACE
         files = {"last-updated.txt": (marker + "\n").encode()}
@@ -257,13 +260,18 @@ class AtomicPriceV2Tests(unittest.TestCase):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(raw)
         for game, (_, namespace) in feeds.CATALOG_NAMESPACES.items():
-            scope = site / namespace / feeds.SCOPE_FILE
-            scope.parent.mkdir(parents=True, exist_ok=True)
             lane = "Normal" if game == "one-piece" else "Unlimited"
             empty = game in withdrawn
-            scope.write_bytes(feeds.packed({"schemaVersion": 1, "game": game,
+            document = {"schemaVersion": 1, "game": game,
                 "revision": 7 if empty else None, "pointerSHA256": "b" * 64 if empty else None,
-                "catalogSHA256": "a" * 64, "groups": [] if empty else [[1, [[123, [lane]]]]]}))
+                "catalogSHA256": "a" * 64, "groups": [] if empty else [[1, [[123, [lane]]]]]}
+            if game == "one-piece" and one_piece_v2:
+                # As `capture-r2-scopes --one-piece-v2` leaves it: only the v2 scope.
+                namespace = feeds.ONE_PIECE_V2_NAMESPACE
+                document |= {"revision": 1, "pointerSHA256": hashlib.sha256(self.ONE_PIECE_V2_POINTER).hexdigest()}
+            scope = site / namespace / feeds.SCOPE_FILE
+            scope.parent.mkdir(parents=True, exist_ok=True)
+            scope.write_bytes(feeds.packed(document))
         pointer = v2.stage(site)
         return site, pointer
 
@@ -301,6 +309,57 @@ class AtomicPriceV2Tests(unittest.TestCase):
         self.assertEqual(self.bucket.puts[-1], feeds.NAMESPACE + "/last-updated.txt")
         self.assertTrue(all(key.startswith("market-prices/") for key in self.bucket.puts))
         self.assertEqual(len(reads), 2 * 2 * len(feeds.CATALOG_NAMESPACES))
+
+    def test_one_piece_v2_scoped_prices_publish_back_up_and_keep_the_v1_rollback_scope(self):
+        """The daily price path after One Piece activation, from capture to backup checks."""
+        site, pointer = self.fixture("op-v2", marker=feeds.stamp(), one_piece_v2=True)
+        v2_scope = "one-piece/v2/market-price-scope.json"
+        self.assertFalse((site / "one-piece/v1" / feeds.SCOPE_FILE).exists())
+        shutil.rmtree(site / v2.V2)
+        r2_objects = {v2_scope: (site / v2_scope).read_bytes(),
+                      "one-piece/v2/current.json": self.ONE_PIECE_V2_POINTER,
+                      f"yugioh/v1/{feeds.SCOPE_FILE}": (site / "yugioh/v1" / feeds.SCOPE_FILE).read_bytes()}
+
+        def scope_fetch(url, maximum, *, absent_ok=False):
+            self.assertTrue(url.startswith(feeds.R2_ORIGIN + "/"), url)
+            key = url.removeprefix(feeds.R2_ORIGIN + "/").split("?", 1)[0]
+            return r2_objects.get(key) if absent_ok else r2_objects[key]
+
+        def publish(*args, **options):
+            return real_publish(*args, **options, log=lambda _: None,
+                                fetch=lambda url: self.bucket.fetch(PUBLIC + url.removeprefix(feeds.R2_ORIGIN)))
+
+        # 1. R2 publication: the staged v2 scope is an input, never written.
+        real_publish = r2.publish
+        with patch.object(r2, "AwsCliStore", return_value=self.bucket), patch.object(r2, "publish", side_effect=publish), \
+                patch.object(r2, "confirm_r2_scopes", side_effect=lambda root: feeds.confirm_r2_scopes(root, scope_fetch)), \
+                patch.object(feeds, "build_opener", side_effect=AssertionError("Unexpected network request")):
+            self.assertEqual(r2.main(["--primary-prices", "--site", str(site), "--public-base", feeds.R2_ORIGIN,
+                                     "--bucket", "fixture", "--account-id", "a" * 32]), 0)
+        self.assertTrue(all(key.startswith("market-prices/") for key in self.bucket.puts))
+        build = f"{v2.V2}/builds/{pointer['build']}"
+        self.assertEqual(self.bucket.objects[f"{build}/scopes/one-piece.json"]["body"], r2_objects[v2_scope])
+        self.assertEqual(self.bucket.objects[v2.LATEST]["body"], feeds.packed(pointer))
+
+        # 2. Firebase backup: the restored site regenerates v1 scopes for v1
+        # rollback clients; the prepared v2 scope must still be R2's active one.
+        backup = self.root / "backup"
+        for game, (_, namespace) in feeds.CATALOG_NAMESPACES.items():
+            source = site / feeds.captured_scope_namespace(site, game) / feeds.SCOPE_FILE
+            target = backup / namespace / feeds.SCOPE_FILE
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(feeds.packed(json.loads(source.read_bytes()) | {"revision": None, "pointerSHA256": None})
+                               if game == "one-piece" else source.read_bytes())
+        feeds.check_catalog_scopes(backup, site, scope_fetch)
+        # Build history and rollback read the build's own scope files.
+        self.assertIn(f"/{build}/scopes/one-piece.json",
+                      __import__("market_price_rollback").local_build_expected_paths(site, pointer["build"]))
+        r2_objects[v2_scope] = feeds.packed(json.loads(r2_objects[v2_scope]) | {"catalogSHA256": "c" * 64})
+        with self.assertRaisesRegex(ValueError, "one-piece price scope changed"):
+            feeds.check_catalog_scopes(backup, site, scope_fetch)
+        (backup / "one-piece/v1" / feeds.SCOPE_FILE).unlink()
+        with self.assertRaises(FileNotFoundError):
+            feeds.check_catalog_scopes(backup, site, scope_fetch)
 
     def test_interrupted_catalog_sync_can_reuse_the_scope_bound_to_active_catalog(self):
         site, pointer = self.fixture("prior")

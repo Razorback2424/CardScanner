@@ -83,8 +83,38 @@ private enum OnePieceV2Fixture {
         let registry: OnePieceCatalogRegistry
     }
 
+    /// The production pin. The bundled seed is the signed revision 1 manifest,
+    /// so it verifies only under this key.
+    static var productionPin: String {
+        Bundle.main.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_PINNED_KEYS") as? String ?? ""
+    }
+
+    static func productionKeys() throws -> [String: Curve25519.Signing.PublicKey] {
+        try OnePieceCatalogBootstrapConfiguration(mode: .remoteAuthority, pinnedKeys: productionPin,
+                                                  baseURL: "https://catalog.scan-stash.com").keys
+    }
+
+    /// The unsigned seed the build generated before the signed revision 1 was
+    /// bundled: the same payload with status `bundled`, no review ID and no
+    /// checkpoint. Its hash is the anchor the signed revision names, so the
+    /// drills below run against the exact baseline production migrated from.
+    static let unsignedAnchorSHA256 = "b2c8f414879c16822dab7cef4e93d00d1a18c9d3c8b2936ad3f49019cc1e0ed1"
+
+    static func unsignedSeedManifest(from signed: VerifiedCatalogManifest) throws -> VerifiedCatalogManifest {
+        let p = signed.payload
+        let payload = CatalogManifestPayload(schemaVersion: p.schemaVersion, game: p.game, revision: p.revision,
+            status: CatalogChannelPublicationState.bundled.rawValue, generation: p.generation,
+            policyVersion: p.policyVersion, capturedAt: p.capturedAt, totalShardBytes: p.totalShardBytes,
+            summary: p.summary, shards: p.shards, reviewID: nil, parentRevision: p.parentRevision,
+            parentManifestSHA256: p.parentManifestSHA256, checkpointBaseSHA256: nil,
+            legacyV1AnchorSHA256: p.legacyV1AnchorSHA256, ancestors: p.ancestors)
+        return try CatalogChannelWire.verifyUnsignedManifest(CatalogChannelWire.canonicalJSONData(payload),
+                                                             expectedGame: OnePieceCatalogV2.game)
+    }
+
     static let seed: Result<Seed, Error> = Result {
-        let (manifest, directory) = try OnePieceCatalogV2.bundledManifest()
+        let (signed, directory) = try OnePieceCatalogV2.bundledManifest(keys: productionKeys())
+        let manifest = try unsignedSeedManifest(from: signed)
         var shards: [String: Data] = [:]
         for entry in manifest.payload.shards {
             let compressed = try Data(contentsOf: directory.appendingPathComponent(entry.path + ".deflate"))
@@ -293,13 +323,25 @@ final class OnePieceCatalogV2Tests: XCTestCase {
         "\(id):\(key.rawRepresentation.base64EncodedString())"
     }
 
-    func testProductionUsesV1UntilTheV2PinAndModeAreSet() throws {
-        let mode = Bundle.main.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_ROLLOUT_MODE") as? String ?? ""
-        XCTAssertTrue(mode.isEmpty, "C2 activation is a separate, owner-approved change")
+    func testProductionIsV2AuthorityOnTheBundledSignedRevision1() throws {
+        let mode = Bundle.main.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_ROLLOUT_MODE") as? String
+        XCTAssertEqual(mode, "remoteAuthority")
         let runtime = try XCTUnwrap(OnePieceCatalogBootstrap.configuredRuntime(bundle: .main))
-        XCTAssertTrue(runtime.activationSource is OnePieceCatalogCoordinator)
+        XCTAssertTrue(runtime.activationSource is OnePieceCatalogV2Coordinator)
+        let pins = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "ONE_PIECE_CATALOG_V2_PINNED_KEYS") as? String)
+        XCTAssertTrue(pins.hasPrefix("one-piece-production-v2-2026-12-08-01:"))
+        // The seed is exactly the signed revision 1 manifest that R2 serves.
+        let (manifest, _) = try OnePieceCatalogV2.bundledManifest(keys: OnePieceV2Fixture.productionKeys())
+        XCTAssertNotNil(manifest.envelope)
+        XCTAssertThrowsError(try OnePieceCatalogV2.bundledManifest(), "The signed seed needs the pinned key")
+        XCTAssertEqual(manifest.manifestEnvelopeSHA256,
+                       "54fce00455693745f4e18e0b9c361db8f076c783811fdc1b0b03c2fdb65edbe9")
+        XCTAssertEqual(manifest.payload.revision, 1)
+        XCTAssertEqual(manifest.payload.checkpointBaseSHA256, OnePieceV2Fixture.unsignedAnchorSHA256)
+        XCTAssertEqual(try OnePieceV2Fixture.seed.get().manifest.manifestEnvelopeSHA256,
+                       OnePieceV2Fixture.unsignedAnchorSHA256, "The drills' baseline is the anchor production signed")
         let production = try XCTUnwrap(runtime.catalog as? OnePieceCatalogAdapter).registry
-        XCTAssertEqual(production.release, try OnePieceV2Fixture.seed.get().registry.release)
+        XCTAssertEqual(production.printingByID.count, 7_031)
     }
 
     func testV2BootstrapRefusesEmptyReusedMisnamedOrUnsignedAuthority() throws {
@@ -320,20 +362,26 @@ final class OnePieceCatalogV2Tests: XCTestCase {
         XCTAssertThrowsError(try attempt(pin(pub, id: "one-piece-production-2026-12-08-01"))) {
             XCTAssertEqual($0 as? OnePieceCatalogBootstrapConfiguration.ConfigurationError, .invalidOrigin)
         }
-        // The generated seed is unsigned, so it cannot start remote authority.
+        // The bundled seed is signed by the production key, so a build pinning
+        // any other key cannot start remote authority.
         XCTAssertThrowsError(try attempt(pin(pub))) {
-            XCTAssertEqual($0 as? OnePieceCatalogV2.LoadError, .invalidManifest)
+            guard case .untrustedKeyID("one-piece-production-v2-2026-12-08-01")? = $0 as? CatalogChannelWireError else {
+                return XCTFail("Expected the production key to be untrusted, got \($0)")
+            }
         }
     }
 
     func testShadowLaunchDecodesOnlyV1AndAuthorityLaunchNeedsNoV1Seed() async throws {
         let legacy = try OnePieceCatalogBootstrapConfiguration.configured(bundle: .main)
         let (priv, pub) = try OnePieceV2Fixture.keys()
-        let pins = ["ONE_PIECE_CATALOG_V2_PINNED_KEYS": pin(pub)]
+        let pins = ["ONE_PIECE_CATALOG_V2_PINNED_KEYS": pin(pub) + "," + OnePieceV2Fixture.productionPin]
         let shadow = try OnePieceCatalogBootstrap.v2Runtime(bundle: fakeBundle(pins), legacy: legacy,
                                                             mode: .shadowValidation, root: root)
         XCTAssertTrue(shadow.activationSource is OnePieceCatalogV2Coordinator)
-        let v1Generation = try XCTUnwrap(OnePieceCatalogBootstrap.configuredRuntime(bundle: .main)?.catalog?.generation)
+        let v1URL = try XCTUnwrap(Bundle.main.url(forResource: "one-piece-catalog-release", withExtension: "json"))
+        let v1 = try OnePieceCatalogBootstrap.runtime(configuration: legacy, seed: Data(contentsOf: v1URL),
+                                                      root: root.appendingPathComponent("v1"))
+        let v1Generation = try XCTUnwrap(v1?.catalog?.generation)
         XCTAssertEqual(shadow.catalog?.generation, v1Generation, "Shadow keeps the v1 catalog as authority")
         XCTAssertThrowsError(try OnePieceCatalogBootstrap.v2Runtime(bundle: fakeBundle(pins, v1Seed: false),
                                                                      legacy: legacy, mode: .shadowValidation, root: root))

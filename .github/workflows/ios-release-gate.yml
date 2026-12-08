@@ -71,6 +71,9 @@ jobs:
           test -f "$plist"
           test -f "$(dirname "$plist")/LorcanaCatalogV2Seed/manifest.json"
           test ! -e "$(dirname "$plist")/LorcanaCatalogSeed"
+          # One Piece v2 authority bundles exactly the signed revision 1 manifest.
+          echo "54fce00455693745f4e18e0b9c361db8f076c783811fdc1b0b03c2fdb65edbe9  $(dirname "$plist")/OnePieceCatalogV2Seed/manifest.json" \
+            | shasum -a 256 -c
           xcodebuild -showBuildSettings \
             -project TradingCardScanner.xcodeproj \
             -scheme TradingCardScanner \
@@ -111,6 +114,8 @@ jobs:
               "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
               "LORCANA_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
               "YUGIOH_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+              "ONE_PIECE_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+              "ONE_PIECE_CATALOG_V2_PINNED_KEYS": "one-piece-production-v2-2026-12-08-01:se43PcVzhLjGIv7oPA6mM8P1ayxZPjb45CTjj_XyBJs",
               "TCGCSV_PRICE_BASE_URL": expected_price_urls[selected],
               "JUSTTCG_PROXY_BASE_URL": "",
               "PRICING_APP_CHECK_APP_ID": "",
