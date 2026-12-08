@@ -41,7 +41,11 @@ umask 077
 REPO_SLUG=Razorback2424/CardScanner
 STAGING_ORIGIN=https://catalog-staging.scan-stash.com
 PRODUCTION_ORIGIN=https://catalog.scan-stash.com
-WRITE_WORKFLOWS=(catalog-publication.yml one-piece-catalog.yml magic-catalog.yml pokemon-catalog.yml market-price-publication.yml)
+# yugioh-catalog.yml no longer publishes, but its runs from before 2026-12-08
+# still hold the price jobs and can be re-run for 30 days: keep it frozen and
+# checked for started jobs until 2027-01-08.
+WRITE_WORKFLOWS=(catalog-publication.yml one-piece-catalog.yml magic-catalog.yml pokemon-catalog.yml market-price-publication.yml
+  yugioh-catalog.yml)
 # Every workflow that uses a frozen environment, for the started-job check.
 CREDENTIAL_WORKFLOWS=("${WRITE_WORKFLOWS[@]}" r2-rollback-readiness.yml r2-cache-verification.yml
   r2-catalog-connectivity.yml ios-release-gate.yml)

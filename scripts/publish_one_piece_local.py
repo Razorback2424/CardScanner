@@ -38,6 +38,10 @@ ONE_PIECE_POINTER = "one-piece/v1/current.json"
 MARKET_SCOPES = ("one-piece/v1/market-price-scope.json", "yugioh/v1/market-price-scope.json")
 # Workflows that publish to R2 or deploy the shared Firebase backup site.
 SHARED_SITE_WORKFLOWS = ("one-piece-catalog.yml", "magic-catalog.yml", "pokemon-catalog.yml", "market-price-publication.yml")
+# Runs of yugioh-catalog.yml created before price publication moved out of it
+# (2026-12-08) still carry the production-writing price jobs, and GitHub can
+# re-run them for 30 days. Keep checking them until 2027-01-08.
+HISTORICAL_SHARED_SITE_WORKFLOWS = ("yugioh-catalog.yml",)
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -160,7 +164,7 @@ def check_github_runs(skip):
         print("Skipping the GitHub run check by request.")
         return
     busy = []
-    for workflow in SHARED_SITE_WORKFLOWS:
+    for workflow in SHARED_SITE_WORKFLOWS + HISTORICAL_SHARED_SITE_WORKFLOWS:
         for status in ("queued", "in_progress", "waiting"):
             busy += busy_github_runs(gh_json(["run", "list", "--repo", REPOSITORY, "--workflow", workflow,
                                               "--status", status, "--json",
