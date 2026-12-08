@@ -49,8 +49,12 @@ READINESS_ARTIFACT_FILENAME = "live-rollback-readiness.json"
 CACHE_ARTIFACT_PREFIX = "r2-staging-cache-verification-"
 CACHE_ARTIFACT_FILENAME = "r2-cache-live-report.json"
 
+# Price publication moved from yugioh-catalog.yml to its own workflow on
+# 2026-12-08; earlier runs in the window still come from the old file.
+PRICE_WORKFLOWS = ("yugioh-catalog.yml", "market-price-publication.yml")
+
 MONITORED_WORKFLOWS = {
-    "yugioh-catalog.yml",
+    *PRICE_WORKFLOWS,
     "r2-rollback-readiness.yml",
     "r2-cache-verification.yml",
 }
@@ -812,8 +816,8 @@ def evaluate_parallel_window(
         if created_at < window_start:
             continue
 
-        if wf_key == "yugioh-catalog.yml":
-            yugioh_runs.append(_evaluate_yugioh_run(run, fetcher=fetcher))
+        if wf_key in PRICE_WORKFLOWS:
+            yugioh_runs.append({**_evaluate_yugioh_run(run, fetcher=fetcher), "workflow": wf_key})
         elif wf_key == "r2-rollback-readiness.yml":
             readiness_runs.append(
                 _evaluate_readiness_run(
@@ -992,7 +996,7 @@ def render_markdown(summary: dict[str, Any], *, repo: str = DEFAULT_REPO) -> str
 
     lines.extend([
         "",
-        "## Enforced Price Publication Runs (`yugioh-catalog.yml`)",
+        "## Enforced Price Publication Runs (`market-price-publication.yml`, earlier `yugioh-catalog.yml`)",
         "",
         "| Run | Date (UTC) | Created (UTC) | Classification | Details |",
         "| --- | --- | --- | --- | --- |",
@@ -1004,7 +1008,7 @@ def render_markdown(summary: dict[str, Any], *, repo: str = DEFAULT_REPO) -> str
             f"| {link} | `{run['date']}` | `{run['created_at']}` | `{run['classification']}` | {run['reason']} |"
         )
     if not summary["yugiohRuns"]:
-        lines.append("| — | — | — | `none` | No `yugioh-catalog.yml` runs in window |")
+        lines.append("| — | — | — | `none` | No price publication runs in window |")
 
     lines.extend([
         "",

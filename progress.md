@@ -1,3 +1,18 @@
+# 2026-12-08 — Price publication in its own workflow
+
+The R2 price publish, the R2 build inventory and the Firebase price backup
+moved unchanged from `yugioh-catalog.yml` to `market-price-publication.yml`,
+with the same schedule, inputs, environments and concurrency groups.
+`yugioh-catalog.yml` keeps only the catalog candidate build. The local
+publication write freeze, the One Piece shared-site check, the rollback
+readiness and price rollback tests now name the new workflow. The freeze and
+started-job checks keep `yugioh-catalog.yml` until 2027-01-08. Its runs from
+before the move still hold the price jobs, and GitHub can re-run them for 30
+days. The migration is not operationally complete until the first scheduled
+run of the new workflow is verified: R2 delivery, cache verification and the
+Firebase backup. The Stage 2
+ledger counts price runs from both files, so earlier runs in its window still
+count. All 728 script tests pass, with 8 skipped.
 # 2026-12-08 — Magnificent Maestros quote lanes reconciled (#159)
 
 The 2026-12-06 capture recorded a TCGplayer market price for MAMS-EN005,

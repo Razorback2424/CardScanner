@@ -248,7 +248,7 @@ Change from the plan: the tool has no `--local` flag. Its commands run the same 
 Added 2026-12-07, owner-approved: local publication is a permanent supported fallback, for when Actions runners are unavailable or GitHub leaves runs queued that it will not cancel or delete. `scripts/publish_catalog_locally.sh` runs the existing workflow steps on the owner's Mac. It keeps the same approval, signed-input, ancestry, pointer-last and verification guards. A recorded GitHub write freeze replaces the Actions concurrency group. The procedure is in [Catalog delivery](../catalog-delivery.md#publication).
 
 Still open:
-- The price publication workflow.
+- The price publication workflow. Its daily jobs moved unchanged from `yugioh-catalog.yml` into [`market-price-publication.yml`](../../.github/workflows/market-price-publication.yml) (2026-12-08); `yugioh-catalog.yml` now only builds catalog candidates. The `yugioh/v1/market-price-scope.json` projection stays until D5.
 - Archiving the per-game hosting sections under `docs/legacy/`.
 
 ## Owner decisions and actions
