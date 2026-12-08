@@ -59,8 +59,34 @@ private enum PokemonV2Fixture {
         let contents: PokemonCatalogV2.Contents
     }
 
+    /// The unsigned seed the build generated before the signed revision 1 was
+    /// bundled. Its hash is the anchor the signed revision names, so the drills
+    /// run against the exact baseline production migrated from.
+    static let unsignedAnchorSHA256 = "b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b"
+
+    static var productionPin: String {
+        Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_PINNED_KEYS") as? String ?? ""
+    }
+
+    static func productionKeys() throws -> [String: Curve25519.Signing.PublicKey] {
+        try PokemonCatalogV2Bootstrap.keys(productionPin, forbidden: [])
+    }
+
+    static func unsignedSeedManifest(from signed: VerifiedCatalogManifest) throws -> VerifiedCatalogManifest {
+        let p = signed.payload
+        let payload = CatalogManifestPayload(schemaVersion: p.schemaVersion, game: p.game, revision: p.revision,
+            status: CatalogChannelPublicationState.bundled.rawValue, generation: p.generation,
+            policyVersion: p.policyVersion, capturedAt: p.capturedAt, totalShardBytes: p.totalShardBytes,
+            summary: p.summary, shards: p.shards, reviewID: nil, parentRevision: p.parentRevision,
+            parentManifestSHA256: p.parentManifestSHA256, checkpointBaseSHA256: nil,
+            legacyV1AnchorSHA256: p.legacyV1AnchorSHA256, ancestors: p.ancestors)
+        return try CatalogChannelWire.verifyUnsignedManifest(CatalogChannelWire.canonicalJSONData(payload),
+                                                             expectedGame: PokemonCatalogV2.game)
+    }
+
     static let seed: Result<Seed, Error> = Result {
-        let (manifest, directory) = try PokemonCatalogV2.bundledManifest()
+        let (signed, directory) = try PokemonCatalogV2.bundledManifest(keys: productionKeys())
+        let manifest = try unsignedSeedManifest(from: signed)
         var shards: [String: Data] = [:]
         for entry in manifest.payload.shards {
             let compressed = try Data(contentsOf: directory.appendingPathComponent(entry.path + ".deflate"))
@@ -317,8 +343,25 @@ final class PokemonCatalogV2Tests: XCTestCase {
 
     // MARK: - Bootstrap
 
-    func testV2StaysOffUntilModeAndDedicatedPinAreSet() throws {
-        XCTAssertNil(try PokemonCatalogV2Bootstrap.delivery(bundle: .main, rootURL: root))
+    func testProductionIsV2AuthorityOnTheBundledSignedRevision1() throws {
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_ROLLOUT_MODE") as? String,
+                       "remoteAuthority")
+        let delivery = try XCTUnwrap(try PokemonCatalogV2Bootstrap.delivery(bundle: .main, rootURL: root))
+        XCTAssertEqual(delivery.mode, .remoteAuthority)
+        XCTAssertEqual(Array(try PokemonV2Fixture.productionKeys().keys), ["pokemon-production-v2-2026-12-08-01"])
+        // The seed is exactly the signed revision 1 manifest that R2 serves.
+        let (manifest, _) = try PokemonCatalogV2.bundledManifest(keys: PokemonV2Fixture.productionKeys())
+        XCTAssertNotNil(manifest.envelope)
+        XCTAssertEqual(manifest.manifestEnvelopeSHA256,
+                       "0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92")
+        XCTAssertEqual(manifest.payload.revision, 1)
+        XCTAssertEqual(manifest.payload.checkpointBaseSHA256, PokemonV2Fixture.unsignedAnchorSHA256)
+        XCTAssertEqual(try PokemonV2Fixture.seed.get().manifest.manifestEnvelopeSHA256,
+                       PokemonV2Fixture.unsignedAnchorSHA256, "The drills' baseline is the anchor production signed")
+        XCTAssertThrowsError(try PokemonCatalogV2.bundledManifest(), "The signed seed needs the pinned key")
+    }
+
+    func testV2ModeAndDedicatedPinParsing() throws {
         XCTAssertEqual(PokemonCatalogV2Bootstrap.mode(nil), .disabled)
         XCTAssertEqual(PokemonCatalogV2Bootstrap.mode("$(POKEMON_CATALOG_V2_ROLLOUT_MODE)"), .disabled)
         XCTAssertEqual(PokemonCatalogV2Bootstrap.mode("remoteAuthority"), .remoteAuthority)
@@ -360,9 +403,11 @@ final class PokemonCatalogV2Tests: XCTestCase {
                          "POKEMON_CATALOG_V2_PINNED_KEYS": pin, "POKEMON_CATALOG_V2_ROLLOUT_MODE": mode]
             try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
                 .write(to: url.appendingPathComponent("Info.plist"))
+            // The pre-signing seed: the bundled shards under the unsigned manifest.
             let seed = try XCTUnwrap(Bundle.main.url(forResource: PokemonCatalogV2.seedDirectory, withExtension: nil))
-            try FileManager.default.createSymbolicLink(at: url.appendingPathComponent(PokemonCatalogV2.seedDirectory),
-                                                       withDestinationURL: seed)
+            let copy = url.appendingPathComponent(PokemonCatalogV2.seedDirectory)
+            try FileManager.default.copyItem(at: seed, to: copy)
+            try PokemonV2Fixture.seed.get().manifest.rawBytes.write(to: copy.appendingPathComponent("manifest.json"))
             return try XCTUnwrap(Bundle(url: url))
         }
         XCTAssertThrowsError(try PokemonCatalogV2Bootstrap.delivery(bundle: bundle("Authority.bundle",
@@ -513,8 +558,9 @@ final class PokemonCatalogV2Tests: XCTestCase {
         await server.publish(r1)
         let first = try coordinator(mode: .remoteAuthority, server: server, bundled: r1)
         await first.loadPersistedOrBundled()
-        let seedAssets = try XCTUnwrap(PokemonCatalogAssets.existing(
-            base: assetsBase, manifestSHA256: seed.manifest.manifestEnvelopeSHA256))
+        // The seed's files are keyed by the bundled (signed) manifest, not the drills' unsigned baseline.
+        let bundledSHA256 = try PokemonCatalogV2.packagedManifest(bundle: .main).manifestEnvelopeSHA256
+        let seedAssets = try XCTUnwrap(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: bundledSHA256))
 
         func rows(_ directory: PokemonCatalogAssets.Directory) throws -> [[String: Any]] {
             let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
@@ -565,7 +611,6 @@ final class PokemonCatalogV2Tests: XCTestCase {
         await third.loadPersistedOrBundled()
         let kept = await third.activeCatalog
         XCTAssertEqual(kept.revision, 27)
-        XCTAssertNil(PokemonCatalogAssets.existing(base: assetsBase,
-                                                   manifestSHA256: seed.manifest.manifestEnvelopeSHA256))
+        XCTAssertNil(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: bundledSHA256))
     }
 }

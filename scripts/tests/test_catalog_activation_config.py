@@ -20,11 +20,13 @@ EXPECTED_PRODUCTION = {
     "LORCANA_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
     "LORCANA_CATALOG_BASE_URL": "https://catalog.scan-stash.com",
     "ONE_PIECE_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
+    "POKEMON_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
 }
 PINS = {
     "MAGIC_CATALOG_PINNED_KEYS": "magic-production-",
     "YUGIOH_CATALOG_PINNED_KEYS": "yugioh-production-",
     "ONE_PIECE_CATALOG_V2_PINNED_KEYS": "one-piece-production-v2-",
+    "POKEMON_CATALOG_V2_PINNED_KEYS": "pokemon-production-v2-",
 }
 
 
