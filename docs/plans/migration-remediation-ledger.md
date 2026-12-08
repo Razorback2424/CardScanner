@@ -36,7 +36,7 @@ combined v2 pricing publication passes.
 
 | ID | Finding | Status | Notes |
 | --- | --- | --- | --- |
-| D3 | Obsolete Magic v1 scheduled jobs | open | Disable superseded publication; keep required validation |
+| D3 | Obsolete Magic v1 scheduled jobs | fixed (branch `claude/d3-magic-v1-schedule`) | `magic/v1` is retired: 404 on both hosts, and the app reads v2 only. The daily schedule still built a v1 candidate (run 47908650678). On a `contentOnly` change with no approval required, it would sign it and republish `magic/v1` to R2 and Firebase. The v1 prepare and publish jobs now run only on an explicit `publish: true` dispatch (kept for rollback). `validate` and the v2 jobs still run daily. | `test_magic_catalog_workflow` (the schedule-eligibility test now requires never; it fails on main's workflow) | Removing the v1 jobs entirely waits for Group 4 |
 | D5 | Stale storage-session bindings | open | Reproduce the race first |
 | D6 | Confirmed price misses not persisted | fixed (branch `claude/d6-confirmed-price-miss`) | Only Browse recorded confirmed misses. A Price Check that got an exact `.unavailable(source)` from the quote's own source left the disproved amount promotable, so Browse showed it as current after relaunch. `recordPriceCheck` now records the miss with the same longer accuracy-write budget. Unattributed gaps, other sources, replays and failures do not. A newer same-source price clears it. New `QuoteCacheTests` case fails on the old code; QuoteCache (49) and Browse/refresh/history (149) suites pass |
 | D7 | Clock rollback and future timestamps | open | |
