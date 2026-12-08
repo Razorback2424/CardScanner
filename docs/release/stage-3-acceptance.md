@@ -15,7 +15,7 @@ device criterion.
 | Yu-Gi-Oh! on v2 remote authority | Done (#128); device gate waived for the initial activation |
 | Magic on v2 remote authority | Done (#129); device gate waived for the initial activation |
 | Lorcana on v2 remote authority | Done (#151); device gate waived |
-| One Piece on v2 | Revision 1 and its price scope published 2026-12-08 (pointer `a77abd00…`). Activation PR #168 is a draft: it merges after the device gate passes (O2, not waived) and owner approval |
+| One Piece on v2 | Owner: signing receipt, revision 1 publication, activation (O1), device gate or waiver (O2) |
 | Pokémon on v2 | Owner: O4 key and pin, signing, publication, activation after One Piece (O1), device gate or waiver (O2) |
 | Price publication workflow | `market-price-publication.yml` (#163); its first scheduled run must verify R2 delivery, cache and the Firebase backup |
 
