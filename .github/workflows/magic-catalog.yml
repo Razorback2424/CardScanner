@@ -49,6 +49,7 @@ on:
       - "scripts/tests/test_magic_printing_families.py"
       - "scripts/verify_pokemon_catalog_hosting_config.sh"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
       - ".github/workflows/magic-catalog.yml"
   schedule:
     - cron: "47 6 * * *"

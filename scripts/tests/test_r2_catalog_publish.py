@@ -115,7 +115,7 @@ class R2CatalogPublishTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.site = Path(temp.name) / "site"
-        self.rules = r2.HostingRules.load(ROOT / "firebase.json")
+        self.rules = r2.HostingRules.load()
         files = {
             "v1/current.json": b'{"revision":2}',
             "v1/releases/1/catalog-release.json": b'{"revision":1}',
@@ -232,7 +232,7 @@ class AtomicPriceV2Tests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.rules = r2.HostingRules.load(ROOT / "firebase.json")
+        self.rules = r2.HostingRules.load()
         self.bucket = FakeBucket()
 
     def fixture(self, name, marker="2026-11-26T20:05:59+00:00", price=12.34, *, omit=(), withdrawn=()):
@@ -564,7 +564,7 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.rules = r2.HostingRules.load(ROOT / "firebase.json")
+        self.rules = r2.HostingRules.load()
         self.bucket = FakeBucket()
 
     def stage_sharded_catalog(self, revision, predecessor=None, namespace="yugioh/v2"):

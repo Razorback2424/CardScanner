@@ -261,7 +261,7 @@ class FirebaseRollbackTests(unittest.TestCase):
                 self.assertIn("The verified R2 catalog publication remains active.", backup_body)
 
     def test_firebase_header_rules_do_not_overlap_for_v2(self):
-        rules = HostingRules.load(Path(__file__).resolve().parents[2] / "firebase.json")
+        rules = HostingRules.load()
         immutable = "public,max-age=31536000,immutable"
         json_type = "application/json; charset=utf-8"
         expected = {
