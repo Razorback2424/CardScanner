@@ -69,11 +69,13 @@ Select classes (or `<Class>/<testMethod>`) by changed behavior; widen to neighbo
 
 - The project lists files explicitly. Add a new test file, and any fixture it reads, to the `TradingCardScannerTests` target in `TradingCardScanner.xcodeproj`; a fixture that is not in the bundle makes tests skip or fail for the wrong reason.
 - Prefer retained inputs (`Fixtures/`, root `TestFixtures/`) and existing injection seams (`…ForTesting` hooks) over live providers, wall-clock waits, or randomness.
+- When a Browse test needs a pre-existing reference quote, seed it directly in the test's private in-memory store and require the save to succeed. `ReferenceQuoteStore.store` is best effort and can skip the fixture write under app-wide lock contention. Exercise it directly when the write behavior is the subject of the test. [Diagnosed fixture race and CI evidence](../docs/plans/r2-price-v2-client.md#known-ci-failures-during-pr-122-validation)
 - Keep expected results independent of the implementation under test; do not regenerate an expectation from the code you just changed.
 
 ## Reporting evidence
 
 - Record source SHA (plus whether the tree was dirty), configuration, destination, selected tests, result bundle path, failures, and skips.
 - A filtered run is not complete-target evidence; say which it is.
+- Check whether XCTest started before diagnosing a red simulator job. A test-runner launch failure such as Mach error `-308` leaves the test outcome unknown. Rerun the failed job on the same commit and check its case results.
 - Opt-in checks are gated by environment (for example `RUN_NATIVE_REFINEMENT_BENCHMARK`, `RUN_CENTERING_RESEARCH_TESTS`, `RUN_CENTERING_SIMULATOR_TIMING_GATE`, `RUN_HISTORICAL_DISPUTED_GT_GATE`, `TCS_ENTITLED_INTEGRATION`). A skipped test provides no passing evidence for its behavior.
 - When a test fails, check the product contract (the relevant guide and current plan) before changing either the expectation or production code. Do not record current pass counts in this file.
