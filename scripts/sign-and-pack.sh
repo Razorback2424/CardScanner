@@ -126,6 +126,10 @@ print(p.one_piece_anchors(False)[0][1])')
     --private-key-file "$ONE_PIECE_V2_PRODUCTION_KEY_RAW" --site-root "$work/site"
   python3 scripts/publish_catalog.py one-piece verify --site "$work/site" --expected-revision 1 \
     --publisher "$publisher"
+  # one-piece/v2 is a scoped namespace: the metadata step refuses a site without
+  # a price scope bound to this signed pointer and revision.
+  python3 scripts/market_price_feeds.py write-catalog-scopes --site-root "$work/site" \
+    --game one-piece --namespace one-piece/v2
   python3 scripts/r2_catalog_publish.py --site "$work/site" \
     --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace one-piece/v2 --revision 1
   python3 scripts/publish_catalog.py one-piece pack "$work/site" "$work/catalog-publish-metadata.json" \
@@ -133,6 +137,7 @@ print(p.one_piece_anchors(False)[0][1])')
   summary+=("one-piece $work")
   shasum -a 256 "$work/site/one-piece/v2/current.json" "$work/one-piece-v2-candidate.zip"
 }
+
 sign_pokemon() {
   local review=$handoff/pokemon-v2-revision-1-preflight
   local work; work=$(mktemp -d "$review/production.XXXXXXXX")

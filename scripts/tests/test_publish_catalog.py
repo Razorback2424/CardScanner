@@ -132,9 +132,12 @@ class DedicatedV2KeyTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         self.parse(game, pin)
 
-    def test_the_committed_pokemon_pin_is_still_empty(self):
-        with self.assertRaisesRegex(ValueError, "No Pokémon v2 production key is pinned yet"):
-            tool.pokemon_keys(tool.GAMES["pokemon"].pin_file)
+    def test_the_committed_pins_are_the_owner_generated_v2_keys(self):
+        for game, key_id in (("one-piece", "one-piece-production-v2-2026-12-08-01"),
+                             ("pokemon", "pokemon-production-v2-2026-12-08-01")):
+            with self.subTest(game=game):
+                keys = self.V1[game][4](tool.GAMES[game].pin_file)
+                self.assertEqual(list(keys), [key_id])
 
 
 class LorcanaPublicationTests(unittest.TestCase):

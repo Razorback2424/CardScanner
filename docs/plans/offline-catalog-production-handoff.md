@@ -245,8 +245,27 @@ ONE_PIECE_V2_PRODUCTION_KEY_RAW=<raw key path> bash scripts/sign-and-pack.sh one
 ```
 
 The script checks the bundled release, the unsigned manifest and the anchor
-by hash, reruns parity, signs, verifies with the shared publisher and packs
-the ZIP. It uploads nothing. Upload the ZIP to a GitHub draft release and run
+by hash, reruns parity, signs, verifies with the shared publisher, writes the
+pointer-bound `one-piece/v2` price scope and packs the ZIP. It uploads
+nothing.
+
+**Signed and packed, 2026-12-08.** The owner's signing run from `main`
+`aa3c85d7` signed and verified, then stopped at the metadata step: the
+script never wrote the price scope that `one-piece/v2` requires. The signed
+tree was recovered unchanged into
+`one-piece-v2-revision-1-preflight/recovered.20261208` (a copy of
+`production.7BaoBZdb`; both originals are kept). It was verified again with
+the pin from `main`, then given its scope (52 price groups, the same as the live
+v1 scope), metadata and ZIP. Nobody signed it a second time. `sign-and-pack.sh` now writes the
+scope, and `scripts/tests/test_sign_and_pack.py` checks every game's
+sequence against the scoped-namespace table the metadata step enforces.
+
+| Output | SHA-256 |
+| --- | --- |
+| Signed pointer `one-piece/v2/current.json` | `a77abd006b37d7215b204926f16d153733ea65c68b51c7efbbe6e82d1cf99b6b` |
+| `market-price-scope.json` (revision 1, pointer-bound) | `6129c50e7f14fa37718718971fb88a08e5244f15da4380f5544b15a4271dd9fd` |
+| `catalog-publish-metadata.json` | `e5f53077ce47073e72baea6a0a871c129b19a0ef4ada46f0853b56b22ab949b3` |
+| `one-piece-v2-candidate.zip` (3,914,859 bytes) | `6d8282ffc45a6171b7dbe2e84e2df43c5372d83b6217e05e0be5f54c70f6ee29` | Upload the ZIP to a GitHub draft release and run
 [Catalog v2 publication](../../.github/workflows/catalog-publication.yml) with
 `game=one-piece` and `operation=dry-run`, or the
 [local fallback](../catalog-delivery.md#publication). Publication needs its
@@ -286,6 +305,13 @@ place on 2026-12-08, and the on-disk `manifest.json` hashes to `85a91ac5…`.
 `sign-and-pack.sh pokemon` checks both hashes above and refuses any other
 tree.
 
+**Key (O4) done, 2026-12-08.** The owner generated the dedicated key and
+pinned `pokemon-production-v2-2026-12-08-01` in
+`Config/PokemonCatalogV2Production.xcconfig`, with v2 activation still off.
+The steps through the public-key export pass with that pin: the unsigned
+manifest hash `85a91ac5…`, the anchor `b2009131…`, parity at 32,428 → 32,428
+printings, and `publish_catalog.py pokemon keys`.
+
 Pokémon v2 needs its own key (O4). The app and `publish_catalog.py pokemon
 keys` refuse an empty pin, any key ID outside `pokemon-production-v2-…`, and
 the v1 production key `pokemon-catalog-production-2026-09-18-01`. Never reuse
@@ -301,7 +327,8 @@ POKEMON_V2_PRODUCTION_KEY_RAW=<raw key path> bash scripts/sign-and-pack.sh pokem
 ```
 
 The script checks the unsigned manifest and the anchor by hash, reruns parity,
-signs, verifies with the shared publisher and packs the ZIP. It uploads
+signs, verifies with the shared publisher, writes the metadata and packs the
+ZIP. `pokemon/v2` needs no price scope, because Pokémon prices come from TCGdex. It uploads
 nothing. Publication then follows One Piece: a draft release, a
 [Catalog v2 publication](../../.github/workflows/catalog-publication.yml) dry
 run with `game=pokemon`, and its own approval.
