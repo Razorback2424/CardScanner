@@ -70,6 +70,45 @@ final class QuoteCacheTests: XCTestCase {
         XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42)
     }
 
+    func testPriceCheckMissFromTheQuotesSourceRetiresItForBrowse() async throws {
+        let context = try makeContext()
+        let store = await ReferenceQuoteStore.makeBackground(modelContainer: context.container)
+        let now = Date.now
+        func seeded(_ id: String) async -> CatalogQuoteKey {
+            let key = CatalogQuoteKey.make(game: .pokemon, providerID: id, printRun: nil, variantID: "holo", treatmentIDs: [])
+            let price = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+                sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(-3600))
+            await store.store([key: price], successfulCheckAt: price.fetchedAt)
+            return key
+        }
+        let confirmed = await seeded("d6-confirmed")
+        let unattributed = await seeded("d6-unattributed")
+        let otherSource = await seeded("d6-other-source")
+        let replayed = await seeded("d6-replay")
+
+        await store.recordPriceCheck(.unavailable(.tcgCSV), key: confirmed, at: now, isReplay: false, successfulCheckAt: nil)
+        await store.recordPriceCheck(.unavailable(nil), key: unattributed, at: now, isReplay: false, successfulCheckAt: nil)
+        await store.recordPriceCheck(.unavailable(.tcgplayer), key: otherSource, at: now, isReplay: false, successfulCheckAt: nil)
+        await store.recordPriceCheck(.unavailable(.tcgCSV), key: replayed, at: now, isReplay: true, successfulCheckAt: nil)
+
+        let keys = [confirmed, unattributed, otherSource, replayed].map(\.rawValue)
+        let current = await store.quotes(forKeys: keys, now: now, excludingConfirmedMisses: true)
+        let lastKnown = await store.quotes(forKeys: keys, now: now)
+        XCTAssertNil(current[confirmed.rawValue], "The quote's own source disproved it")
+        XCTAssertEqual(lastKnown[confirmed.rawValue]?.unitMarketPriceUSD, 42, "The dated amount stays as last-known evidence")
+        for key in [unattributed, otherSource, replayed] {
+            XCTAssertEqual(current[key.rawValue]?.unitMarketPriceUSD, 42, "\(key.rawValue) was not a confirmed miss")
+        }
+
+        // A later price from the same source supersedes the miss.
+        let newer = NormalizedPrice(unitMarketPriceUSD: 40, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(60))
+        await store.recordPriceCheck(.price(newer), key: confirmed, at: newer.fetchedAt, isReplay: false,
+            successfulCheckAt: newer.fetchedAt)
+        let restored = await store.quotes(forKeys: [confirmed.rawValue], now: newer.fetchedAt, excludingConfirmedMisses: true)
+        XCTAssertEqual(restored[confirmed.rawValue]?.unitMarketPriceUSD, 40)
+    }
+
     func testConfirmedMissSurvivesLongerSerializerContention() async throws {
         let context = try makeContext()
         let container = context.container
