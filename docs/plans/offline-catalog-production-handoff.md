@@ -198,6 +198,12 @@ unsigned tree to
 | Shards | 67 (62 sets), 38,969,407 bytes; 2,969 cards, 7,031 printings |
 | Parity against the signed v1 release | 185 → 185 products, 7,031 → 7,031 printings, no change |
 
+**Key (O4) done, 2026-12-08.** The owner generated the dedicated key and
+pinned `one-piece-production-v2-2026-12-08-01` in
+`Config/OnePieceCatalogV2Production.xcconfig`, with v2 activation still off.
+The steps through the public-key export pass with that pin: hash checks,
+anchor, parity and `publish_catalog.py one-piece keys`.
+
 One Piece v2 needs its own key (O4). The app and `publish_catalog.py
 one-piece keys` refuse an empty pin, any key ID outside
 `one-piece-production-v2-…`, and the v1 production key
