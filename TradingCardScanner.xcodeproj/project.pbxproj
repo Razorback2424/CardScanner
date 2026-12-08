@@ -118,10 +118,8 @@
 		F30A00000000000000000007 /* Lorcana source fixtures in Resources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000007; };
 		F30A00000000000000000008 /* LorcanaPhysicalCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000008; };
 		F30A00000000000000000009 /* LorcanaPhysicalCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000009; };
-		F30A0000000000000000000A /* LorcanaCatalogRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000A; };
 		F30A00000000000000000030 /* LorcanaCatalogV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000030; };
-		F30A0000000000000000000B /* LorcanaCatalogReleaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000B; };
-		F30A0000000000000000000C /* LorcanaCatalogCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000C; };
+		F30A0000000000000000000C /* LorcanaReviewCatalogSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000C; };
 		F30A0000000000000000000D /* LorcanaLocalReviewKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000D; };
 		F30A0000000000000000000E /* LorcanaCatalogActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B0000000000000000000E; };
 		F30A00000000000000000031 /* LorcanaCatalogV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000031; };
@@ -544,10 +542,8 @@
 		F30B00000000000000000007 /* Lorcana source fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures/Lorcana; sourceTree = "<group>"; };
 		F30B00000000000000000008 /* LorcanaPhysicalCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaPhysicalCatalog.swift; sourceTree = "<group>"; };
 		F30B00000000000000000009 /* LorcanaPhysicalCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaPhysicalCatalogTests.swift; sourceTree = "<group>"; };
-		F30B0000000000000000000A /* LorcanaCatalogRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogRelease.swift; sourceTree = "<group>"; };
 		F30B00000000000000000030 /* LorcanaCatalogV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogV2.swift; sourceTree = "<group>"; };
-		F30B0000000000000000000B /* LorcanaCatalogReleaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogReleaseStore.swift; sourceTree = "<group>"; };
-		F30B0000000000000000000C /* LorcanaCatalogCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaCatalogCoordinator.swift; sourceTree = "<group>"; };
+		F30B0000000000000000000C /* LorcanaReviewCatalogSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaReviewCatalogSource.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000D /* LorcanaLocalReviewKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lorcana/LorcanaLocalReviewKit.swift; sourceTree = "<group>"; };
 		F30B0000000000000000000E /* LorcanaCatalogActivationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogActivationTests.swift; sourceTree = "<group>"; };
 		F30B00000000000000000031 /* LorcanaCatalogV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LorcanaCatalogV2Tests.swift; sourceTree = "<group>"; };
@@ -944,9 +940,7 @@
 				F30B00000000000000000003,
 				F30B00000000000000000005,
 				F30B00000000000000000008,
-				F30B0000000000000000000A,
 				F30B00000000000000000030,
-				F30B0000000000000000000B,
 				F30B0000000000000000000C,
 				F30B0000000000000000000D,
 				F30B0000000000000000000F,
@@ -1731,9 +1725,7 @@
 				F30A00000000000000000003,
 				F30A00000000000000000005,
 				F30A00000000000000000008,
-				F30A0000000000000000000A,
 				F30A00000000000000000030,
-				F30A0000000000000000000B,
 				F30A0000000000000000000C,
 				F30A0000000000000000000D,
 				F30A0000000000000000000F,
@@ -2186,7 +2178,7 @@
 				CODE_SIGN_STYLE = Automatic;
 			CURRENT_PROJECT_VERSION = 1;
 			DEVELOPMENT_TEAM = D4X943SP8Z;
-				EXCLUDED_SOURCE_FILE_NAMES = "OnePieceOwnerCatalog LorcanaCatalogSeed LorcanaCatalogCoordinator.swift LorcanaCatalogRelease.swift LorcanaCatalogReleaseStore.swift LorcanaLocalReviewKit.swift";
+				EXCLUDED_SOURCE_FILE_NAMES = "OnePieceOwnerCatalog LorcanaCatalogSeed LorcanaReviewCatalogSource.swift LorcanaLocalReviewKit.swift";
 			GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TradingCardScanner/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -2214,7 +2206,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = D4X943SP8Z;
-				EXCLUDED_SOURCE_FILE_NAMES = "LorcanaCatalogSeed LorcanaCatalogCoordinator.swift LorcanaCatalogRelease.swift LorcanaCatalogReleaseStore.swift LorcanaLocalReviewKit.swift";
+				EXCLUDED_SOURCE_FILE_NAMES = "LorcanaCatalogSeed LorcanaReviewCatalogSource.swift LorcanaLocalReviewKit.swift";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TradingCardScanner/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;

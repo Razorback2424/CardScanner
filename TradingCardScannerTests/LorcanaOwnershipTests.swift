@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import SwiftData
 import XCTest
@@ -199,19 +198,10 @@ final class LorcanaOwnershipTests: XCTestCase {
                 isComplete: true, evidenceReference: "fixture:expanded-universe")], corrections: [])
     }
 
-    private func signed(_ manifest: LorcanaPhysicalCatalogManifest, revision: Int,
-                        key: Curve25519.Signing.PrivateKey) throws -> LorcanaCatalogReleaseEnvelope {
-        try LorcanaCatalogSignature.sign(.init(schemaVersion: 1, gameID: "lorcana", revision: revision,
-            generatedAt: now, catalog: manifest), keyID: "lorcana-ownership-activation", privateKey: key)
-    }
-
     private func activationFixture(root: URL, initial: LorcanaPhysicalCatalogManifest) async throws
-        -> (model: ScannerViewModel, container: ModelContainer, coordinator: LorcanaCatalogCoordinator,
-            key: Curve25519.Signing.PrivateKey) {
-        let key = Curve25519.Signing.PrivateKey(), registry = try LorcanaCatalogRegistry(manifest: initial)
-        let store = try LorcanaCatalogReleaseStore(root: root.appendingPathComponent("releases"),
-            keys: ["lorcana-ownership-activation": key.publicKey], bundledEnvelope: signed(initial, revision: 1, key: key), now: now)
-        let coordinator = LorcanaCatalogCoordinator(store: store), container = try container()
+        -> (model: ScannerViewModel, container: ModelContainer, coordinator: LorcanaReviewCatalogSource) {
+        let registry = try LorcanaCatalogRegistry(manifest: initial)
+        let coordinator = try LorcanaReviewCatalogSource(manifest: initial), container = try container()
         let runtime = LorcanaGameRuntime(reviewedRegistry: registry, coordinator: coordinator, collectionWrites: true).runtime
         let runtimes = try await CardGameRuntimeContainer(runtimes: [runtime]).bound(to: container)
         let model = ScannerViewModel(gameRegistry: runtimes.registry, catalog: runtimes.makeCardCatalog(),
@@ -220,7 +210,7 @@ final class LorcanaOwnershipTests: XCTestCase {
         model.observeCatalogActivations([try XCTUnwrap(runtimes.runtime(for: .lorcana)?.activationSource)])
         let ready = await waitUntil { self.scannerGeneration(model) == registry.generation }
         XCTAssertTrue(ready)
-        return (model, container, coordinator, key)
+        return (model, container, coordinator)
     }
 
     private func scannerGeneration(_ model: ScannerViewModel) -> String? {
@@ -256,7 +246,7 @@ final class LorcanaOwnershipTests: XCTestCase {
             let finish = await waitUntil { model.pendingChoice != nil && !model.isIdentificationProcessingForTesting }
             XCTAssertTrue(finish)
             let next = try manifestAddingOversized(name: "Updated fixture")
-            guard case let .activated(snapshot) = await fixture.coordinator.activate(try signed(next, revision: 2, key: fixture.key), now: now) else {
+            guard case let .activated(snapshot) = await fixture.coordinator.activate(next, revision: 2) else {
                 return XCTFail("Fixture must be a valid protected transition")
             }
             let installed = await waitUntil { self.scannerGeneration(model) == snapshot.catalog.generation }
@@ -297,8 +287,7 @@ final class LorcanaOwnershipTests: XCTestCase {
         model.resolveUnresolved(id: rowID, choice: .retrySave)
         let duplicate = await waitUntil { model.pendingDuplicateConfirmation != nil && !model.isIdentificationProcessingForTesting }
         XCTAssertTrue(duplicate)
-        guard case let .activated(snapshot) = await fixture.coordinator.activate(
-            try signed(manifestAddingOversized(), revision: 2, key: fixture.key), now: now) else { return XCTFail() }
+        guard case let .activated(snapshot) = await fixture.coordinator.activate(try manifestAddingOversized(), revision: 2) else { return XCTFail() }
         let installed = await waitUntil { self.scannerGeneration(model) == snapshot.catalog.generation }; XCTAssertTrue(installed)
         model.addAnother()
         let rejected = await waitUntil { model.unresolvedScans.first?.reason == .noCatalogEntry && !model.isIdentificationProcessingForTesting }
@@ -330,8 +319,7 @@ final class LorcanaOwnershipTests: XCTestCase {
             model.fileUnresolvedForTesting(candidate.subject, reason: .saveFailed(inMemoryCandidateID: candidate.requestID),
                 isAdditionalCopy: additionalCopy, pendingCommit: candidate)
             let rowID = try XCTUnwrap(model.unresolvedScans.first?.id)
-            guard case let .activated(snapshot) = await fixture.coordinator.activate(
-                try signed(manifestAddingOversized(), revision: 2, key: fixture.key), now: now) else { return XCTFail() }
+            guard case let .activated(snapshot) = await fixture.coordinator.activate(try manifestAddingOversized(), revision: 2) else { return XCTFail() }
             let installed = await waitUntil { self.scannerGeneration(model) == snapshot.catalog.generation }; XCTAssertTrue(installed)
             model.resolveUnresolved(id: rowID, choice: .retrySave)
             let rejected = await waitUntil { model.unresolvedScans.first?.reason == .noCatalogEntry && !model.isIdentificationProcessingForTesting }
@@ -390,8 +378,7 @@ final class LorcanaOwnershipTests: XCTestCase {
                 generation: registry().generation))
             model.fileUnresolvedForTesting(original, reason: .noCatalogEntry)
             let rowID = try XCTUnwrap(model.unresolvedScans.first?.id)
-            guard case let .activated(snapshot) = await fixture.coordinator.activate(
-                try signed(manifestAddingOversized(), revision: 2, key: fixture.key), now: now) else { return XCTFail() }
+            guard case let .activated(snapshot) = await fixture.coordinator.activate(try manifestAddingOversized(), revision: 2) else { return XCTFail() }
             let installed = await waitUntil { self.scannerGeneration(model) == snapshot.catalog.generation }; XCTAssertTrue(installed)
             let browse = try XCTUnwrap(snapshot.browse), sets = try await browse.sets()
             let page = try await browse.cards(in: XCTUnwrap(sets.first), cursor: nil)
@@ -402,8 +389,7 @@ final class LorcanaOwnershipTests: XCTestCase {
             XCTAssertEqual(model.pendingChoice?.request.subject, original)
             XCTAssertEqual(model.pendingChoice?.request.acquisitionIdentifier.catalogGeneration, snapshot.catalog.generation)
             if activateWhilePending {
-                guard case let .activated(next) = await fixture.coordinator.activate(
-                    try signed(manifestAddingOversized(name: "Updated catalog selection"), revision: 3, key: fixture.key), now: now) else { return XCTFail() }
+                guard case let .activated(next) = await fixture.coordinator.activate(try manifestAddingOversized(name: "Updated catalog selection"), revision: 3) else { return XCTFail() }
                 let updated = await waitUntil { self.scannerGeneration(model) == next.catalog.generation }; XCTAssertTrue(updated)
             }
             model.choose(.foil)
@@ -494,7 +480,6 @@ final class LorcanaOwnershipTests: XCTestCase {
         let card = result.card
         _ = try CollectionStore(context: disk.mainContext).add(card, resolved: .init(variant: .foil, resolution: .userConfirmed))
         let next = try LorcanaReviewLaunch.makeKit(root: root)
-        XCTAssertNotEqual(kit.publicKey, next.publicKey)
         _ = try await next.bound(to: disk)
         let retained = try XCTUnwrap(ModelContext(disk).fetch(FetchDescriptor<CollectedCard>()).first)
         XCTAssertEqual(retained.collectionKey, card.collectionKey(variant: .foil))

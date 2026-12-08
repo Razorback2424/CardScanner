@@ -3,7 +3,7 @@ import XCTest
 @testable import TradingCardScanner
 
 final class LorcanaDiscoveryCatalogTests: XCTestCase {
-    func testLocalManifestByteBudgetIsBoundedWithoutChangingSignedTransport() throws {
+    func testLocalManifestByteBudgetIsBounded() throws {
         let maximum = LorcanaCatalogRegistry.maximumManifestBytes
         var boundary = Data(#"{"schemaVersion":1,"printFamilies":[]}"#.utf8)
         boundary.append(Data(repeating: 0x20, count: maximum - boundary.count))
@@ -12,8 +12,6 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
         XCTAssertThrowsError(try LorcanaCatalogRegistry(data: boundary)) {
             XCTAssertEqual($0 as? LorcanaCatalogRegistry.ValidationError, .oversizedManifest)
         }
-        XCTAssertEqual(LorcanaCatalogSignature.maximumPayloadBytes, 8 * 1_024 * 1_024)
-        XCTAssertEqual(LorcanaCatalogSignature.maximumEnvelopeBytes, 12 * 1_024 * 1_024)
     }
 
     func testPackagedMarketLoaderPreservesSourceBindingAndResourceBounds() throws {

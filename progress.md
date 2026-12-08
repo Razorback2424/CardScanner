@@ -1,3 +1,20 @@
+# 2026-12-08 — Lorcana D4: v1 delivery code removed
+
+The completion ledger now tracks implementation, production activation,
+device acceptance and retirement as separate milestones per game.
+
+Lorcana's v1 coordinator, update client, release store, envelope and
+signature are gone. Production already ran on v2, and only the Debug review kit
+and tests still built them. The review routes (`LorcanaReview`,
+`LorcanaPricingReview`) and the collection-authority tests now activate
+reviewed manifests through `LorcanaReviewCatalogSource`. It is Debug-only and
+in memory, and keeps the rollback, collision and UUID/finish-evidence
+transition rules. The preflight drops the v1 Lorcana envelope budgets and keeps
+the manifest budget. The ReleaseLocal build succeeds. All 161 Lorcana tests pass on the simulator, with 9
+opt-in live, prepared-expansion and benchmark tests skipped. Current `main`
+also passed the regression deferred while the build drive was disconnected:
+35 Yu-Gi-Oh! resolution and Pokémon v2 tests, 0 failures.
+
 # 2026-12-08 — Hosting retirement inventory (D5, D6 preparation)
 
 [`docs/plans/hosting-retirement-inventory.md`](docs/plans/hosting-retirement-inventory.md)
