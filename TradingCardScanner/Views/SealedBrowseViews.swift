@@ -1327,14 +1327,17 @@ struct SealedProductDetailView: View {
             .buttonStyle(.plain)
             if let marketplaceURL {
                 CardDetailListDivider()
-                Link(destination: marketplaceURL) {
+                TCGplayerMarketplaceLink(
+                    destination: marketplaceURL,
+                    accessibilityTitle: String(localized: "View on TCGplayer"),
+                    accessibilityHint: "Opens the exact sealed product on TCGplayer.",
+                    accessibilityID: "sealed-tcgplayer-link"
+                ) {
                     CardDetailListRow(
                         title: "View on TCGplayer", systemImage: "cart", isExternal: true
                     )
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Opens the exact sealed product on TCGplayer.")
-                .accessibilityIdentifier("sealed-tcgplayer-link")
             }
             if displayedQuantity > 0 {
                 CardDetailListDivider()
