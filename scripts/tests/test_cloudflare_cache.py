@@ -102,6 +102,20 @@ class CloudflarePurgeTests(unittest.TestCase):
             "https://catalog-staging.scan-stash.com/market-prices/v1/index.json",
         ])
 
+    def test_price_publication_purges_and_reads_back_production_and_staging(self):
+        objects = [{"key": key, "sha256": "0" * 64, "content_type": "application/json",
+                    "cache_control": "no-store"} for key in cf.MUTABLE_PRICE_PATHS]
+        purged, read = [], []
+        with patch.object(cf, "purge_urls", side_effect=lambda urls, *a, **k: purged.extend(urls) or []), \
+                patch.object(cf, "verify_canonical_objects",
+                             side_effect=lambda items, base, **k: read.append(base) or []):
+            result = cf.purge_and_verify(objects, "https://catalog-staging.scan-stash.com", primary_prices=True,
+                                         zone_id=ZONE_ID, api_token=SECRET_TOKEN, log=lambda _: None)
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(read, ["https://catalog-staging.scan-stash.com", "https://catalog.scan-stash.com"])
+        self.assertEqual(len(purged), 2 * len(cf.MUTABLE_PRICE_PATHS))
+        self.assertIn("https://catalog.scan-stash.com/market-prices/v2/latest.json", purged)
+
     def test_rejects_arbitrary_foreign_immutable_and_query_purge_urls(self):
         bad_urls = (
             "https://scan-stash.com/v1/current.json",
@@ -336,9 +350,15 @@ class CanonicalReadbackAndOrderingTests(unittest.TestCase):
         self.assertEqual(self.bucket.puts, [])
         self.assertEqual(events, [
             "origin-verify",
-            ("purge", ["https://catalog-staging.scan-stash.com/v1/current.json"]),
+            # R2: the requested host first, then production; both are read back.
+            ("purge", ["https://catalog-staging.scan-stash.com/v1/current.json",
+                       "https://catalog.scan-stash.com/v1/current.json"]),
+            ("canonical", ["v1/current.json"]),
             ("canonical", ["v1/current.json"]),
         ])
+        canonical_hosts = [row["url"] for row in json.loads(report_path.read_text())["canonical"]]
+        self.assertEqual(canonical_hosts, ["https://catalog-staging.scan-stash.com/v1/current.json",
+                                           "https://catalog.scan-stash.com/v1/current.json"])
         self.assertEqual(json.loads(report_path.read_text())["cacheStatus"], "passed")
 
         # 5. Enforced mode without credentials fails with exit 2 (never false success).

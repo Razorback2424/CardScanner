@@ -7,6 +7,38 @@ struct ScannerGuideFrames: Equatable {
     let footer: CGRect
 }
 
+enum ScannerBandVisualState: Equatable, Sendable {
+    case ready
+    case reading
+    case scanned
+    case duplicateHeld
+    case issue
+
+    static func resolve(
+        workflow: ScannerBandWorkflowState,
+        camera: ScannerBandActivity
+    ) -> ScannerBandVisualState {
+        switch workflow {
+        case .scanned:
+            return .scanned
+        case .issue:
+            return .issue
+        case .duplicateHeld:
+            return .duplicateHeld
+        case .resolving:
+            // Keep Amber while the current card is actively resolving so a
+            // held frame of that same card never flickers Blue before Green.
+            return .reading
+        case .idle:
+            switch camera {
+            case .duplicateHeld: return .duplicateHeld
+            case .reading: return .reading
+            case .ready: return .ready
+            }
+        }
+    }
+}
+
 struct CameraPreview: UIViewRepresentable {
     let scanner: CardScanner
     @ObservedObject private var scannerState: CardScannerUIState
@@ -23,16 +55,21 @@ struct CameraPreview: UIViewRepresentable {
     /// Increments at OCR confirmation, before catalog resolution and persistence.
     /// This is the immediate "recognized" pulse, distinct from the green add pulse.
     var recognitionCount: Int
+    /// Workflow state from `ScannerViewModel` combined with `scannerState.bandActivity`.
+    var workflowState: ScannerBandWorkflowState = .idle
     /// Colors the corner brackets (Trade Analyzer's active side). Nil keeps the
     /// neutral white guide.
     var guideTint: Color?
     var onGuideFramesChange: ((ScannerGuideFrames) -> Void)?
 
-    init(scanner: CardScanner, successCount: Int, recognitionCount: Int = 0, guideTint: Color? = nil,
+    init(scanner: CardScanner, successCount: Int, recognitionCount: Int = 0,
+         workflowState: ScannerBandWorkflowState = .idle,
+         guideTint: Color? = nil,
          onGuideFramesChange: ((ScannerGuideFrames) -> Void)? = nil) {
         self.scanner = scanner
         self.successCount = successCount
         self.recognitionCount = recognitionCount
+        self.workflowState = workflowState
         self.guideTint = guideTint
         self.onGuideFramesChange = onGuideFramesChange
         _scannerState = ObservedObject(wrappedValue: scanner.uiState)
@@ -55,6 +92,13 @@ struct CameraPreview: UIViewRepresentable {
         view.slabFraming = scannerState.slabFraming
         view.footerVisionRect = scannerState.footerRegionOfInterest
         view.cornerTint = guideTint.map(UIColor.init)
+        view.setVisualState(
+            ScannerBandVisualState.resolve(
+                workflow: workflowState,
+                camera: scannerState.bandActivity
+            ),
+            animated: false
+        )
         view.syncRecognitionCount(recognitionCount)
         view.syncSuccessCount(successCount)
 #if DEBUG
@@ -81,6 +125,13 @@ struct CameraPreview: UIViewRepresentable {
         if slabFramingChanged { uiView.slabFraming = scannerState.slabFraming }
         if footerROIChanged { uiView.footerVisionRect = scannerState.footerRegionOfInterest }
         uiView.cornerTint = guideTint.map(UIColor.init)
+        uiView.setVisualState(
+            ScannerBandVisualState.resolve(
+                workflow: workflowState,
+                camera: scannerState.bandActivity
+            ),
+            animated: true
+        )
         uiView.syncRecognitionCount(recognitionCount)
         uiView.syncSuccessCount(successCount)
 #if DEBUG
@@ -114,6 +165,8 @@ final class PreviewView: UIView {
     private let cardCornerLayer = CAShapeLayer()
     private let slabCardRegionLayer = CAShapeLayer()
     private let scanRegionLayer = CALayer()
+    private let duplicateDashLayer = CAShapeLayer()
+    private(set) var visualState: ScannerBandVisualState = .ready
     private var lastSuccessCount = 0
     private var lastRecognitionCount = 0
     var onGuideFramesChange: ((ScannerGuideFrames) -> Void)?
@@ -199,8 +252,16 @@ final class PreviewView: UIView {
         scanRegionLayer.shadowPath = Self.ringPath(
             in: scanRegionLayer.bounds,
             cornerRadius: scanRegionLayer.cornerRadius,
-            lineWidth: scanRegionLayer.borderWidth
+            lineWidth: max(scanRegionLayer.borderWidth, duplicateDashLayer.lineWidth)
         )
+        duplicateDashLayer.frame = scanRegionLayer.bounds
+        duplicateDashLayer.path = UIBezierPath(
+            roundedRect: duplicateDashLayer.bounds.insetBy(
+                dx: duplicateDashLayer.lineWidth / 2,
+                dy: duplicateDashLayer.lineWidth / 2
+            ),
+            cornerRadius: max(0, scanRegionLayer.cornerRadius - duplicateDashLayer.lineWidth / 2)
+        ).cgPath
         let cardRect = previewRect(for: outerVisionRect)
         let cardCornerRadius: CGFloat = innerVisionRect == nil ? 16 : 20
         cardRegionLayer.frame = cardRect
@@ -289,8 +350,8 @@ final class PreviewView: UIView {
         )
     }
 
-    /// Flashes the band brightly and lets it settle back to green. Explicitly
-    /// animated rather than relying on implicit actions, because `layoutSubviews`
+    /// Flashes the band brightly and lets it settle back to the current visual state.
+    /// Explicitly animated rather than relying on implicit actions, because `layoutSubviews`
     /// disables those for the debug overlay.
     func syncSuccessCount(_ count: Int) {
         guard count != lastSuccessCount else { return }
@@ -298,14 +359,16 @@ final class PreviewView: UIView {
         lastSuccessCount = count
         guard !didReset else { return }
 
+        let targetStyle = Self.bandStyle(for: visualState)
+
         let border = CABasicAnimation(keyPath: "borderColor")
         border.fromValue = UIColor.white.cgColor
-        border.toValue = Self.bandBorderColor
+        border.toValue = targetStyle.borderColor
         border.duration = 0.45
 
         let fill = CABasicAnimation(keyPath: "backgroundColor")
-        fill.fromValue = UIColor.systemGreen.withAlphaComponent(0.3).cgColor
-        fill.toValue = Self.bandFillColor
+        fill.fromValue = UIColor.systemGreen.withAlphaComponent(0.32).cgColor
+        fill.toValue = targetStyle.fillColor
         fill.duration = 0.45
 
         // A small exhale of the band: felt in peripheral vision while the eyes
@@ -343,18 +406,83 @@ final class PreviewView: UIView {
         lastRecognitionCount = count
         guard !didReset else { return }
 
+        let targetStyle = Self.bandStyle(for: visualState)
+
         let border = CABasicAnimation(keyPath: "borderColor")
-        border.fromValue = UIColor.systemCyan.cgColor
-        border.toValue = Self.bandBorderColor
+        border.fromValue = Self.recognitionFlashBorderColor
+        border.toValue = targetStyle.borderColor
         border.duration = 0.24
 
         let fill = CABasicAnimation(keyPath: "backgroundColor")
-        fill.fromValue = UIColor.systemCyan.withAlphaComponent(0.26).cgColor
-        fill.toValue = Self.bandFillColor
+        fill.fromValue = Self.recognitionFlashFillColor
+        fill.toValue = targetStyle.fillColor
         fill.duration = 0.24
 
         scanRegionLayer.add(border, forKey: "recognitionBorderFlash")
         scanRegionLayer.add(fill, forKey: "recognitionFillFlash")
+    }
+
+    func setVisualState(_ state: ScannerBandVisualState, animated: Bool) {
+        guard visualState != state else { return }
+        let previousStyle = Self.bandStyle(for: visualState)
+        visualState = state
+        applyVisualState(previousStyle: previousStyle, animated: animated)
+    }
+
+    private func applyVisualState(previousStyle: BandStyle, animated: Bool) {
+        let style = Self.bandStyle(for: visualState)
+        let shouldAnimate = animated && !UIAccessibility.isReduceMotionEnabled
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        scanRegionLayer.borderColor = style.borderColor
+        scanRegionLayer.backgroundColor = style.fillColor
+        scanRegionLayer.borderWidth = style.borderWidth
+        scanRegionLayer.shadowColor = style.shadowColor
+        scanRegionLayer.shadowOpacity = style.shadowOpacity
+        scanRegionLayer.shadowRadius = style.shadowRadius
+        scanRegionLayer.shadowPath = Self.ringPath(
+            in: scanRegionLayer.bounds,
+            cornerRadius: scanRegionLayer.cornerRadius,
+            lineWidth: max(style.borderWidth, duplicateDashLayer.lineWidth)
+        )
+        duplicateDashLayer.isHidden = !style.showsDuplicateDash
+        duplicateDashLayer.strokeColor = Self.duplicateDashStrokeColor
+        CATransaction.commit()
+
+        if shouldAnimate {
+            let border = CABasicAnimation(keyPath: "borderColor")
+            border.fromValue = previousStyle.borderColor
+            border.toValue = style.borderColor
+            border.duration = 0.16
+            border.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            scanRegionLayer.add(border, forKey: "visualStateBorderCrossfade")
+
+            let fill = CABasicAnimation(keyPath: "backgroundColor")
+            fill.fromValue = previousStyle.fillColor
+            fill.toValue = style.fillColor
+            fill.duration = 0.16
+            fill.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            scanRegionLayer.add(fill, forKey: "visualStateFillCrossfade")
+        } else {
+            scanRegionLayer.removeAnimation(forKey: "visualStateBorderCrossfade")
+            scanRegionLayer.removeAnimation(forKey: "visualStateFillCrossfade")
+        }
+
+        if visualState == .reading && !UIAccessibility.isReduceMotionEnabled {
+            if scanRegionLayer.animation(forKey: "readingPulse") == nil {
+                let pulse = CABasicAnimation(keyPath: "opacity")
+                pulse.fromValue = 1.0
+                pulse.toValue = 0.72
+                pulse.duration = 0.85
+                pulse.autoreverses = true
+                pulse.repeatCount = .infinity
+                pulse.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                scanRegionLayer.add(pulse, forKey: "readingPulse")
+            }
+        } else {
+            scanRegionLayer.removeAnimation(forKey: "readingPulse")
+        }
     }
 
     private func applyRotationAngle() {
@@ -396,15 +524,92 @@ final class PreviewView: UIView {
 
         // Added last: the band is the one thing the eye should land on, and it
         // must draw above the corners where a short card brings them together.
-        scanRegionLayer.backgroundColor = Self.bandFillColor
-        scanRegionLayer.borderColor = Self.bandBorderColor
-        scanRegionLayer.borderWidth = 1.5
         scanRegionLayer.cornerRadius = 10
         Self.applyLegibilityShadow(to: scanRegionLayer)
+
+        duplicateDashLayer.fillColor = UIColor.clear.cgColor
+        duplicateDashLayer.strokeColor = Self.duplicateDashStrokeColor
+        duplicateDashLayer.lineWidth = 2.25
+        duplicateDashLayer.lineDashPattern = [7, 5]
+        duplicateDashLayer.lineCap = .round
+        duplicateDashLayer.isHidden = true
+        scanRegionLayer.addSublayer(duplicateDashLayer)
+
+        applyVisualState(previousStyle: Self.bandStyle(for: .ready), animated: false)
         previewLayer.addSublayer(scanRegionLayer)
     }
 
     // MARK: - Guide styling
+
+    private struct BandStyle {
+        let borderColor: CGColor
+        let fillColor: CGColor
+        let borderWidth: CGFloat
+        let shadowColor: CGColor
+        let shadowOpacity: Float
+        let shadowRadius: CGFloat
+        let showsDuplicateDash: Bool
+    }
+
+    private static let amberColor = UIColor(red: 1.0, green: 0.78, blue: 0.15, alpha: 0.96)
+    private static let recognitionFlashBorderColor = UIColor(red: 1.0, green: 0.85, blue: 0.25, alpha: 1.0).cgColor
+    private static let recognitionFlashFillColor = UIColor(red: 1.0, green: 0.85, blue: 0.25, alpha: 0.28).cgColor
+    private static let duplicateDashStrokeColor = UIColor.systemCyan.withAlphaComponent(0.95).cgColor
+
+    private static func bandStyle(for state: ScannerBandVisualState) -> BandStyle {
+        switch state {
+        case .ready:
+            return BandStyle(
+                borderColor: UIColor.white.withAlphaComponent(0.72).cgColor,
+                fillColor: UIColor.white.withAlphaComponent(0.06).cgColor,
+                borderWidth: 1.5,
+                shadowColor: UIColor.black.cgColor,
+                shadowOpacity: 0.35,
+                shadowRadius: 3,
+                showsDuplicateDash: false
+            )
+        case .reading:
+            return BandStyle(
+                borderColor: amberColor.cgColor,
+                fillColor: amberColor.withAlphaComponent(0.14).cgColor,
+                borderWidth: 2.25,
+                shadowColor: UIColor.black.cgColor,
+                shadowOpacity: 0.35,
+                shadowRadius: 3,
+                showsDuplicateDash: false
+            )
+        case .scanned:
+            return BandStyle(
+                borderColor: UIColor.systemGreen.withAlphaComponent(0.98).cgColor,
+                fillColor: UIColor.systemGreen.withAlphaComponent(0.22).cgColor,
+                borderWidth: 2.75,
+                shadowColor: UIColor.systemGreen.cgColor,
+                shadowOpacity: 0.55,
+                shadowRadius: 6,
+                showsDuplicateDash: false
+            )
+        case .duplicateHeld:
+            return BandStyle(
+                borderColor: UIColor.clear.cgColor,
+                fillColor: UIColor.systemCyan.withAlphaComponent(0.16).cgColor,
+                borderWidth: 0,
+                shadowColor: UIColor.systemCyan.cgColor,
+                shadowOpacity: 0.45,
+                shadowRadius: 5,
+                showsDuplicateDash: true
+            )
+        case .issue:
+            return BandStyle(
+                borderColor: UIColor.systemRed.withAlphaComponent(0.96).cgColor,
+                fillColor: UIColor.systemRed.withAlphaComponent(0.20).cgColor,
+                borderWidth: 2.5,
+                shadowColor: UIColor.systemRed.cgColor,
+                shadowOpacity: 0.5,
+                shadowRadius: 6,
+                showsDuplicateDash: false
+            )
+        }
+    }
 
     private static let cornerColor = UIColor.white.withAlphaComponent(0.95).cgColor
 
@@ -423,8 +628,6 @@ final class PreviewView: UIView {
             Self.applyLegibilityShadow(to: cardCornerLayer)
         }
     }
-    private static let bandBorderColor = UIColor.systemGreen.withAlphaComponent(0.92).cgColor
-    private static let bandFillColor = UIColor.systemGreen.withAlphaComponent(0.1).cgColor
 
     /// A soft dark halo keeps white and green guides readable over a white
     /// border, a bright table, or glare, without a heavier stroke.

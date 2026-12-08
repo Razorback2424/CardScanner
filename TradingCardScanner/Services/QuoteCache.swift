@@ -268,9 +268,18 @@ actor ReferenceQuoteStore: BackgroundModelActor {
         }
     }
 
+    /// A completed exact check that names its source and finds no USD quote
+    /// also confirms the miss (D6), as Browse does, so a relaunched Browse does
+    /// not promote the disproved amount. Failures and unattributed gaps never
+    /// reach this path as a miss: they throw, or carry no source.
     func recordPriceCheck(_ lookup: PriceLookup, key: CatalogQuoteKey, at date: Date,
                           isReplay: Bool, successfulCheckAt: Date?) async {
-        await writePriceCheck { cache in
+        var confirmedMiss: ConfirmedQuoteMiss?
+        if !isReplay, case let .unavailable(source?) = lookup {
+            confirmedMiss = ConfirmedQuoteMiss(source: source, checkedAt: date)
+        }
+        await writePriceCheck(maximumAttempts: confirmedMiss == nil ? 10 : 75) { cache in
+            if let confirmedMiss { cache.recordConfirmedMiss(confirmedMiss, key: key) }
             if let price = lookup.usablePrice,
                !CollectionStore.acceptsCatalogPrice(price, game: key.game, key: key.rawValue, in: modelContainer) { return }
             var selected = lookup

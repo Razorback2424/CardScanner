@@ -185,6 +185,26 @@ class MarketPriceFeedTests(unittest.TestCase):
         self.assertEqual((site / "one-piece/v1" / feeds.SCOPE_FILE).read_bytes(),
                          (prepared / "one-piece/v1" / feeds.SCOPE_FILE).read_bytes())
 
+    def test_price_group_limits_form_one_chain_up_to_the_app_file_cap(self):
+        # D10: a scope the builder accepts must produce a site the validators
+        # accept and a v2 build the app accepts (20,000 files).
+        import market_price_v2
+        self.assertEqual(feeds.MAX_V2_FILES, 20_000)
+        self.assertEqual(feeds.MAX_INDEX_FILES + 3, feeds.MAX_V2_FILES)
+        self.assertLessEqual(2 * feeds.MAX_PRICE_GROUPS + 1, feeds.MAX_INDEX_FILES)
+        # The old site check refused more than 1,801 files (900 groups) while
+        # the scope allowed 9,990; a 901-group site now passes the count check.
+        files = [{"path": f"tcgplayer/3/{group}/{kind}"} for group in range(1, 902) for kind in ("products", "prices")]
+        with self.assertRaises(Exception) as caught:
+            feeds.validate_site({"schemaVersion": 1, "files": files + [{"path": "last-updated.txt"}]}, {})
+        self.assertNotIn("Invalid price feed index", str(caught.exception))
+        too_many = [{"path": "x"}] * (feeds.MAX_INDEX_FILES + 1)
+        with self.assertRaisesRegex(ValueError, "Invalid price feed index"):
+            feeds.validate_site({"schemaVersion": 1, "files": too_many}, {})
+        with self.assertRaisesRegex(ValueError, "Invalid price feed index"):
+            feeds.read_site(json.dumps({"files": too_many}), lambda *_: b"")
+        self.assertIs(market_price_v2.MAX_V2_FILES, feeds.MAX_V2_FILES)
+
     def test_scope_rejects_duplicate_groups_and_foreign_lanes(self):
         doc = {"schemaVersion": 1, "game": "one-piece", "pointerSHA256": None, "revision": None,
                "catalogSHA256": "a" * 64, "groups": [[1, [[9, ["Foil"]]]]]}

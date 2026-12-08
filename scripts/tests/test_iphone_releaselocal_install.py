@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import iphone_releaselocal_install as tool  # noqa: E402
@@ -161,6 +162,30 @@ class BackupTreeTests(unittest.TestCase):
             (self.container / SUPPORT / "default.store").write_bytes(b"")
 
 
+class InstallTests(unittest.TestCase):
+    def test_no_launch_still_requires_a_verified_backup_and_installs_in_place(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(tool, "INSTALLED", False), \
+                patch.object(tool, "check_app", return_value={}), \
+                patch.object(tool, "backup", side_effect=tool.Refused("backup failed")) as backup, \
+                patch.object(tool, "run") as run, patch.object(tool, "devicectl_json") as status:
+            root = Path(temp)
+            app = root / "TradingCardScanner.app"
+            with self.assertRaisesRegex(tool.Refused, "backup failed"):
+                tool.install("device", root, app, launch=False)
+            run.assert_not_called()
+
+            backup.side_effect = None
+            backup.return_value = root / "backed-up"
+            run.return_value.returncode = 0
+            run.return_value.stdout = run.return_value.stderr = ""
+            status.return_value = {"result": {"apps": [{"bundleIdentifier": tool.BUNDLE_ID}]}}
+            tool.install("device", root, app, launch=False)
+            run.assert_called_once_with(
+                ["xcrun", "devicectl", "device", "install", "app", "--device", "device", str(app)], timeout=1800
+            )
+            self.assertTrue(tool.INSTALLED)
+
+
 class NormalizeCopyTests(unittest.TestCase):
     def test_flattens_only_the_nested_shape(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -216,7 +241,8 @@ class CatalogReportTests(unittest.TestCase):
             envelope(app / "YuGiOhCatalogSeed/manifest.json",
                      {"generation": "g3", "revision": 3, "shards": [{}, {}, {}]}, "ygo-v2")
             yugioh = next(r for r in tool.catalog_report(container, app) if r["game"] == "Yu-Gi-Oh")
-            self.assertEqual(yugioh["active"], "g3")
+            self.assertEqual(yugioh["active"], 3)
+            self.assertEqual(yugioh["source"], "bundled signed v2 seed")
             self.assertEqual(yugioh["counts"], "revision 3, 3 shards")
 
             (app / "LorcanaCatalogSeed/discovery.json").unlink()
@@ -228,6 +254,47 @@ class CatalogReportTests(unittest.TestCase):
             (app / "LorcanaCatalogV2Seed/manifest.json").write_text(json.dumps({"revision": 1, "shards": [{}, {}]}))
             lorcana = next(r for r in tool.catalog_report(container, app) if r["game"] == "Lorcana")
             self.assertEqual(lorcana["counts"], "revision 1, 2 shards")
+
+    def test_reports_v2_seeds_and_acknowledged_channel_releases(self):
+        # D12: v2 builds report the signed seed and the device's acknowledged
+        # v2 release, following the app's rule that a hosted release is used
+        # only while it is newer than the seed. Shadow channels never count.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "App.app"
+
+            def envelope(path: Path, payload: dict, key: str = "k"):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                encoded = base64.urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+                path.write_text(json.dumps({"keyID": key, "payload": encoded, "signature": "s"}))
+
+            def ack(relative: str, revision: int, slot: int | None = None):
+                directory = container / SUPPORT / relative
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / "activation-ack.json").write_text(json.dumps(
+                    {"revision": revision, "manifestSHA256": "a" * 64}))
+                envelope(directory / "slots/current.json", {"revision": revision if slot is None else slot})
+
+            envelope(app / "PokemonCatalogV2Seed/manifest.json", {"revision": 1, "shards": [{}, {}]})
+            envelope(app / "OnePieceCatalogV2Seed/manifest.json", {"revision": 2, "shards": [{}]})
+            envelope(app / "MagicCatalogV2Seed/manifest.json", {"revision": 4, "shards": [{}]})
+            container = root / "c"
+            ack("PokemonCatalogV2/authority", 3)
+            ack("PokemonCatalogV2/shadow", 9)
+            ack("OnePieceCatalogV2", 1)
+            ack("MagicCatalogV2/local-authority", 5, slot=4)
+
+            rows = {r["game"]: r for r in tool.catalog_report(container, app)}
+            pokemon, one_piece, magic = rows["Pokémon"], rows["One Piece"], rows["Magic"]
+            self.assertEqual((pokemon["packaged"], pokemon["persistedCurrent"], pokemon["active"]), (1, 3, 3))
+            self.assertEqual(pokemon["source"], "acknowledged hosted v2 release")
+            self.assertEqual(len(pokemon["v2Channels"]), 1, "the shadow channel is not reported as active")
+            self.assertEqual((one_piece["packaged"], one_piece["active"]), (2, 2))
+            self.assertEqual(one_piece["source"], "bundled signed v2 seed")
+            self.assertEqual(magic["active"], 5)
+            self.assertIn("ack 5, slot 4", magic["counts"])
+            # A build without v1 seeds still reports.
+            self.assertIn("Yu-Gi-Oh", rows)
 
 
 if __name__ == "__main__":

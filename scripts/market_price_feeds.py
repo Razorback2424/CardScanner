@@ -40,6 +40,13 @@ YUGIOH_V2_NAMESPACE = "yugioh/v2"
 V2_SCOPE_NAMESPACES = {"one-piece": ONE_PIECE_V2_NAMESPACE, "yugioh": YUGIOH_V2_NAMESPACE}
 MAX_V2_POINTER_BYTES = 64 * 1024
 MAX_V2_SHARDS = 4096
+# D10: one chain of price-group limits. The app accepts at most 20,000 files in
+# a v2 price build (TCGCSVPriceManifest.maxFileCount). That build is the v1
+# index plus index.json and the two catalog scopes, and each group adds a
+# products/prices pair beside last-updated.txt.
+MAX_V2_FILES = 20_000
+MAX_INDEX_FILES = MAX_V2_FILES - 3
+MAX_PRICE_GROUPS = (MAX_INDEX_FILES - 1) // 2
 SCOPE_FILE = "market-price-scope.json"
 MAX_SCOPE_BYTES = 4 * 1024 * 1024
 YUGIOH_LANES = {"yugioh1stEdition": "1st Edition", "yugiohUnlimited": "Unlimited", "yugiohLimited": "Limited"}
@@ -335,7 +342,7 @@ def scope_from_repo(repo, one_piece_envelope=None, *, scopes=None):
             for group, products in validate_catalog_scope(scopes[game], game).items():
                 scope[(category, group)] = products
     required_categories = {2, 3, 68, 71} if scopes is None else {3, 71}
-    if not required_categories <= {category for category, _ in scope} or len(scope) > 9_990:
+    if not required_categories <= {category for category, _ in scope} or len(scope) > MAX_PRICE_GROUPS:
         raise ValueError("Unexpected catalog pricing scope")
     return scope
 
@@ -471,7 +478,7 @@ def prepare(scope, cache, site, fetch=read_http, now=stamp, pause=time.sleep, yu
 
 
 def validate_site(index, files):
-    if index.get("schemaVersion") != 1 or not isinstance(index.get("files"), list) or not 1 <= len(index["files"]) <= 1801:
+    if index.get("schemaVersion") != 1 or not isinstance(index.get("files"), list) or not 1 <= len(index["files"]) <= MAX_INDEX_FILES:
         raise ValueError("Invalid price feed index")
     instant(index["sourceBuild"])
     paths = set()
@@ -510,7 +517,7 @@ def read_site(raw, read_file):
     index = json.loads(raw)
     # Preflight paths and declared budgets before network/file reads.
     entries = index.get("files")
-    if not isinstance(entries, list) or len(entries) > 19_997:
+    if not isinstance(entries, list) or len(entries) > MAX_INDEX_FILES:
         raise ValueError("Invalid price feed index")
     files = {}
     total = 0

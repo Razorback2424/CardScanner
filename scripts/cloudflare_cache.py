@@ -357,10 +357,16 @@ def verify_canonical_objects(items, public_base, *, fetch=fetch_canonical,
 def purge_and_verify(objects, public_base, *, primary_catalog=None, primary_prices=False,
                      zone_id=None, api_token=None, enforce=False, dry_run=False,
                      opener=None, fetch=fetch_canonical, sleep=time.sleep, log=print):
-    """Purge derived mutable URLs for a verified publication and run canonical readback."""
+    """Purge derived mutable URLs for a verified publication and run canonical readback.
+
+    Production and staging serve the same R2 bucket through separate hostnames,
+    and a client sees whichever its build names. Both are purged and read back
+    (audit R2); the requested origin comes first."""
     items = purge_items_for_plan(objects, public_base, primary_catalog=primary_catalog,
                                  primary_prices=primary_prices)
-    urls = [canonical_url(public_base, item["key"]) for item in items]
+    first = validate_public_base(public_base)
+    bases = [first] + sorted(f"https://{host}" for host in APPROVED_HOSTS if f"https://{host}" != first)
+    urls = [canonical_url(base, item["key"]) for base in bases for item in items]
     if dry_run:
         return {"status": "skipped", "reason": "dry-run", "affectedUrls": urls, "purged": [], "canonical": []}
     if not items:
@@ -392,7 +398,7 @@ def purge_and_verify(objects, public_base, *, primary_catalog=None, primary_pric
 
     receipts = purge_urls(urls, zone_id, api_token, opener=opener, sleep=sleep)
     log(f"Cloudflare targeted purge succeeded for {len(urls)} canonical URL(s): {', '.join(urls)}")
-    canonical = verify_canonical_objects(items, public_base, fetch=fetch, sleep=sleep)
+    canonical = [row for base in bases for row in verify_canonical_objects(items, base, fetch=fetch, sleep=sleep)]
     for row in canonical:
         log(f"Client-visible canonical verification passed: {row['url']} "
             f"(HTTP {row['status']}, cf-cache-status={row['cfCacheStatus']}, "
