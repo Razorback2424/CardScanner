@@ -213,6 +213,22 @@ class CatalogReportTests(unittest.TestCase):
             self.assertEqual(yugioh["active"], "g2")
             self.assertEqual(yugioh["counts"], "14 cards, 47 printings")
 
+            envelope(app / "YuGiOhCatalogSeed/manifest.json",
+                     {"generation": "g3", "revision": 3, "shards": [{}, {}, {}]}, "ygo-v2")
+            yugioh = next(r for r in tool.catalog_report(container, app) if r["game"] == "Yu-Gi-Oh")
+            self.assertEqual(yugioh["active"], "g3")
+            self.assertEqual(yugioh["counts"], "revision 3, 3 shards")
+
+            (app / "LorcanaCatalogSeed/discovery.json").unlink()
+            envelope(app / "LorcanaCatalogV2Seed/manifest.json", {"revision": 2, "shards": [{}]}, "lorcana-v2")
+            lorcana = next(r for r in tool.catalog_report(container, app) if r["game"] == "Lorcana")
+            self.assertEqual(lorcana["active"], 2)
+            self.assertEqual(lorcana["counts"], "revision 2, 1 shards")
+
+            (app / "LorcanaCatalogV2Seed/manifest.json").write_text(json.dumps({"revision": 1, "shards": [{}, {}]}))
+            lorcana = next(r for r in tool.catalog_report(container, app) if r["game"] == "Lorcana")
+            self.assertEqual(lorcana["counts"], "revision 1, 2 shards")
+
 
 if __name__ == "__main__":
     unittest.main()

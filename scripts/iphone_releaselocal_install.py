@@ -383,20 +383,32 @@ def catalog_report(container: Path | None, app: Path) -> list[dict]:
     ygo_manifest = ygo_dir / "manifest.json"
     if ygo_manifest.is_file():
         ygo = json.loads(ygo_manifest.read_text())
-        card_count = ygo["summary"]["cardCount"]
-        printing_count = ygo["summary"]["printingCount"]
+        if "summary" in ygo:
+            counts = f"{ygo['summary']['cardCount']} cards, {ygo['summary']['printingCount']} printings"
+        else:
+            # Signed v2 manifest: card counts live in the shards, so report its revision and shard count.
+            ygo = _envelope_payload(ygo_manifest) or {}
+            counts = f"revision {ygo.get('revision')}, {len(ygo.get('shards', []))} shards"
     else:
         ygo = json.loads((ygo_dir / "catalog.json").read_text())
-        card_count = len(ygo.get("cards", []))
-        printing_count = len(ygo.get("printings", []))
+        counts = f"{len(ygo.get('cards', []))} cards, {len(ygo.get('printings', []))} printings"
     rows.append({"game": "Yu-Gi-Oh", "packaged": ygo.get("generation"), "persistedCurrent": None,
-                 "active": ygo.get("generation"), "source": "bundled seed",
-                 "counts": f"{card_count} cards, {printing_count} printings"})
+                 "active": ygo.get("generation"), "source": "bundled seed", "counts": counts})
 
-    lorcana = json.loads((app / "LorcanaCatalogSeed/discovery.json").read_text())
-    rows.append({"game": "Lorcana", "packaged": lorcana.get("generatedOn"), "persistedCurrent": None,
-                 "active": lorcana.get("generatedOn"), "source": "bundled seed",
-                 "counts": f"{len(lorcana.get('cards', []))} cards, {len(lorcana.get('sealed', []))} sealed"})
+    lorcana_v1 = app / "LorcanaCatalogSeed/discovery.json"
+    if lorcana_v1.is_file():
+        lorcana = json.loads(lorcana_v1.read_text())
+        rows.append({"game": "Lorcana", "packaged": lorcana.get("generatedOn"), "persistedCurrent": None,
+                     "active": lorcana.get("generatedOn"), "source": "bundled seed",
+                     "counts": f"{len(lorcana.get('cards', []))} cards, {len(lorcana.get('sealed', []))} sealed"})
+    else:
+        manifest = app / "LorcanaCatalogV2Seed/manifest.json"
+        lorcana = json.loads(manifest.read_text()) if manifest.is_file() else {}
+        if "payload" in lorcana:  # signed envelope
+            lorcana = _envelope_payload(manifest) or {}
+        rows.append({"game": "Lorcana", "packaged": lorcana.get("revision"), "persistedCurrent": None,
+                     "active": lorcana.get("revision"), "source": "bundled signed v2 seed",
+                     "counts": f"revision {lorcana.get('revision')}, {len(lorcana.get('shards', []))} shards"})
     return rows
 
 
