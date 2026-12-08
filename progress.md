@@ -1,3 +1,12 @@
+# 2026-12-08 — Yu-Gi-Oh! D2 legacy removal
+
+The v1 Yu-Gi-Oh! coordinator, its delivery request and the v1/v2 shadow
+pairing are gone; the app reads only the signed v2 catalog or the bundled
+seed. The installed-v1 read, the original publication anchor, ancestor
+checks, collection compatibility and the hosted rollback inputs stay. The
+`yugioh/v1` price-scope path moves with the price workflow (D1/D5).
+Simulator evidence: Debug build and the focused Yu-Gi-Oh! suites pass.
+
 # 2026-12-08 — One Piece v2 revision 1 ready to sign
 
 [#141](https://github.com/Razorback2424/CardScanner/pull/141) bundles the signed

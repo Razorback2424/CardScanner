@@ -182,14 +182,18 @@ Implementation [#139](https://github.com/Razorback2424/CardScanner/pull/139), pr
 | D6 | Retire Firebase Hosting: the `firebase-rollback-v2` gate option, `r2-rollback-readiness.yml`, and the hosting deploy paths. Functions, Firestore and App Check stay. | Not before 2027-01-05. Requires a dependency sweep with no hosting references left and owner approval (O5). Historical releases are kept or exported per the inventory. |
 | D7 | `docs/catalog-delivery.md` covering format, paths, cache rules, publication, keys, freshness tiers, budgets, rollback and a per-game table. Older per-game hosting sections are archived under `docs/legacy/`. | Lands with D1 and is updated by each later D PR. |
 
-**D2 inventory (2026-12-08).** No D2 branch exists. In the v2 bootstrap,
-the read of an installed v1 release (`legacyV1StoreRootURL`,
-`legacyBaselineRevision`, `legacyBaselineAnchors`) still protects installs
-that hold a newer v1 revision than the bundled seed, so it stays until no
-supported client can hold one. The removal candidates are the standalone
-v1 coordinator (`YuGiOhCatalogCoordinator.swift`, `yugioh/v1` endpoint),
-the v1-only rollout modes and the `yugioh/v1` price-scope reads. The
-`yugioh/v1` hosting, restore and rollback scripts belong to D5 and D6.
+**D2 status (2026-12-08).** The standalone v1 coordinator, its
+`yugioh/v1` delivery request and the shadow-validation source that paired
+it with v2 are removed. `YuGiOhCatalogBootstrap` keeps only the pinned-key
+and canonical-origin parsing that the v2 bootstrap uses. With v2 off, the
+app runs from the bundled seed. Kept on purpose: the read of an installed v1
+release (`legacyV1StoreRootURL`, `YuGiOhCandidateReleaseStore`), which
+protects installs holding a newer v1 revision than the bundled seed; the
+original publication anchor and ancestor checks; and the v1 envelope types
+the hosted rollback depends on. The `yugioh/v1/market-price-scope.json` path
+stays: the price workflow projects it from the bundled seed, so moving it is
+a price-workflow change for D1 and D5, not D2. The `yugioh/v1` hosting,
+restore and rollback scripts belong to D5 and D6.
 
 **D3 status (2026-12-08).** [#154](https://github.com/Razorback2424/CardScanner/pull/154)
 merges cleanly with `main`. In Release and ReleaseLocal the Magic coordinator
