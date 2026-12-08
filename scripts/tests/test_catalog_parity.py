@@ -52,6 +52,19 @@ class CatalogParityTests(unittest.TestCase):
             write_sharded_tree(Path(folder), manifest=manifest, shard_bytes_by_path=shards)
             self.assertEqual(parity.compare(parity.one_piece(seed), parity.one_piece(Path(folder))), [])
 
+    def test_pokemon_v2_tree_matches_the_checkout_catalog(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import pokemon_catalog_v2 as pk
+        from catalog_sharding import write_sharded_tree
+
+        manifest, shards = pk.build_pokemon_v2(pk.read_inputs(ROOT))
+        baseline = parity.pokemon(ROOT)
+        self.assertIn("marketplaceMappings", baseline)
+        del baseline["marketplaceMappings"]
+        with tempfile.TemporaryDirectory() as folder:
+            write_sharded_tree(Path(folder), manifest=manifest, shard_bytes_by_path=shards)
+            self.assertEqual(parity.compare(baseline, parity.pokemon(Path(folder))), [])
+
     def test_lorcana_requires_discovery_binding_and_checks_finish_evidence(self):
         seed = ROOT / "TradingCardScanner/LorcanaCatalogSeed"
         baseline = parity.lorcana(seed)
