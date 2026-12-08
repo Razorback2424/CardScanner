@@ -2170,14 +2170,11 @@ final class ScannerViewModel: ObservableObject {
             magicCatalogTask = Task { @MainActor [weak self] in
                 let events = await magicCatalogCoordinator.activationEvents()
                 await magicCatalogCoordinator.loadPersistedOrBundled()
-                let mode = await magicCatalogCoordinator.currentRolloutMode
                 let initialRegistry = await magicCatalogCoordinator.registry
                 do {
                     guard let self, !Task.isCancelled else { return }
-                    if mode == .remoteAuthority {
-                        self.magicSetDefinitions = initialRegistry.scannerDefinitions
-                        self.installMagicDefinitions(initialRegistry.scannerDefinitions)
-                    }
+                    self.magicSetDefinitions = initialRegistry.scannerDefinitions
+                    self.installMagicDefinitions(initialRegistry.scannerDefinitions)
                     await self.reloadUnresolvedScans(registry: self.currentPokemonRegistry)
                 }
 
@@ -7405,15 +7402,9 @@ final class ScannerViewModel: ObservableObject {
             defer { self.magicDirectoryTask = nil }
 
             if let coordinator = self.magicCatalogCoordinator {
-                let mode = await coordinator.currentRolloutMode
-                if mode == .remoteAuthority {
-                    _ = await coordinator.refresh()
-                    self.hasRefreshedMagicDirectory = true
-                    return
-                }
-                if mode == .remoteValidationOnly {
-                    Task { await coordinator.refresh() }
-                }
+                _ = await coordinator.refresh()
+                self.hasRefreshedMagicDirectory = true
+                return
             }
 
             guard let definitions = try? await self.scryfall.fetchSupportedSets(),
@@ -7422,17 +7413,6 @@ final class ScannerViewModel: ObservableObject {
             self.magicSetDefinitions = definitions
             self.hasRefreshedMagicDirectory = true
             self.installMagicDefinitions(definitions)
-
-            if let coordinator = self.magicCatalogCoordinator,
-               await coordinator.currentRolloutMode == .remoteValidationOnly {
-                let registry = await coordinator.parityRegistry()
-                let mismatches = registry.legacyParityMismatches(
-                    scanner: definitions,
-                    browse: [],
-                    routing: [:]
-                ).filter { $0.surface == .scanner }
-                await coordinator.recordLegacyParity(mismatches, comparing: [.scanner])
-            }
         }
     }
 }

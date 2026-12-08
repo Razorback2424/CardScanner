@@ -18,6 +18,26 @@ the R2 publisher, cache purge, the Catalog v2 publication workflow and
 [production handoff](docs/plans/offline-catalog-production-handoff.md#pokémon-v2-revision-1).
 Eight `PokemonCatalogV2Tests` and the script suites pass. Signing waits for the
 O4 key. Simulator evidence only.
+# 2026-12-08 — Yu-Gi-Oh! D2 legacy removal
+
+The v1 Yu-Gi-Oh! coordinator, its delivery request and the v1/v2 shadow
+pairing are gone; the app reads only the signed v2 catalog or the bundled
+seed. The installed-v1 read, the original publication anchor, ancestor
+checks, collection compatibility and the hosted rollback inputs stay. The
+`yugioh/v1` price-scope path moves with the price workflow (D1/D5).
+Simulator evidence: Debug build; 182 focused tests with 1 skipped and 1
+failure. That failure, the Magnificent Maestros listing count, reproduces on
+`main` and is tracked in [#159](https://github.com/Razorback2424/CardScanner/issues/159).
+
+# 2026-12-08 — Magic D3 complete
+
+After #154, the owner-approved completion removes Magic's `legacy-live` and
+`remote-validation-only` modes, the v1 release store and update client, and
+the in-app shadow parity ledger, comparisons and diagnostics field (−1,116
+lines). Magic answers from the signed v2 catalog, or from bundled set metadata
+when v2 is off. ProfileLocal ran 448 Magic, Browse, scanner, collection and
+configuration tests with 4 skipped and 0 failures. Printing parity stays in
+`catalog_parity.py magic`. Simulator evidence only.
 
 # 2026-12-08 — Pokémon v2 sharder (C3 groundwork)
 

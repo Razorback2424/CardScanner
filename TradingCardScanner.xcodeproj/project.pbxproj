@@ -76,10 +76,7 @@
 		A001019C /* MagicHistoricalRecognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001019C /* MagicHistoricalRecognition.swift */; };
 		A001019B /* MagicHistoricalPilot in Resources */ = {isa = PBXBuildFile; fileRef = B001019B /* MagicHistoricalPilot */; };
 		A0010123 /* MagicCatalogSignatureVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010123 /* MagicCatalogSignatureVerifier.swift */; };
-		A0010124 /* MagicCatalogReleaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010124 /* MagicCatalogReleaseStore.swift */; };
-		A0010125 /* MagicCatalogUpdateClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010125 /* MagicCatalogUpdateClient.swift */; };
 		A0010126 /* MagicCatalogCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010126 /* MagicCatalogCoordinator.swift */; };
-		A0010127 /* MagicCatalogRollout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010127 /* MagicCatalogRollout.swift */; };
 		A0010128 /* MagicCatalogSeed in Resources */ = {isa = PBXBuildFile; fileRef = B0010128 /* MagicCatalogSeed */; };
 		A0010005 /* ScanParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010005 /* ScanParser.swift */; };
 		A0010190 /* PokemonNameMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010190 /* PokemonNameMatcher.swift */; };
@@ -370,7 +367,7 @@
 		F40A00000000000000000004 /* YuGiOhGameRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000004; };
 		F40A0000000000000000000A /* YuGiOhCandidateRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000A; };
 		F40A0000000000000000000B /* YuGiOhReleaseWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000B; };
-		F40A0000000000000000000C /* YuGiOhCatalogCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000C; };
+		F40A0000000000000000000C /* YuGiOhCatalogBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B0000000000000000000C; };
 		F40A00000000000000000005 /* YuGiOhPriceAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000005; };
 		F40A00000000000000000006 /* YuGiOhImportAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000006; };
 		F40A00000000000000000007 /* YuGiOhBrowseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000007; };
@@ -502,10 +499,7 @@
 		B001019C /* MagicHistoricalRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../Games/Magic/MagicHistoricalRecognition.swift"; sourceTree = "<group>"; };
 		B001019B /* MagicHistoricalPilot */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicHistoricalPilot; sourceTree = "<group>"; };
 		B0010123 /* MagicCatalogSignatureVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicCatalogSignatureVerifier.swift; sourceTree = "<group>"; };
-		B0010124 /* MagicCatalogReleaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicCatalogReleaseStore.swift; sourceTree = "<group>"; };
-		B0010125 /* MagicCatalogUpdateClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicCatalogUpdateClient.swift; sourceTree = "<group>"; };
 		B0010126 /* MagicCatalogCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicCatalogCoordinator.swift; sourceTree = "<group>"; };
-		B0010127 /* MagicCatalogRollout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicCatalogRollout.swift; sourceTree = "<group>"; };
 		B0010128 /* MagicCatalogSeed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogSeed; sourceTree = "<group>"; };
 		B0010005 /* ScanParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanParser.swift; sourceTree = "<group>"; };
 		B0010190 /* PokemonNameMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonNameMatcher.swift; sourceTree = "<group>"; };
@@ -805,7 +799,7 @@
 		F40B00000000000000000004 /* YuGiOhGameRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhGameRuntime.swift; sourceTree = "<group>"; };
 		F40B0000000000000000000A /* YuGiOhCandidateRelease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCandidateRelease.swift; sourceTree = "<group>"; };
 		F40B0000000000000000000B /* YuGiOhReleaseWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhReleaseWire.swift; sourceTree = "<group>"; };
-		F40B0000000000000000000C /* YuGiOhCatalogCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogCoordinator.swift; sourceTree = "<group>"; };
+		F40B0000000000000000000C /* YuGiOhCatalogBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogBootstrap.swift; sourceTree = "<group>"; };
 		F40B00000000000000000005 /* YuGiOhPriceAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhPriceAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000006 /* YuGiOhImportAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhImportAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000007 /* YuGiOhBrowseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhBrowseAdapter.swift; sourceTree = "<group>"; };
@@ -1097,10 +1091,7 @@
                 F21B00000000000000000003,
 				F17B00000000000000000001,
 				B0010123 /* MagicCatalogSignatureVerifier.swift */,
-				B0010124 /* MagicCatalogReleaseStore.swift */,
-				B0010125 /* MagicCatalogUpdateClient.swift */,
 				B0010126 /* MagicCatalogCoordinator.swift */,
-				B0010127 /* MagicCatalogRollout.swift */,
 				B0010005 /* ScanParser.swift */,
 				B0010190 /* PokemonNameMatcher.swift */,
 				B0010191 /* UnresolvedScanStore.swift */,
@@ -1699,10 +1690,7 @@
 				A001019A /* MagicHistoricalIndex.swift in Sources */,
 				A001019C /* MagicHistoricalRecognition.swift in Sources */,
 				A0010123 /* MagicCatalogSignatureVerifier.swift in Sources */,
-				A0010124 /* MagicCatalogReleaseStore.swift in Sources */,
-				A0010125 /* MagicCatalogUpdateClient.swift in Sources */,
 				A0010126 /* MagicCatalogCoordinator.swift in Sources */,
-				A0010127 /* MagicCatalogRollout.swift in Sources */,
 				A0010005 /* ScanParser.swift in Sources */,
 				A0010190 /* PokemonNameMatcher.swift in Sources */,
 				A0010191 /* UnresolvedScanStore.swift in Sources */,

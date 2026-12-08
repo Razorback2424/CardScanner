@@ -83,7 +83,6 @@ struct YuGiOhDailyPriceSource: YuGiOhMarketPriceSource {
 struct YuGiOhPriceAdapter: GamePriceAdapter {
     let catalog: YuGiOhCatalog
     var source: any YuGiOhMarketPriceSource = YuGiOhDailyPriceSource()
-    var coordinator: YuGiOhCatalogCoordinator? = nil
     var catalogProvider: (@Sendable () async -> YuGiOhCatalog)? = nil
     var game: CardGame { .yuGiOh }
     var allowsProviderFallback: Bool { false }
@@ -114,11 +113,6 @@ struct YuGiOhPriceAdapter: GamePriceAdapter {
         try await refreshStoredPrinting(printingID, variant: variant, minimumFetchedAt: nil)
     }
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?, minimumFetchedAt: Date?) async throws -> PriceLookup {
-        if let coordinator {
-            let current = await coordinator.catalog()
-            return try await YuGiOhPriceAdapter(catalog: current, source: source)
-                .refreshStoredPrinting(printingID, variant: variant, minimumFetchedAt: minimumFetchedAt)
-        }
         if let catalogProvider {
             let current = await catalogProvider()
             return try await YuGiOhPriceAdapter(catalog: current, source: source)
@@ -138,10 +132,6 @@ struct YuGiOhPriceAdapter: GamePriceAdapter {
     }
 
     private func refresh(_ request: GamePriceRequest, storedPrinting: Bool) async throws -> PriceLookup {
-        if let coordinator {
-            let current = await coordinator.catalog()
-            return try await YuGiOhPriceAdapter(catalog: current, source: source).refresh(request, storedPrinting: storedPrinting)
-        }
         if let catalogProvider {
             let current = await catalogProvider()
             return try await YuGiOhPriceAdapter(catalog: current, source: source).refresh(request, storedPrinting: storedPrinting)

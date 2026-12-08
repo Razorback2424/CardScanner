@@ -360,8 +360,7 @@ struct CardGameRuntimeContainer: Sendable {
         #else
         Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
         #endif
-        if YuGiOhCatalogBootstrap.requestsDelivery()
-            || YuGiOhCatalogV2Bootstrap.isEnabled()
+        if YuGiOhCatalogV2Bootstrap.isEnabled()
             || YuGiOhBundledLaunch.cachedManifest() == nil {
             Task.detached(priority: .userInitiated) { _ = try? YuGiOhCatalog.bundledHandle.loaded() }
         }
@@ -430,20 +429,12 @@ struct CardGameRuntimeContainer: Sendable {
                         }
                     } catch {
                         Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
-                            .error("Yu-Gi-Oh v2 delivery configuration rejected; falling back to v1/bundled bootstrap: \(String(describing: error), privacy: .public)")
+                            .error("Yu-Gi-Oh v2 delivery configuration rejected; falling back to the bundled catalog: \(String(describing: error), privacy: .public)")
                     }
                 }
-                // Approved delivery binds the decoded seed and keeps the eager
-                // path. Otherwise a normal launch registers the bundled catalog
-                // without decoding it; see `YuGiOhBundledLaunch`.
-                guard YuGiOhCatalogBootstrap.requestsDelivery() else { return try YuGiOhBundledLaunch.runtime() }
-                let catalog = try YuGiOhCatalog.bundled.get()
-                do { return try YuGiOhCatalogBootstrap.configuredRuntime(bundled: catalog) ?? catalog.runtime }
-                catch {
-                    Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
-                        .error("Yu-Gi-Oh approved delivery configuration rejected; retaining bundled catalog: \(String(describing: error), privacy: .public)")
-                    return catalog.runtime
-                }
+                // A normal launch registers the bundled catalog without
+                // decoding it; see `YuGiOhBundledLaunch`.
+                return try YuGiOhBundledLaunch.runtime()
             }
             if runtime.descriptor.capabilities.isEmpty {
                 Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
@@ -575,9 +566,5 @@ struct CardGameRuntimeContainer: Sendable {
 
     func makeCardCatalog() -> CardCatalog {
         CardCatalog(magicCatalogCoordinator: legacyBindings.magic, gameCatalogAdapters: catalogAdapters)
-    }
-
-    func magicShadowDiagnostics() async -> MagicCatalogShadowDiagnostics? {
-        await legacyBindings.magic?.shadowDiagnostics()
     }
 }

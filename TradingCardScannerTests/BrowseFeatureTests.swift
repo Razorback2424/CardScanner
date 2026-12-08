@@ -96,127 +96,6 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         XCTAssertEqual(sets.map(\.sortRank), [3, 2, 1])
     }
 
-    /// Evidence harness for PR 4.5's exit (zero shadow mismatches on the full
-    /// build): feeds the seed's own Scryfall `/sets` capture through the live
-    /// set directory, scanner set list and child routing, and compares each with
-    /// the bundled local catalog. Runs only when
-    /// `TEST_RUNNER_MAGIC_SHADOW_SETS_JSON` names that capture's `sets.json`.
-    func testMagicShadowRecordsNoSetMismatchAgainstTheSeedsOwnCapture() async throws {
-        let path = ProcessInfo.processInfo.environment["MAGIC_SHADOW_SETS_JSON"]
-        try XCTSkipIf(path == nil, "Set TEST_RUNNER_MAGIC_SHADOW_SETS_JSON to the seed capture's sets.json")
-        let live = try Data(contentsOf: URL(fileURLWithPath: try XCTUnwrap(path)))
-        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)))
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
-        let session = session()
-        defer { session.invalidateAndCancel() }
-        BrowseRefinementURLProtocol.setHandler { loader in
-            loader.respond(loader.request.url?.path == "/sets" ? live : Data(#"{"data":[]}"#.utf8))
-        }
-        let bundled: MagicCatalogV2 = seed.catalog
-        let coordinator = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
-            rolloutMode: .remoteValidationOnly,
-            localCatalog: {
-                MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil, keys: [:],
-                                          mode: .localShadow, bundled: bundled)
-            })
-        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
-                                    magicCatalogCoordinator: coordinator, magicSession: session)
-        let browse = try await catalog.sets(for: .magic)
-        let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session)
-        let scanner = try await scryfall.fetchSupportedSets()
-        let routing = try await scryfall.fetchChildSets()
-        let registry = await coordinator.parityRegistry()
-        let mismatches = registry.legacyParityMismatches(scanner: scanner, browse: browse, routing: routing)
-        let local = Dictionary(registry.browseSets.map { ($0.catalogID, $0) }, uniquingKeysWith: { first, _ in first })
-        let liveIDs = Set(browse.map(\.catalogID)), localIDs = Set(local.keys)
-        let membership = "only live: \(liveIDs.subtracting(localIDs).map(\.providerID).sorted()) "
-            + "only local: \(localIDs.subtracting(liveIDs).map(\.providerID).sorted())"
-        let differing = [membership] + browse.filter { local[$0.catalogID] != $0 }.prefix(3)
-            .map { "live \($0) local \(String(describing: local[$0.catalogID]))" }
-        XCTAssertEqual(mismatches, [], differing.joined(separator: "\n"))
-        XCTAssertGreaterThan(browse.count, 600)
-        XCTAssertGreaterThan(scanner.count, 100)
-        XCTAssertFalse(routing.isEmpty)
-        print("SHADOW-EVIDENCE browse \(browse.count) scanner \(scanner.count) routing parents \(routing.count)")
-    }
-
-    func testMagicShadowWithTheLocalCatalogComparesBrowseWithoutExtraLiveRequests() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        try XCTSkipIf(Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) == nil
-                      && Bundle.main.url(forResource: MagicCatalogV2Bootstrap.testSeedDirectory, withExtension: nil) == nil,
-                      "Needs a bundled Magic v2 seed")
-        let seed = try XCTUnwrap(MagicCatalogV2Bootstrap.loadSeed(bundle: .main, keys: MagicCatalogV2Bootstrap.keys(MagicCatalogSignatureVerifier.pinnedKeys)))
-        XCTAssertEqual(seed.isSigned, Bundle.main.url(forResource: MagicCatalogV2Bootstrap.signedSeedDirectory, withExtension: nil) != nil)
-        let live = Data(#"{"data":[{"code":"fin","name":"Final Fantasy","card_count":571,"digital":false,"set_type":"expansion","released_at":"2025-06-13"}]}"#.utf8)
-        // One real Final Fantasy printing and one the local catalog cannot hold.
-        let unknown = "00000000-0000-4000-8000-000000000210"
-        let livePage = Data(#"""
-            {"has_more":false,"data":[
-                {"id":"f58e882a-c59f-4f72-91b5-0291f8360a2c","name":"Traveling Chocobo","set":"fin","set_name":"Final Fantasy","collector_number":"568","lang":"en","digital":false,"finishes":["foil"],"released_at":"2025-06-13"},
-                {"id":"\#(unknown)","name":"Traveling Chocobo","set":"fin","set_name":"Final Fantasy","collector_number":"210","lang":"en","digital":false,"finishes":["nonfoil","foil"]}
-            ]}
-            """#.utf8)
-
-        for usesLocalCatalog in [true, false] {
-            let session = session()
-            let setRequests = BrowseRefinementRequestCount()
-            BrowseRefinementURLProtocol.setHandler { loader in
-                if loader.request.url?.path == "/sets" { setRequests.increment() }
-                loader.respond(loader.request.url?.path == "/sets" ? live : livePage)
-            }
-            let shadowRoot = root.appendingPathComponent("\(usesLocalCatalog)")
-            let bundled: MagicCatalogV2 = seed.catalog
-            let makeShadow: @Sendable () -> MagicCatalogV2Coordinator? = {
-                MagicCatalogV2Coordinator(rootURL: shadowRoot, endpoint: nil, keys: [:], mode: .localShadow,
-                                          bundled: bundled)
-            }
-            let coordinator = MagicCatalogCoordinator(
-                store: MagicCatalogReleaseStore(root: shadowRoot.appendingPathComponent("v1")),
-                keys: [], rolloutMode: .remoteValidationOnly,
-                localCatalog: usesLocalCatalog ? makeShadow : nil
-            )
-            let catalog = BrowseCatalog(cache: CatalogCacheStore(root: shadowRoot.appendingPathComponent("cache")),
-                                        magicCatalogCoordinator: coordinator, magicSession: session)
-            let sets: [CatalogSet] = try await catalog.sets(for: .magic)
-            XCTAssertEqual(sets.map { $0.code }, ["FIN"])
-            let ledger = await coordinator.parityLedger
-            if usesLocalCatalog {
-                XCTAssertEqual(setRequests.value, 1, "Shadow compares with the directory Browse already loaded")
-                XCTAssertEqual(ledger[.browse], MagicCatalogParityLedger.Surface(
-                    comparisons: 1, mismatches: 1, recentExamples: ["Browse set directory differs"]))
-                XCTAssertEqual(ledger[.scanner].comparisons, 0)
-
-                // Live card pages and search results are checked against the
-                // local catalog off the caller's path, with no extra requests.
-                let fin = try XCTUnwrap(sets.first)
-                _ = try await catalog.cards(in: fin, cursor: nil)
-                _ = try await catalog.searchCards(named: "chocobo", game: .magic, setIDs: [], cursor: nil)
-                var compared = await coordinator.parityLedger
-                for _ in 0..<500 {
-                    if compared[.cardPages].comparisons + compared[.search].comparisons >= 2 { break }
-                    try await Task.sleep(for: .milliseconds(10))
-                    compared = await coordinator.parityLedger
-                }
-                for surface in [MagicCatalogParitySurface.cardPages, .search] {
-                    XCTAssertEqual(compared[surface].comparisons, 1, "\(surface)")
-                    XCTAssertEqual(compared[surface].mismatches, 1, "\(surface)")
-                    XCTAssertTrue(compared[surface].recentExamples.first?.contains("of 2 live printings missing locally") == true)
-                    XCTAssertTrue(compared[surface].recentExamples.first?.contains("fin/\(unknown)") == true)
-                }
-                XCTAssertEqual(setRequests.value, 1)
-                let refreshed = await coordinator.refresh()
-                guard case .notModified = refreshed else { return XCTFail("An unsigned seed never downloads: \(refreshed)") }
-            } else {
-                XCTAssertEqual(setRequests.value, 3, "Without the local catalog, shadow fetches scanner and routing sets")
-            }
-            session.invalidateAndCancel()
-            BrowseRefinementURLProtocol.setHandler(nil)
-        }
-    }
-
     /// Local authority over the bundled test seed, with every live request
     /// failing as if offline and counted.
     private func offlineLocalAuthorityBrowse(root: URL) throws
@@ -237,9 +116,7 @@ final class BrowseLoadingRefinementTests: XCTestCase {
             MagicCatalogV2Coordinator(rootURL: channelRoot, endpoint: nil, keys: [:], mode: .localAuthority,
                                       bundled: bundled)
         }
-        let coordinator = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: makeLocal
+        let coordinator = MagicCatalogCoordinator(localCatalog: makeLocal
         )
         XCTAssertTrue(coordinator.usesLocalAuthority)
         let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
@@ -257,9 +134,7 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         }
         let session = session()
         defer { session.invalidateAndCancel() }
-        let coordinator = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: { nil }
+        let coordinator = MagicCatalogCoordinator(localCatalog: { nil }
         )
         XCTAssertTrue(coordinator.usesLocalAuthority)
         let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),

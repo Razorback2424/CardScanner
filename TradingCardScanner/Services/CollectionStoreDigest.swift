@@ -195,7 +195,6 @@ struct CloudSyncDiagnosticsSnapshot: Codable, Equatable, Sendable {
     var digest: CollectionStoreDigest
     var lastBootstrapErrorCategory: String?
     var generatedAt: Date
-    var magicShadowParity: MagicCatalogShadowDiagnostics? = nil
     var yugiohRollback: YuGiOhRollbackCompatibility? = nil
 }
 

@@ -390,43 +390,6 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
     }
 }
 
-/// Routes live authority to `primary` (for example v1 approved delivery) while
-/// running Stage 3 v2 shadow validation alongside launch/foreground refreshes.
-actor YuGiOhShadowValidatingActivationSource: GameCatalogActivationSource {
-    nonisolated let game: CardGame = .yuGiOh
-    private let primary: any GameCatalogActivationSource
-    private let shadow: YuGiOhCatalogV2Coordinator
-
-    init(primary: any GameCatalogActivationSource, shadow: YuGiOhCatalogV2Coordinator) {
-        self.primary = primary
-        self.shadow = shadow
-    }
-
-    func currentSnapshot() async -> GameCatalogSnapshot? {
-        await primary.currentSnapshot()
-    }
-
-    func activationSnapshots() async -> AsyncStream<GameCatalogSnapshot> {
-        await primary.activationSnapshots()
-    }
-
-    func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
-        await primary.bindAuthorizedSource(source)
-    }
-
-    func refreshAtLaunch() async {
-        async let primaryTask: Void = primary.refreshAtLaunch()
-        async let shadowTask: Void = shadow.refreshAtLaunch()
-        _ = await (primaryTask, shadowTask)
-    }
-
-    func refreshOnForeground() async {
-        async let primaryTask: Void = primary.refreshOnForeground()
-        async let shadowTask: Void = shadow.refreshOnForeground()
-        _ = await (primaryTask, shadowTask)
-    }
-}
-
 /// Opt-in bootstrap for Stage 3 sharded Yu-Gi-Oh! delivery (`YUGIOH_CATALOG_V2_ENABLED`).
 /// Disabled by default so existing v1 and bundled delivery remain untouched.
 enum YuGiOhCatalogV2Bootstrap {
@@ -469,10 +432,7 @@ enum YuGiOhCatalogV2Bootstrap {
             || staging.absoluteString == "https://catalog-staging.scan-stash.com/" {
             return staging
         }
-        return try YuGiOhCatalogBootstrap.productionEndpoint(raw)
-            .deletingLastPathComponent() // current.json -> yugioh/v1
-            .deletingLastPathComponent() // v1 -> yugioh
-            .deletingLastPathComponent() // yugioh -> site root
+        return try YuGiOhCatalogBootstrap.productionOrigin(raw)
     }
 
     static func configuredRuntime(
@@ -511,36 +471,6 @@ enum YuGiOhCatalogV2Bootstrap {
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let rootURL = rootBase.appendingPathComponent("YuGiOhCatalogV2", isDirectory: true)
         let legacyV1RootURL = rootBase.appendingPathComponent("YuGiOhApprovedCatalog", isDirectory: true)
-
-        if mode == .shadowValidation,
-           YuGiOhCatalogBootstrap.requestsDelivery(bundle: bundle),
-           let v1Coordinator = try YuGiOhCatalogBootstrap.configuredCoordinator(
-               bundled: bundled,
-               bundle: bundle,
-               applicationSupportURL: rootBase
-           ) {
-            let v2Coordinator = YuGiOhCatalogV2Coordinator(
-                rootURL: rootURL,
-                endpoint: v2PointerURL,
-                siteBaseURL: originBase,
-                keys: keys,
-                requireProductionKey: true,
-                rolloutMode: .shadowValidation,
-                bundledFallback: bundled,
-                bundledAnchorSHA256: seedManifest.manifestEnvelopeSHA256,
-                legacyV1AnchorSHA256: legacyAnchorSHA256,
-                legacyV1StoreRootURL: legacyV1RootURL,
-                baselineCatalogProvider: { await v1Coordinator.catalog() }
-            )
-            return YuGiOhGameRuntime(
-                catalog: bundled,
-                coordinator: v1Coordinator,
-                activationSourceOverride: YuGiOhShadowValidatingActivationSource(
-                    primary: v1Coordinator,
-                    shadow: v2Coordinator
-                )
-            ).runtime
-        }
 
         let coordinator = YuGiOhCatalogV2Coordinator(
             rootURL: rootURL,
