@@ -291,9 +291,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
     func testTheCollectionBindingGatesAuthorityActivationWithoutBuildingTheCatalog() async throws {
         let source = try coordinator(.localAuthority)
         let builds = Locked(0)
-        let magic = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
-            rolloutMode: .remoteAuthority, localCatalog: { builds.mutate { $0 += 1 }; return source })
+        let magic = MagicCatalogCoordinator(localCatalog: { builds.mutate { $0 += 1 }; return source })
         server.publish(try hosted(2))
         let current = Locked(false)
         await magic.bindCollection(isCurrent: { current.value })
@@ -457,16 +455,13 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertGreaterThan(seed.catalog.registry.browseSets.count, 600)
         let alpha = try await seed.catalog.cards(inSet: "lea")
         XCTAssertTrue(alpha.contains { $0.name == "Black Lotus" })
-        let shadow = MagicCatalogV2Bootstrap.localCatalog(
-            rolloutMode: .remoteValidationOnly, applicationSupportURL: root
-        )
-        XCTAssertNil(shadow, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
+        let local = MagicCatalogV2Bootstrap.localCatalog(applicationSupportURL: root)
+        XCTAssertNil(local, "The flag is off unless a build sets MAGIC_CATALOG_V2_ENABLED")
     }
 
     func testAScanThatSpansACatalogActivationCompletesOnTheNewRevision() async throws {
         let source = try coordinator(.localAuthority)
-        let magic = MagicCatalogCoordinator(store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-                                            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source })
+        let magic = MagicCatalogCoordinator(localCatalog: { source })
         await magic.bindCollection(isCurrent: { true })
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MagicOfflineScryfallProtocol.self]
@@ -528,49 +523,6 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertEqual(MagicOfflineScryfallProtocol.requests.value, 0, "Local authority scans with no live request")
     }
 
-    func testShadowChecksLiveAnswersAgainstTheLocalCatalogOnly() async throws {
-        let catalog = try MagicDrillFixture.release(revision: 1).catalog()
-        let root = self.root!
-        func coordinator(_ mode: MagicCatalogRolloutMode) -> MagicCatalogCoordinator {
-            MagicCatalogCoordinator(
-                store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-\(mode.rawValue)")),
-                keys: [], rolloutMode: mode,
-                localCatalog: {
-                    MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2-\(mode.rawValue)"), endpoint: nil,
-                                              keys: [:], mode: mode == .remoteAuthority ? .localAuthority : .localShadow,
-                                              bundled: catalog)
-                })
-        }
-        let alpha = "b0faa7f2-b547-42c4-a810-839da50dadfe"
-        let unknown = "00000000-0000-4000-8000-0000000000ff"
-        let alphaCard = try await catalog.card(id: alpha, inSet: "lea")
-        let number = try XCTUnwrap(alphaCard).collectorNumber
-
-        let shadow = coordinator(.remoteValidationOnly)
-        await shadow.compareLivePrintings([(id: alpha.uppercased(), setCode: "LEA")], on: .cardPages)
-        await shadow.compareLivePrintings([(id: alpha, setCode: "lea"), (id: unknown, setCode: "lea"),
-                                           (id: alpha, setCode: "2x2")], on: .search)
-        await shadow.compareScanResolution(setCode: "LEA", collectorNumber: number, liveID: alpha.uppercased())
-        await shadow.compareScanResolution(setCode: "lea", collectorNumber: number, liveID: unknown)
-        let ledger = await shadow.parityLedger
-        XCTAssertEqual(ledger[.cardPages], .init(comparisons: 1, mismatches: 0, recentExamples: []))
-        XCTAssertEqual(ledger[.search], .init(comparisons: 1, mismatches: 1, recentExamples: [
-            "2 of 3 live printings missing locally: lea/\(unknown), 2x2/\(alpha)"
-        ]), "A printing listed under another set is missing too")
-        XCTAssertEqual(ledger[.scanResolution], .init(comparisons: 2, mismatches: 1, recentExamples: [
-            "lea #\(number): live \(unknown), local \(alpha)"
-        ]))
-        XCTAssertEqual(ledger[.browse].comparisons, 0)
-
-        for mode in [MagicCatalogRolloutMode.remoteAuthority, .legacyLive] {
-            let other = coordinator(mode)
-            await other.compareLivePrintings([(id: unknown, setCode: "lea")], on: .search)
-            await other.compareScanResolution(setCode: "lea", collectorNumber: number, liveID: unknown)
-            let recorded = await other.parityLedger
-            XCTAssertTrue(recorded.surfaces.isEmpty, "Only shadow compares: \(mode)")
-        }
-    }
-
     func testThePriceAdapterFollowsMergesOnlyInLocalAuthority() async throws {
         let old = "00000000-0000-4000-8000-000000000a01"
         let middle = "00000000-0000-4000-8000-000000000a02"
@@ -589,23 +541,15 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         XCTAssertEqual(try catalog.migratedID(for: unmigrated), unmigrated)
 
         let root = self.root!
-        func coordinator(_ mode: MagicCatalogRolloutMode) -> MagicCatalogCoordinator {
-            MagicCatalogCoordinator(
-                store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-\(mode.rawValue)")),
-                keys: [], rolloutMode: mode,
-                localCatalog: {
-                    MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2-\(mode.rawValue)"), endpoint: nil,
-                                              keys: [:], mode: mode == .remoteAuthority ? .localAuthority : .localShadow,
-                                              bundled: catalog)
-                })
+        func coordinator() -> MagicCatalogCoordinator {
+            MagicCatalogCoordinator(localCatalog: {
+                MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil,
+                                          keys: [:], mode: .localAuthority, bundled: catalog)
+            })
         }
-        func adapter(_ mode: MagicCatalogRolloutMode) -> MagicPriceAdapter {
-            MagicPriceAdapter(catalogCoordinator: coordinator(mode))
-        }
-        let authority = await adapter(.remoteAuthority).mergedPrintingIDs([old, deleted, unmigrated])
+        let authority = await MagicPriceAdapter(catalogCoordinator: coordinator())
+            .mergedPrintingIDs([old, deleted, unmigrated])
         XCTAssertEqual(authority, [old: target], "Only a merge is followed; a deletion keeps its own row")
-        let shadow = await adapter(.remoteValidationOnly).mergedPrintingIDs([old])
-        XCTAssertTrue(shadow.isEmpty, "Shadow keeps live Scryfall authoritative")
         let legacy = await MagicPriceAdapter().mergedPrintingIDs([old])
         XCTAssertTrue(legacy.isEmpty)
 
@@ -627,7 +571,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
             identity: .init(game: .magic, printingID: old, setID: "tst", displaySetCode: "TST", cardNumber: "1",
                             language: "en"),
             variant: .nonfoil, pokemonPrintRun: nil, catalogRefreshOverride: nil)
-        let priced = try await MagicPriceAdapter(catalogCoordinator: coordinator(.remoteAuthority),
+        let priced = try await MagicPriceAdapter(catalogCoordinator: coordinator(),
                                                  scryfall: scryfall).refresh(request)
         XCTAssertEqual(priced.usablePrice?.unitMarketPriceUSD, 4.50)
         do {
@@ -758,9 +702,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         let scryfall = ScryfallService(breaker: TCGdexCircuitBreaker(), session: session,
                                        pacer: ScryfallRequestPacer(searchSpacing: .zero, generalSpacing: .zero))
         let root = self.root!
-        let magic = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")), keys: [],
-            rolloutMode: .remoteAuthority, localCatalog: { source })
+        let magic = MagicCatalogCoordinator(localCatalog: { source })
         let worker = PriceRefreshModelActor(modelContainer: container)
         await worker.configureGamePricing(PriceQuoteService(registry: .standard, adapters: try GamePriceAdapterRegistry(
             adapters: [MagicPriceAdapter(catalogCoordinator: magic, scryfall: scryfall)])))
@@ -802,9 +744,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
     @MainActor
     func testLocalAuthorityInstallsV2RegistryAndPropagatesActivationsToScanner() async throws {
         let source = try coordinator(.localAuthority)
-        let magic = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        let magic = MagicCatalogCoordinator(localCatalog: { source }
         )
         await magic.bindCollection(isCurrent: { true })
 
@@ -875,9 +815,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
 
     func testBindCollectionHandlesPostBuildAndStorageSwitchOrdering() async throws {
         let source = try coordinator(.localAuthority)
-        let magic = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        let magic = MagicCatalogCoordinator(localCatalog: { source }
         )
         // Build the local catalog before binding.
         _ = await magic.localAuthorityCatalog()
@@ -906,9 +844,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
     func testRuntimeLifecycleWiresLaunchForegroundAndDeferredBindRefresh() async throws {
         let source = try coordinator(.localAuthority)
         let builds = Locked(0)
-        let magic = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: { builds.mutate { $0 += 1 }; return source }
+        let magic = MagicCatalogCoordinator(localCatalog: { builds.mutate { $0 += 1 }; return source }
         )
         let runtimes = try CardGameRuntimeContainer(runtimes: [MagicGameRuntime(coordinator: magic).runtime])
 
@@ -943,9 +879,7 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
 
     func testLocalAuthorityCoordinatorDeallocatesWithoutRetainCycle() async throws {
         let source = try coordinator(.localAuthority)
-        var magic: MagicCatalogCoordinator? = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1")),
-            keys: [], rolloutMode: .remoteAuthority, localCatalog: { source }
+        var magic: MagicCatalogCoordinator? = MagicCatalogCoordinator(localCatalog: { source }
         )
         weak let weakMagic = magic
         await magic?.bindCollection(isCurrent: { true })
@@ -957,51 +891,6 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         magic = nil
         let released = await waitUntil { weakMagic == nil }
         XCTAssertTrue(released, "MagicCatalogCoordinator listener task must not retain self")
-    }
-
-    func testShadowDiagnosticsExportIncludesRedactedPerSurfaceCounts() async throws {
-        let shadow = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-shadow")),
-            keys: [], rolloutMode: .remoteValidationOnly,
-            localCatalog: { try? self.coordinator(.localShadow) }
-        )
-        await shadow.recordLegacyParity(
-            [.init(surface: .scanResolution, details: "lea #232: live a, local none")],
-            comparing: [.browse, .scanResolution]
-        )
-        let exported = await shadow.shadowDiagnostics()
-        let diagnostics = try XCTUnwrap(exported)
-        XCTAssertEqual(diagnostics.rolloutMode, MagicCatalogRolloutMode.remoteValidationOnly.rawValue)
-        XCTAssertTrue(diagnostics.localShadowConfigured)
-        XCTAssertEqual(diagnostics.totalMismatches, 1)
-        XCTAssertEqual(diagnostics.surfaces["browse"], .init(comparisons: 1, mismatches: 0, recentExamples: []))
-        XCTAssertEqual(diagnostics.surfaces["scan-resolution"], .init(
-            comparisons: 1, mismatches: 1, recentExamples: ["lea #232: live a, local none"]
-        ))
-        XCTAssertEqual(diagnostics.surfaces["search"]?.comparisons, 0)
-
-        let snapshot = CloudSyncDiagnosticsSnapshot(
-            schemaVersion: 1, appVersion: "1.0", buildNumber: "1", osVersion: "27.0", deviceClass: "iPhone",
-            storageModeRaw: "local", cloudAccountStatusRaw: "available", attachmentStateRaw: "local",
-            storeIDSuffix: "test",
-            digest: CollectionStoreDigest(
-                formatVersion: CollectionStoreDigest.currentFormatVersion,
-                storeIDSuffix: "test", collectedCardCount: 0, totalQuantity: 0,
-                priceRecordCount: 0, productIdentityCount: 0,
-                collectionActivityCount: 0, inventoryEventCount: 0, materialSHA256: "abc"
-            ),
-            lastBootstrapErrorCategory: nil, generatedAt: .now, magicShadowParity: diagnostics
-        )
-        let data = try CollectionStoreDigester.redactedJSON(for: snapshot)
-        let decoded = try JSONDecoder.diagnostics.decode(CloudSyncDiagnosticsSnapshot.self, from: data)
-        XCTAssertEqual(decoded.magicShadowParity, diagnostics)
-
-        let legacy = MagicCatalogCoordinator(
-            store: MagicCatalogReleaseStore(root: root.appendingPathComponent("v1-legacy")),
-            keys: [], rolloutMode: .legacyLive
-        )
-        let legacyDiagnostics = await legacy.shadowDiagnostics()
-        XCTAssertNil(legacyDiagnostics, "Legacy live with no comparisons omits shadow diagnostics")
     }
 
     /// PR 4.10 automated shadow comparison: exercises the real Swift local

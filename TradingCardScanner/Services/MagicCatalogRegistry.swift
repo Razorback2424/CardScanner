@@ -106,48 +106,6 @@ struct MagicCatalogRegistry: Sendable {
         }
     }
 
-    func legacyParityMismatches(
-        scanner: [MagicSetDefinition],
-        browse: [CatalogSet],
-        routing: [String: [MagicChildSet]]
-    ) -> [MagicCatalogParityMismatch] {
-        var mismatches: [MagicCatalogParityMismatch] = []
-        let expectedScanner = Dictionary(
-            scannerDefinitions.map { ($0.code.lowercased(), $0.printedSize) },
-            uniquingKeysWith: { first, _ in first }
-        )
-        let actualScanner = Dictionary(
-            scanner.map { ($0.code.lowercased(), $0.printedSize) },
-            uniquingKeysWith: { first, _ in first }
-        )
-        if expectedScanner != actualScanner {
-            mismatches.append(.init(surface: .scanner, details: "scanner code/printedSize projection differs"))
-        }
-
-        let expectedBrowse = Set(self.browseSets)
-        let actualBrowse = Set(browse)
-        if expectedBrowse != actualBrowse {
-            mismatches.append(.init(surface: .browse, details: "Browse set directory differs"))
-        }
-
-        let expectedRouting: Set<String> = Set(
-            childSetsByParentCode.flatMap { entry -> [String] in
-                let (parent, children) = entry
-                return children.compactMap { child in
-                    guard let kind = child.routingKind else { return nil }
-                    return "\(parent)|\(child.code.lowercased())|\(kind.rawValue)"
-                }
-            }
-        )
-        let actualRouting = Set(routing.flatMap { parent, children in
-            children.map { "\(parent.lowercased())|\($0.code.lowercased())|\($0.contentKind == .artCard ? "artCard" : "token")" }
-        })
-        if expectedRouting != actualRouting {
-            mismatches.append(.init(surface: .routing, details: "token/art child routing differs"))
-        }
-        return mismatches
-    }
-
     static let bundledSeed: MagicCatalogRegistry = {
         let bundles = [
             Bundle.main,
