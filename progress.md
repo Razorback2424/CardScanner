@@ -1,5 +1,8 @@
 # 2026-12-08 — Lorcana D4: v1 delivery code removed
 
+The completion ledger now tracks implementation, production activation,
+device acceptance and retirement as separate milestones per game.
+
 Lorcana's v1 coordinator, update client, release store, envelope and
 signature are gone. Production already ran on v2, and only the Debug review kit
 and tests still built them. The review routes (`LorcanaReview`,

@@ -21,6 +21,22 @@ The ledger has four states:
 - **Partial:** some of the work exists.
 - **Outstanding:** none of the work exists yet.
 
+"Complete" in the ledger means the implementation is on `main`. Production
+activation, device acceptance and retirement of the superseded path are
+separate milestones. This table tracks them per game (2026-12-08):
+
+| Game | Implementation on `main` | Production activation | Device acceptance | Superseded path retired |
+| --- | --- | --- | --- | --- |
+| Yu-Gi-Oh! | Complete | Active (#128), revision 3 live | Waived for the initial activation; final Stage 3 pending | D2 done (#157); D5 and D6 deferred |
+| Magic | Complete | Active (#129), daily revisions | Waived for the initial activation; final Stage 3 pending | D3 done (#154, #158); D5 and D6 deferred |
+| Lorcana | Complete | Active (#151), revision 1 | Waived; final Stage 3 pending | D4 done (#165); D6 deferred |
+| One Piece | Complete (#141) | Not active: revision 1 signing and publication outstanding (owner) | Not run | D4 prepared, waits for activation |
+| Pokémon | Complete (#156, #160, #161) | Not active: O4 key, signing and publication outstanding (owner); after One Piece | Not run | D4 prepared, waits for activation |
+| Prices | Complete (#163) | Active; first scheduled run of `market-price-publication.yml` not yet verified | Not applicable | Firebase price backup retires with D6 |
+
+Firebase Hosting retirement (D6) is deferred to no earlier than 2027-01-05
+and needs O5. Functions, Firestore and App Check stay.
+
 | Requirement | State | Evidence or gap |
 | --- | --- | --- |
 | Stage 1 · price freshness tiers, identity check, outage-safe collection refresh, bounded backup-excluded price storage | Complete | [Stage 1 evidence](offline-catalog-delivery-stage-1.md), #62–#64, #80, #87. Providers unchanged: TCGdex (Pokémon), Scryfall (Magic), the v2 mirror for the rest. |
