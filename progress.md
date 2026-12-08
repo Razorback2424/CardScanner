@@ -16,8 +16,10 @@ the R2 publisher, cache purge, the Catalog v2 publication workflow and
 (unsigned manifest `e797ba33…`, anchor `98f55323…`) has parity at 32,428 →
 32,428 printings. It is recorded in the
 [production handoff](docs/plans/offline-catalog-production-handoff.md#pokémon-v2-revision-1).
-Eight `PokemonCatalogV2Tests` and the script suites pass. Signing waits for the
-O4 key. Simulator evidence only.
+After merging `main`, 656 app tests across the Pokémon, Browse, scanner, One
+Piece v2 and app-surface suites pass with 2 skipped, including the eight
+`PokemonCatalogV2Tests`. 104 script tests pass. Signing waits for the O4 key.
+Simulator evidence only.
 # 2026-12-08 — Yu-Gi-Oh! D2 legacy removal
 
 The v1 Yu-Gi-Oh! coordinator, its delivery request and the v1/v2 shadow
