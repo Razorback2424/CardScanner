@@ -91,11 +91,10 @@ defines the Cloudflare cache rules. A live check on 2026-12-08 matched it:
 
 The uncovered objects are still correct, because clients verify every
 object by hash and R2 serves them with `immutable` headers. The gap costs
-origin reads and latency, not correctness. Closing it means adding the three
-namespaces' `manifests/` and `shards/` prefixes to both hosts' cache rule, and
-their `current.json` (plus `one-piece/v2/market-price-scope.json`) to both
-bypass rules, in that file and in the live zone. That is an owner-applied
-Cloudflare change.
+origin reads and latency, not correctness. [#170](https://github.com/Razorback2424/CardScanner/pull/170)
+adds the missing namespaces to the repository rules. The owner then applies them
+in the Cloudflare Dashboard, and `verify_hosting_cache.py v2-edge` confirms them on both hosts; see
+[the update](plans/r2-cache-verification.md#december-2026-update-every-v2-catalog-namespace).
 
 ## Rollback
 
