@@ -1,0 +1,3 @@
+// The owner pins the dedicated Pokémon v2 public key before publication. v2
+// stays off until POKEMON_CATALOG_V2_ROLLOUT_MODE is set at activation.
+POKEMON_CATALOG_V2_PINNED_KEYS =

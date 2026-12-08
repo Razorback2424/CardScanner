@@ -13,7 +13,8 @@ struct PokemonGameRuntime: Sendable {
         capabilities: [.scan, .browse, .pricing, .sealed, .collectionWrite, .gradedPricing]
     )
 
-    init(coordinator: PokemonCatalogCoordinator = PokemonCatalogCoordinator(bundledRelease: .packaged())) {
+    init(coordinator: PokemonCatalogCoordinator = PokemonCatalogCoordinator(
+        bundledRelease: .packaged(), v2: PokemonCatalogV2Bootstrap.configured())) {
         self.coordinator = coordinator
     }
 

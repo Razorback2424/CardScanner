@@ -12,7 +12,7 @@ on:
       game:
         description: "Catalog game"
         type: choice
-        options: [yugioh, magic, lorcana, one-piece]
+        options: [yugioh, magic, lorcana, one-piece, pokemon]
         required: true
       operation:
         description: "Run dry-run first. Choose publish only after reviewing its results."

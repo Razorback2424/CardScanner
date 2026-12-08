@@ -5,8 +5,8 @@
 # backup) with the same tools; it adds no publishing logic of its own.
 #
 #   Freeze:    publish_catalog_locally.sh freeze | check-freeze | thaw
-#   v2:        publish_catalog_locally.sh yugioh|lorcana|magic|one-piece-v2 dry-run --asset-id ID
-#              publish_catalog_locally.sh yugioh|lorcana|magic|one-piece-v2 publish --asset-id ID \
+#   v2:        publish_catalog_locally.sh yugioh|lorcana|magic|one-piece-v2|pokemon dry-run --asset-id ID
+#              publish_catalog_locally.sh yugioh|lorcana|magic|one-piece-v2|pokemon publish --asset-id ID \
 #                --approved-receipt DIR/receipt.json --approved-pointer SHA256
 #   One Piece: publish_catalog_locally.sh one-piece dry-run --signed-run-id ID \
 #                --reviewed-sha256 X --reviewed-envelope-sha256 Y --reviewed-manifest-sha256 Z
@@ -161,7 +161,7 @@ esac
 
 [ "$#" -ge 2 ] || die "usage: see the header of $SCRIPT_PATH"
 game=$1 operation=$2; shift 2
-case "$game" in yugioh|lorcana|magic|one-piece|one-piece-v2) ;; *) die "unsupported game $game" ;; esac
+case "$game" in yugioh|lorcana|magic|one-piece|one-piece-v2|pokemon) ;; *) die "unsupported game $game" ;; esac
 case "$operation" in dry-run|publish) ;; *) die "operation must be dry-run or publish" ;; esac
 asset_id='' signed_run_id='' reviewed_sha='' reviewed_envelope='' reviewed_manifest='' approved_receipt='' approved_pointer=''
 while [ "$#" -gt 0 ]; do

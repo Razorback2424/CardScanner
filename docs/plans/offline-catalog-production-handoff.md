@@ -260,3 +260,50 @@ bundles that signed seed, which remote authority requires. Activation sets
 needs owner approval and the One Piece device gate or an explicit waiver.
 Price preparation then binds One Piece to the `one-piece/v2` scope with
 `market_price_feeds.py capture-r2-scopes --one-piece-v2`.
+
+## Pokémon v2 revision 1
+
+**Not yet signed.** The candidate is the bundled signed v1 release,
+revision 26 (envelope SHA-256
+`62b4bc15ae724aab928e4a543d7f662bccb447ed20a388b1b542da6e42d9fcec`), which
+is also the hosted v1 revision. Its checklist inputs travel in the same
+shards. `scripts/pokemon_catalog_v2.py candidate` wrote the unsigned tree to
+`/Volumes/T7/CodexBuild/ScanStash-offline-handover-20261207/pokemon-v2-revision-1-preflight/unsigned`
+with review ID `pokemon-v2-genesis-2026-12-08`:
+
+| Check | Value |
+| --- | --- |
+| Unsigned manifest SHA-256 | `e797ba33c218467c9fef35d1a0baa433f0161b0e25c3cc124b929ee91bdd49f5` |
+| Bundled-seed anchor (`checkpointBaseSHA256`) | `98f553231903346a27b73998c51622b89713705c3b1a67c08f4cccb725a4b8a6` |
+| `legacyV1AnchorSHA256` | the revision 26 envelope above |
+| Shards | 203, 18,752,662 bytes |
+| Parity against the checkout | 157 → 157 sets, 32,428 → 32,428 printings, no change |
+
+Pokémon v2 needs its own key (O4). The app and `publish_catalog.py pokemon
+keys` refuse an empty pin, any key ID outside `pokemon-production-v2-…`, and
+the v1 production key `pokemon-catalog-production-2026-09-18-01`. Never reuse
+the v1 key. Generate it as in [One Piece v2 revision 1](#one-piece-v2-revision-1),
+with `pokemon-v2-production-key` as the directory prefix and
+`pokemon-v2-ed25519.raw` as the file name. The pin goes in
+`Config/PokemonCatalogV2Production.xcconfig` as
+`POKEMON_CATALOG_V2_PINNED_KEYS = pokemon-production-v2-<date>-01:<pin>`, and
+merges with `POKEMON_CATALOG_V2_ROLLOUT_MODE` unset. Once it is on `main`:
+
+```bash
+POKEMON_V2_PRODUCTION_KEY_RAW=<raw key path> bash scripts/sign-and-pack.sh pokemon
+```
+
+The script checks the unsigned manifest and the anchor by hash, reruns parity,
+signs, verifies with the shared publisher and packs the ZIP. It uploads
+nothing. Publication then follows One Piece: a draft release, a
+[Catalog v2 publication](../../.github/workflows/catalog-publication.yml) dry
+run with `game=pokemon`, and its own approval.
+
+After publication, the signed revision 1 manifest is committed as
+`TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`, so the build
+bundles the signed seed that remote authority requires. Until the app reads
+checklist assets from the channel, it refuses any v2 revision that changes the
+checklist directory. That change and removal of the bundled v1 inputs ship in
+the same release group, before activation. Activation sets
+`POKEMON_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR that
+needs owner approval and the Pokémon device gate.

@@ -23,7 +23,7 @@ import market_price_v2 as v2
 
 APPROVED_HOSTS = frozenset({"catalog-staging.scan-stash.com", "catalog.scan-stash.com"})
 PRIMARY_CATALOG_NAMESPACES = ("v1", "magic/v1", "one-piece/v1", "yugioh/v1", "yugioh/v2", "magic/v2", "lorcana/v2",
-                              "one-piece/v2")
+                              "one-piece/v2", "pokemon/v2")
 SCOPED_CATALOG_NAMESPACES = {namespace: game for game, (_, namespace) in CATALOG_NAMESPACES.items()}
 SCOPED_CATALOG_NAMESPACES["one-piece/v2"] = "one-piece"
 

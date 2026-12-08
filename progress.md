@@ -1,3 +1,25 @@
+# 2026-12-08 — Pokémon v2 reader, bootstrap, seed and publication path (C3)
+
+The app can now read Pokémon from the shared v2 channel. v2 stays off until
+`POKEMON_CATALOG_V2_ROLLOUT_MODE` is set and a dedicated
+`pokemon-production-v2-…` key is pinned. The bootstrap refuses the v1 key, and
+it refuses remote authority without a signed seed. The build generates a 1.4 MB
+compressed seed from the bundled signed v1 inputs (revision 26). In a
+ReleaseLocal build that adds 1,444 KB to a 291,096 KB app, 0.50%. Shadow mode
+validates hosted revisions after the v1 refresh and installs nothing. Remote
+authority installs a newer release with its signed checklist snapshot. It
+caches the installed release by manifest SHA-256, so launch does not decode
+shards. Until checklist assets are read from the channel, it refuses any
+revision that changes the checklist directory. `publish_catalog.py pokemon`,
+the R2 publisher, cache purge, the Catalog v2 publication workflow and
+`sign-and-pack.sh pokemon` now handle `pokemon/v2`. The revision 1 preflight
+(unsigned manifest `e797ba33…`, anchor `98f55323…`) has parity at 32,428 →
+32,428 printings. It is recorded in the
+[production handoff](docs/plans/offline-catalog-production-handoff.md#pokémon-v2-revision-1).
+After merging `main`, 656 app tests across the Pokémon, Browse, scanner, One
+Piece v2 and app-surface suites pass with 2 skipped, including the eight
+`PokemonCatalogV2Tests`. 104 script tests pass. Signing waits for the O4 key.
+Simulator evidence only.
 # 2026-12-08 — Yu-Gi-Oh! D2 legacy removal
 
 The v1 Yu-Gi-Oh! coordinator, its delivery request and the v1/v2 shadow
