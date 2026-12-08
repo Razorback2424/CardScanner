@@ -320,10 +320,17 @@ def magic_pair(before, after, descriptors):
     if not all(is_tree) and descriptors is None:
         raise ValueError("Use --magic-descriptors for v2-to-source parity")
     descriptors = read_json(descriptors) if descriptors else None
+    source = None if all(is_tree) else (after if is_tree[0] else before)
     results = []
     for root, tree in zip((before, after), is_tree):
         if tree:
             assembled = load_and_reassemble_magic_v2(root)
+            if source is not None:
+                from verify_magic_shadow_parity import verify_tree_shadow_parity
+
+                lookup = verify_tree_shadow_parity(assembled, source=source, descriptors=descriptors)
+                if any(lookup["mismatchCounts"].values()):
+                    raise ValueError(f"Magic browse, scan or routing parity failed: {lookup['mismatches']}")
             results.append(magic_v2_projection(assembled["sets"].values(), assembled["printings"]))
         else:
             results.append(magic_source_projection(root, descriptors))
