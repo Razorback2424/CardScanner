@@ -36,7 +36,9 @@ Swept with `web.app`, `firebase deploy`, `hosting:`, `FIREBASE_HOSTING*` and
 | Area | References | Role | D6 action |
 | --- | --- | --- | --- |
 | `firebase.json` `hosting` block (the file also holds `functions` and `firestore`), `publisher/site` | Site config and headers | Deploy target | Remove the `hosting` block only; keep the Functions, Firestore and App Check config |
-| `.github/workflows/pokemon-catalog.yml`, `one-piece-catalog.yml`, `magic-catalog.yml`, `yugioh-catalog.yml` | `FIREBASE_CATALOG_BACKUP_ORIGIN`, `restore_catalog_hosting_site.sh`, `firebase deploy --only hosting:production`, rollback deploy state | Mirror each publication to Hosting as the rollback copy | Drop the Hosting deploy and restore steps; keep the R2 publication path |
+| `.github/workflows/pokemon-catalog.yml`, `one-piece-catalog.yml`, `magic-catalog.yml` | `FIREBASE_CATALOG_BACKUP_ORIGIN`, `restore_catalog_hosting_site.sh`, `firebase deploy --only hosting:production`, rollback deploy state | Mirror each publication to Hosting as the rollback copy | Drop the Hosting deploy and restore steps; keep the R2 publication path |
+| `.github/workflows/market-price-publication.yml` (#163) | `publish-firebase-backup`, `inventory-r2-price-builds`, `FIREBASE_HOSTING_SITE_ID`, `restore_catalog_hosting_site.sh` | The Firebase price backup after each verified R2 price publish | Remove those two jobs; keep `publish-prices-to-r2` |
+| `scripts/publish_catalog_locally.sh` `WRITE_WORKFLOWS`, `scripts/publish_one_piece_local.py` `HISTORICAL_SHARED_SITE_WORKFLOWS` | `yugioh-catalog.yml` | Freeze and started-run checks for runs from before the move | Drop after 2027-01-08 |
 | `.github/workflows/r2-rollback-readiness.yml`, `scripts/rollback_readiness.py`, `scripts/tests/test_rollback_readiness.py` | `--firebase-origin`, `FIREBASE_HOSTING_SITE_ID` | Proves Hosting can take traffic back | Retire with Hosting |
 | `.github/workflows/ios-release-gate.yml` | `firebase-rollback-v2` input and its expected URL | Release-gate build against the Hosting price feed | Remove the option |
 | `scripts/restore_catalog_hosting_site.sh`, `scripts/restore_pokemon_catalog_releases.sh`, `scripts/tests/test_catalog_hosting_restore.py`, `market-price-feed-tests.yml` path filters | Shared-site preservation contract | Restores every namespace before a Hosting deploy | Retire with Hosting (D5 lists them too) |
@@ -91,7 +93,7 @@ store** only once no game reads a v1 pointer. It must keep the envelope
 Pokémon and One Piece still read v1 pointers, so D5 waits for both
 activations.
 
-## D4 for Lorcana (ready for approval)
+## D4 for Lorcana (approved 2026-12-08)
 
 Lorcana runs on v2 remote authority (#151). It never had a hosted v1 release,
 and its v2 trust anchor is the generated v2 seed, so no v1 anchor needs to
@@ -114,10 +116,11 @@ activations.
 
 ## Order
 
-1. Pricing consolidation: price publication moves out of `yugioh-catalog.yml`
-   into its own workflow, unchanged in behavior. This is independent of the
-   date and makes the Hosting price-backup job a single, separately removable
-   step.
+1. Pricing consolidation (done, #163): price publication runs in
+   `market-price-publication.yml`. The Hosting price backup is two jobs
+   there that D6 can remove on their own. The move counts as operationally
+   complete only after the first scheduled run verifies R2 delivery, cache
+   verification and the backup.
 2. One Piece and Pokémon v2 activations, then D4 for each.
 3. D5 shared v1 infrastructure, keeping the rows above.
 4. On or after 2027-01-05, with O5 approval: the D6 removals above, in one PR
