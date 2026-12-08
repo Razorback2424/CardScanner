@@ -5,9 +5,15 @@ revision 9 v1 seed as the v2 genesis baseline, adds the reader, bootstrap and
 signing step, and documents key generation. Simulator evidence: 209 focused
 tests passed, plus the fixed EB05 check. Storage peaks at 74.6 MB. In
 ReleaseLocal the bundle grows 8.55% and the launch seed decode adds 370 ms.
-Both exceed budget until v2 authority retires the v1 seed, so the owner
-decides whether to accept this. The key, publication, activation and device
-gate remain open.
+Both exceed budget until v2 authority retires the v1 seed. The owner accepted
+them for this transitional state and approved the merge. No app release ships
+in this configuration. The implementation, activation and the eligible
+removal of the legacy seed ship as one release group. The size and launch
+requirements apply to that finished configuration, measured against the
+original `main` baseline (268.6 MB, 732 ms seed load). Hosted v1 stays
+compatible through its rollback window. The key, publication, activation and
+device gate remain open.
+
 # 2026-12-08 — Requirement ledger reconciled with GitHub
 
 The completion ledger now matches `main` at `b21969d2`. Yu-Gi-Oh! Track B
