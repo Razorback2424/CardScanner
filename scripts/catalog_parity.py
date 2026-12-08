@@ -94,8 +94,21 @@ def release_payload(path):
     return release
 
 
+def _load_one_piece(path):
+    """A signed or plain v1 release, or a verified v2 tree reassembled to the same payload."""
+    if not path.is_dir():
+        return release_payload(path)
+    from catalog_sharding import verify_sharded_tree
+    from one_piece_catalog_v2 import assemble
+
+    manifest, shards = verify_sharded_tree(path)
+    if manifest["game"] != "one-piece":
+        raise ValueError("Unsupported One Piece v2 tree")
+    return assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+
+
 def one_piece(path):
-    release = release_payload(path)
+    release = _load_one_piece(path)
     if release["catalogKind"] != "one-piece" or release["schemaVersion"] != 1:
         raise ValueError("Unsupported One Piece release")
     registry = release["registry"]

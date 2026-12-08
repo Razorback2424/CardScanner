@@ -1,15 +1,15 @@
 # One Piece signed catalog resources
 
-**Source/configuration snapshot:** 2026-11-15, `main@a8d3103a`.
-**2026-11-20 clarification:** Signed hosted One Piece production revision 7
-is reported live by the
-[reconciliation playbook](../../docs/catalog-reconciliation-playbook.md).
-The bundled production seed in this folder is signed **revision 4**
-(generated 2026-11-15); its payload is byte-identical to the
-`publisher/one-piece/production/revision-4/candidate.json` described below as
-unsigned, so that candidate was signed and bundled. The bundled seed,
-owner-local catalog and live remote release remain distinct. Do not infer a particular phone's
-activated revision or completed release acceptance from either repo file.
+**Source/configuration snapshot:** 2026-12-08.
+The bundled production seed in this folder is the signed hosted production
+**revision 9** envelope (SHA-256
+`5fe6bcd0a2e48110191849e81becf301a2cf1a4abd758e9cb18658d3a64a5809`), the final
+v1 release and the C2 baseline. It replaced the signed revision 4 seed. The
+build also generates `OnePieceCatalogV2Seed`, its lossless v2 shards (see
+`scripts/one_piece_catalog_v2.py`); v1 stays authority until the separately
+approved C2 activation. The bundled seed, owner-local catalog and live remote
+release remain distinct. Do not infer a particular phone's activated revision
+or completed release acceptance from either repo file.
 
 There are two distinct signed catalog paths. Do not treat their files, revisions,
 keys, or storage boundaries as interchangeable.

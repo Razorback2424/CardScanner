@@ -41,6 +41,17 @@ class CatalogParityTests(unittest.TestCase):
                               parity.compare(baseline, parity.one_piece(path))],
                              [("marketplaceMappings", printing["id"].lower())])
 
+    def test_one_piece_v2_tree_matches_the_signed_v1_release(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import one_piece_catalog_v2 as op
+        from catalog_sharding import write_sharded_tree
+
+        seed = ROOT / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json"
+        manifest, shards = op.build_one_piece_v2(seed.read_bytes())
+        with tempfile.TemporaryDirectory() as folder:
+            write_sharded_tree(Path(folder), manifest=manifest, shard_bytes_by_path=shards)
+            self.assertEqual(parity.compare(parity.one_piece(seed), parity.one_piece(Path(folder))), [])
+
     def test_lorcana_requires_discovery_binding_and_checks_finish_evidence(self):
         seed = ROOT / "TradingCardScanner/LorcanaCatalogSeed"
         baseline = parity.lorcana(seed)

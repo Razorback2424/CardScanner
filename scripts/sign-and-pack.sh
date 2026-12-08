@@ -3,7 +3,8 @@
 # docs/plans/offline-catalog-production-handoff.md, on the owner's Mac.
 #
 #   YGO_PRODUCTION_KEY_RAW=<path> LORCANA_PRODUCTION_KEY_RAW=<path> \
-#     bash scripts/sign-and-pack.sh yugioh lorcana
+#     ONE_PIECE_V2_PRODUCTION_KEY_RAW=<path> \
+#     bash scripts/sign-and-pack.sh yugioh lorcana one-piece
 #
 # Each game takes the raw 32-byte Ed25519 private-key file for its pinned
 # production key. The key never enters the checkout or the candidate
@@ -14,11 +15,12 @@
 set -euo pipefail
 umask 077
 
-[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana [...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana|one-piece [...]" >&2; exit 2; }
 for game in "$@"; do
   case "$game" in
     yugioh) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
     lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
+    one-piece) : "${ONE_PIECE_V2_PRODUCTION_KEY_RAW:?Set ONE_PIECE_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
     *) echo "Unsupported game: $game" >&2; exit 2 ;;
   esac
 done
@@ -99,6 +101,36 @@ sign_lorcana() {
     "$work/lorcana-v2-candidate.zip"
   summary+=("lorcana $work")
   shasum -a 256 "$work/site/lorcana/v2/current.json" "$work/lorcana-v2-candidate.zip"
+}
+
+sign_one-piece() {
+  local review=$handoff/one-piece-v2-revision-1-preflight
+  local work; work=$(mktemp -d "$review/production.XXXXXXXX")
+  local release=TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json
+  # The final signed v1 release, the C2 baseline the app bundles.
+  printf '%s  %s\n' \
+    5fe6bcd0a2e48110191849e81becf301a2cf1a4abd758e9cb18658d3a64a5809 "$release" \
+    43f7bba3adcdf3f76296409951480662f29fd91d6c02cf388fde1806e43f8f80 "$review/unsigned/manifest.json" \
+    | shasum -a 256 -c
+  local anchor; anchor=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import publish_catalog as p
+print(p.one_piece_anchors(False)[0][1])')
+  test "$anchor" = b2c8f414879c16822dab7cef4e93d00d1a18c9d3c8b2936ad3f49019cc1e0ed1
+  python3 scripts/catalog_parity.py one-piece --before "$release" --after "$review/unsigned"
+  cp -R "$review/unsigned" "$work/site"
+  # Refuses an empty pin and any reuse of the v1 production key.
+  python3 scripts/publish_catalog.py one-piece keys "$work/public-keys.json"
+  "$publisher" sign-v2 --expected-game one-piece --require-production-key true \
+    --keys "$work/public-keys.json" --manifest "$review/unsigned/manifest.json" \
+    --bundled-anchor "$anchor" --key-id one-piece-production-v2-2026-12-08-01 \
+    --private-key-file "$ONE_PIECE_V2_PRODUCTION_KEY_RAW" --site-root "$work/site"
+  python3 scripts/publish_catalog.py one-piece verify --site "$work/site" --expected-revision 1 \
+    --publisher "$publisher"
+  python3 scripts/r2_catalog_publish.py --site "$work/site" \
+    --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace one-piece/v2 --revision 1
+  python3 scripts/publish_catalog.py one-piece pack "$work/site" "$work/catalog-publish-metadata.json" \
+    "$work/one-piece-v2-candidate.zip"
+  summary+=("one-piece $work")
+  shasum -a 256 "$work/site/one-piece/v2/current.json" "$work/one-piece-v2-candidate.zip"
 }
 
 for game in "$@"; do
