@@ -1,3 +1,13 @@
+# 2026-12-08 — Magic D3 complete
+
+After #154, the owner-approved completion removes Magic's `legacy-live` and
+`remote-validation-only` modes, the v1 release store and update client, and
+the in-app shadow parity ledger, comparisons and diagnostics field (−1,116
+lines). Magic answers from the signed v2 catalog, or from bundled set metadata
+when v2 is off. ProfileLocal ran 448 Magic, Browse, scanner, collection and
+configuration tests with 4 skipped and 0 failures. Printing parity stays in
+`catalog_parity.py magic`. Simulator evidence only.
+
 # 2026-12-08 — Pokémon v2 sharder (C3 groundwork)
 
 `scripts/pokemon_catalog_v2.py` shards the three bundled Pokémon v1 inputs into

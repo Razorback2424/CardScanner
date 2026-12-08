@@ -1254,7 +1254,7 @@ final class ScannerViewModelTests: XCTestCase {
 
     func testCatalogObserversReleaseReplacedModels() async throws {
         let pokemon = PokemonCatalogCoordinator(rolloutMode: .bundledValidationOnly)
-        let magic = MagicCatalogCoordinator(rolloutMode: .legacyLive)
+        let magic = MagicCatalogCoordinator()
         for _ in 0..<3 {
             var model: ScannerViewModel? = try makeModel(
                 variants: [.normal], catalogCoordinator: pokemon,

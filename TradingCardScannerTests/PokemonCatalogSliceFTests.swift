@@ -501,10 +501,7 @@ final class PokemonCatalogSliceFTests: XCTestCase {
                 PokemonCatalogRolloutMode.bundledValidationOnly.rawValue,
                 PokemonCatalogRolloutMode.remoteAuthority.rawValue
             ],
-            "MAGIC_CATALOG_ROLLOUT_MODE": [
-                MagicCatalogRolloutMode.remoteValidationOnly.rawValue,
-                MagicCatalogRolloutMode.remoteAuthority.rawValue
-            ]
+            "MAGIC_CATALOG_ROLLOUT_MODE": ["remote-authority"]
         ]
         let pinnedKeyForMode = [
             "POKEMON_CATALOG_ROLLOUT_MODE": "POKEMON_CATALOG_PINNED_KEYS",
@@ -547,11 +544,6 @@ final class PokemonCatalogSliceFTests: XCTestCase {
             debugLocalSettings["MAGIC_CATALOG_BASE_URL"],
             "https:/$()/catalog.scan-stash.com",
             "Magic production configuration must use the canonical catalog hostname"
-        )
-        XCTAssertEqual(
-            debugLocalSettings[MagicCatalogRolloutMode.infoPlistKey],
-            MagicCatalogRolloutMode.legacyLive.rawValue,
-            "Magic production configuration must remain in legacy-live mode"
         )
         XCTAssertEqual(
             debugLocalSettings["TCGCSV_PRICE_BASE_URL"],
