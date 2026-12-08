@@ -522,11 +522,20 @@ def write_catalog_scopes(repo, site, game=None, *, namespace=None):
         target.write_bytes(raw)
 
 
-def check_catalog_scopes(site, prepared):
+def check_catalog_scopes(site, prepared, fetch=read_http):
+    """Confirm each scope the prices were prepared with is still authoritative.
+
+    A v1 scope must equal the one the backup site carries. A One Piece price
+    build prepared from `one-piece/v2` must still match R2's active v2 scope.
+    The backup site keeps the v1 scope for v1 rollback clients and does not
+    host the v2 catalog.
+    """
     for game, (_, namespace) in CATALOG_NAMESPACES.items():
-        expected = (site / namespace / SCOPE_FILE).read_bytes()
-        candidate = (prepared / namespace / SCOPE_FILE).read_bytes()
-        if expected != candidate:
+        backup = (site / namespace / SCOPE_FILE).read_bytes()
+        captured = captured_scope_namespace(prepared, game)
+        candidate = (prepared / captured / SCOPE_FILE).read_bytes()
+        current = backup if captured == namespace else read_r2_scope(game, captured, fetch)
+        if current != candidate:
             raise ValueError(f"The {game} price scope changed during preparation. Prepare prices again.")
 
 

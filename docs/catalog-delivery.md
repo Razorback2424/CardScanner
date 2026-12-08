@@ -78,6 +78,25 @@ These apply per stage under the [device protocol](plans/offline-catalog-delivery
 - Replaceable catalog and price storage stays under 300 MB.
 - Cold launch does not regress.
 
+## Edge caching
+
+[`Config/Cloudflare/catalog-cache-rules.json`](../Config/Cloudflare/catalog-cache-rules.json)
+defines the Cloudflare cache rules. A live check on 2026-12-08 matched it:
+
+| Paths | Live behaviour |
+| --- | --- |
+| v1 releases, `market-prices/v2/builds/`, Yu-Gi-Oh! v2 and Magic v2 manifests and shards | Edge-cached (`MISS`, then `HIT`) |
+| Lorcana, One Piece and Pokémon v2 manifests and shards | Not in any rule: `DYNAMIC`, every request reaches R2 |
+| v2 pointers and the `one-piece/v2` price scope | `no-cache` from R2 and `DYNAMIC`. They are not in the explicit bypass rule, but no rule caches them |
+
+The uncovered objects are still correct, because clients verify every
+object by hash and R2 serves them with `immutable` headers. The gap costs
+origin reads and latency, not correctness. Closing it means adding the three
+namespaces' `manifests/` and `shards/` prefixes to both hosts' cache rule, and
+their `current.json` (plus `one-piece/v2/market-price-scope.json`) to both
+bypass rules, in that file and in the live zone. That is an owner-applied
+Cloudflare change.
+
 ## Rollback
 
 The app never moves backwards, so a bad hosted revision is fixed forward. A client defect is handled by reverting the activation commit. The rules and the bundled-seed refresh are in [Yu-Gi-Oh! rollback beyond revision 1](plans/yugioh-v2-first-publication.md#rollback-beyond-revision-1).

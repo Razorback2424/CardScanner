@@ -1,3 +1,33 @@
+# 2026-12-08 — One Piece v2 pricing path traced; two breaks fixed
+
+Switching price preparation to `capture-r2-scopes --one-piece-v2` would have
+broken two later steps in `market-price-publication.yml`:
+
+- **R2 price publish.** `r2_catalog_publish.py --primary-prices` refused any
+  planned key under a sharded namespace before it filtered to
+  `market-prices/`, and the candidate now holds
+  `one-piece/v2/market-price-scope.json`. It now filters first.
+- **Firebase backup.** `check-catalog-scopes` compared v1 scope paths in the
+  restored site with the candidate, which no longer has a One Piece v1 scope.
+  It now checks the v1 scope against the backup site and the v2 scope against
+  R2's active `one-piece/v2` scope. It still requires the v1 scope that the
+  restore script writes for v1 rollback clients.
+
+The rest of the path reads only paths that do not change. These steps use v1
+paths on both sides, and those stay as they are: `confirm-r2-scopes`, the
+Firebase readback, `rollback_readiness.py` and
+`verify-firebase-catalogs`. Price builds carry `scopes/one-piece.json`,
+validated against their own price groups. Today the v2 scope equals the v1
+scope in all 52 groups and 3,066 products and lanes, so prices do not
+change. A new test runs the whole v2-scoped path: R2 publish (only
+`market-prices/` written; the build's scope is the v2 scope), the backup
+scope check, build-history paths, and refusal when the R2 scope moves or
+the v1 rollback scope is missing. It fails without either fix.
+
+The Cloudflare check found that the cache rules cover Yu-Gi-Oh! v2 and Magic v2
+immutable objects but not Lorcana, One Piece or Pokémon v2, which are
+`DYNAMIC`. This is recorded in `docs/catalog-delivery.md` and left unchanged.
+
 # 2026-12-08 — One Piece v2 activation prepared (not merged)
 
 The signed revision 1 manifest (`54fce004…`) is now the bundled seed
