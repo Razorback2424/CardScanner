@@ -149,18 +149,20 @@ Follow the protocol's fixed hardware checklist, steps 1–5. Record:
 
 | Field | Value |
 | --- | --- |
-| Device model, RAM, iOS version | |
-| Candidate SHA and configuration | |
-| Baseline SHA on the same device, or the disclosed gap | |
-| Collection fixture: counts per game, price mappings | |
-| Cold-launch peak and settled Portfolio footprint | |
-| F1 … F10 settled footprints; F10 − F1; range of F8–F10 | |
-| Five cold launches to usable Portfolio (baseline, candidate) | |
-| Median scan-to-result and Browse search-to-result (baseline, candidate) | |
-| Memory warnings, gauge excursions, PID changes | |
-| JetsamEvent and crash report findings (no raw identifying logs) | |
-| Offline drill: fresh offline seed launch; populated offline cold launch with a pending newer revision | |
-| Reconnect: generation accepted, consumers switched, offline relaunch kept it, update-peak storage | |
+| Device model, RAM, iOS version | iPhone 15 Pro Max (iPhone16,2), 8 GB; hardware coverage limitation accepted by the owner |
+| Candidate SHA and configuration | 2119ec27 (main 13aad8ac + #168 + #169), ReleaseLocal, real bundle ID, backup-verified installer |
+| Baseline SHA on the same device, or the disclosed gap | 13aad8ac, installed over the owner's integration-branch build (1bcfe714 + centering), which is preserved read-only |
+| Collection fixture: counts per game, price mappings | Owner collection: 1,247 cards (3,018 copies), 2,780 history entries, 2,829 inventory events, 1,530 price records. Identical before and after the baseline and the candidate installs (row-level identity, quantity and history check on the baseline; counts and integrity on the candidate); no settings lost |
+| Cold-launch peak and settled Portfolio footprint | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| F1 … F10 settled footprints; F10 − F1; range of F8–F10 | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| Five cold launches to usable Portfolio (baseline, candidate) | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| Median scan-to-result and Browse search-to-result (baseline, candidate) | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| Memory warnings, gauge excursions, PID changes | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| JetsamEvent and crash report findings (no raw identifying logs) | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) |
+| Offline drill: fresh offline seed launch; populated offline cold launch with a pending newer revision | **not tested** — deferred to pre-release acceptance by the owner (2026-12-08) (destructive fresh install cancelled; the restore was rehearsed in the simulator only) |
+| Reconnect: generation accepted, consumers switched, offline relaunch kept it, update-peak storage | Partly: on the candidate's online first launch Pokémon v2 installed hosted manifest `0845f4b1`; One Piece v2 runs on its bundled signed revision 1 (hosted is the same revision, so nothing to download); Magic v2 present. Offline relaunch and update-peak storage **not tested** — deferred |
+
+**Session 2026-12-08 results.** Backups B0 (`stage3-20261208/20261208-122157`), B1 and B2 were taken and verified; B0's full restore was rehearsed in the simulator. Functional check of the installed candidate: collection, history, inventory and price records intact; catalogs activated as above. Defects found: none new. Two pre-existing notes, neither a migration regression: (1) a cold first launch after an update or restore can briefly mark One Piece unavailable when activation waits more than 1.5 s for the collection write lock (`CollectionAuthorizedActivationSource.currentSnapshot`); a relaunch or "Reload catalog" recovers it; (2) the installer's catalog summary needed updating for the v2 Yu-Gi-Oh and Lorcana seeds (tooling only).
 
 Mark any step that cannot be exercised as "not tested", never "passed". A
 pending update must be a real newer signed revision on staging or test data.
