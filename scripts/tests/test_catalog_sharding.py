@@ -348,9 +348,9 @@ class Stage3ShardingTests(unittest.TestCase):
 
         manifest, shard_bytes = ygo_v2.build_yugioh_v2_from_v1(v1, revision=1, status="bundled")
         self.assertEqual(manifest["summary"], {
-            "setCount": 687,
-            "cardCount": 14794,
-            "printingCount": 46859,
+            "setCount": 689,
+            "cardCount": 14827,
+            "printingCount": 46962,
             "referencePrintingCount": 1097,
         })
 
@@ -364,7 +364,7 @@ class Stage3ShardingTests(unittest.TestCase):
                 0,
             )
 
-            # 2. Exact printingsByCode UUID order & price scope parity across all 39,132 codes.
+            # 2. Exact printingsByCode UUID order and price scope parity across every code.
             reassembled = ygo_v2.load_and_reassemble_yugioh_v2(root)
 
             def codes_index(cat: dict) -> dict[str, list[str]]:
@@ -379,7 +379,6 @@ class Stage3ShardingTests(unittest.TestCase):
 
         # 3. Updating a single printing in one set changes exactly 1 set shard out of all shards.
         modified = copy.deepcopy(v1)
-        modified["capturedAt"] = "2026-12-01T00:00:00Z"
         target_row = next(row for row in modified["printings"] if row.get("m"))
         target_gid = target_row["g"]
         target_row["m"][0]["q"] = 999.99

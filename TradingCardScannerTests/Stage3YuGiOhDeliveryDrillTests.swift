@@ -749,18 +749,18 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
 
     // MARK: B2, refreshed bundled seed
 
-    /// A seed refreshed to hosted revision 2, decoded exactly as a build that bundles its signed manifest.
+    /// A seed refreshed to hosted revision 3, decoded exactly as a build that bundles its signed manifest.
     private struct RefreshedSeedFixture {
         let v1Catalog: YuGiOhCatalog
         let v1Anchor: String
         let rel1: DrillServer.Release
         let rel2: DrillServer.Release
         let rel3: DrillServer.Release
+        let rel4: DrillServer.Release
         let seed: YuGiOhCatalog
         let pub: Curve25519.Signing.PublicKey
 
-        var rel1SHA: String { DrillFixture.shaHex(rel1.manifestBytes) }
-        var rel2SHA: String { DrillFixture.shaHex(rel2.manifestBytes) }
+        var rel3SHA: String { DrillFixture.shaHex(rel3.manifestBytes) }
 
         init() throws {
             var v1Obj = YuGiOhFixture.providerSupportedObject()
@@ -786,12 +786,16 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
             rel3 = try DrillFixture.buildYuGiOhV2(baseObject: object(3), revision: 3, privateKey: priv,
                                                   legacyV1AnchorSHA256: v1Anchor, parentRevision: 2,
                                                   parentManifestSHA256: sha2, ancestors: ["1": sha1, "2": sha2])
+            let sha3 = DrillFixture.shaHex(rel3.manifestBytes)
+            rel4 = try DrillFixture.buildYuGiOhV2(baseObject: object(4), revision: 4, privateKey: priv,
+                                                  legacyV1AnchorSHA256: v1Anchor, parentRevision: 3,
+                                                  parentManifestSHA256: sha3, ancestors: ["1": sha1, "2": sha2, "3": sha3])
             let manifest = try CatalogChannelWire.verifyManifestEnvelope(
-                rel2.manifestBytes, expectedGame: "yugioh", keys: [DrillFixture.keyID: pub],
+                rel3.manifestBytes, expectedGame: "yugioh", keys: [DrillFixture.keyID: pub],
                 requireProductionKey: false, now: .distantFuture
             )
-            XCTAssertEqual(YuGiOhBundledLaunch.seedRevision(manifest), 2)
-            let shards = rel2.shardsByPath
+            XCTAssertEqual(YuGiOhBundledLaunch.seedRevision(manifest), 3)
+            let shards = rel3.shardsByPath
             seed = try YuGiOhCatalog(shardedManifest: manifest,
                                      loadShard: { entry in try XCTUnwrap(shards[entry.path]) },
                                      publicationRevision: YuGiOhBundledLaunch.seedRevision(manifest))
@@ -801,7 +805,7 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
                          rolloutMode: CatalogChannelRolloutMode = .remoteAuthority) -> YuGiOhCatalogV2Coordinator {
             YuGiOhCatalogV2Coordinator(rootURL: root, endpoint: DrillFixture.endpoint,
                 keys: [DrillFixture.keyID: pub], requireProductionKey: false, rolloutMode: rolloutMode,
-                bundledFallback: seed, bundledAnchorSHA256: rel2SHA, legacyV1AnchorSHA256: v1Anchor,
+                bundledFallback: seed, bundledAnchorSHA256: rel3SHA, legacyV1AnchorSHA256: v1Anchor,
                 configuration: configuration)
         }
     }
@@ -824,41 +828,41 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         let offline = fixture.coordinator(root: root.appendingPathComponent("seed-offline"), configuration: offlineConfig)
         if case .rejected = await offline.refresh(force: true) {} else { XCTFail("Expected the offline refresh to fail") }
         let launched = await offline.catalog()
-        XCTAssertEqual(launched.generation, "yugioh-en-seed-r2")
-        XCTAssertEqual(launched.publicationRevision, 2)
+        XCTAssertEqual(launched.generation, "yugioh-en-seed-r3")
+        XCTAssertEqual(launched.publicationRevision, 3)
 
         let server = DrillServer()
         let config = makeSessionConfig(server: server)
         let below = fixture.coordinator(root: root.appendingPathComponent("seed-below"), configuration: config)
         let belowAuthority = try await bindAuthority(coordinator: below, bundled: fixture.seed)
         defer { _ = belowAuthority }
-        await server.publish(fixture.rel1, etag: "\"r1\"")
+        await server.publish(fixture.rel2, etag: "\"r2\"")
         guard case .rejected(let reason) = await below.refresh(force: true) else {
             return XCTFail("A hosted revision below the seed must not install")
         }
         XCTAssertTrue(reason.contains("rollback blocked"), reason)
         let kept = await below.catalog()
-        XCTAssertEqual(kept.publicationRevision, 2)
-
-        await server.publish(fixture.rel2, etag: "\"r2\"")
-        let manifestRequestsBefore = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
-        let same = try await activate(below)
-        XCTAssertEqual(same, .alreadyCurrent(revision: 2), "The seed is this release, so nothing downloads")
-        let manifestRequestsAfter = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
-        XCTAssertEqual(manifestRequestsAfter, manifestRequestsBefore)
-        let atSeed = await below.catalog()
-        XCTAssertEqual(atSeed.generation, "yugioh-en-seed-r2")
+        XCTAssertEqual(kept.publicationRevision, 3)
 
         await server.publish(fixture.rel3, etag: "\"r3\"")
+        let manifestRequestsBefore = await server.requestCount(pathSuffix: fixture.rel3SHA + ".json")
+        let same = try await activate(below)
+        XCTAssertEqual(same, .alreadyCurrent(revision: 3), "The seed is this release, so nothing downloads")
+        let manifestRequestsAfter = await server.requestCount(pathSuffix: fixture.rel3SHA + ".json")
+        XCTAssertEqual(manifestRequestsAfter, manifestRequestsBefore)
+        let atSeed = await below.catalog()
+        XCTAssertEqual(atSeed.generation, "yugioh-en-seed-r3")
+
+        await server.publish(fixture.rel4, etag: "\"r4\"")
         let fresh = fixture.coordinator(root: root.appendingPathComponent("seed-above"), configuration: config)
         let freshAuthority = try await bindAuthority(coordinator: fresh, bundled: fixture.seed)
         defer { _ = freshAuthority }
-        guard case .activated(revision: 3, _) = try await activate(fresh) else {
+        guard case .activated(revision: 4, _) = try await activate(fresh) else {
             return XCTFail("A fresh install from the seed must follow the next hosted revision")
         }
         let next = await fresh.catalog()
-        XCTAssertEqual(next.generation, "yugioh-en-seed-r3")
-        XCTAssertEqual(next.publicationRevision, 3)
+        XCTAssertEqual(next.generation, "yugioh-en-seed-r4")
+        XCTAssertEqual(next.publicationRevision, 4)
     }
 
     func testShadowValidationStillDownloadsAndChecksTheReleaseTheSeedBundles() async throws {
@@ -867,53 +871,57 @@ final class Stage3YuGiOhDeliveryDrillTests: XCTestCase {
         let config = makeSessionConfig(server: server)
         let shadow = fixture.coordinator(root: root.appendingPathComponent("seed-shadow"), configuration: config,
                                          rolloutMode: .shadowValidation)
-        await server.publish(fixture.rel2, etag: "\"r2\"")
-        let before = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
+        await server.publish(fixture.rel3, etag: "\"r3\"")
+        let before = await server.requestCount(pathSuffix: fixture.rel3SHA + ".json")
         let result = await shadow.refresh(force: true)
-        XCTAssertEqual(result, .shadowValidated(revision: 2), "Shadow mode must not take the bundled-seed shortcut")
-        let after = await server.requestCount(pathSuffix: fixture.rel2SHA + ".json")
+        XCTAssertEqual(result, .shadowValidated(revision: 3), "Shadow mode must not take the bundled-seed shortcut")
+        let after = await server.requestCount(pathSuffix: fixture.rel3SHA + ".json")
         XCTAssertEqual(after, before + 1, "The hosted manifest is downloaded and verified")
     }
 
-    func testInstallThatFollowedRevisionOneUpgradesToTheRefreshedSeedAndOnward() async throws {
+    func testInstallsOnRevisionsOneAndTwoUpgradeToTheRefreshedSeedAndOnward() async throws {
         let fixture = try RefreshedSeedFixture()
         let server = DrillServer()
-        let config = makeSessionConfig(server: server)
-        let channel = root.appendingPathComponent("seed-upgrade")
-
-        // An earlier build, bundling the v1-anchored seed, installs hosted revision 1.
-        do {
-            let earlier = YuGiOhCatalogV2Coordinator(rootURL: channel, endpoint: DrillFixture.endpoint,
-                keys: [DrillFixture.keyID: fixture.pub], requireProductionKey: false, rolloutMode: .remoteAuthority,
-                bundledFallback: fixture.v1Catalog, legacyV1AnchorSHA256: fixture.v1Anchor, configuration: config)
-            let authority = try await bindAuthority(coordinator: earlier, bundled: fixture.v1Catalog)
-            defer { _ = authority }
-            await server.publish(fixture.rel1, etag: "\"r1\"")
-            let installed = try await activate(earlier)
-            XCTAssertEqual(installed, .activated(revision: 1, previousRevision: nil))
-        }
-
-        // The updated build launches offline on its newer seed, not the older installed revision.
-        DrillURLProtocol.handler = { _ in (503, [:], []) }
         let offlineConfig = URLSessionConfiguration.ephemeral
         offlineConfig.protocolClasses = [DrillURLProtocol.self]
-        let relaunched = fixture.coordinator(root: channel, configuration: offlineConfig)
-        let relaunchedAuthority = try await bindAuthority(coordinator: relaunched, bundled: fixture.seed)
-        defer { _ = relaunchedAuthority }
-        let launched = await relaunched.catalog()
-        XCTAssertEqual(launched.generation, "yugioh-en-seed-r2")
-        XCTAssertEqual(launched.publicationRevision, 2)
+        for installedRevision in [1, 2] {
+            let channel = root.appendingPathComponent("seed-upgrade-r\(installedRevision)")
+            do {
+                let earlier = YuGiOhCatalogV2Coordinator(rootURL: channel, endpoint: DrillFixture.endpoint,
+                    keys: [DrillFixture.keyID: fixture.pub], requireProductionKey: false, rolloutMode: .remoteAuthority,
+                    bundledFallback: fixture.v1Catalog, legacyV1AnchorSHA256: fixture.v1Anchor,
+                    configuration: makeSessionConfig(server: server))
+                let authority = try await bindAuthority(coordinator: earlier, bundled: fixture.v1Catalog)
+                defer { _ = authority }
+                await server.publish(fixture.rel1, etag: "\"r1\"")
+                let first = try await activate(earlier)
+                XCTAssertEqual(first, .activated(revision: 1, previousRevision: nil))
+                if installedRevision == 2 {
+                    await server.publish(fixture.rel2, etag: "\"r2\"")
+                    let second = try await activate(earlier)
+                    XCTAssertEqual(second, .activated(revision: 2, previousRevision: 1))
+                }
+            }
 
-        // Online again, it follows the hosted chain past the seed.
-        let online = fixture.coordinator(root: channel, configuration: makeSessionConfig(server: server))
-        let onlineAuthority = try await bindAuthority(coordinator: online, bundled: fixture.seed)
-        defer { _ = onlineAuthority }
-        await server.publish(fixture.rel3, etag: "\"r3\"")
-        guard case .activated(revision: 3, _) = try await activate(online) else {
-            return XCTFail("The upgraded install must follow the next hosted revision")
+            DrillURLProtocol.handler = { _ in (503, [:], []) }
+            let relaunched = fixture.coordinator(root: channel, configuration: offlineConfig)
+            let relaunchedAuthority = try await bindAuthority(coordinator: relaunched, bundled: fixture.seed)
+            defer { _ = relaunchedAuthority }
+            let launched = await relaunched.catalog()
+            XCTAssertEqual(launched.generation, "yugioh-en-seed-r3")
+            XCTAssertEqual(launched.publicationRevision, 3)
+
+            let online = fixture.coordinator(root: channel, configuration: makeSessionConfig(server: server))
+            let onlineAuthority = try await bindAuthority(coordinator: online, bundled: fixture.seed)
+            defer { _ = onlineAuthority }
+            await server.publish(fixture.rel4, etag: "\"r4\"")
+            guard case .activated(revision: 4, _) = try await activate(online) else {
+                return XCTFail("The upgraded install must follow the next hosted revision")
+            }
+            let next = await online.catalog()
+            XCTAssertEqual(next.generation, "yugioh-en-seed-r4")
+            XCTAssertEqual(next.publicationRevision, 4)
         }
-        let next = await online.catalog()
-        XCTAssertEqual(next.generation, "yugioh-en-seed-r3")
     }
 
     func testBundledSeedManifestMustBeSignedByThePinnedKeyWhenItIsAnEnvelope() throws {

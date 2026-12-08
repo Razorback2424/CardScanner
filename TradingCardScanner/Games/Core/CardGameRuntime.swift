@@ -351,11 +351,15 @@ struct CardGameRuntimeContainer: Sendable {
         // Decode the independent bundled seeds side by side. `appDefaults()`
         // then finds each ready, or waits only for the one it needs next.
         // Lorcana remote authority launches from its v2 seed; decode only that.
+        #if DEBUG
         if LorcanaCatalogV2Bootstrap.launchesFromSeed() {
             Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
         } else {
             Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
         }
+        #else
+        Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
+        #endif
         if YuGiOhCatalogBootstrap.requestsDelivery()
             || YuGiOhCatalogV2Bootstrap.isEnabled()
             || YuGiOhBundledLaunch.cachedManifest() == nil {
@@ -402,8 +406,14 @@ struct CardGameRuntimeContainer: Sendable {
         YuGiOhCatalog.bundledStore.discardFailedLoad()
         do {
             modules.append(try measured(.lorcana) {
-                // Off by default; any v2 failure keeps the plain bundled catalog.
+                #if DEBUG
                 try LorcanaCatalogV2Bootstrap.configuredRuntime() ?? LorcanaDiscoveryCatalog.bundledMarket.get().runtime
+                #else
+                guard let runtime = LorcanaCatalogV2Bootstrap.configuredRuntime() else {
+                    throw LorcanaCatalogV2.LoadError.missingSeed
+                }
+                return runtime
+                #endif
             })
         } catch {
             Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")

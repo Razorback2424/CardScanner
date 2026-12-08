@@ -279,10 +279,17 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
         let v1Bytes = try YuGiOhFixture.publisherSeedBytes()
         let v1Catalog = try YuGiOhCatalog(data: v1Bytes)
         XCTAssertNil(Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "YuGiOhCatalogSeed"))
-        XCTAssertEqual(
-            try YuGiOhBundledLaunch.verifiedSeedManifest().payload.legacyV1AnchorSHA256,
-            CatalogChannelWire.sha256Hex(v1Bytes)
-        )
+        let seedManifest = try YuGiOhBundledLaunch.verifiedSeedManifest()
+        if YuGiOhBundledLaunch.seedRevision(seedManifest) == nil {
+            XCTAssertEqual(seedManifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(v1Bytes))
+        } else {
+            // A refreshed seed bundles a later signed revision, which keeps revision 1's v1 anchor.
+            XCTAssertEqual(seedManifest.payload.revision, 3)
+            XCTAssertEqual(
+                seedManifest.payload.legacyV1AnchorSHA256,
+                "5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4"
+            )
+        }
         let v2Catalog = try YuGiOhCatalog.bundled.get()
 
         XCTAssertEqual(v2Catalog.generation, v1Catalog.generation)
