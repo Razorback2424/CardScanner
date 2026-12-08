@@ -43,7 +43,7 @@ combined v2 pricing publication passes.
 | D8 | Permissive publisher CLI parsing | open | Reject unknown arguments and invalid booleans; fail closed |
 | D9 | Interrupted publication freeze recovery | open | |
 | D10 | Inconsistent maximum price-group limits | open | |
-| D12 | Installer catalog reporting | open | #173 fixed v2 seed reporting; verify persisted slots and post-install copies before the next device install |
+| D12 | Installer catalog reporting | fixed (branch `claude/d12-installer-catalog-report`) | The report read retired v1 files (Pokémon release, Magic seed, One Piece owner catalog) and no v2 channel state, and the after-launch copy was not normalized. It now reports each signed v2 seed and the acknowledged v2 channel release, using the app's rule (hosted only while newer than the seed). It ignores shadow channels, flags an acknowledgement and slot that disagree, and tolerates builds without v1 seeds. `test_iphone_releaselocal_install` passes. Device evidence comes at the next backup-verified install |
 | D13a | Obsolete Yu-Gi-Oh! parent retrieval | open | |
 | D13b | Divergent One Piece local publisher | open | |
 | R2 | Dual-host cache verification | open | Price workflow verifies staging only |
