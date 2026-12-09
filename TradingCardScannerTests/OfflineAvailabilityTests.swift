@@ -107,6 +107,30 @@ final class PriceGroupRetentionTests: XCTestCase {
         XCTAssertFalse(exists("68-3.json"), "The speculative group gives way instead")
     }
 
+    func testSpeculativeWriteDoesNotEvictOtherSpeculativeGroups() throws {
+        let store = files()
+        XCTAssertTrue(store.save(payload(), as: "2-1.json", retention: .speculative))
+        XCTAssertTrue(store.save(payload(), as: "2-2.json", retention: .speculative))
+
+        XCTAssertFalse(store.save(payload(), as: "2-3.json", retention: .speculative))
+        XCTAssertTrue(exists("2-1.json"))
+        XCTAssertTrue(exists("2-2.json"))
+        XCTAssertFalse(exists("2-3.json"))
+    }
+
+    func testSpeculativeRefreshOfAGroupInUseThatNoLongerFitsLeavesEverythingInPlace() throws {
+        let store = files()
+        XCTAssertTrue(store.save(payload(), as: "68-1.json"))
+        XCTAssertTrue(store.save(payload(), as: "68-2.json"))
+        let grown = Data(repeating: 0x21, count: 200)
+
+        XCTAssertFalse(store.save(grown, as: "68-1.json", retention: .speculative))
+        XCTAssertEqual(try Data(contentsOf: directory.appendingPathComponent("68-1.json")), payload(),
+                       "The group in use keeps its current contents")
+        XCTAssertEqual(store.retention(of: "68-1.json"), .protected)
+        XCTAssertTrue(exists("68-2.json"), "No other group in use is displaced")
+    }
+
     func testProtectedWriteStillEvictsTheLeastRecentlyUsedProtectedGroup() throws {
         let store = files()
         XCTAssertTrue(store.save(payload(), as: "71-1.json"))

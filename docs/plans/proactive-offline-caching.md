@@ -1,6 +1,6 @@
 # Proactive offline caching
 
-**Status:** current plan, 2026-12-09. Step 0 recorded below; three owner decisions are open. Step 1 is implemented on branch `offline-price-coverage-step1` (not yet merged). Steps 2–3 are not started and are blocked on licensing.
+**Status:** current plan, 2026-12-09. Step 0 is recorded and the owner has decided. Step 1 and the shared prefetch infrastructure are on branch `offline-price-coverage-step1` ([#210](https://github.com/Razorback2424/CardScanner/pull/210), not merged). Every prefetch switch is off in shipped builds. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
 
 **Goal:** the app becomes more complete offline because it is installed, not because the user opened every card. Prices first; card details and artwork later, under their own limits.
 
@@ -33,34 +33,69 @@ Feed build `0a26814a…` (source build `2026-12-08T20:09:21Z`), measured from it
 
 **Conclusion.** Caching every price is feasible for One Piece, Lorcana and Yu-Gi-Oh! (about 12 MB, no prioritization needed at today's feed size). Magic is feasible with a compact on-device table built from Scryfall's bulk file. Complete Pokémon coverage is not feasible from the phone today.
 
-## Owner decisions (Step 0)
+## Owner decisions (2026-12-09)
 
-These decisions belong to the owner. Code cannot settle them, and nothing in Steps 2–3 is enabled until they are made.
+The owner split these into engineering approvals, which apply now, and commercial data-use permissions, which are release gates. **Approving an engineering change does not grant permission from a data provider.**
 
-1. **TCGCSV-derived feed: retrieval and retention (blocks Step 2).** The documented rule only forbids new *bundled* TCGCSV price snapshots. Downloading and keeping the whole feed on every phone ahead of need is a separate question. Options: allow proactive retrieval of the whole scoped feed; allow it only for sets the user owns; or keep demand-only retrieval.
-2. **Scryfall bulk data (blocks Magic in Step 3).** Scryfall's terms on bulk-data use, and its free-access requirement given the app's paid tier. See [`CARDSCANNER_LAUNCH_MONETIZATION.md`](CARDSCANNER_LAUNCH_MONETIZATION.md).
-3. **Pokémon feed coverage (blocks complete Pokémon coverage).** Whether the server-side feed may carry more Pokémon groups. The MIT license on TCGdex's price history does not clear rights to TCGplayer-derived prices; see [`browse_pricing_coverage_plan.md`](browse_pricing_coverage_plan.md).
-4. **v1 catalog retirement.** Whether an installed app may delete orphaned v1 catalog copies once v2 is authoritative. Reverting the v2 rollout would then use the bundled v1 seed rather than the last downloaded v1 revision.
-5. **Details and artwork (Step 3).** Catalog and artwork rights are already an open item in the monetization plan.
+| Area | Engineering: approved now | Commercial: release gate |
+| --- | --- | --- |
+| 1. Whole TCGCSV-derived feed on phones | Build and validate comprehensive caching with authorized test data (local fixtures). Keep public prefetch off. | L1 (the existing R2 mirror itself) and L2 (whole-feed retention). Pursue written clarification through the TCGplayer affiliate relationship, and assess JustTCG's paid-plan commercial terms. |
+| 2. Scryfall bulk data (Magic) | Bulk-file ingestion into a compact local price table. | L3. Card information, current prices and offline access stay free. Offline access is not exclusive to subscribers. |
+| 3. Pokémon price coverage | Comprehensive mapping work inside the signed v2 authority, keeping exact printing and finish validation. | L4. Rights for any Pokémon groups added to the distributed feed. JustTCG is a candidate commercial source that fits the existing architecture. |
+| 4. Old v1 catalog copies | Remove downloaded v1 catalogs after the January 5, 2027 rollback review, once v2 recovery and collection compatibility are confirmed. Keep the active v2 catalog, required recovery catalogs, signed server history and all user data. | None |
+| 5. Card details and artwork | Provider-aware caching, in this order: details; thumbnails for owned cards; thumbnails for recently browsed sets; wider thumbnails where authorized. Full-size artwork stays on demand. | L5, per provider and data type. |
+
+**v1 copies (decision 4):** the bundled v1 catalog can be much older than the last downloaded v1 revision. A rollback to it could lose newer sets, printings and mappings. Removal therefore waits until v2 recovery is shown to work on its own.
+
+### Monetization boundary (decision 2)
+
+Charge for features we built ourselves, never for access to third-party card data.
+
+| Feature | Tier |
+| --- | --- |
+| Card browsing and information, current prices, offline card information | Free |
+| Advanced portfolio analytics, advanced centering, advanced collection tools, custom reports and exports | Possibly Pro |
+
+This makes compliance easier to defend, but it does not by itself prove that every paid feature meets each provider's policy.
 
 ## Step 1: implemented (branch `offline-price-coverage-step1`)
 
 - **Five price states in one place.** `PriceDisplay.availability(now:)` returns current, stale, historical, unchecked or confirmed unavailable. Age comes from the provider's capture (`effectiveAsOf`), never from the latest check. `PriceDisplay.state(now:)` now derives from it, with unchanged results.
 - **Download age vs display age.** These were already separate: `TCGCSVPriceMirror.maxDownloadAge` (7 days) and `refreshAfter` (6 h) decide when a group is downloaded again, and the displayed age comes from the feed's `sourceFetchedAt`. Step 1 documents this and changes neither.
-- **Priority-aware group eviction.** `TCGCSVSnapshotFiles.save(_:as:retention:)` can mark a group `speculative` with an extended attribute on its own file, so nothing is duplicated. Any ordinary read clears the mark. When the cache is full, speculative groups are evicted first. A speculative write gives way rather than evict a protected group, and refreshing a protected group speculatively keeps it protected. No caller writes speculative groups yet; Step 2 will.
+- **Priority-aware group eviction.** `TCGCSVSnapshotFiles.save(_:as:retention:)` can mark a group `speculative` with an extended attribute on its own file, so nothing is duplicated. Any ordinary read clears the mark.
+  - **Protected writes** (a collection refresh or a screen the user opened) are the only writes that evict. They remove speculative groups first, then protected groups least-recently-used first.
+  - **Speculative writes evict nothing**, speculative groups included. Before writing, a speculative save checks that it fits in free group-cache space; if not, it is refused and the existing file, including a protected group it would have refreshed, stays as it was.
+  - **Refreshing a protected group speculatively** keeps it protected.
+  - Tests: `PriceGroupRetentionTests`.
 - **Offline Availability diagnostics.** Settings → Diagnostics → Offline Availability shows, from local data only:
   - collection prices and saved prices by the five states
   - price groups on the device, including those downloaded ahead of need
   - replaceable storage against the 300 MB limit, by location
   - the last background run
 
-## Step 2: One Piece, Lorcana, Yu-Gi-Oh! prefetch (blocked on decision 1)
+## Shared prefetch infrastructure: implemented, off (branch `offline-price-coverage-step1`)
 
-Add a final phase to the existing background processing task, after the collection refresh. It runs on Wi-Fi only, yields to the foreground, and resumes where it stopped. It fetches feed groups with `retention: .speculative`; prices are still resolved through `quote(for:)` when shown.
+- **Per-provider switches** (`OfflinePrefetchSource`): price feed groups, Magic bulk prices, card details and artwork thumbnails. A switch is on only when the build sets its Info.plist value to `enabled`. No configuration sets one. Settings → Diagnostics → Offline Availability shows each switch and the last prefetch run.
+- **Price-feed prefetch** (`OfflinePriceFeedPrefetcher`):
+  - **Where it runs:** at the end of the existing background processing task, only after the collection refresh and portfolio work. No new scheduler.
+  - **When:** Wi-Fi only. It skips cellular, constrained networks and Low Power Mode.
+  - **Yields:** it stops when the app comes forward or the task is cancelled.
+  - **Storage:** the starting figure is measured on disk and includes every catalog and cache location. Each group is charged twice its raw size (the stored group plus a possible copy in the shared HTTP cache). The run stops before the total would pass 300 MB minus a 20 MB margin, which also covers one atomic write's temporary file. The 128 MiB group-cache cap applies as well.
+  - **Integrity:** it downloads only groups listed in a verified v2 manifest, checking each file's hash, and stops if the feed publishes a new build mid-run.
+  - **Writes:** groups are stored as speculative. It never touches the in-memory working set, collection prices, saved quotes or portfolio history.
+  - **Recovery:** each group is saved atomically. The next run skips groups already at the current build, so an interrupted run resumes.
+- **Price lookup:** unchanged. A prefetched group is read through `quote(...)` with the existing mapping and authority checks. The first read protects the group from eviction.
+- **Not done:** the switch stays off until L1 and L2 close. Nothing has run against the live feed.
 
-## Step 3: Magic, then details and artwork (blocked on decisions 2 and 5)
+## Step 2: next engineering work
 
-Stream Scryfall's bulk file on Wi-Fi and power into a compact USD price table, then discard the file. Measure the table's size before enabling it. Details and thumbnails get their own limit inside the 300 MB budget. Full-size artwork stays on demand.
+- Magic: a compact Scryfall bulk price table (approved; L3 applies before release). Measure its size first.
+- Pokémon: comprehensive mappings in the signed v2 catalog (approved; L4 applies to feed distribution).
+- v1 catalog retirement after January 5, 2027 (decision 4).
+
+## Step 3: card details and artwork
+
+Details, then thumbnails, in the decision 5 order. Each gets its own limit inside the 300 MB budget and its own switch. L5 applies before release.
 
 ## Not yet measured
 

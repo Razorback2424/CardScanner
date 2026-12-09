@@ -623,6 +623,12 @@ enum BackgroundPriceRefresh {
                 await PortfolioLaunchPresentationStore.shared.waitForPendingWrites()
                 ranPortfolioHistory = true
             }
+            // Last and best effort: only after the collection is priced. Off
+            // unless the build enables it; it yields to the app and resumes
+            // next window. Its result never changes this run's outcome.
+            if OfflinePrefetchSource.priceFeedGroups.isEnabled(), !Task.isCancelled, shouldContinue() {
+                await OfflinePriceFeedPrefetcher.run(shouldContinue: shouldContinue).save()
+            }
         }
         let succeeded = !Task.isCancelled && shouldContinue()
         let outcome: RunRecord.Outcome = if !succeeded {

@@ -1,3 +1,15 @@
+# 2026-12-09 — Proactive offline caching: owner decisions and prefetch infrastructure
+
+- The owner separated engineering approvals from commercial data-use permissions. The permissions are now release gates L1–L5 in [`docs/plans/release_followups.md`](docs/plans/release_followups.md#commercial-data-use-release-gates--2026-12-09). L1 makes rights for the existing R2 price mirror a release requirement, superseding the 2026-11-21 "accept unresolved risk" disposition.
+- On branch `offline-price-coverage-step1`:
+  - Per-provider prefetch switches (`OfflinePrefetchSource`), off in every configuration.
+  - `OfflinePriceFeedPrefetcher` runs at the end of the existing background processing task:
+    - Wi-Fi only, yields to the app, stops before the 300 MB budget
+    - verified v2 manifest only; speculative writes only
+    - an interrupted run resumes by skipping groups already at the current build
+  - The diagnostics screen shows each switch and the last prefetch run.
+- Tests used the local fixture server only; nothing ran against the live feed. ProfileLocal, iPhone 17 / iOS 27.0 simulator, filtered run: 302 run across `OfflinePriceFeedPrefetchTests`, `PriceGroupRetentionTests`, `PriceAvailabilityStateTests`, `PokemonTCGCSVPriceTests`, `PricingTests`, `QuoteCacheTests`, `CollectionStoreContinuityTests`, `BackgroundPriceRefreshSurfaceTests` and `ViewConstructionSmokeTests`. 301 passed, 1 skipped (opt-in), 0 failed.
+
 # 2026-12-09 — Proactive offline caching: Step 0 and Step 1
 
 - Step 0 recorded in [`docs/plans/proactive-offline-caching.md`](docs/plans/proactive-offline-caching.md):

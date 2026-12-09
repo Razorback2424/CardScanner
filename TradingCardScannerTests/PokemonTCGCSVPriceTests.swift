@@ -3277,3 +3277,162 @@ private final class TCGCSVTestURLProtocol: URLProtocol, @unchecked Sendable {
     }
     override func stopLoading() {}
 }
+
+/// Proactive offline caching: price-feed prefetch, run only against the local
+/// fixture server (never a live feed).
+@MainActor
+final class OfflinePriceFeedPrefetchTests: XCTestCase {
+    private let date = Date(timeIntervalSince1970: 1_790_740_800)
+    private let build = "2026-09-29T20:05:57+0000"
+    private let wifi = OfflinePrefetchConditions(isNetworkSatisfied: true, isExpensive: false,
+                                                 isConstrained: false, isLowPowerMode: false)
+    private var root: URL!
+    private var session: URLSession!
+    private var server: TCGCSVTestServer!
+    private var source: TCGCSVProductPriceSource!
+
+    override func setUp() async throws {
+        server = TCGCSVTestServer(routes: [:], now: date)
+        TCGCSVTestURLProtocol.server = server
+        root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [TCGCSVTestURLProtocol.self]
+        session = URLSession(configuration: config)
+        source = TCGCSVProductPriceSource(baseURL: URL(string: "https://price-fixture.example/market-prices/v2")!,
+                                          session: session, cacheDirectory: root, now: { [server] in server!.now },
+                                          spacing: 0)
+    }
+
+    override func tearDown() async throws {
+        TCGCSVTestURLProtocol.server = nil
+        session.invalidateAndCancel()
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    /// Publishes groups 71/1 and 71/2, each with one priced Normal product.
+    private func publish() throws {
+        var bodies: [String: Data] = ["index.json": Data("{}".utf8),
+                                      "last-updated.txt": Data((build + "\n").utf8),
+                                      "scopes/one-piece.json": Data("{}".utf8),
+                                      "scopes/yugioh.json": Data("{}".utf8)]
+        for group in [1, 2] {
+            let products = Data(#"{"success":true,"errors":[],"results":[{"productId":\#(group),"categoryId":71,"groupId":\#(group),"name":"Fixture","extendedData":[]}]}"#.utf8)
+            let prices = Data(#"{"success":true,"errors":[],"results":[{"productId":\#(group),"subTypeName":"Normal","marketPrice":4}]}"#.utf8)
+            bodies["tcgplayer/71/\(group)/products"] = MarketMirrorFixture.stamped(products, capturedAt: date, build: build)
+            bodies["tcgplayer/71/\(group)/prices"] = MarketMirrorFixture.stamped(prices, capturedAt: date, build: build)
+        }
+        let entries: [[String: Any]] = bodies.keys.sorted().map {
+            ["path": $0, "sha256": TCGCSVPriceManifest.sha256(bodies[$0]!), "byteCount": bodies[$0]!.count]
+        }
+        var pointer: [String: Any] = ["schemaVersion": 2, "sourceBuild": build, "files": entries]
+        var canonical = try JSONSerialization.data(withJSONObject: pointer, options: [.sortedKeys, .withoutEscapingSlashes])
+        canonical.append(10)
+        let id = TCGCSVPriceManifest.sha256(canonical)
+        pointer["build"] = id
+        var raw = try JSONSerialization.data(withJSONObject: pointer, options: [.sortedKeys, .withoutEscapingSlashes])
+        raw.append(10)
+        for (path, body) in bodies { server.setRawRoute("/market-prices/v2/builds/\(id)/\(path)", body) }
+        server.setRawRoute("/market-prices/v2/latest.json", raw)
+    }
+
+    private func run(enabled: Bool = true, conditions: OfflinePrefetchConditions? = nil,
+                     usedBytes: Int = 0, shouldContinue: @escaping () -> Bool = { true }) async -> OfflinePrefetchRunSummary {
+        let conditions = conditions ?? wifi
+        return await OfflinePriceFeedPrefetcher.run(source: source, isEnabled: enabled, conditions: { conditions },
+                                                    replaceableBytes: { usedBytes }, shouldContinue: shouldContinue,
+                                                    now: { [server] in server!.now })
+    }
+
+    private var files: TCGCSVSnapshotFiles { .init(directory: root, legacyDirectory: nil, byteLimit: .max) }
+    private var groupRequests: Int { server.requests.filter { $0.url?.path.contains("/tcgplayer/") == true }.count }
+
+    func testPrefetchStoresEveryGroupAsSpeculativeAndResumesWithoutRedownloading() async throws {
+        try publish()
+        let first = await run()
+        XCTAssertEqual(first.stopReason, .finished)
+        XCTAssertEqual(first.downloadedGroups, 2)
+        XCTAssertEqual(files.retention(of: "71-1.json"), .speculative)
+        XCTAssertEqual(files.retention(of: "71-2.json"), .speculative)
+        XCTAssertEqual(groupRequests, 4)
+
+        let second = await run()
+        XCTAssertEqual(second.stopReason, .finished)
+        XCTAssertEqual(second.downloadedGroups, 0)
+        XCTAssertEqual(second.currentGroups, 2)
+        XCTAssertEqual(groupRequests, 4, "A finished group is not downloaded again")
+    }
+
+    func testAPriceLookupReadsAPrefetchedGroupAndProtectsIt() async throws {
+        try publish()
+        _ = await run()
+        let requestsBefore = groupRequests
+        let lookup = try await source.quote(category: 71, group: 1, productID: 1, name: "Fixture", number: nil,
+                                            lane: "Normal", minimumFetchedAt: nil)
+        guard case let .price(price) = lookup else { return XCTFail("Expected the prefetched price") }
+        XCTAssertEqual(price.unitMarketPriceUSD, 4)
+        XCTAssertEqual(price.fetchedAt, date, "The provider's capture time is kept")
+        XCTAssertEqual(groupRequests, requestsBefore, "The lookup used the prefetched group")
+        XCTAssertEqual(files.retention(of: "71-1.json"), .protected)
+        XCTAssertEqual(files.retention(of: "71-2.json"), .speculative)
+    }
+
+    func testDisabledWrongNetworkOrNoBudgetMakesNoRequests() async throws {
+        try publish()
+        let disabled = await run(enabled: false)
+        XCTAssertEqual(disabled.stopReason, .disabled)
+        var cellular = wifi
+        cellular.isExpensive = true
+        let onCellular = await run(conditions: cellular)
+        XCTAssertEqual(onCellular.stopReason, .conditions)
+        var lowPower = wifi
+        lowPower.isLowPowerMode = true
+        let inLowPower = await run(conditions: lowPower)
+        XCTAssertEqual(inLowPower.stopReason, .conditions)
+        let full = await run(usedBytes: OfflineAvailabilityReport.ReplaceableStorage.budgetBytes)
+        XCTAssertEqual(full.stopReason, .storageBudget)
+        XCTAssertTrue(server.requests.isEmpty)
+    }
+
+    func testStopsAtTheStorageAllowance() async throws {
+        try publish()
+        let allowance = 1
+        let summary = await run(usedBytes: OfflineAvailabilityReport.ReplaceableStorage.budgetBytes
+                                - OfflinePriceFeedPrefetcher.budgetMarginBytes - allowance)
+        XCTAssertEqual(summary.stopReason, .storageBudget)
+        XCTAssertEqual(summary.downloadedGroups, 0)
+        XCTAssertEqual(groupRequests, 0)
+    }
+
+    func testChargesEachGroupForItsDownloadOverhead() async throws {
+        try publish()
+        let manifest = try await source.prefetchManifest()
+        let groups = manifest.completeGroups
+        XCTAssertEqual(groups.count, 2)
+        // Room for the first group at twice its raw size, not for the second.
+        let allowance = groups[0].byteCount * OfflinePriceFeedPrefetcher.overheadFactor + groups[1].byteCount
+        let summary = await run(usedBytes: OfflineAvailabilityReport.ReplaceableStorage.budgetBytes
+                                - OfflinePriceFeedPrefetcher.budgetMarginBytes - allowance)
+        XCTAssertEqual(summary.stopReason, .storageBudget)
+        XCTAssertEqual(summary.downloadedGroups, 1)
+    }
+
+    func testYieldsWhenPreemptedAndStopsOnAnOutage() async throws {
+        try publish()
+        var calls = 0
+        let preempted = await run(shouldContinue: { calls += 1; return calls < 3 })
+        XCTAssertEqual(preempted.stopReason, .preempted)
+        XCTAssertEqual(preempted.downloadedGroups, 1)
+
+        try? FileManager.default.removeItem(at: root.appendingPathComponent("71-2.json"))
+        server.fail = true
+        let outage = await run()
+        XCTAssertEqual(outage.stopReason, .feedUnavailable)
+        XCTAssertEqual(files.retention(of: "71-1.json"), .speculative, "Groups already stored are kept")
+    }
+
+    func testOnlyEnabledBuildsTurnASwitchOn() {
+        XCTAssertFalse(OfflinePrefetchSource.priceFeedGroups.isEnabled(in: .main),
+                       "No shipped configuration enables prefetch")
+        for source in OfflinePrefetchSource.allCases { XCTAssertFalse(source.isEnabled(in: .main)) }
+    }
+}

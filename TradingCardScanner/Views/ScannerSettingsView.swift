@@ -1242,6 +1242,22 @@ struct OfflineAvailabilityView: View {
                 } footer: {
                     Text("Catalogs, prices and caches the app can download again. Your collection is not included and is never removed to save space.")
                 }
+                Section {
+                    ForEach(OfflinePrefetchSource.allCases, id: \.self) { source in
+                        LabeledContent(source.label, value: source.isEnabled() ? "On" : "Off")
+                    }
+                    if let run = OfflinePrefetchRunSummary.load() {
+                        LabeledContent("Last price prefetch",
+                                       value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
+                        Text("\(run.label) · \(run.downloadedGroups) downloaded · \(run.currentGroups) already current")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Download Ahead")
+                } footer: {
+                    Text("Each kind of data has its own switch. They stay off until the data's use is cleared for release.")
+                }
                 Section("Background Refresh") {
                     if let run = report.lastBackgroundRun {
                         LabeledContent("Last run",
