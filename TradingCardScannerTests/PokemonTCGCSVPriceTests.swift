@@ -3547,6 +3547,36 @@ final class OfflinePriceFeedPrefetchTests: XCTestCase {
         XCTAssertEqual(groupRequests, requestsBefore + 2)
     }
 
+    /// Requirement 1: a satisfied, inexpensive, unconstrained cellular path is
+    /// still not Wi-Fi, so neither prefetcher downloads on it.
+    func testCellularThatIsNotExpensiveOrConstrainedIsRefused() async throws {
+        try publish()
+        var cellular = wifi
+        cellular.usesWiFi = false
+        XCTAssertTrue(cellular.isNetworkSatisfied && !cellular.isExpensive && !cellular.isConstrained)
+        XCTAssertFalse(cellular.allowsPrefetch)
+        XCTAssertTrue(wifi.allowsPrefetch)
+        let refused = await run(conditions: cellular)
+        XCTAssertEqual(refused.stopReason, .conditions)
+        XCTAssertTrue(server.requests.isEmpty)
+
+        // Mid-run: Wi-Fi for group 1, then cellular before group 2.
+        let script = PrefetchGuardScript(conditions: { [wifi] in $0 <= 2 ? wifi : cellular })
+        let summary = await OfflinePriceFeedPrefetcher.run(
+            source: source, isEnabled: true, conditions: { script.nextConditions() },
+            replaceableBytes: { 0 }, shouldContinue: { true }, now: { [server] in server!.now })
+        XCTAssertEqual(summary.stopReason, .conditions)
+        XCTAssertEqual(summary.downloadedGroups, 1)
+
+        let directory = root.appendingPathComponent("magic-\(UUID().uuidString)")
+        let feed = MagicBulkPriceFeed(metadata: { throw URLError(.notConnectedToInternet) },
+                                      download: { _, _ in throw URLError(.notConnectedToInternet) })
+        let magic = await MagicBulkPricePrefetcher.run(directory: directory, feed: feed, isEnabled: true,
+                                                       conditions: { cellular }, replaceableBytes: { 0 },
+                                                       shouldContinue: { true })
+        XCTAssertEqual(magic.stopReason, .conditions, "The Magic prefetcher refuses cellular before asking Scryfall")
+    }
+
     /// Requirement 2: storage is measured again during the run, so growth
     /// from other work counts against the allowance.
     func testRemeasuresStorageDuringTheRunAndStopsBeforeTheLimit() async throws {

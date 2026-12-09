@@ -33,14 +33,21 @@ enum OfflinePrefetchSource: String, CaseIterable, Sendable {
     }
 }
 
-/// When prefetching may run. Large downloads are Wi-Fi only.
+/// When prefetching may run. Large downloads are Wi-Fi only: the active path
+/// must use a Wi-Fi interface, so a cellular path the system does not mark
+/// expensive (an unlimited plan, say) is still refused.
 struct OfflinePrefetchConditions: Sendable, Equatable {
     var isNetworkSatisfied: Bool
     var isExpensive: Bool
     var isConstrained: Bool
     var isLowPowerMode: Bool
+    /// The active path uses a Wi-Fi interface. Defaults to true so fixtures
+    /// describe Wi-Fi unless they say otherwise; `current()` always sets it.
+    var usesWiFi = true
 
-    var allowsPrefetch: Bool { isNetworkSatisfied && !isExpensive && !isConstrained && !isLowPowerMode }
+    var allowsPrefetch: Bool {
+        isNetworkSatisfied && usesWiFi && !isExpensive && !isConstrained && !isLowPowerMode
+    }
 
     static func current() async -> OfflinePrefetchConditions {
         let lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
@@ -56,7 +63,7 @@ struct OfflinePrefetchConditions: Sendable, Equatable {
         }
         return OfflinePrefetchConditions(isNetworkSatisfied: path.status == .satisfied,
                                          isExpensive: path.isExpensive, isConstrained: path.isConstrained,
-                                         isLowPowerMode: lowPower)
+                                         isLowPowerMode: lowPower, usesWiFi: path.usesInterfaceType(.wifi))
     }
 }
 
@@ -127,8 +134,9 @@ struct OfflinePrefetchRunSummary: Codable, Sendable, Equatable {
 /// spare stops cleanly when either changes. Shared by
 /// `OfflinePriceFeedPrefetcher` and `MagicBulkPricePrefetcher`.
 ///
-/// - Conditions (Wi-Fi, no expensive or constrained network, no Low Power
-///   Mode) are read on every check that includes them.
+/// - Conditions (a Wi-Fi interface, no expensive or constrained network, no
+///   Low Power Mode) are read on every check that includes them. Checks run
+///   between steps or on a timer; they do not watch the network continuously.
 /// - Replaceable storage is measured on disk again once `remeasureInterval`
 ///   has passed, or when a check asks for it, so catalogs and caches that
 ///   other work grew at the same time count against the allowance. Bytes
@@ -229,7 +237,8 @@ final class OfflinePrefetchStopFlag: @unchecked Sendable {
 /// - Wi-Fi for the whole run: conditions are rechecked before every group
 ///   download (`OfflinePrefetchRunGuard`), and a run stops with
 ///   `.conditions` when the device moves to cellular, a constrained network
-///   or Low Power Mode.
+///   or Low Power Mode. A group already downloading finishes first (a group
+///   is at most 16 MB); the next one is not started.
 /// - Stops before replaceable data would pass the 300 MB budget minus the
 ///   margin. Storage is measured on disk at the start and again every
 ///   `remeasureInterval` during the run, so catalogs and caches growing from

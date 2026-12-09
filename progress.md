@@ -6,6 +6,7 @@
   - Superseded data: a price-feed group is discarded if the host publishes a newer build during its download (new stop reason `.superseded`). The Magic table replace refuses an older Scryfall snapshot than the table on disk, and an older snapshot is not downloaded.
 - Every `OFFLINE_PREFETCH_*` switch and the L4 scope stay off; L1–L5 unchanged. Nothing ran against the live feed or Scryfall; no device testing.
 - ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator, local fixtures only: `OfflinePriceFeedPrefetchTests`, `PriceGroupRetentionTests`, `MagicOfflinePriceTableTests` and `PokemonTCGCSVPriceTests`: 123 run, 121 passed, 2 skipped (opt-in real-catalog and live checks), 0 failed. The three timing-sensitive new tests passed 10 repeated iterations (30 runs).
+- Review correction: conditions now require a Wi-Fi interface (`NWPath.usesInterfaceType(.wifi)`), so an inexpensive, unconstrained cellular path is refused; the tracker states where checks run (between price-feed groups; every 5 s for Magic). `OfflinePriceFeedPrefetchTests` and `MagicOfflinePriceTableTests`: 31 run, 30 passed, 1 opt-in skip, 0 failed.
 
 # 2026-12-09 — Offline card details and artwork design (proposal)
 

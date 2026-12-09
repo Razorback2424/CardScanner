@@ -106,7 +106,9 @@ This makes compliance easier to defend, but it does not by itself prove that eve
 
 From the owner's #210 review (2026-12-09). Done for both the price-feed prefetcher and the Magic bulk prefetcher by Workstream A ([#217](https://github.com/Razorback2424/CardScanner/pull/217)), through one shared safeguard, `OfflinePrefetchRunGuard` in `OfflinePrefetch.swift`. A future prefetcher (for example artwork thumbnails, [Step 3](#step-3-card-details-and-artwork)) reuses the same guard. These requirements do not replace the licensing gates.
 
-1. **Wi-Fi stays enforced for the whole run.** Done. The guard rechecks Wi-Fi, expensive and constrained networks and Low Power Mode before every price-feed group download, and every 5 s during the Magic download and ingestion (and before ingestion starts). A failed check stops the run with `.conditions`. Groups already stored, the download's resume data and a downloaded bulk file are kept, so the next run resumes.
+1. **Wi-Fi stays enforced for the whole run.** Done. Each check requires a Wi-Fi interface (`NWPath.usesInterfaceType(.wifi)`), so a cellular path the system does not mark expensive is refused, and also refuses expensive and constrained networks and Low Power Mode. A failed check stops the run with `.conditions`. Groups already stored, the download's resume data and a downloaded bulk file are kept, so the next run resumes. Checks run at fixed points, not continuously:
+   - Price feed: before every group download. A group already downloading (at most 16 MB) finishes; the next one is not started. The group requests themselves do not refuse cellular.
+   - Magic: at the start, every 5 s during the bulk download and ingestion, and before ingestion starts. A change is noticed within about 5 s, and the download is cancelled with its resume data kept. Between checks, the download request itself refuses expensive and constrained networks, but not an inexpensive cellular path or Low Power Mode.
 2. **The storage budget is rechecked during the run.** Done. Replaceable storage is measured on disk again every 10 s during price-feed groups, every 5 s during the Magic download and ingestion, and once more before the Magic table is replaced. Bytes the run stored since the last measurement count on top of it. Each check reserves what the next step may still add, temporary files included:
    - price-feed group: twice its raw size (the stored copy, whose atomic-write temporary becomes that copy, plus a possible HTTP-cache copy);
    - Magic download: twice the bulk file (the system's in-progress download file is outside measured storage) plus the 8 MB table reserve;
@@ -152,7 +154,7 @@ Merged in #211. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configur
     - an opt-in real-catalog measurement
   - `Stage4MagicDeliveryDrillTests.testOfflineTableFollowsMergesOnlyInLocalAuthority`: merged printings.
 - **Against "Before any prefetch switch is turned on" (above):** met by Workstream A.
-  - *Wi-Fi:* conditions, Low Power Mode included, are rechecked during the download and ingestion; a change stops the run and keeps its resume data or downloaded file.
+  - *Wi-Fi:* a Wi-Fi interface, no expensive or constrained network and no Low Power Mode are rechecked every 5 s during the download and ingestion; a change stops the run within about 5 s and keeps its resume data or downloaded file.
   - *Storage:* re-measured during the download and ingestion and before the replace, counting the in-progress download and the atomic-write temporary.
   - *Superseded data:* an older snapshot is never downloaded over a newer table, and the replace refuses one.
 - **Not done:** the switch stays off until L3 is cleared. Nothing ran against Scryfall from the app, and nothing was tested on a device.
