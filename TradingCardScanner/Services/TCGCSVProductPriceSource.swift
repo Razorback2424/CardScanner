@@ -796,6 +796,9 @@ actor TCGCSVProductPriceSource {
         case inUse
         /// Saving it would have displaced a group in use.
         case refusedForSpace
+        /// A newer build was published before the group could be saved, so
+        /// the download was discarded. Nothing was written.
+        case superseded
     }
 
     /// The publication prefetch works from. Only a v2 manifest qualifies,
@@ -812,6 +815,10 @@ actor TCGCSVProductPriceSource {
     /// the in-memory working set alone, and never demotes a group in use.
     /// A group already at `manifest.build` is skipped, so an interrupted run
     /// resumes where it stopped.
+    ///
+    /// A superseded build never overwrites newer data: after the download and
+    /// before the save, the published build is checked again with the host.
+    /// If it is no longer `manifest.build`, the group is discarded.
     func prefetch(category: Int, group: Int, manifest: TCGCSVPriceManifest) async throws -> PrefetchOutcome {
         guard category > 0, group > 0 else { throw PriceQuoteError.identityMismatch }
         let key = GroupKey(category: category, group: group)
@@ -823,7 +830,8 @@ actor TCGCSVProductPriceSource {
         // The feed may have moved on since the run started; stop rather than
         // fill the cache with a build lookups will no longer accept.
         let publication = try await marker.currentPublication()
-        guard publication.manifest?.build == manifest.build else { throw PriceQuoteError.providerUnavailable }
+        guard let active = publication.manifest else { throw PriceQuoteError.providerUnavailable }
+        guard active.build == manifest.build else { return .superseded }
         let value: Snapshot
         do {
             value = try await downloadGroup(key, expectedBuild: publication)
@@ -831,6 +839,14 @@ actor TCGCSVProductPriceSource {
             throw PriceQuoteError.providerUnavailable
         }
         try Task.checkCancellation()
+        // The download took time; a newer build may have been published since.
+        // Ask the host, not the marker's cached answer, before saving. The
+        // marker refuses a build older than the one it holds, so a different
+        // build here is a newer one.
+        let latest = try await marker.currentPublication(forceRefresh: true)
+        try Task.checkCancellation()
+        guard let latestManifest = latest.manifest else { throw PriceQuoteError.providerUnavailable }
+        guard latestManifest.build == manifest.build else { return .superseded }
         if pending.keys.contains(where: { $0.group == key }) { return .inUse }
         if let latest = snapshots[key], latest.verifiedBuildID == value.verifiedBuildID { return .alreadyCurrent }
         let bytes = try JSONEncoder().encode(value)

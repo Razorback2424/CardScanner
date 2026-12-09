@@ -1,3 +1,13 @@
+# 2026-12-09 — Prefetch activation readiness (Workstream A)
+
+- Branch `claude/prefetch-activation-readiness-bbe311`. The three activation requirements in [`docs/plans/proactive-offline-caching.md`](docs/plans/proactive-offline-caching.md#before-any-prefetch-switch-is-turned-on) are done for the price-feed prefetcher and the Magic bulk prefetcher through one shared `OfflinePrefetchRunGuard` (`OfflinePrefetch.swift`), which a future thumbnail prefetcher can reuse.
+  - Conditions (Wi-Fi, no expensive or constrained network, no Low Power Mode) are rechecked before every price-feed group, and periodically during the Magic download and ingestion. A change stops the run with `.conditions` and keeps its resume state.
+  - Replaceable storage is re-measured during the run (price-feed groups; Magic download, ingestion and replace). Each check counts bytes stored since the last measurement and the next step's temporary files.
+  - Superseded data: a price-feed group is discarded if the host publishes a newer build during its download (new stop reason `.superseded`). The Magic table replace refuses an older Scryfall snapshot than the table on disk, and an older snapshot is not downloaded.
+- Every `OFFLINE_PREFETCH_*` switch and the L4 scope stay off; L1–L5 unchanged. Nothing ran against the live feed or Scryfall; no device testing.
+- ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator, local fixtures only: `OfflinePriceFeedPrefetchTests`, `PriceGroupRetentionTests`, `MagicOfflinePriceTableTests` and `PokemonTCGCSVPriceTests`: 123 run, 121 passed, 2 skipped (opt-in real-catalog and live checks), 0 failed. The three timing-sensitive new tests passed 10 repeated iterations (30 runs).
+- Review correction: conditions now require a Wi-Fi interface (`NWPath.usesInterfaceType(.wifi)`), so an inexpensive, unconstrained cellular path is refused; the tracker states where checks run (between price-feed groups; every 5 s for Magic). `OfflinePriceFeedPrefetchTests` and `MagicOfflinePriceTableTests`: 31 run, 30 passed, 1 opt-in skip, 0 failed.
+
 # 2026-12-09 — Offline card details and artwork design (proposal)
 
 - Preserves the design and sampled measurements from `e80991bd`. See [`docs/plans/offline-card-details-artwork.md`](docs/plans/offline-card-details-artwork.md).

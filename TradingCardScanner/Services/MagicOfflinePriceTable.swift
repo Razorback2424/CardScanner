@@ -106,8 +106,31 @@ struct MagicOfflinePriceTable: Sendable {
     ///
     /// Checks `shouldContinue` every 2,000 records and throws
     /// `CancellationError` when it turns false; the earlier table stays.
+    /// Throws `NewerTableError` and keeps the earlier table when that table
+    /// was built from a newer bulk file than `updatedAt`.
     static func build(gzipFile: URL, updatedAt: Date, destination: URL,
                       shouldContinue: @Sendable () -> Bool = { true }) throws -> BuildResult {
+        let built = try ingest(gzipFile: gzipFile, updatedAt: updatedAt, shouldContinue: shouldContinue)
+        try install(built.data, updatedAt: updatedAt, at: destination)
+        return built.result
+    }
+
+    /// A table built in memory and not written yet.
+    struct Ingested: Sendable {
+        let data: Data
+        let result: BuildResult
+    }
+
+    /// The table was built from an older bulk file than the one on disk.
+    struct NewerTableError: Error, Equatable {
+        let existingUpdatedAt: Date
+        let refusedUpdatedAt: Date
+    }
+
+    /// Reads the whole bulk file into an encoded table without touching disk
+    /// beyond the read. See `build` for the failure rules.
+    static func ingest(gzipFile: URL, updatedAt: Date,
+                       shouldContinue: @Sendable () -> Bool = { true }) throws -> Ingested {
         let decoder = JSONDecoder()
         var rows: [Row] = []
         rows.reserveCapacity(120_000)
@@ -145,25 +168,42 @@ struct MagicOfflinePriceTable: Sendable {
         guard MagicOfflinePriceTable(data: output) != nil else {
             throw ScryfallBulkDataError.corrupt("the built table could not be read back")
         }
+        return Ingested(data: output, result: BuildResult(printingCount: printings, pricedCount: rows.count,
+                                                          byteCount: output.count))
+    }
+
+    /// Atomically replaces the table at `destination` with `data`, unless the
+    /// table already there was built from a newer bulk file, which is kept
+    /// (`NewerTableError`). An unreadable existing table is replaced.
+    static func install(_ data: Data, updatedAt: Date, at destination: URL) throws {
+        if let existing = MagicOfflinePriceTable(contentsOf: destination),
+           milliseconds(existing.updatedAt) > milliseconds(updatedAt) {
+            throw NewerTableError(existingUpdatedAt: existing.updatedAt, refusedUpdatedAt: updatedAt)
+        }
         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(),
                                                 withIntermediateDirectories: true)
         // Atomic: readers see the old table or the new one, never a mix.
-        try output.write(to: destination, options: .atomic)
+        try data.write(to: destination, options: .atomic)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         var excluded = destination
         try? excluded.setResourceValues(values)
-        return BuildResult(printingCount: printings, pricedCount: rows.count, byteCount: output.count)
     }
 
     private typealias Row = (key: uuid_t, amounts: (UInt32, UInt32, UInt32))
+
+    /// The precision the table stores `updated_at` in. Compare bulk files at
+    /// this precision so a round trip through the file never looks newer.
+    static func milliseconds(_ date: Date) -> Int64 {
+        Int64((date.timeIntervalSince1970 * 1_000).rounded())
+    }
 
     private static func encode(_ unsorted: [Row], updatedAt: Date) -> Data {
         let rows = unsorted.sorted { compare($0.key, $1.key) < 0 }
         var output = Data(capacity: headerSize + rows.count * rowSize)
         output.append(magic)
         append(formatVersion, to: &output)
-        append(UInt64(bitPattern: Int64((updatedAt.timeIntervalSince1970 * 1_000).rounded())), to: &output)
+        append(UInt64(bitPattern: milliseconds(updatedAt)), to: &output)
         append(UInt32(rows.count), to: &output)
         output.append(Data(count: headerSize - output.count))
         for row in rows {
@@ -320,22 +360,32 @@ struct MagicBulkPriceFeed: Sendable {
 /// - Off unless the build sets `OFFLINE_PREFETCH_MAGIC_BULK`; no
 ///   configuration does. Engineering approval is not provider permission
 ///   (release gate L3 in docs/plans/release_followups.md).
-/// - Wi-Fi only: no expensive or constrained network and no Low Power Mode.
-///   The processing task it runs in already requires external power.
+/// - Wi-Fi for the whole run: no expensive or constrained network and no Low
+///   Power Mode. Checked at the start, every `guardInterval` during the
+///   download and the ingestion (`OfflinePrefetchRunGuard`), and before
+///   ingestion starts. A failed check stops the run with `.conditions`. The
+///   processing task it runs in already requires external power, and the
+///   download request itself refuses expensive and constrained networks.
 /// - Yields whenever `shouldContinue` turns false, during the download and
 ///   during ingestion.
 /// - Resumes: an interrupted download keeps its resume data; a downloaded
 ///   file that was not ingested yet is ingested on the next run without
 ///   downloading again. Both belong to one bulk `updated_at`; a newer file
-///   discards them.
-/// - Budget: starts from measured replaceable storage. The download is
-///   charged twice its size, because the system's in-progress download file
-///   is outside measured storage, plus room for the table. Peak use above the
-///   measured start is at most the bulk file C (in the system's temporary
-///   folder while downloading, then in the work folder), plus the new table T
-///   while its atomic write's temporary copy exists, plus the replaced table
-///   while a reader still maps it: C + 2T, inside the 2C + reserve charge
-///   (reserve 8 MB, T 2.8 MB for the real catalog).
+///   discards them. Stops for conditions or storage keep both too.
+/// - Budget: replaceable storage is measured on disk at the start and again
+///   every `guardInterval` during the download and ingestion, and once more
+///   before the table is replaced, so growth from other work counts. Each
+///   check reserves what the step may still add above what is measured:
+///   - download: twice the bulk file C (the system's in-progress download
+///     file is outside measured storage) plus the table reserve;
+///   - ingestion: the table reserve (the bulk file is now in the measured
+///     work folder);
+///   - replacement: twice the new table (its atomic write's temporary copy,
+///     then the replaced table while a reader still maps it).
+///   Peak use above the measured start is at most C + 2T, inside the 2C +
+///   reserve charge (reserve 8 MB, T 2.8 MB for the real catalog).
+/// - Never replaces a newer table: a snapshot older than the table on disk is
+///   not downloaded, and the replace itself refuses one (`.superseded`).
 /// - The bulk file is deleted as soon as the table is built.
 /// - Never writes collection prices, saved quotes or portfolio history.
 enum MagicBulkPricePrefetcher {
@@ -344,6 +394,9 @@ enum MagicBulkPricePrefetcher {
     /// Room for the new table beside the old one. The real catalog's table
     /// measured 2.8 MB (101,215 rows) on 2026-12-09.
     static let tableReserveBytes = 8 * 1_000 * 1_000
+    /// How often conditions and storage are checked during the download and
+    /// ingestion.
+    static let guardInterval: Duration = .seconds(5)
     private static let workDirectoryName = "download"
 
     @MainActor
@@ -351,15 +404,11 @@ enum MagicBulkPricePrefetcher {
         directory: URL = MagicOfflinePriceTable.defaultDirectory,
         feed: MagicBulkPriceFeed = .live,
         isEnabled: Bool = OfflinePrefetchSource.magicBulkPrices.isEnabled(),
-        conditions: () async -> OfflinePrefetchConditions = { await .current() },
-        replaceableBytes: () async -> Int = {
-            let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
-            return await Task.detached(priority: .utility) {
-                OfflineAvailabilityReport.measureReplaceableStorage(library: library).byteCount
-            }.value
-        },
+        conditions: @escaping () async -> OfflinePrefetchConditions = { await .current() },
+        replaceableBytes: @escaping () async -> Int = OfflinePrefetchStorage.measureReplaceableBytes,
         budgetBytes: Int = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes,
         tableReserveBytes: Int = MagicBulkPricePrefetcher.tableReserveBytes,
+        guardInterval: Duration = MagicBulkPricePrefetcher.guardInterval,
         shouldContinue: @escaping StorageGenerationContinuation,
         now: () -> Date = { .now }
     ) async -> OfflinePrefetchRunSummary {
@@ -370,7 +419,10 @@ enum MagicBulkPricePrefetcher {
             return summary
         }
         guard isEnabled else { return stop(.disabled) }
-        guard await conditions().allowsPrefetch else { return stop(.conditions) }
+        let runGuard = OfflinePrefetchRunGuard(conditions: conditions, replaceableBytes: replaceableBytes,
+                                               budgetBytes: budgetBytes, marginBytes: budgetMarginBytes,
+                                               remeasureInterval: guardInterval)
+        if let reason = await runGuard.check(reserving: nil) { return stop(reason) }
         guard shouldContinue(), !Task.isCancelled else { return stop(.preempted) }
 
         let manager = FileManager.default
@@ -386,23 +438,31 @@ enum MagicBulkPricePrefetcher {
             return stop(Task.isCancelled ? .preempted : .feedUnavailable)
         }
         let work = directory.appendingPathComponent(workDirectoryName, isDirectory: true)
-        let generation = String(Int64((metadata.updatedAt.timeIntervalSince1970 * 1_000).rounded()))
+        let generation = String(MagicOfflinePriceTable.milliseconds(metadata.updatedAt))
         let archive = work.appendingPathComponent("\(generation).jsonl.gz")
         let resume = work.appendingPathComponent("\(generation).resume")
-        if let existing, existing.updatedAt == metadata.updatedAt {
-            try? manager.removeItem(at: work)
-            summary.currentGroups = 1
-            return stop(.finished)
+        if let existing {
+            let held = MagicOfflinePriceTable.milliseconds(existing.updatedAt)
+            let offered = MagicOfflinePriceTable.milliseconds(metadata.updatedAt)
+            if held == offered {
+                try? manager.removeItem(at: work)
+                summary.currentGroups = 1
+                return stop(.finished)
+            }
+            if held > offered {
+                // An older snapshot than the table (a lagging mirror, say):
+                // nothing to download, and nothing older to keep.
+                try? manager.removeItem(at: work)
+                return stop(.superseded)
+            }
         }
         // Work left for an older bulk file is never resumed.
         for name in (try? manager.contentsOfDirectory(atPath: work.path)) ?? [] where !name.hasPrefix(generation + ".") {
             try? manager.removeItem(at: work.appendingPathComponent(name))
         }
         let hasArchive = fileSize(archive) == metadata.compressedSize
-        let charge = (hasArchive ? 0 : metadata.compressedSize * overheadFactor) + tableReserveBytes
-        guard charge <= budgetBytes - budgetMarginBytes - (await replaceableBytes()) else {
-            return stop(.storageBudget)
-        }
+        let downloadCharge = (hasArchive ? 0 : metadata.compressedSize * overheadFactor) + tableReserveBytes
+        if let reason = await runGuard.check(reserving: downloadCharge, remeasure: true) { return stop(reason) }
 
         if !hasArchive {
             try? manager.removeItem(at: archive)
@@ -414,8 +474,11 @@ enum MagicBulkPricePrefetcher {
                     if !shouldContinue() { download.cancel(); return }
                 }
             }
+            let guarded = runGuard.watch(every: guardInterval, reserving: { downloadCharge },
+                                         onStop: { download.cancel() })
             let result = await download.result
             watcher.cancel()
+            guarded.cancel()
             switch result {
             case let .success(file):
                 try? manager.removeItem(at: resume)
@@ -441,35 +504,66 @@ enum MagicBulkPricePrefetcher {
                     // Resume data the system can no longer use starts over next time.
                     try? manager.removeItem(at: resume)
                 }
-                return stop(preempted ? .preempted : .feedUnavailable)
+                return stop(runGuard.stopReason ?? (preempted ? .preempted : .feedUnavailable))
             }
         }
         guard shouldContinue(), !Task.isCancelled else { return stop(.preempted) }
+        // The bulk file is in the measured work folder now; only the table remains.
+        if let reason = await runGuard.check(reserving: tableReserveBytes, remeasure: true) { return stop(reason) }
 
         let updatedAt = metadata.updatedAt
-        let build = Task.detached(priority: .utility) {
-            try MagicOfflinePriceTable.build(gzipFile: archive, updatedAt: updatedAt, destination: tableURL,
-                                             shouldContinue: shouldContinue)
+        let stopFlag = runGuard.stopFlag
+        let ingest = Task.detached(priority: .utility) {
+            try MagicOfflinePriceTable.ingest(gzipFile: archive, updatedAt: updatedAt,
+                                              shouldContinue: { shouldContinue() && !stopFlag.isRaised })
         }
+        let guarded = runGuard.watch(every: guardInterval, reserving: { tableReserveBytes },
+                                     onStop: { ingest.cancel() })
+        let built: MagicOfflinePriceTable.Ingested
         do {
-            let built = try await withTaskCancellationHandler {
-                try await build.value
+            built = try await withTaskCancellationHandler {
+                try await ingest.value
             } onCancel: {
-                build.cancel()
+                ingest.cancel()
             }
-            try? manager.removeItem(at: work)
-            summary.downloadedGroups = 1
-            summary.tableCapturedAt = updatedAt
-            summary.tablePrintings = built.pricedCount
-            return stop(.finished)
+            guarded.cancel()
         } catch is CancellationError {
+            guarded.cancel()
             // The downloaded file stays for the next run.
-            return stop(.preempted)
+            return stop(runGuard.stopReason ?? .preempted)
         } catch {
+            guarded.cancel()
             // A damaged file is not worth keeping; the next run downloads again.
             try? manager.removeItem(at: work)
             return stop(.feedUnavailable)
         }
+        guard shouldContinue(), !Task.isCancelled else { return stop(.preempted) }
+        // Local work from here: storage only. The new table's temporary copy
+        // and the replaced table a reader may still map.
+        if let reason = await runGuard.check(reserving: built.data.count * 2, conditions: false, remeasure: true) {
+            return stop(reason)
+        }
+        let data = built.data
+        do {
+            try await Task.detached(priority: .utility) {
+                try MagicOfflinePriceTable.install(data, updatedAt: updatedAt, at: tableURL)
+            }.value
+        } catch is MagicOfflinePriceTable.NewerTableError {
+            // Another run installed a newer snapshot meanwhile; keep it.
+            try? manager.removeItem(at: work)
+            let kept = MagicOfflinePriceTable(contentsOf: tableURL)
+            summary.tableCapturedAt = kept?.updatedAt
+            summary.tablePrintings = kept?.rowCount
+            return stop(.superseded)
+        } catch {
+            // The download is still good; the next run tries the write again.
+            return stop(.feedUnavailable)
+        }
+        try? manager.removeItem(at: work)
+        summary.downloadedGroups = 1
+        summary.tableCapturedAt = updatedAt
+        summary.tablePrintings = built.result.pricedCount
+        return stop(.finished)
     }
 
     private static func fileSize(_ url: URL) -> Int? {
