@@ -1253,18 +1253,31 @@ struct PriceStore {
         ) else { return false }
 
         // The mirror can confirm an unchanged publication while returning the
-        // original quote capture. Keep the refresh cooldown without advancing
-        // quote provenance or writing another successful coverage observation.
+        // original quote capture. That is a successful check of the current
+        // publication: it counts toward today's coverage and keeps the refresh
+        // cooldown, but never advances quote provenance (`fetchedAt`), so
+        // freshness still ages from the capture, and never appends a price
+        // observation. Only a record that already held exactly this quote
+        // before the write qualifies; a newly applied quote keeps its own
+        // coverage rules, and a quote retained after a failure never counts.
         let priorCheck = record.lastCheckedAt.flatMap { $0 <= date ? $0 : nil }
+        let confirmsUnchangedPublication = Self.matchesConfirmedTCGCSVQuote(
+            record: record, lookup: lookup, refreshCheckedAt: refreshCheckedAt
+        )
         defer {
             if let refreshCheckedAt, case let .price(price) = lookup,
-               price.source == .tcgCSV, price.retainedAfterRefreshFailure != true,
-               !record.isInvalidated, record.lastFailureAt == nil,
-               record.source == price.source, record.fetchedAt == price.fetchedAt,
-               record.sourceVariantID == price.sourceVariantID,
-               record.unitMarketPriceUSD == price.unitMarketPriceUSD {
+               Self.matchesConfirmedTCGCSVQuote(record: record, lookup: lookup,
+                                                refreshCheckedAt: refreshCheckedAt) {
                 record.lastCheckedAt = max(refreshCheckedAt, priorCheck ?? .distantPast,
                                            record.lastCheckedAt ?? .distantPast)
+                if confirmsUnchangedPublication,
+                   refreshCheckedAt <= date.addingTimeInterval(5 * 60),
+                   record.lastSuccessfulCheckAt.map({ refreshCheckedAt > $0 }) ?? true {
+                    record.lastSuccessfulCheckAt = refreshCheckedAt
+                    PriceObservationLog(context: context, index: index).recordSuccessfulCheck(
+                        instrumentKey: key, source: price.source, at: refreshCheckedAt
+                    )
+                }
             }
         }
 
@@ -1458,6 +1471,19 @@ struct PriceStore {
     /// Local resolution and bounded-search outcomes are attempts, never
     /// authoritative negative coverage or successful quote observations.
     @discardableResult
+    /// The stored record already holds exactly this TCGCSV quote: same source,
+    /// capture, variant and amount, with no invalidation, recorded failure or
+    /// failure-retained quote. Used only to recognise an unchanged publication.
+    static func matchesConfirmedTCGCSVQuote(record: PriceRecord, lookup: PriceLookup,
+                                            refreshCheckedAt: Date?) -> Bool {
+        guard refreshCheckedAt != nil, case let .price(price) = lookup else { return false }
+        return price.source == .tcgCSV && price.retainedAfterRefreshFailure != true
+            && !record.isInvalidated && record.lastFailureAt == nil
+            && record.source == price.source && record.fetchedAt == price.fetchedAt
+            && record.sourceVariantID == price.sourceVariantID
+            && record.unitMarketPriceUSD == price.unitMarketPriceUSD
+    }
+
     func recordLookupStatus(
         _ reason: PricingDiagnosticReason, game: CardGame, printingID: String,
         variantID: String?, at date: Date = .now, treatmentIDs: [String] = []

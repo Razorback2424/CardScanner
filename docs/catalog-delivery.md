@@ -30,7 +30,9 @@ Every channel game publishes the same signed, sharded v2 layout:
 
 If the hosted revision is the bundled seed itself, the app downloads nothing. A failed check leaves the accepted catalog in place.
 
-Prices are separate from catalog delivery. A quote is **current** for 24 hours. After that it is **stale**, labelled "Updated N days ago". After 30 days it is a **historical estimate**. A failed refresh never overwrites a price (`PriceDisplay.freshness`).
+Prices are separate from catalog delivery. A quote is **current** for 24 hours, except quotes from the daily TCGCSV market feed, which stay current for 36 hours because the feed publishes once a day (about 20:10 UTC). After that it is **stale**, labelled "Updated N days ago". After 30 days every quote is a **historical estimate**. Age is always measured from the provider capture, never from a later check. A failed refresh never overwrites a price (`PriceDisplay.freshness(asOf:source:)`).
+
+A check that confirms an unchanged, current TCGCSV publication still holding the stored quote counts as a successful check today (a `PriceCheckDay` row). It writes no price observation and leaves the capture time alone. The price publication workflow runs at 20:40 UTC, just after TCGCSV updates, with catch-up runs at 23:40, 03:40 and 11:40 UTC.
 
 ## Publication
 

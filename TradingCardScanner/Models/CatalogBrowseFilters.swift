@@ -220,11 +220,11 @@ struct CatalogBrowseQuote: Equatable, Sendable {
 
     var freshnessLabel: String? {
         guard amount != nil, let asOf else { return status.label }
-        let dated = PriceDisplay.datedFreshnessLabel(asOf: asOf)
+        let dated = PriceDisplay.datedFreshnessLabel(asOf: asOf, source: source)
         // A quote kept after a failed refresh must still say so, even when the
         // capture itself is recent enough to read as current.
         guard status == .stale || status == .failed,
-              PriceDisplay.freshness(asOf: asOf) == .current else { return dated }
+              PriceDisplay.freshness(asOf: asOf, source: source) == .current else { return dated }
         return String(localized: "Refresh failed · \(dated)")
     }
 
@@ -234,7 +234,7 @@ struct CatalogBrowseQuote: Equatable, Sendable {
     func staleAlertLabel(now: Date = .now) -> String? {
         guard amount != nil else { return nil }
         if let asOf {
-            switch PriceDisplay.freshness(asOf: asOf, now: now) {
+            switch PriceDisplay.freshness(asOf: asOf, source: source, now: now) {
             case .current:
                 return (status == .stale || status == .failed) ? String(localized: "Stale") : nil
             case let .stale(days):

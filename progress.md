@@ -1,3 +1,27 @@
+# 2026-12-09 — Daily feed freshness, unchanged-publication coverage and publication schedule
+
+After the `ae60daf9` install, Portfolio showed "Includes stale prices" with 1,098 of 1,247 holdings checked and 149 carried forward. Read-only analysis of the post-install copy:
+- **Carried forward (149):** 147 TCGCSV-mirror holdings plus 2 graded slabs no provider prices.
+  - TCGCSV breakdown: One Piece 80, Yu-Gi-Oh! 57, Lorcana 6, Pokémon 4.
+  - Every one of the 147 has its exact mapping. Each was checked at 14:53, and the mirror confirmed an unchanged publication; the app recorded only the attempt.
+  - Their capture (Dec 8 13:25 MST) was just over 24 hours old.
+- **Mirror:** the live build was TCGCSV's Dec 8 20:09 UTC publication. GitHub skipped the 07:23 and 13:23 UTC runs and started the others about 3 hours late. The 19:23 slot also ran before TCGCSV's 20:10 update.
+- **Yu-Gi-Oh!:** all 57 use the daily feed, not the December 6 fallback.
+- **The One Ring:** the surge foil's legacy ledger key (`…:foil`) is aliased to the current `…:foil:treatment=surgefoil` key in both valuation and replay. It is valued once, at $397.53, with its Sept 4 observation kept as the first point of the surge foil history.
+- **Count difference:** the earlier "148" counted that legacy key separately. The TCGCSV count is 147.
+- **N's Zekrom (Pokémon Center stamp):** an upstream gap. TCGplayer lists only the plain, Poké Ball and Energy Symbol N's Zekrom products. The only price is Cardmarket in EUR, which is correctly excluded from the USD total.
+
+Changes (owner-approved):
+- `market-price-publication.yml` now runs at 20:40 UTC, with catch-ups at 23:40, 03:40 and 11:40. Still four runs a day.
+- `PriceDisplay.freshness(asOf:source:)`: TCGCSV quotes are current for 36 hours. Every other source stays at 24 hours, and historical stays at 30 days for all. The Portfolio banner judges each holding by its own source's window.
+- A check confirming an unchanged TCGCSV publication that still holds the stored quote now records a successful check (`lastSuccessfulCheckAt` and today's `PriceCheckDay`).
+  - It writes no observation and never touches the capture time.
+  - It never counts a quote retained after a failure, or a record with a failure recorded.
+- Tests (ProfileLocal, iPhone 17 / iOS 27.0 simulator):
+  - New `DailyMarketFeedFreshnessTests` (7): the 36-hour TCGCSV window versus 24 hours for other sources, the 30-day historical threshold, per-source Portfolio banner and outage staleness, unchanged-publication coverage with no new observation and no duplicate day, a quote retained after failure, a prior failure, and a newer publication still recording an observation.
+  - 22 pricing, Portfolio, refresh and display classes: 790 passed, 10 skipped by design. `testAutomaticCollectionRefreshRevalidatesOlderMirrorWithoutRewritingCapture` was updated to the approved coverage rule.
+- Replaying the post-install data at 14:53 under the new rule leaves 5 JustTCG Pokémon quotes (about 24.3 hours old) still over their unchanged 24-hour window, so the banner would still have shown at that moment.
+
 # 2026-12-09 — Installation candidate `ae60daf9` installed on the owner's iPhone
 
 - Candidate: `main` `ae60daf9` (offline caching engineering, cache-first artwork, bundled Yu-Gi-Oh! v2 revision 4). Scope frozen; #215, #216 and other feature work excluded.

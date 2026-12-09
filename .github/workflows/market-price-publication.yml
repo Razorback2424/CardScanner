@@ -14,7 +14,13 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "23 1,7,13,19 * * *"
+    # TCGCSV publishes its daily build at about 20:05-20:10 UTC (observed
+    # 2026-12-08 20:09, 2026-12-09 20:06). 20:40 is the primary run; GitHub
+    # often starts schedules 1.5-3 h late or skips them, so 23:40 and 03:40
+    # catch a late upstream build or a dropped run, and 11:40 is a last
+    # retry before the next day. Still four runs a day; an unchanged
+    # upstream build republishes nothing new.
+    - cron: "40 3,11,20,23 * * *"
 permissions:
   contents: read
 jobs:

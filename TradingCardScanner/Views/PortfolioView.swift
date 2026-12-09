@@ -642,8 +642,8 @@ struct PortfolioView: View {
                 PortfolioRefreshButton(refresh: refresh, onRefresh: onRefresh)
             }
 
-            if selectedHistoryPoint?.isLive != false, let asOf = portfolio.summary?.oldestPriceAsOf {
-                switch PriceDisplay.freshness(asOf: asOf) {
+            if selectedHistoryPoint?.isLive != false, let freshness = portfolio.summary?.priceFreshness() {
+                switch freshness {
                 case .historical:
                     Text("Includes historical price estimates").font(.caption).foregroundStyle(.secondary)
                 case .stale:

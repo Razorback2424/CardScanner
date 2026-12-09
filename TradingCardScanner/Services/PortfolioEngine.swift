@@ -19,6 +19,9 @@ struct PortfolioCoverage: Equatable, Sendable {
 struct PortfolioSummary: Equatable, Sendable {
     var currentValue: Money = .zero
     var oldestPriceAsOf: Date?
+    /// The earliest moment any priced holding turns stale under its own
+    /// source's window (`PriceDisplay.staleAfter(for:)`).
+    var priceStaleDeadline: Date?
     var copyCount: Int?
     /// Absent on the first day of tracking, which genuinely has no yesterday.
     var attribution: PortfolioClose.Attribution?
@@ -49,6 +52,18 @@ struct PortfolioSummary: Equatable, Sendable {
     /// first replay runs. Always non-authoritative, but not a defect: it does
     /// not ask for attention, only for the replay that replaces it.
     var isProvisional = false
+
+    /// The live total's freshness: historical once the oldest price is 30+
+    /// days old, stale once any holding passes its own source's window.
+    func priceFreshness(now: Date = .now) -> PriceDisplay.Freshness? {
+        guard let oldestPriceAsOf else { return nil }
+        if case .historical = PriceDisplay.freshness(asOf: oldestPriceAsOf, now: now) { return .historical }
+        let deadline = priceStaleDeadline ?? oldestPriceAsOf.addingTimeInterval(PriceDisplay.staleAfter)
+        guard now > deadline else { return .current }
+        // Some holding is past a window of at least 24 h, so the oldest price
+        // is too: its plain freshness reports the stale age in whole days.
+        return PriceDisplay.freshness(asOf: oldestPriceAsOf, now: now)
+    }
 }
 
 /// Current, authoritative presentation metadata for a logical owned position.
@@ -600,6 +615,7 @@ final class PortfolioEngine: ObservableObject {
         var summary = PortfolioSummary(
             currentValue: valuation.value,
             oldestPriceAsOf: valuation.oldestPriceAsOf,
+            priceStaleDeadline: valuation.priceStaleDeadline,
             copyCount: valuation.copiesHeld,
             unpricedCount: valuation.unpricedCount,
             otherCurrencyCount: valuation.otherCurrencyCount
@@ -776,6 +792,8 @@ final class PortfolioEngine: ObservableObject {
     struct CurrentValuation: Sendable {
         var value: Money = .zero
         var oldestPriceAsOf: Date?
+        /// Earliest `asOf + staleAfter(for: source)` across priced holdings.
+        var priceStaleDeadline: Date?
         /// Nil when the count overflows; a display count never affects value.
         var copiesHeld: Int? = 0
         var unpricedCount: Int = 0
@@ -830,9 +848,14 @@ final class PortfolioEngine: ObservableObject {
                 continue
             }
             valuation.value = total
-            if !positionValue.isZero, let date = quote.effectiveAt ?? quote.receivedAt,
-               valuation.oldestPriceAsOf.map({ date < $0 }) ?? true {
-                valuation.oldestPriceAsOf = date
+            if !positionValue.isZero, let date = quote.effectiveAt ?? quote.receivedAt {
+                if valuation.oldestPriceAsOf.map({ date < $0 }) ?? true {
+                    valuation.oldestPriceAsOf = date
+                }
+                let deadline = date.addingTimeInterval(PriceDisplay.staleAfter(for: quote.source))
+                if valuation.priceStaleDeadline.map({ deadline < $0 }) ?? true {
+                    valuation.priceStaleDeadline = deadline
+                }
             }
         }
 
