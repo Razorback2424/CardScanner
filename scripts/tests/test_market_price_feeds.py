@@ -32,11 +32,40 @@ def legacy_r2(scope):
     return fetch
 
 
-def fixture_envelope(payload):
+_FIXTURE_KEY = {}
+
+
+def fixture_signing_key():
+    """A throwaway Ed25519 key, generated once per test process with OpenSSL."""
+    import subprocess
+    if not _FIXTURE_KEY:
+        directory = Path(tempfile.mkdtemp(prefix="yugioh-fixture-key-"))
+        private = directory / "key.pem"
+        subprocess.run([feeds.openssl3(), "genpkey", "-algorithm", "ed25519", "-out", str(private)], check=True,
+                       capture_output=True)
+        public = subprocess.run([feeds.openssl3(), "pkey", "-in", str(private), "-pubout", "-outform", "DER"],
+                                check=True, capture_output=True).stdout
+        _FIXTURE_KEY.update(private=private, public=public[-32:])
+    return _FIXTURE_KEY
+
+
+def fixture_keys():
+    return {"yugioh-fixture": fixture_signing_key()["public"]}
+
+
+def fixture_envelope(payload, key_id="yugioh-fixture"):
+    import subprocess
     import catalog_sharding as sharding
-    encoded = base64.urlsafe_b64encode(sharding.canonical_bytes(payload)).decode().rstrip("=")
-    return sharding.canonical_bytes({"keyID": "yugioh-fixture", "payload": encoded,
-                                     "signature": base64.urlsafe_b64encode(bytes(64)).decode().rstrip("=")})
+    raw = sharding.canonical_bytes(payload)
+    key = fixture_signing_key()
+    with tempfile.NamedTemporaryFile() as message:
+        message.write(raw)
+        message.flush()
+        signature = subprocess.run([feeds.openssl3(), "pkeyutl", "-sign", "-inkey", str(key["private"]), "-rawin",
+                                    "-in", message.name], check=True, capture_output=True).stdout
+    encoded = base64.urlsafe_b64encode(raw).decode().rstrip("=")
+    return sharding.canonical_bytes({"keyID": key_id, "payload": encoded,
+                                     "signature": base64.urlsafe_b64encode(signature).decode().rstrip("=")})
 
 
 def yugioh_v2_objects():
@@ -119,9 +148,19 @@ class MarketPriceFeedTests(unittest.TestCase):
         tampered[shard] = tampered[shard].replace(b"}", b" }", 1)
         with self.assertRaises(Exception):
             feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(tampered))
-        unapproved = dict(objects)
+        # N2: an unpinned key or a changed signature is refused before any shard is read.
         pointer = json.loads(base64.urlsafe_b64decode(
             json.loads(objects["yugioh/v2/current.json"])["payload"] + "=="))
+        with self.assertRaisesRegex(ValueError, "untrusted key: yugioh-unpinned"):
+            feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(
+                {**objects, "yugioh/v2/current.json": fixture_envelope(pointer, key_id="yugioh-unpinned")}))
+        flipped = json.loads(objects["yugioh/v2/current.json"])
+        flipped["signature"] = ("B" if flipped["signature"][0] == "A" else "A") + flipped["signature"][1:]
+        import catalog_sharding as sharding
+        with self.assertRaisesRegex(ValueError, "signature does not verify"):
+            feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE,
+                                r2_objects({**objects, "yugioh/v2/current.json": sharding.canonical_bytes(flipped)}))
+        unapproved = dict(objects)
         unapproved["yugioh/v2/current.json"] = fixture_envelope(pointer | {"status": "candidate"})
         with self.assertRaisesRegex(ValueError, "not an approved"):
             feeds.read_r2_scope("yugioh", feeds.YUGIOH_V2_NAMESPACE, r2_objects(unapproved))
@@ -269,6 +308,10 @@ class MarketPriceFeedTests(unittest.TestCase):
     captured = "2026-10-29T08:00:00+00:00"
 
     def setUp(self):
+        # Yu-Gi-Oh! v2 fixtures are signed by a throwaway key, pinned here (N2).
+        keys = patch.object(feeds, "yugioh_pinned_keys", side_effect=fixture_keys)
+        keys.start()
+        self.addCleanup(keys.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.scope = {(71, 1): {123: {"Holofoil"}}}

@@ -182,29 +182,86 @@ def scope_document(game, revision, catalog_bytes, pointer_bytes, rows):
     return packed(document)
 
 
+ED25519_PUBLIC_DER_PREFIX = bytes.fromhex("302a300506032b6570032100")
+OPENSSL_CANDIDATES = ("openssl", "/opt/homebrew/opt/openssl@3/bin/openssl", "/usr/local/opt/openssl@3/bin/openssl")
+_OPENSSL = []
+
+
+def openssl3():
+    """An OpenSSL 3 binary. LibreSSL (macOS's /usr/bin/openssl) cannot verify
+    Ed25519, and a missing tool must not look like a bad signature."""
+    import shutil
+    import subprocess
+    if not _OPENSSL:
+        for candidate in OPENSSL_CANDIDATES:
+            path = shutil.which(candidate)
+            if path and subprocess.run([path, "version"], capture_output=True, text=True).stdout.startswith("OpenSSL 3"):
+                _OPENSSL.append(path)
+                break
+        else:
+            raise RuntimeError("OpenSSL 3 is required to verify catalog signatures; install openssl@3")
+    return _OPENSSL[0]
+
+
+def yugioh_pinned_keys():
+    """The app's pinned Yu-Gi-Oh! production keys: key ID to raw 32 bytes."""
+    from publish_catalog import yugioh_keys
+    config = Path(__file__).resolve().parents[1] / "Config/YuGiOhCatalogProduction.xcconfig"
+    return {key_id: base64.b64decode(encoded) for key_id, encoded in yugioh_keys(config).items()}
+
+
+def verified_envelope_payload(raw, keys, game, max_bytes):
+    """Return a signed envelope's payload after checking its Ed25519 signature.
+
+    The key ID must be one of `keys` (the app's pins), and the signature must
+    verify over the decoded payload bytes, as CatalogChannelWire does.
+    """
+    import subprocess
+    import tempfile
+    from catalog_sharding import decode_url, validate_signed_envelope_bytes
+    payload = validate_signed_envelope_bytes(raw, game=game, max_bytes=max_bytes)
+    envelope = json.loads(raw)
+    key = keys.get(envelope["keyID"])
+    if key is None or len(key) != 32:
+        raise ValueError(f"The {game} envelope is signed by an untrusted key: {envelope['keyID']}")
+    with tempfile.TemporaryDirectory(prefix="envelope-verify-") as scratch:
+        root = Path(scratch)
+        (root / "key.der").write_bytes(ED25519_PUBLIC_DER_PREFIX + key)
+        (root / "payload").write_bytes(payload)
+        (root / "signature").write_bytes(decode_url(envelope["signature"]))
+        result = subprocess.run([openssl3(), "pkeyutl", "-verify", "-pubin", "-keyform", "DER",
+                                 "-inkey", str(root / "key.der"), "-rawin", "-in", str(root / "payload"),
+                                 "-sigfile", str(root / "signature")], capture_output=True)
+    if result.returncode != 0:
+        raise ValueError(f"The {game} envelope signature does not verify")
+    return payload
+
+
 def yugioh_v2_scope(fetch):
     """Project the price scope from R2's active Yu-Gi-Oh! v2 catalog.
 
     The v2 publication carries no scope object, so this rebuilds one from
-    the approved pointer, the manifest it names (size and SHA-256) and every
-    shard (hash-verified and globally validated). The result is bound to the
-    pointer bytes, so a later pointer change is detected exactly as it is for
-    a published scope.
+    the approved pointer and the manifest it names. Both signatures are
+    verified against the app's pinned keys (audit N2). Every shard is then
+    hash-verified against the manifest and globally validated. The result is
+    bound to the pointer bytes, so a later pointer change is detected exactly
+    as it is for a published scope.
     """
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
     from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, verify_sharded_tree
     from yugioh_catalog_v2 import validate_yugioh_v2_assembled
 
+    keys = yugioh_pinned_keys()
     pointer_bytes = fetch(f"{R2_ORIGIN}/{YUGIOH_V2_NAMESPACE}/current.json", MAX_V2_POINTER_BYTES)
-    pointer = envelope_payload(json.loads(pointer_bytes))
+    pointer = json.loads(verified_envelope_payload(pointer_bytes, keys, "yugioh", MAX_V2_POINTER_BYTES))
     if pointer.get("game") != "yugioh" or pointer.get("status") != "approved":
         raise ValueError("The R2 Yu-Gi-Oh v2 pointer is not an approved Yu-Gi-Oh release")
     manifest_path = pointer["manifestPath"]
     if manifest_path != f"{YUGIOH_V2_NAMESPACE}/manifests/{pointer['manifestSHA256']}.json":
         raise ValueError("Invalid Yu-Gi-Oh v2 manifest path")
     manifest_bytes = fetch(f"{R2_ORIGIN}/{manifest_path}", pointer["manifestBytes"])
-    manifest = envelope_payload(json.loads(manifest_bytes))
+    manifest = json.loads(verified_envelope_payload(manifest_bytes, keys, "yugioh", pointer["manifestBytes"]))
     validate_pointer_manifest_pair(pointer, manifest, manifest_bytes)
     if len(manifest["shards"]) > MAX_V2_SHARDS:
         raise ValueError("The Yu-Gi-Oh v2 manifest names too many shards")

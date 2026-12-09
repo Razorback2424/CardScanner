@@ -57,7 +57,7 @@ combined v2 pricing publication passes.
 | R10 | Inconsistent verification between games | open | Also Group 3 |
 | R11 | Incremental build, pricing race, injected clock | open | Demonstrated defects only |
 | A4 | Catalog pointer and price-scope publication ordering | open | Scope before pointer; test interruption, first publication, several revisions and conditional writes |
-| N2 | Yu-Gi-Oh! scope projection lacks signature verification | open | `yugioh_v2_scope` checks hashes, sizes and structure, not the Ed25519 signature. Address with N3 |
+| N2 | Yu-Gi-Oh! scope projection lacks signature verification | fixed (branch `claude/n2-yugioh-scope-signatures`) | `yugioh_v2_scope` checked hashes, sizes and structure only. It now verifies the pointer and manifest Ed25519 signatures against the app's pinned keys (`Config/YuGiOhCatalogProduction.xcconfig`) before reading any shard; shards stay bound to the manifest by hash. Verification uses OpenSSL 3 (resolved explicitly, so LibreSSL can't pass as a bad signature). Live check 2026-12-09: revision 3's pointer and 644-shard manifest verify; a one-character signature change is refused. | `test_market_price_feeds` (fixtures signed by a generated key; unpinned key and changed signature refused), `test_price_publication_pipeline`, full `scripts/tests` | N3 (the full catalog download per projection) remains |
 
 ## Group 3 — performance, efficiency and simplification
 
