@@ -761,7 +761,7 @@ def main():
     capture.add_argument("--one-piece-v2", action="store_true",
                          help="Use the active, pointer-bound One Piece v2 price scope")
     capture.add_argument("--yugioh-v2", action="store_true",
-                         help="Project the Yu-Gi-Oh price scope from R2's active v2 catalog (hash- and structure-checked; signatures are not verified here)")
+                         help="Project the Yu-Gi-Oh price scope from R2's active v2 catalog (pointer and manifest signatures verified against the pinned keys, then shard hashes and structure)")
     args = parser.parse_args()
     if args.command == "prepare":
         captures = ({
