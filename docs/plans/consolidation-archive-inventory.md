@@ -64,3 +64,19 @@ place.
 
 The uncommitted Lorcana edits in the Codex worktree `codex/lorcana-production-pin`
 (the production key pin and tests) are already on main, so they needed no archive.
+
+### 2026-12-09 closeout
+
+None of these needed an archive tag: each branch's content is on `main`.
+
+| Branch | Disposition |
+| --- | --- |
+| `codex/pokemon-v2-price-authority` (including the recovered coordinator commit `23e4d332`) | Merged in [#201](https://github.com/Razorback2424/CardScanner/pull/201) |
+| `codex/signed-one-piece-test-fixture` (`489027d4`) | `scripts/tests/test_one_piece_catalog_v2.py` is byte-identical on `main` through #201's `ea2e63c3` |
+| `codex/catalog-binding-generation`, `codex/one-piece-live-scope-integrity`, `codex/seed-build-inputs` | Merged in #198, #199 and #200; local and remote branches deleted |
+| `claude/one-piece-v2-activation`, `claude/pokemon-v2-activation`, `claude/r2-hosting-rules` | Stale tracking refs of merged branches already absent from the remote |
+
+The `migration-remediation` and `yugioh-price-scope` worktrees were removed
+clean; only a regenerable `__pycache__` was discarded.
+`claude/tcgplayer-affiliate-links` (#176) stays open pending the owner's
+affiliate decisions.
