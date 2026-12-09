@@ -1,4 +1,6 @@
 import Foundation
+import StoreKit
+import Synchronization
 
 /// Builds the marketplace destination for a card with a known product identity.
 ///
@@ -254,6 +256,32 @@ enum TCGplayerLinkBuilder {
     }
 }
 
+/// Whether this install came from the App Store, as opposed to TestFlight,
+/// sandbox or Xcode. Unknown until StoreKit answers, and unknown counts as
+/// not production, so a tracked link is never shown speculatively.
+enum AffiliateDistribution {
+    private static let state = Mutex<(resolved: Bool?, started: Bool)>((nil, false))
+
+    static var isAppStoreProduction: Bool {
+        let (resolved, start) = state.withLock { value -> (Bool?, Bool) in
+            defer { value.started = true }
+            return (value.resolved, !value.started)
+        }
+        if start {
+            Task.detached(priority: .utility) {
+                let production: Bool
+                if case .verified(let transaction) = try? await AppTransaction.shared {
+                    production = transaction.environment == .production
+                } else {
+                    production = false
+                }
+                state.withLock { $0.resolved = production }
+            }
+        }
+        return resolved == true
+    }
+}
+
 /// Resolves a link for a marketplace action. Its URL is scoped to navigation.
 struct TCGplayerOutboundLink {
     let url: URL
@@ -261,13 +289,20 @@ struct TCGplayerOutboundLink {
 
     // Opt in for public distribution only after confirming the API Link creative's
     // permitted destinations and ScanStash's iOS placement with TCGplayer/Impact.
-    static let approvedTrackingURL: String? = {
+    // TestFlight and sandbox installs never earn commissions.
+    static var approvedTrackingURL: String? {
         #if TCGPLAYER_AFFILIATE_APPROVED && !DEBUG && !LOCAL_ONLY_SIGNING && !targetEnvironment(simulator)
-        return "https://partner.tcgplayer.com/c/8272760/1830156/21018"
+        return AffiliateDistribution.isAppStoreProduction ? "https://partner.tcgplayer.com/c/8272760/1830156/21018" : nil
         #else
         return nil
         #endif
-    }()
+    }
+
+    /// The ordinary, untracked link to a destination the builder already produced.
+    init(direct destination: URL) {
+        url = destination
+        isAffiliate = false
+    }
 
     init?(destination: URL, trackingURL: String? = TCGplayerOutboundLink.approvedTrackingURL) {
         let destinationString = destination.absoluteString

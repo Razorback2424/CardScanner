@@ -55,6 +55,21 @@ final class TCGplayerOutboundLinkTests: XCTestCase {
         }
     }
 
+    func testARefusedRedirectStillOpensTheOrdinaryLinkUntracked() throws {
+        let url = try XCTUnwrap(URL(string: "https://www.tcgplayer.com/product/123/%2e%2e/%2e%2e/search"))
+        XCTAssertNil(TCGplayerOutboundLink(destination: url, trackingURL: trackingURL))
+        let direct = TCGplayerOutboundLink(direct: url)
+        XCTAssertEqual(direct.url, url)
+        XCTAssertFalse(direct.isAffiliate)
+    }
+
+    func testOneTradeSheetDisclosureCoversEveryLinkAndOnlyWhenTracking() {
+        XCTAssertNotEqual(TCGplayerAffiliateDisclosure.pageMessage, TCGplayerAffiliateDisclosure.message)
+        XCTAssertTrue(TCGplayerAffiliateDisclosure.pageMessage.contains("links on this page"))
+        XCTAssertFalse(TradeReviewSheet.showsAffiliateDisclosure([], trackingURL: trackingURL))
+        XCTAssertFalse(TradeReviewSheet.showsAffiliateDisclosure([], trackingURL: nil))
+    }
+
     func testUnapprovedDevelopmentAndLocalBuildsUseDirectLinks() throws {
         #if !TCGPLAYER_AFFILIATE_APPROVED || DEBUG || LOCAL_ONLY_SIGNING || targetEnvironment(simulator)
         let url = try XCTUnwrap(URL(string: "https://www.tcgplayer.com/product/123?Printing=Foil"))

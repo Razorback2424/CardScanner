@@ -706,6 +706,17 @@ struct TradeReviewSheet: View {
 
     private static let presetVendorRates = [90, 80, 75, 70, 60]
 
+    /// True when at least one row's price opens a tracked TCGplayer link.
+    static func showsAffiliateDisclosure(_ entries: [TradeEntry],
+                                         trackingURL: String? = TCGplayerOutboundLink.approvedTrackingURL) -> Bool {
+        guard let trackingURL else { return false }
+        return entries.contains { entry in
+            guard entry.unitPrice != nil,
+                  let destination = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan) else { return false }
+            return TCGplayerOutboundLink(destination: destination.url, trackingURL: trackingURL)?.isAffiliate == true
+        }
+    }
+
     var body: some View {
         let draft = model.tradeDraft
         let give = draft.total(on: .give)
@@ -724,6 +735,12 @@ struct TradeReviewSheet: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
                     .listRowSeparator(.hidden)
+                }
+                if Self.showsAffiliateDisclosure(draft.entries) {
+                    // One disclosure for the sheet, above every price link it covers.
+                    Section {
+                        TCGplayerAffiliateDisclosure(scope: .page)
+                    }
                 }
                 ForEach(TradeSide.allCases, id: \.self) { side in
                     sideSection(side, total: side == .give ? give : receive, entries: draft.entries.filter { $0.side == side })
@@ -1039,9 +1056,11 @@ struct TradeReviewSheet: View {
     private func entryRow(_ entry: TradeEntry) -> some View {
         let moveTitle: LocalizedStringResource = "Switch side"
         let destination = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan)
-        let outbound = destination.flatMap {
+        // A destination the redirect refuses still opens directly, as before.
+        let outbound = destination.map {
             TCGplayerOutboundLink(destination: $0.url,
                 trackingURL: entry.unitPrice == nil ? nil : TCGplayerOutboundLink.approvedTrackingURL)
+                ?? TCGplayerOutboundLink(direct: $0.url)
         }
         let marketplaceLabel = destination.map {
             TCGplayerAffiliateDisclosure.accessibilityLabel($0.accessibilityLabel, isAffiliate: outbound?.isAffiliate == true)
@@ -1082,7 +1101,7 @@ struct TradeReviewSheet: View {
                         }
                     }
                     .padding(.trailing, 4)
-                let stacked = dynamicTypeSize >= .xxxLarge || outbound?.isAffiliate == true
+                let stacked = dynamicTypeSize >= .xxxLarge
                 let layout = stacked
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
                     : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
@@ -1168,9 +1187,6 @@ struct TradeReviewSheet: View {
                 // Only an exact product page; a search could show the wrong
                 // card. Tapping the price is how you check the price.
                 if let outbound, let marketplaceLabel {
-                    if outbound.isAffiliate {
-                        TCGplayerAffiliateDisclosure()
-                    }
                     Button { openURL(outbound.url) } label: {
                         HStack(spacing: 3) {
                             amount

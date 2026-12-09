@@ -2388,14 +2388,20 @@ private struct CardDetailRangeSelector: View {
 }
 
 struct TCGplayerAffiliateDisclosure: View {
+    enum Scope { case link, page }
+
     static let message = String(localized: "ScanStash may earn a commission if you buy through this link.")
+    static let pageMessage = String(localized: "ScanStash may earn a commission if you buy through the TCGplayer links on this page.")
+
+    var scope: Scope = .link
 
     var body: some View {
-        Text(Self.message)
+        Text(scope == .page ? Self.pageMessage : Self.message)
             .font(.body.weight(.semibold))
             .foregroundStyle(.primary)
             .multilineTextAlignment(.leading)
-            .accessibilityHidden(true) // Announced as part of the marketplace action.
+            // A link's own disclosure is announced as part of the link; a page's is read on its own.
+            .accessibilityHidden(scope == .link)
     }
 
     static func accessibilityLabel(_ title: String, isAffiliate: Bool) -> String {
@@ -2425,6 +2431,12 @@ struct TCGplayerMarketplaceLink<Label: View>: View {
                     .accessibilityHint(accessibilityHint)
                     .accessibilityIdentifier(accessibilityID)
             }
+        } else {
+            // Not eligible for the affiliate redirect: the ordinary link is unchanged.
+            Link(destination: destination, label: label)
+                .accessibilityLabel(accessibilityTitle)
+                .accessibilityHint(accessibilityHint)
+                .accessibilityIdentifier(accessibilityID)
         }
     }
 }
