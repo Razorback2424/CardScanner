@@ -1,0 +1,141 @@
+name: iPad adaptive UI baseline
+
+on:
+  pull_request:
+    paths:
+      - 'TradingCardScanner/Views/**'
+      - 'TradingCardScanner/App/**'
+      - 'TradingCardScanner/Services/CameraRotationTracker.swift'
+      - 'TradingCardScanner/Services/CardScanner.swift'
+      - 'TradingCardScanner/Info.plist'
+      - 'TradingCardScannerTests/**'
+      - 'TradingCardScanner.xcodeproj/**'
+      - 'Config/**'
+      - 'scripts/ui_build_and_shoot.sh'
+      - 'scripts/ui_screenshot_simctl.sh'
+      - '.github/workflows/ipad-ui-baseline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipad-ui-baseline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ipad-baseline:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Allocate a disposable iPad simulator
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/ipad-baseline-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$evidence"
+          echo "IPAD_EVIDENCE=$evidence" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$evidence/commit.txt"
+          xcodebuild -version > "$evidence/xcode.txt"
+          xcrun simctl list devices available -j > "$evidence/available-devices.json"
+          # Discover a known-compatible device type/runtime pair, but never
+          # install onto, erase, or delete any of the existing devices.
+          python3 - "$evidence/available-devices.json" "$evidence/device-pair.txt" <<'PY'
+          import json, sys
+          from pathlib import Path
+          devices = json.loads(Path(sys.argv[1]).read_text())["devices"]
+          candidates = [(runtime, device) for runtime, group in devices.items()
+                        if ".iOS-" in runtime
+                        for device in group
+                        if device.get("isAvailable", True)
+                        and device["name"].startswith("iPad")
+                        and device.get("deviceTypeIdentifier")]
+          if not candidates:
+              raise SystemExit("No available iPad simulator type/runtime pair; provision one on the runner.")
+          def rank(entry):
+              runtime, device = entry
+              version = tuple(int(part) for part in runtime.split(".iOS-")[-1].split("-"))
+              name = device["name"]
+              return (version, "13-inch" in name, "11-inch" in name, name)
+          runtime, device = max(candidates, key=rank)
+          Path(sys.argv[2]).write_text(device["deviceTypeIdentifier"] + "\n" + runtime + "\n")
+          PY
+          device_type="$(sed -n '1p' "$evidence/device-pair.txt")"
+          runtime="$(sed -n '2p' "$evidence/device-pair.txt")"
+          device="$(xcrun simctl create "ScanStash iPad CI ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" "$device_type" "$runtime")"
+          [[ "$device" =~ ^[0-9A-Fa-f-]{36}$ ]]
+          echo "IPAD_DEVICE=$device" >> "$GITHUB_ENV"
+          echo "$device" > "$evidence/device-udid.txt"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+
+      - name: Build and run focused regression tests on iPad
+        id: tests
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project TradingCardScanner.xcodeproj \
+            -scheme TradingCardScanner \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$IPAD_DEVICE" \
+            -derivedDataPath "$IPAD_EVIDENCE/derived" \
+            -resultBundlePath "$IPAD_EVIDENCE/tests.xcresult" \
+            -parallel-testing-enabled NO \
+            -only-testing:TradingCardScannerTests/CameraRotationTests \
+            -only-testing:TradingCardScannerTests/BrowsePresentationTests \
+            -only-testing:TradingCardScannerTests/DetailDeletionRenderTests \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$IPAD_EVIDENCE/tests.log"
+
+      - name: Capture existing debug routes on the disposable iPad
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        run: |
+          set -euo pipefail
+          export UI_DEVICE_ID="$IPAD_DEVICE"
+          export UI_PREBUILT_APP_PATH="$IPAD_EVIDENCE/derived/Build/Products/Debug-iphonesimulator/TradingCardScanner.app"
+          test -d "$UI_PREBUILT_APP_PATH"
+          # Local-only Debug fixtures; fresh app data for each route.
+          # These are review screenshots, not automated visual assertions.
+          export UI_PRESERVE_APP_DATA=0
+          export UI_USE_INSTALLED_APP=0
+          export UI_CAPTURE_DELAY_SECONDS=5
+          unset UI_DEVICE_SET
+          for route in PortfolioToday CollectionTiles Browse CardDetail WholeCardScanner Pro ListingPhotos; do
+            export ARTIFACTS_DIR="$IPAD_EVIDENCE/screenshots/$route"
+            bash scripts/ui_build_and_shoot.sh TradingCardScanner com.seankeller.CardScanner "$route"
+            test -s "$ARTIFACTS_DIR/ui-latest.png"
+          done
+          export UI_CONTENT_SIZE_CATEGORY=UICTContentSizeCategoryAccessibilityXXXL
+          export ARTIFACTS_DIR="$IPAD_EVIDENCE/screenshots/CollectionTilesLongContent-accessibility"
+          bash scripts/ui_build_and_shoot.sh TradingCardScanner com.seankeller.CardScanner CollectionTilesLongContent
+          test -s "$ARTIFACTS_DIR/ui-latest.png"
+
+      - name: Retain baseline evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipad-ui-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.IPAD_EVIDENCE }}/*.txt
+            ${{ env.IPAD_EVIDENCE }}/*.json
+            ${{ env.IPAD_EVIDENCE }}/tests.log
+            ${{ env.IPAD_EVIDENCE }}/tests.xcresult
+            ${{ env.IPAD_EVIDENCE }}/screenshots
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Remove only this job's simulator
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -n "${IPAD_DEVICE:-}" ]]; then
+            [[ "$IPAD_DEVICE" =~ ^[0-9A-Fa-f-]{36}$ ]]
+            xcrun simctl shutdown "$IPAD_DEVICE" || true
+            xcrun simctl delete "$IPAD_DEVICE"
+          fi
