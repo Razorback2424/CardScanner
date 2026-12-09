@@ -24,6 +24,7 @@ struct PokemonCatalogV2Delivery: Sendable {
     /// Inflates and reassembles the bundled seed. Called only when no
     /// installed revision matches, so a normal launch never decodes shards.
     let loadBundled: @Sendable () throws -> PokemonCatalogV2.Contents
+    var loadBundledMarketMappings: (@Sendable () throws -> [String: PokemonCatalogV2.MarketMapping])?
     /// Where revisions' checklist files are written.
     var assetsBase: URL = PokemonCatalogAssets.defaultBase
     /// The checklist files this launch reads.

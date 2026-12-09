@@ -745,7 +745,19 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 pokemonPrintRun: target.pokemonPrintRun,
                 at: now
             )
-            if PriceRefreshController.needsFallback(lookup, identifiedCatalogCard: true)
+            let identity = GamePriceIdentity.legacy(card)
+            if await gamePricing.hasSignedPokemonMapping(identity, variant: variant) {
+                if let mirror = try? await gamePricing.signedPokemonMirrorQuote(.init(identity: identity, variant: variant,
+                    pokemonPrintRun: target.pokemonPrintRun, catalogRefreshOverride: nil,
+                    allowsHistoricalFallback: request.intent != .manual)),
+                   mirror.usablePrice?.retainedAfterRefreshFailure != true {
+                    if let price = mirror.usablePrice, !price.isStale(now: now) { lookup = mirror }
+                    else if let preferred = PokemonPriceSelection.preferred(embed: lookup.usablePrice,
+                                                                             tcgCSV: mirror.usablePrice, now: now) {
+                        lookup = .price(preferred)
+                    } else { lookup = mirror }
+                }
+            } else if PriceRefreshController.needsFallback(lookup, identifiedCatalogCard: true)
                 || lookup.usablePrice?.isStale(now: now) == true,
                let marketPrices,
                let bulkQuote = try? await marketPrices.fallback(
@@ -1489,13 +1501,22 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             guard storageContinuation?() ?? true, !Task.isCancelled else { break }
             let target = candidate.target
             var csvQuote: PriceLookup?
-            if target.itemKind == .rawCard, target.importedIdentity == nil, let marketPrices {
+            if target.itemKind == .rawCard, target.importedIdentity == nil {
                 do {
-                    csvQuote = try await marketPrices.fallback(
-                        cardID: candidate.card?.providerID ?? target.catalogPrintingID ?? target.printingID,
-                        game: target.game, variant: target.variantID.map(PhysicalVariant.resolving),
-                        printRun: target.pokemonPrintRun
-                    )
+                    let variant = target.variantID.map(PhysicalVariant.resolving)
+                    let identity: GamePriceIdentity?
+                    if let card = candidate.card { identity = .legacy(card) }
+                    else { identity = await gamePricing.storedPokemonMirrorIdentity(for: target) }
+                    if let identity, await gamePricing.hasSignedPokemonMapping(identity, variant: variant) {
+                        let minimum = store.record(forKey: target.id)?.invalidatedAt
+                        csvQuote = try await gamePricing.signedPokemonMirrorQuote(.init(identity: identity, variant: variant,
+                            pokemonPrintRun: target.pokemonPrintRun, catalogRefreshOverride: nil,
+                            minimumFetchedAt: minimum, allowsHistoricalFallback: false))
+                    } else {
+                        csvQuote = try await marketPrices?.fallback(
+                            cardID: candidate.card?.providerID ?? target.catalogPrintingID ?? target.printingID,
+                            game: target.game, variant: variant, printRun: target.pokemonPrintRun)
+                    }
                     if csvQuote?.usablePrice?.retainedAfterRefreshFailure == true {
                         csvQuote = nil
                         throw PriceQuoteError.providerUnavailable

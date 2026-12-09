@@ -1594,6 +1594,7 @@
 				"$(SRCROOT)/publisher/pokemon-delta-reign-printings.json",
 				"$(SRCROOT)/publisher/pokemon-mcdonalds-2026.json",
 				"$(SRCROOT)/publisher/pokemon-prize-pack-printings.json",
+				"$(SRCROOT)/TradingCardScanner/Services/PokemonTCGCSVMapping.swift",
 			);
 			dependencyFile = "$(DERIVED_FILE_DIR)/pokemon-seed.d";
 			name = "Generate Pokemon v2 Seed";
@@ -1602,7 +1603,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\nhosted=\"$SRCROOT/TradingCardScanner/PokemonCatalogV2/hosted-manifest.json\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_0\" bundle-seed --repo \"$SRCROOT\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\n{\n  printf '%s:' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\"\n  for f in \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\"; do printf ' %s' \"$(esc \"$f\")\"; done\n  if [ -f \"$hosted\" ]; then printf ' %s' \"$(esc \"$hosted\")\"; fi\n  { find \"$SRCROOT/TradingCardScanner/PokemonCatalogRelease\" \"$SRCROOT/TradingCardScanner/PokemonChecklistSnapshot\" -type f -name '*.json'; ls \"$SRCROOT\"/publisher/pokemon-battle-deck-finishes.json \"$SRCROOT\"/publisher/pokemon-deck-exclusive-normals.json \"$SRCROOT\"/publisher/pokemon-delta-reign-printings.json \"$SRCROOT\"/publisher/pokemon-mcdonalds-2026.json \"$SRCROOT\"/publisher/pokemon-prize-pack-printings.json; } | sort | while IFS= read -r f; do printf ' %s' \"$(esc \"$f\")\"; done\n  printf '\\n'\n} > \"$DERIVED_FILE_DIR/pokemon-seed.d\"\n";
+			shellScript = "set -eu\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\nhosted=\"$SRCROOT/TradingCardScanner/PokemonCatalogV2/hosted-manifest.json\"\nset --\nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_0\" bundle-seed --repo \"$SRCROOT\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\n{\n  printf '%s:' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\"\n  for f in \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_INPUT_FILE_10\"; do printf ' %s' \"$(esc \"$f\")\"; done\n  if [ -f \"$hosted\" ]; then printf ' %s' \"$(esc \"$hosted\")\"; fi\n  { find \"$SRCROOT/TradingCardScanner/PokemonCatalogRelease\" \"$SRCROOT/TradingCardScanner/PokemonChecklistSnapshot\" -type f -name '*.json'; ls \"$SRCROOT\"/publisher/pokemon-battle-deck-finishes.json \"$SRCROOT\"/publisher/pokemon-deck-exclusive-normals.json \"$SRCROOT\"/publisher/pokemon-delta-reign-printings.json \"$SRCROOT\"/publisher/pokemon-mcdonalds-2026.json \"$SRCROOT\"/publisher/pokemon-prize-pack-printings.json; } | sort | while IFS= read -r f; do printf ' %s' \"$(esc \"$f\")\"; done\n  printf '\\n'\n} > \"$DERIVED_FILE_DIR/pokemon-seed.d\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

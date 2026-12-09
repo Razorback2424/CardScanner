@@ -21,7 +21,9 @@ SCRIPT = ROOT / "scripts/sign-and-pack.sh"
 sys.path.insert(0, str(ROOT / "scripts"))
 from cloudflare_cache import SCOPED_CATALOG_NAMESPACES  # noqa: E402
 
-GAMES = ("yugioh", "lorcana", "one-piece", "pokemon")
+# Signing function → catalog game. A successor revision gets its own function.
+GAMES = {"yugioh": "yugioh", "lorcana": "lorcana", "one-piece": "one-piece", "pokemon": "pokemon",
+         "pokemon-revision-2": "pokemon"}
 
 
 def steps(game: str) -> list[str]:
@@ -41,9 +43,9 @@ def index(commands: list[str], pattern: str) -> int:
 
 class SignAndPackSequenceTests(unittest.TestCase):
     def test_every_game_signs_verifies_scopes_writes_metadata_and_packs_in_order(self):
-        for game in GAMES:
-            with self.subTest(game=game):
-                commands = steps(game)
+        for function, game in GAMES.items():
+            with self.subTest(function=function):
+                commands = steps(function)
                 metadata = index(commands, r"r2_catalog_publish\.py .*--write-catalog-metadata")
                 namespace = re.search(r"--namespace (\S+)", commands[metadata]).group(1)
                 self.assertEqual(namespace, f"{game}/v2")
@@ -64,7 +66,7 @@ class SignAndPackSequenceTests(unittest.TestCase):
                           index(commands, rf"publish_catalog\.py {game} pack \"\$work/site\" "
                                           r"\"\$work/catalog-publish-metadata\.json\""),
                           index(commands, r"^shasum -a 256 .*current\.json")]
-                self.assertEqual(order, sorted(order), f"sign_{game} runs its steps out of order")
+                self.assertEqual(order, sorted(order), f"sign_{function} runs its steps out of order")
                 self.assertIn('--site "$work/site"', commands[metadata])
                 self.assertIn('"$work/catalog-publish-metadata.json"', commands[metadata])
 

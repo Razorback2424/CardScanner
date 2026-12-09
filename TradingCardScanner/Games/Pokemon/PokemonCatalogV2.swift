@@ -30,6 +30,41 @@ enum PokemonCatalogV2 {
         case missingShard(String)
     }
 
+    struct MarketMapping: Decodable, Hashable, Sendable {
+        let cardID: String
+        let setID: String
+        let variantID: String
+        let groupID: Int
+        let productID: Int
+        let lane: String
+        let number: String
+        let marketName: String
+        let allowsMissingMarketNumber: Bool
+
+        var priceKey: String { PriceRecord.key(game: .pokemon, printingID: cardID, variantID: variantID) }
+        var catalogIdentity: String {
+            [setID, variantID, String(groupID), String(productID), lane, number, marketName,
+             String(allowsMissingMarketNumber)].map { "\($0.utf8.count):\($0)" }.joined()
+        }
+
+        var legacySetMapping: PokemonTCGCSVMapping.Entry? {
+            guard let legacy = PokemonTCGCSVMapping.byCardID[cardID], legacy.setID == setID,
+                  legacy.groupID == groupID, legacy.productID == productID, legacy.productName == marketName,
+                  legacy.printedNumber == number, variantID == "holo", lane == "Holofoil",
+                  !allowsMissingMarketNumber else { return nil }
+            return legacy
+        }
+
+        var equivalentLegacyVariantID: String? {
+            if legacySetMapping != nil { return "holofoil" }
+            guard let legacy = PokemonReviewedMarketProduct.entry(cardID: cardID, variantID: variantID),
+                  legacy.setID == setID, legacy.groupID == groupID, legacy.productID == productID,
+                  legacy.marketName == marketName, legacy.number == number, legacy.printing == lane,
+                  legacy.allowsMissingMarketNumber == allowsMissingMarketNumber else { return nil }
+            return "tcgplayer:\(productID):\(lane)"
+        }
+    }
+
     /// One verified revision, reassembled.
     struct Contents: Sendable {
         let manifest: VerifiedCatalogManifest
@@ -40,6 +75,7 @@ enum PokemonCatalogV2 {
         let checklistFiles: [String: Data]
         /// Identifies the checklist directory and finish files independently of the signed release.
         let checklistFingerprint: String
+        let marketMappings: [String: MarketMapping]
 
         var revision: Int { manifest.payload.revision }
 
@@ -120,6 +156,36 @@ enum PokemonCatalogV2 {
         }
     }
 
+    static func installedMarketMappings(manifest: VerifiedCatalogManifest, files: [String: URL]) throws
+        -> [String: MarketMapping] {
+        try verifiedMarketMappings(manifest: manifest) { entry in
+            guard let url = files[entry.id] else { throw LoadError.missingShard(entry.id) }
+            return try read(url, limit: entry.bytes)
+        }
+    }
+
+    static func bundledMarketMappings(bundle: Bundle, keys: [String: Curve25519.Signing.PublicKey]) throws
+        -> [String: MarketMapping] {
+        let (manifest, root) = try bundledManifest(bundle: bundle, keys: keys)
+        return try verifiedMarketMappings(manifest: manifest) { entry in
+            let data = try read(root.appendingPathComponent(entry.path + ".deflate"),
+                                limit: entry.bytes + entry.bytes / 100 + 64)
+            return try MagicCatalogV2Seed.inflateShard(data, expectedSize: entry.bytes)
+        }
+    }
+
+    private static func verifiedMarketMappings(manifest: VerifiedCatalogManifest,
+                                                loadShard: (CatalogShardEntry) throws -> Data) throws
+        -> [String: MarketMapping] {
+        guard let entry = manifest.payload.shards.first(where: { $0.id == "finish-evidence" }),
+              entry.kind == .supplement else { throw LoadError.invalidManifest }
+        let raw = try loadShard(entry)
+        guard raw.count == entry.bytes, CatalogChannelWire.sha256Hex(raw) == entry.sha256,
+              let finish = (try? JSONSerialization.jsonObject(with: raw)) as? Object,
+              finish["schemaVersion"] as? Int == 1 else { throw LoadError.invalidShard(entry.id) }
+        return try decodeMarketMappings(finish)
+    }
+
     private static func read(_ url: URL, limit: Int) throws -> Data {
         let file = try FileHandle(forReadingFrom: url)
         defer { try? file.close() }
@@ -159,6 +225,7 @@ enum PokemonCatalogV2 {
         }
         let meta = try fixed("meta", kind: .metadata)
         let finish = try fixed("finish-evidence", kind: .supplement)
+        let marketMappings = try decodeMarketMappings(finish)
         let unassigned = try fixed("unassigned-rarities", kind: .supplement)
 
         var sets: [Object] = []
@@ -252,10 +319,28 @@ enum PokemonCatalogV2 {
         let contents = Contents(manifest: manifest, release: decodedRelease, snapshot: try json(snapshot),
                                 checklistFiles: files,
                                 checklistFingerprint: try fingerprint(checklist: checklist, resources: resources,
-                                                                      finish: finishFilesObject))
+                                                                      finish: finishFilesObject),
+                                marketMappings: marketMappings)
         // The release must still authenticate the reassembled checklist inputs and rarities.
         _ = try contents.checklistInputs()
         return contents
+    }
+
+    private static func decodeMarketMappings(_ finish: Object) throws -> [String: MarketMapping] {
+        guard let raw = finish["marketMappings"] else { return [:] }
+        let mappings = try PokemonCatalogJSON.decode([MarketMapping].self, from: try json(raw))
+        guard !mappings.isEmpty else { throw LoadError.invalidShard("finish-evidence") }
+        var byKey: [String: MarketMapping] = [:]
+        for item in mappings {
+            guard [item.cardID, item.setID, item.variantID, item.number, item.marketName]
+                .allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+                (1...Int(Int32.max)).contains(item.groupID), (1...Int(Int32.max)).contains(item.productID),
+                ["Normal", "Holofoil", "Reverse Holofoil"].contains(item.lane),
+                byKey.updateValue(item, forKey: item.priceKey) == nil else {
+                throw LoadError.invalidShard("finish-evidence")
+            }
+        }
+        return byKey
     }
 
     /// Checklist rows live under `sets/` as one flat JSON file each.

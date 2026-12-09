@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import PokemonCatalogCore
+import SwiftData
 import XCTest
 @testable import TradingCardScanner
 
@@ -220,6 +221,12 @@ private enum PokemonV2Fixture {
 }
 
 final class PokemonCatalogV2Tests: XCTestCase {
+    private struct MirrorFixture: PokemonTCGCSVPriceSource {
+        func snapshot(setID: String, retry: Bool) async throws -> PokemonTCGCSVSnapshot {
+            .init(schemaVersion: 1, setID: setID, feedBuild: "fixture", fetchedAt: .now,
+                  validatedAt: .now, valuesByCardID: ["30th-001": 2.50])
+        }
+    }
     private var root: URL!
 
     override func setUp() {
@@ -516,6 +523,72 @@ final class PokemonCatalogV2Tests: XCTestCase {
         guard case .rejected = await coordinator.refresh() else { return XCTFail("A stale release must not install") }
         let afterStale = await coordinator.activeCatalog
         XCTAssertEqual(afterStale.revision, 26)
+    }
+
+    @MainActor
+    func testMappingOnlySuccessorKeepsPrintingIdentityAndPricesFromTheMirrorAfterRelaunch() async throws {
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, _) = try PokemonV2Fixture.keys()
+        let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
+        let market = try PokemonV2Fixture.edit(seed, "finish-evidence") {
+            $0["marketMappings"] = [["cardID": "30th-001", "setID": "30th", "variantID": "holo",
+                "groupID": 24722, "productID": 716435, "lane": "Holofoil", "number": "001/128",
+                "marketName": "Exeggcute", "allowsMissingMarketNumber": false]]
+        }
+        let r2 = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv,
+            replacing: ["finish-evidence": market], parent: (1, r1.pointer.manifestSHA256))
+        let server = PokemonV2Server()
+        let first = try coordinator(mode: .remoteAuthority, server: server, bundled: r1, appBundlesSeed: true)
+        await first.loadPersistedOrBundled()
+        await server.publish(r2)
+        guard case .notModified = await first.refresh() else { return XCTFail("Mapping must wait for relaunch") }
+        XCTAssertEqual(PokemonCatalogAssets.installedManifestSHA256(base: assetsBase), r2.pointer.manifestSHA256)
+        let pending = await first.marketMapping(printingID: "30th-001", variantID: "holo")
+        XCTAssertNil(pending)
+
+        await server.publish(nil)
+        let second = try coordinator(mode: .remoteAuthority, server: server, bundled: r1, appBundlesSeed: true)
+        let mapping = await second.marketMapping(printingID: "30th-001", variantID: "holo")
+        let innerRevision = await second.activeCatalog.revision
+        let active = try XCTUnwrap(mapping)
+        XCTAssertEqual(innerRevision, 26)
+        let adapter = PokemonPriceAdapter(tcgCSVSource: MirrorFixture(), catalogCoordinator: second)
+        let identity = GamePriceIdentity(game: .pokemon, printingID: "30th-001", setID: "30th",
+                                         displaySetCode: "30TH", cardNumber: "001", language: "en")
+        let quote = try await adapter.refresh(.init(identity: identity, variant: .holo, pokemonPrintRun: nil,
+            catalogRefreshOverride: { XCTFail("The current mirror quote must precede the fallback"); return .unavailable(nil) }))
+        XCTAssertEqual(quote.usablePrice?.unitMarketPriceUSD, 2.50)
+        XCTAssertEqual(quote.usablePrice?.catalogIdentity, active.catalogIdentity)
+        let legacyAuthority = await second.marketPriceAuthority()
+        let authority = try XCTUnwrap(legacyAuthority)
+        XCTAssertEqual(authority.identityByPriceKey[active.priceKey], active.catalogIdentity)
+
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = ModelContext(container)
+        let record = PriceRecord(key: active.priceKey, game: .pokemon, printingID: active.cardID, variantID: active.variantID)
+        record.sourceRaw = PriceSource.tcgCSV.rawValue
+        record.sourceVariantID = "holofoil"
+        record.unitMarketPriceUSD = 2.25
+        let originalCapture = Date.now.addingTimeInterval(-3_600)
+        record.fetchedAt = originalCapture
+        context.insert(record)
+        try context.save()
+        try authority.install(in: container)
+        let readContext = ModelContext(container)
+        let stored = try XCTUnwrap(readContext.fetch(FetchDescriptor<PriceRecord>()).first)
+        XCTAssertEqual(stored.unitMarketPriceUSD, 2.25)
+        XCTAssertEqual(stored.fetchedAt, originalCapture)
+        XCTAssertEqual(stored.catalogPriceIdentity, active.catalogIdentity)
+        XCTAssertFalse(stored.isInvalidated)
+
+        XCTAssertTrue(CollectionStore.installCatalogAdapter(PokemonCatalogAdapter(), revision: 2,
+                                                             priceAuthority: authority, for: container))
+        var stale = try XCTUnwrap(quote.usablePrice)
+        stale.catalogIdentity = "earlier-review"
+        XCTAssertFalse(CollectionStore.acceptsCatalogPrice(stale, game: .pokemon, key: active.priceKey, in: container))
+        XCTAssertTrue(CollectionStore.acceptsCatalogPrice(try XCTUnwrap(quote.usablePrice), game: .pokemon,
+                                                            key: active.priceKey, in: container))
     }
 
     // MARK: - Checklist files
