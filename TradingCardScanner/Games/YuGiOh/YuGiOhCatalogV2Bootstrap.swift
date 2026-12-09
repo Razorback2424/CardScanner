@@ -18,7 +18,6 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
     private let legacyV1StoreRootURL: URL?
     private let legacyV1Keys: [String: Curve25519.Signing.PublicKey]
     private let legacyV1AnchorSHA256: String?
-    private let baselineCatalogProvider: (@Sendable () async -> YuGiOhCatalog?)?
 
     private var activeCatalog: YuGiOhCatalog
     private var activeRevision: Int
@@ -43,7 +42,6 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         bundledAnchorSHA256: String? = nil,
         legacyV1AnchorSHA256: String? = nil,
         legacyV1StoreRootURL: URL? = nil,
-        baselineCatalogProvider: (@Sendable () async -> YuGiOhCatalog?)? = nil,
         cooldown: TimeInterval = 15 * 60,
         configuration: URLSessionConfiguration = .ephemeral,
         shardStore: CatalogShardStore? = nil,
@@ -53,7 +51,6 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         self.legacyV1StoreRootURL = legacyV1StoreRootURL
         self.legacyV1Keys = keys
         self.legacyV1AnchorSHA256 = legacyV1AnchorSHA256
-        self.baselineCatalogProvider = baselineCatalogProvider
         self.activeCatalog = bundledFallback
         self.activeRevision = bundledFallback.publicationRevision ?? 0
 
@@ -198,9 +195,6 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
 
     private func effectiveBaseline() async -> (catalog: YuGiOhCatalog, revision: Int?) {
         await loadLegacyV1FallbackIfNeeded()
-        if let live = await baselineCatalogProvider?() {
-            return (live, live.publicationRevision)
-        }
         if let legacyV1Catalog {
             return (legacyV1Catalog, legacyV1Revision)
         }
