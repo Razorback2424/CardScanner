@@ -12,6 +12,19 @@
 - Replaceable catalog and price data stays under the 300 MB limit in [`offline-catalog-delivery-plan.md`](offline-catalog-delivery-plan.md). No larger allowance is assumed.
 - Kept separate from catalog activation and centering work.
 
+## Workstreams
+
+This plan is the tracker. Each workstream updates its own row and builds on the shared infrastructure in #210: the per-provider switches, protected eviction, the prefetch budget and diagnostics. None may add a second cache or a second price authority.
+
+| Workstream | Branch / PR | State | Gate |
+| --- | --- | --- | --- |
+| Shared infrastructure | `offline-price-coverage-step1`, [#210](https://github.com/Razorback2424/CardScanner/pull/210) | In review; all switches off | — |
+| Magic compact offline price table | `magic-offline-price-table` (from #210) | Started 2026-12-09 | L3 before release |
+| Pokémon mapping expansion (unsigned candidate, scope stays capped) | `pokemon-mapping-expansion` (from #210) | Started 2026-12-09 | L4 before the feed widens |
+| Card details and thumbnails | — | Provider-specific designs next | L5 |
+| Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
+| v1 catalog copy removal | — | Deferred to the January 5, 2027 review | — |
+
 ## Step 0: measurements (2026-12-08, read-only)
 
 Feed build `0a26814a…` (source build `2026-12-08T20:09:21Z`), measured from its file list without downloading the groups.
