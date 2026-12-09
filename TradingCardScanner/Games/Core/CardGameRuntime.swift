@@ -178,10 +178,12 @@ struct CardGameRuntimeContainer: Sendable {
                                                      storageIsCurrent: shouldContinue, capabilities: capabilities)
             }
             let authority: GameCatalogPriceAuthority?
-            if let pokemon = runtime.legacyCatalogBindings.pokemon {
+            if let existing = runtime.priceAuthority {
+                authority = existing
+            } else if let pokemon = runtime.legacyCatalogBindings.pokemon {
                 authority = await pokemon.marketPriceAuthority()
             } else {
-                authority = runtime.priceAuthority
+                authority = nil
             }
             if let source, let rawSource = runtime.activationSource {
                 await rawSource.bindAuthorizedSource(source)
@@ -277,7 +279,7 @@ struct CardGameRuntimeContainer: Sendable {
             catalogAdapters,
             legacyCorrectionGames: legacyCollectionCorrectionGames,
             pokemonCatalogCoordinator: legacyBindings.pokemon,
-            staticPriceAuthorities: runtimes.values.filter { $0.activationSource == nil }.compactMap(\.priceAuthority),
+            staticPriceAuthorities: runtimes.values.filter { $0.legacyCatalogBindings.pokemon != nil }.compactMap(\.priceAuthority),
             for: container
         )
     }
