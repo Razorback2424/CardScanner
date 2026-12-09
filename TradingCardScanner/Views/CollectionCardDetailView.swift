@@ -1161,13 +1161,10 @@ private struct CollectionCardDetailContent: View {
                 .buttonStyle(.plain)
                 if let destination = TCGplayerLinkBuilder.destination(for: card) {
                     CardDetailListDivider()
-                    Link(destination: destination.url) {
+                    TCGplayerMarketplaceLink(destination: destination.url, accessibilityTitle: destination.accessibilityLabel) {
                         CardDetailListRow(title: destination.title, systemImage: "cart", isExternal: true)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(destination.accessibilityLabel)
-                    .accessibilityHint("Opens TCGplayer in your browser.")
-                    .accessibilityIdentifier("card-detail-tcgplayer-link")
                 }
             }
             CardDetailListGroup {
@@ -2390,6 +2387,60 @@ private struct CardDetailRangeSelector: View {
     }
 }
 
+struct TCGplayerAffiliateDisclosure: View {
+    enum Scope { case link, page }
+
+    static let message = String(localized: "ScanStash may earn a commission if you buy through this link.")
+    static let pageMessage = String(localized: "ScanStash may earn a commission if you buy through the TCGplayer links on this page.")
+
+    var scope: Scope = .link
+
+    var body: some View {
+        Text(scope == .page ? Self.pageMessage : Self.message)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(.primary)
+            .multilineTextAlignment(.leading)
+            // A link's own disclosure is announced as part of the link; a page's is read on its own.
+            .accessibilityHidden(scope == .link)
+    }
+
+    static func accessibilityLabel(_ title: String, isAffiliate: Bool) -> String {
+        isAffiliate ? String(localized: "\(title). \(message)") : title
+    }
+}
+
+struct TCGplayerMarketplaceLink<Label: View>: View {
+    let destination: URL
+    let accessibilityTitle: String
+    var accessibilityHint: LocalizedStringKey = "Opens TCGplayer in your browser."
+    var accessibilityID = "card-detail-tcgplayer-link"
+    @ViewBuilder let label: () -> Label
+
+    var body: some View {
+        if let outbound = TCGplayerOutboundLink(destination: destination) {
+            VStack(alignment: .leading, spacing: 0) {
+                if outbound.isAffiliate {
+                    TCGplayerAffiliateDisclosure()
+                        .padding(.horizontal, 14)
+                        .padding(.top, 10)
+                        .padding(.bottom, 4)
+                }
+                Link(destination: outbound.url, label: label)
+                    .accessibilityLabel(TCGplayerAffiliateDisclosure.accessibilityLabel(
+                        accessibilityTitle, isAffiliate: outbound.isAffiliate))
+                    .accessibilityHint(accessibilityHint)
+                    .accessibilityIdentifier(accessibilityID)
+            }
+        } else {
+            // Not eligible for the affiliate redirect: the ordinary link is unchanged.
+            Link(destination: destination, label: label)
+                .accessibilityLabel(accessibilityTitle)
+                .accessibilityHint(accessibilityHint)
+                .accessibilityIdentifier(accessibilityID)
+        }
+    }
+}
+
 struct CardDetailMarketplaceButton: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let destination: TCGplayerLinkBuilder.Destination
@@ -2397,7 +2448,7 @@ struct CardDetailMarketplaceButton: View {
     var body: some View {
         // A plain outbound row: it leaves the app, so it reads as a link with
         // an external arrow rather than competing with in-app actions.
-        Link(destination: destination.url) {
+        TCGplayerMarketplaceLink(destination: destination.url, accessibilityTitle: destination.accessibilityLabel) {
             HStack(spacing: 12) {
                 // At accessibility sizes the brand name needs the whole width
                 // or it hyphenates; the icon is decoration and gives way.
@@ -2424,9 +2475,6 @@ struct CardDetailMarketplaceButton: View {
             .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .accessibilityLabel(destination.accessibilityLabel)
-        .accessibilityHint("Opens TCGplayer in your browser.")
-        .accessibilityIdentifier("card-detail-tcgplayer-link")
     }
 }
 

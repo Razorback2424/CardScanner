@@ -1,6 +1,85 @@
 import XCTest
 @testable import TradingCardScanner
 
+final class TCGplayerOutboundLinkTests: XCTestCase {
+    private let trackingURL = "https://partner.tcgplayer.com/c/123/456/789"
+
+    func testImpactEncodesTheEntireDestinationAsOneQueryValue() throws {
+        let destination = try XCTUnwrap(URL(string:
+            "https://www.tcgplayer.com/product/123/card?Printing=Reverse%20Holofoil&term=a+b%26c%3Dd#listings"))
+        let outbound = try XCTUnwrap(TCGplayerOutboundLink(destination: destination, trackingURL: trackingURL))
+
+        XCTAssertTrue(outbound.isAffiliate)
+        XCTAssertEqual(outbound.url.absoluteString, trackingURL
+            + "?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F123%2Fcard%3FPrinting%3DReverse%2520Holofoil"
+            + "%26term%3Da%2Bb%2526c%253Dd%23listings")
+        XCTAssertEqual(URLComponents(url: outbound.url, resolvingAgainstBaseURL: false)?.queryItems,
+            [URLQueryItem(name: "u", value: destination.absoluteString)])
+    }
+
+    func testExactPrintingDestinationAndProductIdentityArePreserved() throws {
+        let url = try XCTUnwrap(TCGplayerLinkBuilder.productURL(
+            productID: "123456", variantID: PhysicalVariant.reverse.id, game: .pokemon))
+        let destination = TCGplayerLinkBuilder.Destination(url: url, isExactProduct: true)
+        let outbound = try XCTUnwrap(TCGplayerOutboundLink(destination: destination.url, trackingURL: trackingURL))
+        let expected = "https://www.tcgplayer.com/product/123456?Printing=Reverse%20Holofoil"
+
+        XCTAssertEqual(destination.productID, "123456")
+        XCTAssertEqual(destination.url.absoluteString, expected)
+        XCTAssertEqual(URLComponents(url: outbound.url, resolvingAgainstBaseURL: false)?.queryItems,
+            [URLQueryItem(name: "u", value: expected)])
+    }
+
+    func testInvalidDestinationsCannotBeWrappedOrOpenedDirectly() throws {
+        for raw in [
+            "/product/123", "http://www.tcgplayer.com/product/123", "https://tcgplayer.com.example.com/product/123",
+            "https://user@www.tcgplayer.com/product/123", "https://www.tcgplayer.com:443/product/123",
+            "https://www.tcgplayer.com/search/pokemon?product=123", "https://www.tcgplayer.com/product/0",
+            "https://www.tcgplayer.com/product/123/%2e%2e/%2e%2e/search",
+            trackingURL
+        ] {
+            let url = try XCTUnwrap(URL(string: raw))
+            XCTAssertNil(TCGplayerOutboundLink(destination: url, trackingURL: trackingURL), raw)
+            XCTAssertNil(TCGplayerOutboundLink(destination: url, trackingURL: nil), raw)
+        }
+    }
+
+    func testDisabledOrInvalidTrackingFallsBackToTheOriginalDestination() throws {
+        let url = try XCTUnwrap(URL(string: "https://tcgplayer.com/product/123/card?Printing=Foil&Language=English"))
+        for base in [nil, "", "http://partner.tcgplayer.com/c/123/456/789",
+                     "https://example.com/c/123/456/789", "https://partner.tcgplayer.com/c/123/456",
+                     "https://partner.tcgplayer.com/c/123/456/789?u=https://example.com"] {
+            let outbound = try XCTUnwrap(TCGplayerOutboundLink(destination: url, trackingURL: base))
+            XCTAssertEqual(outbound.url, url)
+            XCTAssertFalse(outbound.isAffiliate)
+        }
+    }
+
+    func testARefusedRedirectStillOpensTheOrdinaryLinkUntracked() throws {
+        let url = try XCTUnwrap(URL(string: "https://www.tcgplayer.com/product/123/%2e%2e/%2e%2e/search"))
+        XCTAssertNil(TCGplayerOutboundLink(destination: url, trackingURL: trackingURL))
+        let direct = TCGplayerOutboundLink(direct: url)
+        XCTAssertEqual(direct.url, url)
+        XCTAssertFalse(direct.isAffiliate)
+    }
+
+    func testOneTradeSheetDisclosureCoversEveryLinkAndOnlyWhenTracking() {
+        XCTAssertNotEqual(TCGplayerAffiliateDisclosure.pageMessage, TCGplayerAffiliateDisclosure.message)
+        XCTAssertTrue(TCGplayerAffiliateDisclosure.pageMessage.contains("links on this page"))
+        XCTAssertFalse(TradeReviewSheet.showsAffiliateDisclosure([], trackingURL: trackingURL))
+        XCTAssertFalse(TradeReviewSheet.showsAffiliateDisclosure([], trackingURL: nil))
+    }
+
+    func testUnapprovedDevelopmentAndLocalBuildsUseDirectLinks() throws {
+        #if !TCGPLAYER_AFFILIATE_APPROVED || DEBUG || LOCAL_ONLY_SIGNING || targetEnvironment(simulator)
+        let url = try XCTUnwrap(URL(string: "https://www.tcgplayer.com/product/123?Printing=Foil"))
+        let outbound = try XCTUnwrap(TCGplayerOutboundLink(destination: url))
+        XCTAssertEqual(outbound.url, url)
+        XCTAssertFalse(outbound.isAffiliate)
+        #endif
+    }
+}
+
 /// The marketplace link exists so someone can check the price we showed them.
 /// A link that occasionally opens the wrong reprint would defeat that entirely,
 /// so most of these tests are about what the builder refuses to do.
