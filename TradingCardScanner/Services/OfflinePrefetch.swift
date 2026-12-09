@@ -10,7 +10,8 @@ import Network
 enum OfflinePrefetchSource: String, CaseIterable, Sendable {
     /// Whole groups of the app's R2 price feed (TCGplayer-derived via TCGCSV).
     case priceFeedGroups = "OFFLINE_PREFETCH_PRICE_FEED"
-    /// A compact Magic price table built from Scryfall bulk data. Not built yet.
+    /// A compact Magic price table built from Scryfall bulk data
+    /// (`MagicBulkPricePrefetcher`).
     case magicBulkPrices = "OFFLINE_PREFETCH_MAGIC_BULK"
     /// Card details beyond the signed catalog. Not built yet.
     case cardDetails = "OFFLINE_PREFETCH_CARD_DETAILS"
@@ -89,6 +90,10 @@ struct OfflinePrefetchRunSummary: Codable, Sendable, Equatable {
     var currentGroups = 0
     var skippedInUse = 0
     var failedGroups = 0
+    /// Magic price table runs only: the table's bulk `updated_at` and row
+    /// count after the run. Optional so earlier saved summaries still decode.
+    var tableCapturedAt: Date?
+    var tablePrintings: Int?
 
     var label: String {
         switch stopReason {
@@ -103,13 +108,14 @@ struct OfflinePrefetchRunSummary: Codable, Sendable, Equatable {
     }
 
     static let defaultsKey = "OfflinePrefetch.lastPriceFeedRun.v1"
+    static let magicBulkDefaultsKey = "OfflinePrefetch.lastMagicBulkRun.v1"
 
-    static func load(from defaults: UserDefaults = .standard) -> Self? {
-        defaults.data(forKey: defaultsKey).flatMap { try? JSONDecoder().decode(Self.self, from: $0) }
+    static func load(from defaults: UserDefaults = .standard, key: String = defaultsKey) -> Self? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Self.self, from: $0) }
     }
 
-    func save(to defaults: UserDefaults = .standard) {
-        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: Self.defaultsKey) }
+    func save(to defaults: UserDefaults = .standard, key: String = Self.defaultsKey) {
+        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: key) }
     }
 }
 

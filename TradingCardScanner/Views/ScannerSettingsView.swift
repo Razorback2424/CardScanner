@@ -1253,6 +1253,13 @@ struct OfflineAvailabilityView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+                    if let run = OfflinePrefetchRunSummary.load(key: OfflinePrefetchRunSummary.magicBulkDefaultsKey) {
+                        LabeledContent("Last Magic table run",
+                                       value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
+                        Text(Self.magicTableText(run))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 } header: {
                     Text("Download Ahead")
                 } footer: {
@@ -1306,6 +1313,16 @@ struct OfflineAvailabilityView: View {
 
     private static func bytes(_ count: Int) -> String {
         ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
+    }
+
+    static func magicTableText(_ run: OfflinePrefetchRunSummary) -> String {
+        var parts = [run.label]
+        if let printings = run.tablePrintings, let captured = run.tableCapturedAt {
+            parts.append("\(printings.formatted()) printings, prices from \(captured.formatted(date: .abbreviated, time: .shortened))")
+        } else {
+            parts.append("No table yet")
+        }
+        return parts.joined(separator: " · ")
     }
 }
 

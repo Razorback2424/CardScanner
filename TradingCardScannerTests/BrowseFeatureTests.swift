@@ -12412,6 +12412,496 @@ final class ScryfallBulkCatalogHealthTests: XCTestCase {
     }
 }
 
+/// The on-device Magic price table: built from local fixtures only.
+final class MagicOfflinePriceTableTests: XCTestCase {
+    private var directory: URL!
+    private let updatedAt = Date(timeIntervalSince1970: 1_796_000_000.123)
+    private let ids = (0..<6).map { _ in UUID().uuidString.lowercased() }
+
+    override func setUpWithError() throws {
+        directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("MagicPriceTableTests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try? FileManager.default.removeItem(at: directory)
+    }
+
+    private func card(_ id: String, usd: Any = NSNull(), foil: Any = NSNull(), etched: Any = NSNull(),
+                      lang: String = "en", digital: Bool = false, games: [String] = ["paper"]) -> String {
+        let object: [String: Any] = [
+            "object": "card", "id": id, "name": "Card \(id)", "set": "neo", "set_name": "NEO",
+            "collector_number": "1", "lang": lang, "digital": digital, "games": games,
+            "finishes": ["nonfoil", "foil", "etched"],
+            "prices": ["usd": usd, "usd_foil": foil, "usd_etched": etched, "eur": "9.99", "tix": "0.02"],
+            "oracle_text": "Fields pricing does not need are skipped.",
+        ]
+        let data = try! JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    private func archive(_ lines: [String], name: String = "bulk.jsonl.gz") throws -> URL {
+        let url = directory.appendingPathComponent(name)
+        try BulkFixture.gzip(Data(lines.joined(separator: "\n").utf8)).write(to: url)
+        return url
+    }
+
+    private var fixtureLines: [String] {
+        [
+            card(ids[0], usd: "1.25", foil: "3.50"),
+            card(ids[1], usd: "1234.56", etched: "0.10"),
+            card(ids[2]),                                      // no USD price: no row
+            card(ids[3], usd: "2.00", lang: "ja"),             // not English
+            card(ids[4], usd: "2.00", digital: true),          // digital
+            card(ids[5], usd: "2.00", games: ["arena"]),       // not paper
+        ]
+    }
+
+    func testTableKeepsEnglishPaperPricesAndReadsBackExactAmounts() throws {
+        let destination = directory.appendingPathComponent("table/prices-v1.bin")
+        let result = try MagicOfflinePriceTable.build(gzipFile: archive(fixtureLines), updatedAt: updatedAt,
+                                                      destination: destination)
+        XCTAssertEqual(result, .init(printingCount: 3, pricedCount: 2,
+                                     byteCount: MagicOfflinePriceTable.headerSize + 2 * MagicOfflinePriceTable.rowSize))
+        let table = try XCTUnwrap(MagicOfflinePriceTable(contentsOf: destination))
+        XCTAssertEqual(table.rowCount, 2)
+        XCTAssertEqual(table.updatedAt.timeIntervalSince1970, 1_796_000_000.123, accuracy: 0.0005)
+        let first = try XCTUnwrap(table.prices(for: ids[0].uppercased()))
+        XCTAssertEqual(first.usd, "1.25")
+        XCTAssertEqual(first.usdFoil, "3.50")
+        XCTAssertNil(first.usdEtched, "A missing amount stays missing, never zero")
+        let second = try XCTUnwrap(table.prices(for: ids[1]))
+        XCTAssertEqual(second.usd, "1234.56")
+        XCTAssertNil(second.usdFoil)
+        XCTAssertEqual(second.usdEtched, "0.10")
+        for excluded in ids[2...] { XCTAssertNil(table.prices(for: excluded)) }
+        XCTAssertNil(table.prices(for: "not-a-uuid"))
+    }
+
+    func testManyRowsAreFoundByBinarySearch() throws {
+        let many = (0..<5_000).map { index in (UUID().uuidString.lowercased(), index) }
+        let lines = many.map { card($0.0, usd: MagicOfflinePriceTable.format(cents: UInt32($0.1 + 1))) }
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive(lines), updatedAt: updatedAt, destination: destination)
+        let table = try XCTUnwrap(MagicOfflinePriceTable(contentsOf: destination))
+        for (id, index) in many {
+            XCTAssertEqual(table.prices(for: id)?.usd, MagicOfflinePriceTable.format(cents: UInt32(index + 1)))
+        }
+    }
+
+    func testCentsRejectUnreadableNegativeAndOversizedAmounts() {
+        XCTAssertEqual(MagicOfflinePriceTable.cents("0.01"), 1)
+        XCTAssertEqual(MagicOfflinePriceTable.cents("12"), 1_200)
+        XCTAssertEqual(MagicOfflinePriceTable.cents("1.005"), 101)
+        for bad in [nil, "", "abc", "-1.00", "99999999999.00"] {
+            XCTAssertEqual(MagicOfflinePriceTable.cents(bad), MagicOfflinePriceTable.noPrice, String(describing: bad))
+        }
+        XCTAssertEqual(MagicOfflinePriceTable.format(cents: 5), "0.05")
+    }
+
+    func testFailedOrInterruptedBuildKeepsTheEarlierTable() throws {
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive(fixtureLines), updatedAt: updatedAt,
+                                             destination: destination)
+        let good = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let truncated = directory.appendingPathComponent("truncated.gz")
+        try good.dropLast(12).write(to: truncated)
+        XCTAssertThrowsError(try MagicOfflinePriceTable.build(gzipFile: truncated, updatedAt: .now,
+                                                              destination: destination))
+        let repeated = try archive([card(ids[0], usd: "1"), card(ids[0].uppercased(), usd: "1")], name: "dup.gz")
+        XCTAssertThrowsError(try MagicOfflinePriceTable.build(gzipFile: repeated, updatedAt: .now,
+                                                              destination: destination))
+        XCTAssertThrowsError(try MagicOfflinePriceTable.build(gzipFile: archive(fixtureLines, name: "again.gz"),
+                                                              updatedAt: .now, destination: destination,
+                                                              shouldContinue: { false })) { error in
+            XCTAssertTrue(error is CancellationError)
+        }
+        let table = try XCTUnwrap(MagicOfflinePriceTable(contentsOf: destination))
+        XCTAssertEqual(table.updatedAt.timeIntervalSince1970, updatedAt.timeIntervalSince1970, accuracy: 0.0005)
+        XCTAssertEqual(table.prices(for: ids[0])?.usd, "1.25")
+    }
+
+    // MARK: Background step
+
+    private let wifi = OfflinePrefetchConditions(isNetworkSatisfied: true, isExpensive: false,
+                                                 isConstrained: false, isLowPowerMode: false)
+
+    private final class Calls: @unchecked Sendable {
+        private let lock = NSLock()
+        private var _downloads: [Data?] = []
+        private var _continues = true
+        private var _checksAllowed: Int?
+        var downloads: [Data?] { lock.withLock { _downloads } }
+        var continues: Bool {
+            get { lock.withLock { _continues } }
+            set { lock.withLock { _continues = newValue } }
+        }
+        /// After this many `shouldContinue` checks, every check answers false.
+        var checksAllowed: Int? {
+            get { lock.withLock { _checksAllowed } }
+            set { lock.withLock { _checksAllowed = newValue } }
+        }
+        func recordDownload(_ resume: Data?) { lock.withLock { _downloads.append(resume) } }
+        func check() -> Bool {
+            lock.withLock {
+                guard let remaining = _checksAllowed else { return _continues }
+                _checksAllowed = remaining - 1
+                return remaining > 0 && _continues
+            }
+        }
+    }
+
+    private func feed(archive gz: Data, host: String = "data.scryfall.io", calls: Calls,
+                      updatedAt: Date? = nil, servedBytes: Data? = nil,
+                      download: (@Sendable (Data?) throws -> Void)? = nil) -> MagicBulkPriceFeed {
+        let metadata = ScryfallBulkDataMetadata(
+            type: "default_cards", updatedAt: updatedAt ?? self.updatedAt,
+            downloadURL: URL(string: "https://\(host)/default-cards/test.jsonl.gz")!, compressedSize: gz.count)
+        let scratch = directory!
+        return MagicBulkPriceFeed(metadata: { metadata }, download: { _, resume in
+            calls.recordDownload(resume)
+            try download?(resume)
+            // Stands in for the system's temporary download folder.
+            let file = scratch.appendingPathComponent("system-tmp/download-\(UUID().uuidString).gz")
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            try (servedBytes ?? gz).write(to: file)
+            return file
+        })
+    }
+
+    @MainActor
+    private func run(_ feed: MagicBulkPriceFeed, calls: Calls, enabled: Bool = true,
+                     conditions: OfflinePrefetchConditions? = nil, usedBytes: Int = 0,
+                     tableReserveBytes: Int = MagicBulkPricePrefetcher.tableReserveBytes) async -> OfflinePrefetchRunSummary {
+        let conditions = conditions ?? wifi
+        return await MagicBulkPricePrefetcher.run(
+            directory: directory.appendingPathComponent("MagicOfflinePrices"), feed: feed, isEnabled: enabled,
+            conditions: { conditions }, replaceableBytes: { usedBytes }, tableReserveBytes: tableReserveBytes,
+            shouldContinue: { calls.check() })
+    }
+
+    private var tableURL: URL {
+        directory.appendingPathComponent("MagicOfflinePrices/\(MagicOfflinePriceTable.fileName)")
+    }
+    private var workURL: URL { directory.appendingPathComponent("MagicOfflinePrices/download") }
+
+    @MainActor
+    func testRunBuildsTheTableDeletesTheBulkFileAndSkipsACurrentTable() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let calls = Calls()
+        let summary = await run(feed(archive: gz, calls: calls), calls: calls)
+        XCTAssertEqual(summary.stopReason, .finished)
+        XCTAssertEqual(summary.downloadedBytes, gz.count)
+        XCTAssertEqual(summary.tablePrintings, 2)
+        XCTAssertEqual(summary.tableCapturedAt, updatedAt)
+        XCTAssertNotNil(MagicOfflinePriceTable(contentsOf: tableURL))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path), "The bulk file must not be kept")
+
+        let before = try FileManager.default.attributesOfItem(atPath: tableURL.path)
+        let again = await run(feed(archive: gz, calls: calls), calls: calls)
+        XCTAssertEqual(again.stopReason, .finished)
+        XCTAssertEqual(again.currentGroups, 1)
+        XCTAssertEqual(again.downloadedGroups, 0)
+        XCTAssertEqual(again.downloadedBytes, 0)
+        XCTAssertEqual(calls.downloads.count, 1, "A table for the same updated_at is not downloaded again")
+        let after = try FileManager.default.attributesOfItem(atPath: tableURL.path)
+        XCTAssertEqual(after[.systemFileNumber] as? Int, before[.systemFileNumber] as? Int,
+                       "An unchanged snapshot is not ingested again")
+        XCTAssertEqual(after[.modificationDate] as? Date, before[.modificationDate] as? Date)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path))
+    }
+
+    private func largeFixture(_ count: Int) throws -> Data {
+        try BulkFixture.gzip(Data((0..<count).map { index in
+            card(UUID().uuidString.lowercased(), usd: MagicOfflinePriceTable.format(cents: UInt32(index + 1)),
+                 foil: MagicOfflinePriceTable.format(cents: UInt32(index + 7)))
+        }.joined(separator: "\n").utf8))
+    }
+
+    /// Footprint the update adds above the measured start: the work folder,
+    /// the table folder and the stand-in for the system's download folder.
+    private static func footprint(_ directory: URL) -> Int {
+        OfflineAvailabilityReport.allocatedBytes(at: directory.appendingPathComponent("MagicOfflinePrices"))
+            + OfflineAvailabilityReport.allocatedBytes(at: directory.appendingPathComponent("system-tmp"))
+    }
+
+    private final class PeakSampler: @unchecked Sendable {
+        private let lock = NSLock()
+        private var peak = 0
+        private var running = true
+        private var done = false
+        var value: Int { lock.withLock { peak } }
+        var finished: Bool { lock.withLock { done } }
+        func start(measuring measure: @escaping @Sendable () -> Int) {
+            Thread {
+                while self.lock.withLock({ self.running }) {
+                    let now = measure()
+                    self.lock.withLock { self.peak = max(self.peak, now) }
+                }
+                self.lock.withLock { self.done = true }
+            }.start()
+        }
+        func stop() { lock.withLock { running = false } }
+    }
+
+    @MainActor
+    func testPeakStorageOfAReplacementStaysInsideTheCharge() async throws {
+        let calls = Calls()
+        let first = try largeFixture(3_000)
+        let initial = await run(feed(archive: first, calls: calls), calls: calls)
+        XCTAssertEqual(initial.stopReason, .finished)
+        let tableBytes = try XCTUnwrap(FileManager.default.attributesOfItem(atPath: tableURL.path)[.size] as? Int)
+
+        // A newer snapshot replaces the table. The reserve is cut to twice
+        // the table so the bulk file dominates the charge.
+        let second = try largeFixture(3_000)
+        let reserve = 2 * tableBytes + 64 * 1_024
+        let charge = second.count * MagicBulkPricePrefetcher.overheadFactor + reserve
+        let root = directory!
+        let baseline = Self.footprint(root)
+        let used = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes
+            - MagicBulkPricePrefetcher.budgetMarginBytes - charge
+        let peak = PeakSampler()
+        peak.start { Self.footprint(root) }
+        let summary = await run(feed(archive: second, calls: calls, updatedAt: updatedAt.addingTimeInterval(86_400)),
+                                calls: calls, usedBytes: used, tableReserveBytes: reserve)
+        peak.stop()
+        while !peak.finished { try await Task.sleep(for: .milliseconds(5)) }
+        XCTAssertEqual(summary.stopReason, .finished, "A charge that exactly fits must be allowed")
+        XCTAssertGreaterThan(peak.value - baseline, second.count / 2, "The sampler saw the bulk file")
+        XCTAssertLessThanOrEqual(peak.value - baseline, charge, "Peak use stays inside what was charged")
+        XCTAssertLessThan(Self.footprint(root) - baseline, 64 * 1_024, "Only the replaced table remains afterwards")
+        // One byte less room than the next update's charge is refused.
+        let third = try largeFixture(10)
+        let thirdUsed = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes
+            - MagicBulkPricePrefetcher.budgetMarginBytes
+            - (third.count * MagicBulkPricePrefetcher.overheadFactor + reserve) + 1
+        let short = await run(feed(archive: third, calls: calls, updatedAt: updatedAt.addingTimeInterval(2 * 86_400)),
+                              calls: calls, usedBytes: thirdUsed, tableReserveBytes: reserve)
+        XCTAssertEqual(short.stopReason, .storageBudget)
+    }
+
+    @MainActor
+    func testFailedOrInterruptedUpdatesKeepThePreviousTable() async throws {
+        let calls = Calls()
+        let original = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        _ = await run(feed(archive: original, calls: calls), calls: calls)
+        func assertOriginalTable(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+            let table = MagicOfflinePriceTable(contentsOf: tableURL)
+            XCTAssertEqual(table?.rowCount, 2, label, file: file, line: line)
+            XCTAssertEqual(table?.prices(for: ids[0])?.usdFoil, "3.50", label, file: file, line: line)
+            XCTAssertEqual(table.map { $0.updatedAt.timeIntervalSince1970 } ?? 0, updatedAt.timeIntervalSince1970,
+                           accuracy: 0.0005, label, file: file, line: line)
+        }
+        let newer = updatedAt.addingTimeInterval(86_400)
+        let update = try largeFixture(2_500)
+
+        let offline = await run(feed(archive: update, calls: calls, updatedAt: newer) { _ in
+            throw URLError(.notConnectedToInternet)
+        }, calls: calls)
+        XCTAssertEqual(offline.stopReason, .feedUnavailable)
+        assertOriginalTable("download failed")
+
+        let short = await run(feed(archive: update, calls: calls, updatedAt: newer,
+                                   servedBytes: update.dropLast(100)), calls: calls)
+        XCTAssertEqual(short.stopReason, .feedUnavailable)
+        assertOriginalTable("short download")
+
+        var damaged = update
+        damaged.replaceSubrange(200..<260, with: Data(repeating: 0x41, count: 60))
+        let corrupt = await run(feed(archive: damaged, calls: calls, updatedAt: newer), calls: calls)
+        XCTAssertEqual(corrupt.stopReason, .feedUnavailable)
+        assertOriginalTable("damaged archive")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path), "A damaged file is not kept")
+
+        // Download completes, then the app comes forward mid-ingestion.
+        calls.continues = true
+        let downloaded = await run(feed(archive: update, calls: calls, updatedAt: newer) { _ in
+            calls.continues = false
+        }, calls: calls)
+        XCTAssertEqual(downloaded.stopReason, .preempted)
+        calls.continues = true
+        calls.checksAllowed = 2 // start of run and before ingestion; the 2,000th record stops it
+        let interrupted = await run(feed(archive: update, calls: calls, updatedAt: newer), calls: calls)
+        XCTAssertEqual(interrupted.stopReason, .preempted)
+        assertOriginalTable("interrupted ingestion")
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: workURL.path).count, 1,
+                       "The downloaded file waits for the next run")
+
+        calls.checksAllowed = nil
+        let downloadsBefore = calls.downloads.count
+        let resumed = await run(feed(archive: update, calls: calls, updatedAt: newer), calls: calls)
+        XCTAssertEqual(resumed.stopReason, .finished)
+        XCTAssertEqual(calls.downloads.count, downloadsBefore, "Resumed from the downloaded file")
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: tableURL)?.rowCount, 2_500)
+    }
+
+    @MainActor
+    func testRunStopsForSwitchNetworkBudgetAndForeignHost() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let calls = Calls()
+        let off = await run(feed(archive: gz, calls: calls), calls: calls, enabled: false)
+        XCTAssertEqual(off.stopReason, .disabled)
+        var cellular = wifi
+        cellular.isExpensive = true
+        let onCellular = await run(feed(archive: gz, calls: calls), calls: calls, conditions: cellular)
+        XCTAssertEqual(onCellular.stopReason, .conditions)
+        var lowPower = wifi
+        lowPower.isLowPowerMode = true
+        let inLowPower = await run(feed(archive: gz, calls: calls), calls: calls, conditions: lowPower)
+        XCTAssertEqual(inLowPower.stopReason, .conditions)
+        // Exactly one byte short of the download charge plus table room.
+        let needed = gz.count * MagicBulkPricePrefetcher.overheadFactor + MagicBulkPricePrefetcher.tableReserveBytes
+        let used = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes - MagicBulkPricePrefetcher.budgetMarginBytes
+            - needed + 1
+        let full = await run(feed(archive: gz, calls: calls), calls: calls, usedBytes: used)
+        XCTAssertEqual(full.stopReason, .storageBudget)
+        let foreign = await run(feed(archive: gz, host: "example.com", calls: calls), calls: calls)
+        XCTAssertEqual(foreign.stopReason, .feedUnavailable)
+        XCTAssertTrue(calls.downloads.isEmpty)
+        XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL))
+    }
+
+    @MainActor
+    func testInterruptedDownloadResumesFromItsResumeData() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let calls = Calls()
+        let resumeData = Data("resume-here".utf8)
+        let interrupted = feed(archive: gz, calls: calls) { _ in
+            calls.continues = false
+            throw URLError(.cancelled, userInfo: [NSURLSessionDownloadTaskResumeData: resumeData])
+        }
+        let first = await run(interrupted, calls: calls)
+        XCTAssertEqual(first.stopReason, .preempted)
+        XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL))
+
+        calls.continues = true
+        let second = await run(feed(archive: gz, calls: calls), calls: calls)
+        XCTAssertEqual(second.stopReason, .finished)
+        XCTAssertEqual(calls.downloads, [nil, resumeData])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path))
+    }
+
+    @MainActor
+    func testFileDownloadedBeforeAnInterruptionIsIngestedWithoutDownloadingAgain() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let calls = Calls()
+        let first = await run(feed(archive: gz, calls: calls) { _ in calls.continues = false }, calls: calls)
+        XCTAssertEqual(first.stopReason, .preempted)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: workURL.path).count, 1,
+                       "The finished download waits for the next run")
+
+        calls.continues = true
+        // Only the table room is charged once the file is already measured.
+        let used = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes - MagicBulkPricePrefetcher.budgetMarginBytes
+            - MagicBulkPricePrefetcher.tableReserveBytes
+        let second = await run(feed(archive: gz, calls: calls), calls: calls, usedBytes: used)
+        XCTAssertEqual(second.stopReason, .finished)
+        XCTAssertEqual(calls.downloads.count, 1)
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: tableURL)?.rowCount, 2)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path))
+    }
+
+    func testRunSummarySavedBeforeTableFieldsStillDecodes() throws {
+        let old = #"{"finishedAt":0,"stopReason":"finished","downloadedGroups":1,"downloadedBytes":2,"currentGroups":3,"skippedInUse":0,"failedGroups":0}"#
+        let summary = try JSONDecoder().decode(OfflinePrefetchRunSummary.self, from: Data(old.utf8))
+        XCTAssertNil(summary.tablePrintings)
+        XCTAssertNil(summary.tableCapturedAt)
+        XCTAssertTrue(OfflineAvailabilityReport.replaceableLocations
+            .contains { $0.path == "Application Support/\(MagicOfflinePriceTable.directoryName)" })
+        XCTAssertFalse(OfflinePrefetchSource.magicBulkPrices.isEnabled(in: .main))
+    }
+
+    // MARK: Adapter
+
+    private func magicCard(_ id: String) throws -> IdentifiedCard {
+        .magic(try JSONDecoder().decode(ScryfallCard.self, from: Data(card(id, usd: "99.00").utf8)))
+    }
+
+    func testAdapterPricesTheFinishFromTheTableDatedByTheBulkFile() async throws {
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive(fixtureLines), updatedAt: updatedAt,
+                                             destination: destination)
+        let adapter = MagicPriceAdapter(offlineTable: MagicOfflinePriceTableStore(url: destination))
+        let foil = await adapter.offlineQuote(for: try magicCard(ids[0]), variant: .foil)
+        guard case let .price(price)? = foil else { return XCTFail("Expected a table price") }
+        XCTAssertEqual(price.unitMarketPriceUSD, 3.5)
+        XCTAssertEqual(price.source, .scryfall)
+        XCTAssertEqual(price.sourceVariantID, "usd_foil")
+        XCTAssertEqual(price.fetchedAt.timeIntervalSince1970, updatedAt.timeIntervalSince1970, accuracy: 0.0005,
+                       "Age is measured from the bulk file, not from when the table was read")
+        let nonfoil = await adapter.offlineQuote(for: try magicCard(ids[0]), variant: .nonfoil)
+        XCTAssertEqual(nonfoil?.usablePrice?.unitMarketPriceUSD, 1.25,
+                       "The table amount replaces whatever the card object carried")
+        let missingFinish = await adapter.offlineQuote(for: try magicCard(ids[0]), variant: .etched)
+        XCTAssertNil(missingFinish, "No amount is not evidence that no market price exists")
+        let unknown = await adapter.offlineQuote(for: try magicCard(UUID().uuidString), variant: .nonfoil)
+        XCTAssertNil(unknown)
+        let switchedOff = await MagicPriceAdapter(offlineTable: nil)
+            .offlineQuote(for: try magicCard(ids[0]), variant: .foil)
+        XCTAssertNil(switchedOff)
+    }
+
+    func testEachFinishReadsOnlyItsOwnPriceIncludingTreatedPrintings() async throws {
+        let surge = UUID().uuidString.lowercased()
+        let etchedOnly = UUID().uuidString.lowercased()
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive([
+            card(surge, usd: "1.00", foil: "7.25", etched: "3.10"),
+            card(etchedOnly, etched: "12.00"),
+        ]), updatedAt: updatedAt, destination: destination)
+        let adapter = MagicPriceAdapter(offlineTable: MagicOfflinePriceTableStore(url: destination))
+        let treated = IdentifiedCard.magic(try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+            {"id":"\(surge)","name":"Treated","set":"neo","set_name":"NEO","collector_number":"400",\
+            "lang":"en","digital":false,"finishes":["nonfoil","foil","etched"],"promo_types":["surgefoil"],\
+            "frame_effects":["showcase"],"prices":{"usd":"50.00","usd_foil":"50.00"}}
+            """.utf8)))
+        let expected: [(PhysicalVariant, Double, String)] = [
+            (.nonfoil, 1.00, "usd"), (.foil, 7.25, "usd_foil"), (.etched, 3.10, "usd_etched"),
+        ]
+        for (variant, amount, field) in expected {
+            let quote = await adapter.offlineQuote(for: treated, variant: variant)
+            XCTAssertEqual(quote?.usablePrice?.unitMarketPriceUSD, amount, variant.id)
+            XCTAssertEqual(quote?.usablePrice?.sourceVariantID, field, variant.id)
+        }
+        let etched = try magicCard(etchedOnly)
+        let etchedQuote = await adapter.offlineQuote(for: etched, variant: .etched)
+        XCTAssertEqual(etchedQuote?.usablePrice?.unitMarketPriceUSD, 12.00)
+        for variant in [PhysicalVariant.nonfoil, .foil] {
+            let borrowed = await adapter.offlineQuote(for: etched, variant: variant)
+            XCTAssertNil(borrowed, "\(variant.id) must not borrow the etched price")
+        }
+        let noFinish = await adapter.offlineQuote(for: etched, variant: nil)
+        XCTAssertNil(noFinish, "No finish chosen means no price field to read")
+    }
+
+    /// Measures the table for the real catalog. Runs only when
+    /// TEST_RUNNER_MAGIC_BULK_FILE names a downloaded Default Cards file;
+    /// TEST_RUNNER_MAGIC_TABLE_OUTPUT also keeps a copy of the table.
+    func testMeasureRealCatalogTable() throws {
+        guard let path = ProcessInfo.processInfo.environment["MAGIC_BULK_FILE"] else {
+            throw XCTSkip("Set TEST_RUNNER_MAGIC_BULK_FILE to measure the real catalog")
+        }
+        let updated = ProcessInfo.processInfo.environment["MAGIC_BULK_UPDATED_AT"]
+            .flatMap(ScryfallBulkDataMetadata.parseTimestamp) ?? .now
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        let started = Date()
+        let result = try MagicOfflinePriceTable.build(gzipFile: URL(fileURLWithPath: path), updatedAt: updated,
+                                                      destination: destination)
+        let seconds = Date().timeIntervalSince(started)
+        let allocated = OfflineAvailabilityReport.allocatedBytes(at: directory)
+        let table = try XCTUnwrap(MagicOfflinePriceTable(contentsOf: destination))
+        if let output = ProcessInfo.processInfo.environment["MAGIC_TABLE_OUTPUT"] {
+            let target = URL(fileURLWithPath: output)
+            try? FileManager.default.removeItem(at: target)
+            try FileManager.default.copyItem(at: destination, to: target)
+        }
+        print("MAGIC_TABLE_MEASURE printings=\(result.printingCount) rows=\(result.pricedCount) bytes=\(result.byteCount) allocated=\(allocated) seconds=\(String(format: "%.1f", seconds)) updatedAt=\(table.updatedAt.ISO8601Format())")
+    }
+}
+
 private enum BulkFixture {
     static let updatedAt = "2026-11-16T22:06:20.476+00:00"
     static let downloadURL = "https://data.scryfall.io/default-cards/default-cards-20261116.jsonl.gz"

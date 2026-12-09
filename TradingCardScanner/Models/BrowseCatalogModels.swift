@@ -1873,6 +1873,10 @@ protocol BrowseCatalogProviding: Sendable {
     func referenceQuotes(for summary: CatalogCardSummary, variants: [PhysicalVariant]) async -> [String: NormalizedPrice]
     /// Immediately available card details backed by an installed checklist.
     func installedDetails(for summary: CatalogCardSummary) async -> CatalogCardDetails?
+    /// A display-only price from data already on the device (see
+    /// `GamePriceAdapter.offlineQuote`). Never stored as a collection price,
+    /// a saved quote or portfolio history.
+    func offlinePrice(for summary: CatalogCardSummary, card: IdentifiedCard, variant: PhysicalVariant) async -> PriceLookup?
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant) async throws -> PriceLookup
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant, refreshingPrices: Bool) async throws -> PriceLookup
     nonisolated func sortPrices(for cards: [CatalogCardSummary]) -> AsyncStream<[String: Double]>
@@ -1893,6 +1897,7 @@ extension BrowseCatalogProviding {
     var gameRegistry: CardGameRegistry { .standard }
     func completeLocalCards(in set: CatalogSet) async throws -> [CatalogCardSummary]? { nil }
     func installedDetails(for summary: CatalogCardSummary) async -> CatalogCardDetails? { nil }
+    func offlinePrice(for summary: CatalogCardSummary, card: IdentifiedCard, variant: PhysicalVariant) async -> PriceLookup? { nil }
     func lastForcedPriceRefresh(for summary: CatalogCardSummary) async -> Date? { nil }
     func referenceQuotes(for summary: CatalogCardSummary, variants: [PhysicalVariant]) async -> [String: NormalizedPrice] { [:] }
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant, refreshingPrices: Bool) async throws -> PriceLookup {

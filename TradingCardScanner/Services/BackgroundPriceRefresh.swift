@@ -626,6 +626,13 @@ enum BackgroundPriceRefresh {
             // Last and best effort: only after the collection is priced. Off
             // unless the build enables it; it yields to the app and resumes
             // next window. Its result never changes this run's outcome.
+            // The Magic table goes first: it keeps about 2.8 MB, while price
+            // groups may fill the rest of the budget and leave no room for
+            // its temporary bulk download.
+            if OfflinePrefetchSource.magicBulkPrices.isEnabled(), !Task.isCancelled, shouldContinue() {
+                await MagicBulkPricePrefetcher.run(shouldContinue: shouldContinue)
+                    .save(key: OfflinePrefetchRunSummary.magicBulkDefaultsKey)
+            }
             if OfflinePrefetchSource.priceFeedGroups.isEnabled(), !Task.isCancelled, shouldContinue() {
                 await OfflinePriceFeedPrefetcher.run(shouldContinue: shouldContinue).save()
             }

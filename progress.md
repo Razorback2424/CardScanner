@@ -1,3 +1,21 @@
+# 2026-12-09 — Proactive offline caching: Magic compact price table (built, off)
+
+- On branch `claude/magic-offline-price-table-13a6ad` (from #210): `MagicBulkPricePrefetcher` builds a compact table of Scryfall USD prices from the `default_cards` bulk file. It runs as a step of the existing background prefetch phase behind the switch `OFFLINE_PREFETCH_MAGIC_BULK`, which stays off in every configuration. Release gate L3 applies.
+  - Wi-Fi only, yields to the app, resumes an interrupted download or ingestion, uses the price feed's storage budget, and deletes the bulk file after ingestion.
+  - Lookups go only through `MagicPriceAdapter.offlineQuote`, for display in Browse card detail when no live quote exists. Collection prices, saved quotes and portfolio history never read it.
+- Real catalog, measured from one manual download (`updated_at` 2026-12-09T10:07:24Z, not committed): 108,466 English paper printings, 101,215 with a USD price, a 2,834,052-byte table (2.8 MB), ingested in 9.1 s on the simulator.
+- ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator, local fixtures only:
+  - `MagicOfflinePriceTableTests` and `ScryfallBulkCatalogHealthTests`: 20 passed, including the opt-in measurement.
+  - With `PricingTests`, `PriceAvailabilityStateTests`, `OfflinePriceFeedPrefetchTests`, `BackgroundPriceRefreshSurfaceTests`, `ViewConstructionSmokeTests`, `CardGameForwardCompatibilityTests` and `MagicCatalogActivationTests`: 188 run, 187 passed, 1 skipped (the opt-in measurement), 0 failed.
+- Pre-merge coverage added in [#211](https://github.com/Razorback2424/CardScanner/pull/211):
+  - merged printings
+  - finish-specific pricing
+  - sampled peak storage against the charge
+  - an unchanged snapshot is neither downloaded nor ingested
+  - failed, short, damaged and interrupted updates keep the previous table
+- Offline Magic pricing in Scanner and Price Check is recorded as the next workstream, reusing this table.
+- The owner approved #211 for integration after #210, with the switch kept off. The visual check of the Browse fallback and diagnostics is deferred to the consolidated offline caching acceptance session, not a merge blocker. Not tested on a device.
+
 # 2026-12-09 — Proactive offline caching: owner decisions and prefetch infrastructure
 
 - The owner separated engineering approvals from commercial data-use permissions. The permissions are now release gates L1–L5 in [`docs/plans/release_followups.md`](docs/plans/release_followups.md#commercial-data-use-release-gates--2026-12-09). L1 makes rights for the existing R2 price mirror a release requirement, superseding the 2026-11-21 "accept unresolved risk" disposition.
