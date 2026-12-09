@@ -1,3 +1,9 @@
+# 2026-12-09 — Offline card details and artwork design (proposal)
+
+- Preserves the design and sampled measurements from `e80991bd`. See [`docs/plans/offline-card-details-artwork.md`](docs/plans/offline-card-details-artwork.md).
+- Proposed closeout: no separate card-detail prefetcher unless consolidated offline checks identify a gap; evaluate cache-first display and Pokémon WebP separately. Owned-card and recently browsed thumbnails use provisional ceilings within the existing 60 MiB artwork cache and 300 MB overall budget, with no cache-cap increase. L5 remains open per provider; Workstream A safeguards are prerequisites to proactive artwork downloads.
+- Documentation only. No new app code, simulator/device testing, provider downloads, production signing, publication or activation. Local workstreams A and B remain untouched.
+
 # 2026-12-09 — Pokémon market mapping expansion: unsigned candidate and L4 scope gate
 
 - Branch `claude/pokemon-mapping-expansion-f8c8a2` (from `offline-price-coverage-step1`, #210). Report: [`docs/research/pokemon-market-mapping-coverage/2026-12-09/`](docs/research/pokemon-market-mapping-coverage/2026-12-09/README.md).
