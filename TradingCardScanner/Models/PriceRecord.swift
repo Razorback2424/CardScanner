@@ -528,11 +528,42 @@ struct PriceDisplay: Equatable, Sendable {
         return lines
     }
 
-    func state(now: Date = .now) -> State {
-        guard lastCheckedAt != nil || fetchedAt != nil else { return .unknown }
-        guard amount != nil else { return refreshFailed ? .unknown : .unavailable }
+    /// The five ways a stored price can stand, decided in one place. `state`
+    /// and offline-coverage diagnostics both read this.
+    ///
+    /// Age is always measured from the provider's own capture (`effectiveAsOf`),
+    /// never from when this device downloaded or rechecked it.
+    enum Availability: Equatable, Sendable, CaseIterable {
+        /// Captured within the last day.
+        case current
+        /// A real price older than a day, labelled with its date.
+        case stale
+        /// A real price older than 30 days, shown only as a historical estimate.
+        case historical
+        /// No check has completed on this device, so nothing is known yet.
+        case unchecked
+        /// A completed check by the price's own source found no price.
+        case confirmedUnavailable
+    }
+
+    func availability(now: Date = .now) -> Availability {
+        guard lastCheckedAt != nil || fetchedAt != nil else { return .unchecked }
+        guard amount != nil else { return refreshFailed ? .unchecked : .confirmedUnavailable }
         guard let asOf = effectiveAsOf else { return .stale }
-        return Self.freshness(asOf: asOf, now: now) == .current ? .current : .stale
+        switch Self.freshness(asOf: asOf, now: now) {
+        case .current: return .current
+        case .stale: return .stale
+        case .historical: return .historical
+        }
+    }
+
+    func state(now: Date = .now) -> State {
+        switch availability(now: now) {
+        case .current: .current
+        case .stale, .historical: .stale
+        case .unchecked: .unknown
+        case .confirmedUnavailable: .unavailable
+        }
     }
 }
 

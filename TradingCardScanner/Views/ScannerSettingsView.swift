@@ -475,6 +475,16 @@ private struct SettingsContentView: View {
     @ViewBuilder
     private var diagnosticsSection: some View {
         Section {
+            NavigationLink {
+                OfflineAvailabilityView()
+            } label: {
+                Label("Offline Availability", systemImage: "icloud.slash")
+            }
+        } footer: {
+            Text("What this device can show without a connection, measured from data already on it.")
+        }
+
+        Section {
             Button("Export Catalog Health Report", systemImage: "square.and.arrow.up") {
                 prepareCatalogHealthExport(scope: .fullCatalog(checkPrices: checkLiveCatalogPrices))
             }
@@ -1185,6 +1195,101 @@ struct CollectionStorageStatusSection: View {
         } header: {
             Text("Storage")
         }
+    }
+}
+
+/// Read-only offline coverage, built from data already on this device.
+struct OfflineAvailabilityView: View {
+    @ObservedObject private var storageGeneration = CollectionStorageGeneration.shared
+    @State private var report: OfflineAvailabilityReport?
+    @State private var isLoading = false
+    @State private var loadGeneration = 0
+
+    private static let states: [(PriceDisplay.Availability, String)] = [
+        (.current, "Current"),
+        (.stale, "Stale"),
+        (.historical, "Historical"),
+        (.unchecked, "Not checked yet"),
+        (.confirmedUnavailable, "No price from provider"),
+    ]
+
+    var body: some View {
+        Form {
+            if let report {
+                priceSection("Collection Prices", report.collectionPrices,
+                             footer: "One row per owned card and finish.")
+                priceSection("Saved Prices for Other Cards", report.savedQuotes,
+                             footer: "Prices remembered from Browse and Price Check. They never change your portfolio.")
+                Section {
+                    LabeledContent("Groups on this device", value: "\(report.priceGroups.groupCount)")
+                    LabeledContent("Size", value: Self.bytes(report.priceGroups.byteCount))
+                    LabeledContent("Downloaded ahead of need",
+                                   value: "\(report.priceGroups.speculativeGroupCount) · \(Self.bytes(report.priceGroups.speculativeByteCount))")
+                } header: {
+                    Text("Price Groups")
+                } footer: {
+                    Text("Groups your collection or you have used are kept before groups downloaded ahead of need.")
+                }
+                Section {
+                    LabeledContent("Replaceable data",
+                                   value: "\(Self.bytes(report.storage.byteCount)) of \(Self.bytes(OfflineAvailabilityReport.ReplaceableStorage.budgetBytes))")
+                    ForEach(report.storage.items) { item in
+                        LabeledContent(item.name, value: Self.bytes(item.byteCount))
+                            .font(.footnote)
+                    }
+                } header: {
+                    Text("Storage")
+                } footer: {
+                    Text("Catalogs, prices and caches the app can download again. Your collection is not included and is never removed to save space.")
+                }
+                Section("Background Refresh") {
+                    if let run = report.lastBackgroundRun {
+                        LabeledContent("Last run",
+                                       value: (run.finishedAt ?? run.startedAt).formatted(date: .abbreviated, time: .shortened))
+                        Text("\(run.kind.label) · \(run.summaryText)")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        LabeledContent("Last run", value: "None recorded yet")
+                    }
+                }
+            } else if isLoading {
+                Section { ProgressView("Measuring…") }
+            } else {
+                Section { Text("Storage is not ready.").foregroundStyle(.secondary) }
+            }
+        }
+        .navigationTitle("Offline Availability")
+        .refreshable { await load() }
+        .task(id: storageGeneration.currentToken()) { await load() }
+    }
+
+    private func priceSection(_ title: String, _ counts: OfflineAvailabilityReport.StateCounts,
+                              footer: String) -> some View {
+        Section {
+            LabeledContent("Total", value: "\(counts.total)")
+            ForEach(Self.states, id: \.1) { state, label in
+                LabeledContent(label, value: "\(counts[state])")
+            }
+        } header: {
+            Text(title)
+        } footer: {
+            Text(footer)
+        }
+    }
+
+    private func load() async {
+        loadGeneration += 1
+        let generation = loadGeneration
+        isLoading = true
+        let built = await OfflineAvailabilityReport.build()
+        guard generation == loadGeneration, !Task.isCancelled else { return }
+        report = built
+        isLoading = false
+    }
+
+    private static func bytes(_ count: Int) -> String {
+        ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
     }
 }
 

@@ -1,3 +1,19 @@
+# 2026-12-09 — Proactive offline caching: Step 0 and Step 1
+
+- Step 0 recorded in [`docs/plans/proactive-offline-caching.md`](docs/plans/proactive-offline-caching.md):
+  - The whole R2 price feed is 692 groups, 13.5 MB raw (about 12 MB stored, about 1.4 MB over the network).
+  - Pokémon has only the 7 reviewed groups in the feed.
+  - Orphaned One Piece v1 catalog copies (about 100 MB) are the main storage cost.
+  - Licensing and v1-retirement decisions are listed for the owner.
+- Step 1 on branch `offline-price-coverage-step1` (from `main` `b7922de3`):
+  - one five-state price classifier (`PriceDisplay.availability`)
+  - speculative-first group eviction, marked with an extended attribute on each group file
+  - Settings → Diagnostics → Offline Availability
+- ProfileLocal, iPhone 17 / iOS 27.0 simulator, filtered runs:
+  - `PriceAvailabilityStateTests`, `PriceGroupRetentionTests`, `QuoteCacheTests`: 62 passed.
+  - `PricingTests`, `PokemonTCGCSVPriceTests`, `LorcanaPricingTests`, `YuGiOhPricingTests`, `ViewConstructionSmokeTests`: 256 run, 248 passed, 8 skipped (opt-in tests skipped by default), 0 failed.
+- The new screen has not been inspected visually or on a device.
+
 # 2026-12-09 — Pokémon revision 2 published and final closeout
 
 - Pokémon v2 revision 2 was published in [run 48292072979](https://github.com/Razorback2424/CardScanner/actions/runs/48292072979) (dry run 48290617734; the first dry run was refused at the publish gate after `main` moved, and the rerun's receipt was byte-identical). Both hosts serve pointer `1abf5ca8…`; 203 files hash-verify on each; revision 1 stays available for rollback. 299 of 301 mappings are priced live.

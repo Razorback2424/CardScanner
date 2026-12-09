@@ -24,6 +24,7 @@
 		A0010071 /* CollectionActivityLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010071 /* CollectionActivityLogView.swift */; };
 		A0020032 /* ImportedItemKindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020032 /* ImportedItemKindTests.swift */; };
 		A00200B0 /* QuoteCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200B0 /* QuoteCacheTests.swift */; };
+		A0020OFA /* OfflineAvailabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020OFA /* OfflineAvailabilityTests.swift */; };
 		A0020031 /* MagicPhysicalObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020031 /* MagicPhysicalObjectTests.swift */; };
 		A0020901 /* MagicTokenPairingSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020901 /* MagicTokenPairingSessionTests.swift */; };
 		A0010069 /* MagicPhysicalObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010069 /* MagicPhysicalObjects.swift */; };
@@ -352,6 +353,7 @@
 		F30A00000000000000000017 /* TCGCSVProductPriceSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000000017; };
 		F30A000000000000000ACE02 /* ScryfallBulkCardIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B000000000000000ACE02 /* ScryfallBulkCardIndex.swift */; };
 		F30A000000000000000ACE01 /* ScryfallRequestPacer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B000000000000000ACE01 /* ScryfallRequestPacer.swift */; };
+		F30A00000000000000OFAV01 /* OfflineAvailabilityReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30B00000000000000OFAV01 /* OfflineAvailabilityReport.swift */; };
 		F40A00000000000000000001 /* YuGiOhCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000001; };
 		F40A00000000000000000002 /* YuGiOhRecognitionAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000002; };
 		F40A00000000000000000003 /* YuGiOhCatalogAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40B00000000000000000003; };
@@ -445,6 +447,7 @@
 		B0010071 /* CollectionActivityLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionActivityLogView.swift; sourceTree = "<group>"; };
 		B0020032 /* ImportedItemKindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedItemKindTests.swift; sourceTree = "<group>"; };
 		B00200B0 /* QuoteCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteCacheTests.swift; sourceTree = "<group>"; };
+		B0020OFA /* OfflineAvailabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineAvailabilityTests.swift; sourceTree = "<group>"; };
 		B0020031 /* MagicPhysicalObjectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicPhysicalObjectTests.swift; sourceTree = "<group>"; };
 		B0020901 /* MagicTokenPairingSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicTokenPairingSessionTests.swift; sourceTree = "<group>"; };
 		B0010069 /* MagicPhysicalObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicPhysicalObjects.swift; sourceTree = "<group>"; };
@@ -783,6 +786,7 @@
 		F30B00000000000000000017 /* TCGCSVProductPriceSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCGCSVProductPriceSource.swift; sourceTree = "<group>"; };
 		F30B000000000000000ACE02 /* ScryfallBulkCardIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScryfallBulkCardIndex.swift; sourceTree = "<group>"; };
 		F30B000000000000000ACE01 /* ScryfallRequestPacer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScryfallRequestPacer.swift; sourceTree = "<group>"; };
+		F30B00000000000000OFAV01 /* OfflineAvailabilityReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineAvailabilityReport.swift; sourceTree = "<group>"; };
 		F40B00000000000000000001 /* YuGiOhCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalog.swift; sourceTree = "<group>"; };
 		F40B00000000000000000002 /* YuGiOhRecognitionAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhRecognitionAdapter.swift; sourceTree = "<group>"; };
 		F40B00000000000000000003 /* YuGiOhCatalogAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuGiOh/YuGiOhCatalogAdapter.swift; sourceTree = "<group>"; };
@@ -1151,6 +1155,7 @@
 				F30B00000000000000000017 /* TCGCSVProductPriceSource.swift */,
 				F30B000000000000000ACE02 /* ScryfallBulkCardIndex.swift */,
 				F30B000000000000000ACE01 /* ScryfallRequestPacer.swift */,
+				F30B00000000000000OFAV01 /* OfflineAvailabilityReport.swift */,
 				B00100B4 /* PriceCheckCoordinator.swift */,
 				B00100B5 /* PriceFallbackQuoteResolver.swift */,
 				B00100B6 /* GradedLabelParser.swift */,
@@ -1283,6 +1288,7 @@
 				B0020021 /* PricingTests.swift */,
 				B0020032 /* ImportedItemKindTests.swift */,
 				B00200B0 /* QuoteCacheTests.swift */,
+				B0020OFA /* OfflineAvailabilityTests.swift */,
 				B0020031 /* MagicPhysicalObjectTests.swift */,
 				B0020901 /* MagicTokenPairingSessionTests.swift */,
 				B0020030 /* MagicContentKindTests.swift */,
@@ -1737,6 +1743,7 @@
 				F30A00000000000000000017 /* TCGCSVProductPriceSource.swift in Sources */,
 				F30A000000000000000ACE02 /* ScryfallBulkCardIndex.swift in Sources */,
 				F30A000000000000000ACE01 /* ScryfallRequestPacer.swift in Sources */,
+				F30A00000000000000OFAV01 /* OfflineAvailabilityReport.swift in Sources */,
 				F11A00000000000000000002 /* PokemonRecognitionAdapter.swift in Sources */,
 				F11A00000000000000000003 /* MagicRecognitionAdapter.swift in Sources */,
 				F12A00000000000000000001 /* GameVariantPolicy.swift in Sources */,
@@ -1941,6 +1948,7 @@
 				A0020021 /* PricingTests.swift in Sources */,
 				A0020032 /* ImportedItemKindTests.swift in Sources */,
 				A00200B0 /* QuoteCacheTests.swift in Sources */,
+				A0020OFA /* OfflineAvailabilityTests.swift in Sources */,
 				A0020031 /* MagicPhysicalObjectTests.swift in Sources */,
 				A0020901 /* MagicTokenPairingSessionTests.swift in Sources */,
 				A0020030 /* MagicContentKindTests.swift in Sources */,
