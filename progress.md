@@ -1,3 +1,8 @@
+# 2026-12-09 — Proactive offline caching: engineering closed
+
+- Owner closed the cache-first artwork workstream (#220) and kept PNG for Pokémon artwork. No further proactive artwork downloading or wider offline caching is planned now. Every switch and L4 stay off; the 300 MB and 60 MiB budgets and the January 5 v1 review are unchanged.
+- Deferred checks are now one [consolidated acceptance checklist](docs/plans/proactive-offline-caching.md#consolidated-acceptance-checklist) in the tracker: the offline pricing visuals (#211, #218), Portfolio row thumbnails and cache-first performance on a phone (#220), five-game offline details (#214), and per-switch device measurements. The tracker remains the authoritative record of what remains before activation. Documentation only.
+
 # 2026-12-09 — Cache-first artwork display
 
 - On-demand artwork now shows an image already on the device before any network request: the preferred image if cached, otherwise a cached lower-preference one (usually the thumbnail), upgraded only when it is clearly too small for its slot. A failed upgrade keeps the cached image. Portfolio rows prefer thumbnails. No new cache, no prefetching, no switch changes. Details: [design doc](docs/plans/offline-card-details-artwork.md#cache-first-artwork-display-implemented).
