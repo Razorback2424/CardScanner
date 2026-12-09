@@ -33,6 +33,11 @@ checkout=$(mktemp -d "$handoff/main-checkout.XXXXXXXX")
 git -C "$repo" worktree add --quiet --detach "$checkout" "${SIGN_AND_PACK_REF:-origin/main}"
 trap 'git -C "$repo" worktree remove --force "$checkout" >/dev/null 2>&1 || true' EXIT
 cd "$checkout"
+# Bash runs the functions of the invoked file, not the checkout's copy.
+cmp -s "$repo/scripts/sign-and-pack.sh" scripts/sign-and-pack.sh || {
+  echo "This sign-and-pack.sh differs from origin/main's. Update the checkout ($repo) and rerun." >&2
+  exit 1
+}
 echo "Signing from main $(git rev-parse --short HEAD)"
 publisher=$(mktemp -d "$handoff/publisher.XXXXXXXX")/catalog-publisher
 bash scripts/build_yugioh_publisher.sh "$publisher"
