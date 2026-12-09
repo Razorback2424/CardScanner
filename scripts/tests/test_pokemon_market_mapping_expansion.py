@@ -132,6 +132,16 @@ class ExpansionTests(unittest.TestCase):
                                      products, [])
         self.assertEqual(statuses(unbound), {("lot-1", "normal"): ("noMarketProduct", "noMarketGroup")})
 
+    def test_rows_the_app_number_check_would_reject_are_held(self):
+        # Python normalizes "050a" to "50a"; the app compares alphanumeric numbers as written.
+        result = self.run_generate([card("fix1-50a", "Kingdra", "50a", ["holo"])],
+                                   [product(50, "Kingdra", "050a/100", ["Holofoil"])])
+        self.assertEqual(statuses(result), {("fix1-50a", "holo"): ("ambiguous", "appNumberCheckFails")})
+        for requested, candidate, expected in (("001/198", "1", True), ("TG01/TG30", "TG01", True),
+                                               ("001/198", "1/199", False), ("050a/147", "50a", False),
+                                               ("13 // 11", "13//11", True)):
+            self.assertEqual(expansion.app_numbers_match(requested, candidate), expected, (requested, candidate))
+
     def test_partial_upstream_inventory_never_produces_a_mapping(self):
         cards = [card("fix1-1", "Pikachu", "001/100", ["normal"])]
         result = expansion.generate(inventory(cards), "build", GROUPS,

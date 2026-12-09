@@ -96,6 +96,27 @@ def totals_match(market: str, app: str, local: str) -> bool:
     return bool(prefix) and market == prefix + app
 
 
+def _app_number(value: str) -> str:
+    text = value.strip()
+    return str(int(text)) if text.isdigit() else text.lower()
+
+
+def app_numbers_match(requested: str, candidate: str) -> bool:
+    """`ProductCatalogIdentity.numbersMatch`, exactly. The app rethrows a mismatch
+    on a mapped printing without its provider fallback, so a row it would reject
+    must never be generated."""
+    def parts(value):
+        text = value.strip()
+        if "//" in text:
+            return "//".join(_app_number(piece) for piece in text.split("//")), None
+        pieces = text.split("/", 1)
+        return _app_number(pieces[0]), (_app_number(pieces[1]) if len(pieces) > 1 else None)
+    (left, left_total), (right, right_total) = parts(requested), parts(candidate)
+    if not left or left != right:
+        return False
+    return left_total is None or right_total is None or left_total == right_total
+
+
 def tcgdex_product(card: Mapping[str, Any], finish: str) -> int | None:
     return next((market["productID"] for market in card.get("market", []) if market["variant"] == finish), None)
 
@@ -140,6 +161,8 @@ def classify_printing(card, finish, entry, groups, index, products):
         return AMBIGUOUS, "tcgdexProductDisagrees", product
     if product["numberSource"] != "marketField":
         return AMBIGUOUS, "marketNumberMissing", product
+    if not app_numbers_match(product["number"], card["number"]):
+        return AMBIGUOUS, "appNumberCheckFails", product
     return MAPPED, "tcgdexAndNumber" if linked is not None else "exactNumberAndName", product
 
 

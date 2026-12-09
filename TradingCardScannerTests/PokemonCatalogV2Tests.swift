@@ -814,3 +814,154 @@ final class PokemonCatalogV2Tests: XCTestCase {
     }
 }
 
+
+/// Opt-in checks of an unsigned mapping candidate (simulator evidence only).
+/// Point `TEST_RUNNER_POKEMON_V2_CANDIDATE_ROOT` at the unsigned tree that
+/// `pokemon_catalog_v2.py candidate` wrote. The candidate is re-signed here with
+/// the fixture key only; the production key never signs anything in tests.
+/// Benchmark lines print as `POKEMON_V2_CANDIDATE_BENCHMARK`; set
+/// `TEST_RUNNER_POKEMON_V2_BENCHMARK_REVISION` to `2` or `3`, one per process.
+final class PokemonCatalogV2CandidateTests: XCTestCase {
+    private struct Candidate {
+        let revision: Int
+        let parentRevision: Int?
+        let parentManifestSHA256: String?
+        let shardSHA256ByID: [String: String]
+        let finishEvidence: Data
+    }
+
+    private func candidate() throws -> Candidate {
+        guard let root = ProcessInfo.processInfo.environment["POKEMON_V2_CANDIDATE_ROOT"], !root.isEmpty else {
+            throw XCTSkip("Set TEST_RUNNER_POKEMON_V2_CANDIDATE_ROOT to an unsigned candidate tree")
+        }
+        let base = URL(fileURLWithPath: root)
+        // An unsigned review candidate: read its payload as data. Its shards are
+        // hash-checked here and again by the reader once re-signed below.
+        let payload = try XCTUnwrap(JSONSerialization.jsonObject(
+            with: Data(contentsOf: base.appendingPathComponent("manifest.json"))) as? [String: Any])
+        XCTAssertEqual(payload["game"] as? String, PokemonCatalogV2.game)
+        let shards = try XCTUnwrap(payload["shards"] as? [[String: Any]])
+        let entry = try XCTUnwrap(shards.first { $0["id"] as? String == "finish-evidence" })
+        let bytes = try Data(contentsOf: base.appendingPathComponent(try XCTUnwrap(entry["path"] as? String)))
+        XCTAssertEqual(CatalogChannelWire.sha256Hex(bytes), entry["sha256"] as? String)
+        return Candidate(revision: try XCTUnwrap(payload["revision"] as? Int),
+            parentRevision: payload["parentRevision"] as? Int,
+            parentManifestSHA256: payload["parentManifestSHA256"] as? String,
+            shardSHA256ByID: Dictionary(uniqueKeysWithValues: shards.map { ($0["id"] as! String, $0["sha256"] as! String) }),
+            finishEvidence: bytes)
+    }
+
+    /// The live revision 2, as bundled and verified against the production pin.
+    private func revision2() throws -> (manifest: VerifiedCatalogManifest, shards: [String: Data]) {
+        let (manifest, directory) = try PokemonCatalogV2.bundledManifest(keys: PokemonV2Fixture.productionKeys())
+        var shards: [String: Data] = [:]
+        for entry in manifest.payload.shards {
+            let compressed = try Data(contentsOf: directory.appendingPathComponent(entry.path + ".deflate"))
+            shards[entry.id] = try MagicCatalogV2Seed.inflateShard(compressed, expectedSize: entry.bytes)
+        }
+        return (manifest, shards)
+    }
+
+    func testUnsignedRevision3CandidateLoadsThroughTheReaderAndKeepsEveryRevision2Identity() throws {
+        let candidate = try candidate()
+        let (r2Manifest, r2Shards) = try revision2()
+        XCTAssertEqual(candidate.revision, 3)
+        XCTAssertEqual(candidate.parentRevision, 2)
+        XCTAssertEqual(candidate.parentManifestSHA256, r2Manifest.manifestEnvelopeSHA256)
+        // Only the finish-evidence shard differs from the live revision.
+        let live = Dictionary(uniqueKeysWithValues: r2Manifest.payload.shards.map { ($0.id, $0.sha256) })
+        let changed = candidate.shardSHA256ByID.filter { live[$0.key] != $0.value }.map(\.key)
+        XCTAssertEqual(changed, ["finish-evidence"])
+        XCTAssertEqual(Set(live.keys), Set(candidate.shardSHA256ByID.keys))
+
+        // Re-signed with the test key, served and installed by the real coordinator.
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, pub) = try PokemonV2Fixture.keys()
+        let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
+        let r2 = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv,
+            replacing: ["finish-evidence": r2Shards["finish-evidence"]!], parent: (1, r1.pointer.manifestSHA256))
+        let r3 = try PokemonV2Fixture.release(seed, revision: 3, privateKey: priv,
+            replacing: ["finish-evidence": candidate.finishEvidence], parent: (2, r2.pointer.manifestSHA256))
+        let verified = try PokemonV2Fixture.verified(r3, pub: pub)
+        let contents = try PokemonCatalogV2.contents(manifest: verified) { entry in r3.shardsByPath[entry.path]! }
+        XCTAssertEqual(contents.release.checklistInputSHA256, seed.contents.release.checklistInputSHA256)
+
+        let installed = FileManager.default.temporaryDirectory.appendingPathComponent("PokemonV2Candidate-\(UUID())")
+        try FileManager.default.createDirectory(at: installed, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: installed) }
+        var files: [String: URL] = [:]
+        for entry in verified.payload.shards {
+            let url = installed.appendingPathComponent(entry.sha256 + ".json")
+            try r3.shardsByPath[entry.path]!.write(to: url)
+            files[entry.id] = url
+        }
+        let rev3 = try PokemonCatalogV2.installedMarketMappings(manifest: verified, files: files)
+        let rev2 = try PokemonCatalogV2.bundledMarketMappings(bundle: .main, keys: PokemonV2Fixture.productionKeys())
+        XCTAssertEqual(rev2.count, 301)
+        XCTAssertEqual(rev3.count, 23_917)
+        // No collection price the live revision vouches for is withdrawn: every
+        // revision 2 key keeps the exact same catalog price identity.
+        for (key, mapping) in rev2 {
+            XCTAssertEqual(rev3[key]?.catalogIdentity, mapping.catalogIdentity, key)
+            XCTAssertEqual(rev3[key]?.equivalentLegacyVariantID, mapping.equivalentLegacyVariantID, key)
+        }
+        // The full reader and the launch-time mapping reader agree exactly.
+        XCTAssertEqual(contents.marketMappings, rev3)
+    }
+
+    func testRevision3CandidateDecodeCost() throws {
+        guard let selected = ProcessInfo.processInfo.environment["POKEMON_V2_BENCHMARK_REVISION"] else {
+            throw XCTSkip("Set TEST_RUNNER_POKEMON_V2_BENCHMARK_REVISION to 2 or 3")
+        }
+        let seed = try PokemonV2Fixture.seed.get()
+        let (priv, pub) = try PokemonV2Fixture.keys()
+        let (_, r2Shards) = try revision2()
+        let finish = selected == "3" ? try candidate().finishEvidence : r2Shards["finish-evidence"]!
+        let release = try PokemonV2Fixture.release(seed, revision: 3, privateKey: priv,
+                                                   replacing: ["finish-evidence": finish])
+        let manifest = try PokemonV2Fixture.verified(release, pub: pub)
+        let entry = try XCTUnwrap(manifest.payload.shards.first { $0.id == "finish-evidence" })
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("PokemonV2Bench-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("finish.json")
+        try finish.write(to: url)
+
+        func footprint() -> (current: UInt64, peak: UInt64) {
+            var info = task_vm_info_data_t()
+            var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+            _ = withUnsafeMutablePointer(to: &info) {
+                $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                    task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+                }
+            }
+            return (UInt64(info.phys_footprint), UInt64(info.ledger_phys_footprint_peak))
+        }
+        func median(_ values: [Double]) -> Double { values.sorted()[values.count / 2] }
+
+        // Mappings only: what the price path decodes at launch.
+        let before = footprint()
+        var mappingTimes: [Double] = []
+        var retained: [[String: PokemonCatalogV2.MarketMapping]] = []
+        for _ in 0..<7 {
+            let start = ContinuousClock.now
+            retained.append(try PokemonCatalogV2.installedMarketMappings(manifest: manifest,
+                                                                         files: [entry.id: url]))
+            mappingTimes.append((ContinuousClock.now - start) / .milliseconds(1))
+        }
+        let afterMappings = footprint()
+        let perCopy = (Double(afterMappings.current) - Double(before.current)) / Double(retained.count)
+        // Full reader, as an install validates a revision.
+        var fullTimes: [Double] = []
+        for _ in 0..<5 {
+            let start = ContinuousClock.now
+            _ = try PokemonCatalogV2.contents(manifest: manifest) { release.shardsByPath[$0.path]! }
+            fullTimes.append((ContinuousClock.now - start) / .milliseconds(1))
+        }
+        let after = footprint()
+        print(String(format: "POKEMON_V2_CANDIDATE_BENCHMARK revision=%@ mappings=%d finishBytes=%d "
+            + "mappingsDecodeMedianMs=%.1f fullReaderMedianMs=%.1f retainedPerCopyMiB=%.2f peakMiB=%.1f",
+            selected, retained[0].count, finish.count, median(mappingTimes), median(fullTimes),
+            perCopy / 1_048_576, Double(after.peak) / 1_048_576))
+    }
+}
