@@ -32,7 +32,7 @@ separate milestones. This table tracks them per game (2026-12-08):
 | Lorcana | Complete | Active (#151), revision 1 | Waived; final Stage 3 pending | D4 done (#165); D6 deferred |
 | One Piece | Complete (#141) | Active (#168), v2 revision 1 on the bundled signed seed | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
 | Pokémon | Complete (#156, #160, #161) | Active (#169), v2 revision 1 (hosted manifest `0845f4b1`) | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
-| Prices | Complete (#163) | Active; first scheduled run of `market-price-publication.yml` not yet verified | Not applicable | Firebase price backup retires with D6 |
+| Prices | Complete (#163) | Active. Dispatched run 48185463573 passed on 2026-12-09 (R2 publish, Firebase backup, rollback READY; both hosts serve build `e56a14a22a69`). First scheduled run of `market-price-publication.yml` not yet verified | Not applicable | Firebase price backup retires with D6 |
 
 Firebase Hosting retirement (D6) is deferred to no earlier than 2027-01-05
 and needs O5. Functions, Firestore and App Check stay.
