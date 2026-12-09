@@ -1,6 +1,7 @@
 # Offline catalog production handoff
 
-**Historical publication inputs** · December 7, 2026. Yu-Gi-Oh! revision 3,
+**Historical publication inputs** · December 7, 2026 (Yu-Gi-Oh! revision 4
+added December 9). Yu-Gi-Oh! revision 3,
 One Piece v1 revision 9 and Lorcana revision 1 are live. The One Piece Firebase
 backup and [strict readiness run](https://github.com/Razorback2424/CardScanner/actions/runs/47938217819)
 are complete. Lorcana publication used asset `847051842` and pointer SHA-256
@@ -86,6 +87,39 @@ publish dispatch requires the successful `approved_run_id` and matching
 `approved_pointer_sha256`. After both hosts serve the verified revision 3,
 refresh #142 with `$review/catalog.json` and the exact signed hosted
 manifest, then run its seed, transition and Release checks.
+
+## Yu-Gi-Oh! revision 4
+
+Revision 4 carries the compact price scope (N3, #195) in the metadata shard.
+[`sign-and-pack.sh yugioh-revision-4`](../../scripts/sign-and-pack.sh)
+(#206) rebuilds it from the bundled revision 3 input and requires the reviewed
+unsigned manifest `641e1bd46944efb8c88c12f0370c7f140d251b701d3516437d9d98c5bf500b23`.
+
+**Keyless preflight, 2026-12-09** (`main` `6d58121a`): input hashes,
+parity (689 → 689 sets, 48,059 → 48,059 printings),
+`catalog_release_preflight.py --game yugioh-v2` (total 55.9% of cap) and the
+revision 3 predecessor on both hosts all passed.
+
+**Signed by the owner, 2026-12-09.** Signed tree in
+`yugioh-revision-4-price-scope/production.gJ2YiY4Y`. Independent checks: the
+signature verifies against both anchors, every held printing resolves, and
+`previous.json` is the revision 3 pointer. Against revision 3 the tree adds
+only the manifest and one shard.
+
+| Output | Value |
+| --- | --- |
+| Signed pointer `yugioh/v2/current.json` | `48532b6ff886f9e3d49105df91e8f42e1839d9f87d109426b912b7e02572d0b1` |
+| Signed manifest | `4377fdd0e3161a2756e65c579852339973ab5fd565ccdef46a5a3ae6d47a7855` |
+| New metadata shard (1,401,557 bytes) | `8d53befd263058e129c28a4bc86fe29b4a9961ed9ac3b0467ae9d57b764d441a` |
+| `catalog-publish-metadata.json` | `029af1c728e5741b4688d2181192afb11bfd630b2cfd4fd75d2fff52b509a420` |
+| `yugioh-v2-candidate.zip` (5,109,186 bytes, asset 857255936) | `7cb980670098227170a7fe80f76b1e6808ad31b53a3311dcf164acc3064cd6e2` |
+
+**Published, 2026-12-09.** [Dry run 48405332040](https://github.com/Razorback2424/CardScanner/actions/runs/48405332040)
+proposed 2 immutable objects and the pointer (643 unchanged). After owner
+approval, [production run 48406342612](https://github.com/Razorback2424/CardScanner/actions/runs/48406342612)
+uploaded those 3 objects, verified 646 and passed cache verification. Both
+hosts read back the pointer, manifest and new shard byte-identical. The signed
+manifest is now the bundled `TradingCardScanner/YuGiOhCatalogSeed/hosted-manifest.json`.
 
 ## One Piece revision 9 publication approval
 
