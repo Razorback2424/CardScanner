@@ -44,6 +44,14 @@ Isolated centering work on `feat/centering-v1-improvements` (based on `origin/ma
 - Simulator runs performed against the pre-isolation working tree (`1bcfe714` dirty, `TradingCardScanner-ProfileLocal`, iOS 27.0 Simulator `088BA8A3-C59A-47D3-91D1-A8111F1E62B2`): `CardCenteringAnalyzerTests` 26/26, `CardCenteringGroundTruthTests` 15/15, `CardCenteringInvariantTests` (`INV-1`, bit-exact reference match, `REQ-022` timing, `REQ-043` front negative class) passed, `CenteringExportTests` 64/64, `CenteringReviewTests` 10/10, `CenteringSpatialMeasurementTests` 13/13; `ReleaseLocal` simulator build succeeded; visual zoomed-corner checks on two real white-background Pokémon cards (Pikachu `LR 41.0/59.0, TB 50.1/49.9` and Mew `LR 45.7/54.3, TB 54.2/45.8`) confirmed red outer and cyan inner alignment.
 - Remaining limitations: physical iPhone acceptance (`J08`, `DEVICE-PENDING-1..5`, 15–20 real-card smoke test, on-device latency) and independent re-annotation of `IMG_0347`/`IMG_0348`/`IMG_0780` remain open; branch has not yet been re-tested after rebasing onto `9828c895`.
 
+# 2026-12-08 — Combined device session: candidate installed on the owner's iPhone
+
+- Backups B0, B1 and B2 of the owner's full app container were taken and verified on the T7 SSD; B0's full restore was rehearsed in the simulator. The original installed build is preserved read-only.
+- Baseline (main 13aad8ac), then the candidate (2119ec27: #168 + #169), were installed under the real bundle ID with the backup-verified installer. The collection, history, inventory and price records are unchanged after both installs.
+- Candidate first launch: Pokémon v2 installed hosted manifest `0845f4b1`; One Piece v2 runs on its bundled signed revision 1.
+- Deferred by the owner to pre-release acceptance, recorded as not tested: the destructive offline fresh-install drill, extended memory testing and device benchmarking (cold-launch timings, scan and search medians).
+- No new defects. A pre-existing launch race can briefly mark One Piece unavailable on a cold first launch after an update; relaunching recovers it.
+
 # 2026-12-08 — v2 cache rules live on both hosts; combined device session prepared
 
 The owner applied the #170 cache rules in Cloudflare: staging first, then production. Rule 1, then rules 3
@@ -90,6 +98,50 @@ The owner applies the rules in the Dashboard, following `docs/plans/r2-cache-ver
 The Stage 3 runbook now records both catalogs as signed and published. It adds the two pricing acceptance runs and
 combines the One Piece and Pokémon device gates with final C4 acceptance: one baseline build, one candidate build
 and one device session.
+
+# 2026-12-08 — One Piece v2 pricing path traced; two breaks fixed
+
+Switching price preparation to `capture-r2-scopes --one-piece-v2` would have
+broken two later steps in `market-price-publication.yml`:
+
+- **R2 price publish.** `r2_catalog_publish.py --primary-prices` refused any
+  planned key under a sharded namespace before it filtered to
+  `market-prices/`, and the candidate now holds
+  `one-piece/v2/market-price-scope.json`. It now filters first.
+- **Firebase backup.** `check-catalog-scopes` compared v1 scope paths in the
+  restored site with the candidate, which no longer has a One Piece v1 scope.
+  It now checks the v1 scope against the backup site and the v2 scope against
+  R2's active `one-piece/v2` scope. It still requires the v1 scope that the
+  restore script writes for v1 rollback clients.
+
+The rest of the path reads only paths that do not change. These steps use v1
+paths on both sides, and those stay as they are: `confirm-r2-scopes`, the
+Firebase readback, `rollback_readiness.py` and
+`verify-firebase-catalogs`. Price builds carry `scopes/one-piece.json`,
+validated against their own price groups. Today the v2 scope equals the v1
+scope in all 52 groups and 3,066 products and lanes, so prices do not
+change. A new test runs the whole v2-scoped path: R2 publish (only
+`market-prices/` written; the build's scope is the v2 scope), the backup
+scope check, build-history paths, and refusal when the R2 scope moves or
+the v1 rollback scope is missing. It fails without either fix.
+
+The Cloudflare check found that the cache rules cover Yu-Gi-Oh! v2 and Magic v2
+immutable objects but not Lorcana, One Piece or Pokémon v2, which are
+`DYNAMIC`. This is recorded in `docs/catalog-delivery.md` and left unchanged.
+
+# 2026-12-08 — One Piece v2 activation prepared (not merged)
+
+The signed revision 1 manifest (`54fce004…`) is now the bundled seed
+`OnePieceCatalogSeed/hosted-manifest.json`. The build phase rebuilds exactly
+that manifest. `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority`. The
+Release gate checks the mode, the v2 pin and the bundled manifest hash. Price
+preparation reads the `one-piece/v2` scope (`capture-r2-scopes
+--one-piece-v2`). The drills keep their unsigned baseline: the fixture rebuilds
+the unsigned seed from the signed payload and checks that it hashes to the
+anchor `b2c8f414…` that production signed. The 10 One Piece v2 tests and 956
+One Piece–adjacent tests pass on the simulator, with 1 skipped. The v2 price scope went live the same day,
+in a retry from `a264b8d3` that wrote only that object. The PR merges only after the One Piece device gate
+passes (not waived) and the owner approves.
 
 # 2026-12-08 — One Piece v2 revision 1 published; scope write fixed
 

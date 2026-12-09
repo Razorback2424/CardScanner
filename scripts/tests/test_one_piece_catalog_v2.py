@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import copy
 import json
 from pathlib import Path
@@ -138,9 +139,19 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
             self.assertEqual(manifest["revision"], 1)
             self.assertEqual(manifest["reviewID"], "one-piece-v2-genesis-test")
             self.assertEqual(manifest["legacyV1AnchorSHA256"], sha256_hex(self.raw))
-            # The same anchor the shared publisher verifies revision 1 against.
-            self.assertEqual(["--bundled-anchor", manifest["checkpointBaseSHA256"]],
-                             publication.one_piece_anchors(False)[0])
+            anchor = publication.one_piece_anchors(False)[0]
+            hosted = SEED.parent / "hosted-manifest.json"
+            if hosted.is_file():
+                # After publication the app bundles the signed revision 1, which
+                # names the same unsigned anchor; later revisions anchor to it.
+                envelope = json.loads(hosted.read_bytes())
+                payload = json.loads(base64.urlsafe_b64decode(envelope["payload"] + "=" * (-len(envelope["payload"]) % 4)))
+                self.assertEqual(payload["checkpointBaseSHA256"], manifest["checkpointBaseSHA256"])
+                self.assertEqual(payload["shards"], manifest["shards"])
+                self.assertEqual(anchor, ["--bundled-anchor", sha256_hex(hosted.read_bytes())])
+            else:
+                # The same anchor the shared publisher verifies revision 1 against.
+                self.assertEqual(["--bundled-anchor", manifest["checkpointBaseSHA256"]], anchor)
             self.assertEqual(manifest["shards"], self.manifest["shards"])
             assembled = op.assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
             self.assertEqual(canonical_bytes(assembled), canonical_bytes(self.payload))
