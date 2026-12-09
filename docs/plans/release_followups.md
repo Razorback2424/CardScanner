@@ -11,6 +11,8 @@ alone does not close physical-device, app distribution, or release acceptance.
 
 **Owner decision, 2026-12-09.** Approving an engineering change does not grant permission from a data provider. Each gate below must close before ScanStash is released publicly. Development and testing continue behind the per-provider switches in [`OfflinePrefetch.swift`](../../TradingCardScanner/Services/OfflinePrefetch.swift), all of which are off in every shipped configuration. Details: [proactive offline caching](proactive-offline-caching.md).
 
+**Engineering status, 2026-12-09:** the price-feed and Magic prefetchers meet their activation requirements (#217), so these permissions, plus device validation, are what remain before activation. See [Remaining before activation](proactive-offline-caching.md#remaining-before-activation).
+
 This supersedes the "owner accepts unresolved risk" disposition for TCGCSV-derived prices in the [2026-11-21 work order](#pricing-launch-first-work-order--2026-11-21).
 
 | Gate | Closes when |

@@ -1,6 +1,6 @@
 # Proactive offline caching
 
-**Status:** current plan, 2026-12-09. The shared infrastructure ([#210](https://github.com/Razorback2424/CardScanner/pull/210)), the Magic price table ([#211](https://github.com/Razorback2424/CardScanner/pull/211)) and the unsigned Pokémon mapping candidate with its scope cap ([#212](https://github.com/Razorback2424/CardScanner/pull/212)) are merged into `main`. Every prefetch switch and the L4 scope control are off. Nothing has been signed or published. Before any switch is turned on, the [activation requirements](#before-any-prefetch-switch-is-turned-on) must be met. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
+**Status:** current plan, 2026-12-09. All engineering workstreams so far are merged into `main`: shared infrastructure (#210), the Magic price table (#211), the unsigned Pokémon mapping candidate with its scope cap (#212), the details and artwork design (#214), prefetch activation readiness (#217) and display-only offline Magic pricing in Scanner and Price Check (#218). Every prefetch switch and the L4 scope control are off. Nothing has been signed or published. What remains before activation is listed in [Remaining before activation](#remaining-before-activation): mainly commercial permissions, plus device validation. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
 
 **Goal:** the app becomes more complete offline because it is installed, not because the user opened every card. Prices first; card details and artwork later, under their own limits.
 
@@ -19,13 +19,29 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Workstream | Branch / PR | State | Gate |
 | --- | --- | --- | --- |
 | Shared infrastructure | [#210](https://github.com/Razorback2424/CardScanner/pull/210), merged 2026-12-09 (`78295de8`) | Done; all switches off. [Activation requirements](#before-any-prefetch-switch-is-turned-on) met by Workstream A | — |
-| Prefetch activation readiness (A) | [#217](https://github.com/Razorback2424/CardScanner/pull/217) | The three [activation requirements](#before-any-prefetch-switch-is-turned-on) done and tested for the price-feed and Magic bulk prefetchers through one shared `OfflinePrefetchRunGuard`; all switches stay off | L1–L5 unchanged; licensing is now the remaining activation dependency |
+| Prefetch activation readiness (A) | [#217](https://github.com/Razorback2424/CardScanner/pull/217), merged 2026-12-09 (`86741185`) | The three [activation requirements](#before-any-prefetch-switch-is-turned-on) done and tested for the price-feed and Magic bulk prefetchers through one shared `OfflinePrefetchRunGuard`; all switches stay off | L1–L5 unchanged; licensing is now the remaining activation dependency |
 | Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements met by Workstream A (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
-| Offline Magic pricing in Scanner and Price Check | Branch `claude/magic-offline-scanner-pricecheck-d0ecb6` | Implemented, display-only. Scanner receipts and Price Check show an eligible table price while the live check runs; nothing saves it. Inert while the #211 switch is off. See [below](#offline-magic-pricing-in-scanner-and-price-check-display-only) | L3 before release |
+| Offline Magic pricing in Scanner and Price Check (B) | [#218](https://github.com/Razorback2424/CardScanner/pull/218), merged 2026-12-09 (`8524ae93`) | Done, display-only. Scanner receipts and Price Check show an eligible table price while the live check runs; nothing saves it. Inert while the #211 switch is off. See [below](#offline-magic-pricing-in-scanner-and-price-check-display-only) | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | [#212](https://github.com/Razorback2424/CardScanner/pull/212), merged 2026-12-09 (`caba9730`) | Tooling merged; unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
-| Card details and thumbnails | [Design](offline-card-details-artwork.md) | Design proposed; no separate detail prefetcher unless offline validation finds a gap. Cache-first artwork display is the next candidate; no implementation or activation yet | L5; Workstream A safeguards before proactive downloads |
+| Card details and thumbnails (C) | [Design](offline-card-details-artwork.md), [#214](https://github.com/Razorback2424/CardScanner/pull/214), merged 2026-12-09 (`ff005271`) | Design done; no separate detail prefetcher unless offline validation finds a gap. Cache-first display of on-demand artwork is in progress (no proactive downloads). No thumbnail prefetcher built | L5; Workstream A safeguards before proactive downloads |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
 | v1 catalog copy removal | — | Deferred to the January 5, 2027 review | — |
+
+## Remaining before activation
+
+Engineering for the price-feed and Magic prefetchers is complete and tested on the simulator with local fixtures. Turning any switch on still needs:
+
+| Kind | What | Applies to |
+| --- | --- | --- |
+| Commercial permission | L1, L2 | Price-feed prefetch (and the R2 mirror itself) |
+| Commercial permission | L3 | Magic table, offline Magic pricing |
+| Commercial permission | L4, plus the owner's signature for Pokémon revision 3 | Wider Pokémon price distribution |
+| Commercial permission | L5, per provider and data type | Any proactive artwork download |
+| Device validation | Background-window completion, memory with the whole feed cached, and Magic ingestion time and memory on a phone (see [Not yet measured](#not-yet-measured)) | Each switch, before it is turned on |
+| Acceptance | Visual checks deferred from #211 and #218 (Browse price fallback, diagnostics rows, receipts and Price Check copy) | Consolidated offline caching acceptance session |
+| Not engineering-ready | Artwork thumbnail prefetcher (not built) | `OFFLINE_PREFETCH_THUMBNAILS` |
+
+Device validation is not required while every switch stays off.
 
 ## Step 0: measurements (2026-12-08, read-only)
 

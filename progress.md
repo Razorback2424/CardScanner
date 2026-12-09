@@ -1,3 +1,8 @@
+# 2026-12-09 — Proactive offline caching: closeout of Workstreams A, B and C
+
+- Merged: #214 (details and artwork design, `ff005271`), #217 (prefetch activation readiness, `86741185`) and #218 (display-only offline Magic pricing, `8524ae93`). The tracker now records each as done and lists [what remains before activation](docs/plans/proactive-offline-caching.md#remaining-before-activation): commercial permissions L1–L5, the owner's signature for Pokémon revision 3, device validation for each switch, and the deferred acceptance screenshots.
+- Every `OFFLINE_PREFETCH_*` switch and the L4 scope stay off. Nothing signed or published. Documentation only; no new testing for the closeout.
+
 # 2026-12-09 — Offline Magic pricing in Scanner and Price Check (display-only)
 
 - Branch `claude/magic-offline-scanner-pricecheck-d0ecb6`. Scanner receipts and Price Check show an eligible price from the #211 Magic table while no usable quote exists, including while the live check runs. Read only through `MagicPriceAdapter.offlineQuote`. No new cache, no new authority, no read-API change. Inert while `OFFLINE_PREFETCH_MAGIC_BULK` is off.
