@@ -763,12 +763,12 @@ def _aws_r2_helpers(bucket, account_id):
 def verify_live(origin=ALLOWED_STAGING_ORIGIN, *, fetch=fetch_canonical,
                 probe_missing=False, put_object=None, delete_object=None,
                 inspect_rules=False, zone_id=None, read_token=None,
-                firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES,
+                hosting_rules_path=r2.DEFAULT_HOSTING_RULES, rules_path=DEFAULT_RULES,
                 sleep=time.sleep):
     origin = origin.rstrip("/")
     if origin != ALLOWED_STAGING_ORIGIN:
         raise ValueError(f"Live verification is restricted to staging origin {ALLOWED_STAGING_ORIGIN}")
-    hosting_rules = r2.HostingRules.load()
+    hosting_rules = r2.HostingRules.load(hosting_rules_path)
     report = {
         "origin": origin,
         "checkedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -962,7 +962,9 @@ def main(argv=None):
 
     live_cmd = commands.add_parser("live", help="Verify live staging cache behavior against R2 staging")
     live_cmd.add_argument("--origin", default=ALLOWED_STAGING_ORIGIN)
-    live_cmd.add_argument("--firebase-config", type=Path, default=DEFAULT_FIREBASE)
+    live_cmd.add_argument("--hosting-rules", "--firebase-config", dest="hosting_rules", type=Path,
+                          default=r2.DEFAULT_HOSTING_RULES,
+                          help="Header rules (default publisher/r2-hosting-rules.json; a firebase.json also works)")
     live_cmd.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     live_cmd.add_argument("--probe-missing-object", action="store_true",
                           help="Run authorized staging missing-object negative-cache probe (requires R2 creds)")
@@ -1017,7 +1019,7 @@ def main(argv=None):
             inspect_rules=args.inspect_cloudflare_rules,
             zone_id=args.cloudflare_zone_id,
             read_token=args.cloudflare_rules_read_token,
-            firebase_path=args.firebase_config,
+            hosting_rules_path=args.hosting_rules,
             rules_path=args.rules,
         )
         if args.report:
