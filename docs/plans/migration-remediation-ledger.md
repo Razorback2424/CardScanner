@@ -68,7 +68,7 @@ combined v2 pricing publication passes.
 | A2 | Multiple decoded catalog generations in memory | open | Measure | | |
 | A3 | Unbounded reference quote storage | deferred | Input to the planned offline-caching project; no speculative database move | | |
 | D13c | Pokémon validated-content retention | open | | | |
-| R1 | Repeated scans of historical R2 price builds | no change needed | Measured 2026-12-08 on run 48185463573: the inventory step takes 6 s (job 15 s), against 664 s for the R2 publish and 1,095 s for the Firebase restore. | Run timings | |
+| R1 | Repeated scans of historical R2 price builds | open | | | |
 | N3 | Full Yu-Gi-Oh! catalog download per scope projection (up to 4 per run) | open | Compact, signature-verified, pointer-bound scope; with N2 | | |
 | — | Dead code and maintainability candidates (shared seed helpers, One Piece owner resources, Yu-Gi-Oh! `baselineCatalogProvider`, Magic rollout scaffolding, pricing helpers, ModelContext allocations, Pokémon v2 diagnostics, signing tools, cache verification across five games, documentation) | open | Reference-checked removals only | | |
 
