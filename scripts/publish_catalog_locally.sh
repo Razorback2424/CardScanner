@@ -60,6 +60,35 @@ evidence_root=${CATALOG_EVIDENCE_ROOT:-/Volumes/T7/CodexBuild/catalog-publicatio
 freeze_state="$evidence_root/.github-write-freeze"
 
 environment_api() { echo "repos/$REPO_SLUG/environments/$1"; }
+# D9: a freeze record is written whole or not at all. Each record is written
+# before anything it describes is changed, so a missing record means nothing
+# was changed yet and it is safe to record it again. A record that fails its
+# check is never trusted as the original state.
+write_record() {  # write_record <dest> <jq check> [JSON args]; reads JSON on stdin
+  local dest=$1 check=$2 tmp
+  shift 2
+  tmp=$(mktemp "$dest.partial.XXXXXX")
+  if ! cat > "$tmp" || ! jq -e "$check" "$tmp" --jsonargs "$@" >/dev/null 2>&1; then
+    rm -f "$tmp"
+    die "could not record $(basename "$dest") completely; nothing it describes was changed"
+  fi
+  mv "$tmp" "$dest"
+}
+WORKFLOW_RECORD_CHECK='type == "object" and length == $ARGS.positional[0] and all(.[]; type == "string" and length > 0)'
+ENVIRONMENT_RECORD_CHECK='type == "object" and has("deployment_branch_policy") and has("branch_policies") and (.branch_policies | type == "array")'
+require_record() {  # require_record <file> <jq check> [args]
+  local file=$1 check=$2; shift 2
+  jq -e "$check" "$file" --jsonargs "$@" >/dev/null 2>&1 \
+    || die "$file is not a complete freeze record; restore the settings by hand before freezing again"
+}
+# R9: freeze, thaw and publish exclude each other through one lock.
+lock=''
+trap '[ -z "$lock" ] || rmdir "$lock"' EXIT
+take_lock() {
+  mkdir "$evidence_root/.production-lock" 2>/dev/null \
+    || die "another local publication or freeze change holds $evidence_root/.production-lock"
+  lock="$evidence_root/.production-lock"
+}
 # The restorable settings of an environment, normalized for exact comparison.
 environment_settings() {
   local env=$1
@@ -122,18 +151,27 @@ check_freeze() {
 case "${1:-}" in
   freeze)
     mkdir -p "$freeze_state"
+    take_lock
     # A state recorded by an earlier, interrupted freeze is kept: it is the original.
-    if [ ! -f "$freeze_state/workflows.json" ]; then
+    if [ -f "$freeze_state/workflows.json" ]; then
+      require_record "$freeze_state/workflows.json" "$WORKFLOW_RECORD_CHECK" "${#WRITE_WORKFLOWS[@]}"
+    else
       for workflow in "${WRITE_WORKFLOWS[@]}"; do
-        jq -n --arg w "$workflow" --arg s "$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)" '{($w): $s}'
-      done | jq -sS add > "$freeze_state/workflows.json"
+        state=$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state) || state=''
+        jq -n --arg w "$workflow" --arg s "$state" '{($w): $s}'
+      done | jq -sS add | write_record "$freeze_state/workflows.json" "$WORKFLOW_RECORD_CHECK" "${#WRITE_WORKFLOWS[@]}"
     fi
     for workflow in "${WRITE_WORKFLOWS[@]}"; do
       [ "$(gh api "repos/$REPO_SLUG/actions/workflows/$workflow" --jq .state)" = disabled_manually ] \
         || gh api -X PUT "repos/$REPO_SLUG/actions/workflows/$workflow/disable"
     done
     for env in "${FROZEN_ENVIRONMENTS[@]}"; do
-      [ -f "$freeze_state/$env.json" ] || environment_settings "$env" > "$freeze_state/$env.json"
+      if [ -f "$freeze_state/$env.json" ]; then
+        require_record "$freeze_state/$env.json" "$ENVIRONMENT_RECORD_CHECK"
+      else
+        settings=$(environment_settings "$env") || die "could not read $env; nothing was changed for it"
+        write_record "$freeze_state/$env.json" "$ENVIRONMENT_RECORD_CHECK" <<<"$settings"
+      fi
       frozen=$(jq '.can_admins_bypass = false
         | .deployment_branch_policy = {protected_branches: false, custom_branch_policies: true}' "$freeze_state/$env.json")
       put_environment "$env" "$frozen"
@@ -144,8 +182,14 @@ case "${1:-}" in
   check-freeze) check_freeze; exit 0 ;;
   thaw)
     [ -d "$freeze_state" ] || die "no recorded GitHub write freeze"
-    [ ! -d "$evidence_root/.production-lock" ] || die "a local publication holds $evidence_root/.production-lock"
+    take_lock
+    require_record "$freeze_state/workflows.json" "$WORKFLOW_RECORD_CHECK" "${#WRITE_WORKFLOWS[@]}"
+    # An environment without a record was never changed by an interrupted freeze.
     for env in "${FROZEN_ENVIRONMENTS[@]}"; do
+      [ ! -f "$freeze_state/$env.json" ] || require_record "$freeze_state/$env.json" "$ENVIRONMENT_RECORD_CHECK"
+    done
+    for env in "${FROZEN_ENVIRONMENTS[@]}"; do
+      [ -f "$freeze_state/$env.json" ] || continue
       original=$(cat "$freeze_state/$env.json")
       set_branch_policies "$env" "$(jq '.branch_policies' <<<"$original")"
       put_environment "$env" "$original"
@@ -204,8 +248,7 @@ exec > >(tee "$work/run.log") 2>&1
 echo "== $game $operation from $commit, evidence in $work"
 
 if [ "$operation" = publish ]; then
-  mkdir "$evidence_root/.production-lock" 2>/dev/null || die "another local publication holds $evidence_root/.production-lock"
-  lock="$evidence_root/.production-lock"
+  take_lock
   check_freeze
   [[ "$approved_pointer" =~ ^[a-f0-9]{64}$ ]] || die "--approved-pointer is required"
   [ -f "$approved_receipt" ] || die "--approved-receipt is required"
@@ -396,7 +439,9 @@ inventory="$work/r2-verified-builds.json"
 python3 -u scripts/market_price_rollback.py sync-r2 --site-root "$site" --r2-inventory "$inventory" \
   --state-file "$work/firebase-v2-deploy-state.json"
 if [ "$operation" = publish ]; then
-  service_account=$(mktemp "$work/firebase-service-account.XXXXXX")
+  # R9: the 0600 credential file lives in the per-user temporary directory,
+  # never beside the persistent evidence, so a crash cannot leave it there.
+  service_account=$(mktemp "${TMPDIR:-/tmp}/firebase-service-account.XXXXXX")
   json_secret scanstash-firebase-service-account > "$service_account"
   export GOOGLE_APPLICATION_CREDENTIALS="$service_account"
   firebase target:apply hosting production scanstash-catalog-prod --project scanstash-catalog-prod
