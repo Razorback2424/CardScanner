@@ -1,10 +1,10 @@
 # Offline card details and artwork
 
-**Status:** draft design, 2026-12-09. Measurement and design only; nothing implemented. Every prefetch switch stays off. Tracker: [proactive offline caching](proactive-offline-caching.md). Release gate: L5 in [release follow-ups](release_followups.md#commercial-data-use-release-gates--2026-12-09).
+**Status:** design closeout proposal, 2026-12-09. Measurement and design only; nothing implemented. The original measurements and source review are from `e80991bd`; no new simulator or device validation is claimed. Every prefetch switch stays off. Tracker: [proactive offline caching](proactive-offline-caching.md). Release gate: L5 in [release follow-ups](release_followups.md#commercial-data-use-release-gates--2026-12-09).
 
 ## Summary
 
-- **Card details are already offline for all five games.** Yu-Gi-Oh!, One Piece and Lorcana build Browse details entirely from their local catalogs. Pokémon and Magic show `BrowseCatalog.installedDetails(for:)` from the signed catalog while the live request runs. The only fields the live request adds are prices (covered by the price workstreams and L1–L4) and, for Pokémon, TCGdex `variantsDetailed` stamp hints, which the signed checklist's projected variants already supersede. **Recommendation: build no card-details prefetcher.** Leave `OFFLINE_PREFETCH_CARD_DETAILS` unused and close that item after a short offline check of both detail fallbacks.
+- **The prior source review found local card details for all five games.** Yu-Gi-Oh!, One Piece and Lorcana build Browse details entirely from their local catalogs. Pokémon and Magic show `BrowseCatalog.installedDetails(for:)` from the signed catalog while the live request runs. The only fields the live request adds are prices (covered by the price workstreams and L1–L4) and, for Pokémon, TCGdex `variantsDetailed` stamp hints, which the signed checklist's projected variants already supersede. **Decision: do not build a separate card-details prefetcher unless validation finds a meaningful missing field.** Leave `OFFLINE_PREFETCH_CARD_DETAILS` disabled; confirm existing offline details across all five games in consolidated acceptance.
 - **Artwork is the real gap.** One disk cache, `CatalogImageCache` (`Caches/BrowseArtworkCache`, 60 MiB LRU, raw source bytes keyed by URL), holds every image the user has seen. Nothing is fetched ahead of need.
 - **Owned-card thumbnails are affordable**: about 14–61 KB each depending on provider, so 2,000 owned cards cost about 30–120 MB. Prefetching every thumbnail in a game is not (for example 46,962 Yu-Gi-Oh! printings × 20 KB ≈ 0.94 GB).
 
@@ -52,12 +52,12 @@ Reuse `CatalogImageCache`, the `.artworkThumbnails` switch, the background proce
 | Priority | Category | Content | Limit |
 | --- | --- | --- | --- |
 | 1 | Card details | None needed (catalogs cover it) | 0 MB |
-| 2 | Owned-card thumbnails | Thumbnail URL of each owned printing, most valuable first | 40 MB |
-| 3 | Recently browsed sets | Thumbnails of the last few sets opened in Browse | 20 MB |
+| 2 | Owned-card thumbnails | Deduplicated thumbnail URLs for owned printings, prioritized within available headroom | up to 40 MB |
+| 3 | Recently browsed sets | Thumbnails of recently browsed sets, only after owned-card needs | up to 20 MB |
 | 4 | Wider coverage | Only for providers cleared under L5 | 0 MB until cleared |
 | — | Full-size artwork | On demand only | existing LRU |
 
-The artwork cache cap rises from 60 MiB to 60 MiB of viewed artwork plus at most 60 MB of prefetched thumbnails, both inside the measured 300 MB.
+The existing 60 MiB artwork-cache cap stays unchanged. The 40 MB and 20 MB figures are provisional ceilings for speculative owned-card and recent-set thumbnails inside that same cache and the shared 300 MB replaceable-storage budget; they are not reserved space or additional allowances. Viewed artwork keeps priority. Prefetch uses only free headroom, evicts no viewed artwork, and stops rather than forcing coverage. A larger artwork cache requires a separate owner decision. One Piece's single-size images are not a thumbnail feed and remain on demand pending rights and a bounded design.
 
 ## Licensing (L5)
 
@@ -68,18 +68,20 @@ The artwork cache cap rises from 60 MiB to 60 MiB of viewed artwork plus at most
 | TCGdex (Pokémon) | images | Not covered by the database's MIT license; owned only, pending rights |
 | Bandai (One Piece) | official card images | Deferred (L5 already says so) |
 | Ravensburger (Lorcana) | official card images | Owned only, pending rights |
+| CardTrader (Lorcana) | one catalog image | No prefetch until rights established |
+| pokemontcg.io and Scrydex (Pokémon) | catalog image URLs | No proactive fetch until source-specific rights and retirement/replacement plan are established |
 
-### New questions for the owner
+### Permission and provider-retirement requirements
 
-1. May any provider's thumbnails be cached ahead of need for owned cards, or does that also need written permission per provider?
-2. Lorcana uses Ravensburger's image API and one CardTrader image; neither is listed under L5 today.
-3. Some Pokémon checklist entries use `images.pokemontcg.io` and `images.scrydex.com`; are these in scope for L5 or due to be replaced with the pokemontcg.io work by February 15, 2027?
+- L5 applies to all proactive artwork downloads, including owned-card-only prefetch. Clear applicable published license terms or written permission can establish rights; ordinary on-demand access alone cannot. Existing on-demand use is not automatically cleared by this design.
+- Record Ravensburger and CardTrader separately for Lorcana, and `images.pokemontcg.io` and `images.scrydex.com` separately for Pokémon. No permission is claimed for any of them here.
+- Inventory pokemontcg.io image dependencies in the existing February 15, 2027 retirement work. Verify Scrydex separately; do not assume it is covered by the pokemontcg.io retirement. Preserve existing printing identities when replacing image sources.
 
 ## Implementation steps (follow-up, after review)
 
-1. Cache-first candidate order in `CatalogCachedImage` and the Pokémon `low.webp` thumbnail switch (no prefetch; useful on its own).
+1. Design and validate cache-first candidate selection in `CatalogCachedImage` (no prefetch; preserve full-resolution detail on demand). Evaluate Pokémon `low.webp` independently for provider compatibility, image identity, visual quality, decode cost and savings before any production format change.
 2. Speculative retention mark and separate prefetched byte limit in `CatalogImageCache`, with tests mirroring `PriceGroupRetentionTests`.
-3. Owned-card thumbnail prefetcher behind `.artworkThumbnails`, run after the price steps, with the activation requirements (Wi-Fi rechecked per request, budget rechecked during the run).
+3. Owned-card thumbnail prefetcher behind `.artworkThumbnails`, run after the price steps, building on completed Workstream A network, power, storage and cancellation safeguards. L5 must clear for each provider before activation.
 4. Recently browsed sets, after step 3 is measured on a device.
 
 ## Not measured
