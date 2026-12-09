@@ -164,6 +164,30 @@ struct TCGCSVPriceManifest: Codable, Sendable {
         }
         return entry
     }
+
+    /// Groups the build publishes in full: both products and prices, in the
+    /// manifest's order. Never derived from anything but the verified manifest.
+    var completeGroups: [(category: Int, group: Int, byteCount: Int)] {
+        var bytes: [String: (category: Int, group: Int, resources: Set<String>, byteCount: Int)] = [:]
+        for file in files {
+            let parts = file.path.split(separator: "/")
+            guard parts.count == 4, parts[0] == "tcgplayer", ["products", "prices"].contains(parts[3]),
+                  let category = Int(parts[1]), let group = Int(parts[2]), category > 0, group > 0 else { continue }
+            let key = "\(category)-\(group)"
+            var entry = bytes[key] ?? (category, group, [], 0)
+            entry.resources.insert(String(parts[3]))
+            entry.byteCount += file.byteCount
+            bytes[key] = entry
+        }
+        var seen = Set<String>()
+        return files.compactMap { file in
+            let parts = file.path.split(separator: "/")
+            guard parts.count == 4, let category = Int(parts[1]), let group = Int(parts[2]) else { return nil }
+            let key = "\(category)-\(group)"
+            guard let entry = bytes[key], entry.resources.count == 2, seen.insert(key).inserted else { return nil }
+            return (category, group, entry.byteCount)
+        }
+    }
 }
 
 struct TCGCSVPricePublication: Sendable {
@@ -181,7 +205,31 @@ struct TCGCSVPricePublication: Sendable {
 
 /// Large provider group files are replaceable. Individual quotes live in
 /// PriceStore and ReferenceQuoteStore, outside this eviction policy.
+///
+/// Each group is stored once. A group written ahead of need is marked
+/// speculative with an extended attribute on its own file; the first ordinary
+/// read clears the mark. Only a write for real use evicts, and it removes
+/// speculative groups before any group the collection or the user has used.
+/// A speculative write evicts nothing: it uses free space or is refused.
 struct TCGCSVSnapshotFiles {
+    enum Retention: Sendable, Equatable {
+        /// Downloaded for a collection refresh or a screen the user opened.
+        case protected
+        /// Downloaded ahead of need and not read since.
+        case speculative
+    }
+
+    struct Usage: Sendable, Equatable {
+        var groupCount = 0
+        var byteCount = 0
+        var speculativeGroupCount = 0
+        var speculativeByteCount = 0
+    }
+
+    static let productPricesDirectoryName = "TCGCSVProductPrices-v1"
+    static let productPricesByteLimit = 128 * 1_024 * 1_024
+    static let speculativeAttribute = "com.scanstash.retention.speculative"
+
     let directory: URL
     let legacyDirectory: URL?
     let byteLimit: Int
@@ -211,20 +259,43 @@ struct TCGCSVSnapshotFiles {
         return value
     }
 
+    /// Reads a group without counting as use: no access-date change and no
+    /// promotion. Only prefetch uses this, to decide whether a group is current.
+    func peek<Value: Decodable>(_ name: String, maxBytes: Int) -> Value? {
+        guard let handle = try? FileHandle(forReadingFrom: directory.appendingPathComponent(name)) else { return nil }
+        defer { try? handle.close() }
+        guard let data = try? handle.read(upToCount: maxBytes + 1), data.count <= maxBytes else { return nil }
+        return try? JSONDecoder().decode(Value.self, from: data)
+    }
+
     /// Marks a group as recently used for the LRU eviction in `save`. Throttled
     /// so frequent in-memory hits do not turn into a file write per request.
     func touch(_ name: String) {
         let url = directory.appendingPathComponent(name)
+        // Any ordinary read is real use: protect the group from speculative
+        // eviction, unthrottled, before the access-date throttle below.
+        if Self.isSpeculative(url) { Self.setSpeculative(false, at: url) }
         guard let lastAccess = try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
               Date.now.timeIntervalSince(lastAccess) >= TCGCSVPriceMirror.refreshAfter else { return }
         try? FileManager.default.setAttributes([.modificationDate: Date.now], ofItemAtPath: url.path)
     }
 
     @discardableResult
-    func save(_ data: Data, as name: String) -> Bool {
+    func save(_ data: Data, as name: String, retention: Retention = .protected) -> Bool {
         guard data.count <= byteLimit else { return false }
         let files = FileManager.default
         let destination = directory.appendingPathComponent(name)
+        // Refreshing a group ahead of need must not demote one already in use.
+        let marksSpeculative = retention == .speculative
+            && (!files.fileExists(atPath: destination.path) || Self.isSpeculative(destination))
+        // A write made ahead of need evicts nothing, speculative groups
+        // included. It fits in the free space it finds, or it is not made, so
+        // the group it would replace stays intact.
+        if retention == .speculative, byteLimit != .max {
+            let held = entries()
+            let replaced = held.first { $0.url.lastPathComponent == name }?.size ?? 0
+            guard held.reduce(0, { $0 + $1.size }) - replaced + data.count <= byteLimit else { return false }
+        }
         do {
             var root = directory
             try files.createDirectory(at: root, withIntermediateDirectories: true)
@@ -235,24 +306,75 @@ struct TCGCSVSnapshotFiles {
             }
             try data.write(to: destination, options: .atomic)
         } catch { return false }
+        // An atomic write replaces the file, so it starts without the mark.
+        if marksSpeculative { Self.setSpeculative(true, at: destination) }
         if let legacyDirectory { try? files.removeItem(at: legacyDirectory.appendingPathComponent(name)) }
-        guard byteLimit != .max else { return true }
-        let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey]
-        let entries = (try? files.contentsOfDirectory(at: directory, includingPropertiesForKeys: Array(keys),
-            options: .skipsHiddenFiles)) ?? []
-        let snapshots = entries.compactMap { url -> (url: URL, size: Int, accessed: Date)? in
-            guard url.pathExtension == "json", let values = try? url.resourceValues(forKeys: keys),
-                  values.isRegularFile == true, let size = values.fileSize else { return nil }
-            return (url, size, values.contentModificationDate ?? .distantPast)
-        }
+        // Only a write for real use (a collection refresh or a screen the user
+        // opened) may evict. It removes speculative groups before any group
+        // in use, least recently used first.
+        guard byteLimit != .max, retention == .protected else { return true }
+        let snapshots = entries()
         var total = snapshots.reduce(0) { $0 + $1.size }
         guard total > byteLimit else { return true }
-        for entry in snapshots.sorted(by: { ($0.accessed, $0.url.lastPathComponent) < ($1.accessed, $1.url.lastPathComponent) })
-            where entry.url != destination {
+        let byAccess = snapshots.sorted { ($0.accessed, $0.url.lastPathComponent) < ($1.accessed, $1.url.lastPathComponent) }
+        for entry in byAccess where entry.speculative && entry.url != destination {
+            if (try? files.removeItem(at: entry.url)) != nil { total -= entry.size }
+            if total <= byteLimit { return true }
+        }
+        for entry in byAccess where !entry.speculative && entry.url != destination {
             if (try? files.removeItem(at: entry.url)) != nil { total -= entry.size }
             if total <= byteLimit { break }
         }
         return true
+    }
+
+    /// Group files on disk, read-only. Diagnostics use this to report what the
+    /// device holds without loading any group.
+    func usage() -> Usage {
+        entries().reduce(into: Usage()) { usage, entry in
+            usage.groupCount += 1
+            usage.byteCount += entry.size
+            if entry.speculative {
+                usage.speculativeGroupCount += 1
+                usage.speculativeByteCount += entry.size
+            }
+        }
+    }
+
+    func retention(of name: String) -> Retention? {
+        let url = directory.appendingPathComponent(name)
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return Self.isSpeculative(url) ? .speculative : .protected
+    }
+
+    private func entries() -> [(url: URL, size: Int, accessed: Date, speculative: Bool)] {
+        let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey]
+        let urls = (try? FileManager.default.contentsOfDirectory(at: directory,
+            includingPropertiesForKeys: Array(keys), options: .skipsHiddenFiles)) ?? []
+        return urls.compactMap { url in
+            guard url.pathExtension == "json", let values = try? url.resourceValues(forKeys: keys),
+                  values.isRegularFile == true, let size = values.fileSize else { return nil }
+            return (url, size, values.contentModificationDate ?? .distantPast, Self.isSpeculative(url))
+        }
+    }
+
+    static func isSpeculative(_ url: URL) -> Bool {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return false }
+            return getxattr(path, speculativeAttribute, nil, 0, 0, 0) >= 0
+        }
+    }
+
+    static func setSpeculative(_ speculative: Bool, at url: URL) {
+        url.withUnsafeFileSystemRepresentation { path in
+            guard let path else { return }
+            if speculative {
+                var marker: UInt8 = 1
+                _ = setxattr(path, speculativeAttribute, &marker, 1, 0, 0)
+            } else {
+                _ = removexattr(path, speculativeAttribute, 0)
+            }
+        }
     }
 }
 
@@ -584,7 +706,8 @@ actor TCGCSVProductPriceSource {
         self.session = session; self.baseURL = baseURL
         self.snapshots = RecentSnapshots(limit: memoryGroupLimit)
         self.files = cacheDirectory.map { TCGCSVSnapshotFiles(directory: $0, legacyDirectory: nil, byteLimit: .max) }
-            ?? .live("TCGCSVProductPrices-v1", byteLimit: 128 * 1_024 * 1_024)
+            ?? .live(TCGCSVSnapshotFiles.productPricesDirectoryName,
+                     byteLimit: TCGCSVSnapshotFiles.productPricesByteLimit)
         self.now = now
         self.spacing = spacing
         self.marker = marker ?? (baseURL == TCGCSVPriceMirror.baseURL && session === TCGCSVPriceMirror.session
@@ -661,6 +784,58 @@ actor TCGCSVProductPriceSource {
 
     private func load(group: GroupKey, name: String) -> Snapshot? {
         files.read(name, maxBytes: 16 * 1_024 * 1_024) { (try? validate($0, group: group)) != nil }
+    }
+
+    // MARK: Prefetch
+
+    enum PrefetchOutcome: Sendable, Equatable {
+        case downloaded(byteCount: Int)
+        /// The device already holds this build's group.
+        case alreadyCurrent
+        /// A price lookup is downloading it right now; that lookup owns it.
+        case inUse
+        /// Saving it would have displaced a group in use.
+        case refusedForSpace
+    }
+
+    /// The publication prefetch works from. Only a v2 manifest qualifies,
+    /// because it binds every file to its byte count and hash.
+    func prefetchManifest() async throws -> TCGCSVPriceManifest {
+        guard let manifest = try await marker.currentPublication().manifest else {
+            throw PriceQuoteError.providerUnavailable
+        }
+        return manifest
+    }
+
+    /// Downloads one group ahead of need through the same verified path as a
+    /// price lookup and stores it as speculative. It answers no price, leaves
+    /// the in-memory working set alone, and never demotes a group in use.
+    /// A group already at `manifest.build` is skipped, so an interrupted run
+    /// resumes where it stopped.
+    func prefetch(category: Int, group: Int, manifest: TCGCSVPriceManifest) async throws -> PrefetchOutcome {
+        guard category > 0, group > 0 else { throw PriceQuoteError.identityMismatch }
+        let key = GroupKey(category: category, group: group)
+        let name = "\(category)-\(group).json"
+        if pending.keys.contains(where: { $0.group == key }) { return .inUse }
+        let held: Snapshot? = snapshots[key] ?? files.peek(name, maxBytes: 16 * 1_024 * 1_024)
+        if let held, held.legacyPositiveOnly != true, held.verifiedBuildID == manifest.build { return .alreadyCurrent }
+
+        // The feed may have moved on since the run started; stop rather than
+        // fill the cache with a build lookups will no longer accept.
+        let publication = try await marker.currentPublication()
+        guard publication.manifest?.build == manifest.build else { throw PriceQuoteError.providerUnavailable }
+        let value: Snapshot
+        do {
+            value = try await downloadGroup(key, expectedBuild: publication)
+        } catch is BuildMismatch {
+            throw PriceQuoteError.providerUnavailable
+        }
+        try Task.checkCancellation()
+        if pending.keys.contains(where: { $0.group == key }) { return .inUse }
+        if let latest = snapshots[key], latest.verifiedBuildID == value.verifiedBuildID { return .alreadyCurrent }
+        let bytes = try JSONEncoder().encode(value)
+        guard files.save(bytes, as: name, retention: .speculative) else { return .refusedForSpace }
+        return .downloaded(byteCount: bytes.count)
     }
 
     private typealias SnapshotResult = (value: Snapshot, revalidationFailed: Bool)

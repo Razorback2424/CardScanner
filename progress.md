@@ -1,3 +1,31 @@
+# 2026-12-09 — Proactive offline caching: owner decisions and prefetch infrastructure
+
+- The owner separated engineering approvals from commercial data-use permissions. The permissions are now release gates L1–L5 in [`docs/plans/release_followups.md`](docs/plans/release_followups.md#commercial-data-use-release-gates--2026-12-09). L1 makes rights for the existing R2 price mirror a release requirement, superseding the 2026-11-21 "accept unresolved risk" disposition.
+- On branch `offline-price-coverage-step1`:
+  - Per-provider prefetch switches (`OfflinePrefetchSource`), off in every configuration.
+  - `OfflinePriceFeedPrefetcher` runs at the end of the existing background processing task:
+    - Wi-Fi only, yields to the app, stops before the 300 MB budget
+    - verified v2 manifest only; speculative writes only
+    - an interrupted run resumes by skipping groups already at the current build
+  - The diagnostics screen shows each switch and the last prefetch run.
+- Tests used the local fixture server only; nothing ran against the live feed. ProfileLocal, iPhone 17 / iOS 27.0 simulator, filtered run: 302 run across `OfflinePriceFeedPrefetchTests`, `PriceGroupRetentionTests`, `PriceAvailabilityStateTests`, `PokemonTCGCSVPriceTests`, `PricingTests`, `QuoteCacheTests`, `CollectionStoreContinuityTests`, `BackgroundPriceRefreshSurfaceTests` and `ViewConstructionSmokeTests`. 301 passed, 1 skipped (opt-in), 0 failed.
+
+# 2026-12-09 — Proactive offline caching: Step 0 and Step 1
+
+- Step 0 recorded in [`docs/plans/proactive-offline-caching.md`](docs/plans/proactive-offline-caching.md):
+  - The whole R2 price feed is 692 groups, 13.5 MB raw (about 12 MB stored, about 1.4 MB over the network).
+  - Pokémon has only the 7 reviewed groups in the feed.
+  - Orphaned One Piece v1 catalog copies (about 100 MB) are the main storage cost.
+  - Licensing and v1-retirement decisions are listed for the owner.
+- Step 1 on branch `offline-price-coverage-step1` (from `main` `b7922de3`):
+  - one five-state price classifier (`PriceDisplay.availability`)
+  - speculative-first group eviction, marked with an extended attribute on each group file
+  - Settings → Diagnostics → Offline Availability
+- ProfileLocal, iPhone 17 / iOS 27.0 simulator, filtered runs:
+  - `PriceAvailabilityStateTests`, `PriceGroupRetentionTests`, `QuoteCacheTests`: 62 passed.
+  - `PricingTests`, `PokemonTCGCSVPriceTests`, `LorcanaPricingTests`, `YuGiOhPricingTests`, `ViewConstructionSmokeTests`: 256 run, 248 passed, 8 skipped (opt-in tests skipped by default), 0 failed.
+- The new screen has not been inspected visually or on a device.
+
 # 2026-12-09 — Pokémon revision 2 published and final closeout
 
 - Pokémon v2 revision 2 was published in [run 48292072979](https://github.com/Razorback2424/CardScanner/actions/runs/48292072979) (dry run 48290617734; the first dry run was refused at the publish gate after `main` moved, and the rerun's receipt was byte-identical). Both hosts serve pointer `1abf5ca8…`; 203 files hash-verify on each; revision 1 stays available for rollback. 299 of 301 mappings are priced live.

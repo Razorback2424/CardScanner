@@ -6,6 +6,10 @@ QA checklists, and simulator evidence so that an old “pending” note is not
 mistaken for a current defect—and a real validation gap is not lost in the
 history.
 
+## December 9, 2026 — commercial data-use release gates
+
+The [2026-11-21 pricing work order](release_followups.md#pricing-launch-first-work-order--2026-11-21) recorded that the owner accepted unresolved TCGCSV upstream risk for launch and would act only if triggered. On 2026-12-09 the owner reversed this: rights for the existing R2 price mirror, and for any wider on-device retention, are now release requirements. The [data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09) are current. The November row stays for history. Engineering approvals in the [proactive offline caching plan](proactive-offline-caching.md) do not grant provider permission.
+
 ## December 7, 2026 — catalog migration
 
 The [catalog delivery reference](../catalog-delivery.md) describes the live

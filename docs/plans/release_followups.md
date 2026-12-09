@@ -7,6 +7,20 @@ catalog (revision 7) is reported live in the
 November 10/11 items below retain their original planning dates; publication
 alone does not close physical-device, app distribution, or release acceptance.
 
+## Commercial data-use release gates — 2026-12-09
+
+**Owner decision, 2026-12-09.** Approving an engineering change does not grant permission from a data provider. Each gate below must close before ScanStash is released publicly. Development and testing continue behind the per-provider switches in [`OfflinePrefetch.swift`](../../TradingCardScanner/Services/OfflinePrefetch.swift), all of which are off in every shipped configuration. Details: [proactive offline caching](proactive-offline-caching.md).
+
+This supersedes the "owner accepts unresolved risk" disposition for TCGCSV-derived prices in the [2026-11-21 work order](#pricing-launch-first-work-order--2026-11-21).
+
+| Gate | Closes when |
+| --- | --- |
+| L1. Existing R2 price mirror | Written permission, or a licensed replacement, covers serving TCGplayer-derived prices (via TCGCSV) from our R2 mirror to customer devices. TCGCSV's guidance does not override TCGplayer's API terms, and affiliate approval does not grant pricing rights. Avenues: written clarification from TCGplayer through the existing affiliate relationship; JustTCG's published paid-plan commercial terms. |
+| L2. Whole-feed retention on phones | L1 also covers downloading and keeping the whole feed on each phone ahead of need. Until then `OFFLINE_PREFETCH_PRICE_FEED` stays off. |
+| L3. Scryfall-derived Magic data | Scryfall's terms and the Wizards Fan Content Policy are satisfied. Card information, current prices and offline access to them stay free; paid tiers charge only for features we built ourselves. |
+| L4. Wider Pokémon price distribution | Data-use rights cover any Pokémon groups added to the distributed feed beyond today's reviewed mappings. Mapping work may proceed now. |
+| L5. Artwork and card details | Rights are confirmed per provider and per data type before broad prefetch. Pokémon artwork is not covered by the MIT license on TCGdex's database. One Piece artwork caching is deferred. Full-size artwork stays on demand. |
+
 ## Pricing launch-first work order — 2026-11-21
 
 **Current authority:** [launch contract](../release/launch-contract.md#launch-first-existing-source-decision-and-acknowledged-risk-2026-11-21).
