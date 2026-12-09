@@ -19,7 +19,8 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Workstream | Branch / PR | State | Gate |
 | --- | --- | --- | --- |
 | Shared infrastructure | `offline-price-coverage-step1`, [#210](https://github.com/Razorback2424/CardScanner/pull/210) | In review; all switches off | — |
-| Magic compact offline price table | `claude/magic-offline-price-table-13a6ad` (from #210) | Built and tested with local fixtures, switch off. Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
+| Magic compact offline price table | `claude/magic-offline-price-table-13a6ad`, [#211](https://github.com/Razorback2424/CardScanner/pull/211) (stacked on #210) | Approved for integration after #210; switch off; display-only. Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
+| Offline Magic pricing in Scanner and Price Check | — (after #211) | Not started. Reuses the #211 table through `MagicPriceAdapter.offlineQuote`; no new cache | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | `pokemon-mapping-expansion` (from #210) | Started 2026-12-09 | L4 before the feed widens |
 | Card details and thumbnails | — | Provider-specific designs next | L5 |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
@@ -131,12 +132,27 @@ Branch `claude/magic-offline-price-table-13a6ad`, from #210. Switch `OFFLINE_PRE
   - The bulk file is deleted once the table is built. The run summary is saved like the price feed's and shown in Settings → Diagnostics → Offline Availability.
 - **How it is read:** only through `MagicPriceAdapter.offlineQuote`. It follows the local-authority merge rule (a merged printing is priced through the printing it merged into) and uses `CardPricing` for the finish, so treatment handling matches a live card. The price is dated by `updated_at`, so the displayed age is the provider's capture. A finish without an amount returns nothing, not "unavailable".
   - **Display only:** Browse card detail shows it in the headline when no live quote exists. It never reaches collection prices, saved quotes or portfolio history: the scanner's price writes, Price Check and the collection refresh do not call it.
-- **Tests (local fixtures only):** `MagicOfflinePriceTableTests` (11 tests, in `BrowseFeatureTests.swift`), including an opt-in real-catalog measurement.
+- **Peak storage:** use above the measured start is at most the bulk file C (in the system's temporary folder while downloading, then in the work folder), plus the new table T while its atomic write's temporary copy exists, plus the replaced table while a reader still maps it: C + 2T. The charge is 2C + 8 MB (T is 2.8 MB). A fixture test samples the footprint during a replacement and checks it against the charge, and checks that a charge one byte short is refused.
+- **Tests (local fixtures only):**
+  - `MagicOfflinePriceTableTests` (in `BrowseFeatureTests.swift`):
+    - finish-specific pricing, including a treated printing
+    - an unchanged snapshot is neither downloaded nor ingested again
+    - a failed, short, damaged or interrupted update keeps the previous table
+    - peak storage
+    - an opt-in real-catalog measurement
+  - `Stage4MagicDeliveryDrillTests.testOfflineTableFollowsMergesOnlyInLocalAuthority`: merged printings.
 - **Against "Before any prefetch switch is turned on" (above):**
   - *Wi-Fi:* partly met. The download request itself refuses expensive and constrained networks for its whole length, but Low Power Mode is checked only at the start.
   - *Storage:* the budget is checked once, before the download.
   - *Superseded data:* a table built from an older bulk file can still overwrite a newer one, because nothing checks the existing table's `updated_at` before the atomic replace. Do this before the switch is turned on.
-- **Not done:** the switch stays off until L3 is cleared. The merge path is not covered by its own test. Not inspected visually or on a device; nothing ran against Scryfall from the app.
+- **Not done:** the switch stays off until L3 is cleared. Nothing ran against Scryfall from the app, and nothing was tested on a device.
+- **Deferred, not a merge blocker:** the visual check of the Browse price fallback and the diagnostics rows moves to the consolidated offline caching acceptance session (owner decision, 2026-12-09).
+
+### Next: offline Magic pricing in Scanner and Price Check
+
+Separate workstream after #211, not part of it. Scanner results and Price Check could show the table's price when the live Scryfall request fails, read through `MagicPriceAdapter.offlineQuote` and dated by `updated_at`. No other cache or price authority.
+
+Both paths save the prices they show: the scanner stores catalog prices, and Price Check promotes quotes through `reconcileOwnedPrice`. That workstream must therefore decide whether a table price may ever be saved, and how. Until it does, a table price stays display-only, and portfolio history never records it as an observation (Services contract 8). L3 applies: the price and its offline use stay free.
 
 ## Step 2: next engineering work
 

@@ -580,6 +580,52 @@ final class Stage4MagicDeliveryDrillTests: XCTestCase {
         } catch ScryfallError.cardNotFound {}
     }
 
+    /// The offline Magic price table follows the same local-authority merge
+    /// rule as a live refresh: a merged printing is priced through the
+    /// printing it merged into, and nothing else borrows a price.
+    func testOfflineTableFollowsMergesOnlyInLocalAuthority() async throws {
+        let old = "00000000-0000-4000-8000-000000000a01"
+        let target = "00000000-0000-4000-8000-000000000a03"
+        let deleted = "00000000-0000-4000-8000-000000000a04"
+        let unmigrated = "00000000-0000-4000-8000-000000000a05"
+        let migration = Data("""
+        {"migrations":{"\(old)":{"strategy":"merge","target":"\(target)"},"\(deleted)":{"strategy":"delete"}}}
+        """.utf8)
+        let catalog = try MagicDrillFixture.release(revision: 2, parent: bundled,
+                                                    replacing: ["supplement:migrations": migration]).catalog()
+        let captured = Date(timeIntervalSince1970: 1_796_000_000)
+        let tableURL = root.appendingPathComponent("MagicOfflinePrices/prices-v1.bin")
+        try FileManager.default.createDirectory(at: tableURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try XCTUnwrap(MagicOfflinePriceTable.encoded([
+            target: ScryfallPrices(usd: "4.50", usdFoil: "9.00", usdEtched: nil),
+        ], updatedAt: captured)).write(to: tableURL)
+        let table = MagicOfflinePriceTableStore(url: tableURL)
+        let root = self.root!
+        let authority = MagicCatalogCoordinator(localCatalog: {
+            MagicCatalogV2Coordinator(rootURL: root.appendingPathComponent("v2"), endpoint: nil,
+                                      keys: [:], mode: .localAuthority, bundled: catalog)
+        })
+        func card(_ id: String) throws -> IdentifiedCard {
+            .magic(try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+            {"id":"\(id)","name":"Saved","set":"tst","set_name":"Test","collector_number":"1",\
+            "lang":"en","digital":false,"finishes":["nonfoil","foil"]}
+            """.utf8)))
+        }
+        let adapter = MagicPriceAdapter(catalogCoordinator: authority, offlineTable: table)
+        let merged = await adapter.offlineQuote(for: try card(old), variant: .foil)
+        XCTAssertEqual(merged?.usablePrice?.unitMarketPriceUSD, 9.00, "The merged printing's own finish is used")
+        XCTAssertEqual(merged?.usablePrice?.sourceVariantID, "usd_foil")
+        XCTAssertEqual(merged?.usablePrice?.fetchedAt, captured)
+        let nonfoil = await adapter.offlineQuote(for: try card(old), variant: .nonfoil)
+        XCTAssertEqual(nonfoil?.usablePrice?.unitMarketPriceUSD, 4.50)
+        let deletedQuote = await adapter.offlineQuote(for: try card(deleted), variant: .nonfoil)
+        XCTAssertNil(deletedQuote, "A deletion is not a merge")
+        let unmigratedQuote = await adapter.offlineQuote(for: try card(unmigrated), variant: .nonfoil)
+        XCTAssertNil(unmigratedQuote)
+        let legacy = await MagicPriceAdapter(offlineTable: table).offlineQuote(for: try card(old), variant: .foil)
+        XCTAssertNil(legacy, "Without local authority no merge is followed")
+    }
+
     /// Stage 4, PR 4.6: owned copies saved from local printings keep their
     /// collection key, price key, Browse quote key, stored quote and portfolio
     /// value when the collection accepts a newer revision in local authority.

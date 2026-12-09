@@ -7,7 +7,14 @@
 - ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator, local fixtures only:
   - `MagicOfflinePriceTableTests` and `ScryfallBulkCatalogHealthTests`: 20 passed, including the opt-in measurement.
   - With `PricingTests`, `PriceAvailabilityStateTests`, `OfflinePriceFeedPrefetchTests`, `BackgroundPriceRefreshSurfaceTests`, `ViewConstructionSmokeTests`, `CardGameForwardCompatibilityTests` and `MagicCatalogActivationTests`: 188 run, 187 passed, 1 skipped (the opt-in measurement), 0 failed.
-- Not inspected visually or on a device.
+- Pre-merge coverage added in [#211](https://github.com/Razorback2424/CardScanner/pull/211):
+  - merged printings
+  - finish-specific pricing
+  - sampled peak storage against the charge
+  - an unchanged snapshot is neither downloaded nor ingested
+  - failed, short, damaged and interrupted updates keep the previous table
+- Offline Magic pricing in Scanner and Price Check is recorded as the next workstream, reusing this table.
+- The owner approved #211 for integration after #210, with the switch kept off. The visual check of the Browse fallback and diagnostics is deferred to the consolidated offline caching acceptance session, not a merge blocker. Not tested on a device.
 
 # 2026-12-09 — Proactive offline caching: owner decisions and prefetch infrastructure
 

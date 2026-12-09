@@ -109,7 +109,7 @@ struct MagicOfflinePriceTable: Sendable {
     static func build(gzipFile: URL, updatedAt: Date, destination: URL,
                       shouldContinue: @Sendable () -> Bool = { true }) throws -> BuildResult {
         let decoder = JSONDecoder()
-        var rows: [(key: uuid_t, amounts: (UInt32, UInt32, UInt32))] = []
+        var rows: [Row] = []
         rows.reserveCapacity(120_000)
         var seen = Set<UUID>()
         var printings = 0
@@ -141,20 +141,7 @@ struct MagicOfflinePriceTable: Sendable {
         guard shouldContinue(), !Task.isCancelled else { throw CancellationError() }
         guard printings > 0 else { throw ScryfallBulkDataError.corrupt("no English paper printings") }
         guard !rows.isEmpty else { throw ScryfallBulkDataError.corrupt("no printing has a USD price") }
-        rows.sort { compare($0.key, $1.key) < 0 }
-
-        var output = Data(capacity: headerSize + rows.count * rowSize)
-        output.append(magic)
-        append(formatVersion, to: &output)
-        append(UInt64(bitPattern: Int64((updatedAt.timeIntervalSince1970 * 1_000).rounded())), to: &output)
-        append(UInt32(rows.count), to: &output)
-        output.append(Data(count: headerSize - output.count))
-        for row in rows {
-            withUnsafeBytes(of: row.key) { output.append(contentsOf: $0) }
-            append(row.amounts.0, to: &output)
-            append(row.amounts.1, to: &output)
-            append(row.amounts.2, to: &output)
-        }
+        let output = encode(rows, updatedAt: updatedAt)
         guard MagicOfflinePriceTable(data: output) != nil else {
             throw ScryfallBulkDataError.corrupt("the built table could not be read back")
         }
@@ -167,6 +154,36 @@ struct MagicOfflinePriceTable: Sendable {
         var excluded = destination
         try? excluded.setResourceValues(values)
         return BuildResult(printingCount: printings, pricedCount: rows.count, byteCount: output.count)
+    }
+
+    private typealias Row = (key: uuid_t, amounts: (UInt32, UInt32, UInt32))
+
+    private static func encode(_ unsorted: [Row], updatedAt: Date) -> Data {
+        let rows = unsorted.sorted { compare($0.key, $1.key) < 0 }
+        var output = Data(capacity: headerSize + rows.count * rowSize)
+        output.append(magic)
+        append(formatVersion, to: &output)
+        append(UInt64(bitPattern: Int64((updatedAt.timeIntervalSince1970 * 1_000).rounded())), to: &output)
+        append(UInt32(rows.count), to: &output)
+        output.append(Data(count: headerSize - output.count))
+        for row in rows {
+            withUnsafeBytes(of: row.key) { output.append(contentsOf: $0) }
+            append(row.amounts.0, to: &output)
+            append(row.amounts.1, to: &output)
+            append(row.amounts.2, to: &output)
+        }
+        return output
+    }
+
+    /// The encoded table for the given printings, through the same encoder
+    /// as `build`. For tests and fixtures; nil if an ID is not a UUID.
+    static func encoded(_ prices: [String: ScryfallPrices], updatedAt: Date) -> Data? {
+        var rows: [Row] = []
+        for (id, price) in prices {
+            guard let uuid = UUID(uuidString: id) else { return nil }
+            rows.append((uuid.uuid, (cents(price.usd), cents(price.usdFoil), cents(price.usdEtched))))
+        }
+        return encode(rows, updatedAt: updatedAt)
     }
 
     /// Whole cents from Scryfall's decimal string. A missing, unreadable,
@@ -313,7 +330,12 @@ struct MagicBulkPriceFeed: Sendable {
 ///   discards them.
 /// - Budget: starts from measured replaceable storage. The download is
 ///   charged twice its size, because the system's in-progress download file
-///   is outside measured storage, plus room for the table.
+///   is outside measured storage, plus room for the table. Peak use above the
+///   measured start is at most the bulk file C (in the system's temporary
+///   folder while downloading, then in the work folder), plus the new table T
+///   while its atomic write's temporary copy exists, plus the replaced table
+///   while a reader still maps it: C + 2T, inside the 2C + reserve charge
+///   (reserve 8 MB, T 2.8 MB for the real catalog).
 /// - The bulk file is deleted as soon as the table is built.
 /// - Never writes collection prices, saved quotes or portfolio history.
 enum MagicBulkPricePrefetcher {
@@ -337,6 +359,7 @@ enum MagicBulkPricePrefetcher {
             }.value
         },
         budgetBytes: Int = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes,
+        tableReserveBytes: Int = MagicBulkPricePrefetcher.tableReserveBytes,
         shouldContinue: @escaping StorageGenerationContinuation,
         now: () -> Date = { .now }
     ) async -> OfflinePrefetchRunSummary {
