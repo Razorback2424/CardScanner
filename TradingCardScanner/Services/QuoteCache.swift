@@ -190,7 +190,13 @@ struct QuoteCache {
 
 @ModelActor
 actor ReferenceQuoteStore: BackgroundModelActor {
+    private enum WriteError: Error { case confirmedMissSaveFailed }
     private var isCurrent: StorageGenerationContinuation = { true }
+    #if DEBUG
+    private var shouldFailNextSave = false
+
+    func failNextSaveForTesting() { shouldFailNextSave = true }
+    #endif
 
     init(modelContainer: ModelContainer, modelExecutor: any ModelExecutor) {
         self.modelContainer = modelContainer
@@ -261,7 +267,7 @@ actor ReferenceQuoteStore: BackgroundModelActor {
         // Retiring a disproved price is an accuracy write: allow a longer
         // bounded wait (~6s) than best-effort failure timestamps so transient
         // ownership or refresh contention cannot resurrect a stale price.
-        await writePriceCheck(maximumAttempts: 75) { cache in
+        await writePriceCheck(maximumAttempts: 75, retrySaveFailure: true) { cache in
             for (key, miss) in misses {
                 cache.recordConfirmedMiss(miss, key: key)
             }
@@ -278,7 +284,8 @@ actor ReferenceQuoteStore: BackgroundModelActor {
         if !isReplay, case let .unavailable(source?) = lookup {
             confirmedMiss = ConfirmedQuoteMiss(source: source, checkedAt: date)
         }
-        await writePriceCheck(maximumAttempts: confirmedMiss == nil ? 10 : 75) { cache in
+        await writePriceCheck(maximumAttempts: confirmedMiss == nil ? 10 : 75,
+                              retrySaveFailure: confirmedMiss != nil) { cache in
             if let confirmedMiss { cache.recordConfirmedMiss(confirmedMiss, key: key) }
             if let price = lookup.usablePrice,
                !CollectionStore.acceptsCatalogPrice(price, game: key.game, key: key.rawValue, in: modelContainer) { return }
@@ -302,7 +309,8 @@ actor ReferenceQuoteStore: BackgroundModelActor {
         }
     }
 
-    private func writePriceCheck(maximumAttempts: Int = 10, _ write: (QuoteCache) -> Void) async {
+    private func writePriceCheck(maximumAttempts: Int = 10, retrySaveFailure: Bool = false,
+                                 _ write: (QuoteCache) -> Void) async {
         for attempt in 1...maximumAttempts {
             guard isCurrent(), !Task.isCancelled else { return }
             do {
@@ -311,10 +319,22 @@ actor ReferenceQuoteStore: BackgroundModelActor {
                     let cache = QuoteCache(context: context)
                     write(cache)
                     guard isCurrent(), !Task.isCancelled else { throw CancellationError() }
-                    cache.save()
+                    let saved: Bool
+                    #if DEBUG
+                    if shouldFailNextSave {
+                        shouldFailNextSave = false
+                        context.rollback()
+                        saved = false
+                    } else {
+                        saved = cache.save()
+                    }
+                    #else
+                    saved = cache.save()
+                    #endif
+                    if !saved && retrySaveFailure { throw WriteError.confirmedMissSaveFailed }
                 }
                 return
-            } catch CollectionStoreError.collectionBusy {
+            } catch CollectionStoreError.collectionBusy, WriteError.confirmedMissSaveFailed {
                 // Reference quote persistence is best-effort. Keep a busy
                 // ownership writer from indefinitely delaying later quotes.
                 guard attempt < maximumAttempts else { return }

@@ -70,6 +70,25 @@ final class QuoteCacheTests: XCTestCase {
         XCTAssertEqual(lastKnown[key.rawValue]?.unitMarketPriceUSD, 42)
     }
 
+    func testConfirmedMissRetriesARolledBackSave() async throws {
+        let context = try makeContext()
+        let store = await ReferenceQuoteStore.makeBackground(modelContainer: context.container)
+        let key = CatalogQuoteKey.make(game: .pokemon, providerID: "fixture-save-retry",
+            printRun: nil, variantID: "holo", treatmentIDs: [])
+        let now = Date.now
+        let original = NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "holofoil", sourceUpdatedAt: nil, fetchedAt: now.addingTimeInterval(-60))
+        await store.store([key: original], successfulCheckAt: original.fetchedAt)
+
+        await store.failNextSaveForTesting()
+        await store.recordPriceCheck(.unavailable(.tcgCSV), key: key, at: now, isReplay: false, successfulCheckAt: nil)
+
+        let reopened = QuoteCache(context: ModelContext(context.container))
+        let persisted = try XCTUnwrap(reopened.quote(game: key.game, printingID: key.printingID, variantID: key.variantID))
+        XCTAssertEqual(persisted.lastConfirmedMissAt, now)
+        XCTAssertEqual(persisted.normalizedPrice?.unitMarketPriceUSD, 42)
+    }
+
     func testPriceCheckMissFromTheQuotesSourceRetiresItForBrowse() async throws {
         let context = try makeContext()
         let store = await ReferenceQuoteStore.makeBackground(modelContainer: context.container)
