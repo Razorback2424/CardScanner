@@ -25,6 +25,33 @@ struct PokemonPriceAdapter: GamePriceAdapter {
         let variant = request.variant
         let pokemonPrintRun = request.pokemonPrintRun
         guard card.game == game else { throw PriceQuoteError.identityMismatch }
+        if let mapping = await catalogCoordinator?.marketMapping(printingID: card.printingID, variantID: variant?.id) {
+            let allowsProviderFallback = !PokemonReviewedMarketProduct.usesReviewedVariantsOnly(
+                cardID: card.printingID, setID: card.setID)
+            var mirror: PriceLookup?
+            do {
+                mirror = try await signedMirrorQuote(request, mapping: mapping)
+                if let price = mirror?.usablePrice, !price.isStale() { return .price(price) }
+                if !allowsProviderFallback, let mirror { return mirror }
+            } catch {
+                if error is CancellationError || Task.isCancelled { throw CancellationError() }
+                if case PriceQuoteError.identityMismatch = error { throw error }
+                if !allowsProviderFallback { throw error }
+            }
+            do {
+                let fallback = try await catalogQuote(request)
+                if let preferred = PokemonPriceSelection.preferred(embed: fallback.usablePrice,
+                                                                   tcgCSV: mirror?.usablePrice, now: .now) {
+                    return .price(preferred)
+                }
+                return mirror ?? fallback
+            } catch {
+                if error is CancellationError || Task.isCancelled { throw CancellationError() }
+                if case PriceQuoteError.identityMismatch = error { throw error }
+                if let mirror { return mirror }
+                throw error
+            }
+        }
         if let product = PokemonReviewedMarketProduct.entry(cardID: card.printingID, variantID: variant?.id) {
             guard pokemonPrintRun == nil, card.language == "en", card.setID == product.setID,
                   ProductCatalogIdentity.numbersMatch(product.number, card.cardNumber) else {
@@ -42,11 +69,7 @@ struct PokemonPriceAdapter: GamePriceAdapter {
         }
         let catalog: PriceLookup
         do {
-            if let catalogRefreshOverride = request.catalogRefreshOverride {
-                catalog = try await catalogRefreshOverride()
-            } else {
-                catalog = try await refreshCatalog(card: card, variant: variant, pokemonPrintRun: pokemonPrintRun)
-            }
+            catalog = try await catalogQuote(request)
         } catch {
             if error is CancellationError || Task.isCancelled { throw CancellationError() }
             if case PriceQuoteError.identityMismatch = error { throw error }
@@ -73,6 +96,41 @@ struct PokemonPriceAdapter: GamePriceAdapter {
             if embed != nil { return catalog }
             throw error
         }
+    }
+
+    private func catalogQuote(_ request: GamePriceRequest) async throws -> PriceLookup {
+        if let override = request.catalogRefreshOverride { return try await override() }
+        return try await refreshCatalog(card: request.identity, variant: request.variant,
+                                        pokemonPrintRun: request.pokemonPrintRun)
+    }
+
+    func signedMirrorQuote(_ request: GamePriceRequest) async throws -> PriceLookup? {
+        guard let mapping = await catalogCoordinator?.marketMapping(printingID: request.identity.printingID,
+                                                                    variantID: request.variant?.id) else { return nil }
+        return try await signedMirrorQuote(request, mapping: mapping)
+    }
+
+    private func signedMirrorQuote(_ request: GamePriceRequest, mapping: PokemonCatalogV2.MarketMapping) async throws -> PriceLookup {
+        let card = request.identity
+        // Several 30th reprints have a provider-local number distinct from the printed footer.
+        let expectedNumber = [24722, 24837].contains(mapping.groupID) && mapping.cardID.hasPrefix(mapping.setID + "-")
+            ? String(mapping.cardID.dropFirst(mapping.setID.count + 1)) : mapping.number
+        let legacy = PokemonTCGCSVMapping.byCardID[mapping.cardID]?.setID == mapping.setID && mapping.variantID == "holo"
+        guard card.game == game, card.language == "en", card.setID == mapping.setID,
+              ProductCatalogIdentity.numbersMatch(expectedNumber, card.cardNumber),
+              request.pokemonPrintRun == nil || (legacy && request.pokemonPrintRun == .unlimited) else {
+            throw PriceQuoteError.identityMismatch
+        }
+        let result = try await marketPrices.quote(for: mapping, variant: request.variant, printRun: request.pokemonPrintRun,
+            minimumFetchedAt: request.minimumFetchedAt, allowsStaleFallback: request.allowsHistoricalFallback)
+        guard await catalogCoordinator?.marketMapping(printingID: card.printingID, variantID: request.variant?.id) == mapping else {
+            throw PriceQuoteError.providerUnavailable
+        }
+        if case var .price(price) = result {
+            price.catalogIdentity = mapping.catalogIdentity
+            return .price(price)
+        }
+        return result
     }
 
     private func refreshCatalog(

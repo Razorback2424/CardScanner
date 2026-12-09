@@ -48,6 +48,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -157,6 +158,84 @@ def validate_assembled(documents: Mapping[str, Any]) -> None:
     """Check a reassembled v2 tree before it reaches R2."""
     validate_documents(documents["release"], documents["snapshot"], documents["checklist"],
                        documents["resources"], documents["finish"])
+    if "marketMappings" in documents:
+        validate_market_mappings(documents["marketMappings"])
+
+
+MARKET_FIELDS = frozenset({"cardID", "setID", "variantID", "groupID", "productID", "lane", "number",
+                           "marketName", "allowsMissingMarketNumber"})
+
+
+def validate_market_mappings(rows: list[dict[str, Any]]) -> None:
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Expected reviewed Pokémon market mappings")
+    seen = set()
+    for row in rows:
+        require_allowed_keys(row, required=MARKET_FIELDS, allowed=MARKET_FIELDS, context="pokemon.marketMapping")
+        if any(not isinstance(row[key], str) or not row[key].strip()
+               for key in ("cardID", "setID", "variantID", "number", "marketName")):
+            raise ValueError("Missing Pokémon market mapping identity")
+        if (any(type(row[key]) is not int or not 0 < row[key] <= 2_147_483_647 for key in ("groupID", "productID"))
+                or row["lane"] not in {"Normal", "Holofoil", "Reverse Holofoil"}
+                or type(row["allowsMissingMarketNumber"]) is not bool):
+            raise ValueError("Invalid Pokémon market mapping lane")
+        key = (row["cardID"], row["variantID"])
+        if key in seen:
+            raise ValueError(f"Duplicate Pokémon price key: {key}")
+        seen.add(key)
+
+
+def reviewed_market_mappings(repo: Path, finish: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Seed exact pricing bindings from the same evidence used by the existing client."""
+    rows = []
+
+    def add(card, set_id, variant, group, product, lane, number, name, missing=False):
+        rows.append(dict(cardID=card, setID=set_id, variantID=variant, groupID=group, productID=product,
+                         lane=lane, number=number, marketName=name, allowsMissingMarketNumber=missing))
+
+    source = (repo / "TradingCardScanner/Services/PokemonTCGCSVMapping.swift").read_text()
+    for card, group, product, number, name in re.findall(
+        r'Entry\(cardID: "([^"]+)", groupID: (\d+), productID: (\d+), printedNumber: "([^"]+)", productName: ("(?:[^"\\]|\\.)+")\)', source
+    ):
+        set_id = {24461: "mee", 24722: "30th", 24837: "30th-c"}.get(int(group))
+        if not set_id:
+            raise ValueError(f"Unrecognized legacy Pokémon market group: {group}")
+        add(card, set_id, "holo", int(group), int(product), "Holofoil", number, json.loads(name))
+
+    lanes = {"Normal": "normal", "Holofoil": "holo", "Reverse Holofoil": "reverse"}
+    for filename in ("pokemon-battle-deck-finishes.json", "pokemon-deck-exclusive-normals.json"):
+        for row in finish[filename]["entries"]:
+            variant = lanes[row["printing"]]
+            if variant != "normal":
+                variant = f"pokemonStamp|{variant}|30th-anniversary|"
+            add(row["cardID"], row["cardID"].rsplit("-", 1)[0], variant, row["groupID"], row["productID"],
+                row["printing"], row["printedNumber"], row["marketName"])
+
+    m26 = finish["pokemon-mcdonalds-2026.json"]
+    for row in m26["cards"]:
+        add(f"tcgplayer:{row['productID']}", f"tcgplayer:{m26['groupID']}", lanes[row["printing"]],
+            m26["groupID"], row["productID"], row["printing"], row["number"], row["name"])
+
+    variants = {"normal": "normal", "holo": "holo", "cosmos": "cosmos",
+                "prerelease": "pokemonStamp|holo|set-logo|", "staff": "pokemonStamp|holo|set-logo,staff|",
+                "pokemonCenter": "pokemonStamp|holo|pokemon-center|"}
+    for card in finish["pokemon-delta-reign-printings.json"]["cards"]:
+        set_id = card["cardID"].rsplit("-", 1)[0]
+        for row in card["printings"]:
+            if row.get("productID") is None:
+                continue  # The certified staff printing has no identified listing.
+            normal = row["finish"] == "normal"
+            add(card["cardID"], set_id, variants[row["finish"]], 1840 if normal else 24451, row["productID"],
+                "Normal" if normal else "Holofoil", card["number"], row["marketName"],
+                row.get("marketNumberMayBeMissing", False))
+
+    prize_packs = finish["pokemon-prize-pack-printings.json"]
+    for row in prize_packs["entries"]:
+        add(row["cardID"], row["cardID"].rsplit("-", 1)[0], row["variantID"], prize_packs["groupID"],
+            row["productID"], row["printing"], row["number"], row["marketName"])
+
+    validate_market_mappings(rows)
+    return sorted(rows, key=lambda row: (row["cardID"], row["variantID"]))
 
 
 def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
@@ -237,7 +316,11 @@ def build_pokemon_v2(
                                                       "schemaVersion")},
     }
     _shard(entries, blobs, "meta", "metadata", meta)
-    _shard(entries, blobs, "finish-evidence", "supplement", {"files": dict(inputs["finishText"])})
+    finish_evidence = {"files": dict(inputs["finishText"])}
+    if "marketMappings" in inputs:
+        validate_market_mappings(inputs["marketMappings"])
+        finish_evidence["marketMappings"] = inputs["marketMappings"]
+    _shard(entries, blobs, "finish-evidence", "supplement", finish_evidence)
     _shard(entries, blobs, "unassigned-rarities", "supplement", {"rarities": unassigned})
     for provider_id in sorted(sets):
         _shard(entries, blobs, f"set:{provider_id}", "set", {"providerID": provider_id, **sets[provider_id]},
@@ -294,15 +377,21 @@ def assemble(manifest: Mapping[str, Any], shards: Mapping[str, bytes]) -> dict[s
     finish_text = documents["finish-evidence"]["files"]
     if not all(isinstance(text, str) for text in [*resource_text.values(), *finish_text.values()]):
         raise ValueError("Pokémon checklist and finish files must travel as text")
-    return {"release": release, "snapshot": snapshot, "checklist": checklist,
-            **decoded_files(resource_text, finish_text)}
+    assembled = {"release": release, "snapshot": snapshot, "checklist": checklist,
+                 **decoded_files(resource_text, finish_text)}
+    if "marketMappings" in documents["finish-evidence"]:
+        assembled["marketMappings"] = documents["finish-evidence"]["marketMappings"]
+    return assembled
 
 
 def expected(inputs: Mapping[str, Any]) -> dict[str, Any]:
     """The values `assemble` must reproduce."""
-    return {"release": release_payload(inputs["envelope"]), "snapshot": inputs["snapshot"],
-            "checklist": inputs["checklist"], "resourceText": inputs["resourceText"],
-            "finishText": inputs["finishText"], "resources": inputs["resources"], "finish": inputs["finish"]}
+    result = {"release": release_payload(inputs["envelope"]), "snapshot": inputs["snapshot"],
+              "checklist": inputs["checklist"], "resourceText": inputs["resourceText"],
+              "finishText": inputs["finishText"], "resources": inputs["resources"], "finish": inputs["finish"]}
+    if "marketMappings" in inputs:
+        result["marketMappings"] = inputs["marketMappings"]
+    return result
 
 
 def load_staged_release(site: Path, pointer: Mapping[str, Any]) -> tuple[dict[str, Any], bytes]:
@@ -374,6 +463,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, help="Write the checked tree or the compressed app seed")
     parser.add_argument("--hosted-manifest", type=Path, help="With bundle-seed, rebuild this exact signed v2 seed")
     parser.add_argument("--review-id", help="With candidate, the review that approved revision 1")
+    parser.add_argument("--with-market-mappings", action="store_true",
+                        help="Build an unsigned successor to the committed hosted seed with reviewed price bindings")
     args = parser.parse_args(argv)
     if args.command == "candidate" and (args.output_dir is None or not args.review_id):
         parser.error("candidate requires --output-dir and --review-id")
@@ -381,6 +472,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("bundle-seed requires --output-dir")
     if args.hosted_manifest and args.command != "bundle-seed":
         parser.error("--hosted-manifest requires bundle-seed")
+    if args.with_market_mappings and args.command != "candidate":
+        parser.error("--with-market-mappings requires candidate")
     if args.output_dir and args.repo.resolve().is_relative_to(args.output_dir.resolve()):
         parser.error("--output-dir cannot contain the bundled inputs")
     inputs = read_inputs(args.repo)
@@ -395,8 +488,35 @@ def main(argv: list[str] | None = None) -> int:
             checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
             legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
         if canonical_bytes(manifest) != canonical_bytes(hosted):
-            parser.error("the Pokémon seed does not rebuild the hosted manifest")
+            inputs["marketMappings"] = reviewed_market_mappings(args.repo, inputs["finish"])
+            manifest, shards = build_pokemon_v2(inputs, revision=hosted["revision"], status="approved",
+                review_id=hosted.get("reviewID"), parent_revision=hosted.get("parentRevision"),
+                parent_manifest_sha256=hosted.get("parentManifestSHA256"),
+                checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
+                legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
+            if canonical_bytes(manifest) != canonical_bytes(hosted):
+                parser.error("the Pokémon seed does not rebuild the hosted manifest")
         manifest_bytes = args.hosted_manifest.read_bytes()
+    elif args.with_market_mappings:
+        from market_price_feeds import verified_envelope_payload
+        from publish_catalog import pokemon_keys
+        import base64
+
+        parent_file = args.repo / HOSTED_MANIFEST
+        parent_bytes = parent_file.read_bytes()
+        maximum = limits_for_game(GAME).maximum_manifest_bytes
+        keys = pokemon_keys(args.repo / "Config/PokemonCatalogV2Production.xcconfig")
+        verified_envelope_payload(parent_bytes, {key: base64.b64decode(value) for key, value in keys.items()},
+                                  GAME, maximum)
+        parent = hosted_manifest(parent_file)
+        parent_sha256 = sha256_hex(parent_bytes)
+        inputs["marketMappings"] = reviewed_market_mappings(args.repo, inputs["finish"])
+        manifest, shards = build_pokemon_v2(inputs, revision=parent["revision"] + 1, status="approved",
+            review_id=args.review_id, parent_revision=parent["revision"], parent_manifest_sha256=parent_sha256,
+            checkpoint_base_sha256=parent.get("checkpointBaseSHA256"),
+            legacy_v1_anchor_sha256=parent.get("legacyV1AnchorSHA256"),
+            ancestors={**parent.get("ancestors", {}), str(parent["revision"]): parent_sha256})
+        manifest_bytes = canonical_bytes(manifest)
     elif args.command == "candidate":
         # Revision 1 anchors to the seed the app generates from these same
         # inputs, so installs of that seed accept it.

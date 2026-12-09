@@ -362,6 +362,26 @@ struct PokemonMarketPriceResolver: Sendable {
             allowsStaleFallback: allowsStaleFallback)
     }
 
+    func quote(for mapping: PokemonCatalogV2.MarketMapping, variant: PhysicalVariant?,
+               printRun: PokemonPrintRun?, minimumFetchedAt: Date?,
+               allowsStaleFallback: Bool) async throws -> PriceLookup {
+        if let legacy = PokemonTCGCSVMapping.byCardID[mapping.cardID],
+           legacy.groupID == mapping.groupID, legacy.productID == mapping.productID,
+           legacy.productName == mapping.marketName, legacy.printedNumber == mapping.number,
+           mapping.lane == "Holofoil", variant == .holo {
+            let snapshot = try await source.snapshot(setID: legacy.setID, retry: !allowsStaleFallback)
+            try Task.checkCancellation()
+            if minimumFetchedAt.map({ snapshot.fetchedAt < $0 }) == true
+                || (!allowsStaleFallback && PriceDisplay.freshness(asOf: snapshot.fetchedAt, now: .now) != .current) {
+                throw PriceQuoteError.providerUnavailable
+            }
+            return snapshot.quote(cardID: mapping.cardID, variant: variant, printRun: printRun) ?? .unavailable(nil)
+        }
+        return try await productSource.quote(category: 3, group: mapping.groupID, productID: mapping.productID,
+            name: mapping.marketName, number: mapping.number, lane: mapping.lane, minimumFetchedAt: minimumFetchedAt,
+            allowsMissingNumber: mapping.allowsMissingMarketNumber, allowsStaleFallback: allowsStaleFallback)
+    }
+
     func price(for card: IdentifiedCard, variant: PhysicalVariant?, printRun: PokemonPrintRun?) async -> PriceLookup {
         let catalog = CardPricing.price(
             for: card, variant: variant, magicTreatments: card.magicTreatments(for: variant), pokemonPrintRun: printRun

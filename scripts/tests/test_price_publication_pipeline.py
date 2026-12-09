@@ -6,6 +6,7 @@ backup and reproduce the exact verified build while keeping the v1 scopes that
 rollback clients read.
 """
 from contextlib import redirect_stderr, redirect_stdout
+import base64
 from io import StringIO
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ import market_price_feeds as feeds
 import market_price_rollback as rollback
 import market_price_v2 as v2
 import r2_catalog_publish as r2
-from test_market_price_feeds import fixture_keys, yugioh_v2_objects
+from test_market_price_feeds import fixture_envelope, fixture_keys, yugioh_v2_objects
 
 REPO = Path(__file__).resolve().parents[2]
 MARKER = "2026-12-08T20:09:21+0000"
@@ -84,11 +85,13 @@ class PricePublicationPipelineTests(unittest.TestCase):
                 for product, lanes in sorted(products.items()) for lane in sorted(lanes)]
         return feeds.packed({"success": True, "errors": [], "results": rows})
 
-    def publish_primary(self):
+    def publish_primary(self, pokemon=False):
         candidate = self.root / "price-candidate" / "site"
-        feeds.capture_r2_scopes(candidate, self.fetch, one_piece_v2=True, yugioh_v2=True)
+        feeds.capture_r2_scopes(candidate, self.fetch, one_piece_v2=True, yugioh_v2=True, pokemon_v2=pokemon)
         captures = {game: (candidate / feeds.captured_scope_namespace(candidate, game) / feeds.SCOPE_FILE).read_bytes()
                     for game in feeds.CATALOG_NAMESPACES}
+        if pokemon:
+            captures["pokemon"] = (candidate / feeds.POKEMON_V2_NAMESPACE / feeds.SCOPE_FILE).read_bytes()
         self.scope = feeds.scope_from_repo(REPO, scopes=captures)
         feeds.prepare(self.scope, self.root / "cache", candidate, fetch=self.fetch,
                       now=lambda: NOW, pause=lambda _: None)
@@ -145,6 +148,36 @@ class PricePublicationPipelineTests(unittest.TestCase):
         self.r2[pointer_key] = b'{"fixture":"one-piece/v2 revision 2"}'
         with self.assertRaisesRegex(ValueError, "one-piece (price scope changed|scope does not match)"):
             self.back_up(candidate)
+
+    def test_backup_reproduces_a_build_with_an_authenticated_pokemon_scope(self):
+        import catalog_sharding as sharding
+        import pokemon_catalog_v2 as pk
+
+        inputs = pk.read_inputs(REPO)
+        inputs["marketMappings"] = pk.reviewed_market_mappings(REPO, inputs["finish"])
+        manifest, shards = pk.build_pokemon_v2(inputs, revision=2, status="approved", review_id="fixture")
+        key_id = "pokemon-production-v2-fixture"
+        signed = fixture_envelope(manifest, key_id=key_id)
+        manifest_sha = feeds.digest(signed)
+        pointer = {field: manifest[field] for field in sharding.POINTER_ALL_KEYS if field in manifest}
+        pointer.update(manifestPath=f"pokemon/v2/manifests/{manifest_sha}.json", manifestSHA256=manifest_sha,
+                       manifestBytes=len(signed), publishedAt=manifest["capturedAt"])
+        meta = next(entry["path"] for entry in manifest["shards"] if entry["id"] == "finish-evidence")
+        self.r2.update({"pokemon/v2/current.json": fixture_envelope(pointer, key_id=key_id),
+                        pointer["manifestPath"]: signed, meta: shards[meta]})
+        keys = {key_id: base64.b64encode(fixture_keys()["yugioh-fixture"]).decode()}
+        with patch("publish_catalog.pokemon_keys", return_value=keys):
+            candidate, active = self.publish_primary(pokemon=True)
+            backup = self.back_up(candidate)
+            expected = feeds.packed(active)
+            _, files = rollback.read_build(feeds.R2_ORIGIN, active["build"], self.fetch)
+            self.assertEqual(files[v2.POKEMON_SCOPE], (candidate / feeds.POKEMON_V2_NAMESPACE / feeds.SCOPE_FILE).read_bytes())
+            self.assertEqual(rollback.prepare(backup, {active["build"]}, expected, self.fetch, scopes_root=candidate), active)
+            self.assertIn(f"/{rollback.BUILDS}{active['build']}/{v2.POKEMON_SCOPE}",
+                          rollback.local_build_expected_paths(backup, active["build"]))
+            self.r2[meta] = shards[meta].replace(b'"marketMappings"', b'"MarketMappings"')
+            with self.assertRaisesRegex(ValueError, "failed their integrity check"):
+                feeds.confirm_r2_scopes(candidate, self.fetch)
 
     def test_prepare_cli_requires_the_verified_scope_artifact(self):
         argv = ["market_price_rollback.py", "prepare", "--site-root", str(self.root),

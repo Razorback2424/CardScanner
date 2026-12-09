@@ -64,7 +64,8 @@ enum PokemonCatalogV2Bootstrap {
         return PokemonCatalogV2Delivery(
             mode: mode, rootURL: rootURL ?? CatalogShardStore.defaultRoot(game: PokemonCatalogV2.game),
             endpoint: endpoint, keys: keys, requireProductionKey: true, bundledManifest: manifest,
-            loadBundled: { try PokemonCatalogV2.bundledContents(bundle: bundle, keys: keys) })
+            loadBundled: { try PokemonCatalogV2.bundledContents(bundle: bundle, keys: keys) },
+            loadBundledMarketMappings: { try PokemonCatalogV2.bundledMarketMappings(bundle: bundle, keys: keys) })
     }
 
     /// The configured delivery, or nil (v1) with the reason logged.

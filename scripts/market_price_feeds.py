@@ -35,6 +35,7 @@ FEED_PATH = re.compile(r"tcgplayer/(2|3|68|71)/[1-9][0-9]*/(products|prices)\Z")
 CATALOG_NAMESPACES = {"one-piece": (68, "one-piece/v1"), "yugioh": (2, "yugioh/v1")}
 ONE_PIECE_V2_NAMESPACE = "one-piece/v2"
 YUGIOH_V2_NAMESPACE = "yugioh/v2"
+POKEMON_V2_NAMESPACE = "pokemon/v2"
 # Games whose prices may be prepared from their v2 catalog. The legacy scope
 # stays on R2 and in the Firebase backup for v1 rollback clients.
 V2_SCOPE_NAMESPACES = {"one-piece": ONE_PIECE_V2_NAMESPACE, "yugioh": YUGIOH_V2_NAMESPACE}
@@ -287,6 +288,40 @@ def yugioh_v2_scope(fetch):
     return scope_document("yugioh", pointer["revision"], manifest_bytes, pointer_bytes, yugioh_rows(catalog))
 
 
+def pokemon_v2_scope(fetch):
+    """Return a scope only when the signed Pokémon release carries exact price bindings."""
+    from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, validate_pointer_payload
+    from pokemon_catalog_v2 import validate_market_mappings
+    from publish_catalog import pokemon_keys
+
+    config = Path(__file__).resolve().parents[1] / "Config/PokemonCatalogV2Production.xcconfig"
+    keys = {key: base64.b64decode(value) for key, value in pokemon_keys(config).items()}
+    limits = limits_for_game("pokemon")
+    pointer_bytes = fetch(f"{R2_ORIGIN}/{POKEMON_V2_NAMESPACE}/current.json", limits.maximum_pointer_bytes)
+    pointer = json.loads(verified_envelope_payload(pointer_bytes, keys, "pokemon", limits.maximum_pointer_bytes))
+    validate_pointer_payload(pointer, limits=limits)
+    if pointer["game"] != "pokemon" or pointer["manifestPath"] != (
+        f"{POKEMON_V2_NAMESPACE}/manifests/{pointer['manifestSHA256']}.json"
+    ):
+        raise ValueError("Invalid Pokémon v2 scope pointer")
+    manifest_bytes = fetch(f"{R2_ORIGIN}/{pointer['manifestPath']}", pointer["manifestBytes"])
+    manifest = json.loads(verified_envelope_payload(manifest_bytes, keys, "pokemon", pointer["manifestBytes"]))
+    validate_pointer_manifest_pair(pointer, manifest, manifest_bytes, limits=limits)
+    entry = next(shard for shard in manifest["shards"] if shard["id"] == "finish-evidence" and shard["kind"] == "supplement")
+    raw = fetch(f"{R2_ORIGIN}/{entry['path']}", entry["bytes"])
+    if len(raw) != entry["bytes"] or digest(raw) != entry["sha256"]:
+        raise ValueError("Pokémon v2 market mappings failed their integrity check")
+    finish = json.loads(raw)
+    if finish.get("schemaVersion") != 1:
+        raise ValueError("Invalid Pokémon finish evidence shard")
+    if "marketMappings" not in finish:
+        return None
+    rows = finish["marketMappings"]
+    validate_market_mappings(rows)
+    return scope_document("pokemon", pointer["revision"], manifest_bytes, pointer_bytes,
+                          ((row["groupID"], row["productID"], row["lane"]) for row in rows))
+
+
 def validate_catalog_scope(raw, game):
     if len(raw) > MAX_SCOPE_BYTES:
         raise ValueError("Market price scope exceeds its byte limit")
@@ -303,7 +338,8 @@ def validate_catalog_scope(raw, game):
             raise ValueError("Invalid market price scope digest")
     if document["catalogSHA256"] is None:
         raise ValueError("Missing market price scope catalog digest")
-    allowed = {"Normal", "Foil"} if game == "one-piece" else set(YUGIOH_LANES.values())
+    allowed = {"one-piece": {"Normal", "Foil"}, "yugioh": set(YUGIOH_LANES.values()),
+               "pokemon": {"Normal", "Holofoil", "Reverse Holofoil"}}[game]
     scope = {}
     for group, products in document["groups"]:
         if type(group) is not int or group < 1 or group in scope or not products:
@@ -398,6 +434,17 @@ def scope_from_repo(repo, one_piece_envelope=None, *, scopes=None):
         for game, (category, _) in CATALOG_NAMESPACES.items():
             for group, products in validate_catalog_scope(scopes[game], game).items():
                 scope[(category, group)] = products
+        if "pokemon" in scopes:
+            signed = validate_catalog_scope(scopes["pokemon"], "pokemon")
+            # Old clients still use the bundled bindings. The candidate may
+            # add lanes, but must preserve every lane those clients request.
+            for (category, group), products in list(scope.items()):
+                if category != 3:
+                    continue
+                for product, lanes in products.items():
+                    if not lanes <= signed.get(group, {}).get(product, set()):
+                        raise ValueError("The signed Pokémon scope omits a legacy price lane")
+            scope.update({(3, group): products for group, products in signed.items()})
     required_categories = {2, 3, 68, 71} if scopes is None else {3, 71}
     if not required_categories <= {category for category, _ in scope} or len(scope) > MAX_PRICE_GROUPS:
         raise ValueError("Unexpected catalog pricing scope")
@@ -667,6 +714,13 @@ def check_catalog_scopes(site, prepared, fetch=read_http):
         current = backup if captured == namespace else read_r2_scope(game, captured, fetch)
         if current != candidate:
             raise ValueError(f"The {game} price scope changed during preparation. Prepare prices again.")
+    confirm_pokemon_scope(prepared, fetch)
+
+
+def confirm_pokemon_scope(site, fetch):
+    path = site / POKEMON_V2_NAMESPACE / SCOPE_FILE
+    if path.is_file() and pokemon_v2_scope(fetch) != path.read_bytes():
+        raise ValueError("The Pokémon v2 price scope changed during preparation. Prepare prices again.")
 
 
 def captured_scope_namespace(site, game):
@@ -703,7 +757,7 @@ def read_r2_scope(game, namespace, fetch):
     return raw
 
 
-def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False, yugioh_v2=False):
+def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False, yugioh_v2=False, pokemon_v2=False):
     """Use the scopes bound to R2's own active catalogs for primary prices."""
     for game, (_, namespace) in CATALOG_NAMESPACES.items():
         if game == "one-piece" and one_piece_v2:
@@ -717,6 +771,14 @@ def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False, yugioh_v2=Fa
         path = site / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
+    if pokemon_v2:
+        path = site / POKEMON_V2_NAMESPACE / SCOPE_FILE
+        raw = pokemon_v2_scope(fetch)
+        if raw is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        else:
+            path.unlink(missing_ok=True)
 
 
 def confirm_r2_scopes(site, fetch=read_http):
@@ -725,6 +787,7 @@ def confirm_r2_scopes(site, fetch=read_http):
         relative = Path(namespace) / SCOPE_FILE
         if read_r2_scope(game, namespace, fetch) != (site / relative).read_bytes():
             raise ValueError(f"The R2 {game} scope changed during price preparation")
+    confirm_pokemon_scope(site, fetch)
 
 
 def main():
@@ -762,12 +825,18 @@ def main():
                          help="Use the active, pointer-bound One Piece v2 price scope")
     capture.add_argument("--yugioh-v2", action="store_true",
                          help="Project the Yu-Gi-Oh price scope from R2's active v2 catalog (pointer and manifest signatures verified against the pinned keys, then shard hashes and structure)")
+    capture.add_argument("--pokemon-v2", action="store_true",
+                         help="Project Pokémon prices when active signed v2 includes reviewed price bindings")
     args = parser.parse_args()
     if args.command == "prepare":
         captures = ({
             game: (args.catalog_scopes / captured_scope_namespace(args.catalog_scopes, game) / SCOPE_FILE).read_bytes()
             for game in CATALOG_NAMESPACES
         } if args.catalog_scopes else None)
+        if captures is not None:
+            pokemon = args.catalog_scopes / POKEMON_V2_NAMESPACE / SCOPE_FILE
+            if pokemon.is_file():
+                captures["pokemon"] = pokemon.read_bytes()
         result = prepare(scope_from_repo(args.repo, args.verified_one_piece_envelope, scopes=captures),
                          args.cache_dir, args.site_root, yugioh_source=args.yugioh_source)
         args.report.parent.mkdir(parents=True, exist_ok=True)
@@ -782,7 +851,8 @@ def main():
     elif args.command == "write-catalog-scopes":
         write_catalog_scopes(args.repo, args.site_root, args.game, namespace=args.namespace)
     elif args.command == "capture-r2-scopes":
-        capture_r2_scopes(args.site_root, one_piece_v2=args.one_piece_v2, yugioh_v2=args.yugioh_v2)
+        capture_r2_scopes(args.site_root, one_piece_v2=args.one_piece_v2, yugioh_v2=args.yugioh_v2,
+                         pokemon_v2=args.pokemon_v2)
     else:
         check_catalog_scopes(args.site_root, args.prepared)
 

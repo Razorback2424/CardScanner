@@ -172,15 +172,21 @@ struct CardGameRuntimeContainer: Sendable {
                 continue
             }
             let source = runtime.activationSource.map { CollectionAuthorizedActivationSource(source: $0, container: container, isCurrent: isCurrent, capabilities: capabilities) }
+            let authority: GameCatalogPriceAuthority?
+            if let pokemon = runtime.legacyCatalogBindings.pokemon {
+                authority = await pokemon.marketPriceAuthority()
+            } else {
+                authority = runtime.priceAuthority
+            }
             if let source, let rawSource = runtime.activationSource {
                 await rawSource.bindAuthorizedSource(source)
             }
             do {
                 if let source {
                     guard await source.currentSnapshot() != nil else { throw PriceQuoteError.providerUnavailable }
-                } else if let authority = runtime.priceAuthority, deferringPriceAuthorityInstall {
+                } else if let authority, deferringPriceAuthorityInstall {
                     deferred.append(authority)
-                } else if let authority = runtime.priceAuthority {
+                } else if let authority {
                     let installer = await CatalogPriceAuthorityInstaller.makeBackground(modelContainer: container)
                     try await installer.install(authority, shouldContinue: shouldContinue)
                     try Task.checkCancellation()
@@ -196,12 +202,12 @@ struct CardGameRuntimeContainer: Sendable {
                 continue
             }
             let pricing: (any GamePriceAdapter)?
-            if let adapter = runtime.pricing, source != nil || runtime.priceAuthority != nil {
+            if let adapter = runtime.pricing, source != nil || authority != nil {
                 pricing = ActivatedGamePriceAdapter(adapter: adapter, source: source, container: container)
             } else { pricing = runtime.pricing }
             modules.append(.init(descriptor: runtime.descriptor, variantPolicy: runtime.variantPolicy,
                 pricing: pricing, recognizer: runtime.recognizer, catalog: runtime.catalog, browse: runtime.browse,
-                importer: runtime.importer, priceAuthority: runtime.priceAuthority, activationSource: source,
+                importer: runtime.importer, priceAuthority: authority, activationSource: source,
                 requiresLaunchActivation: runtime.requiresLaunchActivation,
                 legacyCatalogBindings: runtime.legacyCatalogBindings))
         }
@@ -266,6 +272,7 @@ struct CardGameRuntimeContainer: Sendable {
             catalogAdapters,
             legacyCorrectionGames: legacyCollectionCorrectionGames,
             pokemonCatalogCoordinator: legacyBindings.pokemon,
+            staticPriceAuthorities: runtimes.values.filter { $0.activationSource == nil }.compactMap(\.priceAuthority),
             for: container
         )
     }

@@ -745,7 +745,19 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 pokemonPrintRun: target.pokemonPrintRun,
                 at: now
             )
-            if PriceRefreshController.needsFallback(lookup, identifiedCatalogCard: true)
+            let identity = GamePriceIdentity.legacy(card)
+            if await gamePricing.hasSignedPokemonMapping(identity, variant: variant) {
+                if let mirror = try? await gamePricing.signedPokemonMirrorQuote(.init(identity: identity, variant: variant,
+                    pokemonPrintRun: target.pokemonPrintRun, catalogRefreshOverride: nil,
+                    allowsHistoricalFallback: request.intent != .manual)),
+                   mirror.usablePrice?.retainedAfterRefreshFailure != true {
+                    if let price = mirror.usablePrice, !price.isStale(now: now) { lookup = mirror }
+                    else if let preferred = PokemonPriceSelection.preferred(embed: lookup.usablePrice,
+                                                                             tcgCSV: mirror.usablePrice, now: now) {
+                        lookup = .price(preferred)
+                    } else { lookup = mirror }
+                }
+            } else if PriceRefreshController.needsFallback(lookup, identifiedCatalogCard: true)
                 || lookup.usablePrice?.isStale(now: now) == true,
                let marketPrices,
                let bulkQuote = try? await marketPrices.fallback(

@@ -88,12 +88,8 @@ def read_build(origin, build, fetch, *, cache=None):
 def _verified_build(build, read):
     index_raw = read("index.json", v2.MAX_POINTER_BYTES)
     index = json.loads(index_raw)
-    scopes = {path: read(path, MAX_SCOPE_BYTES) for path in v2.SCOPES}
+    pointer, scopes = _read_build_metadata(build, index_raw, read)
     metadata = {"index.json": index_raw, **scopes}
-    pointer = v2.pointer_for(index["sourceBuild"],
-                             index["files"] + [v2.entry(path, raw) for path, raw in metadata.items()])
-    if pointer["build"] != build:
-        raise ValueError(f"V2 build metadata does not match its address: {build}")
     v2.validate_scopes([row["path"] for row in index["files"]], scopes)
 
     def download(row):
@@ -376,17 +372,35 @@ def local_build_expected_paths(site, build):
     build_dir = Path(site) / BUILDS / build
     index_raw = v2.bounded(build_dir / "index.json", v2.MAX_POINTER_BYTES)
     index = json.loads(index_raw)
-    scopes = {path: v2.bounded(build_dir / path, MAX_SCOPE_BYTES) for path in v2.SCOPES}
+    _, scopes = _read_build_metadata(build, index_raw, lambda path, limit: v2.bounded(build_dir / path, limit))
     metadata = {"index.json": index_raw, **scopes}
-    pointer = v2.pointer_for(
-        index["sourceBuild"],
-        index["files"] + [v2.entry(path, raw) for path, raw in metadata.items()],
-    )
-    if pointer["build"] != build:
-        raise ValueError(f"Local staged v2 build metadata does not match its address: {build}")
     v2.validate_scopes([row["path"] for row in index["files"]], scopes)
     rel_paths = sorted(set(metadata) | {row["path"] for row in index["files"]})
     return [f"/{BUILDS}{build}/{rel}" for rel in rel_paths]
+
+
+def _read_build_metadata(build, index_raw, read):
+    index = json.loads(index_raw)
+    scopes = {path: read(path, MAX_SCOPE_BYTES) for path in v2.SCOPES}
+    rows = index["files"] + [v2.entry("index.json", index_raw)]
+    rows += [v2.entry(path, raw) for path, raw in scopes.items()]
+    pointer = v2.pointer_for(index["sourceBuild"], rows)
+    if pointer["build"] != build:
+        # Historic builds carry only the two original scopes. Try Pokémon
+        # only when those bytes cannot reproduce the requested build ID.
+        try:
+            raw = read(v2.POKEMON_SCOPE, MAX_SCOPE_BYTES)
+        except FileNotFoundError as error:
+            raise ValueError(f"V2 build metadata does not match its address: {build}") from error
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            raise ValueError(f"V2 build metadata does not match its address: {build}") from error
+        scopes[v2.POKEMON_SCOPE] = raw
+        pointer = v2.pointer_for(index["sourceBuild"], rows + [v2.entry(v2.POKEMON_SCOPE, raw)])
+    if pointer["build"] != build:
+        raise ValueError(f"V2 build metadata does not match its address: {build}")
+    return pointer, scopes
 
 
 def fetch_hosting_release_files(site_id, service_account, *, token_minter=None, api_get=None):

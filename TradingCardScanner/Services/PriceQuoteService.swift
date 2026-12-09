@@ -100,6 +100,16 @@ struct PriceQuoteService: Sendable {
         return try Self.validated(await adapter.refresh(request), requiresMapping: adapter.supportsStoredPrintingRefresh)
     }
 
+    func hasSignedPokemonMapping(_ identity: GamePriceIdentity, variant: PhysicalVariant?) async -> Bool {
+        guard identity.game == .pokemon else { return false }
+        return await pokemonCatalogCoordinator?.marketMapping(printingID: identity.printingID, variantID: variant?.id) != nil
+    }
+
+    func signedPokemonMirrorQuote(_ request: GamePriceRequest) async throws -> PriceLookup? {
+        guard request.identity.game == .pokemon, let pokemonCatalogCoordinator else { return nil }
+        return try await PokemonPriceAdapter(catalogCoordinator: pokemonCatalogCoordinator).signedMirrorQuote(request)
+    }
+
     private static func validated(_ lookup: PriceLookup, requiresMapping: Bool) throws -> PriceLookup {
         if requiresMapping, lookup == .unavailable(nil) { throw PriceQuoteError.mappingUnavailable }
         if case let .price(price) = lookup, !price.isUsableUSD {
