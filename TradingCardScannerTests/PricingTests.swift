@@ -3209,6 +3209,21 @@ final class PricingTests: XCTestCase {
         XCTAssertTrue(message.contains("Market data from "))
     }
 
+    func testACheckThatFindsNothingNewerKeepsTheHistoricalEstimateLabel() {
+        // R7: a successful check that only reconfirms a 30-day+ capture must
+        // not read as a fresh check of current market data.
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 9, minute: 30))!
+        let oldMarket = calendar.date(byAdding: .day, value: -40, to: now)!
+        for failed in [false, true] {
+            let label = PriceDisplay.datedFreshnessLabel(asOf: oldMarket, checkedAt: now, refreshFailed: failed,
+                                                         now: now, calendar: calendar)
+            XCTAssertTrue(label.hasPrefix("Historical estimate · "), label)
+            XCTAssertFalse(label.contains("Checked"), label)
+        }
+    }
+
     func testBrowseQuoteKeptAfterFailedRefreshStillSaysSo() {
         let recent = Date.now.addingTimeInterval(-600)
         let kept = CatalogBrowseQuote(amount: 12, status: .stale, asOf: recent, source: .tcgCSV)

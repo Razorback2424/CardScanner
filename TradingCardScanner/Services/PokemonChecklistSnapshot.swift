@@ -2105,7 +2105,11 @@ actor PokemonChecklistStore {
            FileManager.default.fileExists(atPath: directory.appendingPathComponent(promos.resource).path) {
             entries.append(promos)
         }
-        return entries
+        // `bundledSnapshot()` caches a manifest that already holds these
+        // entries, so `existing` can include them. Adding one twice crashed
+        // `bundledSetRanks()` on a duplicate set ID at launch.
+        let existingIDs = Set(existing.map(\.set.id))
+        return entries.filter { !existingIDs.contains($0.set.id) }
     }
 
     private nonisolated func validEntries(
