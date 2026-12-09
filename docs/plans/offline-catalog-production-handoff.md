@@ -272,8 +272,14 @@ sequence against the scoped-namespace table the metadata step enforces.
 own approved dry run. The v1 envelope stays served through its rollback
 window.
 
+**Published, 2026-12-08.** Revision 1 is live on both hosts: 68 immutable
+objects and pointer `a77abd00…`, all read back byte-identical. The price scope
+write was refused by a publisher bug, which #167 fixes. After #167 merged, a
+retry from `a264b8d3` wrote only that object. Both hosts serve the scope byte-identical,
+and the v1 pointer and scope are unchanged.
+
 After publication, the signed revision 1 manifest is committed as
-`TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json`. The build then
+`TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json` (`54fce004…`). The build then
 bundles that signed seed, which remote authority requires. Activation sets
 `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority` in a separate PR that
 needs owner approval and the One Piece device gate or an explicit waiver.
@@ -333,8 +339,13 @@ nothing. Publication then follows One Piece: a draft release, a
 [Catalog v2 publication](../../.github/workflows/catalog-publication.yml) dry
 run with `game=pokemon`, and its own approval.
 
+**Published, 2026-12-08.** Revision 1 (asset 851216712, archive `05b7f915…`)
+was published locally from `a264b8d3` under a verified write freeze. Its 204
+immutable objects and pointer `8e3f7cf7…` read back byte-identical on both
+hosts. The v1 objects are unchanged.
+
 After publication, the signed revision 1 manifest is committed as
-`TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`, so the build
+`TradingCardScanner/PokemonCatalogV2/hosted-manifest.json` (`0845f4b1…`), so the build
 bundles the signed seed that remote authority requires. The app reads every
 checklist, finish evidence and certification file from the seed or the
 installed revision, never from bundled v1 copies. A revision that changes them
