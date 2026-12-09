@@ -38,6 +38,23 @@ class StaticHostingCacheVerificationTests(unittest.TestCase):
         self.assertEqual(summary["cloudflareRules"], "valid")
         self.assertGreaterEqual(summary["verifiedPaths"], 20)
 
+    def test_firebase_headers_must_match_the_r2_hosting_rules(self):
+        # The R2 publisher reads publisher/r2-hosting-rules.json (D11). Firebase
+        # Hosting stays the rollback host, so its copy must not drift.
+        firebase = json.loads((ROOT / "firebase.json").read_text())
+        firebase["hosting"][0]["headers"][0]["headers"][0]["value"] = "public,max-age=60"
+        drifted = self.root / "firebase.json"
+        drifted.write_text(json.dumps(firebase))
+        with self.assertRaisesRegex(ValueError, "differs from publisher/r2-hosting-rules.json"):
+            verify.verify_static(drifted, ROOT / "Config/Cloudflare/catalog-cache-rules.json")
+
+    def test_publisher_rules_do_not_depend_on_firebase_json(self):
+        rules = r2.HostingRules.load()
+        self.assertEqual(rules.headers("market-prices/v2/latest.json"), ("application/json; charset=utf-8", "no-cache"))
+        self.assertEqual(r2.DEFAULT_HOSTING_RULES, ROOT / "publisher/r2-hosting-rules.json")
+        # A firebase.json hosting target still loads, for rollback tooling.
+        self.assertEqual(r2.HostingRules.load(ROOT / "firebase.json").rules.__len__(), len(rules.rules))
+
     def test_rejects_zero_second_error_ttl_reordered_bypass_or_premature_production_activation(self):
         spec = json.loads((ROOT / "Config/Cloudflare/catalog-cache-rules.json").read_text())
 

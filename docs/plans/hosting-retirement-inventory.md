@@ -35,7 +35,7 @@ Swept with `web.app`, `firebase deploy`, `hosting:`, `FIREBASE_HOSTING*` and
 
 | Area | References | Role | D6 action |
 | --- | --- | --- | --- |
-| `firebase.json` `hosting` block (the file also holds `functions` and `firestore`), `publisher/site` | Site config and headers | Deploy target | Remove the `hosting` block only; keep the Functions, Firestore and App Check config |
+| `firebase.json` `hosting` block (the file also holds `functions` and `firestore`), `publisher/site` | Site config and headers | Deploy target | Remove the `hosting` block only; keep the Functions, Firestore and App Check config. Since 2026-12-08 (D11) the R2 publisher reads `publisher/r2-hosting-rules.json`; also drop the firebase.json parity check in `verify_hosting_cache.py static` |
 | `.github/workflows/pokemon-catalog.yml`, `one-piece-catalog.yml`, `magic-catalog.yml` | `FIREBASE_CATALOG_BACKUP_ORIGIN`, `restore_catalog_hosting_site.sh`, `firebase deploy --only hosting:production`, rollback deploy state | Mirror each publication to Hosting as the rollback copy | Drop the Hosting deploy and restore steps; keep the R2 publication path |
 | `.github/workflows/market-price-publication.yml` (#163) | `publish-firebase-backup`, `inventory-r2-price-builds`, `FIREBASE_HOSTING_SITE_ID`, `restore_catalog_hosting_site.sh` | The Firebase price backup after each verified R2 price publish | Remove those two jobs; keep `publish-prices-to-r2` |
 | `scripts/publish_catalog_locally.sh` `WRITE_WORKFLOWS`, `scripts/publish_one_piece_local.py` `HISTORICAL_SHARED_SITE_WORKFLOWS` | `yugioh-catalog.yml` | Freeze and started-run checks for runs from before the move | Drop after 2027-01-08 |

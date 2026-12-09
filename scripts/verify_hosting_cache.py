@@ -245,7 +245,13 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
     if (firebase_doc.get("firestore") or {}).get("rules") != "pricing-proxy/firestore.rules":
         raise ValueError("firebase.json must preserve the pricing-proxy Firestore rules")
 
-    hosting_rules = r2.HostingRules(firebase_doc)
+    # The R2 publisher reads its own rules file. Until Firebase Hosting retires,
+    # firebase.json must serve exactly the same headers for the rollback host.
+    rules_doc = json.loads(Path(r2.DEFAULT_HOSTING_RULES).read_text())
+    for key in ("ignore", "headers"):
+        if target.get(key) != rules_doc.get(key):
+            raise ValueError(f"firebase.json hosting {key} differs from publisher/r2-hosting-rules.json")
+    hosting_rules = r2.HostingRules.load()
     immutable = "public,max-age=31536000,immutable"
     json_utf8 = "application/json; charset=utf-8"
     text_utf8 = "text/plain; charset=utf-8"
@@ -288,7 +294,7 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
     for rel, (ctype, ccontrol, expected_tier) in expected_paths.items():
         actual_ctype, actual_ccontrol = hosting_rules.headers(rel)
         if (actual_ctype, actual_ccontrol) != (ctype, ccontrol):
-            raise ValueError(f"firebase.json headers mismatch for {rel}: got {(actual_ctype, actual_ccontrol)}, "
+            raise ValueError(f"Hosting rule headers mismatch for {rel}: got {(actual_ctype, actual_ccontrol)}, "
                              f"expected {(ctype, ccontrol)}")
         actual_tier = r2.tier(rel, actual_ccontrol)
         if actual_tier != expected_tier:
@@ -296,7 +302,7 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
 
     # Firebase-specific v2 history file must keep its no-cache header for rollback deploys.
     if hosting_rules.headers("market-prices/v2/history.json") != (json_utf8, "no-cache"):
-        raise ValueError("firebase.json must keep no-cache on market-prices/v2/history.json")
+        raise ValueError("Hosting rules must keep no-cache on market-prices/v2/history.json")
 
     # Validate Cloudflare Cache Rules specification
     cf_doc = json.loads(Path(rules_path).read_text())
@@ -762,7 +768,7 @@ def verify_live(origin=ALLOWED_STAGING_ORIGIN, *, fetch=fetch_canonical,
     origin = origin.rstrip("/")
     if origin != ALLOWED_STAGING_ORIGIN:
         raise ValueError(f"Live verification is restricted to staging origin {ALLOWED_STAGING_ORIGIN}")
-    hosting_rules = r2.HostingRules.load(firebase_path)
+    hosting_rules = r2.HostingRules.load()
     report = {
         "origin": origin,
         "checkedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

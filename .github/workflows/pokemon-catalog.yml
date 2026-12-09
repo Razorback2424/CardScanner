@@ -23,6 +23,7 @@ on:
       - "scripts/catalog_release_preflight.py"
       - "Config/Cloudflare/catalog-cache-rules.json"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
       - ".firebaserc.example"
       - ".github/workflows/pokemon-catalog.yml"
   push:
@@ -47,6 +48,7 @@ on:
       - "scripts/catalog_release_preflight.py"
       - "Config/Cloudflare/catalog-cache-rules.json"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
       - ".firebaserc.example"
       - ".github/workflows/pokemon-catalog.yml"
   schedule:
