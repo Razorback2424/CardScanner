@@ -1,3 +1,10 @@
+# 2026-12-09 — Cache-first artwork display
+
+- On-demand artwork now shows an image already on the device before any network request: the preferred image if cached, otherwise a cached lower-preference one (usually the thumbnail), upgraded only when it is clearly too small for its slot. A failed upgrade keeps the cached image. Portfolio rows prefer thumbnails. No new cache, no prefetching, no switch changes. Details: [design doc](docs/plans/offline-card-details-artwork.md#cache-first-artwork-display-implemented).
+- Simulated 800 ms network with only the thumbnail cached: first artwork 800 ms before, 37 ms after.
+- Pokémon `low.webp` evaluated on 10 cards: 64% smaller, same size, faster decode, but one card lost its transparent corners, so PNG stays.
+- ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator: `CacheFirstArtworkTests` (14), `BrowseFeatureTests` (110) and `ViewConstructionSmokeTests` (2) all pass. Simulator screenshots of Collection, Portfolio, card detail and Browse showed no regressions. No device test; scrolling and memory not measured on a phone.
+
 # 2026-12-09 — Proactive offline caching: closeout of Workstreams A, B and C
 
 - Merged: #214 (details and artwork design, `ff005271`), #217 (prefetch activation readiness, `86741185`) and #218 (display-only offline Magic pricing, `8524ae93`). The tracker now records each as done and lists [what remains before activation](docs/plans/proactive-offline-caching.md#remaining-before-activation): commercial permissions L1–L5, the owner's signature for Pokémon revision 3, device validation for each switch, and the deferred acceptance screenshots.
