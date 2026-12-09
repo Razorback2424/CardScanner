@@ -188,7 +188,8 @@ sign_pokemon-revision-2() {
     "$parent_manifest" "$parent/site/pokemon/v2/manifests/$parent_manifest.json" | shasum -a 256 -c
   local anchor; anchor=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import publish_catalog as p
 print(p.pokemon_anchors(False)[0][1])')
-  test "$anchor" = b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b
+  # The app on main bundles the signed revision 1 seed, so it is the anchor.
+  test "$anchor" = "$parent_manifest"
   python3 scripts/catalog_parity.py pokemon --before . --after "$work/unsigned"
   # The live revision 1 must still be the predecessor on both hostnames.
   for host in catalog.scan-stash.com catalog-staging.scan-stash.com; do
