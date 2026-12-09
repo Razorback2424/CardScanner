@@ -15,10 +15,10 @@
 set -euo pipefail
 umask 077
 
-[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|lorcana|one-piece|pokemon|pokemon-revision-2 [...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|yugioh-revision-4|lorcana|one-piece|pokemon|pokemon-revision-2 [...]" >&2; exit 2; }
 for game in "$@"; do
   case "$game" in
-    yugioh) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
+    yugioh|yugioh-revision-4) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
     lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
     one-piece) : "${ONE_PIECE_V2_PRODUCTION_KEY_RAW:?Set ONE_PIECE_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
     pokemon|pokemon-revision-2) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
@@ -220,6 +220,57 @@ assert len(keys) == 1, "pin exactly one Pokémon v2 key"; print(*keys)' "$work/p
     "$work/pokemon-v2-candidate.zip"
   summary+=("pokemon-revision-2 $work")
   shasum -a 256 "$work/site/pokemon/v2/current.json" "$work/pokemon-v2-candidate.zip"
+}
+
+
+# Yu-Gi-Oh! v2 revision 4: the compact price scope (N3, #195) in the `meta`
+# shard. The unsigned candidate is regenerated from this `main` checkout's
+# bundled revision 3 input and must match the reviewed bytes. Its parent is
+# the published revision 3, which must still be live.
+sign_yugioh-revision-4() {
+  local review=$handoff/yugioh-revision-4-price-scope
+  local parent=$handoff/yugioh-revision-3-draft/production.sQbnZMou
+  local v1_seed=/Volumes/T7/CodexBuild/YuGiOh-v2-rev2-rehearsal/trusted-v1-seed.json
+  mkdir -p "$review"
+  local work; work=$(mktemp -d "$review/production.XXXXXXXX")
+  local pointer=adc68c2c1069cb885d3f58cc1817c9c7acfb9592d337a031374e7448c62934a9
+  local parent_manifest=3ab1ed66c984bda6052091a961caf4d66082c1b0f0cb9fbfc0c60fc5d0a44ffe
+  printf '%s  %s\n' \
+    cc42abecc9b2e14bb0714c4181dbcafc48d43bb90428a37b1d71ac8d99c48ab7 TradingCardScanner/YuGiOhCatalogSeed/catalog.json \
+    "$parent_manifest" TradingCardScanner/YuGiOhCatalogSeed/hosted-manifest.json \
+    5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4 "$v1_seed" \
+    "$pointer" "$parent/site/yugioh/v2/current.json" \
+    "$parent_manifest" "$parent/site/yugioh/v2/manifests/$parent_manifest.json" | shasum -a 256 -c
+  python3 scripts/yugioh_catalog_v2.py build --input TradingCardScanner/YuGiOhCatalogSeed/catalog.json \
+    --output-dir "$work/unsigned" --revision 4 --status approved --review-id yugioh-compact-price-scope-n3 \
+    --with-price-scope --parent-manifest "$parent/site/yugioh/v2/manifests/$parent_manifest.json"
+  printf '%s  %s\n' \
+    641e1bd46944efb8c88c12f0370c7f140d251b701d3516437d9d98c5bf500b23 "$work/unsigned/manifest.json" | shasum -a 256 -c
+  python3 scripts/catalog_parity.py yugioh --before TradingCardScanner/YuGiOhCatalogSeed/catalog.json \
+    --after "$work/unsigned"
+  # The live revision 3 must still be the predecessor on both hostnames.
+  for host in catalog.scan-stash.com catalog-staging.scan-stash.com; do
+    curl -fsS "https://$host/yugioh/v2/current.json" -o "$work/$host-current.json"
+    cmp "$work/$host-current.json" "$parent/site/yugioh/v2/current.json"
+  done
+  cp -R "$parent/site" "$work/site"
+  cp -R "$work/unsigned/yugioh/v2/shards/." "$work/site/yugioh/v2/shards/"
+  python3 scripts/publish_catalog.py yugioh keys "$work/public-keys.json"
+  "$publisher" sign-v2 --expected-game yugioh --require-production-key true \
+    --keys "$work/public-keys.json" --manifest "$work/unsigned/manifest.json" \
+    --bundle "$v1_seed" --bundled-anchor "$parent_manifest" \
+    --key-id yugioh-production-2026-12-06-01 --private-key-file "$YGO_PRODUCTION_KEY_RAW" \
+    --site-root "$work/site"
+  cmp "$work/site/yugioh/v2/previous.json" "$parent/site/yugioh/v2/current.json"
+  python3 scripts/publish_catalog.py yugioh verify --site "$work/site" --expected-revision 4 \
+    --publisher "$publisher"
+  python3 scripts/r2_catalog_publish.py --site "$work/site" \
+    --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace yugioh/v2 \
+    --revision 4 --previous-revision 3 --previous-pointer "$work/site/yugioh/v2/previous.json"
+  python3 scripts/publish_catalog.py yugioh pack "$work/site" "$work/catalog-publish-metadata.json" \
+    "$work/yugioh-v2-candidate.zip"
+  summary+=("yugioh-revision-4 $work")
+  shasum -a 256 "$work/site/yugioh/v2/current.json" "$work/yugioh-v2-candidate.zip"
 }
 
 for game in "$@"; do
