@@ -66,12 +66,26 @@ def hosted_state(origin, fetch):
     return pointer, inventory
 
 
-def read_build(origin, build, fetch):
+def read_build(origin, build, fetch, *, cache=None):
+    """Read and fully verify one immutable price build.
+
+    With `cache` (audit R1), a build already on the runner is read from it
+    and must pass the same checks as a download: every file's size and
+    SHA-256 against the index, and the pointer recomputed from them must
+    equal the build ID. Any missing or mismatched file sends the whole build
+    back to `origin`.
+    """
+    if cache is not None and (Path(cache) / build).is_dir():
+        local = Path(cache) / build
+        try:
+            return _verified_build(build, lambda path, maximum: v2.bounded(local / path, maximum))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"Cached price build {build} failed verification ({error}); downloading it", flush=True)
     prefix = f"{BUILDS}{build}/"
+    return _verified_build(build, lambda path, maximum: fetch_path(origin, prefix + path, maximum, fetch=fetch))
 
-    def read(path, maximum):
-        return fetch_path(origin, prefix + path, maximum, fetch=fetch)
 
+def _verified_build(build, read):
     index_raw = read("index.json", v2.MAX_POINTER_BYTES)
     index = json.loads(index_raw)
     scopes = {path: read(path, MAX_SCOPE_BYTES) for path in v2.SCOPES}
@@ -90,6 +104,32 @@ def read_build(origin, build, fetch):
         rows = dict(pool.map(download, index["files"]))
     validate_site(index, rows)
     return packed(pointer), metadata | rows
+
+
+def seal_builds(site, cache):
+    """Keep the published history's builds for the next run's restore (R1).
+
+    Copies each retained build not already cached and drops cached builds
+    that left the history. Prints "changed" when the cache differs, so the
+    workflow saves it. Restore re-verifies every cached file, so the cache
+    is an optimization, never a source of trust.
+    """
+    retained = history(v2.bounded(site / HISTORY, v2.MAX_POINTER_BYTES))
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    changed = False
+    for entry in cache.iterdir():
+        if entry.name not in retained:
+            shutil.rmtree(entry) if entry.is_dir() and not entry.is_symlink() else entry.unlink()
+            changed = True
+    for build in sorted(retained):
+        if not (cache / build).is_dir():
+            scratch = cache / f".{build}.tmp"
+            shutil.rmtree(scratch, ignore_errors=True)
+            shutil.copytree(site / BUILDS / build, scratch)
+            scratch.rename(cache / build)
+            changed = True
+    return changed
 
 
 def retention_cutoff(active_source_build, retention_days=DEFAULT_FIREBASE_RETENTION_DAYS):
@@ -175,14 +215,14 @@ def _load_state_file(state_file):
     }
 
 
-def restore(site, fetch=read_http, *, prefer_r2=False):
+def restore(site, fetch=read_http, *, prefer_r2=False, cache=None):
     pointer, inventory = hosted_state(ORIGIN, fetch)
     if pointer is None:
         return
     current = v2.validate_pointer(pointer)["build"]
     for build in sorted(history(inventory)):
         try:
-            raw, files = read_build(R2 if prefer_r2 else ORIGIN, build, fetch)
+            raw, files = read_build(R2 if prefer_r2 else ORIGIN, build, fetch, cache=cache)
         except HTTPError as error:
             if not prefer_r2 or error.code != 404:
                 raise
@@ -466,13 +506,16 @@ def verify(site, fetch=read_http, *, state_file=None, firebase_site=None,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("restore", "prepare", "sync-r2", "confirm-preserved", "verify", "confirm-primary"))
+    parser.add_argument("action", choices=("restore", "prepare", "sync-r2", "confirm-preserved", "verify", "confirm-primary",
+                                           "seal-builds"))
     parser.add_argument("--site-root", required=True, type=Path)
     parser.add_argument("--r2-inventory", type=Path)
     parser.add_argument("--primary-pointer", type=Path)
     parser.add_argument("--scopes-root", type=Path,
                         help="The verified primary price artifact whose captured scopes built the R2 prices")
     parser.add_argument("--prefer-r2", action="store_true")
+    parser.add_argument("--build-cache", type=Path,
+                        help="Runner cache of retained builds; every cached file is re-verified (R1)")
     parser.add_argument("--retention-days", type=int, default=DEFAULT_FIREBASE_RETENTION_DAYS)
     parser.add_argument("--state-file", type=Path)
     parser.add_argument("--firebase-site", default=os.environ.get("FIREBASE_HOSTING_SITE_ID"))
@@ -507,7 +550,11 @@ def main():
     elif args.action == "confirm-primary":
         confirm_primary_pointer(v2.bounded(args.site_root / v2.LATEST, v2.MAX_POINTER_BYTES))
     elif args.action == "restore":
-        restore(args.site_root, prefer_r2=args.prefer_r2)
+        restore(args.site_root, prefer_r2=args.prefer_r2, cache=args.build_cache)
+    elif args.action == "seal-builds":
+        if args.build_cache is None:
+            parser.error("seal-builds requires --build-cache")
+        print("changed" if seal_builds(args.site_root, args.build_cache) else "unchanged")
     elif args.action == "verify":
         verify(
             args.site_root,

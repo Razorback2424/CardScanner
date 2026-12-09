@@ -221,6 +221,8 @@ jobs:
         env:
           RECONCILE_CATALOG_HISTORY: ${{ inputs.reconcile_catalog_history == true }}
           PREFER_R2_PRICE_HISTORY: "true"
+          # R1: retained builds from the last sealed run; each is re-verified before use.
+          PRICE_BUILD_CACHE: ${{ runner.temp }}/r2-catalog-cache/price-builds
         run: |
           export CATALOG_RESTORE_CACHE_WORK="$RUNNER_TEMP/price-catalog-pointers"
           reconcile=()
@@ -293,6 +295,11 @@ jobs:
         run: |
           key=$(python3 scripts/catalog_hosting_cache.py seal --site publisher/site \
             --cache "$RUNNER_TEMP/r2-catalog-cache" --work "$RUNNER_TEMP/price-catalog-pointers")
+          builds=$(python3 scripts/market_price_rollback.py seal-builds --site-root publisher/site \
+            --build-cache "$RUNNER_TEMP/r2-catalog-cache/price-builds")
+          if [[ -z "$key" && "$builds" == changed ]]; then
+            key=$(shasum -a 256 publisher/site/market-prices/v2/history.json | cut -c1-64)
+          fi
           echo "key=$key" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/save@v4
         if: steps.catalog-cache.outputs.key != ''
