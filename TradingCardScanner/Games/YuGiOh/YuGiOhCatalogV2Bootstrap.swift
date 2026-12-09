@@ -98,6 +98,7 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
     }
 
     func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        guard source.storageIsCurrent() else { return }
         self.authorizationSource = source
         if deferredLaunchRefreshUntilBind {
             deferredLaunchRefreshUntilBind = false

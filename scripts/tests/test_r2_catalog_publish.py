@@ -319,6 +319,9 @@ class AtomicPriceV2Tests(unittest.TestCase):
         r2_objects = {v2_scope: (site / v2_scope).read_bytes(),
                       "one-piece/v2/current.json": self.ONE_PIECE_V2_POINTER,
                       f"yugioh/v1/{feeds.SCOPE_FILE}": (site / "yugioh/v1" / feeds.SCOPE_FILE).read_bytes()}
+        # This test exercises price writes and backup layout. The pipeline
+        # fixture covers signature and catalog projection checks end to end.
+        self.enterContext(patch.object(feeds, "verified_one_piece_v2_scope", return_value=r2_objects[v2_scope]))
 
         def scope_fetch(url, maximum, *, absent_ok=False):
             self.assertTrue(url.startswith(feeds.R2_ORIGIN + "/"), url)

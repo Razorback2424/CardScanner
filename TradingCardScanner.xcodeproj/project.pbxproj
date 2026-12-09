@@ -1525,6 +1525,7 @@
 				"$(SRCROOT)/scripts/catalog_sharding.py",
 				"$(SRCROOT)/TradingCardScanner/YuGiOhCatalogSeed",
 				"$(SRCROOT)/publisher/yugioh/v2-publication-anchor.json",
+				"$(SRCROOT)/scripts/market_price_feeds.py",
 			);
 			dependencyFile = "$(DERIVED_FILE_DIR)/yugioh-seed.d";
 			name = "Generate Yu-Gi-Oh! Seed";
@@ -1533,7 +1534,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\n# The seed folder input reruns this phase when hosted-manifest.json appears or disappears;\n# the dependency file below reruns it when an existing one changes.\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\ndeps=\"$(esc \"$SCRIPT_INPUT_FILE_0\") $(esc \"$SCRIPT_INPUT_FILE_1\") $(esc \"$SCRIPT_INPUT_FILE_2\") $(esc \"$SCRIPT_INPUT_FILE_4\")\"\nset -- \nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; deps=\"$deps $(esc \"$hosted\")\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nprintf '%s: %s\\n' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\" \"$deps\" > \"$DERIVED_FILE_DIR/yugioh-seed.d\"\n";
+			shellScript = "set -eu\nhosted=\"$(dirname \"$SCRIPT_INPUT_FILE_0\")/hosted-manifest.json\"\n# The seed folder input reruns this phase when hosted-manifest.json appears or disappears;\n# the dependency file below reruns it when an existing one changes.\nesc() { printf '%s' \"$1\" | sed 's/ /\\\\ /g'; }\ndeps=\"$(esc \"$SCRIPT_INPUT_FILE_0\") $(esc \"$SCRIPT_INPUT_FILE_1\") $(esc \"$SCRIPT_INPUT_FILE_2\") $(esc \"$SCRIPT_INPUT_FILE_4\") $(esc \"$SCRIPT_INPUT_FILE_5\")\"\nset -- \nif [ -f \"$hosted\" ]; then set -- --hosted-manifest \"$hosted\"; deps=\"$deps $(esc \"$hosted\")\"; fi\npython3 -B \"$SCRIPT_INPUT_FILE_1\" build --app-bundle --input \"$SCRIPT_INPUT_FILE_0\" --output-dir \"$SCRIPT_OUTPUT_FILE_0\" \"$@\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nprintf '%s: %s\\n' \"$(esc \"$SCRIPT_OUTPUT_FILE_0\")\" \"$deps\" > \"$DERIVED_FILE_DIR/yugioh-seed.d\"\n";
 		};
 		F30C00000000000000000001 /* Generate Lorcana v2 Seed */ = {
 			isa = PBXShellScriptBuildPhase;

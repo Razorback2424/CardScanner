@@ -101,6 +101,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Provision OpenSSL 3 for price-scope fixtures
+        run: brew list --versions openssl@3 || HOMEBREW_NO_AUTO_UPDATE=1 brew install openssl@3
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_market_price_feeds.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_catalog_hosting_restore.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_catalog_hosting_cache.py'
@@ -129,6 +131,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Provision OpenSSL 3 on macOS
+        if: runner.os == 'macOS'
+        run: brew list --versions openssl@3 || HOMEBREW_NO_AUTO_UPDATE=1 brew install openssl@3
       - name: Verify Yu-Gi-Oh! v2 signatures with this runner's OpenSSL 3
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'

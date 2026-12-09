@@ -304,6 +304,7 @@ actor LorcanaCatalogV2Coordinator: GameCatalogActivationSource {
     var rolloutMode: CatalogChannelRolloutMode { channel.rolloutMode }
 
     func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        guard source.storageIsCurrent() else { return }
         authorizationSource = source
         if deferredLaunchRefreshUntilBind {
             deferredLaunchRefreshUntilBind = false

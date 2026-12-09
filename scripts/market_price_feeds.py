@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import base64
 from datetime import datetime, timezone
+from functools import cache
 import gzip
 import hashlib
 from http.client import IncompleteRead
@@ -244,6 +245,59 @@ def verified_envelope_payload(raw, keys, game, max_bytes):
     if result.returncode != 0:
         raise ValueError(f"The {game} envelope signature does not verify")
     return payload
+
+
+def one_piece_v2_pinned_keys():
+    from publish_catalog import one_piece_keys
+
+    config = Path(__file__).resolve().parents[1] / "Config/OnePieceCatalogV2Production.xcconfig"
+    return {key_id: base64.b64decode(encoded) for key_id, encoded in one_piece_keys(config).items()}
+
+
+@cache
+def bundled_one_piece_shards():
+    """Use local bytes only when an authenticated manifest names their digest."""
+    from one_piece_catalog_v2 import build_one_piece_v2
+
+    seed = Path(__file__).resolve().parents[1] / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json"
+    return build_one_piece_v2(seed.read_bytes())[1]
+
+
+def verified_one_piece_v2_scope(pointer_bytes, fetch):
+    from concurrent.futures import ThreadPoolExecutor
+    from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, validate_pointer_payload
+
+    game = "one-piece"
+    limits = limits_for_game(game)
+    keys = one_piece_v2_pinned_keys()
+    pointer = json.loads(verified_envelope_payload(pointer_bytes, keys, game, limits.maximum_pointer_bytes))
+    validate_pointer_payload(pointer, limits=limits)
+    if pointer["game"] != game or pointer["manifestPath"] != (
+            f"{ONE_PIECE_V2_NAMESPACE}/manifests/{pointer['manifestSHA256']}.json"):
+        raise ValueError("Invalid One Piece v2 price scope pointer")
+    manifest_bytes = fetch(f"{R2_ORIGIN}/{pointer['manifestPath']}", pointer["manifestBytes"])
+    manifest = json.loads(verified_envelope_payload(manifest_bytes, keys, game, pointer["manifestBytes"]))
+    validate_pointer_manifest_pair(pointer, manifest, manifest_bytes, limits=limits)
+    bundled = bundled_one_piece_shards()
+
+    def read_printings(entry):
+        raw = bundled.get(entry["path"])
+        if raw is None:
+            raw = fetch(f"{R2_ORIGIN}/{entry['path']}", entry["bytes"])
+        if len(raw) != entry["bytes"] or digest(raw) != entry["sha256"]:
+            raise ValueError("One Piece v2 price scope shard failed its integrity check")
+        shard = json.loads(raw)
+        if shard.get("schemaVersion") != 1 or shard.get("setCode") != entry.get("partitionKey"):
+            raise ValueError("Invalid One Piece v2 price scope shard")
+        return shard["printings"]
+
+    entries = [entry for entry in manifest["shards"] if entry["kind"] == "set"]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        printings = [row for rows in pool.map(read_printings, entries) for row in rows]
+    if len({row["id"] for row in printings}) != len(printings) or len(printings) != manifest["summary"].get("printings"):
+        raise ValueError("Invalid One Piece v2 price scope printing inventory")
+    return scope_document(game, pointer["revision"], manifest_bytes, pointer_bytes,
+                          one_piece_rows({"registry": {"printings": printings}}))
 
 
 def yugioh_v2_scope(fetch):
@@ -754,13 +808,23 @@ def captured_scope_namespace(site, game):
 def read_r2_scope(game, namespace, fetch):
     if (game, namespace) == ("yugioh", YUGIOH_V2_NAMESPACE):
         return yugioh_v2_scope(fetch)
-    pointer = fetch(f"{R2_ORIGIN}/{namespace}/current.json", 65 * 1024 * 1024, absent_ok=True)
+    is_one_piece_v2 = (game, namespace) == ("one-piece", ONE_PIECE_V2_NAMESPACE)
+    pointer = fetch(f"{R2_ORIGIN}/{namespace}/current.json",
+                    MAX_V2_POINTER_BYTES if is_one_piece_v2 else 65 * 1024 * 1024, absent_ok=True)
+    if is_one_piece_v2 and pointer is None:
+        raise ValueError("One Piece v2 scope requires a published v2 catalog")
+
+    def checked(raw):
+        if is_one_piece_v2 and raw != verified_one_piece_v2_scope(pointer, fetch):
+            raise ValueError("The one-piece price scope changed from its signed v2 catalog")
+        return raw
+
     expected = digest(pointer) if pointer is not None else None
     raw = fetch(f"{R2_ORIGIN}/{namespace}/{SCOPE_FILE}", MAX_SCOPE_BYTES, absent_ok=True)
     if raw is not None:
         validate_catalog_scope(raw, game)
         if json.loads(raw)["pointerSHA256"] == expected:
-            return raw
+            return checked(raw)
 
     # A catalog sync can be interrupted between its mutable scope and pointer.
     # Reuse an authenticated scope from the current price build only if it
@@ -775,7 +839,7 @@ def read_r2_scope(game, namespace, fetch):
     validate_catalog_scope(raw, game)
     if json.loads(raw)["pointerSHA256"] != expected:
         raise ValueError(f"The R2 {game} scope does not match its active catalog")
-    return raw
+    return checked(raw)
 
 
 def capture_r2_scopes(site, fetch=read_http, *, one_piece_v2=False, yugioh_v2=False, pokemon_v2=False):

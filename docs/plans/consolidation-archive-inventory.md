@@ -47,5 +47,20 @@ git switch -c <new-branch> "archive/2026-12-08/<name>"
 | `local/pr122-browse-flake-uncommitted` | Uncommitted `BrowseFeatureTests` edit in the PR #122 flake worktree on the external SSD | Conflicts with main, which fixed the same flake with `seedReferenceQuote` | None |
 | `local/stage3-candidate-pokemon-v2-activation` | Detached `2119ec27`, an earlier copy of the Pokémon v2 activation | Its app and config changes are identical to #169's `3e69cef3` | None |
 
+Additional local-only refs were archived under `archive/2026-12-09/`.
+The remote hashes were verified before consolidation.
+
+| Ref suffix | Contents |
+| --- | --- |
+| `claude/centering-share-trial` | Trial merge at `cffbd511`. Centering and share changes reached main through #172 and #123. |
+| `claude/d7-wip-hold` | WIP clock rollback at `4b7d35c7`. The reviewed fix reached main in #190. |
+| `claude/r3-outage-classification` | WIP outage classification at `cf18c020`. The reviewed fix reached main in #189. |
+
+On December 9 all 31 primary-checkout edits matched the existing
+`archive/2026-12-08/local/primary-checkout-uncommitted` remote tag byte for
+byte. The primary checkout returned to `main`, and redundant stash state was
+removed after the switch. Local configuration and ignored evidence stayed in
+place.
+
 The uncommitted Lorcana edits in the Codex worktree `codex/lorcana-production-pin`
 (the production key pin and tests) are already on main, so they needed no archive.
