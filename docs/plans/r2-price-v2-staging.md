@@ -67,8 +67,9 @@ before any Firebase backup runs:
   pointer stays on the prior revision.
 - Firebase-originated catalog synchronization (`mirror-catalogs-to-r2`) has
   been removed; R2 is the sole primary origin for both catalogs and prices.
-  `yugioh-catalog.yml` also allows `YUGIOH_APPROVED_PARENT_URL` to point at
-  `https://catalog-staging.scan-stash.com/yugioh/v1/current.json`.
+  `yugioh-catalog.yml` builds candidates on the bundled seed; its
+  `YUGIOH_APPROVED_PARENT_URL` retrieval of `yugioh/v1/current.json` was
+  removed on 2026-12-09 (audit D13a) because that path is retired.
 
 ## Firebase rollback compatibility
 

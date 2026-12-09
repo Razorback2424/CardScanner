@@ -357,11 +357,11 @@ actor CardMarketHistoryService {
         guard request.canIdentifySealedHistory else { throw HistoryError.noListing }
         guard !request.requiresCatalogMapping || request.exactProductID != nil else { throw HistoryError.noListing }
         let old = readCache(request)
-        if let old, let missAt = old.noListingAt, now.timeIntervalSince(missAt) < Self.noListingRetryInterval,
+        if let old, let missAt = old.noListingAt, missAt.isFresh(within: Self.noListingRetryInterval, at: now),
            old.noListingInputs == Self.noListingInputs(request) {
             throw HistoryError.noListing
         }
-        if let old, now.timeIntervalSince(old.fetchedAt) < 6 * 60 * 60,
+        if let old, old.fetchedAt.isFresh(within: 6 * 60 * 60, at: now),
            old.checkedQuote != nil || request.exactQuotePrintings.isEmpty {
             return try await currentResult(.init(points: old.points, quote: old.quote), for: request,
                                            now: now, runtimes: runtimes)
