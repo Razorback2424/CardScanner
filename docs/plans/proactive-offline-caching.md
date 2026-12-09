@@ -100,6 +100,14 @@ This makes compliance easier to defend, but it does not by itself prove that eve
 - **Price lookup:** unchanged. A prefetched group is read through `quote(...)` with the existing mapping and authority checks. The first read protects the group from eviction.
 - **Not done:** the switch stays off until L1 and L2 close. Nothing has run against the live feed.
 
+### Before any prefetch switch is turned on
+
+From the owner's #210 review (2026-12-09). These do not block merging while every switch stays off, but each must be done and tested before a switch is set to `enabled`, in addition to the licensing gates.
+
+1. **Wi-Fi stays enforced for the whole run.** Today conditions are checked once at the start. Recheck before each download and stop if the device moves to cellular, a constrained network or Low Power Mode.
+2. **The storage budget is rechecked during the run.** Re-measure replaceable storage periodically, so catalog or cache growth from other work running at the same time counts against the allowance.
+3. **A superseded build never overwrites newer data.** After downloading a group and before saving it, recheck that the active price publication is still the manifest's build. Discard the download if a newer build has been published.
+
 ## Step 2: next engineering work
 
 - Magic: a compact Scryfall bulk price table (approved; L3 applies before release). Measure its size first.
