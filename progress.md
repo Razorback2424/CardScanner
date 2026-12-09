@@ -1,3 +1,12 @@
+# 2026-12-09 — Installation candidate `ae60daf9` installed on the owner's iPhone
+
+- Candidate: `main` `ae60daf9` (offline caching engineering, cache-first artwork, bundled Yu-Gi-Oh! v2 revision 4). Scope frozen; #215, #216 and other feature work excluded.
+- Validation on `6d58121a`: 37 focused classes, 1,085 tests, 0 failures, 12 environment-gated skips; #222's Yu-Gi-Oh! set (136 run, 0 failed) covers the seed delta. Simulator: Offline Availability shows all four switches off.
+- Build: signed ReleaseLocal, `com.seankeller.CardScanner`, team `D4X943SP8Z`, local-only storage, every `OFFLINE_PREFETCH_*` empty, L4 off, affiliate redirects compiled out. Profile expires 2026-12-12.
+- Installed in place with `devicectl` (no uninstall). At the owner's direction no fresh backup or restore rehearsal was taken; the verified 2026-12-09 05:29 backup is the baseline.
+- After launch: collected cards 1,247 (identity fields byte-identical), activity 2,780, inventory events 2,829, price records 1,530, product identities 655, daily closes 120 — all unchanged; both stores pass `quick_check`. Price observations, reference quotes and price-check days grew from normal refreshes. Active catalogs: Pokémon r2, Magic r2 (downloaded), One Piece r1, Yu-Gi-Oh! r4, Lorcana r1.
+- Phone checks from the consolidated acceptance checklist (artwork, Portfolio thumbnails, offline details) are with the owner.
+
 # 2026-12-09 — Yu-Gi-Oh! v2 revision 4 published and bundled
 
 - Revision 4 adds the compact price scope (N3, #195) as one new metadata shard; printings are unchanged (689 sets, 48,059 printings). The owner signed it with `sign-and-pack.sh yugioh-revision-4` (#206). Independent verification, [dry run 48405332040](https://github.com/Razorback2424/CardScanner/actions/runs/48405332040) and, after owner approval, [production run 48406342612](https://github.com/Razorback2424/CardScanner/actions/runs/48406342612): 3 objects uploaded, 643 unchanged, 646 verified. Both hosts serve pointer `48532b6f…` byte-identical. Details: [production handoff](docs/plans/offline-catalog-production-handoff.md#yu-gi-oh-revision-4).
