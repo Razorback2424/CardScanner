@@ -198,7 +198,15 @@ struct PriceCheckResultView: View {
                         .foregroundStyle(freshness == .current ? Color.secondary : Color.orange)
                 }
 
-                if !result.isRefreshing {
+                if result.showsOnDevicePrice {
+                    // No check has confirmed this amount; say where it came from.
+                    if !result.isRefreshing {
+                        Text("From this device’s offline price data. Refresh when you’re online.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                } else if !result.isRefreshing {
                     if let successfulCheck = result.lastSuccessfulCheckAt
                         ?? (result.refreshFeedback == .failed || result.checkTimeIsRetrievalEvidence ? nil : result.checkedAt) {
                         Text("Last checked \(successfulCheck.formatted(date: .abbreviated, time: .standard))")
@@ -428,7 +436,9 @@ struct PriceCheckResultView: View {
     private func provenance(for display: PriceDisplay) -> String {
         let source = display.source?.label ?? "Source unavailable"
         let prefix: String
-        if case .lastKnown(_) = result.quoteState {
+        if result.showsOnDevicePrice {
+            prefix = "Offline · "
+        } else if case .lastKnown(_) = result.quoteState {
             prefix = "Last known "
         } else {
             prefix = ""

@@ -294,7 +294,8 @@ struct ScanReviewSheet: View {
                 Spacer(minLength: 12)
                 ScanPriceValue(lookup: latest.price, style: .review,
                     isGradedPricePending: latest.isGradedPricePending,
-                    isPricePending: latest.isPricePending, isGraded: latest.subject.slab != nil)
+                    isPricePending: latest.isPricePending, isGraded: latest.subject.slab != nil,
+                    onDevicePrice: latest.displayedOnDevicePrice)
             }
 
             if latest.isGradedPricePending || latest.isPricePending {
@@ -442,7 +443,8 @@ private struct SessionScanRow: View {
             Spacer(minLength: 8)
             ScanPriceValue(lookup: scan.price, style: .review,
                 isGradedPricePending: scan.isGradedPricePending,
-                isPricePending: scan.isPricePending, isGraded: scan.subject.slab != nil)
+                isPricePending: scan.isPricePending, isGraded: scan.subject.slab != nil,
+                onDevicePrice: scan.displayedOnDevicePrice)
                 .scaleEffect(0.72, anchor: .trailing)
                 .fixedSize(horizontal: true, vertical: false)
         }

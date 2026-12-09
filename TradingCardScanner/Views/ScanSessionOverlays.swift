@@ -1105,9 +1105,14 @@ struct ScanPriceValue: View {
     var isGradedPricePending: Bool = false
     var isPricePending: Bool = false
     var isGraded: Bool = false
+    /// Display only (see `RecentScan.onDevicePrice`); shown while `lookup`
+    /// has no usable amount, including while the live check runs.
+    var onDevicePrice: NormalizedPrice?
 
     var body: some View {
-        if isGradedPricePending || isPricePending {
+        if let onDevicePrice, !isGraded, lookup.usablePrice == nil {
+            onDeviceValue(onDevicePrice)
+        } else if isGradedPricePending || isPricePending {
             Text(isGradedPricePending ? "Checking graded price…" : "Checking price…")
                 .font(style == .review ? .subheadline.weight(.semibold) : .caption.weight(.semibold))
                 .multilineTextAlignment(.trailing)
@@ -1144,6 +1149,26 @@ struct ScanPriceValue: View {
             }
         }
     }
+
+    /// The amount with a caption that says it came from the device and how
+    /// old the provider's capture is, so it never reads as a fresh check.
+    private func onDeviceValue(_ price: NormalizedPrice) -> some View {
+        let formatted = price.unitMarketPriceUSD.formatted(.currency(code: price.currencyCode))
+        let stale = PriceDisplay(price).availability() != .current
+        let caption = isPricePending
+            ? String(localized: "Offline price · checking")
+            : (stale ? String(localized: "Offline · last known") : String(localized: "Offline price"))
+        return VStack(alignment: .trailing, spacing: 2) {
+            Text(formatted)
+            Text(caption).font(.caption2)
+        }
+        .font(style.font)
+        .monospacedDigit()
+        .foregroundStyle(style == .receipt ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Unit price \(formatted), offline price\(stale ? ", last known" : "")"
+            + (isPricePending ? ", checking for a current price" : ""))
+    }
 }
 
 /// What just happened, shown rather than asked about.
@@ -1173,7 +1198,8 @@ struct ScanReceiptCard: View {
                             lookup: receipt.price,
                             isGradedPricePending: receipt.isGradedPricePending,
                             isPricePending: receipt.isPricePending,
-                            isGraded: receipt.isGraded
+                            isGraded: receipt.isGraded,
+                            onDevicePrice: receipt.displayedOnDevicePrice
                         )
                         Text("\(receipt.identifier) · \(receipt.variantLabel)")
                             .font(.caption.monospacedDigit())
@@ -1218,7 +1244,8 @@ struct ScanReceiptCard: View {
                             lookup: receipt.price,
                             isGradedPricePending: receipt.isGradedPricePending,
                             isPricePending: receipt.isPricePending,
-                            isGraded: receipt.isGraded
+                            isGraded: receipt.isGraded,
+                            onDevicePrice: receipt.displayedOnDevicePrice
                         )
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
