@@ -58,6 +58,7 @@ struct OfflineAvailabilityReport: Sendable, Equatable {
         ("Price groups", "Application Support/\(TCGCSVSnapshotFiles.productPricesDirectoryName)"),
         ("Price feed markers", "Application Support/TCGCSVMirrorBuildMarker-v1"),
         ("Market history", "Application Support/CardMarketHistory"),
+        ("Magic price table", "Application Support/\(MagicOfflinePriceTable.directoryName)"),
         ("Caches (artwork and downloads)", "Caches"),
     ]
 

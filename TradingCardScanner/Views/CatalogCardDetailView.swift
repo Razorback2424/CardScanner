@@ -150,6 +150,11 @@ struct CatalogCardDetailView: View {
     @State private var shareRequest: CatalogCopyShareRequest?
     @State private var catalogShare: CatalogUnownedShare?
     @State private var mappedPrices: [String: PriceLookup] = [:]
+    /// Display-only prices from data already on the device, keyed by finish,
+    /// for the printing in `offlinePricesProviderID`. Shown only when no live
+    /// quote exists; never passed to a collection write.
+    @State private var offlinePrices: [String: PriceLookup] = [:]
+    @State private var offlinePricesProviderID: String?
     @State private var selectedPriceCheck: (request: QuoteRequest, status: CatalogDetailPriceCheck)?
     @State private var ownedPriceUpdateFailure: QuoteRequest?
     @State private var priceRetryID = 0
@@ -1097,6 +1102,10 @@ struct CatalogCardDetailView: View {
             at: details?.retrievedAt ?? .distantPast)
         if case let .price(quote) = lookup,
            TCGCSVPriceMirror.hasValidCapture(source: quote.source, capturedAt: quote.fetchedAt) { return PriceDisplay(quote) }
+        // Dated by the provider's capture, so its age shows as it is.
+        if offlinePricesProviderID == card.providerID, case let .price(quote)? = offlinePrices[variant.id] {
+            return PriceDisplay(quote)
+        }
         return ownedIsSingleInstrument ? slot.price.display : .unknown
     }
 
@@ -1729,6 +1738,7 @@ struct CatalogCardDetailView: View {
             guard !Task.isCancelled else { return }
             details = installed
         }
+        if let details { await loadOfflinePrices(for: details.card) }
         do {
             let lastForcedAt = await catalog.lastForcedPriceRefresh(for: summary)
             let needsRefresh = OwnedPriceRecheckPolicy.needsForcedRefresh(
@@ -1743,6 +1753,20 @@ struct CatalogCardDetailView: View {
         catch { self.error = CatalogFailurePresentation(error: error) }
     }
 
+    private func loadOfflinePrices(for card: IdentifiedCard) async {
+        let requested = summary
+        guard offlinePricesProviderID != card.providerID else { return }
+        var prices: [String: PriceLookup] = [:]
+        for variant in finishVariants(card) {
+            if let quote = await catalog.offlinePrice(for: requested, card: card, variant: variant) {
+                prices[variant.id] = quote
+            }
+        }
+        guard !Task.isCancelled, summary == requested else { return }
+        offlinePrices = prices
+        offlinePricesProviderID = card.providerID
+    }
+
     private func reloadCatalogIdentity() async {
         guard !isLoading else { return }
         isLoading = true
@@ -1752,6 +1776,8 @@ struct CatalogCardDetailView: View {
         decrementTarget = nil
         showsFinishChoice = false
         mappedPrices = [:]
+        offlinePrices = [:]
+        offlinePricesProviderID = nil
         selectedPriceCheck = nil
         ownedPriceUpdateFailure = nil
         ownedPriceChecks = [:]

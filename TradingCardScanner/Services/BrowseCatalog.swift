@@ -1539,6 +1539,16 @@ actor BrowseCatalog: BrowseCatalogProviding {
         }, uniquingKeysWith: { first, _ in first })
     }
 
+    func offlinePrice(for summary: CatalogCardSummary, card: IdentifiedCard,
+                      variant: PhysicalVariant) async -> PriceLookup? {
+        guard card.game == summary.game, card.providerID == summary.providerID else { return nil }
+        await synchronizeGameBrowseAuthority(for: summary.game)
+        if let adapter = gameBrowseAdapters.adapter(for: summary.game),
+           adapter.generation != summary.catalogGeneration { return nil }
+        let quote = await priceQuoteService.offlineQuote(card: card, variant: variant)
+        return Task.isCancelled ? nil : quote
+    }
+
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant, catalogHealthCheck: Bool,
                refreshingPrices: Bool = false) async throws -> PriceLookup {
         if refreshingPrices, TCGCSVPriceMirror.explicitBuildRecheck == nil {

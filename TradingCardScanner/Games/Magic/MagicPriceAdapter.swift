@@ -8,10 +8,40 @@ struct MagicPriceAdapter: GamePriceAdapter {
     /// The catalog whose Scryfall migrations say where a merged printing went.
     /// Only local authority answers; other modes follow no merge.
     private let catalogCoordinator: MagicCatalogCoordinator?
+    /// The on-device bulk price table, read only while its switch is on.
+    private let offlineTable: MagicOfflinePriceTableStore?
 
-    init(catalogCoordinator: MagicCatalogCoordinator? = nil, scryfall: ScryfallService = ScryfallService()) {
+    init(catalogCoordinator: MagicCatalogCoordinator? = nil, scryfall: ScryfallService = ScryfallService(),
+         offlineTable: MagicOfflinePriceTableStore? = OfflinePrefetchSource.magicBulkPrices.isEnabled()
+            ? .shared : nil) {
         self.catalogCoordinator = catalogCoordinator
         self.scryfall = scryfall
+        self.offlineTable = offlineTable
+    }
+
+    /// The printing's price from the on-device bulk table, dated by the bulk
+    /// file's `updated_at` so its displayed age is the provider's capture.
+    ///
+    /// Follows the same rules as a live refresh: a printing the local
+    /// authority catalog records as merged is priced through the printing it
+    /// merged into, and the finish chooses the Scryfall price field exactly as
+    /// `CardPricing` does for a live card, treatments included. A finish the
+    /// table has no amount for returns nil, not "unavailable": the table is
+    /// not evidence that no market price exists.
+    func offlineQuote(for card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup? {
+        guard card.game == game, case let .magic(magic) = card.legacyIdentity,
+              let table = await offlineTable?.table() else { return nil }
+        var prices = table.prices(for: magic.id)
+        if prices == nil, let target = await mergedPrintingIDs([magic.id])[magic.id] {
+            prices = table.prices(for: target)
+        }
+        guard let prices else { return nil }
+        let priced = IdentifiedCard.magic(magic.replacingPrices(prices))
+        let lookup = CardPricing.price(for: priced, variant: variant,
+                                       magicTreatments: priced.magicTreatments(for: variant),
+                                       pokemonPrintRun: nil, at: table.updatedAt)
+        guard case .price = lookup else { return nil }
+        return lookup
     }
 
     func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] {

@@ -47,10 +47,16 @@ protocol GamePriceAdapter: Sendable {
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?) async throws -> PriceLookup
     func refreshStoredPrinting(_ printingID: String, variant: PhysicalVariant?, minimumFetchedAt: Date?) async throws -> PriceLookup
     func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String]
+    /// A price read from data already on the device, for display only while
+    /// a live quote is unavailable. Nil when the game keeps no such data.
+    /// Callers must never store the result as a collection price, a saved
+    /// quote or portfolio history.
+    func offlineQuote(for card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup?
 }
 
 extension GamePriceAdapter {
     func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] { [:] }
+    func offlineQuote(for card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup? { nil }
     var allowsProviderFallback: Bool { true }
     var supportsStoredPrintingRefresh: Bool { false }
     var automaticRefreshInterval: TimeInterval { PriceRefreshController.automaticRefreshInterval }
@@ -90,6 +96,14 @@ struct ActivatedGamePriceAdapter: GamePriceAdapter {
     var supportsStoredPrintingRefresh: Bool { adapter.supportsStoredPrintingRefresh }
     func mergedPrintingIDs(_ printingIDs: [String]) async -> [String: String] {
         await adapter.mergedPrintingIDs(printingIDs)
+    }
+    func offlineQuote(for card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup? {
+        if let source, await source.currentSnapshot() == nil { return nil }
+        guard let quote = await adapter.offlineQuote(for: card, variant: variant) else { return nil }
+        do {
+            try await validate(quote, printingID: card.providerID, variant: variant)
+        } catch { return nil }
+        return quote
     }
     private func validate(_ quote: PriceLookup, printingID: String, variant: PhysicalVariant?) async throws {
         guard let source else { return }

@@ -67,6 +67,14 @@ struct PriceQuoteService: Sendable {
         return await adapter.mergedPrintingIDs(printingIDs)
     }
 
+    /// Display only; see `GamePriceAdapter.offlineQuote`.
+    func offlineQuote(card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup? {
+        guard supportsPricing(for: card.game), let adapter = adapters.adapter(for: card.game),
+              let quote = await adapter.offlineQuote(for: card, variant: variant),
+              case let .price(price) = quote, price.isUsableUSD else { return nil }
+        return quote
+    }
+
     func supportsStoredPrintingRefresh(for game: CardGame) -> Bool {
         supportsPricing(for: game) && adapters.adapter(for: game)?.supportsStoredPrintingRefresh == true
     }

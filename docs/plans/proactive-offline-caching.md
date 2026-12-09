@@ -19,7 +19,7 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Workstream | Branch / PR | State | Gate |
 | --- | --- | --- | --- |
 | Shared infrastructure | `offline-price-coverage-step1`, [#210](https://github.com/Razorback2424/CardScanner/pull/210) | In review; all switches off | — |
-| Magic compact offline price table | `magic-offline-price-table` (from #210) | Started 2026-12-09 | L3 before release |
+| Magic compact offline price table | `claude/magic-offline-price-table-13a6ad` (from #210) | Built and tested with local fixtures, switch off. Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | `pokemon-mapping-expansion` (from #210) | Started 2026-12-09 | L4 before the feed widens |
 | Card details and thumbnails | — | Provider-specific designs next | L5 |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
@@ -108,9 +108,39 @@ From the owner's #210 review (2026-12-09). These do not block merging while ever
 2. **The storage budget is rechecked during the run.** Re-measure replaceable storage periodically, so catalog or cache growth from other work running at the same time counts against the allowance.
 3. **A superseded build never overwrites newer data.** After downloading a group and before saving it, recheck that the active price publication is still the manifest's build. Discard the download if a newer build has been published.
 
+## Magic compact price table: built, off
+
+Branch `claude/magic-offline-price-table-13a6ad`, from #210. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configuration.
+
+- **Measured, 2026-12-09:** one manual download of Scryfall's `default_cards` file (`updated_at` 2026-12-09T10:07:24Z, 81.4 MB compressed), kept in the session scratchpad and not committed.
+
+  | What | Result |
+  | --- | --- |
+  | English paper printings in the file | 108,466 |
+  | Printings with at least one USD price (table rows) | 101,215 |
+  | Table on disk | 2,834,052 bytes (2.8 MB); 28 bytes a row plus a 32-byte header |
+  | Ingestion time | 9.1 s on the iOS 27.0 simulator (Mac CPU); not measured on a phone |
+
+- **What is stored** (`MagicOfflinePriceTable`, Application Support/`MagicOfflinePrices`, excluded from backup and counted as replaceable storage): Scryfall printing ID, `usd`, `usd_foil` and `usd_etched` in whole cents, and the bulk `updated_at` as the capture time. A printing without any USD price has no row.
+- **How it is built** (`MagicBulkPricePrefetcher`): a step of the existing price-feed prefetch phase, at the end of the background processing task and before the price-feed groups, because the groups could otherwise use the room the temporary download needs.
+  - Wi-Fi only, with no Low Power Mode. The processing task already requires external power. The download request also refuses expensive and constrained networks.
+  - It streams the file with `GzipLineReader` and the same English paper filter as `ScryfallBulkCardIndex`. A damaged file, repeated printing or unreadable record fails the build and leaves the earlier table.
+  - It yields to `shouldContinue` during the download and every 2,000 records.
+  - **Resume:** an interrupted download keeps its resume data, and a downloaded file that has not been ingested yet is ingested on the next run without another download. Both belong to one `updated_at`; a newer file discards them. A table already at the current `updated_at` is not downloaded again.
+  - **Budget:** the same accounting as the price feed: measured replaceable bytes, 300 MB minus the 20 MB margin. The download is charged twice its size, because the system's in-progress download file is outside measured storage, plus 8 MB for the table.
+  - The bulk file is deleted once the table is built. The run summary is saved like the price feed's and shown in Settings → Diagnostics → Offline Availability.
+- **How it is read:** only through `MagicPriceAdapter.offlineQuote`. It follows the local-authority merge rule (a merged printing is priced through the printing it merged into) and uses `CardPricing` for the finish, so treatment handling matches a live card. The price is dated by `updated_at`, so the displayed age is the provider's capture. A finish without an amount returns nothing, not "unavailable".
+  - **Display only:** Browse card detail shows it in the headline when no live quote exists. It never reaches collection prices, saved quotes or portfolio history: the scanner's price writes, Price Check and the collection refresh do not call it.
+- **Tests (local fixtures only):** `MagicOfflinePriceTableTests` (11 tests, in `BrowseFeatureTests.swift`), including an opt-in real-catalog measurement.
+- **Against "Before any prefetch switch is turned on" (above):**
+  - *Wi-Fi:* partly met. The download request itself refuses expensive and constrained networks for its whole length, but Low Power Mode is checked only at the start.
+  - *Storage:* the budget is checked once, before the download.
+  - *Superseded data:* a table built from an older bulk file can still overwrite a newer one, because nothing checks the existing table's `updated_at` before the atomic replace. Do this before the switch is turned on.
+- **Not done:** the switch stays off until L3 is cleared. The merge path is not covered by its own test. Not inspected visually or on a device; nothing ran against Scryfall from the app.
+
 ## Step 2: next engineering work
 
-- Magic: a compact Scryfall bulk price table (approved; L3 applies before release). Measure its size first.
+- Magic: a compact Scryfall bulk price table: built, off (see above). L3 applies before release.
 - Pokémon: comprehensive mappings in the signed v2 catalog (approved; L4 applies to feed distribution).
 - v1 catalog retirement after January 5, 2027 (decision 4).
 
@@ -123,4 +153,4 @@ Details, then thumbnails, in the decision 5 order. Each gets its own limit insid
 - A real user's phone. All storage figures come from a simulator test state.
 - Memory use with the whole feed cached (the app keeps at most 64 groups in memory).
 - Whether a full prefetch finishes within one iOS background window.
-- The size of the compact Magic table.
+- The Magic table's ingestion time and memory use on a phone (2.8 MB on disk and 9.1 s on the simulator).
