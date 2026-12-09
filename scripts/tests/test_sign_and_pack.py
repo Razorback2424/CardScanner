@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from cloudflare_cache import SCOPED_CATALOG_NAMESPACES  # noqa: E402
 
 # Signing function → catalog game. A successor revision gets its own function.
-GAMES = {"yugioh": "yugioh", "lorcana": "lorcana", "one-piece": "one-piece", "pokemon": "pokemon",
+GAMES = {"yugioh": "yugioh", "yugioh-revision-4": "yugioh", "lorcana": "lorcana", "one-piece": "one-piece", "pokemon": "pokemon",
          "pokemon-revision-2": "pokemon"}
 
 
