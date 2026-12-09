@@ -931,6 +931,12 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
             XCTAssertNil(ackAfterSaveFailure)
 
             authSource.setBeforeSaveForTesting(nil)
+            // A late completion from the retired storage session must not replace the live binding.
+            let retiredContainer = try ModelContainer(for: CollectionStorageModelSchema.full,
+                configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            let retired = CollectionAuthorizedActivationSource(source: unboundRestarted, container: retiredContainer,
+                isCurrent: { false }, storageIsCurrent: { false })
+            await unboundRestarted.bindAuthorizedSource(retired)
             let succeededReconcile = await unboundRestarted.reconcilePendingActivation()
             XCTAssertEqual(succeededReconcile, .activated(revision: 1, previousRevision: nil))
             let ackAfterSuccess = await unboundRestarted.channel.persistedActivationAck()

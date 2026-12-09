@@ -115,8 +115,9 @@ actor MagicCatalogCoordinator {
     /// authority (D9), so acceptance only needs the bound collection to still be
     /// the current one. Binding never builds the local catalog when not yet
     /// constructed, so launch does not inflate the seed.
-    func bindCollection(isCurrent: @escaping @MainActor @Sendable () -> Bool) async {
-        guard usesLocalAuthority else { return }
+    func bindCollection(isCurrent: @escaping @MainActor @Sendable () -> Bool,
+                        storageIsCurrent: @escaping StorageGenerationContinuation = { true }) async {
+        guard usesLocalAuthority, storageIsCurrent() else { return }
         collectionAcceptance = { _ in await isCurrent() }
         if let localCatalogTask, !didBindLocalCatalog, let local = await localCatalogTask.value {
             if !didBindLocalCatalog {

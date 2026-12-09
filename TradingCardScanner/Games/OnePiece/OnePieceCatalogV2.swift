@@ -235,6 +235,7 @@ actor OnePieceCatalogV2Coordinator: GameCatalogActivationSource {
     private var needsAuthorization: Bool { channel.rolloutMode == .remoteAuthority && authorization == nil }
 
     func bindAuthorizedSource(_ source: CollectionAuthorizedActivationSource) async {
+        guard source.storageIsCurrent() else { return }
         authorization = source
         await legacySource?.bindAuthorizedSource(source)
         if deferredLaunchRefresh {
