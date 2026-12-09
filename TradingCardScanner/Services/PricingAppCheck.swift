@@ -100,7 +100,7 @@ actor PricingAppCheck {
     func token() async -> String? {
         if let cached, cached.expiry.timeIntervalSince(now()) > Self.refreshMargin { return cached.token }
         if let inFlight { return await inFlight.value }
-        if let lastFailure, now().timeIntervalSince(lastFailure) < Self.failureBackoff { return nil }
+        if let lastFailure, lastFailure.isFresh(within: Self.failureBackoff, at: now()) { return nil }
 
         let task = Task { await self.exchange() }
         inFlight = task

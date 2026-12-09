@@ -3032,6 +3032,22 @@ final class PricingTests: XCTestCase {
         )
     }
 
+    func testAClockMovedBackwardsDoesNotSuppressRefreshUntilItCatchesUp() {
+        // D7: a check stamped after `now` means the clock moved backwards. It
+        // is due now, not in a year when the clock passes the old stamp.
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        let targets = [
+            pricedTarget("ahead", lastCheckedAt: now.addingTimeInterval(365 * 24 * 60 * 60)),
+            pricedTarget("recent", lastCheckedAt: now.addingTimeInterval(-60)),
+        ]
+        XCTAssertEqual(PriceRefreshController.staleTargets(from: targets, now: now).map(\.printingID), ["ahead"])
+        XCTAssertTrue(now.addingTimeInterval(1).hasElapsed(3_600, at: now))
+        XCTAssertFalse(now.addingTimeInterval(-60).hasElapsed(3_600, at: now))
+        XCTAssertFalse(now.addingTimeInterval(1).isFresh(within: 3_600, at: now))
+        XCTAssertTrue(now.addingTimeInterval(-60).isFresh(within: 3_600, at: now))
+        XCTAssertTrue(now.isFresh(within: 3_600, at: now))
+    }
+
     func testCollectionRefreshSkipsRecentlyCheckedRawCardsSealedProductsAndGradedCards() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         let raw = pricedTarget("synthetic-meditite-099", variantID: "normal", lastCheckedAt: now.addingTimeInterval(-60))
@@ -3191,6 +3207,21 @@ final class PricingTests: XCTestCase {
         let message = portfolioPriceRefreshMessage(summary)
         XCTAssertTrue(message.contains("Checked "))
         XCTAssertTrue(message.contains("Market data from "))
+    }
+
+    func testACheckThatFindsNothingNewerKeepsTheHistoricalEstimateLabel() {
+        // R7: a successful check that only reconfirms a 30-day+ capture must
+        // not read as a fresh check of current market data.
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 9, minute: 30))!
+        let oldMarket = calendar.date(byAdding: .day, value: -40, to: now)!
+        for failed in [false, true] {
+            let label = PriceDisplay.datedFreshnessLabel(asOf: oldMarket, checkedAt: now, refreshFailed: failed,
+                                                         now: now, calendar: calendar)
+            XCTAssertTrue(label.hasPrefix("Historical estimate · "), label)
+            XCTAssertFalse(label.contains("Checked"), label)
+        }
     }
 
     func testBrowseQuoteKeptAfterFailedRefreshStillSaysSo() {

@@ -278,7 +278,8 @@ fi
 python3 scripts/market_price_feeds.py restore --site-root "$site_root" --origin "$origin" --require-present
 python3 scripts/market_price_feeds.py write-catalog-scopes --site-root "$site_root"
 if [ "${PREFER_R2_PRICE_HISTORY:-false}" = true ]; then
-  python3 scripts/market_price_rollback.py restore --site-root "$site_root" --prefer-r2
+  python3 scripts/market_price_rollback.py restore --site-root "$site_root" --prefer-r2 \
+    ${PRICE_BUILD_CACHE:+--build-cache "$PRICE_BUILD_CACHE"}
 else
   python3 scripts/market_price_rollback.py restore --site-root "$site_root"
 fi

@@ -55,7 +55,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publish the validated candidate"
+        description: "Publish the Magic v1 candidate (retired path; rollback only)"
         required: true
         default: false
         type: boolean
@@ -233,9 +233,11 @@ jobs:
       publish_environment: ${{ steps.prepare.outputs.publish_environment }}
       change_class: ${{ steps.prepare.outputs.change_class }}
       candidate_manifest_sha256: ${{ steps.candidate_manifest.outputs.sha256 }}
+    # D3: magic/v1 is retired (404 on both hosts; the app reads v2 only). The
+    # daily schedule builds and publishes v2; the v1 path runs only when an
+    # operator explicitly dispatches it for rollback.
     if: >-
-      github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && inputs.publish == true)
+      github.event_name == 'workflow_dispatch' && inputs.publish == true
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -369,10 +371,7 @@ jobs:
     needs: prepare-production
     if: >-
       needs.prepare-production.outputs.has_changes == 'true' &&
-      ((github.event_name == 'schedule' &&
-        needs.prepare-production.outputs.requires_approval == 'false' &&
-        needs.prepare-production.outputs.change_class == 'contentOnly') ||
-       (github.event_name == 'workflow_dispatch' && inputs.publish == true))
+      github.event_name == 'workflow_dispatch' && inputs.publish == true
     runs-on: macos-15
     environment:
       name: ${{ needs.prepare-production.outputs.publish_environment }}

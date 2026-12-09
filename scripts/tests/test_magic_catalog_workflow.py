@@ -42,15 +42,17 @@ class MagicCatalogWorkflowTests(unittest.TestCase):
         self.assertRegex(expression, r"^[\s\w'()=]+$")
         return eval(expression, {'__builtins__': {}}, {})
 
-    def test_scheduled_publication_requires_content_only_and_no_approval(self):
+    def test_schedule_never_builds_or_publishes_retired_magic_v1(self):
+        # D3: the daily schedule must not recreate the retired magic/v1 path.
         for change_class in ('contentOnly', 'newSet', 'authority', 'unknown', 'none', ''):
             for changes in ('true', 'false', ''):
                 for approval in ('true', 'false', ''):
                     with self.subTest(change_class=change_class, changes=changes, approval=approval):
-                        self.assertEqual(
-                            self.eligible('schedule', False, changes, approval, change_class),
-                            change_class == 'contentOnly' and changes == 'true' and approval == 'false',
-                        )
+                        self.assertFalse(self.eligible('schedule', False, changes, approval, change_class))
+        self.assertEqual(condition(self.prepare), "github.event_name == 'workflow_dispatch' && inputs.publish == true")
+        # The v2 schedule and the shared validation still run daily.
+        self.assertIn("github.event_name == 'schedule'", job(self.text, 'prepare-v2'))
+        self.assertNotIn('\n    if:', job(self.text, 'validate').split('    steps:')[0])
 
     def test_manual_publication_requires_explicit_request_and_changes(self):
         for change_class in ('contentOnly', 'newSet', 'authority', 'unknown'):

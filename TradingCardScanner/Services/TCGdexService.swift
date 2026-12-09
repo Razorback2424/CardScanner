@@ -1096,7 +1096,7 @@ private actor ScryfallChildSetCache {
     func value(
         loader: @escaping @Sendable () async throws -> [String: [MagicChildSet]]
     ) async throws -> [String: [MagicChildSet]] {
-        if let cached, let fetchedAt, Date.now.timeIntervalSince(fetchedAt) < lifetime {
+        if let cached, let fetchedAt, fetchedAt.isFresh(within: lifetime, at: .now) {
             return cached
         }
         if let inFlight { return try await inFlight.value }

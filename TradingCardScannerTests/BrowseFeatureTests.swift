@@ -7799,6 +7799,23 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(counts.card, 0)
     }
 
+    func testReadingTheBundledSnapshotFirstDoesNotDuplicateReviewedSetsInRanks() async throws {
+        // The bundled snapshot's cached manifest already includes the reviewed
+        // entries (M26, unnumbered energy). Set ranks read afterwards must not
+        // add them again: a duplicate set ID crashed Browse preparation.
+        let bundledRoot = try XCTUnwrap(PokemonCatalogAssets.current?.root)
+        let downloaded = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: downloaded) }
+        let store = PokemonChecklistStore(root: downloaded, bundle: nil, bundledRoot: bundledRoot)
+        let loaded = await store.bundledSnapshot()
+        let snapshot = try XCTUnwrap(loaded)
+        let ranks = await store.bundledSetRanks()
+        XCTAssertEqual(Set(snapshot.manifest.entries.map(\.set.id)), Set(ranks.keys))
+        if let m26 = PokemonM26Catalog.checklistEntry {
+            XCTAssertEqual(ranks[m26.set.id], m26.set.sortRank)
+        }
+    }
+
     func testDownloadedChecklistOverridesBundledAndSurvivesNewCatalogInstance() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
