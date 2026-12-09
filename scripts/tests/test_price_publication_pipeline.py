@@ -24,7 +24,7 @@ import market_price_feeds as feeds
 import market_price_rollback as rollback
 import market_price_v2 as v2
 import r2_catalog_publish as r2
-from test_market_price_feeds import fixture_keys, yugioh_v2_objects
+from test_market_price_feeds import fixture_envelope, fixture_keys, yugioh_v2_objects
 
 REPO = Path(__file__).resolve().parents[2]
 MARKER = "2026-12-08T20:09:21+0000"
@@ -36,15 +36,26 @@ class PricePublicationPipelineTests(unittest.TestCase):
         keys = patch.object(feeds, "yugioh_pinned_keys", side_effect=fixture_keys)
         keys.start()
         self.addCleanup(keys.stop)
+        self.enterContext(patch.object(feeds, "one_piece_v2_pinned_keys",
+                                       return_value={"one-piece-fixture": fixture_keys()["yugioh-fixture"]}))
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
         self.enterContext(redirect_stdout(StringIO()))
         empty = self.root / "empty"
         seed, yugioh = yugioh_v2_objects()
-        one_piece_pointer = b'{"fixture":"one-piece/v2 revision 1"}'
-        one_piece_v2 = json.loads(feeds.catalog_scope(REPO, empty, "one-piece"))
-        one_piece_v2.update(revision=1, pointerSHA256=feeds.digest(one_piece_pointer))
+        import catalog_sharding as sharding
+        from one_piece_catalog_v2 import build_one_piece_v2, v1_payload
+
+        source = (REPO / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json").read_bytes()
+        manifest, _ = build_one_piece_v2(source, status="approved", review_id="fixture")
+        signed = fixture_envelope(manifest, key_id="one-piece-fixture")
+        manifest_sha = feeds.digest(signed)
+        pointer = {key: manifest[key] for key in sharding.POINTER_ALL_KEYS if key in manifest}
+        pointer.update(manifestPath=f"one-piece/v2/manifests/{manifest_sha}.json", manifestSHA256=manifest_sha,
+                       manifestBytes=len(signed), publishedAt=manifest["capturedAt"])
+        one_piece_pointer = fixture_envelope(pointer, key_id="one-piece-fixture")
+        one_piece_v2 = feeds.scope_document("one-piece", 1, signed, one_piece_pointer, feeds.one_piece_rows(v1_payload(source)))
         # R2 keeps the last v1 scopes for rollback clients: unbound to a pointer
         # and, for Yu-Gi-Oh!, projected from the v1 catalog the v2 release extends.
         self.legacy = {"one-piece": feeds.catalog_scope(REPO, empty, "one-piece"),
@@ -53,7 +64,8 @@ class PricePublicationPipelineTests(unittest.TestCase):
         self.r2 = dict(yugioh)
         self.r2.update({
             "one-piece/v2/current.json": one_piece_pointer,
-            f"one-piece/v2/{feeds.SCOPE_FILE}": feeds.packed(one_piece_v2),
+            pointer["manifestPath"]: signed,
+            f"one-piece/v2/{feeds.SCOPE_FILE}": one_piece_v2,
             f"one-piece/v1/{feeds.SCOPE_FILE}": self.legacy["one-piece"],
             f"yugioh/v1/{feeds.SCOPE_FILE}": self.legacy["yugioh"],
         })
@@ -145,6 +157,14 @@ class PricePublicationPipelineTests(unittest.TestCase):
         self.r2[pointer_key] = b'{"fixture":"one-piece/v2 revision 2"}'
         with self.assertRaisesRegex(ValueError, "one-piece (price scope changed|scope does not match)"):
             self.back_up(candidate)
+
+    def test_one_piece_scope_must_match_signed_printings_even_with_the_correct_pointer_digest(self):
+        key = f"one-piece/v2/{feeds.SCOPE_FILE}"
+        amended = json.loads(self.r2[key])
+        amended["groups"] = amended["groups"][1:]
+        self.r2[key] = feeds.packed(amended)
+        with self.assertRaisesRegex(ValueError, "scope changed from its signed v2 catalog"):
+            feeds.read_r2_scope("one-piece", feeds.ONE_PIECE_V2_NAMESPACE, self.fetch)
 
     def test_prepare_cli_requires_the_verified_scope_artifact(self):
         argv = ["market_price_rollback.py", "prepare", "--site-root", str(self.root),
