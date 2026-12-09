@@ -94,7 +94,7 @@ jobs:
             2>&1 | tee "$IPAD_EVIDENCE/tests.log"
 
       - name: Capture existing debug routes on the disposable iPad
-        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        if: ${{ !cancelled() && env.IPAD_DEVICE != '' && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
         run: |
           set -euo pipefail
           export UI_DEVICE_ID="$IPAD_DEVICE"
@@ -117,13 +117,15 @@ jobs:
           test -s "$ARTIFACTS_DIR/ui-latest.png"
 
       - name: Retain baseline evidence
-        if: always()
+        if: ${{ always() && env.IPAD_EVIDENCE != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: ipad-ui-baseline-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ env.IPAD_EVIDENCE }}/*.txt
-            ${{ env.IPAD_EVIDENCE }}/*.json
+            ${{ env.IPAD_EVIDENCE }}/commit.txt
+            ${{ env.IPAD_EVIDENCE }}/xcode.txt
+            ${{ env.IPAD_EVIDENCE }}/device-pair.txt
+            ${{ env.IPAD_EVIDENCE }}/device-udid.txt
             ${{ env.IPAD_EVIDENCE }}/tests.log
             ${{ env.IPAD_EVIDENCE }}/tests.xcresult
             ${{ env.IPAD_EVIDENCE }}/screenshots
