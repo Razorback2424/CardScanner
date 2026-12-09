@@ -39,9 +39,21 @@ served the exact verified build `f20e3f1b8e3e`, its One Piece v2 revision 1
 and Yu-Gi-Oh! v2 revision 3 scopes, and the same legacy index and marker.
 The published feed covers all 52 One Piece legacy groups and 3,066 products,
 and all 613 Yu-Gi-Oh! legacy groups and 46,829 products, with their finish lanes.
-The Firebase backup was queued at this checkpoint, so rollback READY is
-pending for this build. Scheduled execution has no success recorded for
-the 01:23 UTC slot.
+Run 48207207627's Firebase backup then reported rollback READY for this
+build. [Scheduled run 48226457779](https://github.com/Razorback2424/CardScanner/actions/runs/48226457779)
+(started 04:10 UTC) completed successfully end to end, the first recorded
+scheduled success, and also reported rollback READY for `f20e3f1b8e3e`.
+
+Pokémon v2 revision 2 (price authority) was published on 2026-12-09 in
+[run 48292072979](https://github.com/Razorback2424/CardScanner/actions/runs/48292072979)
+after dry run 48290617734. The first approved dry run, 48229742626, was refused at the
+publish gate because `main` had moved; the second dry run's receipt was
+byte-identical. Both hostnames serve pointer `1abf5ca8…` (manifest
+`7114d5fb…`, parent revision 1 `0845f4b1…`), and all 203 files hash-verify on both.
+Revision 1's manifest remains served and its pointer is retained for
+rollback. Live coverage: 301 mappings in 7 groups, 299 priced in build
+`f20e3f1b8e3e`; the 2 unpriced lanes (`me01-056`, `sv09-136`, Normal)
+have no market price. [#208](https://github.com/Razorback2424/CardScanner/pull/208) bundles the signed revision 2 seed.
 
 ## Group 2 — correctness and reliability
 
@@ -79,7 +91,7 @@ the 01:23 UTC slot.
 | A2 | Multiple decoded catalog generations in memory | merged ([#197](https://github.com/Razorback2424/CardScanner/pull/197), [#201](https://github.com/Razorback2424/CardScanner/pull/201)) | An ordinary Yu-Gi-Oh! activation decodes the candidate once and can reuse the in-memory predecessor when the manifest hash matches. It releases temporary decoded content after activation or refresh. Pokémon does the same (D13c). | Yu-Gi-Oh! parity, delivery and channel tests passed at `746ac5cd`. | Device heap sizing is deferred: the owner excluded exhaustive device benchmarking. |
 | A3 | Unbounded reference quote storage | deferred | Input to the planned offline-caching project; no speculative database move | | |
 | D13c | Pokémon validated-content retention | merged ([#201](https://github.com/Razorback2424/CardScanner/pull/201)) | `PokemonCatalogCoordinator.v2Validated` is set only in authority mode during `validateV2`. It is cleared on acceptance, and `refreshV2`'s `defer` clears it, so no decoded revision outlives its refresh. Shadow validation never stores it. | 359 Pokémon, pricing and quote-cache tests at `23e4d332` | |
-| R1 | Repeated scans of historical R2 price builds | merged ([#193](https://github.com/Razorback2424/CardScanner/pull/193)) | Measured on run 48185463573 (2026-12-08): the Firebase backup's restore re-downloaded every retained build from R2 on every run, about 14 builds of ~1,390 files (13.5 MB each). That took about 13.5 minutes of the 18-minute restore step, and it is where that run's 35 R2 connect-timeout retries happened. The inventory listing itself takes 6 s. Retained builds are now kept in the runner cache after a verified publish (`seal-builds`). Restore reads a cached build only if every file's size and SHA-256 match its index and the recomputed pointer equals the build ID; otherwise it downloads the build. Retention is unchanged: the published history decides which builds are kept. The first run after merge fills the cache, and the saving shows from the run after. | `test_market_price_rollback.test_restore_reuses_a_reverified_cached_build_and_downloads_a_tampered_one`, full `scripts/tests` | Measure the restore step on the second run after merge |
+| R1 | Repeated scans of historical R2 price builds | merged ([#193](https://github.com/Razorback2424/CardScanner/pull/193)) | Measured on run 48185463573 (2026-12-08): the Firebase backup's restore re-downloaded every retained build from R2 on every run, about 14 builds of ~1,390 files (13.5 MB each). That took about 13.5 minutes of the 18-minute restore step, and it is where that run's 35 R2 connect-timeout retries happened. The inventory listing itself takes 6 s. Retained builds are now kept in the runner cache after a verified publish (`seal-builds`). Restore reads a cached build only if every file's size and SHA-256 match its index and the recomputed pointer equals the build ID; otherwise it downloads the build. Retention is unchanged: the published history decides which builds are kept. The first run after merge fills the cache, and the saving shows from the run after. | `test_market_price_rollback.test_restore_reuses_a_reverified_cached_build_and_downloads_a_tampered_one`, full `scripts/tests` | Measured on scheduled run 48226457779: restore took 2 min 28 s instead of about 18 min (run 48207207627), using the cache filled by that run; no cached build failed re-verification. Closed. |
 | N3 | Full Yu-Gi-Oh! catalog download per scope projection (up to 4 per run) | merged code ([#195](https://github.com/Razorback2424/CardScanner/pull/195)) | A compact projection is bound to the signed manifest's metadata shard. The release validator requires exact parity with the full shard tree. Signed pointer, signed manifest, byte size, SHA-256, and pointer-bound scope remain verified. | 110 focused script tests. Bundled production data: one 1,401,557-byte metadata shard in place of 644 shards totaling 37,491,640 bytes. | Revision 3 still uses full verification. Live benefit starts with a separately approved signed successor. |
 | — | Dead code and maintainability candidates (shared seed helpers, One Piece owner resources, Yu-Gi-Oh! `baselineCatalogProvider`, Magic rollout scaffolding, pricing helpers, ModelContext allocations, Pokémon v2 diagnostics, signing tools, cache verification across five games, documentation) | closed for this migration | Removed the unused Yu-Gi-Oh! `baselineCatalogProvider` in #194. A reference check on 2026-12-09 found every function in the Magic rollout, Pokémon v2 delivery and bootstrap candidates still referenced. Nothing else was removed: the remaining candidates are maintainability preferences, not verified dead code. | Reference check (no test change) | Shared seed helpers and the One Piece and Pokémon v1 delivery code retire with Group 4 after the 2027-01-05 review |
 

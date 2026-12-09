@@ -1,3 +1,9 @@
+# 2026-12-09 — Pokémon revision 2 published and final closeout
+
+- Pokémon v2 revision 2 was published in [run 48292072979](https://github.com/Razorback2424/CardScanner/actions/runs/48292072979) (dry run 48290617734; the first dry run was refused at the publish gate after `main` moved, and the rerun's receipt was byte-identical). Both hosts serve pointer `1abf5ca8…`; 203 files hash-verify on each; revision 1 stays available for rollback. 299 of 301 mappings are priced live.
+- [#208](https://github.com/Razorback2424/CardScanner/pull/208) bundles the signed revision 2 seed (`7114d5fb…`). [#207](https://github.com/Razorback2424/CardScanner/pull/207) fixes a bind regression from #201: a required game no longer becomes unavailable when the collection is busy. [#176](https://github.com/Razorback2424/CardScanner/pull/176) (affiliate links, redirects inactive outside App Store production and pending owner confirmation) and [#206](https://github.com/Razorback2424/CardScanner/pull/206) (Yu-Gi-Oh! revision 4 signing path, awaiting the owner's signature) merged.
+- Scheduled price run 48226457779 is the first recorded scheduled success. With the #193 cache its restore step took 2 min 28 s instead of about 18 min.
+
 # 2026-12-09 — Pokémon price authority, remediation closeout and branch cleanup
 
 - Run 48207207627 completed: the Firebase backup reported `Firebase Rollback Readiness: READY`, and both hosts serve build `f20e3f1b8e3e`. Scheduled run 48226457779 started at 04:10 UTC, the first scheduled execution observed.
