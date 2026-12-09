@@ -114,3 +114,41 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_magic_publication_environment.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_publish_one_piece_local.py'
       - run: bash scripts/verify_pokemon_catalog_hosting_config.sh
+
+  # N2: every runner image that projects the Yu-Gi-Oh! v2 price scope must
+  # verify Ed25519 envelope signatures with OpenSSL 3. Checks the live,
+  # public production pointer and manifest against the app's pinned keys.
+  signature-runners:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Yu-Gi-Oh! v2 signatures with this runner's OpenSSL 3
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+          import json, subprocess, sys
+          sys.path.insert(0, "scripts")
+          import market_price_feeds as feeds
+          tool = feeds.openssl3()
+          print(tool, subprocess.run([tool, "version"], capture_output=True, text=True).stdout.strip())
+          keys = feeds.yugioh_pinned_keys()
+          raw = feeds.read_http(f"{feeds.R2_ORIGIN}/{feeds.YUGIOH_V2_NAMESPACE}/current.json", feeds.MAX_V2_POINTER_BYTES)
+          pointer = json.loads(feeds.verified_envelope_payload(raw, keys, "yugioh", feeds.MAX_V2_POINTER_BYTES))
+          manifest = feeds.read_http(f"{feeds.R2_ORIGIN}/{pointer['manifestPath']}", pointer["manifestBytes"])
+          feeds.verified_envelope_payload(manifest, keys, "yugioh", pointer["manifestBytes"])
+          envelope = json.loads(raw)
+          envelope["signature"] = ("B" if envelope["signature"][0] == "A" else "A") + envelope["signature"][1:]
+          from catalog_sharding import canonical_bytes
+          try:
+              feeds.verified_envelope_payload(canonical_bytes(envelope), keys, "yugioh", feeds.MAX_V2_POINTER_BYTES)
+          except ValueError as error:
+              if "signature does not verify" not in str(error):
+                  sys.exit(f"Unexpected refusal: {error}")
+              print(f"Revision {pointer['revision']}: pointer and manifest verify; a changed signature is refused")
+          else:
+              sys.exit("A changed signature verified")
+          PY
