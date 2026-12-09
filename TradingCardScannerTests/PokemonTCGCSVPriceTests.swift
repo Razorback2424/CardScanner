@@ -3217,6 +3217,37 @@ private struct UnavailablePokemonTransport: PokemonBrowseTransport, PokemonCardS
     func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { throw URLError(.notConnectedToInternet) }
 }
 
+/// Scripted answers for a prefetch run guard: conditions and measured bytes
+/// by call number (from 1). Shared by both prefetchers' tests.
+final class PrefetchGuardScript: @unchecked Sendable {
+    private let lock = NSLock()
+    private let conditionsAt: @Sendable (Int) -> OfflinePrefetchConditions
+    private let bytesAt: @Sendable (Int) -> Int
+    private var conditionCount = 0
+    private var byteCount = 0
+    static let wifi = OfflinePrefetchConditions(isNetworkSatisfied: true, isExpensive: false,
+                                                isConstrained: false, isLowPowerMode: false)
+
+    init(conditions: @escaping @Sendable (Int) -> OfflinePrefetchConditions = { _ in PrefetchGuardScript.wifi },
+         bytes: @escaping @Sendable (Int) -> Int = { _ in 0 }) {
+        conditionsAt = conditions
+        bytesAt = bytes
+    }
+
+    var conditionsCalls: Int { lock.withLock { conditionCount } }
+    var bytesCalls: Int { lock.withLock { byteCount } }
+
+    func nextConditions() -> OfflinePrefetchConditions {
+        let call = lock.withLock { conditionCount += 1; return conditionCount }
+        return conditionsAt(call)
+    }
+
+    func nextBytes() -> Int {
+        let call = lock.withLock { byteCount += 1; return byteCount }
+        return bytesAt(call)
+    }
+}
+
 private final class TCGCSVTestServer: @unchecked Sendable {
     private let lock = NSLock()
     private var routeData: [String: Data]
@@ -3252,6 +3283,13 @@ private final class TCGCSVTestServer: @unchecked Sendable {
     func setRawRoute(_ path: String, _ body: Data?) {
         lock.withLock { routeData[path] = body }
     }
+    private var pendingSwaps: [(pathSuffix: String, routes: [String: Data])] = []
+    /// When the first request whose path ends with `pathSuffix` arrives,
+    /// sets `routes` before answering it. For a publication that changes
+    /// while a download is in flight.
+    func setRoutes(_ routes: [String: Data], onRequestEndingWith pathSuffix: String) {
+        lock.withLock { pendingSwaps.append((pathSuffix, routes)) }
+    }
     func setPrice(productID: Int, groupID: Int, amount: Double) throws {
         try lock.withLock {
             let path = "/tcgplayer/3/\(groupID)/prices"
@@ -3266,6 +3304,10 @@ private final class TCGCSVTestServer: @unchecked Sendable {
     func response(_ request: URLRequest) -> (Int, Data, [String: String]) {
         lock.withLock {
             recorded.append(request)
+            if let path = request.url?.path,
+               let index = pendingSwaps.firstIndex(where: { path.hasSuffix($0.pathSuffix) }) {
+                for (route, body) in pendingSwaps.remove(at: index).routes { routeData[route] = body }
+            }
             clock.addTimeInterval(nextResponseAdvance)
             nextResponseAdvance = 0
             let build = routeData["/last-updated.txt"].flatMap { String(data: $0, encoding: .utf8) }?
@@ -3348,13 +3390,19 @@ final class OfflinePriceFeedPrefetchTests: XCTestCase {
 
     /// Publishes groups 71/1 and 71/2, each with one priced Normal product.
     private func publish() throws {
+        for (path, body) in try publication(build: build, price: 4) { server.setRawRoute(path, body) }
+    }
+
+    /// The routes of one publication of groups 71/1 and 71/2, `latest.json`
+    /// included.
+    private func publication(build: String, price: Double) throws -> [String: Data] {
         var bodies: [String: Data] = ["index.json": Data("{}".utf8),
                                       "last-updated.txt": Data((build + "\n").utf8),
                                       "scopes/one-piece.json": Data("{}".utf8),
                                       "scopes/yugioh.json": Data("{}".utf8)]
         for group in [1, 2] {
             let products = Data(#"{"success":true,"errors":[],"results":[{"productId":\#(group),"categoryId":71,"groupId":\#(group),"name":"Fixture","extendedData":[]}]}"#.utf8)
-            let prices = Data(#"{"success":true,"errors":[],"results":[{"productId":\#(group),"subTypeName":"Normal","marketPrice":4}]}"#.utf8)
+            let prices = Data(#"{"success":true,"errors":[],"results":[{"productId":\#(group),"subTypeName":"Normal","marketPrice":\#(price)}]}"#.utf8)
             bodies["tcgplayer/71/\(group)/products"] = MarketMirrorFixture.stamped(products, capturedAt: date, build: build)
             bodies["tcgplayer/71/\(group)/prices"] = MarketMirrorFixture.stamped(prices, capturedAt: date, build: build)
         }
@@ -3368,8 +3416,9 @@ final class OfflinePriceFeedPrefetchTests: XCTestCase {
         pointer["build"] = id
         var raw = try JSONSerialization.data(withJSONObject: pointer, options: [.sortedKeys, .withoutEscapingSlashes])
         raw.append(10)
-        for (path, body) in bodies { server.setRawRoute("/market-prices/v2/builds/\(id)/\(path)", body) }
-        server.setRawRoute("/market-prices/v2/latest.json", raw)
+        var routes: [String: Data] = ["/market-prices/v2/latest.json": raw]
+        for (path, body) in bodies { routes["/market-prices/v2/builds/\(id)/\(path)"] = body }
+        return routes
     }
 
     private func run(enabled: Bool = true, conditions: OfflinePrefetchConditions? = nil,
@@ -3465,6 +3514,96 @@ final class OfflinePriceFeedPrefetchTests: XCTestCase {
         let outage = await run()
         XCTAssertEqual(outage.stopReason, .feedUnavailable)
         XCTAssertEqual(files.retention(of: "71-1.json"), .speculative, "Groups already stored are kept")
+    }
+
+    // MARK: Activation requirements
+
+    /// Requirement 1: conditions are rechecked before every group download.
+    func testStopsWhenConditionsChangeBeforeAGroupAndResumesLater() async throws {
+        try publish()
+        var constrained = wifi
+        constrained.isConstrained = true
+        var lowPower = wifi
+        lowPower.isLowPowerMode = true
+        var cellular = wifi
+        cellular.isExpensive = true
+        for (label, changed) in [("constrained", constrained), ("Low Power Mode", lowPower), ("cellular", cellular)] {
+            for group in [1, 2] { try? FileManager.default.removeItem(at: root.appendingPathComponent("71-\(group).json")) }
+            // Start of run, then before group 1; the check before group 2 sees the change.
+            let script = PrefetchGuardScript(conditions: { $0 <= 2 ? self.wifi : changed })
+            let summary = await OfflinePriceFeedPrefetcher.run(
+                source: source, isEnabled: true, conditions: { script.nextConditions() },
+                replaceableBytes: { 0 }, shouldContinue: { true }, now: { [server] in server!.now })
+            XCTAssertEqual(summary.stopReason, .conditions, label)
+            XCTAssertEqual(summary.downloadedGroups, 1, label)
+            XCTAssertEqual(files.retention(of: "71-1.json"), .speculative, "\(label): the stored group is kept")
+            XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("71-2.json").path), label)
+        }
+        let requestsBefore = groupRequests
+        let resumed = await run()
+        XCTAssertEqual(resumed.stopReason, .finished)
+        XCTAssertEqual(resumed.currentGroups, 1, "Back on Wi-Fi the run resumes where it stopped")
+        XCTAssertEqual(resumed.downloadedGroups, 1)
+        XCTAssertEqual(groupRequests, requestsBefore + 2)
+    }
+
+    /// Requirement 2: storage is measured again during the run, so growth
+    /// from other work counts against the allowance.
+    func testRemeasuresStorageDuringTheRunAndStopsBeforeTheLimit() async throws {
+        try publish()
+        let manifest = try await source.prefetchManifest()
+        let second = manifest.completeGroups[1].byteCount * OfflinePriceFeedPrefetcher.overheadFactor
+        let limit = OfflineAvailabilityReport.ReplaceableStorage.budgetBytes - OfflinePriceFeedPrefetcher.budgetMarginBytes
+        // Empty at the start and before group 1; then a catalog download
+        // elsewhere leaves one byte too little for group 2.
+        let script = PrefetchGuardScript(bytes: { $0 <= 2 ? 0 : limit - second + 1 })
+        let summary = await OfflinePriceFeedPrefetcher.run(
+            source: source, isEnabled: true, conditions: { [wifi] in wifi }, replaceableBytes: { script.nextBytes() },
+            remeasureInterval: .zero, shouldContinue: { true }, now: { [server] in server!.now })
+        XCTAssertEqual(summary.stopReason, .storageBudget)
+        XCTAssertEqual(summary.downloadedGroups, 1)
+        XCTAssertEqual(script.bytesCalls, 3, "Measured at the start and before each group")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("71-2.json").path))
+
+        // Exactly enough room is allowed: the check is not stricter than the limit.
+        try? FileManager.default.removeItem(at: root.appendingPathComponent("71-2.json"))
+        let fits = PrefetchGuardScript(bytes: { _ in limit - second })
+        let finished = await OfflinePriceFeedPrefetcher.run(
+            source: source, isEnabled: true, conditions: { [wifi] in wifi }, replaceableBytes: { fits.nextBytes() },
+            remeasureInterval: .zero, shouldContinue: { true }, now: { [server] in server!.now })
+        XCTAssertEqual(finished.stopReason, .finished)
+        XCTAssertEqual(finished.downloadedGroups, 1)
+    }
+
+    /// Requirement 3: a group downloaded while a newer build was published
+    /// is discarded, not saved.
+    func testDiscardsAGroupWhenANewerBuildIsPublishedDuringItsDownload() async throws {
+        try publish()
+        let newer = try publication(build: "2026-09-29T21:05:57+0000", price: 5)
+        server.setRoutes(newer, onRequestEndingWith: "/tcgplayer/71/1/prices")
+        let summary = await run()
+        XCTAssertEqual(summary.stopReason, .superseded)
+        XCTAssertEqual(summary.downloadedGroups, 0)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("71-1.json").path),
+                       "The superseded group is not saved")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("71-2.json").path))
+
+        // The next run works from the newer build.
+        let next = await run()
+        XCTAssertEqual(next.stopReason, .finished)
+        XCTAssertEqual(next.downloadedGroups, 2)
+        let lookup = try await source.quote(category: 71, group: 1, productID: 1, name: "Fixture", number: nil,
+                                            lane: "Normal", minimumFetchedAt: nil)
+        guard case let .price(price) = lookup else { return XCTFail("Expected the newer build's price") }
+        XCTAssertEqual(price.unitMarketPriceUSD, 5)
+    }
+
+    func testSupersededStopHasItsOwnLabelAndOlderSummariesStillDecode() throws {
+        XCTAssertEqual(OfflinePrefetchRunSummary(finishedAt: date, stopReason: .superseded).label,
+                       "Stopped: newer prices exist")
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "OfflinePrefetchSummary-\(UUID().uuidString)"))
+        OfflinePrefetchRunSummary(finishedAt: date, stopReason: .superseded).save(to: defaults)
+        XCTAssertEqual(OfflinePrefetchRunSummary.load(from: defaults)?.stopReason, .superseded)
     }
 
     func testOnlyEnabledBuildsTurnASwitchOn() {

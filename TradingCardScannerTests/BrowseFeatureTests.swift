@@ -12764,6 +12764,202 @@ final class MagicOfflinePriceTableTests: XCTestCase {
         XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL))
     }
 
+    // MARK: Activation requirements
+
+    private var limit: Int {
+        OfflineAvailabilityReport.ReplaceableStorage.budgetBytes - MagicBulkPricePrefetcher.budgetMarginBytes
+    }
+
+    private func generationFile(_ suffix: String, updatedAt date: Date? = nil) -> URL {
+        workURL.appendingPathComponent("\(MagicOfflinePriceTable.milliseconds(date ?? updatedAt)).\(suffix)")
+    }
+
+    /// A download that runs until it is cancelled, then hands back resume data.
+    private func waitingFeed(archive gz: Data, calls: Calls, resumeData: Data) -> MagicBulkPriceFeed {
+        let metadata = ScryfallBulkDataMetadata(
+            type: "default_cards", updatedAt: updatedAt,
+            downloadURL: URL(string: "https://data.scryfall.io/default-cards/test.jsonl.gz")!, compressedSize: gz.count)
+        return MagicBulkPriceFeed(metadata: { metadata }, download: { _, resume in
+            calls.recordDownload(resume)
+            while !Task.isCancelled { try? await Task.sleep(for: .milliseconds(5)) }
+            throw URLError(.cancelled, userInfo: [NSURLSessionDownloadTaskResumeData: resumeData])
+        })
+    }
+
+    /// Requirements 1 and 2 during the download: a change of network or
+    /// power, or storage growth elsewhere, stops the download cleanly and
+    /// keeps its resume data.
+    @MainActor
+    func testConditionsOrStorageChangeDuringTheDownloadStopsAndKeepsResumeData() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let resumeData = Data("resume-here".utf8)
+        var lowPower = wifi
+        lowPower.isLowPowerMode = true
+        let limit = self.limit
+        let cases: [(String, PrefetchGuardScript, OfflinePrefetchRunSummary.StopReason)] = [
+            // Start of run and the download check pass; the first watch check sees Low Power Mode.
+            ("Low Power Mode", PrefetchGuardScript(conditions: { [wifi] in $0 <= 2 ? wifi : lowPower }), .conditions),
+            // The download check passes; then other work fills the budget.
+            ("storage", PrefetchGuardScript(bytes: { $0 <= 1 ? 0 : limit }), .storageBudget),
+        ]
+        for (label, script, reason) in cases {
+            try? FileManager.default.removeItem(at: workURL)
+            let calls = Calls()
+            let summary = await MagicBulkPricePrefetcher.run(
+                directory: directory.appendingPathComponent("MagicOfflinePrices"),
+                feed: waitingFeed(archive: gz, calls: calls, resumeData: resumeData), isEnabled: true,
+                conditions: { script.nextConditions() }, replaceableBytes: { script.nextBytes() },
+                guardInterval: .milliseconds(20), shouldContinue: { calls.check() })
+            XCTAssertEqual(summary.stopReason, reason, label)
+            XCTAssertEqual(try? Data(contentsOf: generationFile("resume")), resumeData, "\(label): resume data is kept")
+            XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL), label)
+        }
+
+        let calls = Calls()
+        let resumed = await run(feed(archive: gz, calls: calls), calls: calls)
+        XCTAssertEqual(resumed.stopReason, .finished)
+        XCTAssertEqual(calls.downloads, [resumeData], "The next run resumes the interrupted download")
+    }
+
+    private final class IngestionTrip: @unchecked Sendable {
+        private let lock = NSLock()
+        private var tripped = false
+        private var checksAfterTrip = 0
+        private var blocked = false
+        var isTripped: Bool { lock.withLock { tripped } }
+        func noteCheck() { lock.withLock { if tripped { checksAfterTrip += 1 } } }
+        /// Called off the main thread from ingestion: trips once, then waits
+        /// until the run's watcher has checked again.
+        func tripAndWait() {
+            let first = lock.withLock { () -> Bool in
+                guard !blocked else { return false }
+                blocked = true
+                tripped = true
+                return true
+            }
+            guard first else { return }
+            let deadline = Date.now.addingTimeInterval(5)
+            while lock.withLock({ checksAfterTrip }) < 1, Date.now < deadline { Thread.sleep(forTimeInterval: 0.005) }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+    }
+
+    /// Requirements 1 and 2 during ingestion: the watcher's periodic check
+    /// stops the build; the downloaded file stays for the next run.
+    @MainActor
+    func testConditionsOrStorageChangeDuringIngestionStopsAndKeepsTheDownload() async throws {
+        let update = try largeFixture(2_500)
+        var cellular = wifi
+        cellular.isExpensive = true
+        let limit = self.limit
+        for reason in [OfflinePrefetchRunSummary.StopReason.conditions, .storageBudget] {
+            try? FileManager.default.removeItem(at: workURL)
+            let trip = IngestionTrip()
+            let calls = Calls()
+            let wifi = self.wifi
+            let summary = await MagicBulkPricePrefetcher.run(
+                directory: directory.appendingPathComponent("MagicOfflinePrices"),
+                feed: feed(archive: update, calls: calls), isEnabled: true,
+                conditions: {
+                    trip.noteCheck()
+                    return reason == .conditions && trip.isTripped ? cellular : wifi
+                },
+                replaceableBytes: { reason == .storageBudget && trip.isTripped ? limit : 0 },
+                guardInterval: .milliseconds(5),
+                shouldContinue: {
+                    if !Thread.isMainThread { trip.tripAndWait() }
+                    return true
+                })
+            XCTAssertEqual(summary.stopReason, reason)
+            XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL), "\(reason): no table from a stopped build")
+            XCTAssertEqual(fileSize(generationFile("jsonl.gz")), update.count, "\(reason): the download is kept")
+        }
+
+        let calls = Calls()
+        let resumed = await run(feed(archive: update, calls: calls), calls: calls)
+        XCTAssertEqual(resumed.stopReason, .finished)
+        XCTAssertTrue(calls.downloads.isEmpty, "Ingested from the kept file without downloading again")
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: tableURL)?.rowCount, 2_500)
+    }
+
+    private func fileSize(_ url: URL) -> Int? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path))?[.size] as? Int
+    }
+
+    /// Requirement 2 at the replace: storage is measured once more, counting
+    /// the new table's temporary copy and the replaced one.
+    @MainActor
+    func testStorageIsRemeasuredBeforeTheTableIsReplaced() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let tableBytes = MagicOfflinePriceTable.headerSize + 2 * MagicOfflinePriceTable.rowSize
+        let limit = self.limit
+        // Download check, then the ingestion check pass; the replace check is one byte short.
+        let script = PrefetchGuardScript(bytes: { $0 <= 2 ? 0 : limit - 2 * tableBytes + 1 })
+        let calls = Calls()
+        let summary = await MagicBulkPricePrefetcher.run(
+            directory: directory.appendingPathComponent("MagicOfflinePrices"), feed: feed(archive: gz, calls: calls),
+            isEnabled: true, conditions: { script.nextConditions() }, replaceableBytes: { script.nextBytes() },
+            shouldContinue: { calls.check() })
+        XCTAssertEqual(summary.stopReason, .storageBudget)
+        XCTAssertEqual(script.bytesCalls, 3)
+        XCTAssertNil(MagicOfflinePriceTable(contentsOf: tableURL))
+        XCTAssertEqual(fileSize(generationFile("jsonl.gz")), gz.count, "The download is kept")
+
+        let fits = PrefetchGuardScript(bytes: { $0 <= 2 ? 0 : limit - 2 * tableBytes })
+        let next = await MagicBulkPricePrefetcher.run(
+            directory: directory.appendingPathComponent("MagicOfflinePrices"), feed: feed(archive: gz, calls: calls),
+            isEnabled: true, conditions: { fits.nextConditions() }, replaceableBytes: { fits.nextBytes() },
+            shouldContinue: { calls.check() })
+        XCTAssertEqual(next.stopReason, .finished, "Exactly enough room is allowed")
+        XCTAssertEqual(calls.downloads.count, 1)
+    }
+
+    /// Requirement 3: an older Scryfall snapshot never replaces a newer table.
+    @MainActor
+    func testAnOlderSnapshotNeverReplacesANewerTable() async throws {
+        let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))
+        let calls = Calls()
+        _ = await run(feed(archive: gz, calls: calls), calls: calls)
+        let older = await run(feed(archive: try largeFixture(10), calls: calls,
+                                   updatedAt: updatedAt.addingTimeInterval(-86_400)), calls: calls)
+        XCTAssertEqual(older.stopReason, .superseded)
+        XCTAssertEqual(calls.downloads.count, 1, "An older snapshot is not downloaded")
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: tableURL)?.rowCount, 2)
+
+        // A newer table lands while this run downloads; the replace keeps it.
+        let newest = updatedAt.addingTimeInterval(2 * 86_400)
+        let newestTable = try XCTUnwrap(MagicOfflinePriceTable.encoded([ids[0]: ScryfallPrices(usd: "9.99", usdFoil: nil, usdEtched: nil)],
+                                                                       updatedAt: newest))
+        let tableURL = self.tableURL
+        let raced = await run(feed(archive: try largeFixture(20), calls: calls,
+                                   updatedAt: updatedAt.addingTimeInterval(86_400)) { _ in
+            try newestTable.write(to: tableURL, options: .atomic)
+        }, calls: calls)
+        XCTAssertEqual(raced.stopReason, .superseded)
+        let kept = try XCTUnwrap(MagicOfflinePriceTable(contentsOf: tableURL))
+        XCTAssertEqual(MagicOfflinePriceTable.milliseconds(kept.updatedAt), MagicOfflinePriceTable.milliseconds(newest))
+        XCTAssertEqual(kept.prices(for: ids[0])?.usd, "9.99")
+        XCTAssertEqual(raced.tableCapturedAt, kept.updatedAt)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workURL.path), "The older download is not kept")
+    }
+
+    func testBuildRefusesToReplaceANewerTableButAcceptsTheSameSnapshot() throws {
+        let destination = directory.appendingPathComponent("prices-v1.bin")
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive(fixtureLines), updatedAt: updatedAt,
+                                             destination: destination)
+        let older = updatedAt.addingTimeInterval(-1)
+        XCTAssertThrowsError(try MagicOfflinePriceTable.build(
+            gzipFile: archive([card(ids[0], usd: "7.00")], name: "older.gz"), updatedAt: older,
+            destination: destination)) { error in
+            XCTAssertTrue(error is MagicOfflinePriceTable.NewerTableError)
+        }
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: destination)?.prices(for: ids[0])?.usd, "1.25")
+        // The same snapshot, read back at millisecond precision, is not "newer".
+        _ = try MagicOfflinePriceTable.build(gzipFile: archive([card(ids[0], usd: "7.00")], name: "same.gz"),
+                                             updatedAt: updatedAt, destination: destination)
+        XCTAssertEqual(MagicOfflinePriceTable(contentsOf: destination)?.prices(for: ids[0])?.usd, "7.00")
+    }
+
     @MainActor
     func testInterruptedDownloadResumesFromItsResumeData() async throws {
         let gz = try BulkFixture.gzip(Data(fixtureLines.joined(separator: "\n").utf8))

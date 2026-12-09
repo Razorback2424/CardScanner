@@ -18,8 +18,9 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 
 | Workstream | Branch / PR | State | Gate |
 | --- | --- | --- | --- |
-| Shared infrastructure | [#210](https://github.com/Razorback2424/CardScanner/pull/210), merged 2026-12-09 (`78295de8`) | Done; all switches off. [Activation requirements](#before-any-prefetch-switch-is-turned-on) open | — |
-| Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements partly met (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
+| Shared infrastructure | [#210](https://github.com/Razorback2424/CardScanner/pull/210), merged 2026-12-09 (`78295de8`) | Done; all switches off. [Activation requirements](#before-any-prefetch-switch-is-turned-on) met by Workstream A | — |
+| Prefetch activation readiness (A) | PR_PLACEHOLDER | The three [activation requirements](#before-any-prefetch-switch-is-turned-on) done and tested for the price-feed and Magic bulk prefetchers through one shared `OfflinePrefetchRunGuard`; all switches stay off | L1–L5 unchanged; licensing is now the remaining activation dependency |
+| Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements met by Workstream A (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
 | Offline Magic pricing in Scanner and Price Check | — (after #211) | Not started. Reuses the #211 table through `MagicPriceAdapter.offlineQuote`; no new cache | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | [#212](https://github.com/Razorback2424/CardScanner/pull/212), merged 2026-12-09 (`caba9730`) | Tooling merged; unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
 | Card details and thumbnails | [Design](offline-card-details-artwork.md) | Design proposed; no separate detail prefetcher unless offline validation finds a gap. Cache-first artwork display is the next candidate; no implementation or activation yet | L5; Workstream A safeguards before proactive downloads |
@@ -103,11 +104,20 @@ This makes compliance easier to defend, but it does not by itself prove that eve
 
 ### Before any prefetch switch is turned on
 
-From the owner's #210 review (2026-12-09). These do not block merging while every switch stays off, but each must be done and tested before a switch is set to `enabled`, in addition to the licensing gates.
+From the owner's #210 review (2026-12-09). Done for both the price-feed prefetcher and the Magic bulk prefetcher by Workstream A (PR_PLACEHOLDER), through one shared safeguard, `OfflinePrefetchRunGuard` in `OfflinePrefetch.swift`. A future prefetcher (for example artwork thumbnails, [Step 3](#step-3-card-details-and-artwork)) reuses the same guard. These requirements do not replace the licensing gates.
 
-1. **Wi-Fi stays enforced for the whole run.** Today conditions are checked once at the start. Recheck before each download and stop if the device moves to cellular, a constrained network or Low Power Mode.
-2. **The storage budget is rechecked during the run.** Re-measure replaceable storage periodically, so catalog or cache growth from other work running at the same time counts against the allowance.
-3. **A superseded build never overwrites newer data.** After downloading a group and before saving it, recheck that the active price publication is still the manifest's build. Discard the download if a newer build has been published.
+1. **Wi-Fi stays enforced for the whole run.** Done. The guard rechecks Wi-Fi, expensive and constrained networks and Low Power Mode before every price-feed group download, and every 5 s during the Magic download and ingestion (and before ingestion starts). A failed check stops the run with `.conditions`. Groups already stored, the download's resume data and a downloaded bulk file are kept, so the next run resumes.
+2. **The storage budget is rechecked during the run.** Done. Replaceable storage is measured on disk again every 10 s during price-feed groups, every 5 s during the Magic download and ingestion, and once more before the Magic table is replaced. Bytes the run stored since the last measurement count on top of it. Each check reserves what the next step may still add, temporary files included:
+   - price-feed group: twice its raw size (the stored copy, whose atomic-write temporary becomes that copy, plus a possible HTTP-cache copy);
+   - Magic download: twice the bulk file (the system's in-progress download file is outside measured storage) plus the 8 MB table reserve;
+   - Magic ingestion: the table reserve;
+   - Magic replace: twice the new table (its atomic-write temporary, then the replaced table while a reader maps it).
+   The run stops with `.storageBudget` before passing 300 MB minus the 20 MB margin.
+3. **A superseded build never overwrites newer data.** Done.
+   - Price feed: after a group downloads and before it is saved, the source asks the host for the published build again. If it is no longer the manifest's build, the group is discarded and the run stops with the new `.superseded` reason ("Stopped: newer prices exist"); the next run starts from the newer manifest.
+   - Magic: a Scryfall snapshot older than the table on disk is not downloaded, and the atomic replace itself (`MagicOfflinePriceTable.install`) refuses to replace a table with a newer `updated_at` (compared at the table's millisecond precision).
+- **Tests (local fixtures only):** `OfflinePriceFeedPrefetchTests` and `MagicOfflinePriceTableTests` cover each requirement on each prefetcher: a network or power change mid-run, storage growth mid-run (and an exact fit allowed), and a newer build or snapshot. Counts are in `progress.md`.
+- **Not done:** nothing ran against the live feed or Scryfall, and nothing was tested on a device. Every switch stays off.
 
 ## Magic compact price table: built, off
 
@@ -141,10 +151,10 @@ Merged in #211. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configur
     - peak storage
     - an opt-in real-catalog measurement
   - `Stage4MagicDeliveryDrillTests.testOfflineTableFollowsMergesOnlyInLocalAuthority`: merged printings.
-- **Against "Before any prefetch switch is turned on" (above):**
-  - *Wi-Fi:* partly met. The download request itself refuses expensive and constrained networks for its whole length, but Low Power Mode is checked only at the start.
-  - *Storage:* the budget is checked once, before the download.
-  - *Superseded data:* a table built from an older bulk file can still overwrite a newer one, because nothing checks the existing table's `updated_at` before the atomic replace. Do this before the switch is turned on.
+- **Against "Before any prefetch switch is turned on" (above):** met by Workstream A.
+  - *Wi-Fi:* conditions, Low Power Mode included, are rechecked during the download and ingestion; a change stops the run and keeps its resume data or downloaded file.
+  - *Storage:* re-measured during the download and ingestion and before the replace, counting the in-progress download and the atomic-write temporary.
+  - *Superseded data:* an older snapshot is never downloaded over a newer table, and the replace refuses one.
 - **Not done:** the switch stays off until L3 is cleared. Nothing ran against Scryfall from the app, and nothing was tested on a device.
 - **Deferred, not a merge blocker:** the visual check of the Browse price fallback and the diagnostics rows moves to the consolidated offline caching acceptance session (owner decision, 2026-12-09).
 
