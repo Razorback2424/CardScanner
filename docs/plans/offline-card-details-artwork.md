@@ -79,6 +79,8 @@ The existing 60 MiB artwork-cache cap stays unchanged. The 40 MB and 20 MB figur
 
 ## Cache-first artwork display (implemented)
 
+**Closed, 2026-12-09** ([#220](https://github.com/Razorback2424/CardScanner/pull/220), `e5d4acf5`). The owner approved closing it with Pokémon artwork kept as PNG. Device measurements and the Portfolio thumbnail check moved to the [consolidated acceptance checklist](proactive-offline-caching.md#consolidated-acceptance-checklist). No proactive artwork downloading is planned now.
+
 On-demand artwork only: no speculative downloads, no new cache, the 60 MiB artwork cache and the 300 MB budget unchanged, every switch off.
 
 - **What changed.** `CatalogCachedImage` now gives its loader the remaining remote candidates. Before any network request, `CatalogImageLoader` asks `CatalogImageCache.cachedImage(for:targetPixelSize:)`, a new device-only lookup (memory, then disk; it never starts or joins a network request), for the preferred image and then each alternative in order.

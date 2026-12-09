@@ -1,6 +1,6 @@
 # Proactive offline caching
 
-**Status:** current plan, 2026-12-09. All engineering workstreams so far are merged into `main`: shared infrastructure (#210), the Magic price table (#211), the unsigned Pokémon mapping candidate with its scope cap (#212), the details and artwork design (#214), prefetch activation readiness (#217) and display-only offline Magic pricing in Scanner and Price Check (#218). Every prefetch switch and the L4 scope control are off. Nothing has been signed or published. What remains before activation is listed in [Remaining before activation](#remaining-before-activation): mainly commercial permissions, plus device validation. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
+**Status:** current plan, 2026-12-09. All engineering workstreams so far are merged into `main`: shared infrastructure (#210), the Magic price table (#211), the unsigned Pokémon mapping candidate with its scope cap (#212), the details and artwork design (#214), prefetch activation readiness (#217), display-only offline Magic pricing in Scanner and Price Check (#218) and cache-first display of on-demand artwork (#220). **This initiative is closed for engineering (owner, 2026-12-09):** no further proactive artwork downloading or wider offline caching is planned now. Every prefetch switch and the L4 scope control are off. Nothing has been signed or published. What remains before activation is listed in [Remaining before activation](#remaining-before-activation): mainly commercial permissions, plus device validation. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
 
 **Goal:** the app becomes more complete offline because it is installed, not because the user opened every card. Prices first; card details and artwork later, under their own limits.
 
@@ -23,7 +23,7 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements met by Workstream A (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
 | Offline Magic pricing in Scanner and Price Check (B) | [#218](https://github.com/Razorback2424/CardScanner/pull/218), merged 2026-12-09 (`8524ae93`) | Done, display-only. Scanner receipts and Price Check show an eligible table price while the live check runs; nothing saves it. Inert while the #211 switch is off. See [below](#offline-magic-pricing-in-scanner-and-price-check-display-only) | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | [#212](https://github.com/Razorback2424/CardScanner/pull/212), merged 2026-12-09 (`caba9730`) | Tooling merged; unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
-| Card details and thumbnails (C) | [Design](offline-card-details-artwork.md), [#214](https://github.com/Razorback2424/CardScanner/pull/214), merged 2026-12-09 (`ff005271`) | Design done; no separate detail prefetcher unless offline validation finds a gap. [Cache-first display](offline-card-details-artwork.md#cache-first-artwork-display-implemented) of on-demand artwork is merged (no proactive downloads); Pokémon WebP evaluated and not adopted. No thumbnail prefetcher built | L5; Workstream A safeguards before proactive downloads |
+| Card details and thumbnails (C) | [Design](offline-card-details-artwork.md), [#214](https://github.com/Razorback2424/CardScanner/pull/214), merged 2026-12-09 (`ff005271`) | Design done; no separate detail prefetcher unless offline validation finds a gap. [Cache-first display](offline-card-details-artwork.md#cache-first-artwork-display-implemented) of on-demand artwork merged in [#220](https://github.com/Razorback2424/CardScanner/pull/220) (`e5d4acf5`); workstream closed. Pokémon artwork stays PNG (WebP evaluated, not adopted). No thumbnail prefetcher built or planned now | L5; Workstream A safeguards before proactive downloads |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
 | v1 catalog copy removal | — | Deferred to the January 5, 2027 review | — |
 
@@ -38,10 +38,25 @@ Engineering for the price-feed and Magic prefetchers is complete and tested on t
 | Commercial permission | L4, plus the owner's signature for Pokémon revision 3 | Wider Pokémon price distribution |
 | Commercial permission | L5, per provider and data type | Any proactive artwork download |
 | Device validation | Background-window completion, memory with the whole feed cached, and Magic ingestion time and memory on a phone (see [Not yet measured](#not-yet-measured)) | Each switch, before it is turned on |
-| Acceptance | Visual checks deferred from #211 and #218 (Browse price fallback, diagnostics rows, receipts and Price Check copy) | Consolidated offline caching acceptance session |
+| Acceptance | The [consolidated acceptance checklist](#consolidated-acceptance-checklist) below | Consolidated offline caching acceptance session |
 | Not engineering-ready | Artwork thumbnail prefetcher (not built) | `OFFLINE_PREFETCH_THUMBNAILS` |
 
 Device validation is not required while every switch stays off.
+
+### Consolidated acceptance checklist
+
+Deferred from #211, #214, #218 and #220 by owner decision, 2026-12-09. None of these blocks a merge or is needed while every switch stays off. Run them together in one acceptance session, on a phone where noted.
+
+| # | Check | From | Where |
+| --- | --- | --- | --- |
+| 1 | Browse card detail: Magic table price fallback (with a table installed) | #211 | Simulator |
+| 2 | Settings → Diagnostics → Offline Availability: switch rows, last prefetch runs, storage | #210, #211 | Simulator |
+| 3 | Scanner receipts: "Offline price · checking", "Offline price" and "Offline · last known" | #218 | Simulator |
+| 4 | Price Check: the "Offline · " provenance and its explanation | #218 | Simulator |
+| 5 | Portfolio row thumbnails (34 × 46 and 38 × 52 pt): sharp enough at thumbnail size, no blank or flicker | #220 | Simulator, then phone |
+| 6 | Cache-first artwork on a phone: time to first artwork, scrolling in Collection and Browse, memory | #220 | Phone |
+| 7 | Card details offline for all five games (no detail field missing) | #214 | Phone, airplane mode |
+| 8 | Before each switch is turned on: background-window completion, memory with the whole feed cached, Magic ingestion time and memory | #210, #211, #217 | Phone |
 
 ## Step 0: measurements (2026-12-08, read-only)
 
