@@ -1,6 +1,6 @@
 # Proactive offline caching
 
-**Status:** current plan, 2026-12-09. Step 0 is recorded and the owner has decided. Step 1 and the shared prefetch infrastructure are on branch `offline-price-coverage-step1` ([#210](https://github.com/Razorback2424/CardScanner/pull/210), not merged). Every prefetch switch is off in shipped builds. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
+**Status:** current plan, 2026-12-09. The shared infrastructure ([#210](https://github.com/Razorback2424/CardScanner/pull/210)), the Magic price table ([#211](https://github.com/Razorback2424/CardScanner/pull/211)) and the unsigned Pokémon mapping candidate with its scope cap ([#212](https://github.com/Razorback2424/CardScanner/pull/212)) are merged into `main`. Every prefetch switch and the L4 scope control are off. Nothing has been signed or published. Before any switch is turned on, the [activation requirements](#before-any-prefetch-switch-is-turned-on) must be met. Public use waits on the [commercial data-use release gates](release_followups.md#commercial-data-use-release-gates--2026-12-09).
 
 **Goal:** the app becomes more complete offline because it is installed, not because the user opened every card. Prices first; card details and artwork later, under their own limits.
 
@@ -14,14 +14,14 @@
 
 ## Workstreams
 
-This plan is the tracker. Each workstream updates its own row and builds on the shared infrastructure in #210: the per-provider switches, protected eviction, the prefetch budget and diagnostics. None may add a second cache or a second price authority.
+This plan is the tracker. Each workstream updates its own row and builds on the shared infrastructure merged in #210: the per-provider switches, protected eviction, the prefetch budget and diagnostics. None may add a second cache or a second price authority.
 
 | Workstream | Branch / PR | State | Gate |
 | --- | --- | --- | --- |
-| Shared infrastructure | `offline-price-coverage-step1`, [#210](https://github.com/Razorback2424/CardScanner/pull/210) | In review; all switches off | — |
-| Magic compact offline price table | `claude/magic-offline-price-table-13a6ad`, [#211](https://github.com/Razorback2424/CardScanner/pull/211) (stacked on #210) | Approved for integration after #210; switch off; display-only. Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
+| Shared infrastructure | [#210](https://github.com/Razorback2424/CardScanner/pull/210), merged 2026-12-09 (`78295de8`) | Done; all switches off. [Activation requirements](#before-any-prefetch-switch-is-turned-on) open | — |
+| Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements partly met (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
 | Offline Magic pricing in Scanner and Price Check | — (after #211) | Not started. Reuses the #211 table through `MagicPriceAdapter.offlineQuote`; no new cache | L3 before release |
-| Pokémon mapping expansion (unsigned candidate, scope stays capped) | `claude/pokemon-mapping-expansion-f8c8a2`, [#212](https://github.com/Razorback2424/CardScanner/pull/212) | Unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
+| Pokémon mapping expansion (unsigned candidate, scope stays capped) | [#212](https://github.com/Razorback2424/CardScanner/pull/212), merged 2026-12-09 (`caba9730`) | Tooling merged; unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
 | Card details and thumbnails | — | Provider-specific designs next | L5 |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
 | v1 catalog copy removal | — | Deferred to the January 5, 2027 review | — |
@@ -72,7 +72,7 @@ Charge for features we built ourselves, never for access to third-party card dat
 
 This makes compliance easier to defend, but it does not by itself prove that every paid feature meets each provider's policy.
 
-## Step 1: implemented (branch `offline-price-coverage-step1`)
+## Step 1: implemented (merged in #210)
 
 - **Five price states in one place.** `PriceDisplay.availability(now:)` returns current, stale, historical, unchecked or confirmed unavailable. Age comes from the provider's capture (`effectiveAsOf`), never from the latest check. `PriceDisplay.state(now:)` now derives from it, with unchanged results.
 - **Download age vs display age.** These were already separate: `TCGCSVPriceMirror.maxDownloadAge` (7 days) and `refreshAfter` (6 h) decide when a group is downloaded again, and the displayed age comes from the feed's `sourceFetchedAt`. Step 1 documents this and changes neither.
@@ -87,7 +87,7 @@ This makes compliance easier to defend, but it does not by itself prove that eve
   - replaceable storage against the 300 MB limit, by location
   - the last background run
 
-## Shared prefetch infrastructure: implemented, off (branch `offline-price-coverage-step1`)
+## Shared prefetch infrastructure: implemented, off (merged in #210)
 
 - **Per-provider switches** (`OfflinePrefetchSource`): price feed groups, Magic bulk prices, card details and artwork thumbnails. A switch is on only when the build sets its Info.plist value to `enabled`. No configuration sets one. Settings → Diagnostics → Offline Availability shows each switch and the last prefetch run.
 - **Price-feed prefetch** (`OfflinePriceFeedPrefetcher`):
@@ -111,7 +111,7 @@ From the owner's #210 review (2026-12-09). These do not block merging while ever
 
 ## Magic compact price table: built, off
 
-Branch `claude/magic-offline-price-table-13a6ad`, from #210. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configuration.
+Merged in #211. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configuration.
 
 - **Measured, 2026-12-09:** one manual download of Scryfall's `default_cards` file (`updated_at` 2026-12-09T10:07:24Z, 81.4 MB compressed), kept in the session scratchpad and not committed.
 
