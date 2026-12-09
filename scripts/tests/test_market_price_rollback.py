@@ -85,6 +85,47 @@ class FirebaseRollbackTests(unittest.TestCase):
         self.assertEqual((next_site / NAMESPACE / "index.json").read_bytes(),
                          (next_site / rollback.BUILDS / next_pointer["build"] / "index.json").read_bytes())
 
+    def test_restore_reuses_a_reverified_cached_build_and_downloads_a_tampered_one(self):
+        # R1: retained builds come from the runner cache when every cached file
+        # still proves the build ID; anything else is downloaded again.
+        site, pointer = self.fixture("cached")
+        build = pointer["build"]
+        (site / rollback.HISTORY).write_bytes(rollback.history_bytes({build}))
+        self.host_v2(ORIGIN, site)
+        self.host_v2(rollback.R2, site)
+        cache = self.root / "build-cache"
+        self.assertTrue(rollback.seal_builds(site, cache))
+        self.assertFalse(rollback.seal_builds(site, cache))
+        self.assertEqual({entry.name for entry in cache.iterdir()}, {build})
+
+        reads = []
+        def counting(url, limit, *, absent_ok=False):
+            reads.append(url)
+            return self.fetch(url, limit, absent_ok=absent_ok)
+
+        expected = {path.relative_to(site): path.read_bytes() for path in (site / v2.V2).rglob("*") if path.is_file()}
+        restored = self.root / "restored-from-cache"
+        rollback.restore(restored, counting, prefer_r2=True, cache=cache)
+        self.assertFalse([url for url in reads if f"/builds/{build}/" in url])
+        self.assertEqual({path.relative_to(restored): path.read_bytes()
+                          for path in restored.rglob("*") if path.is_file()}, expected)
+
+        cached_prices = cache / build / "tcgplayer/3/1/prices"
+        cached_prices.write_bytes(b" " + cached_prices.read_bytes()[1:])
+        reads.clear()
+        refetched = self.root / "restored-after-tamper"
+        rollback.restore(refetched, counting, prefer_r2=True, cache=cache)
+        self.assertTrue([url for url in reads if url.startswith(rollback.R2) and f"/builds/{build}/" in url])
+        self.assertEqual({path.relative_to(refetched): path.read_bytes()
+                          for path in refetched.rglob("*") if path.is_file()}, expected)
+
+        # A build that leaves the published history leaves the cache too.
+        newer_site, newer = self.fixture("newer", price=12)
+        shutil.copytree(newer_site / rollback.BUILDS / newer["build"], site / rollback.BUILDS / newer["build"])
+        (site / rollback.HISTORY).write_bytes(rollback.history_bytes({newer["build"]}))
+        self.assertTrue(rollback.seal_builds(site, cache))
+        self.assertEqual({entry.name for entry in cache.iterdir()}, {newer["build"]})
+
     def test_missing_or_corrupt_retained_build_blocks_full_site_restore(self):
         site, pointer = self.fixture("firebase")
         (site / rollback.HISTORY).write_bytes(rollback.history_bytes({pointer["build"]}))

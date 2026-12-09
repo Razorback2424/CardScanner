@@ -669,18 +669,18 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
             previous_pointer_path=previous_path, rules=self.rules,
         )
 
-    def test_a_scoped_sharded_catalog_writes_its_scope_after_the_pointer_on_first_and_later_revisions(self):
+    def test_a_scoped_sharded_catalog_writes_its_scope_before_the_pointer_on_first_and_later_revisions(self):
         """One Piece v2 is sharded and price-scoped. Its first production publish
-        moved the pointer, then conditioned the new scope on the pointer's ETag
-        and was refused. Each object's write condition is its own state."""
+        conditioned the new scope on the pointer's ETag and was refused. Each
+        object's write condition is its own state. The scope goes first (A4)."""
         first, metadata = self.stage_sharded_catalog(1, namespace="one-piece/v2")
         self.publish_catalog(first, metadata)
         pointer, scope = "one-piece/v2/current.json", "one-piece/v2/market-price-scope.json"
-        self.assertEqual(self.bucket.puts[-2:], [pointer, scope])
+        self.assertEqual(self.bucket.puts[-2:], [scope, pointer])
         self.assertEqual(self.bucket.objects[scope]["body"], (first / scope).read_bytes())
         second, next_metadata = self.stage_sharded_catalog(2, predecessor=first, namespace="one-piece/v2")
         self.publish_catalog(second, next_metadata)
-        self.assertEqual(self.bucket.puts[-2:], [pointer, scope])
+        self.assertEqual(self.bucket.puts[-2:], [scope, pointer])
         self.assertEqual(self.bucket.objects[scope]["body"], (second / scope).read_bytes())
 
     def test_a_retry_after_the_pointer_moved_writes_only_the_missing_scope(self):
@@ -800,13 +800,13 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         return r2.publish(objects, self.bucket, PUBLIC, fetch=self.bucket.fetch,
                           log=lambda _: None, catalog_metadata=metadata, **options)
 
-    def test_primary_catalog_publishes_immutable_then_pointer_then_scope_and_keeps_history(self):
+    def test_primary_catalog_publishes_immutable_then_scope_then_pointer_and_keeps_history(self):
         rev1_site, rev1_meta, _ = self.stage_catalog("op-1", "one-piece/v1", 1, b'{"rev":1}')
         self.publish_catalog(rev1_site, rev1_meta)
         self.assertEqual(self.bucket.puts, [
             "one-piece/v1/releases/1/catalog-release.json",
-            "one-piece/v1/current.json",
             "one-piece/v1/market-price-scope.json",
+            "one-piece/v1/current.json",
         ])
 
         rev2_site, rev2_meta, _ = self.stage_catalog(
@@ -817,14 +817,18 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         self.publish_catalog(rev2_site, rev2_meta)
         self.assertEqual(self.bucket.puts, [
             "one-piece/v1/releases/2/catalog-release.json",
-            "one-piece/v1/current.json",
             "one-piece/v1/market-price-scope.json",
+            "one-piece/v1/current.json",
         ])
         # Historical revision 1 remains intact in R2.
         self.assertEqual(self.bucket.objects["one-piece/v1/releases/1/catalog-release.json"]["body"], b'{"rev":1}')
         self.assertEqual(self.bucket.objects["one-piece/v1/current.json"]["body"], b'{"rev":2}')
 
-    def test_failed_pointer_upload_leaves_price_scope_untouched(self):
+    def test_failed_pointer_upload_keeps_the_old_pointer_whose_scope_prices_recover(self):
+        """A4: the scope goes first. A run stopped before its pointer leaves the
+        previous pointer active. Price preparation reads that pointer's scope
+        from the active immutable price build, and a rerun completes the
+        publication. With no price build for that pointer it fails closed."""
         rev1_site, rev1_meta, _ = self.stage_catalog("op-scope-1", "one-piece/v1", 1, b'{"rev":1}')
         self.publish_catalog(rev1_site, rev1_meta)
         original_scope = self.bucket.objects["one-piece/v1/market-price-scope.json"]["body"]
@@ -843,11 +847,39 @@ class PrimaryCatalogPublishTests(unittest.TestCase):
         with patch.object(self.bucket, "put", side_effect=fail_on_pointer_put):
             with self.assertRaisesRegex(r2.PublishError, "Simulated pointer upload failure"):
                 self.publish_catalog(rev2_site, rev2_meta)
-        # Immutable release uploaded, pointer failed, and scope was never written.
-        self.assertEqual(self.bucket.puts, ["one-piece/v1/releases/2/catalog-release.json"])
-        self.assertNotIn("one-piece/v1/market-price-scope.json", self.bucket.puts)
-        self.assertEqual(self.bucket.objects["one-piece/v1/market-price-scope.json"]["body"], original_scope)
+        self.assertEqual(self.bucket.puts, ["one-piece/v1/releases/2/catalog-release.json",
+                                            "one-piece/v1/market-price-scope.json"])
         self.assertEqual(self.bucket.objects["one-piece/v1/current.json"]["body"], b'{"rev":1}')
+
+        def price_build(scope):
+            files = {"index.json": b"{}", "last-updated.txt": b"2026-12-08T00:00:00Z",
+                     "scopes/one-piece.json": scope, "scopes/yugioh.json": b"{}",
+                     "tcgplayer/68/1/products": b"p", "tcgplayer/68/1/prices": b"q"}
+            pointer = v2.pointer_for("2026-12-08T00:00:00Z", [v2.entry(k, v) for k, v in files.items()])
+            return {v2.LATEST: feeds.packed(pointer),
+                    f"{v2.V2}/builds/{pointer['build']}/scopes/one-piece.json": scope}
+
+        def fetcher(extra):
+            def fetch(url, maximum, absent_ok=False):
+                key = url.removeprefix(feeds.R2_ORIGIN + "/")
+                body = extra.get(key, self.bucket.objects.get(key, {}).get("body"))
+                if body is None and not absent_ok:
+                    raise ValueError(f"missing {key}")
+                return body
+            return fetch
+
+        self.assertEqual(feeds.read_r2_scope("one-piece", "one-piece/v1", fetcher(price_build(original_scope))),
+                         original_scope)
+        # A price build older than the active pointer cannot stand in for it.
+        stale = feeds.packed({**json.loads(original_scope), "pointerSHA256": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "does not match its active catalog"):
+            feeds.read_r2_scope("one-piece", "one-piece/v1", fetcher(price_build(stale)))
+        # A rerun completes the publication; the scope is already in place.
+        self.bucket.puts.clear()
+        self.publish_catalog(rev2_site, rev2_meta)
+        self.assertEqual(self.bucket.puts, ["one-piece/v1/current.json"])
+        self.assertEqual(feeds.read_r2_scope("one-piece", "one-piece/v1", fetcher({})),
+                         (rev2_site / "one-piece/v1/market-price-scope.json").read_bytes())
 
     def test_interrupted_immutable_upload_leaves_pointer_and_scope_untouched_and_retry_reverifies(self):
         rev1_site, rev1_meta, _ = self.stage_catalog("pk-1", "v1", 1, b'{"rev":1}',

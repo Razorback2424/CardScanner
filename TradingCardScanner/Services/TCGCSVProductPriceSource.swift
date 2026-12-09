@@ -289,6 +289,28 @@ actor TCGCSVMirrorBuildMarker {
     private let excludesStorageFromBackup: Bool
     private var check: Check?
     private var pending: Task<Check, Error>?
+    /// R3: after a failed check, ordinary requests reuse the failure until
+    /// this time instead of asking the host again for every set. Explicit
+    /// (forced) checks still go through.
+    private var outage: (until: Date, error: Error)?
+
+    /// A server-side outage: 5xx or 429, with any Retry-After the host sent.
+    private struct ServerOutage: Error { let retryAfter: TimeInterval? }
+
+    /// Seconds before ordinary requests ask again: transport failures clear
+    /// quickly when connectivity returns, server outages last longer and honor
+    /// Retry-After, and invalid data waits for the next publication.
+    static func outageBackoff(for error: Error) -> TimeInterval? {
+        if error is CancellationError || (error as? URLError)?.code == .cancelled { return nil }
+        if error is URLError { return 30 }
+        if let outage = error as? ServerOutage { return min(max(outage.retryAfter ?? 120, 60), 900) }
+        return 300
+    }
+
+    private static func rejectServerOutage(_ response: HTTPURLResponse) throws {
+        guard response.statusCode >= 500 || response.statusCode == 429 else { return }
+        throw ServerOutage(retryAfter: response.value(forHTTPHeaderField: "Retry-After").flatMap(TimeInterval.init))
+    }
 
     private static let maxPersistedCheckBytes = TCGCSVPriceManifest.maxPointerBytes + 64 * 1_024
 
@@ -380,6 +402,7 @@ actor TCGCSVMirrorBuildMarker {
         if let pending { return try await pending.value.publication }
         if !forceRefresh, let check, TCGCSVPriceMirror.isWithinAge(check.checkedAt,
             now: now(), maxAge: TCGCSVPriceMirror.refreshAfter) { return check.publication }
+        if !forceRefresh, let outage, now() < outage.until { throw outage.error }
 
         let task = Task {
             defer { self.pending = nil }
@@ -393,6 +416,7 @@ actor TCGCSVMirrorBuildMarker {
                     request.setValue(etag, forHTTPHeaderField: "If-None-Match")
                 }
                 let (body, response) = try await TCGCSVPriceMirror.download(request, session: self.session, interval: "mirror.marker")
+                try Self.rejectServerOutage(response)
                 if response.statusCode == 304, let previous, let manifest = previous.manifest, previous.etag != nil {
                     updated = Check(value: previous.value, checkedAt: self.now(),
                         etag: response.value(forHTTPHeaderField: "ETag") ?? previous.etag, manifest: manifest)
@@ -428,7 +452,19 @@ actor TCGCSVMirrorBuildMarker {
             return updated
         }
         pending = task
-        return try await task.value.publication
+        do {
+            let value = try await task.value
+            outage = nil
+            return value.publication
+        } catch {
+            // Callers keep seeing the same errors: a transport failure stays a
+            // URLError (retryable per group); anything else is unavailable.
+            let surfaced: Error = error is ServerOutage ? PriceQuoteError.providerUnavailable : error
+            if let backoff = Self.outageBackoff(for: error) {
+                outage = (now().addingTimeInterval(backoff), surfaced)
+            }
+            throw surfaced
+        }
     }
 
     private func readLegacy(_ baseURL: URL, previous: Check?) async throws -> Check {
@@ -437,6 +473,7 @@ actor TCGCSVMirrorBuildMarker {
         request.setValue("ScanStash/1.0 (iOS; market build check)", forHTTPHeaderField: "User-Agent")
         if let etag = previous?.etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         let (body, response) = try await TCGCSVPriceMirror.download(request, session: session, interval: "mirror.marker")
+        try Self.rejectServerOutage(response)
         if response.statusCode == 304, let previous, previous.etag != nil {
             return Check(value: previous.value, checkedAt: now(),
                 etag: response.value(forHTTPHeaderField: "ETag") ?? previous.etag)
