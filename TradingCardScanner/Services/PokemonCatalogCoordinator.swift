@@ -165,15 +165,18 @@ actor PokemonCatalogCoordinator {
     var revision: Int? { activeRevision }
 
     func marketMapping(printingID: String, variantID: String?) async -> PokemonCatalogV2.MarketMapping? {
+        guard usesV2Authority else { return nil }
         await loadPersistedOrBundled()
         return v2MarketMappings[PriceRecord.key(game: .pokemon, printingID: printingID, variantID: variantID)]
     }
 
     func marketPriceAuthority() async -> GameCatalogPriceAuthority? {
+        guard usesV2Authority else { return nil }
         await loadPersistedOrBundled()
         guard !v2MarketMappings.isEmpty else { return nil }
         return GameCatalogPriceAuthority(game: .pokemon, managedSources: [.tcgCSV],
-            identityByPriceKey: v2MarketMappings.mapValues(\.catalogIdentity))
+            identityByPriceKey: v2MarketMappings.mapValues(\.catalogIdentity),
+            equivalentLegacyVariants: v2MarketMappings.compactMapValues(\.equivalentLegacyVariantID))
     }
 
     var currentRolloutMode: PokemonCatalogRolloutMode { rolloutMode }

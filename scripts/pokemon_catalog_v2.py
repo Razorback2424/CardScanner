@@ -19,8 +19,8 @@ inputs exactly (JSON value equality). Checklist files and finish files travel
 as their exact text, so the app writes them back byte for byte: finish
 evidence pins the SHA-256 of specific checklist files. That round trip is the C3 carry-over
 check for printing IDs, finish certifications and `finish-coverage.json`.
-Marketplace mappings live in app code and publisher inputs, not in these
-files, so they are untouched.
+The optional price-authority candidate adds reviewed marketplace bindings to
+the finish-evidence shard while preserving each original input.
 
 Shards:
 - `meta` (metadata): the three headers;
@@ -40,7 +40,9 @@ Commands (all read the bundled inputs under `--repo`):
   (manifest, raw-DEFLATE shards and the signed v1 release it anchors). With a hosted manifest it rebuilds that
   exact signed revision or fails;
 - `candidate --output-dir DIR --review-id ID` writes unsigned revision 1,
-  anchored to the seed the app generates from the same inputs.
+  anchored to the seed the app generates from the same inputs. With
+  `--with-market-mappings` it builds an unsigned successor to the verified
+  hosted seed.
 """
 
 from __future__ import annotations

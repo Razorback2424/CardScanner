@@ -46,6 +46,23 @@ enum PokemonCatalogV2 {
             [setID, variantID, String(groupID), String(productID), lane, number, marketName,
              String(allowsMissingMarketNumber)].map { "\($0.utf8.count):\($0)" }.joined()
         }
+
+        var legacySetMapping: PokemonTCGCSVMapping.Entry? {
+            guard let legacy = PokemonTCGCSVMapping.byCardID[cardID], legacy.setID == setID,
+                  legacy.groupID == groupID, legacy.productID == productID, legacy.productName == marketName,
+                  legacy.printedNumber == number, variantID == "holo", lane == "Holofoil",
+                  !allowsMissingMarketNumber else { return nil }
+            return legacy
+        }
+
+        var equivalentLegacyVariantID: String? {
+            if legacySetMapping != nil { return "holofoil" }
+            guard let legacy = PokemonReviewedMarketProduct.entry(cardID: cardID, variantID: variantID),
+                  legacy.setID == setID, legacy.groupID == groupID, legacy.productID == productID,
+                  legacy.marketName == marketName, legacy.number == number, legacy.printing == lane,
+                  legacy.allowsMissingMarketNumber == allowsMissingMarketNumber else { return nil }
+            return "tcgplayer:\(productID):\(lane)"
+        }
     }
 
     /// One verified revision, reassembled.

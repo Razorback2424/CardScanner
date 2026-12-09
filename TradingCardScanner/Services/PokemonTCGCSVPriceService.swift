@@ -365,10 +365,7 @@ struct PokemonMarketPriceResolver: Sendable {
     func quote(for mapping: PokemonCatalogV2.MarketMapping, variant: PhysicalVariant?,
                printRun: PokemonPrintRun?, minimumFetchedAt: Date?,
                allowsStaleFallback: Bool) async throws -> PriceLookup {
-        if let legacy = PokemonTCGCSVMapping.byCardID[mapping.cardID],
-           legacy.groupID == mapping.groupID, legacy.productID == mapping.productID,
-           legacy.productName == mapping.marketName, legacy.printedNumber == mapping.number,
-           mapping.lane == "Holofoil", variant == .holo {
+        if let legacy = mapping.legacySetMapping, variant == .holo {
             let snapshot = try await source.snapshot(setID: legacy.setID, retry: !allowsStaleFallback)
             try Task.checkCancellation()
             if minimumFetchedAt.map({ snapshot.fetchedAt < $0 }) == true

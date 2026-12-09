@@ -1,12 +1,32 @@
 # Pokémon price authority under v2 — proposal
 
-**Status:** proposal for owner decision — 2026-12-08. Nothing here has been
-implemented or signed. No signed Pokémon publication happens until the owner
-approves an approach.
+**Status — 2026-12-09.** The owner approved implementation and local validation
+of the unsigned candidate. Catalog signing and publication require review of
+the completed candidate and evidence.
+
+The candidate carries 301 exact printing-and-finish bindings across seven
+legacy price groups in the existing `finish-evidence` shard. The signed v2
+manifest will bind the shard by size and SHA-256. The other 202 shards, inner
+release 26, checklist bytes and finish certifications retain their values.
+The outer revision advances to 2. The scope reader verifies the pinned pointer
+and manifest signatures and the shard hash. The offline publication pipeline
+reproduces the exact R2 price build for Firebase while retaining the legacy
+price lanes.
+
+The app switches mapping generations at launch through its existing catalog
+asset activation. For mapped printings it checks the mirror first and retains
+the existing provider fallback for eligible variants. Collection and quote
+storage keep equivalent legacy mirror observations, with their original
+timestamps, and check the approved mapping identity before committing a price.
+The archived implementation supplied the pricing and authority behavior.
+The v2 release and price-build formats supply its distribution and trust chain.
+
+## Original proposal and source history
 
 Source of the work: branch `integration/pokemon-price-authority-and-scanner-band`.
-Its scanner-band commit (`5f2bea41`) is independent and is being integrated
-separately. The price-authority work is these five commits:
+Its independent scanner-band commit (`5f2bea41`) reached main through
+[#177](https://github.com/Razorback2424/CardScanner/pull/177). The original
+price-authority work spans five commits.
 
 | Commit | What it does |
 | --- | --- |
@@ -124,11 +144,9 @@ Alternatives considered:
   unsigned scope. It is a reasonable first step if the owner wants no
   signed publication soon, and it does not block the recommended approach.
 
-## Decision needed
+## Publication review
 
-- Approve the recommended approach (v2 mapping shard + Pokémon v2 revision
-  2), or the app-code-only first step.
-- Until then the branch is preserved as the remote tag
-  `archive/2026-12-08/integration/pokemon-price-authority-and-scanner-band`
-  (see the [archive inventory](consolidation-archive-inventory.md)), and no
-  signed publication happens.
+- Review the unsigned revision 2 and the app and publisher verification
+  before signing or publishing it.
+- The original branch remains recoverable through the
+  [archive inventory](consolidation-archive-inventory.md).
