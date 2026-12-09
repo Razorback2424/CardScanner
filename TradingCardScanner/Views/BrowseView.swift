@@ -4498,6 +4498,7 @@ struct CatalogCachedImage: View {
 
     private struct LoadID: Equatable {
         let candidate: PokemonArtworkFallbacks.Candidate?
+        let alternatives: [URL]
         let targetPixelSize: Int?
         let reloadToken: Int
     }
@@ -4618,6 +4619,7 @@ struct CatalogCachedImage: View {
         }
         .task(id: LoadID(
             candidate: activeCandidate,
+            alternatives: cachedAlternatives,
             targetPixelSize: resolvedTargetPixelSize,
             reloadToken: reloadToken
         )) {
@@ -4626,7 +4628,8 @@ struct CatalogCachedImage: View {
                 loader.cancel()
                 return
             }
-            loader.load(remoteURL, targetPixelSize: resolvedTargetPixelSize, reloadToken: reloadToken)
+            loader.load(remoteURL, targetPixelSize: resolvedTargetPixelSize, reloadToken: reloadToken,
+                        cachedAlternatives: cachedAlternatives)
         }
         .onAppear {
             guard localAssetImage != nil || bundledLoadingImage != nil, !didReportBundledLoaded else { return }
@@ -4676,6 +4679,15 @@ struct CatalogCachedImage: View {
 
     private var hasRemainingCandidate: Bool {
         resolvedCandidates.count > 1
+    }
+
+    /// The remaining remote candidates, in preference order. The loader shows
+    /// one that is already on the device before going to the network.
+    private var cachedAlternatives: [URL] {
+        resolvedCandidates.dropFirst().compactMap { candidate in
+            guard case let .remote(url) = candidate else { return nil }
+            return url
+        }
     }
 
     private var remoteURL: URL? {
@@ -4795,6 +4807,7 @@ final class CatalogImageLoader: ObservableObject {
         let url: URL?
         let reloadToken: Int
         let targetPixelSize: Int?
+        var alternatives: [URL] = []
     }
     private var request: Request?
     /// Completed artwork belongs to its source even after pending work is
@@ -4802,11 +4815,31 @@ final class CatalogImageLoader: ObservableObject {
     private var displayedRequest: Request?
     private var generation = 0
     private let fetch: @Sendable (URL, Int?) async throws -> UIImage
+    /// Device-only lookup (memory, then disk). Never touches the network.
+    private let cachedLookup: @Sendable (URL, Int?) async -> UIImage?
 
-    init(fetch: @escaping @Sendable (URL, Int?) async throws -> UIImage = { url, size in
-        try await CatalogImageCache.shared.image(for: url, targetPixelSize: size)
-    }) {
+    init(
+        fetch: @escaping @Sendable (URL, Int?) async throws -> UIImage = { url, size in
+            try await CatalogImageCache.shared.image(for: url, targetPixelSize: size)
+        },
+        cachedLookup: @escaping @Sendable (URL, Int?) async -> UIImage? = { url, size in
+            await CatalogImageCache.shared.cachedImage(for: url, targetPixelSize: size)
+        }
+    ) {
         self.fetch = fetch
+        self.cachedLookup = cachedLookup
+    }
+
+    /// A cached lower-preference image is upgraded only when it is clearly
+    /// smaller than the slot it fills. A thumbnail that already fills a small
+    /// tile is kept, so the tile never downloads full-size artwork. The target
+    /// is the measured slot rounded up to a 128 px bucket, so it can overstate
+    /// the slot; 75% keeps a 204 px Scryfall thumbnail in a 256 px bucket.
+    nonisolated static func needsUpgrade(_ image: UIImage, targetPixelSize: Int?) -> Bool {
+        let target = Double(targetPixelSize ?? 1_024)
+        let pixels = image.cgImage.map { Double(max($0.width, $0.height)) }
+            ?? Double(max(image.size.width, image.size.height) * image.scale)
+        return pixels < target * 0.75
     }
 
     deinit { task?.cancel() }
@@ -4824,8 +4857,16 @@ final class CatalogImageLoader: ObservableObject {
         isLoading = false
     }
 
-    func load(_ url: URL?, targetPixelSize: Int?, reloadToken: Int = 0) {
-        let next = Request(url: url, reloadToken: reloadToken, targetPixelSize: targetPixelSize)
+    /// Loads `url`, the preferred artwork. `cachedAlternatives` are the
+    /// remaining remote candidates in preference order. When the preferred
+    /// image is not on the device but an alternative is, the alternative shows
+    /// at once with no network request, and the preferred image is fetched
+    /// only if the alternative is too small for the slot. A failed upgrade
+    /// keeps the alternative visible and never reports failure, so the view's
+    /// fallback chain does not advance.
+    func load(_ url: URL?, targetPixelSize: Int?, reloadToken: Int = 0, cachedAlternatives: [URL] = []) {
+        let next = Request(url: url, reloadToken: reloadToken, targetPixelSize: targetPixelSize,
+                           alternatives: cachedAlternatives.filter { $0 != url })
         guard next != request else { return }
         let retainsArtwork = displayedRequest?.url == url && displayedRequest?.reloadToken == reloadToken
         request = next
@@ -4851,7 +4892,40 @@ final class CatalogImageLoader: ObservableObject {
         isLoading = true
         phase = image == nil ? .loading : .loaded
         let fetch = fetch
+        let cachedLookup = cachedLookup
+        let alternatives = next.alternatives
+        // Cache-first applies only to a fresh source. A size change of an
+        // image already on screen keeps today's derivative path.
+        let checksDevice = !alternatives.isEmpty && image == nil
         task = Task { [weak self] in
+            if checksDevice {
+                if let preferred = await cachedLookup(url, targetPixelSize) {
+                    guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
+                    self?.displayedRequest = next
+                    self?.image = preferred
+                    self?.phase = .loaded
+                    self?.isLoading = false
+                    return
+                }
+                for (index, alternative) in alternatives.enumerated() {
+                    guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
+                    guard let cached = await cachedLookup(alternative, targetPixelSize) else { continue }
+                    guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
+                    self?.displayedRequest = next
+                    self?.image = cached
+                    self?.phase = .loaded
+                    if Self.needsUpgrade(cached, targetPixelSize: targetPixelSize) {
+                        for better in [url] + alternatives.prefix(index) {
+                            guard let upgraded = try? await fetch(better, targetPixelSize) else { continue }
+                            guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
+                            self?.image = upgraded
+                            break
+                        }
+                    }
+                    if !Task.isCancelled, self?.generation == expectedGeneration { self?.isLoading = false }
+                    return
+                }
+            }
             do {
                 let image = try await fetch(url, targetPixelSize)
                 guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
@@ -5005,10 +5079,33 @@ actor CatalogImageCache {
             await persistDecodedResponse(response.data, for: url, requestID: requestID)
         }
 
-        let cost = image.cgImage.map { $0.bytesPerRow * $0.height }
-            ?? max(Int(image.size.width * image.scale * image.size.height * image.scale * 4), 1)
-        memoryCache.setObject(image, forKey: cacheKey, cost: cost)
+        memoryCache.setObject(image, forKey: cacheKey, cost: Self.memoryCost(of: image))
         return image
+    }
+
+    /// The artwork already on this device for `url`: from memory, else from
+    /// the disk cache. Never starts a network request and never joins one in
+    /// flight, so it answers immediately when offline. An undecodable disk
+    /// entry is removed and reported as absent.
+    func cachedImage(for url: URL, targetPixelSize: Int? = nil) async -> UIImage? {
+        let targetPixelSize = Self.normalizedTargetPixelSize(targetPixelSize)
+        let cacheKey = Self.memoryKey(for: url, targetPixelSize: targetPixelSize)
+        if let cached = memoryCache.object(forKey: cacheKey) { return cached }
+        await trimAtStartupIfNeeded()
+        let file = directory.appendingPathComponent(Self.cacheFilename(for: url))
+        guard let data = try? await Self.readData(from: file) else { return nil }
+        guard let image = await Self.downsampledImageAsync(from: data, targetPixelSize: targetPixelSize) else {
+            await removeCachedData(at: file, for: url)
+            return nil
+        }
+        await touchIfNeeded(file, for: url)
+        memoryCache.setObject(image, forKey: cacheKey, cost: Self.memoryCost(of: image))
+        return image
+    }
+
+    private static func memoryCost(of image: UIImage) -> Int {
+        image.cgImage.map { $0.bytesPerRow * $0.height }
+            ?? max(Int(image.size.width * image.scale * image.size.height * image.scale * 4), 1)
     }
 
     private static func downsampledImageAsync(

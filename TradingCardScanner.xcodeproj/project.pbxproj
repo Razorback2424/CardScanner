@@ -25,6 +25,7 @@
 		A0020032 /* ImportedItemKindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020032 /* ImportedItemKindTests.swift */; };
 		A00200B0 /* QuoteCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00200B0 /* QuoteCacheTests.swift */; };
 		A0020OFA /* OfflineAvailabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020OFA /* OfflineAvailabilityTests.swift */; };
+		A0020CFA /* CacheFirstArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020CFA /* CacheFirstArtworkTests.swift */; };
 		A0020031 /* MagicPhysicalObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020031 /* MagicPhysicalObjectTests.swift */; };
 		A0020901 /* MagicTokenPairingSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020901 /* MagicTokenPairingSessionTests.swift */; };
 		A0010069 /* MagicPhysicalObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010069 /* MagicPhysicalObjects.swift */; };
@@ -450,6 +451,7 @@
 		B0020032 /* ImportedItemKindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedItemKindTests.swift; sourceTree = "<group>"; };
 		B00200B0 /* QuoteCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteCacheTests.swift; sourceTree = "<group>"; };
 		B0020OFA /* OfflineAvailabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineAvailabilityTests.swift; sourceTree = "<group>"; };
+		B0020CFA /* CacheFirstArtworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheFirstArtworkTests.swift; sourceTree = "<group>"; };
 		B0020031 /* MagicPhysicalObjectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicPhysicalObjectTests.swift; sourceTree = "<group>"; };
 		B0020901 /* MagicTokenPairingSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicTokenPairingSessionTests.swift; sourceTree = "<group>"; };
 		B0010069 /* MagicPhysicalObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicPhysicalObjects.swift; sourceTree = "<group>"; };
@@ -1295,6 +1297,7 @@
 				B0020032 /* ImportedItemKindTests.swift */,
 				B00200B0 /* QuoteCacheTests.swift */,
 				B0020OFA /* OfflineAvailabilityTests.swift */,
+				B0020CFA /* CacheFirstArtworkTests.swift */,
 				B0020031 /* MagicPhysicalObjectTests.swift */,
 				B0020901 /* MagicTokenPairingSessionTests.swift */,
 				B0020030 /* MagicContentKindTests.swift */,
@@ -1957,6 +1960,7 @@
 				A0020032 /* ImportedItemKindTests.swift in Sources */,
 				A00200B0 /* QuoteCacheTests.swift in Sources */,
 				A0020OFA /* OfflineAvailabilityTests.swift in Sources */,
+				A0020CFA /* CacheFirstArtworkTests.swift in Sources */,
 				A0020031 /* MagicPhysicalObjectTests.swift in Sources */,
 				A0020901 /* MagicTokenPairingSessionTests.swift in Sources */,
 				A0020030 /* MagicContentKindTests.swift in Sources */,

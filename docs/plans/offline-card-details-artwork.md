@@ -77,9 +77,28 @@ The existing 60 MiB artwork-cache cap stays unchanged. The 40 MB and 20 MB figur
 - Record Ravensburger and CardTrader separately for Lorcana, and `images.pokemontcg.io` and `images.scrydex.com` separately for Pokémon. No permission is claimed for any of them here.
 - Inventory pokemontcg.io image dependencies in the existing February 15, 2027 retirement work. Verify Scrydex separately; do not assume it is covered by the pokemontcg.io retirement. Preserve existing printing identities when replacing image sources.
 
+## Cache-first artwork display (implemented)
+
+On-demand artwork only: no speculative downloads, no new cache, the 60 MiB artwork cache and the 300 MB budget unchanged, every switch off.
+
+- **What changed.** `CatalogCachedImage` now gives its loader the remaining remote candidates. Before any network request, `CatalogImageLoader` asks `CatalogImageCache.cachedImage(for:targetPixelSize:)`, a new device-only lookup (memory, then disk; it never starts or joins a network request), for the preferred image and then each alternative in order.
+  - Preferred image on the device: shown, no request.
+  - Only a lower-preference image on the device (for example the thumbnail of a full-size-first Collection tile): shown at once. The preferred image is downloaded only if the cached one is clearly too small for its slot (under 75% of the slot's rounded-up pixel size). A thumbnail that fills a small tile is kept, so the tile never downloads full size.
+  - Upgrade: replaces the image in place when it arrives (no blank, no layout change). If it fails, for example offline, the cached image stays and no failure is reported, so the fallback chain does not advance.
+  - Nothing on the device: unchanged. The preferred image is fetched, and a failure advances the fallback chain as before.
+  - Cache-first applies only to a fresh source. Resizing an image already on screen keeps the existing derivative path.
+- **Portfolio rows** (34 × 46 and 38 × 52 pt) now prefer the provider thumbnail; the Portfolio hero (136 × 190 pt), Collection tiles, card detail and sharing keep full size first.
+- **Unchanged:** candidate order and identity (`CatalogCardArtworkSource`), cache keys (source URL), request de-duplication, cancellation, the generation guard against reused views, eviction and the undecodable-entry cleanup (now also applied by the device lookup).
+- **Measured** (simulator, local fixtures): with only the thumbnail on disk and a simulated 800 ms network, the first artwork appeared after 800 ms before and 37 ms after (real disk cache). On a stalled connection the old path could wait for the 15 s request timeout. Scrolling performance and memory were not measured on a device; the memory cache and its 48 MiB cost limit are unchanged.
+- **Tests:** `CacheFirstArtworkTests` (14): thumbnail only, full only, both, neither, offline with and without a cached image, the upgrade in a large slot and none in a small one, view reuse and a late upgrade, cancellation, the hosted view, the device-only lookup (no network, undecodable entries dropped) and the timing measurement. With `BrowseFeatureTests` (110, the existing loader, fallback, cancellation and cache tests) and `ViewConstructionSmokeTests` (2): all pass. Simulator screenshots of Collection, Portfolio, card detail and Browse showed no regressions.
+
+### Pokémon WebP thumbnails: evaluated, not adopted
+
+Sample of 10 TCGdex cards across eras (two more returned 404 for both formats, so availability matched): `low.webp` is 64% smaller than `low.png` (227 KB vs 631 KB in total), has the same 245 × 337 dimensions and decoded about a third faster on a Mac (2.0 ms vs 3.0 ms). It is lossy (22–33 dB PSNR against the PNG), visually equivalent at thumbnail size. **One of the 10 (Base Set Charizard) has no alpha channel**, so its rounded corners are filled instead of transparent, which would show as pale corners on the app's coloured card backgrounds. That is an image-identity difference, so PNG stays. Revisit only if TCGdex's WebP keeps transparency consistently, and then serve `low.webp` with `low.png` as a fallback so existing cached PNGs keep working through cache-first.
+
 ## Implementation steps (follow-up, after review)
 
-1. Design and validate cache-first candidate selection in `CatalogCachedImage` (no prefetch; preserve full-resolution detail on demand). Evaluate Pokémon `low.webp` independently for provider compatibility, image identity, visual quality, decode cost and savings before any production format change.
+1. ~~Cache-first candidate selection in `CatalogCachedImage`~~ — done; see [Cache-first artwork display](#cache-first-artwork-display-implemented). Pokémon `low.webp` was evaluated and **not adopted** (same section).
 2. Speculative retention mark and separate prefetched byte limit in `CatalogImageCache`, with tests mirroring `PriceGroupRetentionTests`.
 3. Owned-card thumbnail prefetcher behind `.artworkThumbnails`, run after the price steps, building on completed Workstream A network, power, storage and cancellation safeguards. L5 must clear for each provider before activation.
 4. Recently browsed sets, after step 3 is measured on a device.

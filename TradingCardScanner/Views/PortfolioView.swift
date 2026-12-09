@@ -1677,9 +1677,12 @@ private struct PortfolioArtwork: View {
     var cornerRadius: CGFloat = 5
 
     private var artworkSource: CatalogCardArtworkSource {
+        // A row thumbnail (34 x 46 pt) is already filled by the provider
+        // thumbnail, so full-size artwork is only its fallback. The larger
+        // hero keeps full size first.
         CatalogCardArtworkSource(
             portfolioHolding: holding,
-            prefersFullSize: true
+            prefersFullSize: max(width, height) > 96
         )
     }
 
