@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from unittest import mock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -23,7 +24,7 @@ import market_price_feeds as feeds
 import market_price_rollback as rollback
 import market_price_v2 as v2
 import r2_catalog_publish as r2
-from test_market_price_feeds import yugioh_v2_objects
+from test_market_price_feeds import fixture_keys, yugioh_v2_objects
 
 REPO = Path(__file__).resolve().parents[2]
 MARKER = "2026-12-08T20:09:21+0000"
@@ -32,6 +33,9 @@ NOW = "2026-12-08T21:00:00+00:00"
 
 class PricePublicationPipelineTests(unittest.TestCase):
     def setUp(self):
+        keys = patch.object(feeds, "yugioh_pinned_keys", side_effect=fixture_keys)
+        keys.start()
+        self.addCleanup(keys.stop)
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
@@ -91,7 +95,7 @@ class PricePublicationPipelineTests(unittest.TestCase):
         pointer = v2.stage(candidate)
         feeds.confirm_r2_scopes(candidate, self.fetch)
         # The primary publisher plans only prices; scopes stay read-only inputs.
-        objects = r2.plan(candidate, r2.HostingRules.load(REPO / "firebase.json"), prices_only=True)
+        objects = r2.plan(candidate, r2.HostingRules.load(), prices_only=True)
         self.assertTrue(objects and all(item["key"].startswith("market-prices/") for item in objects))
         for item in objects:
             self.r2[item["key"]] = item["path"].read_bytes()

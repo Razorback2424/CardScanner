@@ -2,9 +2,10 @@
 """Publish the shared catalog site tree to Cloudflare R2 without partial states.
 
 The site tree is the same directory Firebase Hosting deploys
-(`publisher/site`). Response headers come from the `firebase.json` hosting
-rules, so both hosts serve each path with the same Cache-Control and
-Content-Type.
+(`publisher/site`). Response headers come from `publisher/r2-hosting-rules.json`.
+While Firebase Hosting remains the rollback host, `firebase.json` carries an
+identical copy (checked by `verify_hosting_cache.py static`), so both hosts
+serve each path with the same Cache-Control and Content-Type.
 
 Objects are published in tiers, and each tier is read back through the
 public hostname and hash-verified before the next one starts:
@@ -116,9 +117,14 @@ def glob_regex(source):
     return re.compile(f"^{pattern}$")
 
 
+DEFAULT_HOSTING_RULES = Path(__file__).resolve().parents[1] / "publisher" / "r2-hosting-rules.json"
+
+
 class HostingRules:
+    """Header and ignore rules: `publisher/r2-hosting-rules.json`, or a firebase.json hosting target."""
+
     def __init__(self, config):
-        hosting = config["hosting"]
+        hosting = config.get("hosting", config)
         if isinstance(hosting, list):
             if len(hosting) != 1:
                 raise PublishError("Expected exactly one hosting target in firebase.json")
@@ -128,7 +134,7 @@ class HostingRules:
                       for rule in hosting.get("headers", [])]
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path=DEFAULT_HOSTING_RULES):
         return cls(json.loads(Path(path).read_text()))
 
     def ignored(self, relative):
@@ -159,10 +165,10 @@ class HostingRules:
                 merged.update(headers)
         cache_control = merged.get("cache-control")
         if not cache_control:
-            raise PublishError(f"No Cache-Control rule in firebase.json covers {relative}")
+            raise PublishError(f"No Cache-Control rule in the hosting rules covers {relative}")
         content_type = merged.get("content-type") or DEFAULT_TYPES.get(PurePosixPath(relative).suffix)
         if not content_type:
-            raise PublishError(f"No Content-Type for {relative}; add a firebase.json header rule")
+            raise PublishError(f"No Content-Type for {relative}; add a hosting header rule")
         return content_type, cache_control
 
 
@@ -824,7 +830,8 @@ def _write_cache_report(path, payload):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--site", required=True, help="Site tree to publish (the Firebase public directory)")
-    parser.add_argument("--firebase-config", default=str(Path(__file__).resolve().parents[1] / "firebase.json"))
+    parser.add_argument("--hosting-rules", "--firebase-config", dest="hosting_rules", default=str(DEFAULT_HOSTING_RULES),
+                        help="Header rules (default publisher/r2-hosting-rules.json; a firebase.json also works)")
     parser.add_argument("--bucket", default=os.environ.get("R2_BUCKET_NAME"))
     parser.add_argument("--account-id", default=os.environ.get("R2_ACCOUNT_ID"))
     parser.add_argument("--public-base", help="HTTPS origin used for readback")
@@ -865,7 +872,7 @@ def main(argv=None):
         if not args.namespace or args.revision is None:
             parser.error("--write-catalog-metadata requires --namespace and --revision")
         try:
-            rules = HostingRules.load(args.firebase_config)
+            rules = HostingRules.load(args.hosting_rules)
             metadata = build_catalog_metadata(
                 args.site, args.namespace, args.revision,
                 previous_revision=args.previous_revision,
@@ -931,7 +938,7 @@ def main(argv=None):
                 validate_sharded_catalog_content(site, args.primary_catalog)
         elif (site / "market-prices").exists():
             raise PublishError("Only the primary price publisher can change prices on R2")
-        objects = plan(site, HostingRules.load(args.firebase_config), prices_only=args.primary_prices)
+        objects = plan(site, HostingRules.load(args.hosting_rules), prices_only=args.primary_prices)
         sharded_prefixes = tuple(namespace + "/" for namespace in SHARDED_NAMESPACES)
         if (any(item["key"].startswith(sharded_prefixes) for item in objects)
                 and args.primary_catalog not in SHARDED_NAMESPACES):
