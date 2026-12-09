@@ -36,6 +36,7 @@ actor CatalogShardStore {
     let stagingDirectory: URL
 
     static let defaultSafetyMarginBytes: Int64 = 50 * 1_024 * 1_024
+    private static let maximumConcurrentShardDownloads = 4
 
     private let safetyMarginBytes: Int64
     private let freeDiskSpaceBytes: @Sendable (URL) -> Int64?
@@ -144,7 +145,7 @@ actor CatalogShardStore {
     /// - Checks free disk space BEFORE downloading missing or repaired bytes.
     func stage(
         manifest: VerifiedCatalogManifest,
-        fetcher: @Sendable (CatalogShardEntry, URL) async throws -> DownloadedCatalogFile
+        fetcher: @escaping @Sendable (CatalogShardEntry, URL) async throws -> DownloadedCatalogFile
     ) async throws -> StagedCatalogRelease {
         try prepareDirectories()
 
@@ -169,8 +170,8 @@ actor CatalogShardStore {
         )
 
         var toDownload: [CatalogShardEntry] = []
+        var reused: [CatalogShardEntry] = []
         var repairedShardCount = 0
-        var reusedShardCount = 0
         var shardURLsByID: [String: URL] = [:]
 
         for entry in manifest.payload.shards {
@@ -179,7 +180,7 @@ actor CatalogShardStore {
             let fm = FileManager.default
             if fm.fileExists(atPath: target.path) {
                 if isIntactImmutableFile(at: target, expectedSHA256: entry.sha256, expectedBytes: entry.bytes) {
-                    reusedShardCount += 1
+                    reused.append(entry)
                     continue
                 }
                 // Safeguard #2: corrupt immutable local shard is repaired via verified redownload.
@@ -225,42 +226,22 @@ actor CatalogShardStore {
             )
         }
 
-        var downloadedShardCount = 0
-        for entry in toDownload {
-            try Task.checkCancellation()
-            let destination = try shardFileURL(sha256: entry.sha256)
-            let stagedShard = runDirectory.appendingPathComponent("\(entry.sha256).json")
-            if FileManager.default.fileExists(atPath: stagedShard.path) {
-                try? FileManager.default.removeItem(at: stagedShard)
-            }
-            let fetched = try await fetcher(entry, stagedShard)
-            guard fetched.byteCount == entry.bytes, fetched.sha256 == entry.sha256 else {
-                throw CatalogShardStoreError.corruptArtifact(
-                    path: destination.path,
-                    expectedSHA256: entry.sha256,
-                    actualSHA256: fetched.sha256
-                )
-            }
-            try installVerifiedImmutableFile(
-                stagedURL: stagedShard,
-                destinationURL: destination,
-                expectedSHA256: entry.sha256,
-                expectedBytes: entry.bytes
-            )
-            downloadedShardCount += 1
-        }
-
-        // Final integrity check across every shard before returning success.
-        for entry in manifest.payload.shards {
-            let target = try shardFileURL(sha256: entry.sha256)
-            guard isIntactImmutableFile(at: target, expectedSHA256: entry.sha256, expectedBytes: entry.bytes) else {
-                throw CatalogShardStoreError.corruptArtifact(
-                    path: target.path,
-                    expectedSHA256: entry.sha256,
-                    actualSHA256: try? Self.streamingSHA256AndSize(of: target).sha256
-                )
+        if !toDownload.isEmpty {
+            try await downloadShards(toDownload, into: runDirectory, fetcher: fetcher)
+            // Cached shards were verified before the downloads suspended staging.
+            // New files were already checked on disk immediately before immutable installation.
+            for entry in reused {
+                let target = try shardFileURL(sha256: entry.sha256)
+                guard isIntactImmutableFile(at: target, expectedSHA256: entry.sha256, expectedBytes: entry.bytes) else {
+                    throw CatalogShardStoreError.corruptArtifact(
+                        path: target.path,
+                        expectedSHA256: entry.sha256,
+                        actualSHA256: try? Self.streamingSHA256AndSize(of: target).sha256
+                    )
+                }
             }
         }
+        try Task.checkCancellation()
 
         // Transfer continuous protection to a handoff pin before defer cleans up the staging pin.
         let handoffToken = UUID()
@@ -270,11 +251,51 @@ actor CatalogShardStore {
             manifest: manifest,
             manifestURL: manifestTarget,
             shardURLsByID: shardURLsByID,
-            reusedShardCount: reusedShardCount,
-            downloadedShardCount: downloadedShardCount,
+            reusedShardCount: reused.count,
+            downloadedShardCount: toDownload.count,
             repairedShardCount: repairedShardCount,
             handoffPinToken: handoffToken
         )
+    }
+
+    private func downloadShards(
+        _ entries: [CatalogShardEntry], into runDirectory: URL,
+        fetcher: @escaping @Sendable (CatalogShardEntry, URL) async throws -> DownloadedCatalogFile
+    ) async throws {
+        try await withThrowingTaskGroup(of: (CatalogShardEntry, URL, DownloadedCatalogFile).self) { group in
+            var remaining = entries.enumerated().makeIterator()
+            func enqueueNext() {
+                guard let (index, entry) = remaining.next() else { return }
+                // Multiple entries can share a content address. Each transfer owns its temporary file.
+                let stagedShard = runDirectory.appendingPathComponent("shard-\(index).json")
+                group.addTask {
+                    try Task.checkCancellation()
+                    return (entry, stagedShard, try await fetcher(entry, stagedShard))
+                }
+            }
+
+            for _ in 0..<min(entries.count, Self.maximumConcurrentShardDownloads) {
+                enqueueNext()
+            }
+            for try await (entry, stagedShard, fetched) in group {
+                try Task.checkCancellation()
+                let destination = try shardFileURL(sha256: entry.sha256)
+                guard fetched.byteCount == entry.bytes, fetched.sha256 == entry.sha256 else {
+                    throw CatalogShardStoreError.corruptArtifact(
+                        path: destination.path,
+                        expectedSHA256: entry.sha256,
+                        actualSHA256: fetched.sha256
+                    )
+                }
+                try installVerifiedImmutableFile(
+                    stagedURL: stagedShard,
+                    destinationURL: destination,
+                    expectedSHA256: entry.sha256,
+                    expectedBytes: entry.bytes
+                )
+                enqueueNext()
+            }
+        }
     }
 
     func stage(
