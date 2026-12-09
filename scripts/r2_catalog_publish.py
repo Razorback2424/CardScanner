@@ -13,9 +13,13 @@ public hostname and hash-verified before the next one starts:
   1. v2 price pointer (after the immutable price build is verified)
   2. v1 price group files
   3. v1 price index
-  4. catalog pointers (`current.json`)
-  5. catalog price scopes (`market-price-scope.json`)
+  4. catalog price scopes (`market-price-scope.json`)
+  5. catalog pointers (`current.json`)
   6. the v1 price build marker (`last-updated.txt`)
+
+The scope goes before its pointer (audit A4). A run stopped between them
+leaves the previous pointer active, and price preparation then reads that
+pointer's scope from the active immutable price build.
 
 A failure in any tier stops the run before later tiers, so clients never see
 a pointer or marker that names objects missing from the public host. Objects
@@ -59,14 +63,14 @@ from market_price_rollback import VERIFIED
 
 MAGIC_V2_PRODUCTION_ORIGIN = "https://catalog.scan-stash.com"
 
-IMMUTABLE, V2_POINTER, PRICE_DATA, PRICE_INDEX, POINTER, CATALOG_SCOPE, MARKER = range(7)
+IMMUTABLE, V2_POINTER, PRICE_DATA, PRICE_INDEX, CATALOG_SCOPE, POINTER, MARKER = range(7)
 TIER_NAMES = (
     "immutable releases and price builds",
     "v2 price pointer",
     "price files",
     "price index",
-    "catalog pointers",
     "catalog price scopes",
+    "catalog pointers",
     "build marker",
 )
 MARKER_PATHS = {"market-prices/v1/last-updated.txt"}
