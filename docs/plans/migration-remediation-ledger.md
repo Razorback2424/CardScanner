@@ -76,7 +76,7 @@ combined v2 pricing publication passes.
 
 | ID | Item | Status |
 | --- | --- | --- |
-| D11 | R2 publisher reads `firebase.json` hosting rules | open (preparatory work authorized now) |
+| D11 | R2 publisher reads `firebase.json` hosting rules | fixed (branch `claude/r2-hosting-rules`): headers live in `publisher/r2-hosting-rules.json`; `verify_hosting_cache.py static` fails if firebase.json drifts from it while Hosting is the rollback host; hosting, publish, rollback and pipeline suites pass |
 | — | One Piece, Pokémon and shared v1 delivery removal; Firebase Hosting retirement; archive hosting docs | deferred to the 2027-01-05 review and owner approval |
 
 Unchanged deferrals: Firebase Hosting rollback until at least 2027-01-05;

@@ -38,6 +38,7 @@ on:
       - ".github/workflows/one-piece-catalog.yml"
       - "Config/Cloudflare/catalog-cache-rules.json"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
       - "scripts/restore_catalog_hosting_site.sh"
       - "scripts/catalog_hosting_cache.py"
       - "scripts/cloudflare_cache.py"

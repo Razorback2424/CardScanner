@@ -95,7 +95,7 @@ class PricePublicationPipelineTests(unittest.TestCase):
         pointer = v2.stage(candidate)
         feeds.confirm_r2_scopes(candidate, self.fetch)
         # The primary publisher plans only prices; scopes stay read-only inputs.
-        objects = r2.plan(candidate, r2.HostingRules.load(REPO / "firebase.json"), prices_only=True)
+        objects = r2.plan(candidate, r2.HostingRules.load(), prices_only=True)
         self.assertTrue(objects and all(item["key"].startswith("market-prices/") for item in objects))
         for item in objects:
             self.r2[item["key"]] = item["path"].read_bytes()

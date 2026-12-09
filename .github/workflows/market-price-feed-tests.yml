@@ -46,6 +46,7 @@ on:
       - ".github/workflows/r2-rollback-readiness.yml"
       - ".github/workflows/market-price-feed-tests.yml"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
   push:
     paths:
       - "scripts/market_price_feeds.py"
@@ -92,6 +93,7 @@ on:
       - ".github/workflows/r2-rollback-readiness.yml"
       - ".github/workflows/market-price-feed-tests.yml"
       - "firebase.json"
+      - "publisher/r2-hosting-rules.json"
 permissions:
   contents: read
 jobs:
