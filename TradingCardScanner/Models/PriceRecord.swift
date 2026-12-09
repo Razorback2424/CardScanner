@@ -455,9 +455,12 @@ struct PriceDisplay: Equatable, Sendable {
 
     static func datedFreshnessLabel(asOf: Date, checkedAt: Date?, refreshFailed: Bool = false,
                                     now: Date = .now, calendar: Calendar = .current) -> String {
+        // R7: a check that found nothing newer than a historical (30-day+)
+        // capture must still say "Historical estimate", not "Checked today".
         if !refreshFailed, let checkedAt, checkedAt > asOf,
            calendar.isDate(checkedAt, inSameDayAs: now),
-           !calendar.isDate(asOf, inSameDayAs: now) {
+           !calendar.isDate(asOf, inSameDayAs: now),
+           freshness(asOf: asOf, now: now) != .historical {
             let hour = calendar.component(.hour, from: checkedAt)
             let checkedPhrase: String
             if hour < 12 {
