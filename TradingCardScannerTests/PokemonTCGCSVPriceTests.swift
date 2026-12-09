@@ -2910,7 +2910,7 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertTrue(PriceStore(context: context).store(quote, game: .pokemon,
             printingID: id, variantID: "holo", at: snapshot.fetchedAt))
         try context.save()
-        let coverage = try context.fetchCount(FetchDescriptor<PriceCheckDay>())
+        let observations = try context.fetchCount(FetchDescriptor<PriceObservation>())
 
         let worker = PriceRefreshModelActor(modelContainer: container)
         await worker.setPokemonFetchOverrideForTesting { printing in
@@ -2929,10 +2929,16 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         let read = ModelContext(container)
         let record = try XCTUnwrap(PriceStore(context: read).record(forKey: row.priceKey))
         XCTAssertEqual(record.effectiveUnitMarketPriceUSD, quote.usablePrice?.unitMarketPriceUSD)
+        // Confirming the unchanged publication is a successful check today
+        // (owner decision 2026-12-09), but the capture and the observation
+        // log are untouched.
         XCTAssertEqual(record.fetchedAt, snapshot.fetchedAt)
-        XCTAssertEqual(record.lastSuccessfulCheckAt, snapshot.fetchedAt)
+        XCTAssertGreaterThanOrEqual(try XCTUnwrap(record.lastSuccessfulCheckAt), started)
         XCTAssertGreaterThanOrEqual(try XCTUnwrap(record.lastCheckedAt), started)
-        XCTAssertEqual(try read.fetchCount(FetchDescriptor<PriceCheckDay>()), coverage)
+        XCTAssertEqual(try read.fetchCount(FetchDescriptor<PriceObservation>()), observations)
+        let key = row.priceKey
+        let checkedDays = try read.fetch(FetchDescriptor<PriceCheckDay>(predicate: #Predicate { $0.instrumentKey == key }))
+        XCTAssertEqual(checkedDays.filter { $0.lastSuccessfulCheckAt >= started }.count, 1)
 
         let manual = PriceRefreshRequest(usesPriceFallback: false, includeImported: true,
             forceUnsupportedRetry: false, sortOldestFirst: false, maximumTargetCount: nil,

@@ -435,16 +435,33 @@ struct PriceDisplay: Equatable, Sendable {
     /// Beyond this, a price is presented as stale rather than current.
     static let staleAfter: TimeInterval = 24 * 60 * 60
 
+    /// The daily TCGCSV market feed publishes once a day (about 20:10 UTC) and
+    /// the mirror republishes after it, so a healthy capture is routinely more
+    /// than 24 hours old by the next afternoon. Owner-approved 2026-12-09 for
+    /// this feed only; every other source keeps `staleAfter`. Measured from the
+    /// capture itself: a later check that finds nothing newer never extends it.
+    static let dailyMarketFeedStaleAfter: TimeInterval = 36 * 60 * 60
+
+    static func staleAfter(for source: PriceSource?) -> TimeInterval {
+        source == .tcgCSV ? dailyMarketFeedStaleAfter : staleAfter
+    }
+
     static func freshness(asOf: Date, now: Date = .now) -> Freshness {
+        freshness(asOf: asOf, source: nil, now: now)
+    }
+
+    /// Current within the source's own window; historical after 30 days for
+    /// every source. Stale ages are still counted in whole 24-hour days.
+    static func freshness(asOf: Date, source: PriceSource?, now: Date = .now) -> Freshness {
         let age = now.timeIntervalSince(asOf)
         if age > 30 * staleAfter { return .historical }
-        if age > staleAfter { return .stale(days: Int(age / staleAfter)) }
+        if age > staleAfter(for: source) { return .stale(days: max(1, Int(age / staleAfter))) }
         return .current
     }
 
-    static func datedFreshnessLabel(asOf: Date, now: Date = .now,
+    static func datedFreshnessLabel(asOf: Date, source: PriceSource? = nil, now: Date = .now,
                                     calendar: Calendar = .current) -> String {
-        let freshness = freshness(asOf: asOf, now: now)
+        let freshness = freshness(asOf: asOf, source: source, now: now)
         // `.current` is a 24-hour window, so a capture from late yesterday is
         // still current; say "yesterday" rather than contradict the date shown.
         let label = freshness == .current && !calendar.isDate(asOf, inSameDayAs: now)
@@ -454,13 +471,14 @@ struct PriceDisplay: Equatable, Sendable {
     }
 
     static func datedFreshnessLabel(asOf: Date, checkedAt: Date?, refreshFailed: Bool = false,
+                                    source: PriceSource? = nil,
                                     now: Date = .now, calendar: Calendar = .current) -> String {
         // R7: a check that found nothing newer than a historical (30-day+)
         // capture must still say "Historical estimate", not "Checked today".
         if !refreshFailed, let checkedAt, checkedAt > asOf,
            calendar.isDate(checkedAt, inSameDayAs: now),
            !calendar.isDate(asOf, inSameDayAs: now),
-           freshness(asOf: asOf, now: now) != .historical {
+           freshness(asOf: asOf, source: source, now: now) != .historical {
             let hour = calendar.component(.hour, from: checkedAt)
             let checkedPhrase: String
             if hour < 12 {
@@ -473,7 +491,7 @@ struct PriceDisplay: Equatable, Sendable {
             let marketDay = relativeMarketDay(asOf: asOf, now: now, calendar: calendar)
             return String(localized: "\(checkedPhrase) · Market data from \(marketDay)")
         }
-        return datedFreshnessLabel(asOf: asOf, now: now, calendar: calendar)
+        return datedFreshnessLabel(asOf: asOf, source: source, now: now, calendar: calendar)
     }
 
     static func relativeMarketDay(asOf: Date, now: Date = .now, calendar: Calendar = .current) -> String {
@@ -490,7 +508,8 @@ struct PriceDisplay: Equatable, Sendable {
         return Self.datedFreshnessLabel(
             asOf: effectiveAsOf,
             checkedAt: lastCheckedAt,
-            refreshFailed: refreshFailed
+            refreshFailed: refreshFailed,
+            source: source
         )
     }
 
@@ -550,7 +569,7 @@ struct PriceDisplay: Equatable, Sendable {
         guard lastCheckedAt != nil || fetchedAt != nil else { return .unchecked }
         guard amount != nil else { return refreshFailed ? .unchecked : .confirmedUnavailable }
         guard let asOf = effectiveAsOf else { return .stale }
-        switch Self.freshness(asOf: asOf, now: now) {
+        switch Self.freshness(asOf: asOf, source: source, now: now) {
         case .current: return .current
         case .stale: return .stale
         case .historical: return .historical

@@ -192,8 +192,8 @@ struct PriceCheckResultView: View {
                     }
                 }
                 if !result.isRefreshing, let asOf = display.effectiveAsOf {
-                    let freshness = PriceDisplay.freshness(asOf: asOf)
-                    Text(PriceDisplay.datedFreshnessLabel(asOf: asOf))
+                    let freshness = PriceDisplay.freshness(asOf: asOf, source: display.source)
+                    Text(PriceDisplay.datedFreshnessLabel(asOf: asOf, source: display.source))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(freshness == .current ? Color.secondary : Color.orange)
                 }
