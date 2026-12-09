@@ -1513,6 +1513,43 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertEqual(fallback.retainedAfterRefreshFailure, true)
     }
 
+    /// Gate L4: a signed mapping whose group the distributed feed does not
+    /// publish must not reach the network. It fails as unavailable, which the
+    /// Pokémon adapter answers with its existing TCGdex fallback.
+    func testV2GroupOutsideThePublishedScopeNeverReachesTheNetwork() async throws {
+        let server = TCGCSVTestServer(routes: [:], now: date)
+        TCGCSVTestURLProtocol.server = server
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { TCGCSVTestURLProtocol.server = nil; try? FileManager.default.removeItem(at: root) }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let base = URL(string: "https://price-fixture.example/market-prices/v2")!
+        let source = TCGCSVProductPriceSource(baseURL: base, session: session, cacheDirectory: root,
+                                             now: { server.now }, spacing: 0)
+        let fixture = try v2Fixture(server: server, sourceBuild: "2026-09-29T20:05:57+0000", amount: 4,
+                                    capturedAt: server.now)
+        // The scoped group still prices.
+        guard case .price = try await source.quote(category: 71, group: 1, productID: 1, name: "Fixture",
+                                                   number: nil, lane: "Normal", minimumFetchedAt: nil) else {
+            return XCTFail("The published group must price")
+        }
+        let before = server.requests.count
+        for _ in 0..<2 {
+            do {
+                _ = try await source.quote(category: 3, group: 22873, productID: 477051, name: "Sprigatito",
+                                           number: "013/198", lane: "Normal", minimumFetchedAt: nil)
+                XCTFail("An unpublished group must not price")
+            } catch PriceQuoteError.providerUnavailable {}
+        }
+        let after = server.requests.dropFirst(before)
+        XCTAssertFalse(after.contains { $0.url?.path.contains("/tcgplayer/3/") == true })
+        XCTAssertFalse(after.contains { $0.url?.path.contains("/market-prices/v1/") == true })
+        XCTAssertFalse(after.contains { $0.url?.path.contains(fixture.id) == true })
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("3-22873.json").path))
+    }
+
     func testV2RejectsTamperedBytesAndDoesNotDowngradeAfterAcceptance() async throws {
         let server = TCGCSVTestServer(routes: [:], now: date)
         TCGCSVTestURLProtocol.server = server

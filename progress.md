@@ -1,3 +1,14 @@
+# 2026-12-09 — Pokémon market mapping expansion: unsigned candidate and L4 scope gate
+
+- Branch `claude/pokemon-mapping-expansion-f8c8a2` (from `offline-price-coverage-step1`, #210). Report: [`docs/research/pokemon-market-mapping-coverage/2026-12-09/`](docs/research/pokemon-market-mapping-coverage/2026-12-09/README.md).
+- `scripts/pokemon_market_mapping_expansion.py` classifies every browsable printing as mapped, ambiguous or without a market product, with one reason code. It maps only on exact matches; the report gives the full rule.
+  - Inputs: TCGCSV build `2026-12-08T20:09:21+0000` and the app's Scan and Browse inventory for signed revision 26.
+  - Results: 38,264 printings; 23,909 mapped, 9,404 ambiguous, 4,951 with no market product.
+- Unsigned v2 revision 3 candidate (manifest `1fd3ce80…`, parent revision 2 `7114d5fb…`). Only `finish-evidence` changes. It carries 23,917 bindings: 301 reviewed plus 23,616 generated, across 131 groups. `catalog_release_preflight.py --game pokemon-v2` (new option): largest shard 5.57 of 8 MiB, total 25.46 of 128 MiB.
+- Gate L4: `publisher/pokemon-price-scope.json` (`distributionCleared: false`) keeps the distributed Pokémon scope at the 301 revision 2 lanes in 7 groups, even if a wider signed revision goes live. Clearing it requires a date and the owner's record.
+- Local script tests: `test_pokemon_market_mapping_expansion`, `test_price_publication_pipeline`, `test_market_price_feeds`, `test_pokemon_catalog_v2`, `test_catalog_parity`, `test_catalog_release_preflight`, `test_pokemon_tcgcsv_audit` and `test_market_price_rollback` all pass. Nothing was signed, uploaded or published.
+- Pre-merge checks (no app code changed; tests only): the generator now also requires the app's exact number check (12 e-Card rows held). Opt-in `PokemonCatalogV2CandidateTests` loads the candidate through the Swift reader with the fixture key: 23,917 mappings, all 301 revision 2 identities unchanged. Simulator cost against revision 2: mapping decode 8 → 268 ms, resident table 2.8 → 29.1 MiB, bundled seed +323 KiB. `testV2GroupOutsideThePublishedScopeNeverReachesTheNetwork` passes. A 233-row stratified review found no mismatches. The 5,284 checklist-missing finishes and the `mee` Energy identity split are a separate [investigation](docs/research/pokemon-market-mapping-coverage/2026-12-09/checklist-consistency-investigation.md).
+
 # 2026-12-09 — Proactive offline caching: Magic compact price table (built, off)
 
 - On branch `claude/magic-offline-price-table-13a6ad` (from #210): `MagicBulkPricePrefetcher` builds a compact table of Scryfall USD prices from the `default_cards` bulk file. It runs as a step of the existing background prefetch phase behind the switch `OFFLINE_PREFETCH_MAGIC_BULK`, which stays off in every configuration. Release gate L3 applies.

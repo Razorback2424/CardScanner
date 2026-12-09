@@ -21,7 +21,7 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Shared infrastructure | `offline-price-coverage-step1`, [#210](https://github.com/Razorback2424/CardScanner/pull/210) | In review; all switches off | — |
 | Magic compact offline price table | `claude/magic-offline-price-table-13a6ad`, [#211](https://github.com/Razorback2424/CardScanner/pull/211) (stacked on #210) | Approved for integration after #210; switch off; display-only. Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
 | Offline Magic pricing in Scanner and Price Check | — (after #211) | Not started. Reuses the #211 table through `MagicPriceAdapter.offlineQuote`; no new cache | L3 before release |
-| Pokémon mapping expansion (unsigned candidate, scope stays capped) | `pokemon-mapping-expansion` (from #210) | Started 2026-12-09 | L4 before the feed widens |
+| Pokémon mapping expansion (unsigned candidate, scope stays capped) | `claude/pokemon-mapping-expansion-f8c8a2`, [#212](https://github.com/Razorback2424/CardScanner/pull/212) | Unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
 | Card details and thumbnails | — | Provider-specific designs next | L5 |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
 | v1 catalog copy removal | — | Deferred to the January 5, 2027 review | — |
@@ -157,7 +157,7 @@ Both paths save the prices they show: the scanner stores catalog prices, and Pri
 ## Step 2: next engineering work
 
 - Magic: a compact Scryfall bulk price table: built, off (see above). L3 applies before release.
-- Pokémon: comprehensive mappings in the signed v2 catalog (approved; L4 applies to feed distribution).
+- Pokémon: comprehensive mappings in the signed v2 catalog (approved; L4 applies to feed distribution). An unsigned candidate exists; see the Workstreams row and the [coverage report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md).
 - v1 catalog retirement after January 5, 2027 (decision 4).
 
 ## Step 3: card details and artwork

@@ -53,6 +53,17 @@ class PreflightTests(unittest.TestCase):
         with self.assertRaises(preflight.PreflightError):
             preflight.budget("magic-v2", "payload")
 
+    def test_pokemon_v2_budgets_match_the_swift_limits_switch(self):
+        import re
+        text = (preflight.ROOT / "TradingCardScanner/Services/CatalogChannelWire.swift").read_text()
+        block = re.search(r'case "pokemon":\s*return CatalogV2Limits\((.*?)\)\n', text, re.DOTALL).group(1)
+        self.assertEqual({name: eval(value.replace("_", "")) for name, value in re.findall(r"(\w+): ([\d_ *]+)", block)},
+                         {"maximumTotalCatalogBytes": 128 * MIB})
+        self.assertEqual(preflight.budget("pokemon-v2", "total"), 128 * MIB)
+        # The shared channel defaults apply to the limits the switch leaves unset.
+        self.assertEqual(preflight.budget("pokemon-v2", "shard"), 8 * MIB)
+        self.assertEqual(preflight.budget("pokemon-v2", "manifest"), 4 * MIB)
+
     def test_tree_check_reports_manifest_largest_shard_and_total(self):
         with tempfile.TemporaryDirectory() as directory:
             tree = Path(directory)

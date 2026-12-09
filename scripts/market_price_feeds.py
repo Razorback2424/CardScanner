@@ -393,8 +393,50 @@ def pokemon_v2_scope(fetch):
         return None
     rows = finish["marketMappings"]
     validate_market_mappings(rows)
-    return scope_document("pokemon", pointer["revision"], manifest_bytes, pointer_bytes,
-                          ((row["groupID"], row["productID"], row["lane"]) for row in rows))
+    priced = gated_pokemon_rows((row["groupID"], row["productID"], row["lane"]) for row in rows)
+    return scope_document("pokemon", pointer["revision"], manifest_bytes, pointer_bytes, priced)
+
+
+POKEMON_SCOPE_POLICY = Path(__file__).resolve().parents[1] / "publisher/pokemon-price-scope.json"
+
+
+def pokemon_scope_policy(path=None):
+    """Read the owner's L4 control: (cleared, reviewed {group: {product: lanes}})."""
+    document = json.loads(Path(path or POKEMON_SCOPE_POLICY).read_bytes())
+    if document.get("schemaVersion") != 1 or document.get("gate") != "L4":
+        raise ValueError("Unsupported Pokémon price scope policy")
+    cleared = document.get("distributionCleared")
+    if type(cleared) is not bool:
+        raise ValueError("The Pokémon price scope policy must state distributionCleared")
+    if cleared and not (isinstance(document.get("clearedOn"), str) and re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}", document["clearedOn"]) and isinstance(document.get("record"), str)
+            and document["record"].strip()):
+        raise ValueError("Clearing L4 requires clearedOn and the owner's record")
+    reviewed = {}
+    for group, products in document["reviewedScope"]["groups"]:
+        for product, lanes in products:
+            for lane in lanes:
+                reviewed.setdefault(group, {}).setdefault(product, set()).add(lane)
+    validate_catalog_scope(bind_scope_groups("pokemon", None, b"policy", None, document["reviewedScope"]["groups"]),
+                           "pokemon")
+    return cleared, reviewed
+
+
+def gated_pokemon_rows(rows, policy=None):
+    """Gate L4: until the owner clears it, distribute only the reviewed revision 2 lanes.
+
+    A signed revision with wider mappings still activates in the app; the
+    mappings outside this scope fall back to the existing provider path.
+    """
+    cleared, reviewed = pokemon_scope_policy(policy)
+    rows = list(rows)
+    if cleared:
+        return rows
+    kept = [row for row in rows if row[2] in reviewed.get(row[0], {}).get(row[1], ())]
+    if len(kept) != len(rows):
+        print(f"Gate L4: {len(rows) - len(kept)} signed Pokémon price lanes held out of the distributed scope",
+              file=sys.stderr, flush=True)
+    return kept
 
 
 def validate_catalog_scope(raw, game):
