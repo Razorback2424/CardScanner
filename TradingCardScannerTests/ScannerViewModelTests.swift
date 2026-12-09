@@ -7,6 +7,17 @@ import Vision
 import XCTest
 @testable import TradingCardScanner
 
+/// Prices one game with a fixed on-device quote and a controllable live answer.
+private struct OnDevicePriceStubAdapter: GamePriceAdapter {
+    let game = CardGame.pokemon
+    let onDevice: NormalizedPrice?
+    let live: @Sendable () async throws -> PriceLookup
+    func refresh(_ request: GamePriceRequest) async throws -> PriceLookup { try await live() }
+    func offlineQuote(for card: IdentifiedCard, variant: PhysicalVariant?) async -> PriceLookup? {
+        onDevice.map(PriceLookup.price)
+    }
+}
+
 private actor ScannerFetchGate {
     private var hasStarted = false
     private var waiter: CheckedContinuation<Void, Never>?
@@ -530,6 +541,89 @@ final class ScannerViewModelTests: XCTestCase {
         let row = try XCTUnwrap(CollectionStore(context: context()).card(forKey: scan.mutation.collectionKey))
         XCTAssertEqual(row.quantity, 1)
         XCTAssertEqual(PriceStore(context: context()).record(forKey: row.priceKey)?.effectiveUnitMarketPriceUSD, 12.50)
+    }
+
+    // MARK: - On-device (offline table) price, display only
+
+    private func onDevicePriceService(_ onDevice: NormalizedPrice?,
+                                      live: @escaping @Sendable () async throws -> PriceLookup) throws -> PriceQuoteService {
+        PriceQuoteService(registry: .standard,
+                          adapters: try GamePriceAdapterRegistry(adapters: [
+                              OnDevicePriceStubAdapter(onDevice: onDevice, live: live)]))
+    }
+
+    private func onDeviceFixture(_ amount: Double = 3.25, capturedAt: Date = .now.addingTimeInterval(-3_600)) -> NormalizedPrice {
+        NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgplayer,
+                        sourceVariantID: "normal", sourceUpdatedAt: nil, fetchedAt: capturedAt)
+    }
+
+    func testOnDevicePriceShowsWhileTheLiveCheckRunsAndIsNeverSaved() async throws {
+        let gate = ScannerFetchGate()
+        let onDevice = onDeviceFixture()
+        let model = try makeModel(variants: [.normal], priceQuoteService: try onDevicePriceService(onDevice) {
+            await gate.hold()
+            throw URLError(.notConnectedToInternet)
+        })
+        defer { model.viewDisappeared() }
+        confirm(model, scannerIdentifier(), encounterID: UUID())
+        await gate.waitUntilStarted()
+        await assertEventually { model.receipt?.displayedOnDevicePrice == onDevice }
+        let scan = try XCTUnwrap(model.recent.first)
+        XCTAssertEqual(scan.price, .unavailable(nil), "The table price never becomes the scan's price")
+        XCTAssertEqual(scan.displayedOnDevicePrice, onDevice)
+        XCTAssertTrue(scan.isPricePending)
+        XCTAssertEqual(model.sessionKnownValue.pricedCount, 0, "Session value matches the portfolio and excludes it")
+        await gate.release()
+        await assertEventually { model.recent.first?.isPricePending == false }
+        XCTAssertEqual(model.recent.first?.displayedOnDevicePrice, onDevice, "A failed check keeps the dated offline price")
+        XCTAssertEqual(model.receipt?.displayedOnDevicePrice, onDevice)
+        XCTAssertEqual(model.sessionKnownValue.pricedCount, 0)
+        XCTAssertTrue(try context().fetch(FetchDescriptor<PriceRecord>()).isEmpty)
+        XCTAssertTrue(try context().fetch(FetchDescriptor<PriceObservation>()).isEmpty)
+        XCTAssertTrue(try context().fetch(FetchDescriptor<ReferenceQuote>()).isEmpty)
+    }
+
+    func testLiveScannerAnswersReplaceTheOnDevicePrice() async throws {
+        let live = PriceLookup.price(.init(unitMarketPriceUSD: 12.50, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: .now, fetchedAt: .now))
+        for answer in [live, .unavailable(.tcgplayer)] {
+            let gate = ScannerFetchGate()
+            let model = try makeModel(variants: [.normal], priceQuoteService: try onDevicePriceService(onDeviceFixture()) {
+                await gate.hold()
+                return answer
+            })
+            confirm(model, scannerIdentifier(), encounterID: UUID())
+            await gate.waitUntilStarted()
+            await assertEventually { model.receipt?.displayedOnDevicePrice != nil }
+            await gate.release()
+            await assertEventually { model.recent.first?.isPricePending == false }
+            let scan = try XCTUnwrap(model.recent.first)
+            XCTAssertEqual(scan.price, answer)
+            XCTAssertNil(scan.displayedOnDevicePrice, "A newer live price or confirmed miss wins")
+            XCTAssertNil(model.receipt?.displayedOnDevicePrice)
+            let row = try XCTUnwrap(CollectionStore(context: context()).card(forKey: scan.mutation.collectionKey))
+            let stored = PriceStore(context: context()).record(forKey: row.priceKey)
+            XCTAssertNotEqual(stored?.effectiveUnitMarketPriceUSD, 3.25, "The table amount is never stored")
+            if answer == live { XCTAssertEqual(stored?.effectiveUnitMarketPriceUSD, 12.50) }
+            model.viewDisappeared()
+        }
+    }
+
+    func testNoOnDevicePriceWithoutATable() async throws {
+        let gate = ScannerFetchGate()
+        let model = try makeModel(variants: [.normal], priceQuoteService: try onDevicePriceService(nil) {
+            await gate.hold()
+            throw URLError(.notConnectedToInternet)
+        })
+        defer { model.viewDisappeared() }
+        confirm(model, scannerIdentifier(), encounterID: UUID())
+        await gate.waitUntilStarted()
+        await model.awaitOnDevicePriceForTesting()
+        XCTAssertNil(model.receipt?.displayedOnDevicePrice)
+        await gate.release()
+        await assertEventually { model.recent.first?.isPricePending == false }
+        XCTAssertNil(model.recent.first?.displayedOnDevicePrice)
+        XCTAssertEqual(model.recent.first?.price, .unavailable(nil))
     }
 
     func testFailedOfflinePokemonPriceStopsCheckingAndKeepsOwnership() async throws {

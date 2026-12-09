@@ -1373,3 +1373,196 @@ private enum LegacyReferenceQuoteFixture {
         init() {}
     }
 }
+
+/// Price Check shows an eligible Magic bulk-table price beside, never as, the
+/// result's quote. The table is read only through `MagicPriceAdapter.offlineQuote`.
+@MainActor
+final class PriceCheckOnDevicePriceTests: XCTestCase {
+    private let printingID = "cb82d614-13d8-40ec-9213-8e6852d37c9c"
+    private let captured = Date.now.addingTimeInterval(-6 * 3_600)
+    private var container: ModelContainer?
+    private var directory: URL!
+
+    override func setUpWithError() throws {
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+
+    override func tearDown() {
+        container = nil
+        try? FileManager.default.removeItem(at: directory)
+        super.tearDown()
+    }
+
+    func testOnDevicePriceShowsWhileCheckingAndNoPathSavesIt() async throws {
+        let context = try makeContext()
+        for outcome in [PriceCheckRefreshOutcome.failed(.providerUnavailable), .failed(.noExactPrice)] {
+            let provider = StubPriceCheckProvider(outcome: outcome)
+            let coordinator = PriceCheckCoordinator(context: context, refreshProvider: provider,
+                                                    quoteService: try service(withTable: true))
+            var result = coordinator.present(try scan())
+            XCTAssertFalse(result.hasUsableAmount, "The offline catalog card carries no price")
+            let read = await coordinator.onDevicePrice(for: result)
+            let price = try XCTUnwrap(read)
+            XCTAssertEqual(price.unitMarketPriceUSD, 9.00, "Exact printing and finish")
+            XCTAssertEqual(price.sourceVariantID, "usd_foil")
+            XCTAssertEqual(price.fetchedAt.timeIntervalSince1970, captured.timeIntervalSince1970, accuracy: 0.001,
+                           "Dated by the provider's capture")
+            XCTAssertTrue(result.showOnDevicePrice(price))
+            XCTAssertTrue(result.showsOnDevicePrice)
+            XCTAssertEqual(result.display.amount, 9.00)
+            XCTAssertEqual(result.display.availability(), PriceDisplay(price).availability(),
+                           "The freshness label is the capture's")
+            XCTAssertFalse(result.hasUsableAmount, "Persistence decisions still see no usable quote")
+
+            var captures: [PriceLookup] = []
+            let refreshed = await coordinator.refresh(result, capturePrimaryQuote: { captures.append($0) })
+            XCTAssertEqual(refreshed, outcome)
+            XCTAssertTrue(captures.isEmpty, "Nothing reaches reconcileOwnedPrice")
+            if outcome == .failed(.noExactPrice) {
+                result.recordFailedCheck(at: .now)
+                result.quoteState = .noExactPrice
+                result.recordConfirmedMiss(at: .now)
+                XCTAssertFalse(result.showsOnDevicePrice, "A newer confirmed miss wins")
+                XCTAssertFalse(result.showOnDevicePrice(price), "and refuses a late arrival")
+            }
+            await coordinator.flushReferenceWrites()
+            XCTAssertTrue(try context.fetch(FetchDescriptor<ReferenceQuote>()).isEmpty)
+            XCTAssertTrue(try context.fetch(FetchDescriptor<PriceRecord>()).isEmpty)
+            XCTAssertTrue(try context.fetch(FetchDescriptor<PriceObservation>()).isEmpty)
+            XCTAssertTrue(try context.fetch(FetchDescriptor<PriceCheckDay>()).isEmpty)
+        }
+    }
+
+    func testALiveQuoteReplacesTheOnDevicePriceAndOnlyItIsSaved() async throws {
+        let context = try makeContext()
+        let live = PriceLookup.price(NormalizedPrice(unitMarketPriceUSD: 11, currencyCode: "USD", source: .scryfall,
+            sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: .now))
+        let coordinator = PriceCheckCoordinator(context: context,
+            refreshProvider: StubPriceCheckProvider(outcome: .quote(live)), quoteService: try service(withTable: true))
+        var result = coordinator.present(try scan())
+        let read = await coordinator.onDevicePrice(for: result)
+        result.showOnDevicePrice(try XCTUnwrap(read))
+        let outcome = await coordinator.refresh(result)
+        XCTAssertEqual(outcome, .quote(live))
+        result.completeRefresh(live)
+        XCTAssertFalse(result.showsOnDevicePrice)
+        XCTAssertEqual(result.display.amount, 11)
+        await coordinator.flushReferenceWrites()
+        let key = coordinator.quoteKey(for: result.resolvedScan)
+        let saved = QuoteCache(context: ModelContext(try XCTUnwrap(container)))
+            .quote(game: key.game, printingID: key.printingID, variantID: key.variantID, treatmentIDs: key.treatmentIDs)
+        XCTAssertEqual(saved?.normalizedPrice?.unitMarketPriceUSD, 11, "Only the live quote is saved")
+    }
+
+    func testOnDevicePriceNeverReplacesNewerEvidence() async throws {
+        let context = try makeContext()
+        let coordinator = PriceCheckCoordinator(context: context, quoteService: try service(withTable: true))
+        let scan = try scan()
+        let key = coordinator.quoteKey(for: scan)
+        let newer = NormalizedPrice(unitMarketPriceUSD: 7, currencyCode: "USD", source: .scryfall,
+            sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: captured.addingTimeInterval(3_600))
+        _ = QuoteCache(context: context).store(.price(newer), game: key.game, printingID: key.printingID,
+            variantID: key.variantID, at: newer.fetchedAt, treatmentIDs: key.treatmentIDs)
+        var presented = coordinator.present(scan)
+        XCTAssertEqual(presented.display.amount, 7)
+        let onUsable = await coordinator.onDevicePrice(for: presented)
+        XCTAssertNil(onUsable)
+        // Even a result without a usable quote refuses the older table price.
+        let bare = PriceCheckResult(resolvedScan: scan, quote: .unavailable(.scryfall), checkedAt: .now)
+        let onBare = await coordinator.onDevicePrice(for: bare)
+        XCTAssertNil(onBare, "A newer valid price is never replaced")
+        let older = NormalizedPrice(unitMarketPriceUSD: 1, currencyCode: "USD", source: .scryfall,
+            sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: captured)
+        XCTAssertFalse(presented.showOnDevicePrice(older), "A usable quote is never covered")
+        XCTAssertEqual(presented.display.amount, 7)
+    }
+
+    func testConfirmedMissOrderingAgainstTheCapture() async throws {
+        for (missOffset, expectsPrice) in [(3_600.0, false), (-60.0, true)] {
+            let context = try makeContext()
+            let coordinator = PriceCheckCoordinator(context: context, quoteService: try service(withTable: true))
+            let scan = try scan()
+            let key = coordinator.quoteKey(for: scan)
+            let cache = QuoteCache(context: context)
+            let old = NormalizedPrice(unitMarketPriceUSD: 2, currencyCode: "USD", source: .scryfall,
+                sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: captured.addingTimeInterval(-7_200))
+            _ = cache.store(.price(old), game: key.game, printingID: key.printingID, variantID: key.variantID,
+                        at: old.fetchedAt, treatmentIDs: key.treatmentIDs)
+            cache.recordConfirmedMiss(.init(source: .scryfall, checkedAt: captured.addingTimeInterval(missOffset)), key: key)
+            try context.save()
+            let bare = PriceCheckResult(resolvedScan: scan, quote: .unavailable(.scryfall), checkedAt: .now)
+            let price = await coordinator.onDevicePrice(for: bare)
+            XCTAssertEqual(price != nil, expectsPrice,
+                           "A confirmed miss after the capture wins; an older one does not")
+        }
+        var result = PriceCheckResult(resolvedScan: try scan(), quote: .unavailable(.scryfall), checkedAt: .now,
+                                      quoteState: .noExactPrice)
+        let price = NormalizedPrice(unitMarketPriceUSD: 9, currencyCode: "USD", source: .scryfall,
+            sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: captured)
+        XCTAssertFalse(result.showOnDevicePrice(price), "This result's own newer miss wins")
+    }
+
+    func testNoTableMeansNoOnDevicePrice() async throws {
+        let context = try makeContext()
+        for service in [try service(withTable: false), try service(tableAt: directory.appendingPathComponent("missing.bin"))] {
+            let coordinator = PriceCheckCoordinator(context: context, quoteService: service)
+            let result = coordinator.present(try scan())
+            let price = await coordinator.onDevicePrice(for: result)
+            XCTAssertNil(price)
+            XCTAssertFalse(result.showsOnDevicePrice)
+        }
+    }
+
+    func testGradedResultsNeverShowARawTablePrice() async throws {
+        let context = try makeContext()
+        let coordinator = PriceCheckCoordinator(context: context, quoteService: try service(withTable: true))
+        let raw = try scan()
+        let slab = GradedSlabEvidence(company: .psa, grade: .init(value: "10"), certificationNumber: nil,
+                                      labelCardText: [])
+        let graded = ResolvedScan(request: .init(subject: .init(identifier: raw.request.subject.identifier, slab: slab),
+            purpose: .priceCheck, generation: 0), card: raw.card, resolved: raw.resolved,
+            pokemonPrintRun: nil, options: raw.options)
+        var result = PriceCheckResult(resolvedScan: graded, quote: .unavailable(nil), checkedAt: .now)
+        let price = await coordinator.onDevicePrice(for: result)
+        XCTAssertNil(price)
+        XCTAssertFalse(result.showOnDevicePrice(NormalizedPrice(unitMarketPriceUSD: 9, currencyCode: "USD",
+            source: .scryfall, sourceVariantID: "usd_foil", sourceUpdatedAt: nil, fetchedAt: captured)))
+    }
+
+    private func service(withTable: Bool) throws -> PriceQuoteService {
+        guard withTable else {
+            return PriceQuoteService(registry: .standard, adapters: try .init(adapters: [MagicPriceAdapter(offlineTable: nil)]))
+        }
+        let url = directory.appendingPathComponent("prices-v1.bin")
+        try XCTUnwrap(MagicOfflinePriceTable.encoded([
+            printingID: ScryfallPrices(usd: "4.50", usdFoil: "9.00", usdEtched: nil),
+        ], updatedAt: captured)).write(to: url)
+        return try service(tableAt: url)
+    }
+
+    private func service(tableAt url: URL) throws -> PriceQuoteService {
+        PriceQuoteService(registry: .standard, adapters: try .init(adapters: [
+            MagicPriceAdapter(offlineTable: MagicOfflinePriceTableStore(url: url))]))
+    }
+
+    private func scan() throws -> ResolvedScan {
+        let card = try JSONDecoder().decode(ScryfallCard.self, from: Data("""
+            {"id":"\(printingID)","name":"Fixture","set":"fic","set_name":"Fixture Set",
+             "collector_number":"10","lang":"en","digital":false,"layout":"normal","finishes":["nonfoil","foil"]}
+            """.utf8))
+        let identifier = try ScanIdentifier(game: .magic, namespace: "fixture",
+            fields: [.init(key: "number", value: "10")], displayIdentifier: "FIC 10", suppressionIdentity: "fixture")
+        return ResolvedScan(request: .init(subject: .init(identifier: identifier), purpose: .priceCheck, generation: 0),
+            card: .magic(card), resolved: .init(variant: .foil, resolution: .userConfirmed),
+            pokemonPrintRun: nil, options: [.nonfoil, .foil])
+    }
+
+    private func makeContext() throws -> ModelContext {
+        let container = try ModelContainer(
+            for: ReferenceQuote.self, PriceRecord.self, PriceObservation.self, PriceCheckDay.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        self.container = container
+        return container.mainContext
+    }
+}
