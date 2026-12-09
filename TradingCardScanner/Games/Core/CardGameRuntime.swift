@@ -195,7 +195,13 @@ struct CardGameRuntimeContainer: Sendable {
                     deferred.append(authority)
                 } else if let authority {
                     let installer = await CatalogPriceAuthorityInstaller.makeBackground(modelContainer: container)
-                    try await installer.install(authority, shouldContinue: shouldContinue)
+                    do {
+                        try await installer.install(authority, shouldContinue: shouldContinue)
+                    } catch CollectionStoreError.collectionBusy where runtime.requiresLaunchActivation {
+                        // A busy collection must not make a required game unavailable.
+                        // Its price withdrawal waits for the deferred install instead.
+                        deferred.append(authority)
+                    }
                     try Task.checkCancellation()
                     guard isCurrent() else { throw CancellationError() }
                 }
