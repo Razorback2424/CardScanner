@@ -9,6 +9,12 @@ on:
       - "publisher/pokemon-mcdonalds-2026.json"
       - "publisher/pokemon-delta-reign-printings.json"
       - "publisher/pokemon-prize-pack-printings.json"
+      - "publisher/pokemon-price-scope.json"
+      - "publisher/pokemon-market-mappings.json"
+      - "scripts/pokemon_catalog_v2.py"
+      - "scripts/pokemon_market_mapping_expansion.py"
+      - "scripts/tests/test_price_publication_pipeline.py"
+      - "scripts/tests/test_pokemon_market_mapping_expansion.py"
       - "scripts/restore_catalog_hosting_site.sh"
       - "scripts/tests/test_catalog_hosting_restore.py"
       - "scripts/catalog_hosting_cache.py"
@@ -56,6 +62,12 @@ on:
       - "publisher/pokemon-mcdonalds-2026.json"
       - "publisher/pokemon-delta-reign-printings.json"
       - "publisher/pokemon-prize-pack-printings.json"
+      - "publisher/pokemon-price-scope.json"
+      - "publisher/pokemon-market-mappings.json"
+      - "scripts/pokemon_catalog_v2.py"
+      - "scripts/pokemon_market_mapping_expansion.py"
+      - "scripts/tests/test_price_publication_pipeline.py"
+      - "scripts/tests/test_pokemon_market_mapping_expansion.py"
       - "scripts/restore_catalog_hosting_site.sh"
       - "scripts/tests/test_catalog_hosting_restore.py"
       - "scripts/catalog_hosting_cache.py"
@@ -104,6 +116,8 @@ jobs:
       - name: Provision OpenSSL 3 for price-scope fixtures
         run: brew list --versions openssl@3 || HOMEBREW_NO_AUTO_UPDATE=1 brew install openssl@3
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_market_price_feeds.py'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_price_publication_pipeline.py'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_pokemon_market_mapping_expansion.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_catalog_hosting_restore.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_catalog_hosting_cache.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_cloudflare_cache.py'

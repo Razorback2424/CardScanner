@@ -240,6 +240,37 @@ def reviewed_market_mappings(repo: Path, finish: Mapping[str, Any]) -> list[dict
     return sorted(rows, key=lambda row: (row["cardID"], row["variantID"]))
 
 
+def checklist_slots(inputs: Mapping[str, Any]) -> set[tuple[str, str, str]]:
+    """(set, card, finish) for every printing slot the signed checklist directory carries."""
+    return {(row["setID"]["providerID"], row["providerID"], row["masterSetVariant"]["id"])
+            for rows in inputs["resources"].values() for row in rows if row.get("masterSetVariant")}
+
+
+def expanded_market_mappings(repo: Path, inputs: Mapping[str, Any], expansion: Path) -> list[dict[str, Any]]:
+    """The reviewed bindings plus generated exact rows (`pokemon_market_mapping_expansion.py`).
+
+    Reviewed rows always win: an expansion row may not reuse a reviewed price key
+    or marketplace lane, and every row must be a printing slot the signed checklist carries.
+    """
+    reviewed = reviewed_market_mappings(repo, inputs["finish"])
+    signed = checklist_slots(inputs)
+    document = json.loads(expansion.read_bytes())
+    if document.get("schemaVersion") != 1 or not isinstance(document.get("mappings"), list):
+        raise ValueError("Unsupported Pokémon market mapping expansion")
+    taken = {(row["groupID"], row["productID"], row["lane"]) for row in reviewed}
+    for row in document["mappings"]:
+        lane = (row["groupID"], row["productID"], row["lane"])
+        if lane in taken or row["variantID"] not in {"normal", "holo", "reverse"}:
+            raise ValueError(f"Expansion row {row['cardID']} reuses a reviewed lane or names a treatment")
+        if (row["setID"], row["cardID"], row["variantID"]) not in signed:
+            raise ValueError(f"Expansion row {row['cardID']} {row['variantID']} is not a signed {row['setID']} "
+                             "checklist slot")
+        taken.add(lane)
+    rows = sorted([*reviewed, *document["mappings"]], key=lambda row: (row["cardID"], row["variantID"]))
+    validate_market_mappings(rows)
+    return rows
+
+
 def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
     release = release_payload(inputs["envelope"])
     if set(inputs["resourceText"]) != set(inputs["resources"]) or set(inputs["finishText"]) != set(inputs["finish"]):
@@ -467,6 +498,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--review-id", help="With candidate, the review that approved revision 1")
     parser.add_argument("--with-market-mappings", action="store_true",
                         help="Build an unsigned successor to the committed hosted seed with reviewed price bindings")
+    parser.add_argument("--mapping-expansion", type=Path,
+                        help="With --with-market-mappings, add generated exact bindings from this file")
     args = parser.parse_args(argv)
     if args.command == "candidate" and (args.output_dir is None or not args.review_id):
         parser.error("candidate requires --output-dir and --review-id")
@@ -476,6 +509,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--hosted-manifest requires bundle-seed")
     if args.with_market_mappings and args.command != "candidate":
         parser.error("--with-market-mappings requires candidate")
+    if args.mapping_expansion and not args.with_market_mappings:
+        parser.error("--mapping-expansion requires --with-market-mappings")
     if args.output_dir and args.repo.resolve().is_relative_to(args.output_dir.resolve()):
         parser.error("--output-dir cannot contain the bundled inputs")
     inputs = read_inputs(args.repo)
@@ -512,7 +547,9 @@ def main(argv: list[str] | None = None) -> int:
                                   GAME, maximum)
         parent = hosted_manifest(parent_file)
         parent_sha256 = sha256_hex(parent_bytes)
-        inputs["marketMappings"] = reviewed_market_mappings(args.repo, inputs["finish"])
+        inputs["marketMappings"] = (
+            expanded_market_mappings(args.repo, inputs, args.mapping_expansion) if args.mapping_expansion
+            else reviewed_market_mappings(args.repo, inputs["finish"]))
         manifest, shards = build_pokemon_v2(inputs, revision=parent["revision"] + 1, status="approved",
             review_id=args.review_id, parent_revision=parent["revision"], parent_manifest_sha256=parent_sha256,
             checkpoint_base_sha256=parent.get("checkpointBaseSHA256"),

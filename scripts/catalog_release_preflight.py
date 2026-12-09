@@ -50,10 +50,10 @@ BUDGET_SOURCES = {
 
 _FACTOR = r"\d+(?:_\d{3})*"
 
-# Magic's v2 limits live in a `switch` inside `CatalogV2Limits.forGame`, not in
+# Magic's and Pokémon's v2 limits live in a `switch` inside `CatalogV2Limits.forGame`, not in
 # named constants, so they come from the Python mirror. A test pins the mirror
 # to the Swift switch.
-SHARDED_LIMIT_GAMES = {"magic-v2": "magic"}
+SHARDED_LIMIT_GAMES = {"magic-v2": "magic", "pokemon-v2": "pokemon"}
 SHARDED_KINDS = {"pointer": "maximum_pointer_bytes", "manifest": "maximum_manifest_bytes",
                  "shard": "maximum_shard_bytes", "total": "maximum_total_catalog_bytes"}
 

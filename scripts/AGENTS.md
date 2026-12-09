@@ -48,6 +48,17 @@ Run `test_one_piece_eb05_market.py` and `test_catalog_health_export.py`
 when changing these boundaries.
 
 
+`pokemon_market_mapping_expansion.py` generates the exact Pokémon bindings in
+`publisher/pokemon-market-mappings.json` from a retained TCGCSV capture and the
+app inventory exported by `audit_pokemon_tcgcsv.py run`. Reviewed finish files
+stay authoritative. `pokemon_catalog_v2.py candidate --mapping-expansion` adds
+the generated rows only when they are signed checklist slots. The
+distributed Pokémon price scope is capped by the owner-controlled
+`publisher/pokemon-price-scope.json` (gate L4). Do not set
+`distributionCleared` without the owner's record. Run
+`test_pokemon_market_mapping_expansion.py` and
+`test_price_publication_pipeline.py` when changing these.
+
 - Preserve retained source bytes, receipt hashes, capture dates, and identity-assignment ledgers. Never rewrite a retained input to make a test pass.
 - Keep discovery data, physical-printing authority, finish evidence, and market observations separate. For example, One Piece normalization explicitly grants no physical UUID, finish, or completeness authority.
 - Preserve stable physical identities (UUIDs, pinned keys) when rebuilding; validate against the previous release.

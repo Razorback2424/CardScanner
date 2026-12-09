@@ -161,12 +161,14 @@ class PricePublicationPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one-piece (price scope changed|scope does not match)"):
             self.back_up(candidate)
 
-    def test_backup_reproduces_a_build_with_an_authenticated_pokemon_scope(self):
+    def publish_pokemon_fixture(self, extra=()):
+        """Sign a Pokémon v2 revision 2 fixture with the reviewed bindings plus `extra` rows."""
         import catalog_sharding as sharding
         import pokemon_catalog_v2 as pk
 
         inputs = pk.read_inputs(REPO)
-        inputs["marketMappings"] = pk.reviewed_market_mappings(REPO, inputs["finish"])
+        inputs["marketMappings"] = sorted([*pk.reviewed_market_mappings(REPO, inputs["finish"]), *extra],
+                                          key=lambda row: (row["cardID"], row["variantID"]))
         manifest, shards = pk.build_pokemon_v2(inputs, revision=2, status="approved", review_id="fixture")
         key_id = "pokemon-production-v2-fixture"
         signed = fixture_envelope(manifest, key_id=key_id)
@@ -178,7 +180,11 @@ class PricePublicationPipelineTests(unittest.TestCase):
         self.r2.update({"pokemon/v2/current.json": fixture_envelope(pointer, key_id=key_id),
                         pointer["manifestPath"]: signed, meta: shards[meta]})
         keys = {key_id: base64.b64encode(fixture_keys()["yugioh-fixture"]).decode()}
-        with patch("publish_catalog.pokemon_keys", return_value=keys):
+        return meta, shards, patch("publish_catalog.pokemon_keys", return_value=keys)
+
+    def test_backup_reproduces_a_build_with_an_authenticated_pokemon_scope(self):
+        meta, shards, keys = self.publish_pokemon_fixture()
+        with keys:
             candidate, active = self.publish_primary(pokemon=True)
             backup = self.back_up(candidate)
             expected = feeds.packed(active)
@@ -190,6 +196,48 @@ class PricePublicationPipelineTests(unittest.TestCase):
             self.r2[meta] = shards[meta].replace(b'"marketMappings"', b'"MarketMappings"')
             with self.assertRaisesRegex(ValueError, "failed their integrity check"):
                 feeds.confirm_r2_scopes(candidate, self.fetch)
+
+    def test_gate_l4_holds_wider_signed_pokemon_mappings_out_of_the_distributed_scope(self):
+        # A future signed revision maps a printing in a group the feed has never carried.
+        wider = {"cardID": "sv01-1", "setID": "sv01", "variantID": "normal", "groupID": 22873,
+                 "productID": 477051, "lane": "Normal", "number": "001/198", "marketName": "Pineco",
+                 "allowsMissingMarketNumber": False}
+        _, _, keys = self.publish_pokemon_fixture([wider])
+        cleared, reviewed = feeds.pokemon_scope_policy()
+        self.assertFalse(cleared, "L4 is not recorded as cleared; the committed control must stay off")
+        with keys:
+            # Default: exactly today's reviewed lanes, and the publisher runs end to end.
+            candidate, _ = self.publish_primary(pokemon=True)
+            scope = feeds.validate_catalog_scope(
+                (candidate / feeds.POKEMON_V2_NAMESPACE / feeds.SCOPE_FILE).read_bytes(), "pokemon")
+            self.assertEqual(scope, reviewed)
+            self.assertNotIn(22873, scope)
+            feeds.confirm_r2_scopes(candidate, self.fetch)
+
+            # Clearing requires the owner's dated record; then the signed scope widens.
+            policy = json.loads(feeds.POKEMON_SCOPE_POLICY.read_bytes())
+            path = self.root / "policy.json"
+            path.write_bytes(feeds.packed(dict(policy, distributionCleared=True)))
+            with patch.object(feeds, "POKEMON_SCOPE_POLICY", path):
+                with self.assertRaisesRegex(ValueError, "requires clearedOn"):
+                    feeds.pokemon_v2_scope(self.fetch)
+                path.write_bytes(feeds.packed(dict(policy, distributionCleared=True, clearedOn="2027-01-01",
+                                                   record="fixture owner record")))
+                widened = feeds.validate_catalog_scope(feeds.pokemon_v2_scope(self.fetch), "pokemon")
+            self.assertEqual(widened[22873], {477051: {"Normal"}})
+            self.assertEqual({group: products for group, products in widened.items() if group != 22873}, reviewed)
+
+    def test_gate_l4_reviewed_scope_is_exactly_the_revision_2_bindings(self):
+        import pokemon_catalog_v2 as pk
+
+        inputs = pk.read_inputs(REPO)
+        rows = pk.reviewed_market_mappings(REPO, inputs["finish"])
+        expected = {}
+        for row in rows:
+            expected.setdefault(row["groupID"], {}).setdefault(row["productID"], set()).add(row["lane"])
+        self.assertEqual(len(rows), 301)
+        self.assertEqual(feeds.pokemon_scope_policy()[1], expected)
+        self.assertEqual(len(expected), 7)
 
     def test_one_piece_scope_must_match_signed_printings_even_with_the_correct_pointer_digest(self):
         key = f"one-piece/v2/{feeds.SCOPE_FILE}"
