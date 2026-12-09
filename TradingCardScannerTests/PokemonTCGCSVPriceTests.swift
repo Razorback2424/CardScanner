@@ -1268,6 +1268,43 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertEqual(server.requests.count, 4, "Only the publication check failed")
     }
 
+    func testMarkerServerOutageIsAskedOnceThenBacksOffUntilAForcedCheckOrTheWindowEnds() async throws {
+        // R3: a stale marker during an outage used to be re-requested for every
+        // set; ordinary requests now reuse the failure for the backoff window.
+        let build = "2026-09-29T20:05:57+0000"
+        let server = TCGCSVTestServer(routes: ["/last-updated.txt": Data(build.utf8)], now: date)
+        TCGCSVTestURLProtocol.server = server
+        defer { TCGCSVTestURLProtocol.server = nil }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [TCGCSVTestURLProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let marker = TCGCSVMirrorBuildMarker(baseURL: URL(string: "https://pricing.example")!, session: session,
+                                             now: { server.now })
+        _ = try await marker.currentPublication()
+        server.advance(TCGCSVPriceMirror.refreshAfter + 1)
+        server.fail = true
+        let before = server.requests.count
+        for _ in 0..<5 {
+            do { _ = try await marker.currentPublication(); XCTFail("An outage returned a publication") }
+            catch { XCTAssertEqual(error as? PriceQuoteError, .providerUnavailable) }
+        }
+        XCTAssertEqual(server.requests.count - before, 1, "One request per outage window, not one per set")
+        _ = try? await marker.currentPublication(forceRefresh: true)
+        XCTAssertEqual(server.requests.count - before, 2, "An explicit retry still checks the host")
+        server.advance(121)
+        _ = try? await marker.currentPublication()
+        XCTAssertEqual(server.requests.count - before, 3, "The 503 window without Retry-After is two minutes")
+        server.fail = false
+        server.advance(121)
+        let recovered = try await marker.currentPublication()
+        XCTAssertEqual(recovered.sourceBuild, build)
+        XCTAssertEqual(TCGCSVMirrorBuildMarker.outageBackoff(for: URLError(.notConnectedToInternet)), 30)
+        XCTAssertNil(TCGCSVMirrorBuildMarker.outageBackoff(for: URLError(.cancelled)))
+        XCTAssertNil(TCGCSVMirrorBuildMarker.outageBackoff(for: CancellationError()))
+        XCTAssertEqual(TCGCSVMirrorBuildMarker.outageBackoff(for: PriceQuoteError.providerUnavailable), 300)
+    }
+
     func testManualRetryCannotInheritAnOrdinaryRequestsCachedFailureFallback() async throws {
         let server = try server()
         TCGCSVTestURLProtocol.server = server
