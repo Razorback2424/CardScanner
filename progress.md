@@ -1,3 +1,10 @@
+# 2026-12-09 — Combined price publication and remediation follow-up
+
+- [Manual run 48207207627](https://github.com/Razorback2424/CardScanner/actions/runs/48207207627) passed R2 verification at `28375991`. Production and staging returned the exact pointer, both catalog scopes, the legacy price index and marker for build `f20e3f1b8e3e`. The legacy One Piece and Yu-Gi-Oh! groups, products and finish lanes are covered. The Firebase backup was queued. GitHub showed no scheduled execution for 01:23 UTC at this checkpoint.
+- [#191](https://github.com/Razorback2424/CardScanner/pull/191) merged after 754 script passes and 9 skips. Both Ubuntu images and the local macOS OpenSSL 3 path verified the production Ed25519 signatures and rejected a changed signature. Hosted macOS jobs were queued at merge.
+- [#178](https://github.com/Razorback2424/CardScanner/pull/178) moved R2 headers into their own file. Firebase Hosting stays configured for rollback. 161 focused script tests and the static policy check passed.
+- [#194](https://github.com/Razorback2424/CardScanner/pull/194) merged after 74 ProfileLocal tests on the existing Migration Closeout simulator. A 12-shard fixture staged in 169 ms with four transfers at peak. [#195](https://github.com/Razorback2424/CardScanner/pull/195) merged after 110 focused script tests. The compact Yu-Gi-Oh! scope needs a signed successor before it can run in production.
+
 # 2026-12-08 — Migration consolidation: Group 1 fixes, integrations and archives
 
 - Group 1 ([#175](https://github.com/Razorback2424/CardScanner/pull/175)):
