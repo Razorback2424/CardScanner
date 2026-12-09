@@ -1,3 +1,10 @@
+# 2026-12-09 — Pokémon price authority, remediation closeout and branch cleanup
+
+- Run 48207207627 completed: the Firebase backup reported `Firebase Rollback Readiness: READY`, and both hosts serve build `f20e3f1b8e3e`. Scheduled run 48226457779 started at 04:10 UTC, the first scheduled execution observed.
+- [#201](https://github.com/Razorback2424/CardScanner/pull/201) merged the Pokémon price authority, including the recovered coordinator commit, after 769 script tests and 359 ProfileLocal tests. The unsigned revision 2 rebuilds byte for byte (manifest `91aac1f4…`). Its parent is the live revision 1 (`0845f4b1…`), and only `finish-evidence` changes: 301 mappings, 299 of them priced in build `f20e3f1b8e3e`. `sign-and-pack.sh pokemon-revision-2` awaits the owner's signature.
+- [#202](https://github.com/Razorback2424/CardScanner/pull/202) (R8) merged after 188 ProfileLocal tests. R4 is closed as intended behavior. R10, R11, A2 and D13c are recorded as merged, and the dead-code row is closed; see the [ledger](docs/plans/migration-remediation-ledger.md).
+- Merged branches and the `migration-remediation` and `yugioh-price-scope` worktrees were removed ([inventory](docs/plans/consolidation-archive-inventory.md)). #176 stays open pending the owner's affiliate decisions.
+
 # 2026-12-09 — Combined price publication and remediation follow-up
 
 - [Manual run 48207207627](https://github.com/Razorback2424/CardScanner/actions/runs/48207207627) passed R2 verification at `28375991`. Production and staging returned the exact pointer, both catalog scopes, the legacy price index and marker for build `f20e3f1b8e3e`. The legacy One Piece and Yu-Gi-Oh! groups, products and finish lanes are covered. The Firebase backup was queued. GitHub showed no scheduled execution for 01:23 UTC at this checkpoint.
