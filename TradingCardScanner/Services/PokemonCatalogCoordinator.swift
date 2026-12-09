@@ -540,21 +540,30 @@ actor PokemonCatalogCoordinator {
     private func loadV2Authority() async -> Bool {
         guard let v2, let v2Channel else { return false }
         let bundledRevision = v2.bundledManifest.payload.revision
+        let installed = v2.loadInstalled()
+        let currentFingerprint = v2.activeAssets()?.fingerprint
         // `PokemonCatalogAssets.resolve` applies the same rule to this launch's files.
-        let acknowledged = await v2Channel.withLastAcknowledgedRelease { release -> String? in
-            release.manifest.payload.revision > bundledRevision ? release.manifest.manifestEnvelopeSHA256 : nil
+        let hosted = await v2Channel.withLastAcknowledgedRelease { release
+            -> (sha: String, mappings: [String: PokemonCatalogV2.MarketMapping]?)? in
+            guard release.manifest.payload.revision > bundledRevision else { return nil }
+            let sha = release.manifest.manifestEnvelopeSHA256
+            guard installed?.manifestEnvelopeSHA256 == sha, installed?.checklistFingerprint == currentFingerprint else {
+                return (sha, nil)
+            }
+            // Reuse this pinned release to read the market shard while the channel holds its verified files.
+            let mappings = try? PokemonCatalogV2.installedMarketMappings(manifest: release.manifest, files: release.shardURLsByID)
+            return (sha, mappings)
         } ?? nil
+        let acknowledged = hosted?.sha
         let wanted = acknowledged ?? v2.bundledManifest.manifestEnvelopeSHA256
         do {
-            if let installed = v2.loadInstalled(), installed.manifestEnvelopeSHA256 == wanted,
-               installed.checklistFingerprint == v2.activeAssets()?.fingerprint,
+            if let installed, installed.manifestEnvelopeSHA256 == wanted,
+               installed.checklistFingerprint == currentFingerprint,
                (try? PokemonCatalogRegistry.validate(installed.release)) != nil,
                await installedChecklistIsActive(installed.release) {
                 let mappings: [String: PokemonCatalogV2.MarketMapping]?
                 if acknowledged != nil {
-                    mappings = try await v2Channel.withLastAcknowledgedRelease {
-                        try PokemonCatalogV2.installedMarketMappings(manifest: $0.manifest, files: $0.shardURLsByID)
-                    }
+                    mappings = hosted?.mappings
                 } else {
                     mappings = try v2.loadBundledMarketMappings?() ?? v2.loadBundled().marketMappings
                 }
