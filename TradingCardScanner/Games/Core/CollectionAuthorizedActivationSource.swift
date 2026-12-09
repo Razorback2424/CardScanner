@@ -143,6 +143,7 @@ actor CatalogPriceAuthorityInstaller: BackgroundModelActor {
 @MainActor
 final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
     nonisolated let game: CardGame
+    nonisolated let storageIsCurrent: StorageGenerationContinuation
     private let source: any GameCatalogActivationSource
     private let container: ModelContainer
     private let isCurrent: @MainActor @Sendable () -> Bool
@@ -158,9 +159,11 @@ final class CollectionAuthorizedActivationSource: GameCatalogActivationSource {
 
     init(source: any GameCatalogActivationSource, container: ModelContainer,
          isCurrent: @escaping @MainActor @Sendable () -> Bool = { true },
+         storageIsCurrent: @escaping StorageGenerationContinuation = { true },
          capabilities: GameCatalogCapabilityState? = nil) {
         self.source = source; self.container = container; game = source.game
         self.isCurrent = isCurrent
+        self.storageIsCurrent = storageIsCurrent
         self.capabilities = capabilities
     }
 

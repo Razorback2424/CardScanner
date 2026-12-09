@@ -162,16 +162,21 @@ struct CardGameRuntimeContainer: Sendable {
         var deferred: [GameCatalogPriceAuthority] = []
         let capabilities = previous?.registry.capabilityState ?? GameCatalogCapabilityState()
         for runtime in runtimes.values {
+            guard isCurrent() else { throw CancellationError() }
             // Magic local authority accepts hosted revisions only into the
             // collection bound here, including after a storage switch.
-            await runtime.legacyCatalogBindings.magic?.bindCollection(isCurrent: isCurrent)
+            await runtime.legacyCatalogBindings.magic?.bindCollection(isCurrent: isCurrent,
+                                                                       storageIsCurrent: shouldContinue)
             // Existing consumers retain their authorities on a retry. Only an
             // omitted module needs activation and storage binding again.
             if let existing = previous?.runtime(for: runtime.descriptor.game) {
                 modules.append(existing)
                 continue
             }
-            let source = runtime.activationSource.map { CollectionAuthorizedActivationSource(source: $0, container: container, isCurrent: isCurrent, capabilities: capabilities) }
+            let source = runtime.activationSource.map {
+                CollectionAuthorizedActivationSource(source: $0, container: container, isCurrent: isCurrent,
+                                                     storageIsCurrent: shouldContinue, capabilities: capabilities)
+            }
             if let source, let rawSource = runtime.activationSource {
                 await rawSource.bindAuthorizedSource(source)
             }
