@@ -1,3 +1,11 @@
+# 2026-12-09 — Offline Magic pricing in Scanner and Price Check (display-only)
+
+- Branch `claude/magic-offline-scanner-pricecheck-d0ecb6`. Scanner receipts and Price Check show an eligible price from the #211 Magic table while no usable quote exists, including while the live check runs. Read only through `MagicPriceAdapter.offlineQuote`. No new cache, no new authority, no read-API change. Inert while `OFFLINE_PREFETCH_MAGIC_BULK` is off.
+- Display-only: the price is held beside the result's quote (`onDevicePrice`), so no Price Check refresh, reference write, `reconcileOwnedPrice`, scanner `storeCatalogPrice` or session value can save it. A newer local price, a newer confirmed miss or a live answer always wins.
+- The safeguards a future saved table price would need are recorded in the [tracker](docs/plans/proactive-offline-caching.md#future-enhancement-saving-validated-table-prices-not-approved-not-built).
+- ProfileLocal, dedicated iPhone 17 / iOS 27.0 simulator: `ScannerViewModelTests`, `QuoteCacheTests`, the new `PriceCheckOnDevicePriceTests`, `MagicOfflinePriceTableTests`, `PricingTests`, `PriceAvailabilityStateTests`, `MagicCatalogActivationTests` and `ViewConstructionSmokeTests`: 381 run, 380 passed, 1 skipped (the opt-in table measurement), 0 failed, on the branch rebased onto #217.
+- No device test. The screenshot is deferred to the consolidated acceptance session. L3 still applies.
+
 # 2026-12-09 — Prefetch activation readiness (Workstream A)
 
 - Branch `claude/prefetch-activation-readiness-bbe311`. The three activation requirements in [`docs/plans/proactive-offline-caching.md`](docs/plans/proactive-offline-caching.md#before-any-prefetch-switch-is-turned-on) are done for the price-feed prefetcher and the Magic bulk prefetcher through one shared `OfflinePrefetchRunGuard` (`OfflinePrefetch.swift`), which a future thumbnail prefetcher can reuse.

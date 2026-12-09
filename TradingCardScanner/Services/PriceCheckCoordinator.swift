@@ -598,6 +598,39 @@ final class PriceCheckCoordinator {
         return outcome
     }
 
+    /// A display-only price from data already on the device, for a raw card
+    /// whose result has no usable quote. Read only through
+    /// `PriceQuoteService.offlineQuote` (the adapter's exact printing and
+    /// finish rules, dated by the provider's capture). It is never written
+    /// to the reference cache, the collection or portfolio history.
+    ///
+    /// Refused when the current pricing authority rejects it, when newer
+    /// local evidence exists for the same key, or when the reference cache
+    /// holds a confirmed miss recorded after the price's capture.
+    func onDevicePrice(for result: PriceCheckResult) async -> NormalizedPrice? {
+        guard result.resolvedScan.request.subject.slab == nil, !result.hasUsableAmount,
+              !requiresPhysicalReview(result.resolvedScan) else { return nil }
+        return await onDevicePrice(card: result.card, variant: result.resolved.variant,
+                                   pokemonPrintRun: result.pokemonPrintRun)
+    }
+
+    /// The same display-only read for a raw card added by the scanner.
+    func onDevicePrice(card: IdentifiedCard, variant: PhysicalVariant?,
+                       pokemonPrintRun: PokemonPrintRun?) async -> NormalizedPrice? {
+        guard let price = await quoteService.offlineQuote(card: card, variant: variant)?.usablePrice,
+              !Task.isCancelled else { return nil }
+        let key = CatalogQuoteKey.make(game: card.game, providerID: card.providerID, printRun: pokemonPrintRun,
+            variantID: variant?.id,
+            treatmentIDs: MagicTreatmentKeyCodec.storedIDs(from: card.magicTreatments(for: variant)))
+        guard acceptsStoredPrice(price, for: key) else { return nil }
+        if let local = newestLocalEvidence(for: key),
+           !QuoteEvidenceOrdering.isNewer(price, than: local.price, game: key.game, now: now()) {
+            return nil
+        }
+        if cachedQuote(for: key)?.hasConfirmedMiss(for: price) == true { return nil }
+        return price
+    }
+
     func lastSuccessfulCheckAt(for result: PriceCheckResult) -> Date? {
         let key = quoteKey(for: result.resolvedScan)
         return cache.quote(game: key.game, printingID: key.printingID,

@@ -568,6 +568,34 @@ struct PriceCheckResult: Identifiable {
     var lastSuccessfulCheckAt: Date?
     /// Legacy/replayed evidence has a known retrieval time, not a known successful check.
     var checkTimeIsRetrievalEvidence = false
+    /// A display-only price from data already on the device (see
+    /// `GamePriceAdapter.offlineQuote`), dated by the provider's capture.
+    /// Shown only while `quote` has no usable amount. It never becomes
+    /// `quote`, so no refresh, reference write or ownership reconcile can
+    /// save it.
+    private(set) var onDevicePrice: NormalizedPrice?
+
+    /// True while the headline amount comes from the on-device price.
+    var showsOnDevicePrice: Bool { !hasUsableAmount && onDevicePrice != nil }
+
+    /// Attaches an on-device price for display. Refused when the result
+    /// already has a usable quote, or when this result's own check recorded
+    /// a confirmed miss after the price's capture.
+    @discardableResult
+    mutating func showOnDevicePrice(_ price: NormalizedPrice) -> Bool {
+        guard price.isUsableUSD, !hasUsableAmount, resolvedScan.request.subject.slab == nil else { return false }
+        if quoteState == .noExactPrice || quoteState == .lastKnown(.noExactPrice), checkedAt > price.fetchedAt {
+            return false
+        }
+        onDevicePrice = price
+        return true
+    }
+
+    /// A live confirmed miss newer than the on-device capture is the more
+    /// recent authority for this exact instrument.
+    mutating func recordConfirmedMiss(at date: Date) {
+        if let onDevicePrice, date > onDevicePrice.fetchedAt { self.onDevicePrice = nil }
+    }
 
     var successfulQuoteState: PriceCheckQuoteState {
         guard hasUsableAmount else { return .checking }
@@ -603,6 +631,7 @@ struct PriceCheckResult: Identifiable {
         refreshFailed = other.refreshFailed
         lastSuccessfulCheckAt = other.lastSuccessfulCheckAt
         checkTimeIsRetrievalEvidence = other.checkTimeIsRetrievalEvidence
+        onDevicePrice = other.onDevicePrice
         isRefreshing = false
     }
 
@@ -642,6 +671,10 @@ struct PriceCheckResult: Identifiable {
     }
 
     var display: PriceDisplay {
+        if showsOnDevicePrice, let onDevicePrice {
+            // Dated by the provider's capture, so its age shows as it is.
+            return PriceDisplay(onDevicePrice)
+        }
         switch quote {
         case let .price(price):
             return PriceDisplay(
@@ -686,8 +719,25 @@ struct RecentScan: Identifiable, Equatable {
     /// True once the collector swapped this scan for a different card. The
     /// subject still records what the scanner read; `card` is what was saved.
     let isIdentityReplaced: Bool
+    /// A display-only price from data already on the device (see
+    /// `GamePriceAdapter.offlineQuote`), shown while `price` has no usable
+    /// amount. Never written to the collection and never counted in the
+    /// session's known value.
+    var onDevicePrice: NormalizedPrice?
 
     var identifier: ScanIdentifier { subject.identifier }
+
+    /// The on-device price when it is the amount to show.
+    var displayedOnDevicePrice: NormalizedPrice? {
+        guard subject.slab == nil, price.usablePrice == nil else { return nil }
+        return onDevicePrice
+    }
+
+    private func keepingOnDevicePrice(_ scan: RecentScan) -> RecentScan {
+        var scan = scan
+        scan.onDevicePrice = onDevicePrice
+        return scan
+    }
 
     var duplicateDisplayLabel: String {
         if let slab = subject.slab {
@@ -731,7 +781,7 @@ struct RecentScan: Identifiable, Equatable {
     }
 
     func updating(price: PriceLookup, isPricePending: Bool = false) -> RecentScan {
-        RecentScan(
+        keepingOnDevicePrice(RecentScan(
             id: id,
             subject: subject,
             card: card,
@@ -744,11 +794,11 @@ struct RecentScan: Identifiable, Equatable {
             isGradedPricePending: false,
             isPricePending: isPricePending,
             isIdentityReplaced: isIdentityReplaced
-        )
+        ))
     }
 
     func updating(price: PriceLookup, isGradedPricePending: Bool) -> RecentScan {
-        RecentScan(
+        keepingOnDevicePrice(RecentScan(
             id: id,
             subject: subject,
             card: card,
@@ -760,11 +810,11 @@ struct RecentScan: Identifiable, Equatable {
             price: price,
             isGradedPricePending: isGradedPricePending,
             isIdentityReplaced: isIdentityReplaced
-        )
+        ))
     }
 
     func updating(subject: ScanSubject, mutation: CollectionMutation) -> RecentScan {
-        RecentScan(
+        keepingOnDevicePrice(RecentScan(
             id: id,
             subject: subject,
             card: card,
@@ -777,11 +827,11 @@ struct RecentScan: Identifiable, Equatable {
             isGradedPricePending: isGradedPricePending,
             isPricePending: isPricePending,
             isIdentityReplaced: isIdentityReplaced
-        )
+        ))
     }
 
     func updating(subject: ScanSubject, mutation: CollectionMutation, price: PriceLookup) -> RecentScan {
-        RecentScan(
+        keepingOnDevicePrice(RecentScan(
             id: id,
             subject: subject,
             card: card,
@@ -793,7 +843,7 @@ struct RecentScan: Identifiable, Equatable {
             price: price,
             isGradedPricePending: isGradedPricePending,
             isIdentityReplaced: isIdentityReplaced
-        )
+        ))
     }
 
     private var stampedRelease: PokemonStampedReleaseCatalog.Entry? {
@@ -831,6 +881,7 @@ struct RecentScan: Identifiable, Equatable {
             && lhs.isGradedPricePending == rhs.isGradedPricePending
             && lhs.isPricePending == rhs.isPricePending
             && lhs.mutation == rhs.mutation
+            && lhs.onDevicePrice == rhs.onDevicePrice
     }
 }
 
@@ -1378,6 +1429,8 @@ struct ScanReceipt: Identifiable, Equatable {
     let isPricePending: Bool
     let isGraded: Bool
     let resolution: VariantResolution?
+    /// Display only; see `RecentScan.onDevicePrice`.
+    let onDevicePrice: NormalizedPrice?
 
     init(
         id: UUID = UUID(),
@@ -1391,7 +1444,8 @@ struct ScanReceipt: Identifiable, Equatable {
         isGradedPricePending: Bool = false,
         isPricePending: Bool = false,
         isGraded: Bool = false,
-        resolution: VariantResolution? = nil
+        resolution: VariantResolution? = nil,
+        onDevicePrice: NormalizedPrice? = nil
     ) {
         self.id = id
         self.scanID = scanID
@@ -1405,9 +1459,20 @@ struct ScanReceipt: Identifiable, Equatable {
         self.isPricePending = isPricePending
         self.isGraded = isGraded
         self.resolution = resolution
+        self.onDevicePrice = onDevicePrice
+    }
+
+    /// The on-device price when it is the amount to show.
+    var displayedOnDevicePrice: NormalizedPrice? {
+        guard !isGraded, price.usablePrice == nil else { return nil }
+        return onDevicePrice
     }
 
     func updating(price: PriceLookup, isPricePending: Bool = false) -> ScanReceipt {
+        updating(price: price, isPricePending: isPricePending, onDevicePrice: onDevicePrice)
+    }
+
+    func updating(price: PriceLookup, isPricePending: Bool, onDevicePrice: NormalizedPrice?) -> ScanReceipt {
         ScanReceipt(
             id: id,
             scanID: scanID,
@@ -1420,7 +1485,8 @@ struct ScanReceipt: Identifiable, Equatable {
             isGradedPricePending: false,
             isPricePending: isPricePending,
             isGraded: isGraded,
-            resolution: resolution
+            resolution: resolution,
+            onDevicePrice: onDevicePrice
         )
     }
 
@@ -1447,7 +1513,8 @@ struct ScanReceipt: Identifiable, Equatable {
             isGradedPricePending: scan.isGradedPricePending,
             isPricePending: scan.isPricePending,
             isGraded: scan.subject.slab != nil,
-            resolution: scan.resolved.resolution
+            resolution: scan.resolved.resolution,
+            onDevicePrice: scan.onDevicePrice
         )
     }
 
@@ -1834,6 +1901,10 @@ final class ScannerViewModel: ObservableObject {
         }
     }
     private var quoteRefreshTask: Task<Void, Never>?
+    /// Reads the display-only on-device price for the presented Price Check.
+    private var onDevicePriceTask: Task<Void, Never>?
+    /// Display-only on-device price reads for scans whose live price is pending.
+    private var scanOnDevicePriceTasks: [UUID: Task<Void, Never>] = [:]
     private var activeQuoteRefreshID: UUID?
     /// SwiftUI clears a `.sheet(item:)` binding before invoking its dismissal
     /// callback. Retain the confirmed identity just long enough for that
@@ -4500,6 +4571,11 @@ final class ScannerViewModel: ObservableObject {
         transientRetryCounts[key, default: 0]
     }
 
+    func awaitOnDevicePriceForTesting() async {
+        await onDevicePriceTask?.value
+        for task in Array(scanOnDevicePriceTasks.values) { await task.value }
+    }
+
     func deliverFallbackQuoteForTesting(_ quote: PriceLookup, requestedScan: RecentScan) {
         applyFallbackQuote(
             quote,
@@ -6311,6 +6387,8 @@ final class ScannerViewModel: ObservableObject {
         )
         applyFallbackQuote(nil, priceKey: key,
             scanIDsBySession: [sessionID: interestedScanIDs], isPricePending: true)
+        loadOnDevicePrice(for: card, variant: variant, pokemonPrintRun: pokemonPrintRun,
+                          priceKey: key, sessionID: sessionID, scanIDs: interestedScanIDs)
         if fallbackQuoteTasks[key] != nil {
             fallbackQuoteScanIDs[key, default: [:]][sessionID, default: []]
                 .formUnion(interestedScanIDs)
@@ -6401,6 +6479,45 @@ final class ScannerViewModel: ObservableObject {
         fallbackQuoteTasks[key] = task
     }
 
+    /// Shows an eligible on-device price on scans whose live price check is
+    /// in flight. Display only: the live answer, never this price, is what
+    /// `storeCatalogPrice` writes.
+    private func loadOnDevicePrice(for card: IdentifiedCard, variant: PhysicalVariant?,
+                                   pokemonPrintRun: PokemonPrintRun?, priceKey: String,
+                                   sessionID: UUID, scanIDs: Set<UUID>) {
+        guard !scanIDs.isEmpty, let priceCheckCoordinator else { return }
+        let taskID = UUID()
+        scanOnDevicePriceTasks[taskID] = Task { @MainActor [weak self] in
+            defer { self?.scanOnDevicePriceTasks[taskID] = nil }
+            guard let price = await priceCheckCoordinator.onDevicePrice(card: card, variant: variant,
+                                                                        pokemonPrintRun: pokemonPrintRun),
+                  let self, !Task.isCancelled, self.isStorageGenerationCurrent,
+                  self.scannerSessionID == sessionID else { return }
+            self.applyOnDevicePrice(price, priceKey: priceKey, scanIDs: scanIDs)
+        }
+    }
+
+    private func applyOnDevicePrice(_ price: NormalizedPrice, priceKey: String, scanIDs: Set<UUID>) {
+        var updatedScanIDs = Set<UUID>()
+        for index in sessionScans.indices {
+            var scan = sessionScans[index]
+            // Only while the live check is in flight: once it answers, its
+            // result (or its failure) is the newer evidence.
+            guard scanIDs.contains(scan.id), scan.subject.slab == nil, scan.isPricePending,
+                  scan.price.usablePrice == nil, fallbackPriceKey(for: scan) == priceKey else { continue }
+            // A catalog answer of "no price" retrieved after the capture is
+            // the more recent authority.
+            if case .unavailable(_?) = scan.price, scan.catalogRetrievedAt > price.fetchedAt { continue }
+            scan.onDevicePrice = price
+            sessionScans[index] = scan
+            updatedScanIDs.insert(scan.id)
+        }
+        if let currentReceipt = receipt, updatedScanIDs.contains(currentReceipt.scanID) {
+            receipt = currentReceipt.updating(price: currentReceipt.price,
+                isPricePending: currentReceipt.isPricePending, onDevicePrice: price)
+        }
+    }
+
     private func fallbackPriceKey(
         for card: IdentifiedCard,
         variant: PhysicalVariant?,
@@ -6461,7 +6578,9 @@ final class ScannerViewModel: ObservableObject {
                   scan.subject.slab == nil,
                   fallbackPriceKey(for: scan) == priceKey else { continue }
 
-            let replacement = scan.updating(price: quote ?? scan.price, isPricePending: isPricePending)
+            var replacement = scan.updating(price: quote ?? scan.price, isPricePending: isPricePending)
+            // An attributed live "no price" is newer than the on-device capture.
+            if case .unavailable(_?)? = quote { replacement.onDevicePrice = nil }
             sessionScans[index] = replacement
             updatedScanIDs.insert(scan.id)
         }
@@ -6471,7 +6590,10 @@ final class ScannerViewModel: ObservableObject {
         // scan that was undone while the request was in flight.
         if let currentReceipt = receipt,
            updatedScanIDs.contains(currentReceipt.scanID) {
-            receipt = currentReceipt.updating(price: quote ?? currentReceipt.price, isPricePending: isPricePending)
+            let confirmedMiss: Bool
+            if case .unavailable(_?)? = quote { confirmedMiss = true } else { confirmedMiss = false }
+            receipt = currentReceipt.updating(price: quote ?? currentReceipt.price, isPricePending: isPricePending,
+                onDevicePrice: confirmedMiss ? nil : currentReceipt.onDevicePrice)
         }
     }
 
@@ -6611,8 +6733,25 @@ final class ScannerViewModel: ObservableObject {
         triggerSuccessHold()
         PerformanceSignpost.emitEvent("successUIPublication", "price-check \(resolvedScan.request.encounterID.uuidString)")
         endOneCardScan(encounterID: resolvedScan.request.encounterID, outcome: "price-check")
+        loadOnDevicePrice(for: result, coordinator: priceCheckCoordinator)
         if result.shouldAutoRefresh {
             refreshPriceCheckQuote()
+        }
+    }
+
+    /// Shows an eligible on-device price while the live check runs. Display
+    /// only: it is attached beside the result's quote, never as it.
+    private func loadOnDevicePrice(for result: PriceCheckResult, coordinator: PriceCheckCoordinator) {
+        onDevicePriceTask?.cancel()
+        onDevicePriceTask = nil
+        guard !result.hasUsableAmount, result.resolvedScan.request.subject.slab == nil else { return }
+        let resultID = result.id
+        onDevicePriceTask = Task { @MainActor [weak self] in
+            guard let price = await coordinator.onDevicePrice(for: result),
+                  let self, !Task.isCancelled, self.isStorageGenerationCurrent,
+                  var latest = self.priceCheckResult, latest.id == resultID,
+                  latest.showOnDevicePrice(price) else { return }
+            self.priceCheckResult = latest
         }
     }
 
@@ -6704,6 +6843,7 @@ final class ScannerViewModel: ObservableObject {
                     ) ?? attemptedAt
                 }
                 latest.recordFailedCheck(at: attemptedAt)
+                if issue == .noExactPrice { latest.recordConfirmedMiss(at: attemptedAt) }
                 latest.refreshFailed = issue != .mappingUnavailable
                 latest.quoteState = latest.hasUsableAmount
                     ? .lastKnown(issue)
@@ -6771,6 +6911,8 @@ final class ScannerViewModel: ObservableObject {
     }
 
     private func cancelPriceCheckRefresh() {
+        onDevicePriceTask?.cancel()
+        onDevicePriceTask = nil
         quoteRefreshTask?.cancel()
         quoteRefreshTask = nil
         activeQuoteRefreshID = nil

@@ -21,7 +21,7 @@ This plan is the tracker. Each workstream updates its own row and builds on the 
 | Shared infrastructure | [#210](https://github.com/Razorback2424/CardScanner/pull/210), merged 2026-12-09 (`78295de8`) | Done; all switches off. [Activation requirements](#before-any-prefetch-switch-is-turned-on) met by Workstream A | — |
 | Prefetch activation readiness (A) | [#217](https://github.com/Razorback2424/CardScanner/pull/217) | The three [activation requirements](#before-any-prefetch-switch-is-turned-on) done and tested for the price-feed and Magic bulk prefetchers through one shared `OfflinePrefetchRunGuard`; all switches stay off | L1–L5 unchanged; licensing is now the remaining activation dependency |
 | Magic compact offline price table | [#211](https://github.com/Razorback2424/CardScanner/pull/211), merged 2026-12-09 (`37904776`) | Done; switch off; display-only. Activation requirements met by Workstream A (see below). Real-catalog table measured at 2.8 MB (see [below](#magic-compact-price-table-built-off)) | L3 before release |
-| Offline Magic pricing in Scanner and Price Check | — (after #211) | Not started. Reuses the #211 table through `MagicPriceAdapter.offlineQuote`; no new cache | L3 before release |
+| Offline Magic pricing in Scanner and Price Check | Branch `claude/magic-offline-scanner-pricecheck-d0ecb6` | Implemented, display-only. Scanner receipts and Price Check show an eligible table price while the live check runs; nothing saves it. Inert while the #211 switch is off. See [below](#offline-magic-pricing-in-scanner-and-price-check-display-only) | L3 before release |
 | Pokémon mapping expansion (unsigned candidate, scope stays capped) | [#212](https://github.com/Razorback2424/CardScanner/pull/212), merged 2026-12-09 (`caba9730`) | Tooling merged; unsigned revision 3 candidate built (manifest `1fd3ce80…`, parent revision 2): 23,917 exact bindings (301 reviewed + 23,616 generated) across 131 marketplace groups. Of 38,264 browsable printings, 23,909 are mapped, 9,404 ambiguous and 4,951 have no market product ([report](../research/pokemon-market-mapping-coverage/2026-12-09/README.md)). `publisher/pokemon-price-scope.json` holds the distributed scope at the 301 reviewed lanes in 7 groups. Not signed or published | L4 before the feed widens; owner signature for revision 3 |
 | Card details and thumbnails | [Design](offline-card-details-artwork.md) | Design proposed; no separate detail prefetcher unless offline validation finds a gap. Cache-first artwork display is the next candidate; no implementation or activation yet | L5; Workstream A safeguards before proactive downloads |
 | Live price-feed prefetch | #210 switch `OFFLINE_PREFETCH_PRICE_FEED` | Off | L1, L2 |
@@ -160,11 +160,33 @@ Merged in #211. Switch `OFFLINE_PREFETCH_MAGIC_BULK` stays off in every configur
 - **Not done:** the switch stays off until L3 is cleared. Nothing ran against Scryfall from the app, and nothing was tested on a device.
 - **Deferred, not a merge blocker:** the visual check of the Browse price fallback and the diagnostics rows moves to the consolidated offline caching acceptance session (owner decision, 2026-12-09).
 
-### Next: offline Magic pricing in Scanner and Price Check
+### Offline Magic pricing in Scanner and Price Check: display-only
 
-Separate workstream after #211, not part of it. Scanner results and Price Check could show the table's price when the live Scryfall request fails, read through `MagicPriceAdapter.offlineQuote` and dated by `updated_at`. No other cache or price authority.
+Scanner receipts and Price Check now show the #211 table's price, read only through `MagicPriceAdapter.offlineQuote` (via `PriceQuoteService.offlineQuote`). It shows while no usable quote exists, including while the live check runs. There is no new cache, no new price authority and no read-API change. With the switch off there is no table, so both screens behave exactly as before.
 
-Both paths save the prices they show: the scanner stores catalog prices, and Price Check promotes quotes through `reconcileOwnedPrice`. That workstream must therefore decide whether a table price may ever be saved, and how. Until it does, a table price stays display-only, and portfolio history never records it as an observation (Services contract 8). L3 applies: the price and its offline use stay free.
+- **Display-only by construction.** The table price sits beside the result's price, never in it: `PriceCheckResult.onDevicePrice` and `RecentScan` / `ScanReceipt.onDevicePrice`.
+  - The Price Check refresh and its reference-quote write, `reconcileOwnedPrice`, the scanner's `storeCatalogPrice` and the session's known value read only the live answer.
+  - Tests check that no `PriceRecord`, `ReferenceQuote`, `PriceObservation` or `PriceCheckDay` row is written. They also check that no primary quote reaches ownership reconcile.
+- **Eligibility.** The price is used only for a raw (ungraded) card whose result has no usable quote. It must pass the current pricing authority (`acceptsStoredPrice`). It is not used when:
+  - newer local evidence exists for the same quote key (`QuoteEvidenceOrdering`)
+  - a confirmed miss for that key was recorded after the table's capture (`ReferenceQuote.hasConfirmedMiss(for:)`)
+- **Live answers win.**
+  - Price Check: a live quote replaces the table price. A live "no exact price" newer than the capture removes it and refuses a late arrival.
+  - Scanner: the table price is attached only while the live check is in flight. An attributed live "no price" removes it, and a catalog "no price" fetched after the capture blocks it. A transport failure keeps the dated table price.
+- **Unchanged:** the provider capture time (bulk `updated_at`), exact printing identity, finish rules (treatments and merges, as in #211), `PriceDisplay.availability` freshness, confirmed-miss handling and the authority and local-authority merge rules.
+- **Copy:** receipts say "Offline price · checking", "Offline price" or "Offline · last known". Price Check prefixes the provenance with "Offline · " and says the amount comes from this device's offline price data.
+- **Known limit:** a confirmed miss is stored only on an existing reference quote row (`QuoteCache.recordConfirmedMiss` never creates one). If a card has no saved quote, a live miss lasts only for that result. When the card is shown again, the dated table price can return until the next check removes it.
+- **Not done:** no device test. The simulator screenshot is deferred to the consolidated offline caching acceptance session. L3 still applies before release.
+
+#### Future enhancement: saving validated table prices (not approved, not built)
+
+A later workstream could let a validated table price become a saved collection price. It would need all of these safeguards:
+
+1. **Capture-time ordering.** Save only if the table's `updated_at` is newer than every saved price for the key (`QuoteEvidenceOrdering`), and newer than any confirmed miss from the same source. A table price must never overwrite a newer live quote or reopen a newer miss. The table replace already refuses an older Scryfall snapshot ([#217](https://github.com/Razorback2424/CardScanner/pull/217)).
+2. **Provenance.** Tag the price as coming from the bulk table, for example a distinct source or variant marker carried on `PriceRecord` and `ReferenceQuote`. Collection, Portfolio and share views could then label it, and a later live check could always replace it. This is a persisted-schema change (Models guide).
+3. **Portfolio history (Services contract 8).** Decide whether a table price records a `PriceObservation`. If it does, the observation carries its real capture time and provenance, and is never backfilled as a live observation. Otherwise it is explicitly excluded, and Portfolio says the value is an offline estimate.
+4. **Exact identity and finish.** Use the same exact printing, merge and finish rules as `offlineQuote`. Keep the authority identity check before any write (`CollectionStore.acceptsCatalogPrice`). Never use a name or set search, and never take a price from another finish.
+5. **L3.** Scryfall-derived prices and offline access to them stay free to all users. Saving them must not create a paid-only path.
 
 ## Step 2: next engineering work
 
