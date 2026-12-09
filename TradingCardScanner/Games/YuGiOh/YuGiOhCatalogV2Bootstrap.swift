@@ -21,6 +21,8 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
 
     private var activeCatalog: YuGiOhCatalog
     private var activeRevision: Int
+    private var activeManifestSHA256: String?
+    private var validatedCandidate: (manifestSHA256: String, catalog: YuGiOhCatalog)?
     private var cachedSnapshot: GameCatalogSnapshot
     private var initialLoad: Task<Void, Never>?
     private var legacyLoad: Task<Void, Never>?
@@ -84,17 +86,8 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
             shardStore: shardStore,
             now: now,
             validateTransition: { [bridge] currentActivated, staged in
-                let revision = staged.manifest.payload.revision
-                let next = try Self.decodeCatalog(manifest: staged.manifest,
-                    shardURLsByID: staged.shardURLsByID, publicationRevision: revision)
-                let baseline = await bridge.coordinator?.effectiveBaseline() ?? (catalog: bundledFallback, revision: nil)
-                try Self.validateApprovedTransition(from: baseline.catalog, revision: baseline.revision, to: next)
-                if let currentActivated {
-                    let priorRevision = currentActivated.pointer.payload.revision
-                    let prior = try Self.decodeCatalog(manifest: currentActivated.manifest,
-                        shardURLsByID: currentActivated.shardURLsByID, publicationRevision: priorRevision)
-                    try Self.validateApprovedTransition(from: prior, revision: priorRevision, to: next)
-                }
+                guard let coordinator = bridge.coordinator else { throw CancellationError() }
+                try await coordinator.validateCandidate(staged, current: currentActivated)
             },
             onActivate: { [bridge] activated in
                 guard let coordinator = bridge.coordinator else { return false }
@@ -146,12 +139,14 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         }
         await loadLegacyV1FallbackIfNeeded()
         await loadInitialActiveReleaseIfNeeded()
+        defer { validatedCandidate = nil }
         _ = await channel.refreshAtLaunch()
     }
 
     func refreshOnForeground() async {
         await loadLegacyV1FallbackIfNeeded()
         await loadInitialActiveReleaseIfNeeded()
+        defer { validatedCandidate = nil }
         _ = await channel.refreshOnForeground()
     }
 
@@ -159,6 +154,7 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
     func refresh(force: Bool = false) async -> CatalogChannelRefreshResult {
         await loadLegacyV1FallbackIfNeeded()
         await loadInitialActiveReleaseIfNeeded()
+        defer { validatedCandidate = nil }
         return await channel.refresh(force: force)
     }
 
@@ -261,11 +257,11 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
             activeRevision = legacyV1Revision
             cachedSnapshot = snapshot
         }
-        let decoded: (YuGiOhCatalog, Int, GameCatalogSnapshot)?
+        let decoded: (YuGiOhCatalog, Int, GameCatalogSnapshot, String)?
         do {
             let baselineCatalog = activeCatalog
             let baselineRevision = activeRevision
-            decoded = try await channel.withLastAcknowledgedRelease { release -> (YuGiOhCatalog, Int, GameCatalogSnapshot)? in
+            decoded = try await channel.withLastAcknowledgedRelease { release -> (YuGiOhCatalog, Int, GameCatalogSnapshot, String)? in
                 let revision = release.pointer.payload.revision
                 // A refreshed seed supersedes the older release an earlier build installed.
                 guard revision >= baselineRevision else { return nil }
@@ -280,17 +276,41 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
                     revision: revision
                 )
                 _ = snapshot.priceAuthority?.identityByPriceKey
-                return (catalog, revision, snapshot)
+                return (catalog, revision, snapshot, release.manifest.manifestEnvelopeSHA256)
             } ?? nil
         } catch {
             Logger(subsystem: Bundle.main.bundleIdentifier ?? "CardScanner", category: "CatalogBootstrap")
                 .error("Yu-Gi-Oh! v2 active sharded release failed decode on load: \(String(describing: error), privacy: .public)")
             return
         }
-        if let (catalog, revision, snapshot) = decoded {
+        if let (catalog, revision, snapshot, manifestSHA256) = decoded {
             activeCatalog = catalog
             activeRevision = revision
+            activeManifestSHA256 = manifestSHA256
             cachedSnapshot = snapshot
+        }
+    }
+
+    private func validateCandidate(_ staged: StagedCatalogRelease, current: CatalogActivatedRelease?) async throws {
+        validatedCandidate = nil
+        let baseline = await effectiveBaseline()
+        let revision = staged.manifest.payload.revision
+        let next = try Self.decodeCatalog(manifest: staged.manifest, shardURLsByID: staged.shardURLsByID,
+                                          publicationRevision: revision)
+        try Self.validateApprovedTransition(from: baseline.catalog, revision: baseline.revision, to: next)
+        if let current {
+            let revision = current.pointer.payload.revision
+            let prior: YuGiOhCatalog
+            if current.manifest.manifestEnvelopeSHA256 == activeManifestSHA256 {
+                prior = activeCatalog
+            } else {
+                prior = try Self.decodeCatalog(manifest: current.manifest, shardURLsByID: current.shardURLsByID,
+                                               publicationRevision: revision)
+            }
+            try Self.validateApprovedTransition(from: prior, revision: revision, to: next)
+        }
+        if channel.rolloutMode == .remoteAuthority, authorizationSource != nil {
+            validatedCandidate = (staged.manifest.manifestEnvelopeSHA256, next)
         }
     }
 
@@ -307,15 +327,20 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
     }
 
     private func handleChannelActivation(_ activated: CatalogActivatedRelease) async -> Bool {
+        guard let authorizationSource else { return false }
         await loadInitialActiveReleaseIfNeeded()
         let revision = activated.pointer.payload.revision
+        let sha = activated.manifest.manifestEnvelopeSHA256
+        let validated = validatedCandidate
+        validatedCandidate = nil
         let catalog: YuGiOhCatalog
         do {
-            catalog = try Self.decodeCatalog(
-                manifest: activated.manifest,
-                shardURLsByID: activated.shardURLsByID,
-                publicationRevision: revision
-            )
+            if let validated, validated.manifestSHA256 == sha {
+                catalog = validated.catalog
+            } else {
+                catalog = try Self.decodeCatalog(manifest: activated.manifest, shardURLsByID: activated.shardURLsByID,
+                                                 publicationRevision: revision)
+            }
             // Pending releases can outlive the catalog against which they were staged.
             try Self.validateApprovedTransition(from: activeCatalog, revision: activeRevision, to: catalog)
         } catch {
@@ -328,12 +353,12 @@ actor YuGiOhCatalogV2Coordinator: GameCatalogActivationSource {
         )
         _ = snapshot.priceAuthority?.identityByPriceKey
 
-        guard let authorizationSource else { return false }
         let installed = await authorizationSource.installSnapshot(snapshot)
         guard installed else { return false }
 
         activeCatalog = catalog
         activeRevision = revision
+        activeManifestSHA256 = sha
         cachedSnapshot = snapshot
         for continuation in continuations.values {
             continuation.yield(snapshot)
