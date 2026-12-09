@@ -3186,7 +3186,7 @@ final class PriceRefreshController: ObservableObject {
                 guard target.canResolveGradedVariant else { return false }
                 if forceUnsupportedRetry { return true }
                 return target.lastCheckedAt.map {
-                    now.timeIntervalSince($0) >= gradedCoverageRetryInterval
+                    $0.hasElapsed(gradedCoverageRetryInterval, at: now)
                 } ?? true
             }
             if target.lastFailureReasonRaw == PricingDiagnosticReason.noSupportedProvider.rawValue {
@@ -3201,12 +3201,12 @@ final class PriceRefreshController: ObservableObject {
                 if target.itemKind == .gradedCard {
                     guard target.canResolveGradedVariant else { return false }
                     return target.lastCheckedAt.map {
-                        now.timeIntervalSince($0) >= gradedCoverageRetryInterval
+                        $0.hasElapsed(gradedCoverageRetryInterval, at: now)
                     } ?? true
                 }
                 guard usesPriceFallback else { return false }
                 return target.lastCheckedAt.map {
-                    now.timeIntervalSince($0) >= noSupportedProviderRetryInterval
+                    $0.hasElapsed(noSupportedProviderRetryInterval, at: now)
                 } ?? true
             }
             // Automatic passes honor a provider's slower cadence for every
@@ -3221,7 +3221,7 @@ final class PriceRefreshController: ObservableObject {
             if !target.hasPrice || target.needsArtwork {
                 if forceUnsupportedRetry { return true }
                 return target.lastCheckedAt.map {
-                    now.timeIntervalSince($0) >= refreshInterval
+                    $0.hasElapsed(refreshInterval, at: now)
                 } ?? true
             }
 
@@ -3233,11 +3233,11 @@ final class PriceRefreshController: ObservableObject {
             if identityResolvedAfterFailure { return true }
 
             let priceNeedsRefresh = target.lastCheckedAt.map {
-                now.timeIntervalSince($0) >= refreshInterval
+                $0.hasElapsed(refreshInterval, at: now)
             } ?? true
             guard target.importedIdentity != nil else { return priceNeedsRefresh }
             let metadataNeedsRefresh = target.catalogMetadataCheckedAt.map {
-                now.timeIntervalSince($0) >= refreshInterval
+                $0.hasElapsed(refreshInterval, at: now)
             } ?? true
             return priceNeedsRefresh || metadataNeedsRefresh
         }

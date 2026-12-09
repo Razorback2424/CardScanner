@@ -85,3 +85,17 @@ struct OwnedCatalogPrice: Equatable, Sendable {
         return prices
     }
 }
+
+extension Date {
+    /// D7: a stamp later than `now` means the device clock moved backwards.
+    /// Treat it as due, rather than suppressing work until the clock
+    /// catches up with the old stamp.
+    func hasElapsed(_ interval: TimeInterval, at now: Date) -> Bool {
+        self > now || now.timeIntervalSince(self) >= interval
+    }
+
+    /// A stamp later than `now` is never fresh, for the same reason.
+    func isFresh(within interval: TimeInterval, at now: Date) -> Bool {
+        self <= now && now.timeIntervalSince(self) < interval
+    }
+}
