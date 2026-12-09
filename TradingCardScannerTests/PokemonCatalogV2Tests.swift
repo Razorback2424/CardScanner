@@ -553,6 +553,17 @@ final class PokemonCatalogV2Tests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: stale.path))
     }
 
+    func testAnIncompleteAssetDirectoryIsRepairedFromTheVerifiedSeed() throws {
+        let contents = try PokemonV2Fixture.seed.get().contents
+        let directory = try PokemonCatalogAssets.materialize(contents, base: assetsBase)
+        let relative = try XCTUnwrap(contents.checklistFiles.keys.first { $0.hasPrefix("sets/") })
+        let file = directory.root.appendingPathComponent(relative)
+        try FileManager.default.removeItem(at: file)
+        XCTAssertNil(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: directory.manifestSHA256))
+        _ = try PokemonCatalogAssets.materialize(contents, base: assetsBase)
+        XCTAssertEqual(try Data(contentsOf: file), contents.checklistFiles[relative])
+    }
+
     func testAuthorityInstallsChangedChecklistsAndCertificationsAtTheNextLaunch() async throws {
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, _) = try PokemonV2Fixture.keys()

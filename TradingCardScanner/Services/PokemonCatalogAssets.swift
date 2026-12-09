@@ -26,11 +26,17 @@ enum PokemonCatalogAssets {
         let revision: Int?
     }
 
+    private struct ChecklistFiles: Decodable {
+        struct Entry: Decodable { let resource: String }
+        let entries: [Entry]
+    }
+
     /// The signed v1 snapshot, kept beside the checklist directory it belongs to.
     static let snapshotFile = "pokemon-catalog-snapshot.json"
     private static let markerFile = ".pokemon-assets.json"
     private static let installedFile = "installed"
     private static let logger = Logger(subsystem: "TradingCardScanner", category: "Startup")
+    private static let assetLock = NSRecursiveLock()
 
     static var defaultBase: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -82,25 +88,36 @@ enum PokemonCatalogAssets {
     /// missing, both pick one revision and neither rewrites the other's marker.
     static func resolve(seed manifest: VerifiedCatalogManifest, loadSeed: () throws -> PokemonCatalogV2.Contents,
                         base: URL, usesInstalled: Bool) throws -> Directory {
+        assetLock.lock()
+        defer { assetLock.unlock() }
         let seed = manifest.manifestEnvelopeSHA256
         let installed = usesInstalled ? installedManifestSHA256(base: base) : nil
         if let installed, let directory = existing(base: base, manifestSHA256: installed),
            installed == seed || (directory.revision ?? .min) > manifest.payload.revision {
-            prune(base: base, keeping: [installed])
+            prune(base: base, keeping: [installed], upTo: directory.revision ?? manifest.payload.revision)
             return directory
         }
         let directory = try existing(base: base, manifestSHA256: seed) ?? materialize(loadSeed(), base: base)
-        prune(base: base, keeping: Set([seed, installed].compactMap { $0 }))
+        prune(base: base, keeping: Set([seed, installed].compactMap { $0 }), upTo: manifest.payload.revision)
         return directory
     }
 
     /// Writes one revision's files. Reuses a complete directory for the same manifest.
     @discardableResult
     static func materialize(_ contents: PokemonCatalogV2.Contents, base: URL) throws -> Directory {
+        assetLock.lock()
+        defer { assetLock.unlock() }
         let sha = contents.manifest.manifestEnvelopeSHA256
-        // A directory written before revisions were recorded is rewritten once,
-        // so `resolve` can order it against the bundled seed.
-        if let existing = existing(base: base, manifestSHA256: sha), existing.revision != nil { return existing }
+        if var existing = existing(base: base, manifestSHA256: sha), existing.fingerprint == contents.checklistFingerprint {
+            if existing.revision == nil {
+                // The content address is unchanged. Upgrade the old marker without replacing the files.
+                existing.revision = contents.revision
+                try JSONEncoder().encode(Marker(manifestSHA256: sha, fingerprint: existing.fingerprint,
+                                                revision: contents.revision))
+                    .write(to: existing.root.appendingPathComponent(markerFile), options: .atomic)
+            }
+            return existing
+        }
         let fileManager = FileManager.default
         try fileManager.createDirectory(at: base, withIntermediateDirectories: true)
         var baseURL = base
@@ -126,13 +143,18 @@ enum PokemonCatalogAssets {
                                         revision: directory.revision))
             .write(to: scratch.appendingPathComponent(markerFile))
         let final = directory.root
-        if fileManager.fileExists(atPath: final.path) { try fileManager.removeItem(at: final) }
-        try fileManager.moveItem(at: scratch, to: final)
+        if fileManager.fileExists(atPath: final.path) {
+            _ = try fileManager.replaceItemAt(final, withItemAt: scratch, options: [.usingNewMetadataOnly])
+        } else {
+            try fileManager.moveItem(at: scratch, to: final)
+        }
         return directory
     }
 
     /// Names the installed revision for the next launch under remote authority.
     static func markInstalled(_ manifestSHA256: String, base: URL) throws {
+        assetLock.lock()
+        defer { assetLock.unlock() }
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         try Data(manifestSHA256.utf8).write(to: base.appendingPathComponent(installedFile), options: .atomic)
     }
@@ -144,21 +166,34 @@ enum PokemonCatalogAssets {
     }
 
     static func existing(base: URL, manifestSHA256: String) -> Directory? {
+        assetLock.lock()
+        defer { assetLock.unlock() }
         guard isSHA256(manifestSHA256) else { return nil }
         let root = base.appendingPathComponent(manifestSHA256, isDirectory: true)
         guard let data = try? Data(contentsOf: root.appendingPathComponent(markerFile)),
               let marker = try? JSONDecoder().decode(Marker.self, from: data),
-              marker.manifestSHA256 == manifestSHA256 else { return nil }
+              marker.manifestSHA256 == manifestSHA256,
+              let checklist = try? Data(contentsOf: root.appendingPathComponent("manifest.json")),
+              let files = try? JSONDecoder().decode(ChecklistFiles.self, from: checklist),
+              files.entries.allSatisfy({ PokemonCatalogV2.isChecklistResource($0.resource) }) else { return nil }
+        let required = [snapshotFile] + Array(PokemonCatalogV2.finishFiles) + files.entries.map(\.resource)
+        guard required.allSatisfy({ FileManager.default.fileExists(atPath: root.appendingPathComponent($0).path) }) else {
+            return nil
+        }
         return Directory(manifestSHA256: manifestSHA256, fingerprint: marker.fingerprint, root: root,
                          revision: marker.revision)
     }
 
     /// Removes directories of revisions neither in use nor installed, and abandoned scratch.
-    private static func prune(base: URL, keeping: Set<String>) {
+    private static func prune(base: URL, keeping: Set<String>, upTo revision: Int) {
         guard let children = try? FileManager.default.contentsOfDirectory(at: base, includingPropertiesForKeys: nil)
         else { return }
         for child in children where child.lastPathComponent != installedFile
             && !keeping.contains(child.lastPathComponent) {
+            // Staging writes the installed pointer separately. Keep any completed newer directory in that gap.
+            if let newer = existing(base: base, manifestSHA256: child.lastPathComponent)?.revision, newer > revision {
+                continue
+            }
             try? FileManager.default.removeItem(at: child)
         }
     }
