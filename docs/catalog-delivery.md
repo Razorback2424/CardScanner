@@ -85,15 +85,14 @@ defines the Cloudflare cache rules. A live check on 2026-12-08 matched it:
 
 | Paths | Live behaviour |
 | --- | --- |
-| v1 releases, `market-prices/v2/builds/`, Yu-Gi-Oh! v2 and Magic v2 manifests and shards | Edge-cached (`MISS`, then `HIT`) |
-| Lorcana, One Piece and Pokémon v2 manifests and shards | Not in any rule: `DYNAMIC`, every request reaches R2 |
-| v2 pointers and the `one-piece/v2` price scope | `no-cache` from R2 and `DYNAMIC`. They are not in the explicit bypass rule, but no rule caches them |
+| v1 releases, `market-prices/v2/builds/`, every v2 catalog manifest and shard (Yu-Gi-Oh!, Magic, Lorcana, One Piece, Pokémon) | Edge-cached (`MISS`, then `HIT`) |
+| v2 pointers and the `one-piece/v2` price scope | `no-cache`, revalidated at the edge |
+| Publisher verification requests (`r2v`, `v2r`, `publication_check`) | Bypass the cache |
 
-The uncovered objects are still correct, because clients verify every
-object by hash and R2 serves them with `immutable` headers. The gap costs
-origin reads and latency, not correctness. [#170](https://github.com/Razorback2424/CardScanner/pull/170)
-adds the missing namespaces to the repository rules. The owner then applies them
-in the Cloudflare Dashboard, and `verify_hosting_cache.py v2-edge` confirms them on both hosts; see
+[#170](https://github.com/Razorback2424/CardScanner/pull/170) added every v2
+namespace to the repository rules. The owner applied them on staging and
+production on 2026-12-08, and `verify_hosting_cache.py v2-edge` passed 41
+checks on each host; see
 [the update](plans/r2-cache-verification.md#december-2026-update-every-v2-catalog-namespace).
 
 ## Rollback
@@ -107,5 +106,5 @@ The app never moves backwards, so a bad hosted revision is fixed forward. A clie
 | Yu-Gi-Oh! | v2 channel (`yugioh/v2`), revision 3 | Signed revision 3 `hosted-manifest.json` and the original v1 publication anchor for older installs | D2 cleanup approval |
 | Magic | v2 channel (`magic/v2`), daily | Signed `MagicCatalogV2Seed/manifest.json` | Stage 5 legacy removal (D3) |
 | Lorcana | v2 remote authority at `lorcana/v2`, revision 1 | The generated `LorcanaCatalogV2Seed/manifest.json`; after a seed refresh, the signed `LorcanaCatalogSeed/hosted-manifest.json` (later revisions keep both reachable through `checkpointBaseSHA256` and `ancestors`) | Release cleanup done (#153); the remaining D4 removals |
-| One Piece | Signed v1 revision 9 on R2 and Firebase Hosting | v1: the bundled signed envelope. v2 (#141): the generated `OnePieceCatalogV2Seed/manifest.json` from the bundled revision 9 envelope; remote authority also requires the signed revision 1 `OnePieceCatalogSeed/hosted-manifest.json` | C2: O4 key, revision 1, activation |
-| Pokémon | v1 pointer and snapshot | Added in C3 | C3 |
+| One Piece | v2 remote authority at `one-piece/v2`, revision 1 (#168); prices from the `one-piece/v2` scope. Signed v1 revision 9 stays served as the rollback path | The generated `OnePieceCatalogV2Seed/manifest.json` from the bundled revision 9 envelope, plus the signed revision 1 `OnePieceCatalogSeed/hosted-manifest.json` | D4 and D5 after the rollback window; review targeted for 2027-01-05 |
+| Pokémon | v2 remote authority at `pokemon/v2`, revision 1 (#169). The signed v1 pointer stays served as the rollback path | The signed `PokemonCatalogV2Seed` revision 1 manifest, which names the v1 release as `legacyV1AnchorSHA256` | D4 and D5 after the rollback window; review targeted for 2027-01-05 |
