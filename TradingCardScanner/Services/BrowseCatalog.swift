@@ -1553,6 +1553,18 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
     private func resolvePrice(for summary: CatalogCardSummary, variant: PhysicalVariant, catalogHealthCheck: Bool,
                               refreshingPrices: Bool) async throws -> PriceLookup {
+        let identity = GamePriceIdentity(game: summary.game, printingID: summary.providerID, setID: summary.setID.providerID,
+                                         displaySetCode: summary.setCode, cardNumber: summary.collectorNumber, language: "en")
+        if await priceQuoteService.hasSignedPokemonMapping(identity, variant: variant) {
+            await synchronizeCatalogAuthority()
+            _ = try await authorizedPokemonDetailSet(for: summary)
+            let revision = catalogRevision
+            let result = try await priceQuoteService.refresh(.init(identity: identity, variant: variant,
+                pokemonPrintRun: summary.pokemonPrintRun, catalogRefreshOverride: nil,
+                allowsHistoricalFallback: !refreshingPrices))
+            guard revision == catalogRevision else { throw CatalogLookupError.staleCatalog }
+            return result
+        }
         if let product = PokemonReviewedMarketProduct.entry(for: summary, variantID: variant.id), product.variant.id == variant.id {
             await synchronizeCatalogAuthority()
             _ = try await authorizedPokemonDetailSet(for: summary)

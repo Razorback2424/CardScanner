@@ -43,6 +43,21 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         again, _ = pk.build_pokemon_v2(self.inputs)
         self.assertEqual(again, self.manifest)
 
+    def test_reviewed_market_bindings_match_legacy_prices_and_keep_physical_inputs_identical(self):
+        import market_price_feeds as feeds
+
+        inputs = dict(self.inputs, marketMappings=pk.reviewed_market_mappings(ROOT, self.inputs["finish"]))
+        manifest, shards = pk.build_pokemon_v2(inputs)
+        self.assertReassembles(inputs, manifest, shards)
+        legacy = feeds.scope_from_repo(ROOT)
+        expected = {group: products for (category, group), products in legacy.items() if category == 3}
+        scope = feeds.scope_document("pokemon", 2, b"verified manifest fixture", b"verified pointer fixture",
+            ((row["groupID"], row["productID"], row["lane"]) for row in inputs["marketMappings"]))
+        self.assertEqual(feeds.validate_catalog_scope(scope, "pokemon"), expected)
+        before = {row["id"]: row["sha256"] for row in self.manifest["shards"]}
+        self.assertEqual([row["id"] for row in manifest["shards"] if before[row["id"]] != row["sha256"]],
+                         ["finish-evidence"])
+
     def test_published_order_survives_the_round_trip(self):
         inputs = copy.deepcopy(self.inputs)
         inputs["checklist"]["entries"].reverse()

@@ -1812,6 +1812,7 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
         _ adapters: GameCatalogAdapterRegistry,
         legacyCorrectionGames: Set<CardGame>,
         pokemonCatalogCoordinator: PokemonCatalogCoordinator?,
+        staticPriceAuthorities: [GameCatalogPriceAuthority],
         for container: ModelContainer
     ) {
         _ = session(for: container)
@@ -1827,6 +1828,7 @@ private final class CollectionStoreSessionRegistry: @unchecked Sendable {
         entry.catalogAdapters = active
         entry.pokemonCatalogCoordinator = pokemonCatalogCoordinator
         entry.legacyCorrectionGames = legacyCorrectionGames
+        for authority in staticPriceAuthorities { entry.priceAuthorities[authority.game] = authority }
         entry.hasCatalogAuthority = true
     }
 
@@ -2199,11 +2201,13 @@ struct CollectionStore {
         _ adapters: GameCatalogAdapterRegistry,
         legacyCorrectionGames: Set<CardGame>,
         pokemonCatalogCoordinator: PokemonCatalogCoordinator? = nil,
+        staticPriceAuthorities: [GameCatalogPriceAuthority] = [],
         for container: ModelContainer
     ) {
         CollectionStoreSessionRegistry.shared.configureCatalogAdapters(
             adapters, legacyCorrectionGames: legacyCorrectionGames,
-            pokemonCatalogCoordinator: pokemonCatalogCoordinator, for: container
+            pokemonCatalogCoordinator: pokemonCatalogCoordinator, staticPriceAuthorities: staticPriceAuthorities,
+            for: container
         )
     }
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +21,7 @@ import market_price_feeds as feeds  # noqa: E402
 import one_piece_catalog_v2 as op  # noqa: E402
 import publish_catalog as publication  # noqa: E402
 import r2_catalog_publish as r2  # noqa: E402
+from test_market_price_feeds import fixture_envelope, fixture_keys  # noqa: E402
 
 SEED = ROOT / "TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json"
 
@@ -86,13 +88,14 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
             root = Path(directory)
             site = root / "site"
             write_sharded_tree(site, manifest=manifest, shard_bytes_by_path=shards)
-            signed_manifest = envelope(manifest)
+            key_id = "one-piece-production-fixture"
+            signed_manifest = fixture_envelope(manifest, key_id=key_id)
             manifest_digest = sha256_hex(signed_manifest)
             namespace = "one-piece/v2"
             relative = f"{namespace}/manifests/{manifest_digest}.json"
             (site / relative).write_bytes(signed_manifest)
-            pointer = envelope(build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
-                                                     published_at=manifest["capturedAt"]))
+            pointer = fixture_envelope(build_pointer_payload(manifest=manifest, manifest_envelope_bytes=signed_manifest,
+                                                             published_at=manifest["capturedAt"]), key_id=key_id)
             (site / namespace / "current.json").write_bytes(pointer)
             feeds.write_catalog_scopes(ROOT, site, "one-piece", namespace=namespace)
             scope = (site / namespace / feeds.SCOPE_FILE).read_bytes()
@@ -111,14 +114,17 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
                     return pointer
                 if path == f"{namespace}/{feeds.SCOPE_FILE}":
                     return scope
+                if path == relative:
+                    return signed_manifest
                 if path == f"yugioh/v1/{feeds.SCOPE_FILE}":
                     return yugioh_scope
                 self.assertEqual(path, "yugioh/v1/current.json")
                 self.assertTrue(absent_ok)
                 return None
 
-            feeds.capture_r2_scopes(captured, fetch, one_piece_v2=True)
-            feeds.confirm_r2_scopes(captured, fetch)
+            with patch.object(feeds, "one_piece_v2_pinned_keys", return_value={key_id: fixture_keys()["yugioh-fixture"]}):
+                feeds.capture_r2_scopes(captured, fetch, one_piece_v2=True)
+                feeds.confirm_r2_scopes(captured, fetch)
             self.assertEqual((captured / namespace / feeds.SCOPE_FILE).read_bytes(), scope)
             self.assertFalse((captured / "one-piece/v1").exists())
             metadata = root / publication.METADATA

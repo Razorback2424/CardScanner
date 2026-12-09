@@ -7,14 +7,17 @@ struct GameCatalogPriceAuthority: Sendable {
     let game: CardGame
     let managedSources: Set<PriceSource>
     private let identities: LoadOnce<[String: String]>
+    private let equivalentLegacyVariants: [String: String]
     /// A deferred authority builds this on first read, so binding a game at
     /// launch does not decode the catalog the mappings come from.
     var identityByPriceKey: [String: String] { identities.get() }
 
-    init(game: CardGame, managedSources: Set<PriceSource>, identityByPriceKey: [String: String]) {
+    init(game: CardGame, managedSources: Set<PriceSource>, identityByPriceKey: [String: String],
+         equivalentLegacyVariants: [String: String] = [:]) {
         self.game = game
         self.managedSources = managedSources
         identities = LoadOnce(value: identityByPriceKey)
+        self.equivalentLegacyVariants = equivalentLegacyVariants
     }
 
     init(game: CardGame, managedSources: Set<PriceSource>,
@@ -22,6 +25,7 @@ struct GameCatalogPriceAuthority: Sendable {
         self.game = game
         self.managedSources = managedSources
         identities = LoadOnce(deferredIdentities)
+        equivalentLegacyVariants = [:]
     }
 
     func install(in container: ModelContainer, at date: Date = .now) throws {
@@ -71,6 +75,11 @@ struct GameCatalogPriceAuthority: Sendable {
             for record in records {
                 guard let source = record.source, managedSources.contains(source), !record.isInvalidated,
                       identityByPriceKey[record.key] == nil || record.catalogPriceIdentity != identityByPriceKey[record.key] else { continue }
+                if record.catalogPriceIdentity == nil, let prior = record.sourceVariantID,
+                   prior == equivalentLegacyVariants[record.key], let identity = identityByPriceKey[record.key] {
+                    record.catalogPriceIdentity = identity
+                    continue
+                }
                 let watermark = max(date, record.fetchedAt ?? .distantPast)
                 _ = log.recordInvalidation(instrumentKey: record.key, source: source, at: watermark)
                 // Also withdraw a checked-but-null record with no prior value/log row.
@@ -79,6 +88,11 @@ struct GameCatalogPriceAuthority: Sendable {
             for quote in quotes {
                 guard let source = quote.source, managedSources.contains(source), quote.invalidatedAt == nil,
                       identityByPriceKey[quote.key] == nil || quote.catalogPriceIdentity != identityByPriceKey[quote.key] else { continue }
+                if quote.catalogPriceIdentity == nil, let prior = quote.sourceVariantID,
+                   prior == equivalentLegacyVariants[quote.key], let identity = identityByPriceKey[quote.key] {
+                    quote.catalogPriceIdentity = identity
+                    continue
+                }
                 quote.invalidatedAt = max(date, quote.retrievedAt ?? .distantPast)
             }
     }

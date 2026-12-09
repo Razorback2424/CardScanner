@@ -9,7 +9,7 @@ import re
 
 from market_price_feeds import (
     CATALOG_NAMESPACES, FEED_PATH, MAX_FILE_BYTES, MAX_SCOPE_BYTES,
-    MAX_SITE_BYTES, MAX_V2_FILES, NAMESPACE, SCOPE_FILE, captured_scope_namespace, digest, instant, packed,
+    MAX_SITE_BYTES, MAX_V2_FILES, NAMESPACE, POKEMON_V2_NAMESPACE, SCOPE_FILE, captured_scope_namespace, digest, instant, packed,
     read_site, validate_catalog_scope,
 )
 
@@ -18,6 +18,7 @@ LATEST = f"{V2}/latest.json"
 MAX_POINTER_BYTES = 4 * 1024 * 1024
 SCOPES = {f"scopes/{game}.json": namespace
           for game, (_, namespace) in CATALOG_NAMESPACES.items()}
+POKEMON_SCOPE = "scopes/pokemon.json"
 
 
 def bounded(path, limit):
@@ -50,9 +51,9 @@ def validate_pointer(raw):
     for row in rows:
         path, size = row["path"], row["byteCount"]
         if (path in seen or not (path in {"index.json", "last-updated.txt"}
-                or path in SCOPES or FEED_PATH.fullmatch(path))):
+                or path in SCOPES or path == POKEMON_SCOPE or FEED_PATH.fullmatch(path))):
             raise ValueError("Unsafe or duplicate v2 price path")
-        limit = MAX_SCOPE_BYTES if path in SCOPES else MAX_POINTER_BYTES if path == "index.json" else MAX_FILE_BYTES
+        limit = MAX_SCOPE_BYTES if path in SCOPES or path == POKEMON_SCOPE else MAX_POINTER_BYTES if path == "index.json" else MAX_FILE_BYTES
         if (type(size) is not int or not 0 < size <= limit
                 or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])):
             raise ValueError("Invalid v2 price file metadata")
@@ -60,7 +61,7 @@ def validate_pointer(raw):
         total += size
     if not ({"index.json", "last-updated.txt"} | set(SCOPES)) <= seen:
         raise ValueError("Incomplete v2 price manifest")
-    if total > MAX_SITE_BYTES + MAX_POINTER_BYTES + len(SCOPES) * MAX_SCOPE_BYTES:
+    if total > MAX_SITE_BYTES + MAX_POINTER_BYTES + (len(SCOPES) + (POKEMON_SCOPE in seen)) * MAX_SCOPE_BYTES:
         raise ValueError("Oversize v2 price manifest")
     if [row["path"] for row in rows] != sorted(seen):
         raise ValueError("Noncanonical v2 price manifest order")
@@ -94,7 +95,7 @@ def validate_scopes(paths, scope_files):
     for path, raw in scope_files.items():
         game = path.removeprefix("scopes/").removesuffix(".json")
         scopes[game] = validate_catalog_scope(raw, game)
-        category = CATALOG_NAMESPACES[game][0]
+        category = 3 if game == "pokemon" else CATALOG_NAMESPACES[game][0]
         groups = {int(name.split("/")[2]) for name in paths if name.startswith(f"tcgplayer/{category}/")}
         if groups != set(scopes[game]):
             raise ValueError(f"v2 price groups do not match authorized catalog scope: {game}")
@@ -126,6 +127,9 @@ def stage(site, *, retain_history=False, scopes_root=None):
                                        MAX_SCOPE_BYTES)
         for game in CATALOG_NAMESPACES
     }
+    pokemon_path = scopes_root / POKEMON_V2_NAMESPACE / SCOPE_FILE
+    if pokemon_path.is_file():
+        scope_files[POKEMON_SCOPE] = bounded(pokemon_path, MAX_SCOPE_BYTES)
     scopes = validate_scopes(files, scope_files)
     files.update(scope_files)
     pointer = pointer_for(json.loads(index_raw)["sourceBuild"],
