@@ -3032,6 +3032,22 @@ final class PricingTests: XCTestCase {
         )
     }
 
+    func testAClockMovedBackwardsDoesNotSuppressRefreshUntilItCatchesUp() {
+        // D7: a check stamped after `now` means the clock moved backwards. It
+        // is due now, not in a year when the clock passes the old stamp.
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        let targets = [
+            pricedTarget("ahead", lastCheckedAt: now.addingTimeInterval(365 * 24 * 60 * 60)),
+            pricedTarget("recent", lastCheckedAt: now.addingTimeInterval(-60)),
+        ]
+        XCTAssertEqual(PriceRefreshController.staleTargets(from: targets, now: now).map(\.printingID), ["ahead"])
+        XCTAssertTrue(now.addingTimeInterval(1).hasElapsed(3_600, at: now))
+        XCTAssertFalse(now.addingTimeInterval(-60).hasElapsed(3_600, at: now))
+        XCTAssertFalse(now.addingTimeInterval(1).isFresh(within: 3_600, at: now))
+        XCTAssertTrue(now.addingTimeInterval(-60).isFresh(within: 3_600, at: now))
+        XCTAssertTrue(now.isFresh(within: 3_600, at: now))
+    }
+
     func testCollectionRefreshSkipsRecentlyCheckedRawCardsSealedProductsAndGradedCards() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         let raw = pricedTarget("synthetic-meditite-099", variantID: "normal", lastCheckedAt: now.addingTimeInterval(-60))
