@@ -1,3 +1,10 @@
+# 2026-12-09 — Yu-Gi-Oh! v2 revision 4 published and bundled
+
+- Revision 4 adds the compact price scope (N3, #195) as one new metadata shard; printings are unchanged (689 sets, 48,059 printings). The owner signed it with `sign-and-pack.sh yugioh-revision-4` (#206). Independent verification, [dry run 48405332040](https://github.com/Razorback2424/CardScanner/actions/runs/48405332040) and, after owner approval, [production run 48406342612](https://github.com/Razorback2424/CardScanner/actions/runs/48406342612): 3 objects uploaded, 643 unchanged, 646 verified. Both hosts serve pointer `48532b6f…` byte-identical. Details: [production handoff](docs/plans/offline-catalog-production-handoff.md#yu-gi-oh-revision-4).
+- The bundled seed now carries the signed revision 4 manifest (`4377fdd0…`); `catalog.json` is unchanged.
+- ProfileLocal DebugRemoteLocal, dedicated iPhone 17 / iOS 27.0 simulator: `Stage3YuGiOhDeliveryDrillTests`, `YuGiOhShardedRuntimeParityTests` and the ten classes in `YuGiOhIntegrationTests.swift`: 136 run, 135 passed, 1 skipped (opt-in live price check), 0 failed. Focused script tests (seed refresh, publish catalog, publisher, sharding, sign-and-pack, compatibility): 46 passed.
+- No device test and no bundle-size or launch measurement for this refresh. Pokémon revision 3, L4 and the offline-caching switches are untouched.
+
 # 2026-12-09 — Proactive offline caching: engineering closed
 
 - Owner closed the cache-first artwork workstream (#220) and kept PNG for Pokémon artwork. No further proactive artwork downloading or wider offline caching is planned now. Every switch and L4 stay off; the 300 MB and 60 MiB budgets and the January 5 v1 review are unchanged.

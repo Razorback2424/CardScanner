@@ -27,7 +27,7 @@ separate milestones. This table tracks them per game (2026-12-08):
 
 | Game | Implementation on `main` | Production activation | Device acceptance | Superseded path retired |
 | --- | --- | --- | --- | --- |
-| Yu-Gi-Oh! | Complete | Active (#128), revision 3 live | Waived for the initial activation; final Stage 3 pending | D2 done (#157); D5 and D6 deferred |
+| Yu-Gi-Oh! | Complete | Active (#128), revision 4 live | Waived for the initial activation; final Stage 3 pending | D2 done (#157); D5 and D6 deferred |
 | Magic | Complete | Active (#129), daily revisions | Waived for the initial activation; final Stage 3 pending | D3 done (#154, #158); D5 and D6 deferred |
 | Lorcana | Complete | Active (#151), revision 1 | Waived; final Stage 3 pending | D4 done (#165); D6 deferred |
 | One Piece | Complete (#141) | Active (#168), v2 revision 1 on the bundled signed seed | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
@@ -47,7 +47,7 @@ and needs O5. Functions, Firestore and App Check stay.
 | 3.6 · memory candidates G, H′, I (#96–#110) | Waived (O3, 2026-12-06) | Stacked drafts. The consolidated #110 conflicts with `main`. Measured simulator gain: about 487 → 426 MB peak. They are optimizations toward an aspirational target, not gates. See owner decision O3. |
 | 3.7 · Yu-Gi-Oh! authority cutover, collection upgrade test, offline relaunch | Complete except device evidence (waived, O2) | [#127](https://github.com/Razorback2424/CardScanner/pull/127) and the activation [#128](https://github.com/Razorback2424/CardScanner/pull/128) merged 2026-12-07. |
 | 3.7 · Yu-Gi-Oh! v2 revision 1 published and verified | Complete | #124; [handoff](yugioh-v2-first-publication.md). |
-| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 (Track B) | Complete | Builder, seed refresh and owned-printing checks (#131, #133–#135, #143). Revision 3 is live on both hosts with all 644 shards verified and the 149 historical quotes restored; Unlimited Inaba White Rabbit is the one approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the signed revision 3 seed (manifest `3ab1ed66…`); bundle +0.046%, no launch regression (simulator). |
+| 3.7 · Yu-Gi-Oh! recovery beyond revision 1 (Track B) | Complete | Builder, seed refresh and owned-printing checks (#131, #133–#135, #143). Revision 3 is live on both hosts with all 644 shards verified and the 149 historical quotes restored; Unlimited Inaba White Rabbit is the one approved exception. [#142](https://github.com/Razorback2424/CardScanner/pull/142) bundles the signed revision 3 seed (manifest `3ab1ed66…`); bundle +0.046%, no launch regression (simulator). Revision 4 (compact price scope, N3) is live on both hosts since 2026-12-09 and is the bundled seed (manifest `4377fdd0…`). |
 | 3.8 · Lorcana on the v2 channel | Activated, device gate waived for Lorcana | Both hosts serve signed revision 1 and [#151](https://github.com/Razorback2424/CardScanner/pull/151) enabled remote authority. See [C1 status](#c1--lorcana-status-2026-12-07). |
 | 3.8 · One Piece on the v2 channel | Complete (#141, #168) | Final signed v1 revision 9 (`5fe6bcd0…`) is live on R2 and backed up to Firebase; strict rollback readiness passed. [#141](https://github.com/Razorback2424/CardScanner/pull/141) (merged 2026-12-08) bundles revision 9 as the seed, generates its lossless 67-shard v2 seed, and adds the reader, shadow and authority coordinator, drills and shared-publisher support. Revision 1 is signed and published, and the scope is live. Activated by [#168](https://github.com/Razorback2424/CardScanner/pull/168) with the reduced device acceptance of 2026-12-08. See [C2 status](#c2--one-piece-status-2026-12-08). |
 | 3.9 · Pokémon on the v2 channel, including `finish-coverage.json` | Complete (#156, #160, #161, #169) | Live on the signed v1 pointer and snapshot. The sharder (#156), the reader, bootstrap, seed and publication path (#160) and the checklist migration (#161, with ReleaseLocal acceptance) are on `main`. The checklist migration makes the app read every checklist, finish evidence and finish certification file from the v2 seed or installed revision, carried as exact bytes, and stops bundling the v1 copies: the app is about 19 MB smaller. A revision that changes those files installs for the next launch. Revision 1 is signed and published; activated by [#169](https://github.com/Razorback2424/CardScanner/pull/169) after One Piece, with the reduced device acceptance of 2026-12-08. |
@@ -252,6 +252,14 @@ focused tests with zero failures and one live-price skip. The matched ReleaseLoc
 simulator bundle grew 0.046% and median launch to content initialization was
 4.970 s before and 4.863 s after. D2 still requires separate cleanup approval.
 
+On 2026-12-09 Yu-Gi-Oh! revision 4 added the compact price scope (N3) as
+one new metadata shard; printings are unchanged (689 sets, 48,059
+printings). It was published through the shared workflow
+([approved dry run 48405332040](https://github.com/Razorback2424/CardScanner/actions/runs/48405332040),
+[production run 48406342612](https://github.com/Razorback2424/CardScanner/actions/runs/48406342612))
+and is now the bundled seed. See the
+[production handoff](offline-catalog-production-handoff.md#yu-gi-oh-revision-4).
+
 The [production handoff](offline-catalog-production-handoff.md) records the
 completed publications and their original inputs. One Piece revision 9 and its
 price scope match on R2 and Firebase Hosting. The [strict rollback-readiness run](https://github.com/Razorback2424/CardScanner/actions/runs/47938217819) passed all three jobs. C2 can proceed using this signed release.
@@ -265,7 +273,7 @@ Change from the plan: the tool has no `--local` flag. Its commands run the same 
 Added 2026-12-07, owner-approved: local publication is a permanent supported fallback, for when Actions runners are unavailable or GitHub leaves runs queued that it will not cancel or delete. `scripts/publish_catalog_locally.sh` runs the existing workflow steps on the owner's Mac. It keeps the same approval, signed-input, ancestry, pointer-last and verification guards. A recorded GitHub write freeze replaces the Actions concurrency group. The procedure is in [Catalog delivery](../catalog-delivery.md#publication).
 
 Still open:
-- The first successful scheduled execution of [`market-price-publication.yml`](../../.github/workflows/market-price-publication.yml). The combined manual run passed primary R2 verification. Firebase and rollback verification for that build are tracked in the [remediation ledger](migration-remediation-ledger.md). The Yu-Gi-Oh! price projection verifies the pointer and manifest Ed25519 signatures and the shards named by the manifest. Compact metadata support is merged in #195. Active revision 3 uses the full tree until a signed successor supplies the compact projection. The legacy `yugioh/v1/market-price-scope.json` remains on R2 and in Firebase until D5.
+- The first successful scheduled execution of [`market-price-publication.yml`](../../.github/workflows/market-price-publication.yml). The combined manual run passed primary R2 verification. Firebase and rollback verification for that build are tracked in the [remediation ledger](migration-remediation-ledger.md). The Yu-Gi-Oh! price projection verifies the pointer and manifest Ed25519 signatures and the shards named by the manifest. Compact metadata support is merged in #195. Revision 4, live since 2026-12-09, supplies the compact projection. The legacy `yugioh/v1/market-price-scope.json` remains on R2 and in Firebase until D5.
 - Archiving the per-game hosting sections under `docs/legacy/`.
 
 ## Owner decisions and actions

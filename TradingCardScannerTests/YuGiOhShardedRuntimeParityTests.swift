@@ -284,7 +284,7 @@ final class YuGiOhShardedRuntimeParityTests: XCTestCase {
             XCTAssertEqual(seedManifest.payload.legacyV1AnchorSHA256, CatalogChannelWire.sha256Hex(v1Bytes))
         } else {
             // A refreshed seed bundles a later signed revision, which keeps revision 1's v1 anchor.
-            XCTAssertEqual(seedManifest.payload.revision, 3)
+            XCTAssertEqual(seedManifest.payload.revision, 4)
             XCTAssertEqual(
                 seedManifest.payload.legacyV1AnchorSHA256,
                 "5e57fcc0df7d9011c6c1934b7fbb2ef53313f4fcdd2324906cef9d43353dc5c4"
