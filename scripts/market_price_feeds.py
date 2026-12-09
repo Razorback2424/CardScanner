@@ -172,15 +172,23 @@ def catalog_scope(repo, site, game, *, namespace=None):
     return scope_document(game, revision, catalog_bytes, pointer_bytes, rows)
 
 
-def scope_document(game, revision, catalog_bytes, pointer_bytes, rows):
+def grouped_price_rows(rows):
     groups = {}
     for group, product, lane in rows:
         groups.setdefault(group, {}).setdefault(product, set()).add(lane)
+    return [[group, [[product, sorted(lanes)] for product, lanes in sorted(products.items())]]
+            for group, products in sorted(groups.items())]
+
+
+def bind_scope_groups(game, revision, catalog_bytes, pointer_bytes, groups):
     document = {"schemaVersion": 1, "game": game, "revision": revision, "catalogSHA256": digest(catalog_bytes),
                 "pointerSHA256": digest(pointer_bytes) if pointer_bytes is not None else None,
-                "groups": [[group, [[product, sorted(lanes)] for product, lanes in sorted(products.items())]]
-                           for group, products in sorted(groups.items())]}
+                "groups": groups}
     return packed(document)
+
+
+def scope_document(game, revision, catalog_bytes, pointer_bytes, rows):
+    return bind_scope_groups(game, revision, catalog_bytes, pointer_bytes, grouped_price_rows(rows))
 
 
 ED25519_PUBLIC_DER_PREFIX = bytes.fromhex("302a300506032b6570032100")
@@ -241,16 +249,12 @@ def verified_envelope_payload(raw, keys, game, max_bytes):
 def yugioh_v2_scope(fetch):
     """Project the price scope from R2's active Yu-Gi-Oh! v2 catalog.
 
-    The v2 publication carries no scope object, so this rebuilds one from
-    the approved pointer and the manifest it names. Both signatures are
-    verified against the app's pinned keys (audit N2). Every shard is then
-    hash-verified against the manifest and globally validated. The result is
-    bound to the pointer bytes, so a later pointer change is detected exactly
-    as it is for a published scope.
+    New releases bind the compact price groups in the signed metadata shard.
+    Earlier revisions still verify and assemble their complete signed tree.
     """
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
-    from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, verify_sharded_tree
+    from catalog_sharding import limits_for_game, validate_pointer_manifest_pair, validate_pointer_payload, verify_sharded_tree
     from yugioh_catalog_v2 import validate_yugioh_v2_assembled
 
     keys = yugioh_pinned_keys()
@@ -258,12 +262,29 @@ def yugioh_v2_scope(fetch):
     pointer = json.loads(verified_envelope_payload(pointer_bytes, keys, "yugioh", MAX_V2_POINTER_BYTES))
     if pointer.get("game") != "yugioh" or pointer.get("status") != "approved":
         raise ValueError("The R2 Yu-Gi-Oh v2 pointer is not an approved Yu-Gi-Oh release")
+    limits = limits_for_game("yugioh")
+    validate_pointer_payload(pointer, limits=limits)
     manifest_path = pointer["manifestPath"]
     if manifest_path != f"{YUGIOH_V2_NAMESPACE}/manifests/{pointer['manifestSHA256']}.json":
         raise ValueError("Invalid Yu-Gi-Oh v2 manifest path")
     manifest_bytes = fetch(f"{R2_ORIGIN}/{manifest_path}", pointer["manifestBytes"])
     manifest = json.loads(verified_envelope_payload(manifest_bytes, keys, "yugioh", pointer["manifestBytes"]))
-    validate_pointer_manifest_pair(pointer, manifest, manifest_bytes)
+    validate_pointer_manifest_pair(pointer, manifest, manifest_bytes, limits=limits)
+    if "priceScopeVersion" in manifest["summary"]:
+        if type(manifest["summary"]["priceScopeVersion"]) is not int or manifest["summary"]["priceScopeVersion"] != 1:
+            raise ValueError("Unsupported Yu-Gi-Oh v2 price scope version")
+        entry = next((shard for shard in manifest["shards"] if shard["id"] == "meta"), None)
+        if entry is None or entry["kind"] != "metadata":
+            raise ValueError("Missing Yu-Gi-Oh v2 price scope metadata")
+        raw = fetch(f"{R2_ORIGIN}/{entry['path']}", entry["bytes"])
+        if len(raw) != entry["bytes"] or digest(raw) != entry["sha256"]:
+            raise ValueError("Yu-Gi-Oh v2 price scope metadata failed its integrity check")
+        metadata = json.loads(raw)
+        if metadata.get("schemaVersion") != 2 or "priceGroups" not in metadata:
+            raise ValueError("Missing Yu-Gi-Oh v2 price groups")
+        scope = bind_scope_groups("yugioh", pointer["revision"], manifest_bytes, pointer_bytes, metadata["priceGroups"])
+        validate_catalog_scope(scope, "yugioh")
+        return scope
     if len(manifest["shards"]) > MAX_V2_SHARDS:
         raise ValueError("The Yu-Gi-Oh v2 manifest names too many shards")
     with tempfile.TemporaryDirectory(prefix="yugioh-v2-scope-") as scratch:
@@ -282,7 +303,7 @@ def yugioh_v2_scope(fetch):
             list(pool.map(download, manifest["shards"]))
         # As for One Piece v2 prices: the manifest is bound to the approved
         # pointer by size and SHA-256, and every shard by its manifest hash.
-        verified, shards = verify_sharded_tree(root, manifest_path=target, limits=limits_for_game("yugioh"),
+        verified, shards = verify_sharded_tree(root, manifest_path=target, limits=limits,
                                                allow_unverified_envelope_structure=True)
         catalog = validate_yugioh_v2_assembled(verified, shards)
     return scope_document("yugioh", pointer["revision"], manifest_bytes, pointer_bytes, yugioh_rows(catalog))

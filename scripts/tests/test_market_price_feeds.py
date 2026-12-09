@@ -68,7 +68,7 @@ def fixture_envelope(payload, key_id="yugioh-fixture"):
                                      "signature": base64.urlsafe_b64encode(signature).decode().rstrip("=")})
 
 
-def yugioh_v2_objects():
+def yugioh_v2_objects(*, include_price_scope=False):
     """A small approved Yu-Gi-Oh! v2 release laid out as R2 serves it."""
     import importlib.util
     import catalog_sharding as sharding
@@ -82,7 +82,8 @@ def yugioh_v2_objects():
                          {"12206212": ["Harpie's Brother"]}, {}, "2026-10-20T00:00:00Z", floor=1,
                          price_provenance={1: {"h": "a" * 64, "s": "2026-10-20T00:00:00Z", "st": "capturedAt"}})[0]
     manifest, shards = ygo_v2.build_yugioh_v2_from_v1(seed, revision=3, status="approved", review_id="fixture-review",
-                                                      legacy_v1_anchor_sha256="b" * 64, strict=False)
+                                                      legacy_v1_anchor_sha256="b" * 64, strict=False,
+                                                      include_price_scope=include_price_scope)
     manifest_bytes = fixture_envelope(manifest)
     manifest_sha = sharding.sha256_hex(manifest_bytes)
     pointer = {key: manifest[key] for key in sharding.POINTER_ALL_KEYS if key in manifest}
@@ -105,6 +106,32 @@ def r2_objects(objects):
 
 
 class MarketPriceFeedTests(unittest.TestCase):
+    def test_compact_yugioh_scope_verifies_exact_groups_without_fetching_set_shards(self):
+        import catalog_sharding as sharding
+        import yugioh_catalog_v2 as ygo_v2
+
+        old_seed, _ = yugioh_v2_objects()
+        _, objects = yugioh_v2_objects(include_price_scope=True)
+        pointer = feeds.envelope_payload(json.loads(objects["yugioh/v2/current.json"]))
+        manifest = feeds.envelope_payload(json.loads(objects[pointer["manifestPath"]]))
+        metadata = next(entry for entry in manifest["shards"] if entry["id"] == "meta")
+        minimal = {key: objects[key] for key in ("yugioh/v2/current.json", pointer["manifestPath"], metadata["path"])}
+        with patch.object(feeds, "yugioh_pinned_keys", return_value=fixture_keys()):
+            scope = json.loads(feeds.yugioh_v2_scope(r2_objects(minimal)))
+            self.assertEqual(scope["groups"], feeds.grouped_price_rows(feeds.yugioh_rows(old_seed)))
+            self.assertEqual(scope["pointerSHA256"], feeds.digest(minimal["yugioh/v2/current.json"]))
+            minimal[metadata["path"]] = minimal[metadata["path"]].replace(b'"priceGroups"', b'"PriceGroups"')
+            with self.assertRaisesRegex(ValueError, "failed its integrity check"):
+                feeds.yugioh_v2_scope(r2_objects(minimal))
+
+        # The signer-side tree validator also rejects an internally inconsistent scope.
+        altered = {entry["id"]: objects[entry["path"]] for entry in manifest["shards"]}
+        meta = json.loads(altered["meta"])
+        meta["priceGroups"] = []
+        altered["meta"] = sharding.canonical_bytes(meta)
+        with self.assertRaisesRegex(ValueError, "does not match the verified printings"):
+            ygo_v2.validate_yugioh_v2_assembled(manifest, altered, strict=False)
+
     def test_backup_keeps_r2_legacy_yugioh_scope_after_the_seed_moves_to_v2(self):
         """Reproduces run 48152829736: the backup projected yugioh/v1 from the
         bundled seed (now a v2 revision), so confirm-r2-scopes refused it."""

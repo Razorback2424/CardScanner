@@ -245,7 +245,13 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
     if (firebase_doc.get("firestore") or {}).get("rules") != "pricing-proxy/firestore.rules":
         raise ValueError("firebase.json must preserve the pricing-proxy Firestore rules")
 
-    hosting_rules = r2.HostingRules(firebase_doc)
+    # The R2 publisher reads its own rules file. Until Firebase Hosting retires,
+    # firebase.json must serve exactly the same headers for the rollback host.
+    rules_doc = json.loads(Path(r2.DEFAULT_HOSTING_RULES).read_text())
+    for key in ("ignore", "headers"):
+        if target.get(key) != rules_doc.get(key):
+            raise ValueError(f"firebase.json hosting {key} differs from publisher/r2-hosting-rules.json")
+    hosting_rules = r2.HostingRules.load()
     immutable = "public,max-age=31536000,immutable"
     json_utf8 = "application/json; charset=utf-8"
     text_utf8 = "text/plain; charset=utf-8"
@@ -288,7 +294,7 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
     for rel, (ctype, ccontrol, expected_tier) in expected_paths.items():
         actual_ctype, actual_ccontrol = hosting_rules.headers(rel)
         if (actual_ctype, actual_ccontrol) != (ctype, ccontrol):
-            raise ValueError(f"firebase.json headers mismatch for {rel}: got {(actual_ctype, actual_ccontrol)}, "
+            raise ValueError(f"Hosting rule headers mismatch for {rel}: got {(actual_ctype, actual_ccontrol)}, "
                              f"expected {(ctype, ccontrol)}")
         actual_tier = r2.tier(rel, actual_ccontrol)
         if actual_tier != expected_tier:
@@ -296,7 +302,7 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
 
     # Firebase-specific v2 history file must keep its no-cache header for rollback deploys.
     if hosting_rules.headers("market-prices/v2/history.json") != (json_utf8, "no-cache"):
-        raise ValueError("firebase.json must keep no-cache on market-prices/v2/history.json")
+        raise ValueError("Hosting rules must keep no-cache on market-prices/v2/history.json")
 
     # Validate Cloudflare Cache Rules specification
     cf_doc = json.loads(Path(rules_path).read_text())
@@ -757,12 +763,12 @@ def _aws_r2_helpers(bucket, account_id):
 def verify_live(origin=ALLOWED_STAGING_ORIGIN, *, fetch=fetch_canonical,
                 probe_missing=False, put_object=None, delete_object=None,
                 inspect_rules=False, zone_id=None, read_token=None,
-                firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES,
+                hosting_rules_path=r2.DEFAULT_HOSTING_RULES, rules_path=DEFAULT_RULES,
                 sleep=time.sleep):
     origin = origin.rstrip("/")
     if origin != ALLOWED_STAGING_ORIGIN:
         raise ValueError(f"Live verification is restricted to staging origin {ALLOWED_STAGING_ORIGIN}")
-    hosting_rules = r2.HostingRules.load(firebase_path)
+    hosting_rules = r2.HostingRules.load(hosting_rules_path)
     report = {
         "origin": origin,
         "checkedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -956,7 +962,9 @@ def main(argv=None):
 
     live_cmd = commands.add_parser("live", help="Verify live staging cache behavior against R2 staging")
     live_cmd.add_argument("--origin", default=ALLOWED_STAGING_ORIGIN)
-    live_cmd.add_argument("--firebase-config", type=Path, default=DEFAULT_FIREBASE)
+    live_cmd.add_argument("--hosting-rules", "--firebase-config", dest="hosting_rules", type=Path,
+                          default=r2.DEFAULT_HOSTING_RULES,
+                          help="Header rules (default publisher/r2-hosting-rules.json; a firebase.json also works)")
     live_cmd.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     live_cmd.add_argument("--probe-missing-object", action="store_true",
                           help="Run authorized staging missing-object negative-cache probe (requires R2 creds)")
@@ -1011,7 +1019,7 @@ def main(argv=None):
             inspect_rules=args.inspect_cloudflare_rules,
             zone_id=args.cloudflare_zone_id,
             read_token=args.cloudflare_rules_read_token,
-            firebase_path=args.firebase_config,
+            hosting_rules_path=args.hosting_rules,
             rules_path=args.rules,
         )
         if args.report:

@@ -113,7 +113,7 @@ META_SHARD_REQUIRED = frozenset({
     "incompleteCodes",
     "autoEligibleCodes",
 })
-META_SHARD_ALLOWED = META_SHARD_REQUIRED | frozenset({"referenceInventory"})
+META_SHARD_ALLOWED = META_SHARD_REQUIRED | frozenset({"referenceInventory", "priceGroups"})
 
 CARDS_SHARD_KEYS = frozenset({"schemaVersion", "cards"})
 
@@ -209,6 +209,7 @@ def build_yugioh_v2_from_v1(
     checkpoint_base_sha256: str | None = None,
     legacy_v1_anchor_sha256: str | None = None,
     ancestors: Mapping[str, str] | None = None,
+    include_price_scope: bool = False,
     strict: bool = True,
     limits: CatalogV2Limits | None = None,
 ) -> tuple[dict[str, Any], dict[str, bytes]]:
@@ -342,6 +343,10 @@ def build_yugioh_v2_from_v1(
             context="yugioh.referenceInventory",
         )
         meta_doc["referenceInventory"] = ref_inv
+    if include_price_scope:
+        from market_price_feeds import grouped_price_rows, yugioh_rows
+
+        meta_doc["priceGroups"] = grouped_price_rows(yugioh_rows(document))
 
     cards_doc = {
         "schemaVersion": 2,
@@ -402,6 +407,8 @@ def build_yugioh_v2_from_v1(
         "printingCount": sum(len(rows) for rows in printings_by_g.values()),
         "referencePrintingCount": sum(len(rows) for rows in refs_by_g.values()),
     }
+    if include_price_scope:
+        summary["priceScopeVersion"] = 1
     manifest = build_manifest_payload(
         game=GAME,
         revision=revision,
@@ -643,6 +650,14 @@ def validate_yugioh_v2_assembled(
         "printingCount": len(reassembled_printings),
         "referencePrintingCount": len(reassembled_refs),
     }
+    if "priceGroups" in meta_doc:
+        from market_price_feeds import grouped_price_rows, yugioh_rows
+
+        expected_summary["priceScopeVersion"] = 1
+        expected_groups = grouped_price_rows(yugioh_rows({"printings": reassembled_printings,
+                                                        "referencePrintings": reassembled_refs}))
+        if canonical_bytes(meta_doc["priceGroups"]) != canonical_bytes(expected_groups):
+            raise ValueError("Yu-Gi-Oh! price scope does not match the verified printings and editions")
     if summary != expected_summary:
         raise ValueError(f"Manifest summary {summary!r} does not match assembled counts {expected_summary!r}")
 
@@ -748,6 +763,7 @@ def hosted_seed_build_arguments(payload: Mapping[str, Any]) -> dict[str, Any]:
         "checkpoint_base_sha256": payload.get("checkpointBaseSHA256"),
         "legacy_v1_anchor_sha256": payload["legacyV1AnchorSHA256"],
         "ancestors": payload.get("ancestors"),
+        "include_price_scope": payload["summary"].get("priceScopeVersion") == 1,
     }
 
 
@@ -881,6 +897,8 @@ def main(argv: list[str] | None = None) -> int:
     build_p.add_argument("--revision", type=int, default=1)
     build_p.add_argument("--status", default="bundled")
     build_p.add_argument("--review-id", default=None)
+    build_p.add_argument("--with-price-scope", action="store_true",
+                         help="Bind compact price groups in the manifest's metadata shard")
     build_p.add_argument("--bundled-v1", type=Path,
                          help="Anchor an approved release to the exact v1 bytes used by the app")
     build_p.add_argument("--parent-manifest", type=Path,
@@ -961,6 +979,7 @@ def main(argv: list[str] | None = None) -> int:
                 status=args.status,
                 review_id=args.review_id,
                 legacy_v1_anchor_sha256=legacy_anchor,
+                include_price_scope=args.with_price_scope,
                 **ancestry,
             )
         if args.app_bundle:

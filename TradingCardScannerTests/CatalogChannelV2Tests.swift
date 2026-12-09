@@ -573,6 +573,20 @@ final class BoundedCatalogDownloaderTests: XCTestCase {
 }
 
 final class CatalogShardStoreTests: XCTestCase {
+    private actor DownloadProbe {
+        private(set) var ids: [String] = []
+        private var active = 0
+        private(set) var peak = 0
+
+        func begin(_ id: String) {
+            ids.append(id)
+            active += 1
+            peak = max(active, peak)
+        }
+
+        func end() { active -= 1 }
+    }
+
     private var root: URL!
     private let referenceNow = ISO8601DateFormatter().date(from: "2026-10-20T01:00:00Z")!
 
@@ -622,9 +636,9 @@ final class CatalogShardStoreTests: XCTestCase {
             safetyMarginBytes: 1_024,
             freeDiskSpaceBytes: { _ in 100 * 1_024 * 1_024 }
         )
-        var downloadedIDs: [String] = []
+        let initialDownloads = DownloadProbe()
         let initial = try await store.stage(manifest: verifiedManifest) { entry, dest in
-            downloadedIDs.append(entry.id)
+            await initialDownloads.begin(entry.id)
             let data = bytesByID[entry.id]!
             try data.write(to: dest, options: .atomic)
             return DownloadedCatalogFile(
@@ -634,6 +648,7 @@ final class CatalogShardStoreTests: XCTestCase {
                 response: HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
             )
         }
+        let downloadedIDs = await initialDownloads.ids
         XCTAssertEqual(Set(downloadedIDs), ["meta", "set:1"])
         XCTAssertEqual(initial.reusedShardCount, 0)
         XCTAssertEqual(initial.downloadedShardCount, 2)
@@ -648,9 +663,9 @@ final class CatalogShardStoreTests: XCTestCase {
         let corruptManifestURL = try await store.manifestFileURL(sha256: verifiedManifest.manifestEnvelopeSHA256)
         try Data("CORRUPT-MANIFEST".utf8).write(to: corruptManifestURL, options: .atomic)
 
-        downloadedIDs.removeAll()
+        let repairedDownloads = DownloadProbe()
         let repaired = try await store.stage(manifest: verifiedManifest) { entry, dest in
-            downloadedIDs.append(entry.id)
+            await repairedDownloads.begin(entry.id)
             let data = bytesByID[entry.id]!
             try data.write(to: dest, options: .atomic)
             return DownloadedCatalogFile(
@@ -660,7 +675,8 @@ final class CatalogShardStoreTests: XCTestCase {
                 response: HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
             )
         }
-        XCTAssertEqual(downloadedIDs, ["set:1"], "Only corrupted shard is redownloaded; intact meta shard is reused")
+        let repairedIDs = await repairedDownloads.ids
+        XCTAssertEqual(repairedIDs, ["set:1"], "Only corrupted shard is redownloaded; intact meta shard is reused")
         XCTAssertEqual(repaired.reusedShardCount, 1)
         XCTAssertEqual(repaired.downloadedShardCount, 1)
         XCTAssertEqual(repaired.repairedShardCount, 1)
@@ -671,6 +687,37 @@ final class CatalogShardStoreTests: XCTestCase {
             maximumBytes: 1_024 * 1_024
         )
         XCTAssertEqual(loadedManifest, bundle.manifestBytes)
+    }
+
+    func testDownloadsOverlapWithBoundedConcurrency() async throws {
+        let (priv, pub) = try ChannelV2Fixture.rfc8032Keys()
+        let shards = (1...12).map { index in
+            ChannelV2Fixture.makeShard(id: "set:\(index)", kind: .set, partitionKey: String(index),
+                                       body: Data("{\"set\":\(index)}".utf8))
+        }
+        let bytesByID = Dictionary(uniqueKeysWithValues: shards.map { ($0.entry.id, $0.bytes) })
+        let bundle = try ChannelV2Fixture.signedManifestAndPointer(revision: 1, shards: shards.map(\.entry), privateKey: priv)
+        let manifest = try CatalogChannelWire.verifyManifestEnvelope(bundle.manifestBytes, expectedGame: "yugioh",
+            keys: ["yugioh-production-k1": pub], now: referenceNow)
+        let store = CatalogShardStore(rootURL: root, safetyMarginBytes: 0, freeDiskSpaceBytes: { _ in 1_000_000 })
+        let probe = DownloadProbe()
+        let started = ContinuousClock.now
+        let staged = try await store.stage(manifest: manifest) { entry, destination in
+            await probe.begin(entry.id)
+            try await Task.sleep(for: .milliseconds(50))
+            await probe.end()
+            let data = try XCTUnwrap(bytesByID[entry.id])
+            try data.write(to: destination)
+            let response = try XCTUnwrap(HTTPURLResponse(url: URL(string: "https://catalog.invalid/\(entry.path)")!,
+                statusCode: 200, httpVersion: nil, headerFields: nil))
+            return DownloadedCatalogFile(url: destination, byteCount: data.count,
+                sha256: CatalogChannelWire.sha256Hex(data), response: response)
+        }
+        let peak = await probe.peak
+        print("Shard staging: \(staged.downloadedShardCount) shards, peak \(peak), elapsed \(started.duration(to: .now))")
+        XCTAssertEqual(staged.downloadedShardCount, shards.count)
+        XCTAssertGreaterThan(peak, 1)
+        XCTAssertLessThanOrEqual(peak, 4)
     }
 
     func testGarbageCollectionProtectsActiveReaderAndStagingPins() async throws {
