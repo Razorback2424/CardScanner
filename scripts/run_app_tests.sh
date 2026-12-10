@@ -12,7 +12,9 @@
 #   full       everything
 #
 # Environment:
-#   DERIVED_DATA   build products; required, and must be on an external volume
+#   DERIVED_DATA   build products; required, and must be on an external volume. Reuse the
+#                  workstream's persistent folder, e.g. <SSD>/TradingCardScannerDerivedData/<workstream>/DebugRemoteLocal,
+#                  so the build step is incremental rather than clean.
 #   RESULTS_DIR    result bundles, logs and memory samples (default: $DERIVED_DATA/../test-results)
 #   DEVICE_ID      simulator UDID to clone for workers (required)
 #   WORKERS        parallel worker count (default 4)

@@ -1,3 +1,39 @@
+# 2026-12-09 — Build performance: eager test compilation, parallel seed scripts, persistent DerivedData
+
+The investigation measured local build times on the M1 Pro (8 cores, 16 GB) with DerivedData on the external SSD. Builds used the ProfileLocal `build-for-testing` path (DebugRemoteLocal) on an iPhone 17 / iOS 27.0 simulator, from `c7943b43`.
+
+**Findings.**
+- A clean build took 128–144 s, with CPU about 60% busy on average.
+- The test target could not start compiling until the app's four seed-generating Run Script phases had finished. Xcode turns eager compilation off for a target that depends on one with script phases. Those phases also ran one after another.
+- The app's largest 24-file compile batch also ran alone for about 30 s at the end of its compile.
+- Memory and disk were not limits: no swap-outs, at least 41% memory free, and about 18 MB/s of disk I/O.
+- An earlier 20-minute clean build happened under unusual machine load and is excluded.
+- An incremental build after editing one view took about 20 s.
+
+**Measured alternatives, not adopted.**
+- Compiling each file separately took 98 s, and 8-file batches took 87 s. Neither beat the adopted settings alone (86 s).
+- Running 6 parallel jobs took 88 s and 4 jobs took 110 s, so Xcode's default of 8 stays.
+- Xcode compilation caching gave no Swift cache hits across DerivedData folders without prefix mapping. It was not pursued.
+
+**Change.** The project-level build settings now set `EAGER_COMPILATION_ALLOW_SCRIPTS = YES` and `FUSE_BUILD_SCRIPT_PHASES = YES`. No source, script, or build-phase content changed.
+
+**Verification.**
+- A clean `build-for-testing` took 88 s, down from 128–144 s.
+- Generated seed folders are byte-identical to the baseline build: Yu-Gi-Oh! 645 files, Lorcana v2 21, One Piece v2 68, Pokémon v2 205.
+- All other resources match except `Assets.car`, which differs between baseline builds too, and the test binary.
+- A no-op rebuild reruns nothing.
+- Touching `scripts/catalog_sharding.py` reruns all four seed scripts, compiles no Swift, and produces identical seeds.
+- The first rebuild after a clean build reran the four scripts once (about 10 s) without changing their output.
+- `test-without-building` passed 56 of 56 tests across `PokemonCatalogV2Tests`, `OnePieceCatalogV2Tests`, `LorcanaCatalogV2Tests`, `YuGiOhShardedRuntimeParityTests`, and `CollectionPrintingBaselineTests`. That is a filtered run.
+- An unsigned ReleaseLocal build for a generic iOS device succeeded in 304 s. It still uses whole-module `-O`, with the same seed file counts.
+- Simulator and unsigned device builds only; no signed device install or release claim.
+
+**Not changed (follow-ups).** Two type-check hotspots remain:
+- `SealedBrowseViews.swift:1066` (`body`, 15.6 s)
+- `CollectionCardDetailView.swift:833` (`#Predicate`, 14.1 s)
+
+Workflow rules for persistent DerivedData folders, separate configurations, and build-once/test-many runs are now in `AGENTS.md` and `TradingCardScannerTests/AGENTS.md`.
+
 # 2026-12-09 — Daily feed freshness, unchanged-publication coverage and publication schedule
 
 After the `ae60daf9` install, Portfolio showed "Includes stale prices" with 1,098 of 1,247 holdings checked and 149 carried forward. Read-only analysis of the post-install copy:
