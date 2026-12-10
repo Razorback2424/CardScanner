@@ -1,3 +1,16 @@
+# 2026-12-10 — Installation candidate `a4ba0f9b` installed on the owner's iPhone
+
+- Candidate: `main` `a4ba0f9b`: `ae60daf9` plus #224 (36-hour TCGCSV freshness window, unchanged-publication coverage) and #225 (build settings). No catalog, schema or control changes. Drafts #215 and #216 are excluded as unfinished.
+- Validation (ProfileLocal DebugRemoteLocal, iPhone 17 / iOS 27.0 simulator): 19 classes covering the five catalogs, pricing, Portfolio, prefetch controls and view construction. 586 run, 3 skipped, 1 failure. The failure was `MagicOfflinePriceTableTests.testPeakStorageOfAReplacementStaysInsideTheCharge`, whose storage sampler recorded nothing under full-run load. Its class then passed twice alone (19 run, 1 opt-in skip each), and the code it covers is unchanged since `ae60daf9`.
+- Build: signed ReleaseLocal (whole-module `-O`), `com.seankeller.CardScanner`, team `D4X943SP8Z`, `LOCAL_ONLY_SIGNING NO_CLOUDKIT`. Every `OFFLINE_PREFETCH_*` is empty and L4 `distributionCleared` is false. The profile expires 2026-12-12.
+- Installed in place with the backup-verified installer. Backup: `T7/CardScannerDeviceBackups/20261210-065127` (3,522 files checksummed). An earlier attempt the night before stopped because the phone was locked; nothing was installed then.
+- Active catalogs after launch: Pokémon r2, Magic r2 (hosted), One Piece r1, Yu-Gi-Oh! r4, Lorcana r1.
+- Data:
+  - Both stores pass `integrity_check`.
+  - Unchanged: collected cards 1,247, activity 2,780, inventory events 2,829, price records 1,530, reference quotes 1,532, product identities 655.
+  - Non-price fields of cards, inventory and activity are identical.
+  - Normal refresh growth: daily closes 120 → 121, price-check days +1,245, price observations +758. Two product identities got new resolve and fallback-check timestamps.
+
 # 2026-12-09 — Build performance: eager test compilation, parallel seed scripts, persistent DerivedData
 
 The investigation measured local build times on the M1 Pro (8 cores, 16 GB) with DerivedData on the external SSD. Builds used the ProfileLocal `build-for-testing` path (DebugRemoteLocal) on an iPhone 17 / iOS 27.0 simulator, from `c7943b43`.
