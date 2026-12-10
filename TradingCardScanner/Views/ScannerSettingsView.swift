@@ -207,9 +207,14 @@ private struct SettingsContentView: View {
                     Text("Catalog health, price audits, and support exports.")
                 }
 
-                Section("About") {
+                Section {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
                     LabeledContent("Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—")
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("ScanStash is an independent app, not affiliated with or endorsed by TCGplayer or any card game publisher. Market prices are informational estimates from the source shown with each price.")
+                        .accessibilityIdentifier("settings-about-independence-notice")
                 }
             }
             .navigationTitle("Settings")
