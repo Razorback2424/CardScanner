@@ -57,11 +57,17 @@ Example for a precision-editor change: `-only-testing:TradingCardScannerTests/Ce
 
 ## Running
 
-Use the ProfileLocal scheme for local tests, with derived data and the result bundle on the external SSD per the root guide.
+Use the ProfileLocal scheme for local tests. Keep derived data and result bundles on the external SSD, in the workstream's persistent folder (see the root guide). Build once, then run selected classes without rebuilding:
 
 ```bash
-xcodebuild test -project TradingCardScanner.xcodeproj -scheme TradingCardScanner-ProfileLocal -destination "platform=iOS Simulator,id=<SIMULATOR_ID>" -derivedDataPath "<SSD>/TradingCardScannerDerivedData/<run>" -resultBundlePath "<SSD>/TradingCardScannerDerivedData/<run>.xcresult" -only-testing:TradingCardScannerTests/<Class>
+xcodebuild build-for-testing -project TradingCardScanner.xcodeproj -scheme TradingCardScanner-ProfileLocal -destination "platform=iOS Simulator,id=<SIMULATOR_ID>" -derivedDataPath "<SSD>/TradingCardScannerDerivedData/<workstream>/DebugRemoteLocal"
 ```
+
+```bash
+xcodebuild test-without-building -project TradingCardScanner.xcodeproj -scheme TradingCardScanner-ProfileLocal -destination "platform=iOS Simulator,id=<SIMULATOR_ID>" -derivedDataPath "<SSD>/TradingCardScannerDerivedData/<workstream>/DebugRemoteLocal" -resultBundlePath "<SSD>/TradingCardScannerDerivedData/<workstream>/results/<run>.xcresult" -only-testing:TradingCardScannerTests/<Class>
+```
+
+After a source change, rerun `build-for-testing` against the same folder; it rebuilds incrementally.
 
 Select classes (or `<Class>/<testMethod>`) by changed behavior; widen to neighboring suites when the change crosses a boundary named in the source guides.
 
