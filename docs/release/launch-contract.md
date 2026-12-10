@@ -11,6 +11,9 @@ subscription beyond the selected paid JustTCG plan a prelaunch prerequisite. App
 cache and global quota controls remains mandatory. The unresolved third-party
 pricing-rights risk is documented below; this decision is not proof of licensing
 compliance or App Store approval.
+**TCGCSV pricing posture — 2026-12-10:** L1 closed for v1.0, residual risk
+accepted; affirmative TCGplayer permission is not a release prerequisite. See
+[the decision](#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10).
 **Owner-choice amendment — 2026-11-24:** adds the product bar below the
 finish line, the [fallback log](fallback-log.md), finding intake and bounded
 review rules (§6), a fallback-log condition on G06, and the Trade Analyzer
@@ -147,7 +150,96 @@ implementation proposal. Its Firebase architecture remains undecided; a shared
 cache, global quota enforcement, commercially paid JustTCG, and no-customer-key
 access are mandatory for launch regardless of the selected hosting stack.
 
+### TCGCSV pricing posture for v1.0 — owner decision (2026-12-10)
+
+**This is the authoritative current decision on TCGCSV-derived pricing.** It
+reinstates the [2026-11-21 launch-first posture](#launch-first-existing-source-decision-and-acknowledged-risk-2026-11-21)
+with the refinements below, and supersedes the 2026-12-09 disposition that
+made gate L1 a public-release blocker. Gate table:
+[commercial data-use gates](../plans/release_followups.md#commercial-data-use-release-gates).
+
+**Decision.** ScanStash v1.0 keeps TCGCSV as an existing source of numeric
+market prices and the product mappings tied to them. **L1 — Closed for v1.0 —
+residual risk accepted.** Affirmative written permission from TCGplayer is not a
+prerequisite for initial public release; stronger commercial licensing is a
+post-launch scaling milestone. Do not replace working pricing infrastructure
+solely because affirmative upstream authorization has not been obtained.
+
+**What this is not.** A documented business-risk acceptance, not a legal
+opinion. Do not describe TCGplayer-derived data as affirmatively licensed,
+legally cleared or approved by TCGplayer. Do not record enforcement
+probabilities, definitive conclusions about copyright protection, or claims
+that the arrangement is immune from challenge.
+
+**Rationale.** ScanStash consumes publicly available information through
+TCGCSV, whose maintainer permits use of the service. TCGplayer's API agreement
+governs its own licensees; ScanStash's downstream use does not by itself make
+ScanStash a party to it. Numeric market prices and factual statistics have a
+credible argument for limited copyright protection, although proprietary
+estimates, creative compilations and particular collection or distribution
+methods can raise other considerations. Absence of affirmative permission is
+not an established prohibition of this use. App Review, upstream continuity and
+rights-holder objections remain real residual risks. Requiring affirmative
+permission first could delay launch indefinitely without a proportionate
+benefit.
+
+**TCGCSV usage evidence (for App Review questions).** TCGCSV's
+[FAQ](https://tcgcsv.com/faq) permits fetching its cached JSON and asks for an
+identifiable User-Agent ([review](../research/lorcana-pricing-review.md#provider-access-and-observation-scope)).
+Its [usage guidelines](https://tcgcsv.com/docs) ask that user-facing apps not
+request it directly but ingest into a separately stored source
+([review](../audits/feature-completeness-review-2026-10-29.md)). The app now
+reads prices only from ScanStash's own hosted feed
+(`TCGCSVProductPriceSource.baseURL` accepts only ScanStash catalog hosts and
+`isPermitted` rejects `tcgcsv.com`). Re-capture the dated pages when assembling
+submission notes.
+
+**Launch guardrails.**
+
+| Guardrail | Requirement | Current state (2026-12-10 review) |
+| --- | --- | --- |
+| A. Pricing separate from artwork | TCGCSV is used for numeric prices and product identity. Prefer game catalog artwork and local captures over TCGplayer's image CDN where a straightforward substitute exists. Artwork rights stay under L5. | Direct TCGplayer CDN artwork remains for Yu-Gi-Oh! (no other image source in the catalog), finish-specific Pokémon printings (TCGdex images are per card, not per finish, so substituting would show the wrong treatment), 45 Lorcana printings and JustTCG/artwork fallbacks. No substitution is available without losing image quality or completeness; no migration is undertaken. Recorded in the [artwork design](../plans/offline-card-details-artwork.md#licensing-l5). |
+| B. Provider independence | Keep the normalized price schema, provider abstractions, signed catalog mappings, hosted delivery, dated cached prices and graceful unavailable-provider handling. | Satisfied. Prices reach the app only through ScanStash's hosted feed, so withdrawing the feed from our host stops TCGCSV-derived pricing **without an app update**; holdings, identities and dated cached prices remain and missing prices show as unpriced ([R3](../plans/migration-remediation-ledger.md)). An empty `TCGCSV_PRICE_BASE_URL` disables it in a build. Replacing the upstream behind the hosted feed needs publisher work; whether the app also needs an update depends on whether the replacement fits the existing feed format, so no update-free migration is promised. |
+| C. Branding and attribution | Independent app; no implied affiliation or endorsement; accurate source attribution; prices described as informational estimates; no misleading trademark use; internal provenance kept. | Prices are labeled by source and date (for example "TCGplayer via TCGCSV"). A one-line non-affiliation and informational-estimate notice was added to the Settings → About footer on 2026-12-10. App Store metadata drafts must follow the same rule (S17.05, G09). |
+| D. Good-faith commercial posture | Ordinary market prices stay free; paid tiers charge for ScanStash's own features; no public bulk price export, pricing API or redistribution service; users' own collection exports keep working within data-use limits; marketplace referral links kept; affiliate tracking stays under its own activation gate; directly accepted terms (paid JustTCG, affiliate programs) are honored. | Consistent with the [monetization boundary](../plans/proactive-offline-caching.md#monetization-boundary-decision-2). These are risk-management measures, not a substitute for licensing permission. |
+
+**Comparable-based and derived valuations.** Research and development of
+ScanStash's own automated valuations from TCGCSV numeric market data may proceed
+within this accepted-risk posture (comparable cards, finish and printing
+premiums, raw-to-graded relationships, grader and grade adjustments, historical
+observations, statistically supported estimates for thin markets). There is no
+blanket prohibition merely because TCGplayer's API agreement restricts
+derivative works for its licensees. Keep directly observed prices distinct from
+calculated estimates, with source provenance, genuine observation timestamps and
+rights to any additional inputs. **No valuation engine is authorized yet**;
+methodology, validation and presentation will be decided separately. Not
+permitted under this decision: foreign-currency conversion, manual
+user-entered valuations, fabricated prices, unsupported grading premiums,
+unverified comparable substitutions or new paid pricing providers.
+
+**Reopen only on an objective trigger.** The question is closed for v1.0.
+Reassess proportionately — without automatically replacing TCGCSV — only when:
+
+1. **Commercial scale:** about 1,000 monthly active users, or sustained paid
+   revenue that reasonably supports a commercial replacement provider. This is a
+   review milestone, not a legal safe harbor.
+2. **Platform objection:** App Review raises a specific objection under
+   Guideline 5.2.1 or 5.2.2 about pricing data or third-party permissions.
+3. **Operational continuity:** sustained TCGCSV outages, materially reduced
+   coverage, persistent rate limiting or loss of upstream access.
+4. **Rights-holder objection:** a takedown request, cease-and-desist or
+   affiliate compliance notice from TCGplayer or another rights holder.
+5. **Material change:** provider terms, directly accepted agreements or
+   applicable law change in a way that affects this use.
+
+Do not reopen the decision because another session encounters the same API
+terms or the already documented absence of affirmative written permission.
+
 ### Launch-first existing-source decision and acknowledged risk (2026-11-21)
+
+*Restored as current by the [2026-12-10 decision](#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10),
+which refines it. Its trigger list below is replaced by that decision's
+reopening triggers.*
 
 **No speculative migration before release.** Preserve working TCGdex Pokémon
 catalog/price paths, Scryfall Magic price paths, and TCGCSV-derived marketplace
@@ -608,7 +700,7 @@ release documentation.
 | S17.02 | Install the actual TestFlight/distribution candidate, confirm features and endpoints, and verify no owner bypass or debug route certifies a production promise. | Not verified |
 | S17.03 | Privacy/support URLs published, configured in the built app and opened from the installed UI; metadata and privacy declarations match behavior. | **Fail** — `CARD_SCANNER_PRIVACY_URL` and `CARD_SCANNER_SUPPORT_URL` empty (deliberately deferred launch prerequisite, not a code defect) |
 | S17.04 | Non-consumable, agreements and submission details ready; production availability validated at release without treating sandbox as production. | Not verified |
-| S17.05 | Document each provider/content dependency's rights status, source attribution, actual runtime behavior and outage plan. Any retained unresolved third-party pricing rights must remain disclosed as an owner-accepted release risk, **not** marked licensed or cleared; Apple 5.2.2 remains independently applicable. Diagnostics avoid unnecessary private material. | Not verified — documented TCGCSV-derived pricing uncertainty; source-rights compliance not certified |
+| S17.05 | Document each provider/content dependency's rights status, source attribution, actual runtime behavior and outage plan. Any retained unresolved third-party pricing rights must remain disclosed as an owner-accepted release risk, **not** marked licensed or cleared; Apple 5.2.2 remains independently applicable. Diagnostics avoid unnecessary private material. | Not verified — TCGCSV-derived pricing recorded as owner-accepted residual risk ([2026-12-10](#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10)); source-rights compliance not certified |
 
 *Verification:* archive/TestFlight install evidence; built-config inspection; live link/provider checks; purchase configuration; App Review completeness.
 
@@ -774,7 +866,7 @@ no averaging a broken paid tool against unrelated passes.
 | G04 Every critical journey passes | J01–J13 complete and reconcile on the actual candidate, including recovery and delivered output. | Not verified |
 | G05 Recognition is useful and safe | Frozen corpora meet error, completion and friction criteria; no deterministic failure hidden in aggregates. | Not verified — corpus not assembled |
 | G06 The experience is polished | Screen states, accessibility, layouts, responsiveness and sustained use pass; external users finish uncoached. The [fallback log](fallback-log.md) is closed: every in-scope entry is resolved, and 14 consecutive days of the owner's everyday use, together with the external collector sessions, produce no new in-scope entry. | Not verified — fallback log opened 2026-11-24; quiet window not started |
-| G07 Paid and external services work | Configured product, restoration, paid JustTCG with protected shared cache/global quotas, catalog/feed activation and public links have candidate evidence. Pricing passes §2 and S09.07 without a customer provider account/key. Record the separate owner-accepted TCGCSV licensing uncertainty under S17.05 without labeling it licensed. | Not verified — shared-cache, quota, no-key integration and owner risk record/acceptance evidence open |
+| G07 Paid and external services work | Configured product, restoration, paid JustTCG with protected shared cache/global quotas, catalog/feed activation and public links have candidate evidence. Pricing passes §2 and S09.07 without a customer provider account/key. Record the separate owner-accepted TCGCSV licensing uncertainty under S17.05 without labeling it licensed. | Not verified — shared-cache, quota and no-key integration evidence open. Owner TCGCSV risk acceptance recorded [2026-12-10](#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10) (L1 closed for v1.0, residual risk accepted) |
 | G08 The candidate is traceable | Automated checks, exclusions and device receipts reconcile to the tested source and distributed build; skips never pass as passes. | Not verified |
 | G09 The submission is complete | Archive/signing, privacy metadata, screenshots, descriptions, links, review notes and in-app purchase submission complete and truthful. | Not verified |
 

@@ -1,6 +1,6 @@
 # Offline card details and artwork
 
-**Status:** design closeout proposal, 2026-12-09. Measurement and design only; nothing implemented. The original measurements and source review are from `e80991bd`; no new simulator or device validation is claimed. Every prefetch switch stays off. Tracker: [proactive offline caching](proactive-offline-caching.md). Release gate: L5 in [release follow-ups](release_followups.md#commercial-data-use-release-gates--2026-12-09).
+**Status:** design closeout proposal, 2026-12-09. Measurement and design only; nothing implemented. The original measurements and source review are from `e80991bd`; no new simulator or device validation is claimed. Every prefetch switch stays off. Tracker: [proactive offline caching](proactive-offline-caching.md). Release gate: L5 in [release follow-ups](release_followups.md#commercial-data-use-release-gates).
 
 ## Summary
 
@@ -64,7 +64,7 @@ The existing 60 MiB artwork-cache cap stays unchanged. The 40 MB and 20 MB figur
 | Provider | Data | Proposed treatment |
 | --- | --- | --- |
 | Scryfall (Magic) | small images | Owned and recent sets once L3/L5 confirm image caching is allowed |
-| TCGplayer CDN (Yu-Gi-Oh!, some Pokémon, Lorcana) | product images | Owned only, pending L1-style clarification |
+| TCGplayer CDN (Yu-Gi-Oh!, some Pokémon, Lorcana) | product images | Owned only, pending L5. L1's accepted-risk disposition (2026-12-10) covers numeric prices only, not artwork |
 | TCGdex (Pokémon) | images | Not covered by the database's MIT license; owned only, pending rights |
 | Bandai (One Piece) | official card images | Deferred (L5 already says so) |
 | Ravensburger (Lorcana) | official card images | Owned only, pending rights |
@@ -75,6 +75,7 @@ The existing 60 MiB artwork-cache cap stays unchanged. The 40 MB and 20 MB figur
 
 - L5 applies to all proactive artwork downloads, including owned-card-only prefetch. Clear applicable published license terms or written permission can establish rights; ordinary on-demand access alone cannot. Existing on-demand use is not automatically cleared by this design.
 - Record Ravensburger and CardTrader separately for Lorcana, and `images.pokemontcg.io` and `images.scrydex.com` separately for Pokémon. No permission is claimed for any of them here.
+- **TCGplayer CDN review, 2026-12-10 (pricing posture guardrail A).** Direct TCGplayer image use remains for Yu-Gi-Oh! (the catalog has no other image source), finish-specific Pokémon printings (`PokemonCatalogSupport`, `PokemonTCGCSVMapping`, the M26 and Delta Reign catalogs; TCGdex images are per card, so they would show the wrong treatment), 45 Lorcana printings whose catalog image is a TCGplayer URL, and the `ArtworkFallbacks` / JustTCG fallbacks. No substitute keeps the same quality and completeness, so nothing was migrated. Prefer catalog or locally captured artwork when a new path is built.
 - Inventory pokemontcg.io image dependencies in the existing February 15, 2027 retirement work. Verify Scrydex separately; do not assume it is covered by the pokemontcg.io retirement. Preserve existing printing identities when replacing image sources.
 
 ## Cache-first artwork display (implemented)

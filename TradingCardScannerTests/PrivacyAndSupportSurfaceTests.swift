@@ -91,6 +91,18 @@ final class PrivacyAndSupportSurfaceTests: XCTestCase {
         XCTAssertTrue(source.contains("iCloud sync is not available in ScanStash 1.0."))
     }
 
+    func testAboutStatesIndependenceAndInformationalPrices() throws {
+        let source = try String(
+            contentsOf: sourceURL(
+                "TradingCardScanner/Views/ScannerSettingsView.swift",
+                relativeTo: #filePath
+            ),
+            encoding: .utf8
+        )
+        XCTAssertTrue(source.contains("ScanStash is an independent app, not affiliated with or endorsed by TCGplayer or any card game publisher."))
+        XCTAssertTrue(source.contains("Market prices are informational estimates from the source shown with each price."))
+    }
+
     private func sourceURL(_ relativePath: String, relativeTo testFilePath: String) -> URL {
         URL(fileURLWithPath: testFilePath)
             .deletingLastPathComponent()

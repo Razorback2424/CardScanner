@@ -7,20 +7,25 @@ catalog (revision 7) is reported live in the
 November 10/11 items below retain their original planning dates; publication
 alone does not close physical-device, app distribution, or release acceptance.
 
-## Commercial data-use release gates — 2026-12-09
+## Commercial data-use release gates
 
-**Owner decision, 2026-12-09.** Approving an engineering change does not grant permission from a data provider. Each gate below must close before ScanStash is released publicly. Development and testing continue behind the per-provider switches in [`OfflinePrefetch.swift`](../../TradingCardScanner/Services/OfflinePrefetch.swift), all of which are off in every shipped configuration. Details: [proactive offline caching](proactive-offline-caching.md).
+**Current disposition: owner decision, 2026-12-10.** Authority and rationale:
+[TCGCSV pricing posture for v1.0](../release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10).
+L1 is closed for v1.0 with residual risk accepted; it is **not** affirmative
+licensing permission and does not by itself authorize L2 or L4. This supersedes
+the 2026-12-09 disposition that made L1 a release blocker, which had in turn
+superseded the [2026-11-21 work order](#pricing-launch-first-work-order--2026-11-21).
 
-**Engineering status, 2026-12-09:** the price-feed and Magic prefetchers meet their activation requirements (#217), so these permissions, plus device validation, are what remain before activation. See [Remaining before activation](proactive-offline-caching.md#remaining-before-activation).
+**Owner decision, 2026-12-09 (still in force for L2–L5).** Approving an engineering change does not grant permission from a data provider. L3 and L5 must close before ScanStash is released publicly; L2 and L4 gate their capabilities, which stay off until each is decided. Development and testing continue behind the per-provider switches in [`OfflinePrefetch.swift`](../../TradingCardScanner/Services/OfflinePrefetch.swift), all of which are off in every shipped configuration. Details: [proactive offline caching](proactive-offline-caching.md).
 
-This supersedes the "owner accepts unresolved risk" disposition for TCGCSV-derived prices in the [2026-11-21 work order](#pricing-launch-first-work-order--2026-11-21).
+**Engineering status, 2026-12-09:** the price-feed and Magic prefetchers meet their activation requirements (#217); the remaining gates for each capability, plus device validation, are what remain before activation. See [Remaining before activation](proactive-offline-caching.md#remaining-before-activation).
 
-| Gate | Closes when |
+| Gate | Disposition / closes when |
 | --- | --- |
-| L1. Existing R2 price mirror | Written permission, or a licensed replacement, covers serving TCGplayer-derived prices (via TCGCSV) from our R2 mirror to customer devices. TCGCSV's guidance does not override TCGplayer's API terms, and affiliate approval does not grant pricing rights. Avenues: written clarification from TCGplayer through the existing affiliate relationship; JustTCG's published paid-plan commercial terms. |
-| L2. Whole-feed retention on phones | L1 also covers downloading and keeping the whole feed on each phone ahead of need. Until then `OFFLINE_PREFETCH_PRICE_FEED` stays off. |
+| L1. Existing R2 price mirror | **Closed for v1.0 — residual risk accepted** (owner, 2026-12-10). Serving TCGCSV-derived numeric prices from our hosted mirror continues under the launch guardrails. Not described as licensed, cleared or approved by TCGplayer. Stronger commercial licensing is a post-launch scaling milestone; reopen only on a listed [trigger](../release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10). *Superseded 2026-12-09 text: closes when written permission or a licensed replacement covers serving the prices.* |
+| L2. Whole-feed retention on phones | A separate activation decision. L1's accepted-risk disposition covers today's on-demand use of the hosted feed only; it does not authorize downloading and keeping the whole feed on each phone ahead of need. Until the owner decides L2, `OFFLINE_PREFETCH_PRICE_FEED` stays off. |
 | L3. Scryfall-derived Magic data | Scryfall's terms and the Wizards Fan Content Policy are satisfied. Card information, current prices and offline access to them stay free; paid tiers charge only for features we built ourselves. |
-| L4. Wider Pokémon price distribution | Data-use rights cover any Pokémon groups added to the distributed feed beyond today's reviewed mappings. Mapping work may proceed now. Enforced in the publisher: while `distributionCleared` is false in `publisher/pokemon-price-scope.json`, the Pokémon price scope stays at the 301 revision 2 lanes even if a wider signed revision is live. Clearing it requires the date and the owner's record. |
+| L4. Wider Pokémon price distribution | A separate distribution decision, not closed by L1's accepted risk: the owner decides whether to distribute any Pokémon groups beyond today's reviewed mappings. Mapping work may proceed now. Enforced in the publisher: while `distributionCleared` is false in `publisher/pokemon-price-scope.json`, the Pokémon price scope stays at the 301 revision 2 lanes even if a wider signed revision is live. Clearing it requires the date and the owner's record. |
 | L5. Artwork and card details | Applicable published license terms or written permission establish rights per provider and data type before any proactive artwork download, including owned-card thumbnails. Pokémon artwork is not covered by the MIT license on TCGdex's database. Track Scryfall, TCGplayer CDN, TCGdex, Bandai, Ravensburger, CardTrader, pokemontcg.io and Scrydex separately; see the [artwork design](offline-card-details-artwork.md). Include pokemontcg.io image dependencies in the February 15 retirement inventory, and verify Scrydex separately. One Piece artwork prefetch is deferred; full-size artwork stays on demand. Existing on-demand use is not cleared merely by this design. |
 
 ## Pricing launch-first work order — 2026-11-21
@@ -35,10 +40,10 @@ supersede this owner decision.
 | **Before submission (bounded check)** | Verify price-source attribution, separate TCGplayer-derived and eBay comparisons, free access to Scryfall-derived information, license-sensitive diagnostic exports and an emergency source-disable path. | Do not claim TCGCSV upstream rights are cleared; owner accepts unresolved risk and possible App Review complaint under 5.2.2. An affiliate relationship does not grant pricing rights. A kill switch preserves catalog/holdings but may leave One Piece, Lorcana and Yu-Gi-Oh quotes unavailable. |
 | **Before or shortly after launch (nonblocking)** | Read-only JustTCG contingency spot checks for ~50 difficult exact printings each in One Piece, Lorcana and Yu-Gi-Oh. | Capture matching, variant/finish, live quote and gaps; do not replace working feeds, commission a full coverage migration or buy another provider by default. |
 | **By February 15, 2027** | Remove/replace remaining legacy pokemontcg.io secondary catalog discovery/artwork-enrichment dependencies and validate publisher parity. | Complete ahead of its March 1, 2027 shutdown. Current Pokémon price refresh is primarily TCGdex/marketplace fallback, not proof that all Browse prices die with pokemontcg.io. |
-| **Only if triggered** | Research and migrate affected TCGCSV-derived prices or obtain legal advice if a real complaint, provider outage, rejection or material commercial scale warrants it. | Preserve exact-printing mappings, dated prices, collection identities and user data; do not call a contingent migration a launch blocker. |
+| **Only if triggered** | Reassess affected TCGCSV-derived prices, or obtain legal advice, on one of the [2026-12-10 reopening triggers](../release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10). | Preserve exact-printing mappings, dated prices, collection identities and user data; do not call a contingent migration a launch blocker. |
 
-The retained-feed licensing risk remains unresolved even after the paid
-JustTCG work is done. No percentage estimate of complaint, takedown or damages
+The retained-feed licensing risk remains a residual risk, accepted for v1.0 on
+2026-12-10, even after the paid JustTCG work is done. No percentage estimate of complaint, takedown or damages
 risk is documented as an established fact. See
 [TCGplayer's published API restrictions](https://help.tcgplayer.com/hc/en-us/articles/360061115874-TCGplayer-API-Terms-Conditions)
 and [Apple App Review 5.2.2](https://developer.apple.com/app-store/review/guidelines/).

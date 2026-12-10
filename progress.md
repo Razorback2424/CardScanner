@@ -1,3 +1,13 @@
+# 2026-12-10 — TCGCSV pricing posture for v1.0: L1 closed, residual risk accepted
+
+- Owner decision: ScanStash v1.0 keeps TCGCSV as a source of numeric market prices and product mappings. **L1 — Closed for v1.0 — residual risk accepted.** Affirmative written TCGplayer permission is no longer a release prerequisite; stronger licensing is a post-launch milestone. This restores the 2026-11-21 launch-first posture with guardrails and supersedes the 2026-12-09 L1 blocker. It is a business-risk acceptance, not a legal opinion or a claim that the data is licensed. Authority: [launch contract](docs/release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10).
+- Rationale (summary): public data via TCGCSV, whose maintainer permits use; TCGplayer's API agreement binds its licensees; numeric prices have a credible argument for limited copyright protection; a pre-launch permission requirement could delay release indefinitely. App Review, upstream continuity and rights-holder objections remain residual risks.
+- Docs: launch contract (decision, guardrails A–D, TCGCSV usage evidence, derived-valuation research, reopening triggers; S17.05 and G07 status), [release follow-ups](docs/plans/release_followups.md#commercial-data-use-release-gates) (L1 disposition; L2 and L4 reworded as separate decisions not authorized by L1), proactive offline caching plan, artwork design (TCGplayer CDN review), documentation audit, docs index.
+- Guardrail review: prices already reach the app only through ScanStash's hosted feed, so withdrawing it from our host disables TCGCSV-derived pricing without an app update while holdings and dated prices remain. No straightforward TCGplayer-artwork substitute exists without losing quality or completeness, so none was made. Source labels were already accurate.
+- App change: a one-line non-affiliation and informational-estimate notice in the Settings → About footer, with a source test. Validation: `PrivacyAndSupportSurfaceTests` and `ViewConstructionSmokeTests`, 9 run, 0 failures (DebugRemoteLocal, simulator).
+- Comparable-based valuation research may proceed; no valuation engine is authorized. Still excluded: currency conversion, manual valuations, fabricated prices, unsupported grading premiums, unverified substitutions, new paid providers.
+- Unchanged: L2–L5, every `OFFLINE_PREFETCH_*` switch, L4 `distributionCleared: false`, freshness thresholds and Portfolio warnings. The paid JustTCG launch requirements (S09.07, G07) remain. No publication, activation or device install.
+
 # 2026-12-10 — Installation candidate `a4ba0f9b` installed on the owner's iPhone
 
 - Candidate: `main` `a4ba0f9b`: `ae60daf9` plus #224 (36-hour TCGCSV freshness window, unchanged-publication coverage) and #225 (build settings). No catalog, schema or control changes. Drafts #215 and #216 are excluded as unfinished.
@@ -159,7 +169,7 @@ Changes (owner-approved):
 
 # 2026-12-09 — Proactive offline caching: owner decisions and prefetch infrastructure
 
-- The owner separated engineering approvals from commercial data-use permissions. The permissions are now release gates L1–L5 in [`docs/plans/release_followups.md`](docs/plans/release_followups.md#commercial-data-use-release-gates--2026-12-09). L1 makes rights for the existing R2 price mirror a release requirement, superseding the 2026-11-21 "accept unresolved risk" disposition.
+- The owner separated engineering approvals from commercial data-use permissions. The permissions are now release gates L1–L5 in [`docs/plans/release_followups.md`](docs/plans/release_followups.md#commercial-data-use-release-gates). L1 makes rights for the existing R2 price mirror a release requirement, superseding the 2026-11-21 "accept unresolved risk" disposition.
 - On branch `offline-price-coverage-step1`:
   - Per-provider prefetch switches (`OfflinePrefetchSource`), off in every configuration.
   - `OfflinePriceFeedPrefetcher` runs at the end of the existing background processing task:
