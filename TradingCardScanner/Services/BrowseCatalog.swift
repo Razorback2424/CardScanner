@@ -155,7 +155,13 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private struct SortPriceGroupResult: Sendable {
-        let slots: [SortPriceSlot]
+        var slots: [SortPriceSlot]
+        var bulkFallbacks: [PokemonBulkFallback] = []
+    }
+
+    private struct PokemonBulkFallback: Sendable {
+        let summary: CatalogCardSummary
+        let exact: SortPriceSlot
     }
 
     private struct PokemonBulkSnapshot {
@@ -1930,7 +1936,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
         let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) },
                                      batchingMagic: await localMagicBrowse() != nil)
         let checkStartedAt = self.now()
-        await preparePokemonBulkPrices(for: pending.flatMap { $0 })
         guard !Task.isCancelled else { return }
         var iterator = pending.map { group in group.filter { isCurrent($0.id) } }
             .filter { !$0.isEmpty }.makeIterator()
@@ -1943,12 +1948,26 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
         do {
             try await withThrowingTaskGroup(of: SortPriceGroupResult.self) { group in
+                var bulkBySet: [String: [PokemonBulkFallback]] = [:]
+                var bulkIterator = [[PokemonBulkFallback]]().makeIterator()
                 for _ in 0..<min(6, pending.count) {
                     guard let providerGroup = iterator.next() else { break }
                     group.addTask { try await self.loadSortPriceGroup(for: providerGroup, request: request) }
                 }
 
-                while let result = try await group.next() {
+                while true {
+                    guard let result = try await group.next() else {
+                        guard !Task.isCancelled, !bulkBySet.isEmpty else { break }
+                        // Publish exact prices before any set-wide network work starts.
+                        emit()
+                        bulkIterator = Array(bulkBySet.values).makeIterator()
+                        bulkBySet.removeAll()
+                        for _ in 0..<6 {
+                            guard let batch = bulkIterator.next() else { break }
+                            group.addTask { await self.loadPokemonBulkFallbacks(batch, request: request) }
+                        }
+                        continue
+                    }
                     guard !Task.isCancelled else {
                         group.cancelAll()
                         return
@@ -1956,6 +1975,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
                     guard activeSortPriceSlots[request]?.isEmpty == false else {
                         group.cancelAll()
                         return
+                    }
+                    for fallback in result.bulkFallbacks where isCurrent(fallback.summary.id) {
+                        bulkBySet[fallback.summary.setID.id, default: []].append(fallback)
                     }
                     for slot in result.slots where isCurrent(slot.id) {
                         guard let summary = cardsByID[slot.id] else { continue }
@@ -2035,6 +2057,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
                     if Task.isCancelled {
                         group.cancelAll()
+                    } else if let batch = bulkIterator.next() {
+                        group.addTask { await self.loadPokemonBulkFallbacks(batch, request: request) }
                     } else {
                         while let waiting = iterator.next() {
                             let active = waiting.filter { isCurrent($0.id) }
@@ -2151,9 +2175,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
         for card in cards {
             let key: String
             if card.game == .pokemon {
-                // Bulk pricing is prefetched once per set above. Keep the
-                // fallback work one card per group so the outer six-wide task
-                // pool can make progress when the bulk path is unavailable.
+                // Exact card checks run independently. The stream groups any
+                // remaining bulk fallbacks by set after these checks finish.
                 key = "pokemon-card:\(card.id.lowercased())"
             } else {
                 key = "\(card.game.rawValue):\(card.providerID.lowercased())"
@@ -2318,7 +2341,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
                                              checkedAt: now()))
         }
         if !regular.isEmpty {
-            slots.append(contentsOf: await sortPokemonCatalogPriceGroup(for: regular).slots)
+            let result = await sortPokemonCatalogPriceGroup(for: regular)
+            return SortPriceGroupResult(slots: slots + result.slots, bulkFallbacks: result.bulkFallbacks)
         }
         return SortPriceGroupResult(slots: slots)
     }
@@ -2329,89 +2353,101 @@ actor BrowseCatalog: BrowseCatalogProviding {
         if let source = tcgCSVSource,
            let setID = summaries.first?.setID.providerID.lowercased(),
            PokemonTCGCSVMapping.groupID(for: setID) != nil {
+            let canUseMirror = summaries.contains { summary in
+                let variant = summary.masterSetVariant ?? .holo
+                return variant == .holo && (summary.pokemonPrintRun == nil || summary.pokemonPrintRun == .unlimited)
+                    && PokemonTCGCSVMapping.byCardID[summary.providerID]?.setID == setID
+            }
+            if !canUseMirror {
+                var slots: [SortPriceSlot] = []
+                for summary in summaries {
+                    slots.append(await sortPrice(for: summary))
+                }
+                return SortPriceGroupResult(slots: slots)
+            }
             do {
                 let retry = tcgCSVRetrySetIDs.remove(setID) != nil
                 let snapshot = try await source.snapshot(setID: setID, retry: retry)
                 try Task.checkCancellation()
                 let checkedAt = now()
-                return SortPriceGroupResult(slots: summaries.map { summary in
+                var slots: [SortPriceSlot] = []
+                slots.reserveCapacity(summaries.count)
+                for summary in summaries {
                     let variant = summary.masterSetVariant ?? .holo
                     let mirror = snapshot.quote(cardID: summary.providerID, variant: variant,
                         printRun: summary.pokemonPrintRun, now: checkedAt)
-                    let lookup: PriceLookup
-                    var evidenceAt = snapshot.fetchedAt
                     if let details = detailCache[detailCacheKey(for: summary)] {
-                        lookup = CardPricing.price(for: details.card, variant: variant,
+                        let lookup = CardPricing.price(for: details.card, variant: variant,
                             magicTreatments: details.card.magicTreatments(for: variant),
                             pokemonPrintRun: summary.pokemonPrintRun, at: details.retrievedAt, now: checkedAt,
                             supplementalPokemonQuote: mirror ?? .unavailable(nil))
-                        evidenceAt = min(evidenceAt, details.retrievedAt)
+                        slots.append(Self.exactSortPrice(lookup, for: summary, variant: variant,
+                            checkedAt: min(snapshot.fetchedAt, details.retrievedAt)))
+                    } else if let mirror {
+                        // A current snapshot that omits a card it covers is a
+                        // confirmed miss, which must still disprove saved quotes.
+                        slots.append(Self.exactSortPrice(mirror, for: summary, variant: variant,
+                            checkedAt: snapshot.fetchedAt))
                     } else {
-                        lookup = mirror ?? .unavailable(nil)
+                        // The mirror covers reviewed holofoil products only, so
+                        // `nil` means it cannot answer. Price the card the way
+                        // card detail does, which also caches its details.
+                        try Task.checkCancellation()
+                        slots.append(await sortPrice(for: summary))
                     }
-                    return Self.exactSortPrice(lookup, for: summary, variant: variant, checkedAt: evidenceAt)
-                })
+                }
+                return SortPriceGroupResult(slots: slots)
             } catch {
                 return SortPriceGroupResult(slots: summaries.map {
                     SortPriceSlot(id: $0.id, resolution: .unresolved)
                 })
             }
         }
-        guard pokemonPriceSource != nil,
-              let setID = summaries.first?.setID.providerID,
-              let cachedBulk = pokemonBulkPriceCache[setID.lowercased()] else {
-            let fallback = await fallbackSortPriceGroup(for: summaries)
-            // A TCGdex-only miss is not proof that the set-wide USD source
-            // lacks a quote, especially for a release absent from its catalog.
-            guard pokemonPriceSource != nil else { return fallback }
-            return SortPriceGroupResult(slots: fallback.slots.map { slot in
-                SortPriceSlot(
-                    id: slot.id,
-                    resolution: slot.resolution == .noUSDQuote ? .unresolved : slot.resolution,
-                    quotes: slot.quotes
-                )
-            })
-        }
-
-        var slots: [SortPriceSlot] = []
-        slots.reserveCapacity(summaries.count)
-        let bulk = cachedBulk.value
+        var result = SortPriceGroupResult(slots: [])
         for summary in summaries {
-            // Virtual print runs are deliberately not allowed to inherit a
-            // normal-set quote. They remain resolved-but-unpriced unless the
-            // exact card path already has a run-specific answer.
-            guard summary.pokemonPrintRun == nil else {
-                slots.append(SortPriceSlot(id: summary.id, resolution: .noUSDQuote))
-                continue
+            let exact = await sortPrice(for: summary)
+            let needsBulk: Bool
+            switch exact.resolution {
+            case let .priced(amount, asOf, _):
+                let quote = exact.quotes.values.max { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }
+                let checkedAt = now()
+                needsBulk = quote?.isStale(now: checkedAt)
+                    ?? !SortPriceHint(price: amount, checkedAt: asOf).isFresh(now: checkedAt)
+            case .unresolved, .noUSDQuote: needsBulk = true
+            case .mappingMissing, .printingNeedsReview: needsBulk = false
             }
-
-            if let price = bulk.price(
-                for: summary.providerID,
-                variant: summary.masterSetVariant
-            ) {
-                slots.append(SortPriceSlot(id: summary.id, resolution: .priced(price, asOf: cachedBulk.storedAt, source: .tcgplayer)))
+            if pokemonPriceSource != nil, summary.pokemonPrintRun == nil, needsBulk {
+                result.bulkFallbacks.append(PokemonBulkFallback(summary: summary, exact: exact))
             } else {
-                // A missing bulk value does not confirm that the exact finish
-                // lacks a quote. Check the detailed card before resolving it.
-                let fallback = await sortPrice(for: summary)
-                slots.append(SortPriceSlot(
-                    id: summary.id,
-                    resolution: fallback.resolution == .noUSDQuote
-                        && (!cachedBulk.isFresh || !bulk.covers(
-                            providerID: summary.providerID,
-                            variant: summary.masterSetVariant
-                        ))
-                        ? .unresolved : fallback.resolution,
-                    quotes: fallback.quotes
-                ))
+                result.slots.append(exact)
             }
         }
-        return SortPriceGroupResult(slots: slots)
+        return result
     }
 
-    /// Resolve and fetch one bulk map per TCGdex set before the card-level
-    /// worker pool starts. This keeps the set-wide optimization while allowing
-    /// every uncovered card to use an independent fallback slot.
+    private func loadPokemonBulkFallbacks(_ fallbacks: [PokemonBulkFallback], request: UUID) async -> SortPriceGroupResult {
+        let active = fallbacks.filter { activeSortPriceSlots[request]?.contains($0.summary.id) == true }
+        guard let first = active.first, !Task.isCancelled else { return .init(slots: []) }
+        await preparePokemonBulkPrices(for: [first.summary])
+        guard !Task.isCancelled else { return .init(slots: []) }
+        let snapshot = pokemonBulkPriceCache[first.summary.setID.providerID.lowercased()]
+
+        return SortPriceGroupResult(slots: active.map { fallback in
+            let summary = fallback.summary
+            if let snapshot, let price = snapshot.value.price(for: summary.providerID, variant: summary.masterSetVariant) {
+                return SortPriceSlot(id: summary.id, resolution: .priced(price, asOf: snapshot.storedAt, source: .tcgplayer))
+            }
+            guard fallback.exact.resolution == .noUSDQuote else { return fallback.exact }
+            // The exact provider's miss is conclusive only when a current
+            // set snapshot also covers the requested printing and finish.
+            let confirmed = snapshot?.isFresh == true
+                && snapshot?.value.covers(providerID: summary.providerID, variant: summary.masterSetVariant) == true
+            return SortPriceSlot(id: summary.id, resolution: confirmed ? .noUSDQuote : .unresolved,
+                                 quotes: fallback.exact.quotes)
+        })
+    }
+
+    /// Resolve and fetch one bulk map per TCGdex set for fallback and catalog-health checks.
     func preparePokemonBulkPrices(for cards: [CatalogCardSummary]) async {
         guard let source = pokemonPriceSource else { return }
         let cardsBySet = Dictionary(
@@ -2463,17 +2499,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
             source: .tcgplayer, sourceVariantID: lane,
             sourceUpdatedAt: snapshot.value.providerUpdatedAt(for: summary.providerID), fetchedAt: snapshot.storedAt)
         return quote.isUsableUSD && !quote.isStale() ? quote : nil
-    }
-
-    private func fallbackSortPriceGroup(
-        for summaries: [CatalogCardSummary]
-    ) async -> SortPriceGroupResult {
-        var slots: [SortPriceSlot] = []
-        slots.reserveCapacity(summaries.count)
-        for summary in summaries {
-            slots.append(await sortPrice(for: summary))
-        }
-        return SortPriceGroupResult(slots: slots)
     }
 
     private func pokemonBulkPrices(
