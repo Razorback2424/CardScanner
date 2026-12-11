@@ -1,29 +1,74 @@
 import Foundation
 
-/// A scanner finish lock may name either a physical finish or a reviewed Magic
-/// treatment. Treatment locks remain anchored to their physical finish so they
-/// can never invent a printing that the exact catalog does not publish.
-struct VariantLock: Equatable, Hashable, Sendable, Identifiable {
-    let finish: PhysicalVariant
-    let treatment: MagicTreatment?
+/// Scanner intent is separate from physical identity: a family can narrow
+/// the choices, but only a real catalog finish may leave the resolver.
+enum VariantLock: Equatable, Hashable, Sendable, Identifiable {
+    struct Family: Equatable, Hashable, Sendable {
+        let id: String
+        let label: String
+        let game: CardGame
+        let memberIDs: Set<String>
+    }
+
+    case exact(PhysicalVariant, treatment: MagicTreatment?)
+    case family(Family)
 
     init(finish: PhysicalVariant, treatment: MagicTreatment? = nil) {
-        self.finish = finish
-        self.treatment = treatment
+        self = .exact(finish, treatment: treatment)
+    }
+
+    var finish: PhysicalVariant? {
+        if case let .exact(finish, _) = self { return finish }
+        return nil
+    }
+
+    var treatment: MagicTreatment? {
+        if case let .exact(_, treatment) = self { return treatment }
+        return nil
     }
 
     var id: String {
-        guard let treatment else { return finish.id }
-        return "\(finish.id)#treatment=\(treatment.id)"
+        switch self {
+        case let .exact(finish, treatment):
+            guard let treatment else { return finish.id }
+            return "\(finish.id)#treatment=\(treatment.id)"
+        case let .family(family):
+            return "family=\(family.id)"
+        }
     }
 
     var label: String {
-        treatment?.label ?? finish.label
+        switch self {
+        case let .exact(finish, treatment): return treatment?.label ?? finish.label
+        case let .family(family): return family.label
+        }
     }
 
-    /// The intentionally narrow menu surface. Magic exposes its three
-    /// provider finishes plus the two reviewed treatment locks; Pokémon keeps
-    /// the existing physical-variant menu unchanged.
+    /// Match only actual catalog options; never manufacture a physical finish.
+    func matchingVariants(in possible: [PhysicalVariant], game: CardGame,
+                          magicTreatments: [MagicTreatment]) -> [PhysicalVariant] {
+        switch self {
+        case let .family(family):
+            guard game == family.game else { return [] }
+            return possible.filter { family.memberIDs.contains($0.id) }
+        case let .exact(finish, treatment):
+            // One Piece finish IDs are exact ownership/price keys. Preserve
+            // legacy games' fallback, and return the catalog's finish.
+            let catalogFinish = possible.first(where: { $0.id == finish.id })
+                ?? (game == .onePiece ? nil : possible.first(where: {
+                    $0.id.caseInsensitiveCompare(finish.id) == .orderedSame
+                }))
+            guard let catalogFinish else { return [] }
+            if let treatment {
+                let treatmentAppliesToFinish = treatment.requiredFinishes.isEmpty
+                    || treatment.requiredFinishes.contains(catalogFinish)
+                guard game == .magic, magicTreatments.contains(treatment),
+                      treatmentAppliesToFinish else { return [] }
+            }
+            return [catalogFinish]
+        }
+    }
+
     static func selectable(for game: CardGame, registry: CardGameRegistry = .standard) -> [VariantLock] {
         registry.variantPolicy(for: game)?.lockOptions ?? []
     }
@@ -380,33 +425,19 @@ enum VariantResolver {
         // Master Ball parallels really is a fact about the cards on the table.
         // It is not an override: it applies only where the catalog agrees the
         // variant is physically possible.
-        // Locks select an exact physical variant: Normal means plain Normal,
-        // not Normal with a Prize Pack or championship stamp. Other catalog
-        // variants must not disable that explicit choice (Auto still asks).
+        // An exact lock selects an exact physical variant, not a stamped
+        // derivative. A family narrows only to reviewed members.
         if let finishLock {
-            // One Piece finish IDs are exact ownership/price keys. Preserve
-            // legacy games' fallback, but always return the catalog's finish.
-            let catalogFinish = possible.first(where: { $0.id == finishLock.finish.id })
-                ?? (evidence.game == .onePiece ? nil : possible.first(where: {
-                    $0.id.caseInsensitiveCompare(finishLock.finish.id) == .orderedSame
-                }))
-            guard let catalogFinish else {
+            let matches = finishLock.matchingVariants(in: possible, game: evidence.game,
+                                                     magicTreatments: evidence.magicTreatments)
+            switch matches.count {
+            case 0:
                 return .needsChoice(options: ordered(possible), lockDidNotApply: finishLock)
+            case 1:
+                return .resolved(ResolvedVariant(variant: matches[0], resolution: .finishLock))
+            default:
+                return .needsChoice(options: ordered(matches), lockDidNotApply: nil)
             }
-
-            if let treatment = finishLock.treatment {
-                let treatmentAppliesToFinish = treatment.requiredFinishes.isEmpty
-                    || treatment.requiredFinishes.contains(catalogFinish)
-                guard evidence.game == .magic,
-                      evidence.magicTreatments.contains(treatment),
-                      treatmentAppliesToFinish else {
-                    return .needsChoice(options: ordered(possible), lockDidNotApply: finishLock)
-                }
-            }
-
-            return .resolved(
-                ResolvedVariant(variant: catalogFinish, resolution: .finishLock)
-            )
         }
 
         // A graded label is useful evidence only when the catalog agrees that
