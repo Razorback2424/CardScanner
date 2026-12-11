@@ -1,6 +1,6 @@
 # iPhone acceptance: ProfileLocal (ReleaseLocal) build
 
-**Status — 2026-11-13:** installed through the verified backup; data preserved after first launch; checklist not yet run. Build from `main` at
+**Status — 2026-12-11:** the latest install is `a4ba0f9b` (2026-12-10, backup-verified, data reconciled; see [progress](../../progress.md)). The checklist below has not been run as a whole; it belongs to final-candidate acceptance. *2026-11-13:* installed through the verified backup; data preserved after first launch. Build from `main` at
 `4c4a2e6` or later, ProfileLocal scheme, `ReleaseLocal` configuration
 (optimized, no DEBUG, `LOCAL_ONLY_SIGNING`, `NO_CLOUDKIT`,
 `UNVERIFIED_REPORTS_LOCAL_BETA`). Local storage only. CloudKit sync and

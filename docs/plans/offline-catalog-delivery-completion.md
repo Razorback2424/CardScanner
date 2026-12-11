@@ -23,7 +23,7 @@ The ledger has four states:
 
 "Complete" in the ledger means the implementation is on `main`. Production
 activation, device acceptance and retirement of the superseded path are
-separate milestones. This table tracks them per game (2026-12-08):
+separate milestones. This table tracks them per game (2026-12-08; Pokémon revision updated 2026-12-11):
 
 | Game | Implementation on `main` | Production activation | Device acceptance | Superseded path retired |
 | --- | --- | --- | --- | --- |
@@ -31,8 +31,8 @@ separate milestones. This table tracks them per game (2026-12-08):
 | Magic | Complete | Active (#129), daily revisions | Waived for the initial activation; final Stage 3 pending | D3 done (#154, #158); D5 and D6 deferred |
 | Lorcana | Complete | Active (#151), revision 1 | Waived; final Stage 3 pending | D4 done (#165); D6 deferred |
 | One Piece | Complete (#141) | Active (#168), v2 revision 1 on the bundled signed seed | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
-| Pokémon | Complete (#156, #160, #161) | Active (#169), v2 revision 1 (hosted manifest `0845f4b1`) | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
-| Prices | Complete (#163) | Both R2 hosts serve combined v2 build `f20e3f1b8e3e` from [manual run 48207207627](https://github.com/Razorback2424/CardScanner/actions/runs/48207207627). Firebase still serves `e56a14a22a69`, the last verified READY build from [48185463573](https://github.com/Razorback2424/CardScanner/actions/runs/48185463573). The 01:23 UTC scheduled slot has no recorded execution. | Not applicable | Firebase price backup retires with D6 |
+| Pokémon | Complete (#156, #160, #161) | Active (#169), v2 revision 2 (price authority, published and bundled 2026-12-09, #208); revision 1 hosted manifest `0845f4b1` | Reduced device acceptance passed on 2026-12-08 (iPhone 15 Pro Max, owner's collection, functional check); the offline fresh-install drill, extended memory testing and device benchmarking are not tested, deferred by the owner to pre-release acceptance | D4 and D5 deferred until the rollback window closes (review targeted for 2027-01-05) |
+| Prices | Complete (#163) | Both R2 hosts serve combined v2 build `f20e3f1b8e3e` from [manual run 48207207627](https://github.com/Razorback2424/CardScanner/actions/runs/48207207627). Firebase still serves `e56a14a22a69`, the last verified READY build from [48185463573](https://github.com/Razorback2424/CardScanner/actions/runs/48185463573). (2026-12-08 state.) **2026-12-11:** the schedule now runs at 20:40 UTC with catch-ups; scheduled runs succeeded on 2026-12-09, 12-10 and 12-11 (Actions history); the build ids above are the 2026-12-08 record. | Not applicable | Firebase price backup retires with D6 |
 
 Firebase Hosting retirement (D6) is deferred to no earlier than 2027-01-05
 and needs O5. Functions, Firestore and App Check stay.

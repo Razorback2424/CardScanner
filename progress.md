@@ -1,3 +1,14 @@
+# 2026-12-11 — Support manifest declared; launch documents reconciled
+
+- The [support manifest](docs/release/launch-contract.md#support-manifest-mandatory-release-artifact) is filled from source on `main` `30ce4500` for all five games: card families and languages, scan, Browse and manual entry, saving, raw/graded/sealed, price and history sources, artwork, offline behavior and visible limitations. Each cell is declared, not verified on a candidate, so G01 still fails.
+- Corrections:
+  - The One Piece column said production was disabled and saving was off. One Piece has been on remote authority with saving on since #168.
+  - Yu-Gi-Oh! has no graded or sealed support, and One Piece and Lorcana have no graded support.
+  - JustTCG-backed features (graded, sealed, history charts) need the G07 proxy at launch.
+  - The open requirement for USD-only valuation (EUR-only Pokémon quotes are excluded from totals) and the unpriced special finishes are recorded as visible limitations.
+- Reconciled: G01 status; the Stage 3 runbook (#168 and #169 merged 2026-12-09, Pokémon revision 2 bundled in #208, price publication running on schedule); the completion plan's Pokémon and price rows; the iPhone acceptance status; and a launch-status summary in the docs index.
+- Documentation only; links checked and `git diff --check` clean. No build, publication or install.
+
 # 2026-12-10 — TCGCSV pricing posture for v1.0: L1 closed, residual risk accepted
 
 - Owner decision: ScanStash v1.0 keeps TCGCSV as a source of numeric market prices and product mappings. **L1 — Closed for v1.0 — residual risk accepted.** Affirmative written TCGplayer permission is no longer a release prerequisite; stronger licensing is a post-launch milestone. This restores the 2026-11-21 launch-first posture with guardrails and supersedes the 2026-12-09 L1 blocker. It is a business-risk acceptance, not a legal opinion or a claim that the data is licensed. Authority: [launch contract](docs/release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10).

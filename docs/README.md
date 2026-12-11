@@ -1,6 +1,15 @@
 # Documentation map
 
-**Status:** current navigation map — source-aligned 2026-11-20 at `main@146161c`
+**Status:** current navigation map — source-aligned 2026-11-20 at `main@146161c`; launch status added 2026-12-11
+
+## Launch status — 2026-12-11
+
+The [launch contract](release/launch-contract.md) is the single release authority; no gate (G01–G09) has passed yet.
+- **Scope:** the [support manifest](release/launch-contract.md#support-manifest-mandatory-release-artifact) is declared from source for all five games, but not yet verified on a candidate.
+- **Catalogs:** all five games run on signed v2 remote authority. Final device acceptance is in the [Stage 3 runbook](release/stage-3-acceptance.md); legacy cleanup waits for the 2027-01-05 rollback review ([completion plan](plans/offline-catalog-delivery-completion.md)).
+- **Pricing:** L1 is closed for v1.0 with residual risk accepted ([decision](release/launch-contract.md#tcgcsv-pricing-posture-for-v10--owner-decision-2026-12-10)). The paid JustTCG proxy is built and waits on launch-preparation owner actions ([plan](plans/shared_pricing_cache_plan.md#owner-actions-blocking-deployment-not-coding)).
+- **Experience:** [fallback log](release/fallback-log.md) entries F-001 and F-002 need phone acceptance, and the 14-day quiet window has not started.
+- **Open defects (G02):** S12.05 (centering), and S15.05 and S17.03 (privacy and support URLs).
 
 ## November 20 source reconciliation
 

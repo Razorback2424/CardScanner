@@ -1,10 +1,12 @@
 # Stage 3 final acceptance (C4) — runbook
 
-**Status · updated 2026-12-08, not run.** All five games now have a signed,
-published v2 revision. One Piece and Pokémon revision 1 went live on
-2026-12-08, and their activation PRs ([#168](https://github.com/Razorback2424/CardScanner/pull/168),
-[#169](https://github.com/Razorback2424/CardScanner/pull/169)) are drafts waiting on
-the device run below. This sheet gathers what the final Stage 3 sign-off needs,
+**Status · updated 2026-12-11, not run.** All five games run on v2 remote
+authority. The One Piece and Pokémon activations ([#168](https://github.com/Razorback2424/CardScanner/pull/168),
+[#169](https://github.com/Razorback2424/CardScanner/pull/169)) merged on 2026-12-09
+after reduced device acceptance on 2026-12-08 (iPhone 15 Pro Max, owner's
+collection, functional check). The offline fresh-install drill, extended memory
+testing and device benchmarking were deferred by the owner to pre-release
+acceptance; this runbook is where they run. This sheet gathers what the final Stage 3 sign-off needs,
 so the run can start the day its prerequisites are met.
 The pass conditions are those in the
 [November 30 device protocol](../plans/offline-catalog-delivery-plan.md#stage-3-physical-device-acceptance-owner-decision-november-30)
@@ -14,14 +16,14 @@ device criterion.
 
 ## Prerequisites
 
-| Item | State on 2026-12-08 |
+| Item | State on 2026-12-11 |
 | --- | --- |
 | Yu-Gi-Oh! on v2 remote authority | Done (#128); device gate waived for the initial activation |
 | Magic on v2 remote authority | Done (#129); device gate waived for the initial activation |
 | Lorcana on v2 remote authority | Done (#151); device gate waived |
-| One Piece on v2 | Signed and published 2026-12-08: revision 1, pointer `a77abd00…`, manifest `54fce004…`, plus the `one-piece/v2` price scope. Activation #168 is a draft: device gate (O2, not waived) and owner approval |
-| Pokémon on v2 | Signed and published 2026-12-08: revision 1, pointer `8e3f7cf7…`, manifest `0845f4b1…`. Activation #169 is a draft: merges after #168 (O1), device gate (O2, not waived) and owner approval |
-| Price publication workflow | `market-price-publication.yml` (#163). Two runs need verifying; see [Pricing acceptance](#pricing-acceptance) |
+| One Piece on v2 | Done (#168, merged 2026-12-09). Revision 1, pointer `a77abd00…`, manifest `54fce004…`, plus the `one-piece/v2` price scope. Reduced device acceptance passed 2026-12-08; the rest is below |
+| Pokémon on v2 | Done (#169, merged 2026-12-09). Revision 2 (price authority) published and bundled 2026-12-09 (#208). Reduced device acceptance passed 2026-12-08; the rest is below |
+| Price publication workflow | `market-price-publication.yml` (#163). Scheduled runs succeeded on 2026-12-09, 12-10 and 12-11 (Actions history); see [Pricing acceptance](#pricing-acceptance) |
 | Edge caching | Done 2026-12-08: the owner applied the rules for every v2 namespace on staging, then production. `verify_hosting_cache.py v2-edge` passed on both hosts (41 checks each). The staging `live` check and production pricing and v1 spot checks were unchanged. See [the update](../plans/r2-cache-verification.md#december-2026-update-every-v2-catalog-namespace) |
 
 Final acceptance waits until every row above is done. The three earlier
