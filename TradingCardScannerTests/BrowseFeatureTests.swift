@@ -1762,10 +1762,29 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(calls, 2)
     }
 
+    func testExactPokemonPriceBypassesSetFeedsThatCannotAnswer() async throws {
+        for setID in ["fixture", "30th"] {
+            let root = try makeTemporaryCacheDirectory()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let fixture = try priceConsistencyFixture(setID: setID)
+            let bulk = FailingSortBulkSource()
+            let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("pages")),
+                pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
+                pokemonPriceSource: bulk, tcgCSVSource: FailingSortTCGCSVSource(),
+                checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+            var last: CatalogPriceUpdate?
+            for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+            XCTAssertEqual(last?.prices[fixture.summary.id], 42)
+            XCTAssertTrue(last?.resolvedIDs.contains(fixture.summary.id) == true)
+            let bulkCalls = await bulk.calls
+            XCTAssertEqual(bulkCalls, 0)
+        }
+    }
+
     func testStaleBulkSortQuoteKeepsOriginalDateAcrossColdReopen() async throws {
         let root = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture()
+        let fixture = try priceConsistencyFixture(hasExactPrice: false)
         let cacheRoot = root.appendingPathComponent("pages")
         let cache = CatalogCacheStore(root: cacheRoot)
         await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]]), for: "fixture")
@@ -1817,12 +1836,13 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(unpriced.count, 0)
     }
 
-    private func priceConsistencyFixture(setID: String = "fixture") throws -> (set: TCGdexSetCatalog, card: TCGdexCard, summary: CatalogCardSummary) {
+    private func priceConsistencyFixture(setID: String = "fixture", hasExactPrice: Bool = true) throws -> (set: TCGdexSetCatalog, card: TCGdexCard, summary: CatalogCardSummary) {
         let set = try decode(TCGdexSetCatalog.self, from: """
         {"id":"\(setID)","name":"Fixture","cards":[{"id":"\(setID)-001","localId":"001","name":"Ordinary"}],"cardCount":{"total":1,"official":1}}
         """)
+        let pricing = hasExactPrice ? #", "pricing":{"tcgplayer":{"normal":{"marketPrice":42}}}"# : ""
         let card = try decode(TCGdexCard.self, from: """
-        {"id":"\(setID)-001","localId":"001","name":"Ordinary","set":{"id":"\(setID)","name":"Fixture","cardCount":{"total":1,"official":1}},"variants":{"firstEdition":false,"normal":true,"holo":false,"reverse":false},"pricing":{"tcgplayer":{"normal":{"marketPrice":42}}}}
+        {"id":"\(setID)-001","localId":"001","name":"Ordinary","set":{"id":"\(setID)","name":"Fixture","cardCount":{"total":1,"official":1}},"variants":{"firstEdition":false,"normal":true,"holo":false,"reverse":false}\(pricing)}
         """)
         let summary = CatalogCardSummary(game: .pokemon, providerID: card.id,
             setID: CatalogSetID(game: .pokemon, providerID: setID), setName: "Fixture", setCode: "FIX",
@@ -3038,8 +3058,10 @@ final class BrowseFeatureTests: XCTestCase {
             ])
         )
         let secondarySource = RecordingPokemonSecondarySetSource(sets: [secondarySet])
+        let fixture = try priceConsistencyFixture(setID: "sv08.5", hasExactPrice: false)
         let catalog = BrowseCatalog(
             cache: CatalogCacheStore(root: root),
+            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
             pokemonPriceSource: source,
             pokemonSecondarySetSource: secondarySource
         )
@@ -3116,7 +3138,7 @@ final class BrowseFeatureTests: XCTestCase {
                 name: "Partial Bulk",
                 variantsDetailed: #"""
                 [
-                  {"type":"normal","pricing":{"tcgplayer":{"normal":{"marketPrice":1.25}}}},
+                  {"type":"normal"},
                   {"type":"reverse","pricing":{"tcgplayer":{"reverse-holofoil":{"marketPrice":3.75}}}}
                 ]
                 """#
@@ -3218,10 +3240,15 @@ final class BrowseFeatureTests: XCTestCase {
             .write(to: cachedFile, options: .atomic)
 
         var latest = CatalogPriceUpdate(prices: [:], resolvedIDs: [], unresolvedIDs: [])
+        var showedExactQuoteBeforeBulk = false
         for await update in catalog.sortPriceUpdates(for: summaries) {
+            if update.prices[summaries[1].id] == 3.75, update.prices[summaries[0].id] == nil {
+                showedExactQuoteBeforeBulk = true
+            }
             latest = update
         }
 
+        XCTAssertTrue(showedExactQuoteBeforeBulk)
         XCTAssertEqual(latest.prices[summaries[0].id], 1.25)
         XCTAssertEqual(latest.prices[summaries[1].id], 3.75)
         XCTAssertEqual(latest.prices[summaries[2].id], 0.55)

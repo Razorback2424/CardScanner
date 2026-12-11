@@ -4107,8 +4107,42 @@ private struct CatalogCardDisplayGroupTile: View {
     let prices: [String: Double]
     let browseRow: CatalogBrowsePresentation.Row?
     let showsReleaseDate: Bool
+    @State private var recoveredArtwork: (id: String, url: URL?, productID: String?)?
+    @State private var failedArtworkID: String?
 
     private var preferred: CatalogCardSummary { group.preferredSummary }
+
+    private var tileImageURL: URL? {
+        (recoveredArtwork?.id == preferred.id ? recoveredArtwork?.url : nil) ?? preferred.imageURL
+    }
+
+    private var catalogArtworkIsMissing: Bool {
+        CatalogCardArtworkSource(
+            game: preferred.game, setCode: preferred.setCode, collectorNumber: preferred.collectorNumber,
+            thumbnailURL: preferred.thumbnailURL, imageURL: preferred.imageURL, prefersFullSize: false,
+            limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
+            providerID: preferred.providerID, providerSetID: preferred.setID.providerID
+        ).primaryURL == nil
+    }
+
+    private var artworkRecoveryID: String? {
+        catalogArtworkIsMissing || failedArtworkID == preferred.id ? preferred.id : nil
+    }
+
+    private func recoverArtwork(for summary: CatalogCardSummary) async {
+        guard recoveredArtwork?.id != summary.id,
+              let details = try? await catalog.details(for: summary),
+              !Task.isCancelled else { return }
+        let displayURL = details.card.displayImageURL
+        let url = displayURL == summary.imageURL || displayURL == summary.thumbnailURL ? nil : displayURL
+        let variants = details.card.variantEvidence.catalogVariants
+        let variant = summary.masterSetVariant ?? (variants.count == 1 ? variants.first : nil)
+        let productID = TCGplayerLinkBuilder.destination(
+            for: details.card, variant: variant, pokemonPrintRun: summary.pokemonPrintRun
+        )?.productID
+        guard url != nil || productID != nil else { return }
+        recoveredArtwork = (summary.id, url, productID)
+    }
 
     private var openingFinish: PhysicalVariant? {
         browseRow?.representative?.masterSetVariant ?? preferred.masterSetVariant
@@ -4185,14 +4219,20 @@ private struct CatalogCardDisplayGroupTile: View {
         VStack(alignment: .leading, spacing: 0) {
             CatalogArtworkView(
                 thumbnailURL: preferred.thumbnailURL,
-                imageURL: preferred.imageURL,
+                imageURL: tileImageURL,
                 game: preferred.game,
                 setCode: preferred.setCode,
                 collectorNumber: preferred.collectorNumber,
                 limitlessArtworkAuthorized: preferred.limitlessArtworkAuthorized,
                 providerID: preferred.providerID,
-                providerSetID: preferred.setID.providerID
+                providerSetID: preferred.setID.providerID,
+                marketProductID: recoveredArtwork?.id == preferred.id ? recoveredArtwork?.productID : nil,
+                onPhaseChange: { if $0 == .failed { failedArtworkID = preferred.id } }
             )
+            .task(id: artworkRecoveryID) {
+                guard artworkRecoveryID != nil else { return }
+                await recoverArtwork(for: preferred)
+            }
             .frame(maxWidth: .infinity)
             .aspectRatio(0.727, contentMode: .fit)
             .background(Color.black.opacity(colorScheme == .dark ? 0.28 : 0.04))
@@ -4509,6 +4549,7 @@ struct CatalogArtworkView: View {
     var providerSetID: String? = nil
     /// The exact marketplace product, pictured only after every catalog source.
     var marketProductID: String? = nil
+    var onPhaseChange: ((CatalogImageLoadPhase) -> Void)? = nil
 
     private var artworkSource: CatalogCardArtworkSource {
         CatalogCardArtworkSource(
@@ -4528,7 +4569,8 @@ struct CatalogArtworkView: View {
     var body: some View {
         CatalogCachedImage(
             url: artworkSource.primaryURL,
-            fallbacks: artworkSource.fallbacks
+            fallbacks: artworkSource.fallbacks,
+            onPhaseChange: onPhaseChange
         )
         // Clip the fitted picture, not the frame around it: a product photo
         // is slightly narrower than the frame, so a frame clip misses its
