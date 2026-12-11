@@ -1602,18 +1602,12 @@ enum CatalogSetOrdering {
     }
 }
 
-private enum CatalogGameContentKind: String, CaseIterable, Identifiable {
-    case cards = "Cards"
-    case sealed = "Sealed"
-
-    var id: String { rawValue }
-}
-
 private struct CatalogGameBrowseQuery {
     var search = ""
-    var sealedSearch = ""
     var filters = CatalogBrowseFilters.none
     var sort = CatalogBrowseSort.recommended
+    var setSort = CatalogSetListSort.newestFirst
+    var setFilter = CatalogSetListFilter.all
 }
 
 struct CatalogBrowseSortMenu: View {
@@ -1739,6 +1733,9 @@ private struct CatalogSearchField: View {
     }
 }
 
+/// A game's landing page: its sets, the sealed products entry, and one search
+/// for cards and sealed. Sort and Filter always sit in the toolbar and act on
+/// what is on screen: sets while browsing, cards while searching.
 private struct CatalogGameBrowseView: View {
     @Environment(\.catalogCardSelection) private var catalogCardSelection
     let game: CardGame
@@ -1748,57 +1745,61 @@ private struct CatalogGameBrowseView: View {
     let onOpenSettings: () -> Void
     @Binding var query: CatalogGameBrowseQuery
 
-    @State private var contentKind: CatalogGameContentKind = .cards
     @State private var isShowingFilters = false
     @State private var facets = CatalogBrowseFacets()
     @State private var checklistFinishes: [PhysicalVariant] = []
+    @State private var selectedSet: CatalogSet?
 
     private var orderedSets: [CatalogSet] { CatalogSetOrdering.newestFirst(sets) }
     private var finishOptions: [PhysicalVariant] {
         facets.finishOptions(base: PhysicalVariant.selectable(for: game, registry: catalog.gameRegistry),
                              catalog: checklistFinishes, for: game)
     }
+    private var normalizedSearch: String { CardNameSearch.normalize(query.search) }
+    private var isSearching: Bool { !normalizedSearch.isEmpty }
+    /// Sealed products come from a separate vendor catalog. Offer them only
+    /// where this build can actually load them, and never while picking a card.
+    private var showsSealed: Bool {
+        catalogCardSelection == nil && catalog.gameRegistry.supports(game, .sealed)
+            && sealedModel.isConfigured(for: game)
+    }
+    private var searchPrompt: String {
+        showsSealed ? "Search \(game.label) cards and sealed" : "Search \(game.label) cards"
+    }
+    private var sealedSearchKey: String { showsSealed ? normalizedSearch : "" }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if catalogCardSelection == nil, catalog.gameRegistry.supports(game, .sealed) {
-                Picker("Catalog content", selection: $contentKind) {
-                    ForEach(CatalogGameContentKind.allCases) { kind in
-                        Text(kind.rawValue).tag(kind)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-            }
-
-            ZStack {
-                // Keep this subtree alive while Sealed is visible. Its loaded
-                // pages and pagination cursor are local state and must survive
-                // the segment switch.
+        // A container, not a Group: Group applies the modifiers below to each
+        // branch, which would rebuild the search field (and drop the keyboard)
+        // when the first character swaps sets for results.
+        ZStack {
+            if isSearching {
                 CatalogGameCardsView(
                     game: game,
                     sets: sets,
                     catalog: catalog,
-                    isActive: contentKind == .cards,
+                    isActive: true,
                     search: $query.search,
                     filters: query.filters,
                     sort: query.sort,
                     onClearFilters: { query.filters = .none },
-                    onCardsLoaded: { facets.record($0) }
-                )
-                .opacity(contentKind == .cards ? 1 : 0)
-                .allowsHitTesting(contentKind == .cards)
-                .accessibilityHidden(contentKind != .cards)
-
-                if contentKind == .sealed {
-                    SealedSetDirectoryContent(
+                    onCardsLoaded: { facets.record($0) },
+                    header: AnyView(CatalogGameSearchMatches(
                         game: game,
-                        model: sealedModel,
-                        searchText: query.sealedSearch,
-                        onOpenSettings: onOpenSettings
-                    )
-                }
+                        sets: matchingSets,
+                        catalog: catalog,
+                        sealedProducts: showsSealed ? sealedModel.searchLanes[game]?.products ?? [] : []
+                    ))
+                )
+            } else {
+                CatalogSetDirectoryContent(
+                    game: game,
+                    sets: sets,
+                    catalog: catalog,
+                    sort: query.setSort,
+                    filter: query.setFilter,
+                    leading: showsSealed ? AnyView(sealedEntry) : nil
+                )
             }
         }
         .navigationTitle(game.label)
@@ -1806,20 +1807,9 @@ private struct CatalogGameBrowseView: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
-                CatalogSearchField(
-                    text: contentKind == .cards ? $query.search : $query.sealedSearch,
-                    prompt: "Search \(game.label) \(contentKind == .cards ? "cards" : "sets")"
-                )
-                if contentKind == .cards, query.filters.isActive {
+                CatalogSearchField(text: $query.search, prompt: searchPrompt)
+                if isSearching, query.filters.isActive {
                     CatalogBrowseFilterChips(filters: $query.filters, sets: orderedSets, finishOptions: finishOptions)
-                }
-                if contentKind == .cards {
-                    HStack {
-                        Spacer()
-                        CatalogBrowseSortMenu(sort: $query.sort)
-                    }
-                    .padding(.horizontal, 16)
-                    .background(Color(uiColor: .systemBackground))
                 }
             }
         }
@@ -1835,26 +1825,196 @@ private struct CatalogGameBrowseView: View {
             )
         ))
         .toolbar {
-            if contentKind == .cards {
-                ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if isSearching {
+                    CatalogToolbarSortMenu(
+                        title: "Sort cards", selection: $query.sort,
+                        options: CatalogBrowseSort.allCases, label: \.label,
+                        isDefault: query.sort == .recommended
+                    )
                     CatalogBrowseFilterButton(activeCount: query.filters.activeCount) { isShowingFilters = true }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        CatalogSetListView(game: game, sets: sets, catalog: catalog)
+                } else {
+                    CatalogToolbarSortMenu(
+                        title: "Sort sets", selection: $query.setSort,
+                        options: CatalogSetListSort.allCases, label: \.label,
+                        isDefault: query.setSort == .newestFirst
+                    )
+                    Menu {
+                        Picker("Show", selection: $query.setFilter) {
+                            ForEach(CatalogSetListFilter.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
+                        }
                     } label: {
-                        Label("Sets", systemImage: "square.stack.3d.up")
+                        Label("Filters", systemImage: "line.3.horizontal.decrease")
+                            .foregroundStyle(query.setFilter == .all ? Color.primary : Color("RefreshAccent"))
                     }
-                    .accessibilityLabel("Browse \(game.label) sets")
+                    .accessibilityLabel("Filter sets")
+                    .accessibilityValue(query.setFilter.label)
+                    .accessibilityIdentifier("catalog-set-filter")
                 }
             }
         }
+        .navigationDestination(item: $selectedSet) { set in
+            CatalogSetCardsView(set: set, catalog: catalog)
+        }
+        .environment(\.openCatalogSet) { selectedSet = $0 }
+        .task(id: sealedSearchKey) {
+            guard sealedSearchKey.count >= 2 else {
+                sealedModel.clearSearch()
+                return
+            }
+            // Debounce typing; the card lane debounces on its own.
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            await sealedModel.search(query: sealedSearchKey, games: [game])
+        }
+        .onDisappear { sealedModel.cancelSearchRequests() }
         .task {
             guard game == .pokemon else { return }
             let options = await PokemonBrowseFinishCatalog.bundled.value
             guard !Task.isCancelled else { return }
             checklistFinishes = options
         }
+    }
+
+    /// Sets whose name or code matches the query, so typing a set name still
+    /// gets you to the set.
+    private var matchingSets: [CatalogSet] {
+        let query = normalizedSearch
+        guard query.count >= 2 else { return [] }
+        return orderedSets.filter {
+            CardNameSearch.normalize($0.name).contains(query) || CardNameSearch.normalize($0.code) == query
+        }
+    }
+
+    private var sealedEntry: some View {
+        NavigationLink {
+            SealedSetDirectoryView(game: game, model: sealedModel)
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "shippingbox")
+                    .font(.title2)
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 44, height: 44)
+                    .background(Color.accentColor.opacity(0.15), in: RoundedRectangle(cornerRadius: 10))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Sealed products").font(.headline)
+                    Text("Booster boxes, bundles and packs")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(14)
+            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("catalog-game-sealed-entry")
+    }
+}
+
+/// Icon-only sort control for the navigation bar. It takes the accent colour
+/// when the order differs from the default, as Filters does with its count.
+private struct CatalogToolbarSortMenu<Option: Hashable & Identifiable>: View {
+    let title: String
+    @Binding var selection: Option
+    let options: [Option]
+    let label: KeyPath<Option, String>
+    let isDefault: Bool
+
+    var body: some View {
+        Menu {
+            Picker(title, selection: $selection) {
+                ForEach(options) { option in
+                    Text(option[keyPath: label]).tag(option)
+                }
+            }
+        } label: {
+            Label("Sort", systemImage: "arrow.up.arrow.down")
+                .foregroundStyle(isDefault ? Color.primary : Color("RefreshAccent"))
+        }
+        .accessibilityLabel(title)
+        .accessibilityValue(selection[keyPath: label])
+        .accessibilityIdentifier("catalog-browse-sort")
+    }
+}
+
+/// Set and sealed matches shown above card results while searching a game.
+private struct CatalogGameSearchMatches: View {
+    @EnvironmentObject private var projectionStore: CollectionProjectionStore
+    @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
+    @Environment(\.openCatalogSet) private var openCatalogSet
+    @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
+    let game: CardGame
+    let sets: [CatalogSet]
+    let catalog: any BrowseCatalogProviding
+    let sealedProducts: [SealedProductSummary]
+
+    var body: some View {
+        if !sets.isEmpty || !sealedProducts.isEmpty {
+            VStack(alignment: .leading, spacing: 18) {
+                if !sets.isEmpty { setMatches }
+                if !sealedProducts.isEmpty { sealedMatches }
+                Text("Cards").font(.headline)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentWidthLimit(.wide)
+        }
+    }
+
+    private var setMatches: some View {
+        let owned = projectionStore.snapshot?.ownership ?? CatalogOwnershipIndex(rows: [])
+        let completions = setCompletionStore.currentIndex(ownershipRevision: projectionStore.revision)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Sets").font(.headline)
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: 12) {
+                    ForEach(sets) { set in
+                        Button { openCatalogSet(set) } label: {
+                            CatalogSetTile(
+                                set: set,
+                                completion: completions?.completion(for: set, tier: masterSetTier)
+                                    ?? owned.directoryProgress(for: set),
+                                layout: .rail,
+                                catalog: catalog
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .containerRelativeFrame(.horizontal) { width, _ in min(max(width * 0.72, 220), 300) }
+                    }
+                }
+                .padding(.vertical, 1)
+            }
+            .scrollIndicators(.hidden)
+        }
+    }
+
+    private var sealedMatches: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Sealed").font(.headline)
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: 12) {
+                    ForEach(sealedProducts) { product in
+                        NavigationLink {
+                            SealedProductDetailView(game: game, product: product)
+                        } label: {
+                            SealedProductTile(product: product).frame(width: 150)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.vertical, 1)
+            }
+            .scrollIndicators(.hidden)
+        }
+        .accessibilityIdentifier("catalog-game-sealed-matches")
     }
 }
 
@@ -1924,6 +2084,8 @@ struct CatalogGameCardsView: View {
     var onClearFilters: () -> Void = {}
     /// Every page the grid receives, so the owner can learn which finishes exist.
     var onCardsLoaded: ([CatalogCardSummary]) -> Void = { _ in }
+    /// Shown above search results, for matches that are not cards.
+    var header: AnyView? = nil
 
     @State private var cards: [CatalogCardSummary] = []
     /// The filtered walk runs over `filteredSets`, not `orderedSets`, so it
@@ -2059,6 +2221,7 @@ struct CatalogGameCardsView: View {
                                         hasPending: hasPendingPriceSlots)
         return ScrollView {
             LazyVStack {
+                if hasSearchText, let header { header }
                 resultStatus
                 if hasSearchText {
                     searchContent(owned: owned)
@@ -2830,17 +2993,19 @@ struct CatalogGameCardsView: View {
     }
 }
 
-private struct CatalogSetListView: View {
+/// A game's sets, grouped by release year when sorted by date. The owner
+/// supplies sort and filter from its toolbar and handles opening a set.
+private struct CatalogSetDirectoryContent: View {
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let game: CardGame
     let sets: [CatalogSet]
     let catalog: any BrowseCatalogProviding
-    @State private var search = ""
-    @State private var selectedSet: CatalogSet?
-    @State private var sort: CatalogSetListSort = .newestFirst
-    @State private var filter: CatalogSetListFilter = .all
+    let sort: CatalogSetListSort
+    let filter: CatalogSetListFilter
+    /// Shown above the sets, such as the sealed products entry.
+    var leading: AnyView? = nil
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
 
     private var columns: [GridItem] {
@@ -2858,15 +3023,10 @@ private struct CatalogSetListView: View {
     }
 
     private func makeVisibleSets(owned: CatalogOwnershipIndex) -> [CatalogSet] {
-        let query = CardNameSearch.normalize(search)
         let filtered = sets.filter {
-            let matchesSearch = query.isEmpty
-                || CardNameSearch.normalize($0.name).contains(query)
-                || CardNameSearch.normalize($0.code).contains(query)
-            let matchesFilter = filter.includes(
+            filter.includes(
                 $0, ownership: owned, completions: setCompletionStore.currentIndex(ownershipRevision: projectionStore.revision), tier: masterSetTier
             )
-            return matchesSearch && matchesFilter
         }
         return CatalogSetOrdering.ordered(
             filtered,
@@ -2883,7 +3043,7 @@ private struct CatalogSetListView: View {
         let groups = CatalogSetListGrouping.groups(for: visibleSets, sort: sort)
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
-                setListFilters
+                if let leading { leading }
 
                 if visibleSets.isEmpty {
                     ContentUnavailableView(
@@ -2892,7 +3052,7 @@ private struct CatalogSetListView: View {
                         description: Text(
                             filter == .started
                                 ? "Add a card from this game to see its progress here."
-                                : "Try another set name or code."
+                                : "No sets are available for this game yet."
                         )
                     )
                     .frame(maxWidth: .infinity)
@@ -2922,63 +3082,7 @@ private struct CatalogSetListView: View {
             .padding(16)
             .contentWidthLimit(.standard)
         }
-        .scrollDismissesKeyboard(.interactively)
         .safeAreaPadding(.bottom, 24)
-        .navigationTitle("\(game.label) Sets")
-        .safeAreaInset(edge: .top, spacing: 0) {
-            CatalogSearchField(text: $search, prompt: "Search sets")
-        }
-        .navigationDestination(item: $selectedSet) { set in
-            CatalogSetCardsView(set: set, catalog: catalog)
-        }
-        .environment(\.openCatalogSet) { selectedSet = $0 }
-    }
-
-    private var setListFilters: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(CatalogSetListFilter.allCases) { option in
-                    Button {
-                        filter = option
-                    } label: {
-                        Text(option.label)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(filter == option ? Color.white : Color.primary)
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 8)
-                            .background(
-                                filter == option ? Color.accentColor : Color(uiColor: .tertiarySystemFill),
-                                in: Capsule()
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(filter == option ? .isSelected : [])
-                }
-
-                Menu {
-                    Picker("Sort sets", selection: $sort) {
-                        ForEach(CatalogSetListSort.allCases) { option in
-                            Text(option.label).tag(option)
-                        }
-                    }
-                } label: {
-                    HStack(spacing: 4) {
-                        Text(sort.label)
-                        Image(systemName: "chevron.down")
-                            .font(.caption.weight(.bold))
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.primary)
-                    .padding(.horizontal, 13)
-                    .padding(.vertical, 8)
-                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
-                }
-                .accessibilityLabel("Sort sets, \(sort.label)")
-            }
-        }
-        .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, 16, for: .scrollContent)
-        .padding(.horizontal, -16)
     }
 }
 
