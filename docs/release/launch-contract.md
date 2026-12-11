@@ -359,22 +359,37 @@ actual rights concerns; do not misrepresent permission to Apple.
 ### Support manifest (mandatory release artifact)
 
 One row per game and capability, matching the installed app and App Store claims.
-An empty or ambiguous mandatory cell is an unresolved scope gate. Current cells
-cite the latest authority only; none is verified on a candidate.
+An empty or ambiguous mandatory cell is an unresolved scope gate.
+
+**Declared from source, 2026-12-11 (`main` `30ce4500`).** Each cell states what
+the Release configuration and source enable today. Sources: `Config/*Production.xcconfig`,
+each game's runtime capabilities (`PokemonGameRuntime`, `MagicGameRuntime`,
+`YuGiOhGameRuntime.capabilities(for:)`, `OnePieceCatalogBootstrap`,
+`LorcanaDiscoveryCatalog.runtime`), the [catalog delivery reference](../catalog-delivery.md)
+and the [artwork design](../plans/offline-card-details-artwork.md). Declared is
+not verified: no cell has been checked on a frozen candidate (G01, G04).
 
 | Capability | Pokémon | Magic | Yu-Gi-Oh! | One Piece | Lorcana |
 | --- | --- | --- | --- | --- | --- |
-| Card families and languages | Open — [coverage audit](../audits/catalog-coverage-audit-2026-11-01.md) | Open — [recognition plan](../plans/magic_historical_recognition_plan.md) | Open — [plan](../plans/yugioh_code_implementation.md) | **Production disabled** — `ONE_PIECE_CATALOG_ROLLOUT_MODE = disabled` | Open — 1,616 ordinary printings; held/premium/promo read-only ([rollout](../research/lorcana-normal-pricing-rollout.md)) |
-| Scan / Browse / manual entry | Open | Open | Open | Open | Open |
-| Save permitted | Open | Open | Open | **No** — `ONE_PIECE_COLLECTION_WRITES = NO` | Open |
-| Raw / graded / sealed | Open | Open | Open | Open | Open |
-| Price and history coverage | Open | Open | Open | Open | Open |
-| Artwork source | Open | Open | Open | Open | Open |
-| Offline behavior | Open | Open | Open | Open | Open |
-| Visible limitations | Open | Open | Open | Open | Open |
+| Card families and languages | English only. 38,264 browsable printings in the signed v2 catalog (revision 2). Promo coverage limits: [coverage audit](../audits/catalog-coverage-audit-2026-11-01.md) | English only. 108,463 printings in the signed v2 catalog (daily revisions) | English only. 46,962 printings in the signed v2 catalog (revision 4) | English only. About 900 printings in the signed v2 catalog (revision 1) | English only. 3,602 printings in the signed v2 catalog (revision 1); held printings are viewable but cannot be added ([rollout](../research/lorcana-normal-pricing-rollout.md)) |
+| Scan / Browse / manual entry | Yes / Yes / Yes | Yes / Yes / Yes | Yes / Yes / Yes. Scan and add need a printing that can be told apart from its siblings | Yes / Yes / Yes | Yes / Yes / Yes |
+| Save permitted | Yes | Yes | Yes | Yes (`ONE_PIECE_COLLECTION_WRITES = YES`, remote authority since #168) | Yes, for printings in the reviewed physical catalog |
+| Raw / graded / sealed | Raw, graded, sealed | Raw, graded, sealed | Raw only | Raw and sealed | Raw and sealed |
+| Price and history coverage | USD. TCGdex per card; the hosted TCGplayer-via-TCGCSV feed for the 301 reviewed revision 2 lanes ([L4](../plans/release_followups.md#commercial-data-use-release-gates) caps wider distribution); JustTCG for some special finishes, graded and sealed. On-device Value History; JustTCG history charts | USD from Scryfall (non-foil, foil, etched). JustTCG for graded, sealed and history charts. On-device Value History | USD from the hosted TCGplayer-via-TCGCSV feed (compact scope, revision 4). On-device Value History | USD from the hosted TCGplayer-via-TCGCSV feed (`one-piece/v2` scope). On-device Value History | USD from the hosted TCGplayer-via-TCGCSV feed for 1,616 reviewed printings (Normal and Cold Foil). On-device Value History |
+| Artwork source | TCGdex; TCGplayer images for finish-specific printings; some pokemontcg.io / Scrydex (retire by 2027-02-15) | Scryfall | TCGplayer | Bandai | Ravensburger; TCGplayer for 45 printings; CardTrader for 1 |
+| Offline behavior | Catalog on device (bundled signed seed plus installed revisions). Last saved prices show with their date. No proactive price or artwork download (all `OFFLINE_PREFETCH_*` off); artwork viewed before is shown from cache | Same; the offline Magic price table is off (L3) | Same | Same | Same |
+| Visible limitations | Special finishes outside the reviewed lanes may be unpriced (for example Tinsel, some Ball patterns). A card with only a Cardmarket (EUR) quote is excluded from USD totals; USD-only valuation is an open requirement. Graded copies JustTCG does not track stay unpriced. No foreign-language cards | Graded, sealed and history need JustTCG. No foreign-language cards | No graded or sealed. No foreign-language cards | No graded. No foreign-language cards | No graded. Held printings cannot be added or priced. No foreign-language cards |
 
-The five-game finish line includes activating and validating the approved One
-Piece production route. The production price-feed URL **is** configured
+**Every game: JustTCG features depend on G07.** Graded and sealed prices and
+JustTCG history charts work today only with a customer key in Settings. At
+launch they run through the shared proxy (`JUSTTCG_PROXY_BASE_URL`, empty until
+launch preparation); see [pricing service](#pricing-service-for-launch-mandatory-product-and-licensing-prerequisite).
+Until that is live, the cells naming JustTCG describe the launch build, not the
+current one.
+
+The five-game finish line included activating the approved One Piece
+production route; that was done in #168 (reduced device acceptance 2026-12-08), and
+full device acceptance stays with the final candidate. The production price-feed URL **is** configured
 (`TCGCSV_PRICE_BASE_URL` in `Config/PokemonCatalogProduction.xcconfig`); live
 publication and provider responses remain separate evidence.
 
@@ -860,7 +875,7 @@ no averaging a broken paid tool against unrelated passes.
 
 | Gate | Pass condition | Status |
 | --- | --- | --- |
-| G01 Scope matches reality | Manifest, code, installed Release build and marketing agree; no undeclared production/local difference. | **Fail** — manifest unfilled; One Piece Release configuration enabled, device acceptance pending |
+| G01 Scope matches reality | Manifest, code, installed Release build and marketing agree; no undeclared production/local difference. | **Fail** — [support manifest](#support-manifest-mandatory-release-artifact) declared from source 2026-12-11 but not verified on a candidate; App Store metadata not yet written to match it; full One Piece and Pokémon device acceptance deferred to pre-release ([Stage 3 runbook](stage-3-acceptance.md)) |
 | G02 No known customer defects | All confirmed user-visible violations closed; any owner exception is visible and changes the claim. | **Fail** — S12.05 (untouched initial guides), S15.05 (support link, waits on S17.03), S17.03 |
 | G03 Integrity checks pass | Ownership, identity, durability, import replay, currency, chronology, arithmetic and output invariants pass with no unexplained failures. | Not verified |
 | G04 Every critical journey passes | J01–J13 complete and reconcile on the actual candidate, including recovery and delivered output. | Not verified |
