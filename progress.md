@@ -1,3 +1,13 @@
+# 2026-12-11 — `55bfc3d3` installed on the owner's iPhone (profile renewal)
+
+- Why: the previous provisioning profile expired 2026-12-12 08:45. The new profile expires 2026-12-18 12:35 MST, so reinstall before then.
+- Candidate: `main` `55bfc3d3` = `a4ba0f9b` plus #227 (Settings → About independence notice, docs) and #228 (docs). No schema, catalog or switch changes. Signed ReleaseLocal; every `OFFLINE_PREFETCH_*` and `JUSTTCG_PROXY_BASE_URL` empty; L4 `distributionCleared` false.
+- Installed with the backup-verified installer:
+  - The first attempt was refused before installing because iOS removed a saved-scene-state file during the copy.
+  - The retry verified backup `T7/CardScannerDeviceBackups/20261211-123719` (3,635 files) and installed.
+  - Its after-launch copy failed while the app held the store open, so the stores were copied again after quitting the app (`install-55bfc3d3-20261211/after-launch-retry`).
+- Data after launch: both stores pass `integrity_check`. Collected cards 1,247, activity 2,780, inventory events 2,829, price records 1,530, product identities 655, reference quotes 1,532, daily closes 123, price-check days and observations all unchanged. The hashes of cards (non-price fields), inventory and activity are identical.
+
 # 2026-12-11 — Support manifest declared; launch documents reconciled
 
 - The [support manifest](docs/release/launch-contract.md#support-manifest-mandatory-release-artifact) is filled from source on `main` `30ce4500` for all five games: card families and languages, scan, Browse and manual entry, saving, raw/graded/sealed, price and history sources, artwork, offline behavior and visible limitations. Each cell is declared, not verified on a candidate, so G01 still fails.
