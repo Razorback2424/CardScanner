@@ -2408,11 +2408,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
             let exact = await sortPrice(for: summary)
             let needsBulk: Bool
             switch exact.resolution {
-            case let .priced(amount, asOf, _):
-                let quote = exact.quotes.values.max { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }
-                let checkedAt = now()
-                needsBulk = quote?.isStale(now: checkedAt)
-                    ?? !SortPriceHint(price: amount, checkedAt: asOf).isFresh(now: checkedAt)
+            case .priced:
+                // The set-wide list is older than the per-card source (its
+                // provider dates lag by weeks), so it cannot improve on an
+                // exact quote, stale or not. Skip that download.
+                needsBulk = false
             case .unresolved, .noUSDQuote: needsBulk = true
             case .mappingMissing, .printingNeedsReview: needsBulk = false
             }
@@ -2435,7 +2435,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
         return SortPriceGroupResult(slots: active.map { fallback in
             let summary = fallback.summary
             if let snapshot, let price = snapshot.value.price(for: summary.providerID, variant: summary.masterSetVariant) {
-                return SortPriceSlot(id: summary.id, resolution: .priced(price, asOf: snapshot.storedAt, source: .tcgplayer))
+                // Date the price by the provider's own update, not by when the
+                // list was downloaded, so an old list shows as stale.
+                let asOf = min(snapshot.storedAt, snapshot.value.providerUpdatedAt(for: summary.providerID) ?? snapshot.storedAt)
+                return SortPriceSlot(id: summary.id, resolution: .priced(price, asOf: asOf, source: .tcgplayer))
             }
             guard fallback.exact.resolution == .noUSDQuote else { return fallback.exact }
             // The exact provider's miss is conclusive only when a current

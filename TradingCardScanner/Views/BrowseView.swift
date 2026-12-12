@@ -3253,6 +3253,10 @@ struct CatalogSetCardsView: View {
     @State private var isLoadingAllCards = false
     @State private var priceReloadAfterCurrentLoad = false
     @State private var queuedPricePriority: TaskPriority = .utility
+    /// Cards whose tiles have stayed on screen. Without a price sort or
+    /// filter, only these are priced: each price can cost a request.
+    @State private var seenPriceCardIDs: Set<String> = []
+    @State private var seenPriceTask: Task<Void, Never>?
     @State private var isScrolledPastTitle = false
     @ScaledMetric(relativeTo: .title) private var setTitleSize: CGFloat = 26
 
@@ -3364,7 +3368,8 @@ struct CatalogSetCardsView: View {
                                     quotes: browseQuotes,
                                     ownership: owned
                                 )
-                            }
+                            },
+                            onTileVisible: markTileSeen
                         )
                             .padding(12)
                             .contentWidthLimit(.wide)
@@ -3890,6 +3895,24 @@ struct CatalogSetCardsView: View {
         !ProcessInfo.processInfo.isLowPowerModeEnabled
     }
 
+    /// Batches tiles that settle together into one price request.
+    private func markTileSeen(_ group: CatalogCardDisplayGroup) {
+        let ids = Set(group.summaries.map(\.providerID))
+        guard !ids.isSubset(of: seenPriceCardIDs) else { return }
+        seenPriceCardIDs.formUnion(ids)
+        guard !needsPrices, seenPriceTask == nil else { return }
+        seenPriceTask = Task {
+            try? await Task.sleep(for: .milliseconds(150))
+            seenPriceTask = nil
+            guard !Task.isCancelled else { return }
+            if priceLoadState.requestID != nil {
+                priceReloadAfterCurrentLoad = true
+                return
+            }
+            startPriceLoading(for: contentGeneration, whileLoadingCards: false, priority: .utility)
+        }
+    }
+
     private func startPriceLoading(
         for expectedContentGeneration: UUID,
         whileLoadingCards: Bool,
@@ -3928,6 +3951,7 @@ struct CatalogSetCardsView: View {
         }
         explicitPriceScope = scope
         let candidates = scope ?? deduplicated(cards + cards.flatMap(CatalogBrowseFilters.explicitFinishes))
+            .filter { seenPriceCardIDs.contains($0.providerID) }
         let now = Date.now
         let requestedCards = candidates.filter { card in
             guard let checkedAt = completedPriceChecks[card.id] else { return true }
@@ -3967,7 +3991,7 @@ struct CatalogSetCardsView: View {
                 if didComplete,
                    priceReloadAfterCurrentLoad,
                    !isLoading,
-                   needsPrices {
+                   needsPrices || shouldPrefetchPrices {
                     let priority = queuedPricePriority
                     priceReloadAfterCurrentLoad = false
                     startPriceLoading(
@@ -4092,7 +4116,13 @@ private struct CatalogCardGrid: View {
                     browseRow: resolvedRow,
                     showsReleaseDate: showsReleaseDate
                 )
-                .onAppear { onTileVisible(displayGroup) }
+                // Ask for prices only once a tile stays on screen, so a fast
+                // scroll past hundreds of cards sends no requests for them.
+                .task(id: displayGroup.id) {
+                    try? await Task.sleep(for: .milliseconds(350))
+                    guard !Task.isCancelled else { return }
+                    onTileVisible(displayGroup)
+                }
             }
         }
         .scrollTargetLayout()

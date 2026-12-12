@@ -1781,6 +1781,31 @@ final class BrowseFeatureTests: XCTestCase {
         }
     }
 
+    func testBulkSortQuoteIsDatedByProviderUpdateNotDownload() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture(hasExactPrice: false)
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        // A list downloaded just now whose provider last updated weeks ago.
+        let providerDate = Date(timeIntervalSinceReferenceDate: (Date.now.addingTimeInterval(-60 * 86_400)
+            .timeIntervalSinceReferenceDate).rounded())
+        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]],
+            providerUpdatedAtByCardID: [fixture.card.id: providerDate]), for: "fixture")
+        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
+        let source = FailingSortBulkSource()
+        let catalog = BrowseCatalog(cache: cache,
+            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card), pokemonPriceSource: source,
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertEqual(last?.prices[fixture.summary.id], 42)
+        XCTAssertTrue(last?.unresolvedIDs.contains(fixture.summary.id) == true, "An old list price must not read as current")
+        let hints = await cache.sortPrices(for: fixture.summary.setID.id)
+        XCTAssertEqual(hints?.value[fixture.summary.id]?.checkedAt, providerDate)
+        let calls = await source.calls
+        XCTAssertEqual(calls, 0, "A freshly downloaded list is reused, not fetched again")
+    }
+
     func testStaleBulkSortQuoteKeepsOriginalDateAcrossColdReopen() async throws {
         let root = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
