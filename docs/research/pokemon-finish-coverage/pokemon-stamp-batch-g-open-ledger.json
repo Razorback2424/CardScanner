@@ -541,6 +541,56 @@
   {
    "detail": "",
    "evidence": {
+    "cardID": "dp6-30",
+    "name": "Heatran",
+    "number": "30",
+    "physicalFinish": "cosmos",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1840,
+     "lane": "Holofoil",
+     "matchedTitle": "Heatran - 30/146 (DP Legends Awakened)",
+     "productId": 125067,
+     "ruleID": "single"
+    },
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp6",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp6-30/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-37",
+    "name": "Regigigas",
+    "number": "37",
+    "physicalFinish": "cosmos",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1840,
+     "lane": "Holofoil",
+     "matchedTitle": "Regigigas - 37/146 (DP Legends Awakened)",
+     "productId": 123629,
+     "ruleID": "single"
+    },
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp6",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp6-37/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
     "cardID": "ecard1-138",
     "name": "Copycat",
     "number": "138",
@@ -3525,20 +3575,20 @@
   "finishCorrectionsSHA256": "4c0dcdbc6ee5f56842cfc87b75e23391e241f77aff3833fa01e80f72f994d4e2",
   "groupLinksSHA256": "7cbe2fbf850edffd30d80bf5810118b3030a8b3c926608085a886a8cc10de0d7",
   "openCsvSHA256": "312fe1000b2263c320a7075fdba4a76207d6558b3b8e28e33c376cbafc274abb",
-  "rulesSHA256": "69be94f7e3d4cc2c60d9e15e0a73785c7e7c88e2d98811c5956e0120049efbf0",
+  "rulesSHA256": "d0a341e1d781fb518de5f4db0c6d0a7fe9591b3517ed35e906b16523f47108c6",
   "tcgcsvBuild": "2026-12-11T20:06:12+0000",
   "tcgcsvCapture": "79dba24dddd03ea39918"
  },
  "summary": {
   "byGame": {
-   "pokemon": 158
+   "pokemon": 160
   },
   "byReason": {
    "pokemon": {
     "deckSourceRequired": 8,
     "laneOverrideRequired": 2,
     "ruleAmbiguous": 2,
-    "ruleNoProduct": 146
+    "ruleNoProduct": 148
    }
   },
   "bySet": {
@@ -3550,7 +3600,7 @@
     "dp3": 2,
     "dp4": 1,
     "dp5": 4,
-    "dp6": 4,
+    "dp6": 6,
     "ecard1": 2,
     "ecard2": 1,
     "ecard3": 6,
@@ -3593,7 +3643,7 @@
     "xy7": 1
    }
   },
-  "total": 158
+  "total": 160
  },
  "version": 1
 }

@@ -5635,7 +5635,11 @@
       "variantID": "pokemonStamp|normal|tsubasa-nakamura|"
     },
     "dp6-30/cosmos": {
-      "binding": {
+      "cardID": "dp6-30",
+      "name": "Heatran",
+      "number": "30",
+      "physicalFinish": "cosmos",
+      "previousBinding": {
         "captureID": "79dba24dddd03ea39918",
         "groupId": 1840,
         "lane": "Holofoil",
@@ -5643,11 +5647,8 @@
         "productId": 125067,
         "ruleID": "single"
       },
-      "cardID": "dp6-30",
-      "name": "Heatran",
-      "number": "30",
-      "physicalFinish": "cosmos",
-      "ruleID": "single",
+      "reason": "ruleNoProduct",
+      "ruleID": "R8",
       "setID": "dp6",
       "variantID": "cosmos"
     },
@@ -5686,7 +5687,11 @@
       "variantID": "pokemonStamp|normal|regional-championships|"
     },
     "dp6-37/cosmos": {
-      "binding": {
+      "cardID": "dp6-37",
+      "name": "Regigigas",
+      "number": "37",
+      "physicalFinish": "cosmos",
+      "previousBinding": {
         "captureID": "79dba24dddd03ea39918",
         "groupId": 1840,
         "lane": "Holofoil",
@@ -5694,11 +5699,8 @@
         "productId": 123629,
         "ruleID": "single"
       },
-      "cardID": "dp6-37",
-      "name": "Regigigas",
-      "number": "37",
-      "physicalFinish": "cosmos",
-      "ruleID": "single",
+      "reason": "ruleNoProduct",
+      "ruleID": "R8",
       "setID": "dp6",
       "variantID": "cosmos"
     },
@@ -26092,7 +26094,7 @@
     "finishCorrectionsSHA256": "4c0dcdbc6ee5f56842cfc87b75e23391e241f77aff3833fa01e80f72f994d4e2",
     "groupLinksSHA256": "7cbe2fbf850edffd30d80bf5810118b3030a8b3c926608085a886a8cc10de0d7",
     "openCsvSHA256": "312fe1000b2263c320a7075fdba4a76207d6558b3b8e28e33c376cbafc274abb",
-    "rulesSHA256": "69be94f7e3d4cc2c60d9e15e0a73785c7e7c88e2d98811c5956e0120049efbf0",
+    "rulesSHA256": "d0a341e1d781fb518de5f4db0c6d0a7fe9591b3517ed35e906b16523f47108c6",
     "tcgcsvBuild": "2026-12-11T20:06:12+0000",
     "tcgcsvCapture": "79dba24dddd03ea39918"
   },
@@ -26139,7 +26141,7 @@
     },
     "R8": {
       "closed": 50,
-      "ruleNoProduct": 70
+      "ruleNoProduct": 72
     },
     "R9": {
       "closed": 25
@@ -26148,7 +26150,7 @@
       "closed": 24
     },
     "single": {
-      "closed": 60,
+      "closed": 58,
       "ruleNoProduct": 1
     },
     "yellowA": {
