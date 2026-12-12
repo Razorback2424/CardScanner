@@ -1,0 +1,48 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchE": {
+      "evaluated": 1395,
+      "closed": 1226,
+      "open": 169
+    },
+    "afterBatchF": {
+      "evaluated": 1397,
+      "closed": 1228,
+      "open": 169
+    }
+  },
+  "change": "Two singles (Batch F research, 2026-12-12). Both slots were in the open-row export without a rule, so they enter the evaluated set and close.",
+  "closed": [
+    {
+      "identity": "ex2-1/pokemonStamp|holo|pre-release|",
+      "single": [
+        2374,
+        282797,
+        "Holofoil",
+        "(Prerelease)"
+      ],
+      "title": "Armaldo - 1/100 (Prerelease)",
+      "source": "Bulbapedia, Armaldo (EX Sandstorm 1)"
+    },
+    {
+      "identity": "ex2-93/pokemonStamp|cosmos|winner|",
+      "single": [
+        1539,
+        236462,
+        "Holofoil",
+        "[Winner]"
+      ],
+      "title": "Multi Energy (Special) - 93/100 [Winner]",
+      "source": "Bulbapedia, Multi Energy (EX Sandstorm 93)"
+    }
+  ],
+  "held": {
+    "swsh11-076, swsh12-131": "Checklist Normal suspected wrong only because no source names a non-holo print; held until the deck-list thread shows the product lists are complete",
+    "needsAScan": [
+      "Archeops (Fossil Museum): sells only as Normal, checklist says holo",
+      "Three Rumble cards: is only the logo foil?",
+      "Paldean Fates 038 and 062: not on a community cosmos list"
+    ]
+  }
+}

@@ -287,5 +287,11 @@ class StampSidePrintTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "deck source"):
             validate_policy({**POLICY, "deckSources": {slot.identity: {"productId": 1, "deck": ""}}})
 
+    def test_batch_f_singles_bind_the_sandstorm_promos(self):
+        rules = POLICY
+        self.assertEqual(rules["singles"]["ex2-1/pre-release"], [2374, 282797, "Holofoil", "(Prerelease)"])
+        self.assertEqual(rules["singles"]["ex2-93/winner"], [1539, 236462, "Holofoil", "[Winner]"])
+        validate_policy(rules)
+
 if __name__ == "__main__":
     unittest.main()

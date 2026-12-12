@@ -127,7 +127,9 @@
     "pl3-59/league": [1539, 164202, "Reverse Holofoil", "(Championship Promo)"],
     "pl3-106/league": [1539, 164209, "Reverse Holofoil", "(Championship Promo)"],
     "pl2-98/league": [1539, 246417, "Reverse Holofoil", "(Player Reward)"],
-    "ex7-86/jeremy-maron": [2282, 477580, "Normal"]
+    "ex7-86/jeremy-maron": [2282, 477580, "Normal"],
+    "ex2-1/pre-release": [2374, 282797, "Holofoil", "(Prerelease)"],
+    "ex2-93/winner": [1539, 236462, "Holofoil", "[Winner]"]
   },
   "deckSources": {
     "bw1-19/normal": {"productId": 155560, "deck": "Red Frenzy", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
@@ -240,6 +242,20 @@
         {
           "approvedAt": "2026-12-12",
           "approvalText": "Batch C is in (applied at the owner's instruction in chat)"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ex2-1/pre-release",
+        "ex2-93/winner"
+      ],
+      "approvedBy": "Sean",
+      "source": "Batch F research, 2026-12-12: Bulbapedia pages for Armaldo (EX Sandstorm 1), the EX Sandstorm Prerelease promo, and Multi Energy (EX Sandstorm 93), whose Cosmos Holographic winner versions carry a Winner stamp",
+      "approvals": [
+        {
+          "approvedAt": "2026-12-12",
+          "approvalText": "Batch F singles, suggested for approval by the owner in chat"
         }
       ]
     }
