@@ -1,0 +1,63 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchD": {
+      "evaluated": 1395,
+      "closed": 1231,
+      "open": 164
+    },
+    "afterBatchD2": {
+      "evaluated": 1395,
+      "closed": 1234,
+      "open": 161
+    }
+  },
+  "change": "Approved finish corrections (Sean, 2026-12-12): the prerelease-stamped prints of Blastoise hgss2-13 and Leafeon hgss3-17, and their Staff copies, are holo, not normal. Research record batchD2-prerelease-holo.json.",
+  "transitions": [
+    {
+      "identity": "hgss2-13/pokemonStamp|normal|pre-release,staff|",
+      "physicalFinish": [
+        "normal",
+        "holo"
+      ],
+      "before": "laneOverrideRequired",
+      "after": "closed",
+      "productId": 211518,
+      "lane": "Holofoil"
+    },
+    {
+      "identity": "hgss2-13/pokemonStamp|normal|pre-release|",
+      "physicalFinish": [
+        "normal",
+        "holo"
+      ],
+      "before": "laneOverrideRequired",
+      "after": "closed",
+      "productId": 211517,
+      "lane": "Holofoil"
+    },
+    {
+      "identity": "hgss3-17/pokemonStamp|normal|pre-release,staff|",
+      "physicalFinish": [
+        "normal",
+        "holo"
+      ],
+      "before": "ruleNoProduct",
+      "after": "ruleNoProduct"
+    },
+    {
+      "identity": "hgss3-17/pokemonStamp|normal|pre-release|",
+      "physicalFinish": [
+        "normal",
+        "holo"
+      ],
+      "before": "laneOverrideRequired",
+      "after": "closed",
+      "productId": 221177,
+      "lane": "Holofoil"
+    }
+  ],
+  "stillOpen": {
+    "hgss3-17/pokemonStamp|normal|pre-release,staff|": "Relabeled holo; product 228481 (group 1423) has no price"
+  }
+}
