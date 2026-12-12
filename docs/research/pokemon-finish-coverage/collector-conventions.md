@@ -433,6 +433,40 @@ as their own products and variants. Three cases are decided:
   Generations still has three honest blockers: `28a` and `73a` (no product) and
   a stamped Geodude 43 that the checklist lacks.
 
+### Holo-only evidence (`holo-only-evidence`, 2026-12-12)
+
+- **The problem.** The three Normal placeholder rules (historical, audited and
+  holo) removed a card's Normal slot when its TCGplayer products sold no Normal
+  lane. A marketplace that does not list a printing is not evidence that the
+  printing does not exist. Theme decks, prerelease kits and Deck Exclusives
+  carry non-holo copies of many holo rares; for example Emboar (`bw1-19`) has a
+  non-holo deck printing sold as `Emboar - 19/114` in Deck Exclusives (1840).
+  An audit of all 1,298 Normal exclusions found 85 with such a Deck Exclusives
+  match, all of them Holo Rare.
+- **Decision.** No placeholder rule removes Normal without positive holo-only
+  evidence (`holoOnlyEvidence` in `publisher/pokemon-finish-conventions.json`):
+  - every matched product, in the main group and any reviewed subset group,
+    carries a reviewed holo-only TCGplayer rarity: Secret Rare, Ultra Rare,
+    Rainbow Rare, Shiny Holo Rare, Prism Rare or Rare BREAK. Holo Rare never
+    qualifies, and Rare ACE is excluded because ACE SPEC trainers are printed
+    non-holo;
+  - Deck Exclusives (1840) lists no product at the same number and name,
+    unless its title marks it holo (and not non-holo). Side-group printed
+    totals are unreliable, so a listing blocks the proof whatever its total.
+
+  The resolution records `holo-only-evidence` among its conventions, and
+  certification re-derives every mechanical resolution from the retained
+  capture, so a certificate can only cite evidence it carries.
+- **Printed totals.** Product matching requires a set's own printed total
+  only inside its main group. Side groups (1539, 1840, 2175, 2282, 2374, 22880)
+  list wrong or varying totals and are exempt; a reviewed subset group prints
+  its own total.
+- **Result** (same 2026-12-11 capture). Revalidating every certificate against
+  the stricter rules found 29 drifted sets. Their certificates were withdrawn;
+  15 sets remain certified, and `sma` and `swsh12.5` re-certified on new
+  captures. All eight cards in the owner's review (`xy12-15`, `-25`, `-36`, `-38`,
+  `-45`, `-53`, `-62`, `sm6-36`) are open again for a person.
+
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
 - **The problem.** Sets such as Sword & Shield (`swsh1`), Sun & Moon (`sm1`)
