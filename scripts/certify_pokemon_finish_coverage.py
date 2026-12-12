@@ -845,11 +845,12 @@ class Conventions:
         self.energy_reverse = document.get("energyReverseHolo")
         self.aliases = document.get("treatmentAliases")
         self.normal_placeholder = document.get("historicalNormalPlaceholder")
+        self.holo_placeholder = document.get("holoNormalPlaceholder")
         self.number_remaps = {}
         for remap in document.get("numberRemaps", []):
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
-                           self.normal_placeholder, *self.number_remaps.values()]:
+                           self.normal_placeholder, self.holo_placeholder, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -977,6 +978,19 @@ class Conventions:
                 return None, market, required
             normal_review = "exclude"
             notes.append(f"{rule['id']}: no Normal lane on TCGplayer products "
+                         f"{[product['productId'] for product in row['products']]}")
+            used.add(rule["id"])
+        # A checklist whose only slot is a Normal placeholder for a card its own products sell only as
+        # Holofoil: no audited, historical or signed finish asserts anything, and no Normal lane exists.
+        # Reverse is never inferred here; the reverse-lane convention below still needs a sold lane.
+        rule = self.holo_placeholder
+        if (rule and set_id in rule["setIDs"] and not row["normalNeedsReview"] and finishes == {"normal"}
+                and row["checklist"] == ["normal"] and not row["minimum"] and "legacyMinimum" not in row
+                and "signedStandardFinishes" not in row and "holo" in market and market <= {"holo", "reverse"}
+                and all("Holofoil" in product["subtypes"] and "Normal" not in product["subtypes"]
+                        for product in row["products"])):
+            finishes = {"holo"}
+            notes.append(f"{rule['id']}: Normal placeholder is the Holofoil lane of TCGplayer products "
                          f"{[product['productId'] for product in row['products']]}")
             used.add(rule["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.

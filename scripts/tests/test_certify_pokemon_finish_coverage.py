@@ -729,6 +729,66 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         _, rows = self.batch()
         self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "normalNeedsReview")])
 
+    def holo_placeholder_card(self, lanes):
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                    if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] == "normal"]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        self.lane_prices(11, lanes)
+
+    def test_holo_placeholder_convention_reads_a_lone_normal_slot_as_the_holofoil_lane(self):
+        self.holo_placeholder_card({"Holofoil": 4.0, "Reverse Holofoil": 1.0})
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "finishConflict")],
+                         "No convention, no decision")
+        placeholder = self.convention(id="holo-normal-placeholder", setIDs=["sample"])
+        self.conventions(holoNormalPlaceholder=placeholder)
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "marketExtraLane")],
+                         "The placeholder never implies a reverse")
+        self.conventions(holoNormalPlaceholder=placeholder, reverseLane=self.convention(excludeSetIDs=[]))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo", "reverse"])
+        self.assertEqual(certificate["slotChanges"]["sample-001"], {"added": ["holo", "reverse"], "removed": ["normal"]})
+        report_value = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")
+        resolution = report_value["resolutions"]["sample-001"]
+        self.assertEqual(resolution["citation"], coverage.Conventions.PATH.as_posix())
+        self.assertNotIn("normalReview", resolution)
+
+    def test_holo_placeholder_convention_certifies_a_holo_only_card(self):
+        self.holo_placeholder_card({"Holofoil": 4.0})
+        self.conventions(holoNormalPlaceholder=self.convention(setIDs=["sample"]))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
+        self.assertEqual(certificate["slotChanges"]["sample-001"], {"added": ["holo"], "removed": ["normal"]})
+
+    def test_holo_placeholder_convention_refuses_other_sets_normal_lanes_and_asserted_finishes(self):
+        cases = {
+            "another set": ({"Holofoil": 4.0}, ["other"], None),
+            "a Normal lane": ({"Holofoil": 4.0, "Normal": 0.5}, ["sample"], None),
+            "no Holofoil lane": ({"Reverse Holofoil": 1.0}, ["sample"], None),
+            "an audited Normal minimum": ({"Holofoil": 4.0}, ["sample"], "normal"),
+        }
+        for name, (lanes, set_ids, minimum) in cases.items():
+            with self.subTest(name):
+                self.setUp()
+                self.holo_placeholder_card(lanes)
+                if minimum:
+                    self.ledger = [{"provider_id": "sample-001", "set_id": "sample", "collector_number": "001",
+                                    "required_minimum_finishes": minimum,
+                                    "extra_observed_finishes_requiring_review": ""}]
+                    coverage.write_json(self.snapshot / "finish-minimums.json",
+                                        coverage.minimum_table(self.ledger, set()))
+                self.conventions(holoNormalPlaceholder=self.convention(setIDs=set_ids),
+                                 reverseLane=self.convention(excludeSetIDs=[]))
+                _, rows = self.batch()
+                self.assertEqual([row["identity"] for row in rows], ["sample-001"], name)
+                self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
+
     def test_treatment_alias_convention_keeps_only_the_priced_holo_printing(self):
         self.keep_only("sample-001", "tcgplayer:14")
         holo = dict(self.fixture["snapshot"][0], providerID="sample-005", collectorNumber="005", name="Example Five",

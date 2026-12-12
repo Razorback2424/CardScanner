@@ -117,6 +117,26 @@
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
     ]
   },
+  "holoNormalPlaceholder": {
+    "id": "holo-normal-placeholder",
+    "decision": "In these sets TCGdex gives nearly every card one Normal placeholder, including Holo Rares, GX and Shiny Vault cards that are only printed holo. When the checklist's only slot is Normal, no audited, historical or signed finish asserts anything, and every one of the card's own set-group TCGplayer products sells a Holofoil lane and no Normal lane, the certificate reads the placeholder as the holo printing. It never implies a reverse: a Reverse Holofoil lane still needs the reverse-holo-lane convention's sold lane. Sets whose checklists list real finishes for most cards are not included, because a lone Normal there may be a real non-holo print.",
+    "setIDs": [
+      "bw10",
+      "bw3",
+      "bw5",
+      "sm10",
+      "sm11",
+      "sm9",
+      "sma"
+    ],
+    "sources": [
+      "https://api.tcgdex.net/v2/en/cards/sm11-1 (TCGdex lists Rowlet & Alolan Exeggutor GX, an Ultra Rare, with one variant: normal)",
+      "https://api.tcgdex.net/v2/en/cards/sma-SV1 (TCGdex lists the Hidden Fates Shiny Vault card SV1, a Shiny rare, with one variant: normal)",
+      "https://www.tcgplayer.com/product/194915 (TCGplayer sells Rowlet & Alolan Exeggutor GX 1/236 with a Holofoil lane only)",
+      "https://bulbapedia.bulbagarden.net/wiki/Holofoil (Holo Rare, Ultra Rare and Secret Rare cards are printed holofoil; their non-holo counterpart is the reverse, not a Normal print)",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md (Holo Normal placeholder)"
+    ]
+  },
   "setLogoReverseHolo": {
     "id": "ex-set-logo-reverse",
     "decision": "From EX Team Rocket Returns to EX Power Keepers every reverse holo carries the expansion logo stamp. TCGplayer sells it as the Reverse Holofoil lane of the card's own product, so that lane is evidence for the card's set-logo stamp finish, not a second plain reverse. This matches the app's isPackReversePattern.",
