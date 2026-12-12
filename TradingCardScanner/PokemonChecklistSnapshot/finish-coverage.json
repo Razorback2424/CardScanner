@@ -6489,6 +6489,434 @@
         }
       },
       "reviewedAt": "2026-12-12"
+    },
+    "ex2": {
+      "tcgplayerGroupID": 1392,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/ex2/2026-12-12/report.json",
+      "cards": {
+        "ex2-1": [
+          "holo",
+          "pokemonStamp|holo|pre-release|",
+          "reverse"
+        ],
+        "ex2-2": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-3": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-4": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-5": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-6": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-7": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-8": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-9": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-10": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-11": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-12": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-13": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-14": [
+          "holo",
+          "reverse"
+        ],
+        "ex2-15": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-16": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-17": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-18": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-19": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-20": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-21": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-22": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-23": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-24": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-25": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-26": [
+          "normal",
+          "pokemonStamp|normal|curran-hill|",
+          "pokemonStamp|normal|reed-weichler|",
+          "reverse"
+        ],
+        "ex2-27": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-28": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-29": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-30": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-31": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-32": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-33": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-34": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-35": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-36": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-37": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-38": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-39": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-40": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-41": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-42": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-43": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-44": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-45": [
+          "normal",
+          "pokemonStamp|normal|michael-gonzalez|",
+          "reverse"
+        ],
+        "ex2-46": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-47": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-48": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-49": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-50": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-51": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-52": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-53": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-54": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-55": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-56": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-57": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-58": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-59": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-60": [
+          "normal",
+          "pokemonStamp|normal|chris-fulop|",
+          "pokemonStamp|normal|kevin-nguyen|",
+          "pokemonStamp|normal|michael-gonzalez|",
+          "pokemonStamp|normal|reed-weichler|",
+          "pokemonStamp|normal|takashi-yoneda|",
+          "reverse"
+        ],
+        "ex2-61": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-62": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-63": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-64": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-65": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-66": [
+          "normal",
+          "pokemonStamp|normal|michael-gonzalez|",
+          "reverse"
+        ],
+        "ex2-67": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-68": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-69": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-70": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-71": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-72": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-73": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-74": [
+          "normal",
+          "pokemonStamp|normal|kevin-nguyen|",
+          "reverse"
+        ],
+        "ex2-75": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-76": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-77": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-78": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-79": [
+          "normal",
+          "pokemonStamp|normal|kevin-nguyen|",
+          "reverse"
+        ],
+        "ex2-80": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-81": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-82": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-83": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-84": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-85": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-86": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-87": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-88": [
+          "normal",
+          "pokemonStamp|normal|chris-fulop|",
+          "pokemonStamp|normal|kevin-nguyen|",
+          "pokemonStamp|normal|reed-weichler|",
+          "reverse"
+        ],
+        "ex2-89": [
+          "normal",
+          "pokemonStamp|normal|reed-weichler|",
+          "reverse"
+        ],
+        "ex2-90": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-91": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-92": [
+          "normal",
+          "reverse"
+        ],
+        "ex2-93": [
+          "cosmos",
+          "normal",
+          "pokemonStamp|cosmos|winner|",
+          "pokemonStamp|normal|chris-fulop|",
+          "pokemonStamp|normal|reed-weichler|",
+          "reverse"
+        ],
+        "ex2-94": [
+          "holo"
+        ],
+        "ex2-95": [
+          "holo"
+        ],
+        "ex2-96": [
+          "holo",
+          "pokemonStamp|holo|kevin-nguyen|"
+        ],
+        "ex2-97": [
+          "holo"
+        ],
+        "ex2-98": [
+          "holo"
+        ],
+        "ex2-99": [
+          "holo"
+        ],
+        "ex2-100": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "ex2-93": {
+          "removed": [
+            "holo"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
     }
   }
 }
