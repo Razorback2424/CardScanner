@@ -467,6 +467,33 @@ as their own products and variants. Three cases are decided:
   captures. All eight cards in the owner's review (`xy12-15`, `-25`, `-36`, `-38`,
   `-45`, `-53`, `-62`, `sm6-36`) are open again for a person.
 
+### Reviewed holo-only (`reviewed-holo-only`, 2026-12-12)
+
+- **The problem.** After the deck-exclusive Normal batch, 94 holo rares in the
+  nine sets dropped from revision 2 still had a flagged historical Normal. No
+  source showed a non-holo print, but "Holo Rare" is not a holo-only rarity,
+  and a missing listing is never evidence on its own.
+- **Decision.** A reviewed card is holo-only when three independent signals
+  agree for its set:
+  - Bulbapedia's variant list names no non-holo print;
+  - every theme deck, Battle Arena Deck and prerelease kit list, read card by
+    card, leaves it out;
+  - TCGplayer's Deck Exclusives group, where the set's known non-holo deck
+    prints all appear, lists no non-holo copy at the same number and name.
+    Certification re-checks this signal against the retained capture.
+
+  Each card is matched by number and name (Beartic in Power Play is bw2-31,
+  not 30; Gothitelle in Toxic Tricks is bw2-48, not 47). Its own products must
+  sell no Normal lane, and no audited, legacy or signed minimum may name Normal.
+- **Scope.** Accepted only where all three signals were checked to high
+  confidence: Boundaries Crossed (bw7, 15), BREAKthrough (xy8, 10), Steam Siege
+  (xy11, 7) and Shining Legends (sm115, 6). bw1, bw2 and bw4 (25,
+  high-medium), sm12 (19) and sm2 (12) are held: their deck lists were not
+  itemized or did not load.
+- **Result** (same capture). 38 rows close and none open. BREAKthrough,
+  Steam Siege and Shining Legends certify; Boundaries Crossed waits only on its
+  four ACE SPECs (137 to 140).
+
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
 - **The problem.** In Dark Explorers, Dragons Exalted, Plasma Blast, Team Up,

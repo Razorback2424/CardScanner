@@ -832,6 +832,39 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         market.documents[1840]["prices"]["results"] = [{"productId": 90, "subTypeName": lane} for lane in lanes]
         return market
 
+    def reviewed_holo_only_setup(self, entry=None, deck=(), lanes=None):
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.historical["cards"] = {"sample-001": {"setID": "sample", "number": "001", "minimum": ["reverse"],
+                                                   "normalNeedsReview": True}}
+        coverage.write_json(self.historical_path, self.historical)
+        self.lane_prices(11, lanes or {"Reverse Holofoil": 1.0})
+        holo_only = self.holo_only(rarity="Holo Rare", deck=deck)
+        card = {"number": "1", "name": "Example One", **(entry or {})}
+        self.conventions(holoOnlyEvidence=holo_only, reviewedHoloOnly=self.convention(
+            id="reviewed-holo-only", cards={"sample-001": card}))
+
+    def test_reviewed_holo_only_excludes_a_flagged_normal(self):
+        self.reviewed_holo_only_setup()
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertNotIn("normal", certificate["cards"]["sample-001"])
+        resolution = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")[
+            "resolutions"]["sample-001"]
+        self.assertEqual((resolution["normalReview"], resolution["conventions"]), ("exclude", ["reviewed-holo-only"]))
+
+    def test_reviewed_holo_only_needs_number_name_no_deck_print_and_no_normal_lane(self):
+        cases = {"another number": dict(entry={"number": "2"}),
+                 "another name": dict(entry={"name": "Example Two"}),
+                 "a Deck Exclusives non-holo": dict(deck=[("Example One - 1/4", "001/004")]),
+                 "a Normal lane": dict(lanes={"Reverse Holofoil": 1.0, "Normal": 0.5})}
+        for label, overrides in cases.items():
+            with self.subTest(label):
+                self.setUp()
+                self.reviewed_holo_only_setup(**overrides)
+                _, rows = self.batch()
+                self.assertIn(("sample-001", "normalNeedsReview"), [(row["identity"], row["reason"]) for row in rows])
+
     def test_reviewed_normal_printing_keeps_a_flagged_normal(self):
         result, rows = self.batch(self.deck_normal_setup(), revision="batch")
         self.assertEqual(rows, [])

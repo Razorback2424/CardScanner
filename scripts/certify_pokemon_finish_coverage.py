@@ -1092,6 +1092,8 @@ class Conventions:
         # Reviewed stamp and side-print bindings: a stamped finish sold in another TCGplayer group.
         # Reviewed products proving a flagged Normal exists (for example a theme deck print in Deck Exclusives).
         self.normal_printings = document.get("reviewedNormalPrintings")
+        # Reviewed holo rares with no non-holo print in the set's variant list or any deck or kit list.
+        self.reviewed_holo_only = document.get("reviewedHoloOnly")
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
@@ -1099,7 +1101,7 @@ class Conventions:
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
-                           self.holo_rare_parallel, self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
+                           self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1188,6 +1190,29 @@ class Conventions:
                 for row in rows}
         return self.rarity_tables[group_id]
 
+    def deck_exclusive_non_holo(self, row):
+        """True when a reviewed secondary group (Deck Exclusives) lists a non-holo print at this number and name."""
+        for secondary in self.holo_only["secondaryGroups"]:
+            for product in self.group_products(secondary["groupID"]).get(local_number(row["number"]), []):
+                stem = re.sub(r"\s*\([^)]*\)", "", product["name"].split(" - ")[0])
+                held = [label.lower() for label in re.findall(r"\(([^)]*)\)", product["name"])]
+                if (name_key(stem) == name_key(row["name"])
+                        and not any("holo" in label and "non-holo" not in label for label in held)):
+                    return True
+        return False
+
+    def reviewed_holo_only_proof(self, card_id, row):
+        """A note for a reviewed holo-only card whose number, name and captured products still agree, or None."""
+        rule = self.reviewed_holo_only
+        entry = (rule or {}).get("cards", {}).get(card_id)
+        if (entry is None or self.holo_only is None or local_number(row["number"]) != local_number(entry["number"])
+                or name_key(row["name"]) != name_key(entry["name"]) or not row["products"]
+                or any("Normal" in product["subtypes"] for product in row["products"])
+                or self.deck_exclusive_non_holo(row)):
+            return None
+        return (f"{rule['id']}: {entry['name']} {entry['number']} has no non-holo print in the set's variant list, "
+                f"its deck and kit lists or {[g['groupName'] for g in self.holo_only['secondaryGroups']]}")
+
     def holo_only_proof(self, set_id, official_count, row, group):
         """A note proving the card is printed only holo, or None.
 
@@ -1204,15 +1229,8 @@ class Conventions:
         for subset in subset_groups(self.root, set_id):
             rarity.update(self.rarities(subset["groupID"]))
         found = {rarity.get(product["productId"], "") for product in row["products"]}
-        if not found <= set(rule["rarities"]):
+        if not found <= set(rule["rarities"]) or self.deck_exclusive_non_holo(row):
             return None
-        for secondary in rule["secondaryGroups"]:
-            for product in self.group_products(secondary["groupID"]).get(local_number(row["number"]), []):
-                stem = re.sub(r"\s*\([^)]*\)", "", product["name"].split(" - ")[0])
-                held = [label.lower() for label in re.findall(r"\(([^)]*)\)", product["name"])]
-                if (name_key(stem) == name_key(row["name"])
-                        and not any("holo" in label and "non-holo" not in label for label in held)):
-                    return None
         return f"{rule['id']}: TCGplayer rarity {sorted(found)}; no {[g['groupName'] for g in rule['secondaryGroups']]} printing"
 
     def _remap_mapped_ids(self, remap):
@@ -1320,6 +1338,14 @@ class Conventions:
             notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
                          f"in group {printing['groupID']} ({printing['title']})")
             used.add(self.normal_printings["id"])
+        elif (row["normalNeedsReview"] and "normal" not in row["minimum"]
+              and "normal" not in row.get("legacyMinimum", [])
+              and "normal" not in row.get("signedStandardFinishes", [])
+              and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes.discard("normal")
+            normal_review = "exclude"
+            notes.append(proof)
+            used.add(self.reviewed_holo_only["id"])
         elif row["normalNeedsReview"] and audited and set_id in audited["setIDs"]:
             # The audited minimum, not the historical file, marks this set's Normal placeholder for review.
             # Normal is excluded only when nothing asserts it and the card's own products sell no Normal lane.
