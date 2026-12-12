@@ -467,6 +467,37 @@ as their own products and variants. Three cases are decided:
   captures. All eight cards in the owner's review (`xy12-15`, `-25`, `-36`, `-38`,
   `-45`, `-53`, `-62`, `sm6-36`) are open again for a person.
 
+### Stamp and side-print bindings (`stamp-side-print-binding`, 2026-12-12)
+
+- **The problem.** Most of the remaining `parallelFinishNotListed` rows are
+  stamped or side-print finishes: World Championship decks, League,
+  Championship and prerelease stamps, store exclusives, Cosmos and Cracked Ice.
+  TCGplayer sells them in side groups (1423, 1421, 1453, 1539, 1840, 2155,
+  2175, 2282, 2374, 22880), not in the set's own group. The stamp and
+  side-print replay (`scripts/reconcile_pokemon_stamp_side_prints.py`, branch
+  `reconcile/pokemon-stamp-pass-20261212`) binds each such slot to exactly one
+  product and lane, or leaves it open.
+- **Decision.** Certification accepts a closed replay binding as market
+  evidence for that stamped finish (`publisher/pokemon-stamp-bindings.json`,
+  generated from the replay report and pinned to its hash). Three conditions:
+  - the binding's product is in the retained capture with the same exact
+    title, and sells the bound lane;
+  - the finish is not a standard finish (normal, holo or reverse), so a
+    deck-exclusive Normal binding never certifies without its own evidence;
+  - the binding names this card and this finish. A slot that the replay
+    corrected or split (for example Abomasnow `swsh6-10` snowflake to cosmos)
+    keys to a finish the checklist does not yet have, and stays open until the
+    publisher checklist update.
+
+  The resolution records `stamp-side-print-binding`, and certification
+  re-derives it from the retained capture like every other mechanical
+  resolution.
+- **Result** (same 2026-12-11 capture, replay at `b4240e02`). 453 rows closed
+  and none opened (3,130 → 2,677). Base Set 2 (`base4`) and Battle Styles
+  (`swsh5`) are certified; 17 sets in all. Ten more sets have one to three rows
+  left: `sv10.5w`, `swsh11`, `swsh8`, `ex2`, `sv04.5`, `swsh12`, `swsh6`, `swsh7`,
+  `dp2` and `pl4`.
+
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
 - **The problem.** Sets such as Sword & Shield (`swsh1`), Sun & Moon (`sm1`)
