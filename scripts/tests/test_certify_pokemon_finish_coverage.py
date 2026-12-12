@@ -1101,6 +1101,46 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.assertEqual([product["productId"] for product in shared["a"]["products"]], [2],
                          "A labelled product that shares its number keeps the ordinary title check")
 
+    def test_market_title_labels_map_printed_marks_level_x_and_any_label_case(self):
+        scope = {"labels": ["Star", "LV.X", "Top", "Land Forme"]}
+        accepted = [
+            ({"name": "Entei ☆", "number": "113"}, "Entei Star", "113/115"),
+            ({"name": "Gyarados ☆ δ", "number": "102"}, "Gyarados Star", "102/110"),
+            ({"name": "Empoleon", "number": "120"}, "Empoleon LV.X", "120/130"),
+            ({"name": "Magmortar", "number": "123"}, "Magmortar Lv.X", "123/123"),
+            ({"name": "Shaymin LV.X", "number": "126"}, "Shaymin Lv.X (Land Forme)", "126/127"),
+            ({"name": "Entei & Raikou LEGEND", "number": "90"}, "Entei & Raikou Legend (top)", "90/95"),
+        ]
+        for card, name, number in accepted:
+            product = {"productId": 1, "name": name, "number": number, "subtypes": ["Holofoil"]}
+            with self.subTest(name=name):
+                self.assertIsNone(coverage.product_finishes(card, product))
+                self.assertEqual(coverage.product_finishes(card, product, title_labels=scope), {"holo"})
+        refused = [
+            ({"name": "Entei", "number": "113"}, "Entei Star", "113/115"),
+            ({"name": "Empoleon", "number": "120"}, "Empoleon LV.X", "121/130"),
+            ({"name": "Entei & Raikou LEGEND", "number": "90"}, "Entei & Raikou Legend (Bottom)", "90/95"),
+        ]
+        for card, name, number in refused:
+            product = {"productId": 1, "name": name, "number": number, "subtypes": ["Holofoil"]}
+            with self.subTest(refused=name):
+                self.assertIsNone(coverage.product_finishes(card, product, title_labels=scope))
+
+    def test_bracketed_trainer_names_include_cyrus_and_professor_willow(self):
+        for card, name in (("Boss's Orders", "Boss's Orders [Cyrus]"),
+                           ("Professor's Research", "Professor's Research [Professor Willow] (Full Art)")):
+            product = {"productId": 1, "name": name, "number": "78/78", "subtypes": ["Holofoil"]}
+            with self.subTest(name=name):
+                self.assertEqual(coverage.product_finishes({"name": card, "number": "78"}, product), {"holo"})
+        product = {"productId": 1, "name": "Boss's Orders [Lysandre]", "number": "78/78", "subtypes": ["Holofoil"]}
+        self.assertIsNone(coverage.product_finishes({"name": "Boss's Orders", "number": "78"}, product))
+
+    def test_arceus_ar_number_label_matches_only_its_own_number(self):
+        product = {"productId": 1, "name": "Arceus (AR1)", "number": "AR1/AR9", "subtypes": ["Holofoil"]}
+        self.assertEqual(coverage.product_finishes({"name": "Arceus", "number": "AR1"}, product), {"holo"})
+        self.assertIsNone(coverage.product_finishes({"name": "Arceus", "number": "AR2"},
+                                                    dict(product, number="AR2/AR9")))
+
     def test_shiny_vault_number_label_matches_only_its_own_number(self):
         card = {"name": "Lycanroc-GX", "number": "SV66"}
         product = {"productId": 197820, "name": "Lycanroc GX (SV66)", "number": "SV66/SV94",

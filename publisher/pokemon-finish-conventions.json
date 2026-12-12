@@ -48,36 +48,14 @@
   },
   "marketTitleLabels": {
     "id": "market-title-labels",
-    "decision": "In these English sets TCGplayer adds an identity label to a card's title: (Team Plasma) for the Team Plasma banner, (Supporter) for the trainer type, (Gold) for a gold secret rare, Prism Star for the printed ◇, and type initials for Unit Energy and Fairy Charm cards. The label names the same printed card, not another printing. Drop only the listed label or replace only the listed title, and only when the product is the one product at the card's collector number in the pinned group. The base title, number and denominator must still agree, and every finish and stamp check still applies.",
+    "decision": "In these English sets TCGplayer adds an identity label to a card's title, or spells it differently: (Team Plasma) for the Team Plasma banner, (Supporter) for the trainer type, (Gold) for a gold secret rare, (Prime), (Shiny), (Special), (Alternate Art Secret), (Texture Full Art), LEGEND (Top) and (Bottom) halves, Deoxys and Shaymin formes, and Alpha or Omega Ancient Traits; Prism Star and Star for the printed ◇ and ☆; LV.X after the Pokémon's name; type initials for Blend, Unit and special Energy; and a few exact spellings. The label names the same printed card, not another printing. Drop only the listed label or replace only the listed title, and only when the product is the one product at the card's collector number in the pinned group. The base title, number and denominator must still agree, and every finish and stamp check still applies.",
     "sets": {
-      "bw3": {
-        "groupID": 1385,
-        "groupName": "Noble Victories",
-        "labels": [
-          "Supporter"
-        ]
-      },
-      "bw5": {
-        "groupID": 1386,
-        "groupName": "Dark Explorers",
-        "labels": [
-          "Supporter",
-          "Gold"
-        ]
-      },
-      "bw8": {
-        "groupID": 1413,
-        "groupName": "Plasma Storm",
-        "labels": [
-          "Team Plasma"
-        ]
-      },
-      "bw9": {
-        "groupID": 1382,
-        "groupName": "Plasma Freeze",
-        "labels": [
-          "Team Plasma"
-        ]
+      "base4": {
+        "groupID": 605,
+        "groupName": "Base Set 2",
+        "aliases": {
+          "Imposter Professor Oak": "Impostor Professor Oak"
+        }
       },
       "bw10": {
         "groupID": 1370,
@@ -93,12 +71,285 @@
           "Team Plasma"
         ]
       },
-      "xy10": {
-        "groupID": 1780,
-        "groupName": "XY - Fates Collide",
+      "bw3": {
+        "groupID": 1385,
+        "groupName": "Noble Victories",
         "labels": [
           "Supporter"
         ]
+      },
+      "bw5": {
+        "groupID": 1386,
+        "groupName": "Dark Explorers",
+        "labels": [
+          "Supporter",
+          "Gold"
+        ]
+      },
+      "bw6": {
+        "groupID": 1394,
+        "groupName": "Dragons Exalted",
+        "aliases": {
+          "Blend Energy GFPD": "Blend Energy Grass Fire Psychic Darkness",
+          "Blend Energy WLFM": "Blend Energy Water Lightning Fighting Metal"
+        }
+      },
+      "bw8": {
+        "groupID": 1413,
+        "groupName": "Plasma Storm",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw9": {
+        "groupID": 1382,
+        "groupName": "Plasma Freeze",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "col1": {
+        "groupID": 1415,
+        "groupName": "Call of Legends",
+        "labels": [
+          "Shiny",
+          "Special"
+        ]
+      },
+      "dp1": {
+        "groupID": 1430,
+        "groupName": "Diamond and Pearl",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp2": {
+        "groupID": 1368,
+        "groupName": "Mysterious Treasures",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp3": {
+        "groupID": 1380,
+        "groupName": "Secret Wonders",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp4": {
+        "groupID": 1405,
+        "groupName": "Great Encounters",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp5": {
+        "groupID": 1390,
+        "groupName": "Majestic Dawn",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp6": {
+        "groupID": 1417,
+        "groupName": "Legends Awakened",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp7": {
+        "groupID": 1369,
+        "groupName": "Stormfront",
+        "labels": [
+          "LV.X",
+          "Shiny"
+        ]
+      },
+      "ecard3": {
+        "groupID": 1372,
+        "groupName": "Skyridge",
+        "aliases": {
+          "Miracle Sphere Alpha": "Miracle Sphere α",
+          "Miracle Sphere Beta": "Miracle Sphere β",
+          "Miracle Sphere Gamma": "Miracle Sphere γ",
+          "Mystery Plate Alpha": "Mystery Plate α",
+          "Mystery Plate Beta": "Mystery Plate β",
+          "Mystery Plate Gamma": "Mystery Plate γ",
+          "Mystery Plate Delta": "Mystery Plate δ"
+        }
+      },
+      "ex1": {
+        "groupID": 1393,
+        "groupName": "EX Ruby and Sapphire",
+        "labels": [
+          "Special"
+        ]
+      },
+      "ex10": {
+        "groupID": 1398,
+        "groupName": "EX Unseen Forces",
+        "labels": [
+          "Star",
+          "Special"
+        ]
+      },
+      "ex11": {
+        "groupID": 1429,
+        "groupName": "EX Delta Species",
+        "labels": [
+          "Special"
+        ]
+      },
+      "ex12": {
+        "groupID": 1378,
+        "groupName": "EX Legend Maker",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex13": {
+        "groupID": 1379,
+        "groupName": "EX Holon Phantoms",
+        "labels": [
+          "Star",
+          "Special"
+        ],
+        "aliases": {
+          "Delta Rainbow Energy": "δ Rainbow Energy"
+        }
+      },
+      "ex14": {
+        "groupID": 1395,
+        "groupName": "EX Crystal Guardians",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex15": {
+        "groupID": 1411,
+        "groupName": "EX Dragon Frontiers",
+        "labels": [
+          "Star"
+        ],
+        "aliases": {
+          "Delta Rainbow Energy": "δ Rainbow Energy"
+        }
+      },
+      "ex16": {
+        "groupID": 1383,
+        "groupName": "EX Power Keepers",
+        "labels": [
+          "Star",
+          "Special"
+        ]
+      },
+      "ex6": {
+        "groupID": 1419,
+        "groupName": "EX FireRed & LeafGreen",
+        "aliases": {
+          "Drowsee": "Drowzee"
+        }
+      },
+      "ex7": {
+        "groupID": 1428,
+        "groupName": "EX Team Rocket Returns",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex8": {
+        "groupID": 1404,
+        "groupName": "EX Deoxys",
+        "labels": [
+          "Star",
+          "Normal Forme",
+          "Attack Forme",
+          "Defense Forme"
+        ]
+      },
+      "ex9": {
+        "groupID": 1410,
+        "groupName": "EX Emerald",
+        "labels": [
+          "Special",
+          "Speed Forme"
+        ]
+      },
+      "hgss1": {
+        "groupID": 1402,
+        "groupName": "HeartGold SoulSilver",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "hgss2": {
+        "groupID": 1399,
+        "groupName": "Unleashed",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "hgss3": {
+        "groupID": 1403,
+        "groupName": "Undaunted",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom",
+          "Special"
+        ]
+      },
+      "hgss4": {
+        "groupID": 1381,
+        "groupName": "Triumphant",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "pl1": {
+        "groupID": 1406,
+        "groupName": "Platinum",
+        "labels": [
+          "LV.X",
+          "Land Forme",
+          "Sky Forme",
+          "Shiny"
+        ]
+      },
+      "pl2": {
+        "groupID": 1367,
+        "groupName": "Rising Rivals",
+        "labels": [
+          "Special"
+        ]
+      },
+      "pl3": {
+        "groupID": 1384,
+        "groupName": "Supreme Victors",
+        "labels": [
+          "Shiny"
+        ]
+      },
+      "pl4": {
+        "groupID": 1391,
+        "groupName": "Arceus",
+        "labels": [
+          "Shiny"
+        ]
+      },
+      "sm10": {
+        "groupID": 2420,
+        "groupName": "SM - Unbroken Bonds",
+        "aliases": {
+          "Fairy Charm L": "Fairy Charm Lightning"
+        }
       },
       "sm5": {
         "groupID": 2178,
@@ -116,7 +367,10 @@
         "groupName": "SM - Forbidden Light",
         "labels": [
           "Prism Star"
-        ]
+        ],
+        "aliases": {
+          "Unit Energy FDY": "Unit Energy FightingDarknessFairy"
+        }
       },
       "sm7": {
         "groupID": 2278,
@@ -152,11 +406,83 @@
           "Prism Star"
         ]
       },
-      "sm10": {
-        "groupID": 2420,
-        "groupName": "SM - Unbroken Bonds",
+      "swsh12.5": {
+        "groupID": 17688,
+        "groupName": "SWSH: Crown Zenith",
+        "labels": [
+          "Texture Full Art"
+        ]
+      },
+      "swsh2": {
+        "groupID": 2626,
+        "groupName": "SWSH02: Rebel Clash",
         "aliases": {
-          "Fairy Charm L": "Fairy Charm Lightning"
+          "Boss's Orders": "Boss's Orders (Giovanni)",
+          "Horror P Energy": "Horror Psychic Energy",
+          "Speed L Energy": "Speed Lightning Energy"
+        }
+      },
+      "swsh3": {
+        "groupID": 2675,
+        "groupName": "SWSH03: Darkness Ablaze",
+        "aliases": {
+          "Hiding D Energy": "Hiding Darkness Energy",
+          "Powerful C Energy": "Powerful Colorless Energy"
+        }
+      },
+      "swsh5": {
+        "groupID": 2765,
+        "groupName": "SWSH05: Battle Styles",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh6": {
+        "groupID": 2807,
+        "groupName": "SWSH06: Chilling Reign",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh7": {
+        "groupID": 2848,
+        "groupName": "SWSH07: Evolving Skies",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh8": {
+        "groupID": 2906,
+        "groupName": "SWSH08: Fusion Strike",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "xy10": {
+        "groupID": 1780,
+        "groupName": "XY - Fates Collide",
+        "labels": [
+          "Supporter"
+        ]
+      },
+      "xy4": {
+        "groupID": 1494,
+        "groupName": "XY - Phantom Forces",
+        "aliases": {
+          "Battle Compressor": "Battle Compressor Team Flare Gear",
+          "Robo Substitute": "Robo Substitute Team Flare Gear",
+          "Target Whistle": "Target Whistle Team Flare Gear"
+        }
+      },
+      "xy5": {
+        "groupID": 1509,
+        "groupName": "XY - Primal Clash",
+        "labels": [
+          "Alpha",
+          "Omega"
+        ],
+        "aliases": {
+          "Nidoran (F)": "Nidoran♀"
         }
       }
     },
@@ -169,6 +495,12 @@
       "https://www.tcgplayer.com/product/183781",
       "https://www.tcgplayer.com/product/157753",
       "https://www.tcgplayer.com/product/189273",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Prime_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LV.X_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Star_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LEGEND_(TCG)",
+      "https://www.tcgplayer.com/product/83916",
+      "https://www.tcgplayer.com/product/478104",
       "docs/research/pokemon-finish-coverage/collector-conventions.md#market-title-labels-market-title-labels-2026-12-12"
     ]
   },

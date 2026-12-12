@@ -334,6 +334,40 @@ as their own products and variants. Three cases are decided:
   `bw3`, `bw5`, `bw8`, `bw9`, `bw10`, `sm5`, `sm7`, `sm8`, `sm9`, `sm10` and
   `sma`. `bw11`, `sm6`, `sm7.5` and `xy10` closed their title rows but stay
   open on Normal review and finish conflicts.
+- **Second pass** (2026-12-12, same capture). The same rule now covers 40
+  more sets. Each set lists only the labels seen in its own unmatched pairs:
+  - `(Prime)` and LEGEND `(Top)`/`(Bottom)` in HeartGold & SoulSilver through
+    Triumphant;
+  - `(Shiny)` in Stormfront, Platinum through Arceus and Call of Legends;
+  - `(Special)` on the special Darkness and Metal Energy of EX, HGSS and
+    Platinum sets;
+  - `Star` for the printed `☆` in the EX sets;
+  - `LV.X` after the name in Diamond & Pearl through Platinum;
+  - Deoxys and Shaymin formes;
+  - `(Alpha)`/`(Omega)` Ancient Traits in Primal Clash;
+  - `(Alternate Art Secret)` in Battle Styles through Fusion Strike;
+  - `(Texture Full Art)` on Crown Zenith's Energy;
+  - exact aliases for Blend, Unit and special Energy initials
+    ([Blend Energy GFPD](https://www.tcgplayer.com/product/83916)), Team Flare
+    Gear, Skyridge's spelled-out Greek letters, `Delta Rainbow Energy`, and
+    TCGplayer's `Drowsee` and `Imposter Professor Oak`.
+
+  Matching is case-insensitive for parenthetical labels; `Star` maps only when
+  the card prints `☆`; `LV.X` drops only when the checklist name lacks it. Two
+  outside additions: the bracketed trainer names now include Cyrus and Professor
+  Willow, and number labels also accept `AR` (Arceus `AR1`–`AR9`). Sources:
+  [Prime](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Prime_(TCG)),
+  [LV.X](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LV.X_(TCG)),
+  [Pokémon Star](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Star_(TCG)),
+  [LEGEND](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LEGEND_(TCG)),
+  [Crown Zenith Metal Energy](https://www.tcgplayer.com/product/478104).
+- **Second pass result.** 3,205 → 2,809 open rows; 430 closed and 34 opened.
+  Every opened row is a card that was already open as unmatched and now meets
+  its real finish or stamp gap. Examples are player-name World Championship
+  stamps, Prime cards the checklist also lists as Normal, and Stormfront Shiny
+  cards that TCGplayer sells only as Reverse Holofoil. They stay open. Dragons
+  Exalted (`bw6`, 128 cards) and Crown Zenith (`swsh12.5`, 160 cards) are
+  certified, 36 sets in all.
 
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 

@@ -62,12 +62,13 @@ PATTERNS = {
     "energy symbol": "energy", "team rocket": "team-rocket",
 }
 TRAINER_CHARACTER_LABELS = {
-    "boss s orders": {"corbeau", "ghetsis"},
+    "boss s orders": {"corbeau", "cyrus", "ghetsis"},
     "professor s research": {
         "professor elm", "professor juniper", "professor oak", "professor rowan",
-        "professor sada", "professor sycamore", "professor turo",
+        "professor sada", "professor sycamore", "professor turo", "professor willow",
     },
 }
+PRINTED_SYMBOL_LABELS = {"Prism Star": "◇", "Star": "☆"}
 MARKET_ENERGY_INITIALS = {"grass": "g", "water": "w", "fire": "r"}
 
 
@@ -93,7 +94,7 @@ def without_number_suffix(name, number):
     ]:
         return title
     match = re.fullmatch(
-        r"(.+) \(((?:SV)?\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
+        r"(.+) \(((?:SV|AR)?\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
         name, re.IGNORECASE,
     )
     if match and local_number(match[2]) == local_number(number):
@@ -299,11 +300,15 @@ def without_title_labels(card, name, scope):
     for market_title, checklist_title in scope.get("aliases", {}).items():
         name = re.sub(rf"^{re.escape(market_title)}(?= \(| - |$)", checklist_title, name)
     for label in scope.get("labels", []):
-        if label == "Prism Star":
-            if card["name"].endswith(" ◇"):
-                name = re.sub(r" Prism Star(?= \(| - |$)", " ◇", name)
+        if symbol := PRINTED_SYMBOL_LABELS.get(label):
+            # The marketplace spells out a mark the checklist prints as a symbol.
+            if f" {symbol}" in card["name"]:
+                name = re.sub(rf" {re.escape(label)}(?= \(| - |$)", f" {symbol}", name)
+        elif label == "LV.X":
+            if "lv x" not in name_key(card["name"]):
+                name = re.sub(r" LV\.X(?= \(| - |$)", "", name, flags=re.IGNORECASE)
         else:
-            name = re.sub(rf" \({re.escape(label)}\)(?= \(| - |$)", "", name)
+            name = re.sub(rf" \({re.escape(label)}\)(?= \(| - |$)", "", name, flags=re.IGNORECASE)
     return name
 
 
