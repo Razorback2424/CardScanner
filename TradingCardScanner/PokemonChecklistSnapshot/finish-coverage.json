@@ -5305,6 +5305,1190 @@
         ]
       },
       "reviewedAt": "2026-12-12"
+    },
+    "base4": {
+      "tcgplayerGroupID": 605,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/base4/2026-12-12/report.json",
+      "cards": {
+        "base4-1": [
+          "holo"
+        ],
+        "base4-2": [
+          "holo"
+        ],
+        "base4-3": [
+          "holo"
+        ],
+        "base4-4": [
+          "holo"
+        ],
+        "base4-5": [
+          "holo"
+        ],
+        "base4-6": [
+          "holo"
+        ],
+        "base4-7": [
+          "holo"
+        ],
+        "base4-8": [
+          "holo"
+        ],
+        "base4-9": [
+          "holo"
+        ],
+        "base4-10": [
+          "holo"
+        ],
+        "base4-11": [
+          "holo"
+        ],
+        "base4-12": [
+          "holo"
+        ],
+        "base4-13": [
+          "holo"
+        ],
+        "base4-14": [
+          "holo"
+        ],
+        "base4-15": [
+          "holo"
+        ],
+        "base4-16": [
+          "holo"
+        ],
+        "base4-17": [
+          "holo"
+        ],
+        "base4-18": [
+          "holo"
+        ],
+        "base4-19": [
+          "holo"
+        ],
+        "base4-20": [
+          "holo"
+        ],
+        "base4-21": [
+          "normal"
+        ],
+        "base4-22": [
+          "normal"
+        ],
+        "base4-23": [
+          "normal"
+        ],
+        "base4-24": [
+          "normal"
+        ],
+        "base4-25": [
+          "normal"
+        ],
+        "base4-26": [
+          "normal"
+        ],
+        "base4-27": [
+          "normal"
+        ],
+        "base4-28": [
+          "normal"
+        ],
+        "base4-29": [
+          "normal"
+        ],
+        "base4-30": [
+          "normal"
+        ],
+        "base4-31": [
+          "normal"
+        ],
+        "base4-32": [
+          "normal"
+        ],
+        "base4-33": [
+          "normal"
+        ],
+        "base4-34": [
+          "normal"
+        ],
+        "base4-35": [
+          "normal"
+        ],
+        "base4-36": [
+          "normal"
+        ],
+        "base4-37": [
+          "normal"
+        ],
+        "base4-38": [
+          "normal"
+        ],
+        "base4-39": [
+          "normal"
+        ],
+        "base4-40": [
+          "normal"
+        ],
+        "base4-41": [
+          "normal"
+        ],
+        "base4-42": [
+          "normal"
+        ],
+        "base4-43": [
+          "normal"
+        ],
+        "base4-44": [
+          "normal"
+        ],
+        "base4-45": [
+          "normal"
+        ],
+        "base4-46": [
+          "normal"
+        ],
+        "base4-47": [
+          "normal"
+        ],
+        "base4-48": [
+          "normal"
+        ],
+        "base4-49": [
+          "normal"
+        ],
+        "base4-50": [
+          "normal"
+        ],
+        "base4-51": [
+          "normal"
+        ],
+        "base4-52": [
+          "normal"
+        ],
+        "base4-53": [
+          "normal"
+        ],
+        "base4-54": [
+          "normal"
+        ],
+        "base4-55": [
+          "normal"
+        ],
+        "base4-56": [
+          "normal"
+        ],
+        "base4-57": [
+          "normal"
+        ],
+        "base4-58": [
+          "normal"
+        ],
+        "base4-59": [
+          "normal"
+        ],
+        "base4-60": [
+          "normal"
+        ],
+        "base4-61": [
+          "normal"
+        ],
+        "base4-62": [
+          "normal"
+        ],
+        "base4-63": [
+          "normal",
+          "pokemonStamp|normal|wotc|"
+        ],
+        "base4-64": [
+          "normal"
+        ],
+        "base4-65": [
+          "normal"
+        ],
+        "base4-66": [
+          "normal"
+        ],
+        "base4-67": [
+          "normal"
+        ],
+        "base4-68": [
+          "normal"
+        ],
+        "base4-69": [
+          "normal"
+        ],
+        "base4-70": [
+          "normal"
+        ],
+        "base4-71": [
+          "normal"
+        ],
+        "base4-72": [
+          "normal"
+        ],
+        "base4-73": [
+          "normal"
+        ],
+        "base4-74": [
+          "normal"
+        ],
+        "base4-75": [
+          "normal"
+        ],
+        "base4-76": [
+          "normal"
+        ],
+        "base4-77": [
+          "normal"
+        ],
+        "base4-78": [
+          "normal"
+        ],
+        "base4-79": [
+          "normal"
+        ],
+        "base4-80": [
+          "normal"
+        ],
+        "base4-81": [
+          "normal"
+        ],
+        "base4-82": [
+          "normal"
+        ],
+        "base4-83": [
+          "normal"
+        ],
+        "base4-84": [
+          "normal"
+        ],
+        "base4-85": [
+          "normal"
+        ],
+        "base4-86": [
+          "normal"
+        ],
+        "base4-87": [
+          "normal"
+        ],
+        "base4-88": [
+          "normal"
+        ],
+        "base4-89": [
+          "normal"
+        ],
+        "base4-90": [
+          "normal"
+        ],
+        "base4-91": [
+          "normal"
+        ],
+        "base4-92": [
+          "normal"
+        ],
+        "base4-93": [
+          "normal"
+        ],
+        "base4-94": [
+          "normal"
+        ],
+        "base4-95": [
+          "normal"
+        ],
+        "base4-96": [
+          "normal"
+        ],
+        "base4-97": [
+          "normal"
+        ],
+        "base4-98": [
+          "normal"
+        ],
+        "base4-99": [
+          "normal"
+        ],
+        "base4-100": [
+          "normal"
+        ],
+        "base4-101": [
+          "normal"
+        ],
+        "base4-102": [
+          "normal"
+        ],
+        "base4-103": [
+          "normal"
+        ],
+        "base4-104": [
+          "normal"
+        ],
+        "base4-105": [
+          "normal"
+        ],
+        "base4-106": [
+          "normal"
+        ],
+        "base4-107": [
+          "normal"
+        ],
+        "base4-108": [
+          "normal"
+        ],
+        "base4-109": [
+          "normal"
+        ],
+        "base4-110": [
+          "normal"
+        ],
+        "base4-111": [
+          "normal"
+        ],
+        "base4-112": [
+          "normal"
+        ],
+        "base4-113": [
+          "normal"
+        ],
+        "base4-114": [
+          "normal"
+        ],
+        "base4-115": [
+          "normal"
+        ],
+        "base4-116": [
+          "normal"
+        ],
+        "base4-117": [
+          "normal"
+        ],
+        "base4-118": [
+          "normal"
+        ],
+        "base4-119": [
+          "normal"
+        ],
+        "base4-120": [
+          "normal"
+        ],
+        "base4-121": [
+          "normal"
+        ],
+        "base4-122": [
+          "normal"
+        ],
+        "base4-123": [
+          "normal"
+        ],
+        "base4-124": [
+          "normal"
+        ],
+        "base4-125": [
+          "normal"
+        ],
+        "base4-126": [
+          "normal"
+        ],
+        "base4-127": [
+          "normal"
+        ],
+        "base4-128": [
+          "normal"
+        ],
+        "base4-129": [
+          "normal"
+        ],
+        "base4-130": [
+          "normal"
+        ]
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "swsh5": {
+      "tcgplayerGroupID": 2765,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/swsh5/2026-12-12/report.json",
+      "cards": {
+        "swsh5-1": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-2": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-3": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-4": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-5": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-6": [
+          "holo"
+        ],
+        "swsh5-7": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-8": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-9": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-10": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-11": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-12": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-13": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-14": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-15": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-16": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-17": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-18": [
+          "holo"
+        ],
+        "swsh5-19": [
+          "holo"
+        ],
+        "swsh5-20": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-21": [
+          "holo"
+        ],
+        "swsh5-22": [
+          "holo"
+        ],
+        "swsh5-23": [
+          "cosmos",
+          "normal",
+          "reverse"
+        ],
+        "swsh5-24": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-25": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-26": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-27": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-28": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-29": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-30": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-31": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-32": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-33": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-34": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-35": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-36": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-37": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-38": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-39": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-40": [
+          "holo"
+        ],
+        "swsh5-41": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-42": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-43": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-44": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-45": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-46": [
+          "cosmos",
+          "normal",
+          "reverse"
+        ],
+        "swsh5-47": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-48": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-49": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-50": [
+          "holo"
+        ],
+        "swsh5-51": [
+          "holo"
+        ],
+        "swsh5-52": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-53": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-54": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-55": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-56": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-57": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-58": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-59": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-60": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-61": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-62": [
+          "holo"
+        ],
+        "swsh5-63": [
+          "holo"
+        ],
+        "swsh5-64": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-65": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-66": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-67": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-68": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-69": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-70": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-71": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-72": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-73": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-74": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-75": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-76": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-77": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-78": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-79": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-80": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-81": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-82": [
+          "cosmos",
+          "holo",
+          "pokemonStamp|holo|eb-games|",
+          "pokemonStamp|holo|gamestop|",
+          "reverse"
+        ],
+        "swsh5-83": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-84": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-85": [
+          "holo"
+        ],
+        "swsh5-86": [
+          "holo"
+        ],
+        "swsh5-87": [
+          "holo"
+        ],
+        "swsh5-88": [
+          "holo"
+        ],
+        "swsh5-89": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-90": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-91": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-92": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-93": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-94": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-95": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-96": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-97": [
+          "holo"
+        ],
+        "swsh5-98": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-99": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-100": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-101": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-102": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-103": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-104": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-105": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-106": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-107": [
+          "holo",
+          "reverse"
+        ],
+        "swsh5-108": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-109": [
+          "holo"
+        ],
+        "swsh5-110": [
+          "holo"
+        ],
+        "swsh5-111": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-112": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-113": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-114": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-115": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-116": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-117": [
+          "holo"
+        ],
+        "swsh5-118": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-119": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-120": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-121": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-122": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-123": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-124": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-125": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-126": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-127": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-128": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-129": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-130": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-131": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-132": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-133": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-134": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-135": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-136": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-137": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-138": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-139": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-140": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-141": [
+          "normal",
+          "reverse"
+        ],
+        "swsh5-142": [
+          "holo"
+        ],
+        "swsh5-143": [
+          "holo"
+        ],
+        "swsh5-144": [
+          "holo"
+        ],
+        "swsh5-145": [
+          "holo"
+        ],
+        "swsh5-146": [
+          "holo"
+        ],
+        "swsh5-147": [
+          "holo"
+        ],
+        "swsh5-148": [
+          "holo"
+        ],
+        "swsh5-149": [
+          "holo"
+        ],
+        "swsh5-150": [
+          "holo"
+        ],
+        "swsh5-151": [
+          "holo"
+        ],
+        "swsh5-152": [
+          "holo"
+        ],
+        "swsh5-153": [
+          "holo"
+        ],
+        "swsh5-154": [
+          "holo"
+        ],
+        "swsh5-155": [
+          "holo"
+        ],
+        "swsh5-156": [
+          "holo"
+        ],
+        "swsh5-157": [
+          "holo"
+        ],
+        "swsh5-158": [
+          "holo"
+        ],
+        "swsh5-159": [
+          "holo"
+        ],
+        "swsh5-160": [
+          "holo"
+        ],
+        "swsh5-161": [
+          "holo"
+        ],
+        "swsh5-162": [
+          "holo"
+        ],
+        "swsh5-163": [
+          "holo"
+        ],
+        "swsh5-164": [
+          "holo"
+        ],
+        "swsh5-165": [
+          "holo"
+        ],
+        "swsh5-166": [
+          "holo"
+        ],
+        "swsh5-167": [
+          "holo"
+        ],
+        "swsh5-168": [
+          "holo"
+        ],
+        "swsh5-169": [
+          "holo"
+        ],
+        "swsh5-170": [
+          "holo"
+        ],
+        "swsh5-171": [
+          "holo"
+        ],
+        "swsh5-172": [
+          "holo"
+        ],
+        "swsh5-173": [
+          "holo"
+        ],
+        "swsh5-174": [
+          "holo"
+        ],
+        "swsh5-175": [
+          "holo"
+        ],
+        "swsh5-176": [
+          "holo"
+        ],
+        "swsh5-177": [
+          "holo"
+        ],
+        "swsh5-178": [
+          "holo"
+        ],
+        "swsh5-179": [
+          "holo"
+        ],
+        "swsh5-180": [
+          "holo"
+        ],
+        "swsh5-181": [
+          "holo"
+        ],
+        "swsh5-182": [
+          "holo"
+        ],
+        "swsh5-183": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "swsh5-164": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-165": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-166": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-167": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-169": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-171": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-172": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-173": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-174": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-175": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-176": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-177": {
+          "removed": [
+            "rainbow"
+          ]
+        },
+        "swsh5-178": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-179": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-180": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-181": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-182": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-183": {
+          "removed": [
+            "gold"
+          ]
+        },
+        "swsh5-23": {
+          "aggregate": [
+            "holo"
+          ]
+        },
+        "swsh5-46": {
+          "aggregate": [
+            "holo"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
     }
   }
 }

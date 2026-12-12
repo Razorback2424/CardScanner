@@ -582,6 +582,16 @@
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
     ]
   },
+  "stampSidePrintBindings": {
+    "id": "stamp-side-print-binding",
+    "bindingsFile": "publisher/pokemon-stamp-bindings.json",
+    "decision": "A stamped or side-print finish (pokemonStamp, cosmos, league and similar) that the card's own TCGplayer group does not sell is proven by a reviewed binding from the stamp and side-print replay, and only when that binding's product, exact title and lane are in the retained capture. Standard finishes (normal, holo, reverse) are never proven this way, so deck-exclusive Normal bindings without a recorded deck source do not certify.",
+    "sources": [
+      "docs/research/pokemon-finish-coverage/pokemon-stamp-batch-d2-reconciliation.json (branch reconcile/pokemon-stamp-pass-20261212)",
+      "publisher/pokemon-stamp-side-print-rules.json (branch reconcile/pokemon-stamp-pass-20261212)",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#stamp-and-side-print-bindings-stamp-side-print-binding-2026-12-12"
+    ]
+  },
   "holoOnlyEvidence": {
     "id": "holo-only-evidence",
     "rarities": [

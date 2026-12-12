@@ -1,0 +1,3441 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-12",
+  "setID": "base4",
+  "setName": "Base Set 2",
+  "tcgplayerGroupID": 605,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-12T11:48:23+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/59eae1043f1913fc.json": "eba40586823982a6783b595ae90e5a45582f3f0d8d79dd4d6ba4e6b0c9e64695"
+  },
+  "finishEvidenceSHA256": "6e32912a82b59c9886704448676b865255c81bd5cd4989322cc1f63761592256",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/605/products",
+      "sha256": "c8b8027945f8a560af422dae781c5feac57b3d67904ed1e25a44286f20d0b7ad"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/605/prices",
+      "sha256": "3e1b26086350dcc09fcc94933caf722368f3e87391a3cdf6ffdeaad21e361a14"
+    },
+    "consulted-1418-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1418/products",
+      "sha256": "b286a2444cf25f2e2664a029586d254eee7e07694484789949f6cc6184992381"
+    },
+    "consulted-1418-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1418/prices",
+      "sha256": "66c8d66c8bbf0ae762c6dffd6ecc0fb64c6a206567e010dfdddee1693af7bb6a"
+    }
+  },
+  "cards": {
+    "base4-1": {
+      "number": "1",
+      "name": "Alakazam",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42444,
+          "name": "Alakazam",
+          "number": "001/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-2": {
+      "number": "2",
+      "name": "Blastoise",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42464,
+          "name": "Blastoise",
+          "number": "002/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-3": {
+      "number": "3",
+      "name": "Chansey",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42471,
+          "name": "Chansey",
+          "number": "003/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-4": {
+      "number": "4",
+      "name": "Charizard",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42479,
+          "name": "Charizard",
+          "number": "004/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-5": {
+      "number": "5",
+      "name": "Clefable",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42482,
+          "name": "Clefable",
+          "number": "005/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-6": {
+      "number": "6",
+      "name": "Clefairy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42483,
+          "name": "Clefairy",
+          "number": "006/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-7": {
+      "number": "7",
+      "name": "Gyarados",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42489,
+          "name": "Gyarados",
+          "number": "007/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-8": {
+      "number": "8",
+      "name": "Hitmonchan",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42496,
+          "name": "Hitmonchan",
+          "number": "008/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-9": {
+      "number": "9",
+      "name": "Magneton",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42497,
+          "name": "Magneton",
+          "number": "009/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-10": {
+      "number": "10",
+      "name": "Mewtwo",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42445,
+          "name": "Mewtwo",
+          "number": "010/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-11": {
+      "number": "11",
+      "name": "Nidoking",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42448,
+          "name": "Nidoking",
+          "number": "011/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-12": {
+      "number": "12",
+      "name": "Nidoqueen",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42453,
+          "name": "Nidoqueen",
+          "number": "012/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-13": {
+      "number": "13",
+      "name": "Ninetales",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42457,
+          "name": "Ninetales",
+          "number": "013/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-14": {
+      "number": "14",
+      "name": "Pidgeot",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42458,
+          "name": "Pidgeot",
+          "number": "014/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-15": {
+      "number": "15",
+      "name": "Poliwrath",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42459,
+          "name": "Poliwrath",
+          "number": "015/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-16": {
+      "number": "16",
+      "name": "Raichu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42460,
+          "name": "Raichu",
+          "number": "016/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-17": {
+      "number": "17",
+      "name": "Scyther",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42461,
+          "name": "Scyther",
+          "number": "017/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-18": {
+      "number": "18",
+      "name": "Venusaur",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42462,
+          "name": "Venusaur",
+          "number": "018/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-19": {
+      "number": "19",
+      "name": "Wigglytuff",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42463,
+          "name": "Wigglytuff",
+          "number": "019/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-20": {
+      "number": "20",
+      "name": "Zapdos",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 42465,
+          "name": "Zapdos",
+          "number": "020/130",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-21": {
+      "number": "21",
+      "name": "Beedrill",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42466,
+          "name": "Beedrill",
+          "number": "021/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-22": {
+      "number": "22",
+      "name": "Dragonair",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42467,
+          "name": "Dragonair",
+          "number": "022/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-23": {
+      "number": "23",
+      "name": "Dugtrio",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42468,
+          "name": "Dugtrio",
+          "number": "023/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-24": {
+      "number": "24",
+      "name": "Electabuzz",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42469,
+          "name": "Electabuzz",
+          "number": "024/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-25": {
+      "number": "25",
+      "name": "Electrode",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42470,
+          "name": "Electrode",
+          "number": "025/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-26": {
+      "number": "26",
+      "name": "Kangaskhan",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42498,
+          "name": "Kangaskhan",
+          "number": "026/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-27": {
+      "number": "27",
+      "name": "Mr. Mime",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42499,
+          "name": "Mr. Mime",
+          "number": "027/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-28": {
+      "number": "28",
+      "name": "Pidgeotto",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42500,
+          "name": "Pidgeotto",
+          "number": "028/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-29": {
+      "number": "29",
+      "name": "Pinsir",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42501,
+          "name": "Pinsir",
+          "number": "029/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-30": {
+      "number": "30",
+      "name": "Snorlax",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42502,
+          "name": "Snorlax",
+          "number": "030/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-31": {
+      "number": "31",
+      "name": "Venomoth",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42503,
+          "name": "Venomoth",
+          "number": "031/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-32": {
+      "number": "32",
+      "name": "Victreebel",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42504,
+          "name": "Victreebel",
+          "number": "032/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-33": {
+      "number": "33",
+      "name": "Arcanine",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42472,
+          "name": "Arcanine",
+          "number": "033/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-34": {
+      "number": "34",
+      "name": "Butterfree",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42473,
+          "name": "Butterfree",
+          "number": "034/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-35": {
+      "number": "35",
+      "name": "Charmeleon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42474,
+          "name": "Charmeleon",
+          "number": "035/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-36": {
+      "number": "36",
+      "name": "Dewgong",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42475,
+          "name": "Dewgong",
+          "number": "036/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-37": {
+      "number": "37",
+      "name": "Dodrio",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42476,
+          "name": "Dodrio",
+          "number": "037/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-38": {
+      "number": "38",
+      "name": "Dratini",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42477,
+          "name": "Dratini",
+          "number": "038/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-39": {
+      "number": "39",
+      "name": "Exeggutor",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42478,
+          "name": "Exeggutor",
+          "number": "039/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-40": {
+      "number": "40",
+      "name": "Farfetch'd",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42480,
+          "name": "Farfetch'd",
+          "number": "040/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-41": {
+      "number": "41",
+      "name": "Fearow",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42481,
+          "name": "Fearow",
+          "number": "041/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-42": {
+      "number": "42",
+      "name": "Growlithe",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42505,
+          "name": "Growlithe",
+          "number": "042/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-43": {
+      "number": "43",
+      "name": "Haunter",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42506,
+          "name": "Haunter",
+          "number": "043/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-44": {
+      "number": "44",
+      "name": "Ivysaur",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42507,
+          "name": "Ivysaur",
+          "number": "044/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-45": {
+      "number": "45",
+      "name": "Jynx",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42508,
+          "name": "Jynx",
+          "number": "045/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-46": {
+      "number": "46",
+      "name": "Kadabra",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42509,
+          "name": "Kadabra",
+          "number": "046/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-47": {
+      "number": "47",
+      "name": "Kakuna",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42510,
+          "name": "Kakuna",
+          "number": "047/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-48": {
+      "number": "48",
+      "name": "Lickitung",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42511,
+          "name": "Lickitung",
+          "number": "048/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-49": {
+      "number": "49",
+      "name": "Machoke",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42512,
+          "name": "Machoke",
+          "number": "049/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-50": {
+      "number": "50",
+      "name": "Magikarp",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42513,
+          "name": "Magikarp",
+          "number": "050/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-51": {
+      "number": "51",
+      "name": "Magmar",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42514,
+          "name": "Magmar",
+          "number": "051/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-52": {
+      "number": "52",
+      "name": "Marowak",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42515,
+          "name": "Marowak",
+          "number": "052/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-53": {
+      "number": "53",
+      "name": "Nidorina",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42516,
+          "name": "Nidorina",
+          "number": "053/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-54": {
+      "number": "54",
+      "name": "Nidorino",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42517,
+          "name": "Nidorino",
+          "number": "054/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-55": {
+      "number": "55",
+      "name": "Parasect",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42518,
+          "name": "Parasect",
+          "number": "055/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-56": {
+      "number": "56",
+      "name": "Persian",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42519,
+          "name": "Persian",
+          "number": "056/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-57": {
+      "number": "57",
+      "name": "Poliwhirl",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42520,
+          "name": "Poliwhirl",
+          "number": "057/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-58": {
+      "number": "58",
+      "name": "Raticate",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42521,
+          "name": "Raticate",
+          "number": "058/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-59": {
+      "number": "59",
+      "name": "Rhydon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42522,
+          "name": "Rhydon",
+          "number": "059/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-60": {
+      "number": "60",
+      "name": "Seaking",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42523,
+          "name": "Seaking",
+          "number": "060/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-61": {
+      "number": "61",
+      "name": "Seel",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42524,
+          "name": "Seel",
+          "number": "061/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-62": {
+      "number": "62",
+      "name": "Tauros",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42525,
+          "name": "Tauros",
+          "number": "062/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-63": {
+      "number": "63",
+      "name": "Wartortle",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|wotc|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|wotc|"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42526,
+          "name": "Wartortle",
+          "number": "063/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "base4-64": {
+      "number": "64",
+      "name": "Weepinbell",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42527,
+          "name": "Weepinbell",
+          "number": "064/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-65": {
+      "number": "65",
+      "name": "Abra",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42484,
+          "name": "Abra",
+          "number": "065/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-66": {
+      "number": "66",
+      "name": "Bellsprout",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42485,
+          "name": "Bellsprout",
+          "number": "066/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-67": {
+      "number": "67",
+      "name": "Bulbasaur",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42486,
+          "name": "Bulbasaur",
+          "number": "067/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-68": {
+      "number": "68",
+      "name": "Caterpie",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42487,
+          "name": "Caterpie",
+          "number": "068/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-69": {
+      "number": "69",
+      "name": "Charmander",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42488,
+          "name": "Charmander",
+          "number": "069/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-70": {
+      "number": "70",
+      "name": "Cubone",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42490,
+          "name": "Cubone",
+          "number": "070/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-71": {
+      "number": "71",
+      "name": "Diglett",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42491,
+          "name": "Diglett",
+          "number": "071/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-72": {
+      "number": "72",
+      "name": "Doduo",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42492,
+          "name": "Doduo",
+          "number": "072/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-73": {
+      "number": "73",
+      "name": "Drowzee",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42493,
+          "name": "Drowzee",
+          "number": "073/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-74": {
+      "number": "74",
+      "name": "Exeggcute",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42494,
+          "name": "Exeggcute",
+          "number": "074/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-75": {
+      "number": "75",
+      "name": "Gastly",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42495,
+          "name": "Gastly",
+          "number": "075/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-76": {
+      "number": "76",
+      "name": "Goldeen",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42528,
+          "name": "Goldeen",
+          "number": "076/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-77": {
+      "number": "77",
+      "name": "Jigglypuff",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42529,
+          "name": "Jigglypuff",
+          "number": "077/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-78": {
+      "number": "78",
+      "name": "Machop",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42530,
+          "name": "Machop",
+          "number": "078/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-79": {
+      "number": "79",
+      "name": "Magnemite",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42531,
+          "name": "Magnemite",
+          "number": "079/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-80": {
+      "number": "80",
+      "name": "Meowth",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42532,
+          "name": "Meowth",
+          "number": "080/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-81": {
+      "number": "81",
+      "name": "Metapod",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42533,
+          "name": "Metapod",
+          "number": "081/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-82": {
+      "number": "82",
+      "name": "Nidoran♀",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 106357,
+          "name": "Nidoran F",
+          "number": "082/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-83": {
+      "number": "83",
+      "name": "Nidoran♂",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42534,
+          "name": "Nidoran M",
+          "number": "083/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-84": {
+      "number": "84",
+      "name": "Onix",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42535,
+          "name": "Onix",
+          "number": "084/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-85": {
+      "number": "85",
+      "name": "Paras",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42536,
+          "name": "Paras",
+          "number": "085/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-86": {
+      "number": "86",
+      "name": "Pidgey",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42537,
+          "name": "Pidgey",
+          "number": "086/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-87": {
+      "number": "87",
+      "name": "Pikachu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42538,
+          "name": "Pikachu",
+          "number": "087/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-88": {
+      "number": "88",
+      "name": "Poliwag",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42539,
+          "name": "Poliwag",
+          "number": "088/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-89": {
+      "number": "89",
+      "name": "Rattata",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42540,
+          "name": "Rattata",
+          "number": "089/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-90": {
+      "number": "90",
+      "name": "Rhyhorn",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42541,
+          "name": "Rhyhorn",
+          "number": "090/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-91": {
+      "number": "91",
+      "name": "Sandshrew",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42542,
+          "name": "Sandshrew",
+          "number": "091/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-92": {
+      "number": "92",
+      "name": "Spearow",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42543,
+          "name": "Spearow",
+          "number": "092/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-93": {
+      "number": "93",
+      "name": "Squirtle",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42544,
+          "name": "Squirtle",
+          "number": "093/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-94": {
+      "number": "94",
+      "name": "Starmie",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42545,
+          "name": "Starmie",
+          "number": "094/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-95": {
+      "number": "95",
+      "name": "Staryu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42546,
+          "name": "Staryu",
+          "number": "095/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-96": {
+      "number": "96",
+      "name": "Tangela",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42547,
+          "name": "Tangela",
+          "number": "096/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-97": {
+      "number": "97",
+      "name": "Venonat",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42548,
+          "name": "Venonat",
+          "number": "097/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-98": {
+      "number": "98",
+      "name": "Voltorb",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42549,
+          "name": "Voltorb",
+          "number": "098/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-99": {
+      "number": "99",
+      "name": "Vulpix",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42550,
+          "name": "Vulpix",
+          "number": "099/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-100": {
+      "number": "100",
+      "name": "Weedle",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42551,
+          "name": "Weedle",
+          "number": "100/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-101": {
+      "number": "101",
+      "name": "Computer Search",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42446,
+          "name": "Computer Search",
+          "number": "101/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-102": {
+      "number": "102",
+      "name": "Impostor Professor Oak",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42552,
+          "name": "Imposter Professor Oak",
+          "number": "102/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-103": {
+      "number": "103",
+      "name": "Item Finder",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42553,
+          "name": "Item Finder",
+          "number": "103/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-104": {
+      "number": "104",
+      "name": "Lass",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42554,
+          "name": "Lass",
+          "number": "104/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-105": {
+      "number": "105",
+      "name": "Pokémon Breeder",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42555,
+          "name": "Pokemon Breeder",
+          "number": "105/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-106": {
+      "number": "106",
+      "name": "Pokémon Trader",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 106358,
+          "name": "Pokemon Trader",
+          "number": "106/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-107": {
+      "number": "107",
+      "name": "Scoop Up",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42556,
+          "name": "Scoop Up",
+          "number": "107/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-108": {
+      "number": "108",
+      "name": "Super Energy Removal",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42557,
+          "name": "Super Energy Removal",
+          "number": "108/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-109": {
+      "number": "109",
+      "name": "Defender",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42447,
+          "name": "Defender",
+          "number": "109/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-110": {
+      "number": "110",
+      "name": "Energy Retrieval",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42449,
+          "name": "Energy Retrieval",
+          "number": "110/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-111": {
+      "number": "111",
+      "name": "Full Heal",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42450,
+          "name": "Full Heal",
+          "number": "111/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-112": {
+      "number": "112",
+      "name": "Maintenance",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42558,
+          "name": "Maintenance",
+          "number": "112/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-113": {
+      "number": "113",
+      "name": "PlusPower",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42559,
+          "name": "PlusPower",
+          "number": "113/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-114": {
+      "number": "114",
+      "name": "Pokémon Center",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 106359,
+          "name": "Pokemon Center",
+          "number": "114/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-115": {
+      "number": "115",
+      "name": "Pokédex",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 106360,
+          "name": "Pokedex",
+          "number": "115/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-116": {
+      "number": "116",
+      "name": "Professor Oak",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42560,
+          "name": "Professor Oak",
+          "number": "116/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-117": {
+      "number": "117",
+      "name": "Super Potion",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42561,
+          "name": "Super Potion",
+          "number": "117/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-118": {
+      "number": "118",
+      "name": "Bill",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42451,
+          "name": "Bill",
+          "number": "118/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-119": {
+      "number": "119",
+      "name": "Energy Removal",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42452,
+          "name": "Energy Removal",
+          "number": "119/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-120": {
+      "number": "120",
+      "name": "Gust of Wind",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42562,
+          "name": "Gust of Wind",
+          "number": "120/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-121": {
+      "number": "121",
+      "name": "Poké Ball",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 106361,
+          "name": "Poke Ball",
+          "number": "121/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-122": {
+      "number": "122",
+      "name": "Potion",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42563,
+          "name": "Potion",
+          "number": "122/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-123": {
+      "number": "123",
+      "name": "Switch",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42564,
+          "name": "Switch",
+          "number": "123/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-124": {
+      "number": "124",
+      "name": "Double Colorless Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42454,
+          "name": "Double Colorless Energy",
+          "number": "124/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-125": {
+      "number": "125",
+      "name": "Fighting Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42455,
+          "name": "Fighting Energy",
+          "number": "125/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-126": {
+      "number": "126",
+      "name": "Fire Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42456,
+          "name": "Fire Energy",
+          "number": "126/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-127": {
+      "number": "127",
+      "name": "Grass Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42565,
+          "name": "Grass Energy",
+          "number": "127/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-128": {
+      "number": "128",
+      "name": "Lightning Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42566,
+          "name": "Lightning Energy",
+          "number": "128/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-129": {
+      "number": "129",
+      "name": "Psychic Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42567,
+          "name": "Psychic Energy",
+          "number": "129/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "base4-130": {
+      "number": "130",
+      "name": "Water Energy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 42568,
+          "name": "Water Energy",
+          "number": "130/130",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "605": "Base Set 2",
+    "1418": "WoTC Promo",
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "base4-63": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|wotc|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['stamp-side-print-binding']. stamp-side-print-binding: pokemonStamp|normal|wotc| is Normal of TCGplayer product 127206 in group 1418 (single)"
+    }
+  }
+}

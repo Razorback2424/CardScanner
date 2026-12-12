@@ -56,6 +56,7 @@ STANDARD = (
     "Market listings are evidence of membership. Physical or retail evidence resolves disagreements."
 )
 LANES = {"normal": "normal", "holofoil": "holo", "reverse holofoil": "reverse"}
+LANE_NAMES = {"Normal", "Holofoil", "Reverse Holofoil"}
 PATTERNS = {
     "poke ball": "pokeBall", "master ball": "masterBall", "dusk ball": "duskBall",
     "friend ball": "friendBall", "quick ball": "quickBall", "love ball": "loveBall",
@@ -1086,12 +1087,15 @@ class Conventions:
         self.holo_placeholder = document.get("holoNormalPlaceholder")
         # Positive evidence that a card is printed only holo, required before any Normal slot is removed.
         self.holo_only = document.get("holoOnlyEvidence")
+        # Reviewed stamp and side-print bindings: a stamped finish sold in another TCGplayer group.
+        self.stamp_rule = document.get("stampSidePrintBindings")
+        self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
         for remap in document.get("numberRemaps", []):
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
-                           *self.number_remaps.values()]:
+                           self.stamp_rule, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1125,6 +1129,35 @@ class Conventions:
         if group_id not in self.products:
             self.products[group_id] = self.market.products(group_id)
         return self.products[group_id]
+
+    @staticmethod
+    def read_stamp_bindings(root, rule):
+        """(card ID, finish) → closed binding from the reviewed stamp bindings file, or {} without the rule."""
+        if rule is None:
+            return {}
+        document = read_json(root / rule["bindingsFile"])
+        if document.get("schemaVersion") != 1 or not isinstance(document.get("bindings"), list):
+            raise ValueError("Unsupported Pokémon stamp bindings")
+        bindings = {}
+        for row in document["bindings"]:
+            key = row["cardID"], row["variantID"]
+            if (key in bindings or type(row["groupId"]) is not int or type(row["productId"]) is not int
+                    or row["lane"] not in LANE_NAMES or not row["matchedTitle"]):
+                raise ValueError(f"Invalid or duplicate stamp binding: {key}")
+            bindings[key] = row
+        return bindings
+
+    def stamp_binding(self, card_id, finish):
+        """(binding, product ID) when the reviewed binding's product sells its lane in the retained capture."""
+        binding = self.stamp_bindings.get((card_id, finish))
+        if binding is None or finish in STANDARD_FINISHES:
+            return None
+        for products in self.group_products(binding["groupId"]).values():
+            for product in products:
+                if (product["productId"] == binding["productId"] and product["name"] == binding["matchedTitle"]
+                        and binding["lane"] in product["subtypes"]):
+                    return binding
+        return None
 
     def _remap_source(self, remap):
         return self.group_products(remap["groupID"])
@@ -1334,6 +1367,11 @@ class Conventions:
                 market.add(finish)
                 notes.append(f"{found[0]['id']}: {finish} from TCGplayer products {found[1]}")
                 used.add(found[0]["id"])
+            elif binding := self.stamp_binding(card_id, finish):
+                market.add(finish)
+                notes.append(f"{self.stamp_rule['id']}: {finish} is {binding['lane']} of TCGplayer product "
+                             f"{binding['productId']} in group {binding['groupId']} ({binding['ruleID']})")
+                used.add(self.stamp_rule["id"])
         # A Reverse Holofoil lane with sales on the card's own product is a reverse holo printing.
         rule = self.reverse_lane
         if (rule and market - finishes == {"reverse"} and set_id not in rule["excludeSetIDs"]

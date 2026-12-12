@@ -1100,6 +1100,53 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
             77: {"name": "Deck Exclusives", "products": {"success": True, "errors": [], "results": [product]},
                  "prices": {"success": True, "errors": [], "results": [{"productId": 70, "subTypeName": lane}]}}})
 
+    def stamp_setup(self, binding=None, title="Example One - 1/4 (GameStop)", lane="Holofoil"):
+        """sample-001 with a stamped GameStop slot its own group does not sell, and a reviewed binding."""
+        stamp = "pokemonStamp|holo|gamestop|"
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["snapshot"].append(dict(self.fixture["snapshot"][0], masterSetVariant={"id": stamp}))
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        row = {"cardID": "sample-001", "variantID": stamp, "ruleID": "R10", "groupId": 2374, "productId": 70,
+               "lane": "Holofoil", "matchedTitle": "Example One - 1/4 (GameStop)", **(binding or {})}
+        coverage.write_json(self.root / "publisher/pokemon-stamp-bindings.json", {"schemaVersion": 1, "bindings": [row]})
+        self.conventions(stampSidePrintBindings=self.convention(
+            id="stamp-side-print-binding", bindingsFile="publisher/pokemon-stamp-bindings.json"))
+        product = {"productId": 70, "categoryId": 3, "groupId": 2374, "name": title,
+                   "extendedData": [{"name": "Number", "value": "001/004"}]}
+        return self.market({
+            2374: {"name": "Miscellaneous Cards & Products", "products": {"success": True, "errors": [], "results": [product]},
+                   "prices": {"success": True, "errors": [], "results": [{"productId": 70, "subTypeName": lane}]}}})
+
+    def test_stamp_binding_certifies_a_stamped_finish_from_the_retained_capture(self):
+        result, rows = self.batch(self.stamp_setup(), revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertIn("pokemonStamp|holo|gamestop|", certificate["cards"]["sample-001"])
+        report_value = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")
+        resolution = report_value["resolutions"]["sample-001"]
+        self.assertEqual(resolution["conventions"], ["stamp-side-print-binding"])
+        self.assertIn("product 70 in group 2374", resolution["reason"])
+        self.assertIn(2374, report_value["consultedGroupNames"] and
+                      [int(gid) for gid in report_value["consultedGroupNames"]])
+
+    def test_stamp_binding_needs_the_exact_product_title_lane_and_a_stamped_finish(self):
+        cases = {
+            "lane not sold": dict(lane="Normal"),
+            "title changed": dict(title="Example One - 1/4 (GameStop) (Staff)"),
+            "other product": dict(binding={"productId": 71}),
+            "other card": dict(binding={"cardID": "sample-002"}),
+        }
+        for label, overrides in cases.items():
+            with self.subTest(label):
+                self.setUp()
+                _, rows = self.batch(self.stamp_setup(**overrides))
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                                 [("sample-001", "parallelFinishNotListed")])
+        self.setUp()
+        self.stamp_setup(binding={"lane": "Foil"})
+        with self.assertRaisesRegex(ValueError, "stamp binding"):
+            coverage.Conventions.read_stamp_bindings(self.root, {"bindingsFile": "publisher/pokemon-stamp-bindings.json"})
+
     def test_cosmos_appearance_rule_certifies_with_a_cited_resolution(self):
         market = self.cosmos_setup()
         result, rows = self.batch(market, revision="batch")
