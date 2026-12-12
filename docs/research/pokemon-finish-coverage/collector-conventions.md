@@ -409,6 +409,30 @@ as their own products and variants. Three cases are decided:
   (78 cards), Forbidden Light (146) and Dragon Majesty (78) are certified; 43
   sets in all.
 
+### Radiant Collection subset groups (`subsetGroups`, 2026-12-12)
+
+- **The problem.** Legendary Treasures (`bw11`) and Generations (`g1`) include
+  a Radiant Collection numbered `RC1`–`RC25` and `RC1`–`RC32`. TCGdex keeps those
+  cards in the main set. TCGplayer sells them in separate groups:
+  `Legendary Treasures: Radiant Collection` (1465) and
+  `Generations: Radiant Collection` (1729). A certificate compared one group, so
+  every RC card had no product.
+- **Decision.** `publisher/pokemon-finish-coverage-groups.json` gains reviewed
+  `subsetGroups`. Each pins the subset group's exact name and the collector
+  number prefix it may supply (`RC`). The rules:
+  - only products whose number has that prefix are added;
+  - any other product in the subset group is ignored;
+  - a number sold in both groups stops the set.
+
+  The report keeps the subset group's products and prices as captured bytes
+  next to the main group's. It records the subset groups, and certification
+  refuses evidence whose subset groups differ from the reviewed file. The
+  certificate records `tcgplayerSubsetGroups`; the app ignores that field.
+- **Result** (same 2026-12-11 capture). 2,623 → 2,566 open rows; 57 closed and
+  none opened. Legendary Treasures is certified (140 cards); 44 sets in all.
+  Generations still has three honest blockers: `28a` and `73a` (no product) and
+  a stamped Geodude 43 that the checklist lacks.
+
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
 - **The problem.** Sets such as Sword & Shield (`swsh1`), Sun & Moon (`sm1`)

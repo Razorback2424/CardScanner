@@ -184,6 +184,45 @@ def numbered_products(raw_products, raw_prices, group_id):
     return products
 
 
+def subset_groups(root, set_id):
+    """Reviewed subset groups: a second TCGCSV group that sells one numbered subset of the set.
+
+    Each entry pins the group's exact name and the collector-number prefix it may supply,
+    such as RC for a Radiant Collection. Products outside the prefix are ignored.
+    """
+    path = root / GROUP_LINKS
+    if not path.is_file():
+        return []
+    result = []
+    for entry in read_json(path).get("subsetGroups", []):
+        if entry.get("setID") != set_id:
+            continue
+        prefix = entry.get("numberPrefix")
+        if (type(entry.get("groupID")) is not int or not entry.get("groupName") or not isinstance(prefix, str)
+                or not re.fullmatch(r"[A-Z]+", prefix) or not str(entry.get("reason", "")).strip()):
+            raise ValueError(f"Invalid reviewed subset group for {set_id}")
+        result.append({"groupID": entry["groupID"], "groupName": entry["groupName"], "numberPrefix": prefix})
+    return result
+
+
+def require_subset_group_names(groups, subsets):
+    for subset in subsets:
+        names = [g["name"] for g in groups if g["groupId"] == subset["groupID"]]
+        if names != [subset["groupName"]]:
+            raise ValueError(f"Subset group {subset['groupID']} is no longer uniquely named {subset['groupName']!r}")
+
+
+def with_subset_products(products, subset_products, prefix):
+    merged = defaultdict(list, {number: list(items) for number, items in products.items()})
+    for number, items in subset_products.items():
+        if not re.fullmatch(prefix.lower() + r"[0-9]+", number):
+            continue
+        if number in products:
+            raise ValueError(f"Subset number {number} is also sold in the main group")
+        merged[number].extend(items)
+    return merged
+
+
 def signed_finish_evidence(root, set_id, cards):
     # Match the app's signed catalog identity, which folds punctuation to
     # spaces. Market title matching has separate rules for product qualifiers.
@@ -508,7 +547,20 @@ def retained_market(report, directory, *, versioned):
         expected = {"url": f"https://tcgcsv.com/tcgplayer/3/{group}/{resource}", "sha256": digest(raw[resource])}
         if report["marketSources"][resource] != expected:
             raise ValueError(f"Market {resource} bytes differ from capture for {report['setID']}")
-    return numbered_products(raw["products"], raw["prices"], group)
+    products = numbered_products(raw["products"], raw["prices"], group)
+    for subset in report.get("tcgplayerSubsetGroups", []) if versioned else []:
+        subset_raw = {}
+        for resource in ("products", "prices"):
+            key = f"subset-{subset['groupID']}-{resource}"
+            subset_raw[resource] = (directory / f"{key}.json").read_bytes()
+            expected = {"url": f"https://tcgcsv.com/tcgplayer/3/{subset['groupID']}/{resource}",
+                        "sha256": digest(subset_raw[resource])}
+            if report["marketSources"].get(key) != expected:
+                raise ValueError(f"Subset market {resource} bytes differ from capture for {report['setID']}")
+        products = with_subset_products(
+            products, numbered_products(subset_raw["products"], subset_raw["prices"], subset["groupID"]),
+            subset["numberPrefix"])
+    return products
 
 
 def replay(root, report_dir, market_dir=None, *, legacy_snapshot=None):
@@ -568,8 +620,12 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
     require_audited_minimum_projection(root, cards, evidence, already_certified=set_id in coverage["sets"])
     group_url = f"https://tcgcsv.com/tcgplayer/3/{group_id}"
     urls = {resource: f"{group_url}/{resource}" for resource in ("products", "prices")}
+    subsets = subset_groups(root, set_id)
+    for subset in subsets:
+        urls.update({f"subset-{subset['groupID']}-{resource}": f"https://tcgcsv.com/tcgplayer/3/{subset['groupID']}/{resource}"
+                     for resource in ("products", "prices")})
     marker = fetch(MARKER, 1024).decode().strip()
-    if evidence.delta_species_scope or evidence.ecard_holo_scope or evidence.market_title_labels:
+    if evidence.delta_species_scope or evidence.ecard_holo_scope or evidence.market_title_labels or subsets:
         groups = json.loads(fetch(f"{BASE}/groups"))
         if groups.get("success") is not True or groups.get("errors"):
             raise ValueError("Could not verify the reviewed marketplace group")
@@ -579,10 +635,16 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
             require_ecard_holo_group(groups["results"], evidence.ecard_holo_scope)
         if evidence.market_title_labels:
             require_market_title_label_group(groups["results"], evidence.market_title_labels)
+        require_subset_group_names(groups["results"], subsets)
     raw = {resource: fetch(url) for resource, url in urls.items()}
     if not marker or marker != fetch(MARKER, 1024).decode().strip():
         raise ValueError("TCGCSV changed builds during capture")
     products = numbered_products(raw["products"], raw["prices"], group_id)
+    for subset in subsets:
+        key = f"subset-{subset['groupID']}"
+        products = with_subset_products(
+            products, numbered_products(raw[f"{key}-products"], raw[f"{key}-prices"], subset["groupID"]),
+            subset["numberPrefix"])
     comparison = compare_current(cards, products, evidence)
     result = {"schemaVersion": REPORT_VERSION, "captureRevision": capture.name,
               "setID": set_id, "setName": name, "tcgplayerGroupID": group_id,
@@ -590,6 +652,9 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
               "finishEvidenceSHA256": evidence.sha256,
               "marketSources": {key: {"url": urls[key], "sha256": digest(value)} for key, value in raw.items()},
               "cards": comparison}
+    if subsets:
+        result["tcgplayerSubsetGroups"] = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                                           for subset in subsets]
     receipt = {"comparisonSHA256": digest(packed(result))}
     report_value = {**result, "resolutions": {}}
     capture.parent.mkdir(parents=True, exist_ok=True)
@@ -694,6 +759,10 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
     _, archived_sources, _ = checklist(root, set_id, snapshot=capture / "checklist")
     if archived_sources != sources:
         raise ValueError("Retained checklist bytes differ from the capture")
+    reviewed_subsets = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                        for subset in subset_groups(root, set_id)]
+    if report_value.get("tcgplayerSubsetGroups", []) != reviewed_subsets:
+        raise ValueError("Evidence subset groups differ from the reviewed group links")
     products = retained_market(report_value, capture, versioned=True)
     reviewed = report_value["cards"]
     resolutions = report_value["resolutions"]
@@ -743,6 +812,8 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
     if pending:
         raise ValueError(f"{len(pending)} unresolved cards: {', '.join(pending[:12])}")
     new_set = {"tcgplayerGroupID": group_id, "evidence": report_path.relative_to(root).as_posix(), "cards": certified}
+    if reviewed_subsets:
+        new_set["tcgplayerSubsetGroups"] = reviewed_subsets
     # Record how each certificate differs from the bundled checklist slots, so the
     # app's consistency test can check every difference against this evidence.
     if changes := slot_changes(root / SNAPSHOT, set_id, cards, certified):
@@ -883,6 +954,7 @@ class Conventions:
                      "energy", "team-rocket", "tinsel"}
 
     def __init__(self, root, market, manifest):
+        self.root = root
         path = root / self.PATH
         document = read_json(path) if path.is_file() else {"schemaVersion": 1}
         if document.get("schemaVersion") != 1:
@@ -1093,7 +1165,9 @@ class Conventions:
         rule = self.reverse_lane
         if (rule and market - finishes == {"reverse"} and set_id not in rule["excludeSetIDs"]
                 and not finishes & self.PACK_PATTERNS and not any(self.set_logo_stamp(f) for f in finishes)):
-            prices = self.lane_prices(group)
+            prices = dict(self.lane_prices(group))
+            for subset in subset_groups(self.root, set_id):
+                prices.update(self.lane_prices(subset["groupID"]))
             sold = [product["productId"] for product in row["products"]
                     if "Reverse Holofoil" in product["subtypes"]
                     and type(price := prices.get((product["productId"], "Reverse Holofoil"))) in (int, float)
@@ -1140,12 +1214,19 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
         require_ecard_holo_group(market.groups, evidence.ecard_holo_scope)
     if evidence.market_title_labels:
         require_market_title_label_group(market.groups, evidence.market_title_labels)
+    subsets = subset_groups(root, set_id) if rules is not None and group is not None else []
+    require_subset_group_names(market.groups, subsets)
     try:
         require_audited_minimum_projection(root, cards, evidence, already_certified=False)
     except ValueError as error:
         blockers.append(("minimumsDrift", str(error)))
     structural = next((blocker for blocker in blockers if blocker[0] in STRUCTURAL_BLOCKERS), None)
-    comparison = None if structural else compare_current(cards, market.products(group), evidence)
+    products = None
+    if not structural:
+        products = market.products(group)
+        for subset in subsets:
+            products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"])
+    comparison = None if structural else compare_current(cards, products, evidence)
     official_count = entries[0].get("officialCount")
     rows, resolutions = [], {}
     for card_id in sorted(comparison or cards):
