@@ -246,14 +246,29 @@ def checklist_slots(inputs: Mapping[str, Any]) -> set[tuple[str, str, str]]:
             for rows in inputs["resources"].values() for row in rows if row.get("masterSetVariant")}
 
 
+def effective_slots(inputs: Mapping[str, Any]) -> set[tuple[str, str, str]]:
+    """(set, card, finish) for every printing the app shows.
+
+    The signed checklist slots with each finish certificate's recorded slot changes applied.
+    This one projection decides which printings may carry a market mapping, so a finish a
+    certificate corrects (for example Normal to Holo) is mappable and a removed one is not.
+    """
+    slots = checklist_slots(inputs)
+    for set_id, certificate in inputs["finish"]["finish-coverage.json"]["sets"].items():
+        for card_id, change in certificate.get("slotChanges", {}).items():
+            slots -= {(set_id, card_id, finish) for finish in change.get("removed", [])}
+            slots |= {(set_id, card_id, finish) for finish in change.get("added", [])}
+    return slots
+
+
 def expanded_market_mappings(repo: Path, inputs: Mapping[str, Any], expansion: Path) -> list[dict[str, Any]]:
     """The reviewed bindings plus generated exact rows (`pokemon_market_mapping_expansion.py`).
 
     Reviewed rows always win: an expansion row may not reuse a reviewed price key
-    or marketplace lane, and every row must be a printing slot the signed checklist carries.
+    or marketplace lane, and every row must be an effective printing (`effective_slots`).
     """
     reviewed = reviewed_market_mappings(repo, inputs["finish"])
-    signed = checklist_slots(inputs)
+    signed = effective_slots(inputs)
     document = json.loads(expansion.read_bytes())
     if document.get("schemaVersion") != 1 or not isinstance(document.get("mappings"), list):
         raise ValueError("Unsupported Pokémon market mapping expansion")
@@ -264,7 +279,7 @@ def expanded_market_mappings(repo: Path, inputs: Mapping[str, Any], expansion: P
             raise ValueError(f"Expansion row {row['cardID']} reuses a reviewed lane or names a treatment")
         if (row["setID"], row["cardID"], row["variantID"]) not in signed:
             raise ValueError(f"Expansion row {row['cardID']} {row['variantID']} is not a signed {row['setID']} "
-                             "checklist slot")
+                             "checklist slot or certified finish")
         taken.add(lane)
     rows = sorted([*reviewed, *document["mappings"]], key=lambda row: (row["cardID"], row["variantID"]))
     validate_market_mappings(rows)

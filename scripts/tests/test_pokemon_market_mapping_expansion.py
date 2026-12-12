@@ -120,6 +120,19 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(statuses(expansion.generate(*args, reviewed_groups={"fix1tg": 9100})),
                          {("fix1tg-TG01", "holo"): ("mapped", "exactNumberAndName")})
 
+    def test_a_reviewed_subset_group_prices_only_its_prefixed_numbers(self):
+        groups = GROUPS + [{"groupId": 9200, "name": "Fixture Set: Radiant Collection", "abbreviation": "FIXRC"}]
+        cards = [card("fix1-RC1", "Snivy", "RC1", ["holo"]), card("fix1-1", "Snivy", "1", ["normal"])]
+        products = {92: product(92, "Snivy", "RC1/RC25", ["Holofoil"], group=9200),
+                    93: product(93, "Snivy", "1/100", ["Normal"], group=9200)}
+        subsets = {"fix1": [{"groupID": 9200, "groupName": "Fixture Set: Radiant Collection", "numberPrefix": "RC"}]}
+        result = expansion.generate(inventory(cards), "build", groups, products, [], reviewed_subsets=subsets)
+        self.assertEqual(statuses(result), {("fix1-RC1", "holo"): ("mapped", "exactNumberAndName"),
+                                            ("fix1-1", "normal"): ("noMarketProduct", "noMatchingProduct")})
+        renamed = {"fix1": [dict(subsets["fix1"][0], groupName="Renamed")]}
+        with self.assertRaisesRegex(ValueError, "no longer named"):
+            expansion.generate(inventory(cards), "build", groups, products, [], reviewed_subsets=renamed)
+
     def test_a_dashed_series_prefix_binds_only_an_exactly_named_set(self):
         cards = [card("lot-1", "Bulbasaur", "1/214", ["normal"])]
         products = {1: product(1, "Bulbasaur", "1/214", ["Normal"], group=2328)}
@@ -195,6 +208,15 @@ class CandidateExpansionTests(unittest.TestCase):
         rows = pk.expanded_market_mappings(REPO, self.inputs, self.path)
         self.assertEqual(len(rows), 302)
         self.assertIn(self.card_id, {row["cardID"] for row in rows})
+
+    def test_effective_slots_apply_certificate_slot_changes(self):
+        inputs = {"resources": {"a": [{"setID": {"providerID": "s"}, "providerID": "s-1",
+                                       "masterSetVariant": {"id": "normal"}}]},
+                  "finish": {"finish-coverage.json": {"sets": {"s": {"slotChanges": {
+                      "s-1": {"added": ["holo"], "removed": ["normal"]}}}}}}}
+        self.assertEqual(pk.checklist_slots(inputs), {("s", "s-1", "normal")})
+        self.assertEqual(pk.effective_slots(inputs), {("s", "s-1", "holo")},
+                         "A certified Normal-to-Holo correction is mappable; the removed Normal is not")
 
     def test_expansion_cannot_override_reviewed_bindings_or_leave_the_checklist(self):
         reviewed = pk.reviewed_market_mappings(REPO, self.inputs["finish"])[0]

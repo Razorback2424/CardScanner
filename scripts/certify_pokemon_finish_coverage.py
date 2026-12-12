@@ -184,6 +184,13 @@ def numbered_products(raw_products, raw_prices, group_id):
     return products
 
 
+def reviewed_subset_groups(root):
+    """Set ID → its reviewed subset groups. Certification and market mapping share this one reading."""
+    path = root / GROUP_LINKS
+    set_ids = {entry.get("setID") for entry in (read_json(path).get("subsetGroups", []) if path.is_file() else [])}
+    return {set_id: subset_groups(root, set_id) for set_id in sorted(set_ids)}
+
+
 def subset_groups(root, set_id):
     """Reviewed subset groups: a second TCGCSV group that sells one numbered subset of the set.
 

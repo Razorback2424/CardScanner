@@ -50,7 +50,8 @@ MAPPED, AMBIGUOUS, NO_PRODUCT = "mapped", "ambiguous", "noMarketProduct"
 
 
 def group_sets(groups: Iterable[Mapping[str, Any]], inventory: Mapping[str, Any],
-               reviewed_groups: Mapping[str, int] | None = None) -> dict[str, list[dict]]:
+               reviewed_groups: Mapping[str, int] | None = None,
+               reviewed_subsets: Mapping[str, list[dict]] | None = None) -> dict[str, list[dict]]:
     """App set ID → the TCGCSV groups bound to it by exact name, code or the promo table, plus
     the reviewed `tcgplayerGroupID` bindings in the checklist's `finish-coverage.json`."""
     by_set: dict[str, list[dict]] = defaultdict(list)
@@ -71,6 +72,14 @@ def group_sets(groups: Iterable[Mapping[str, Any]], inventory: Mapping[str, Any]
     for set_id, group_id in (reviewed_groups or {}).items():
         if group_id in by_id and by_id[group_id] not in by_set[set_id]:
             by_set[set_id].append(by_id[group_id])
+    # Reviewed subset groups (publisher/pokemon-finish-coverage-groups.json), read exactly as certification reads them.
+    for set_id, subsets in (reviewed_subsets or {}).items():
+        for subset in subsets:
+            group = by_id.get(subset["groupID"])
+            if group is None or group["name"] != subset["groupName"]:
+                raise ValueError(f"Subset group {subset['groupID']} is no longer named {subset['groupName']!r}")
+            if group not in by_set[set_id]:
+                by_set[set_id].append(group)
     return by_set
 
 
@@ -121,8 +130,13 @@ def tcgdex_product(card: Mapping[str, Any], finish: str) -> int | None:
     return next((market["productID"] for market in card.get("market", []) if market["variant"] == finish), None)
 
 
-def classify_printing(card, finish, entry, groups, index, products):
-    """Return (status, reason, product) for one standard printing."""
+def classify_printing(card, finish, entry, groups, index, products, subset_prefixes=None):
+    """Return (status, reason, product) for one standard printing.
+
+    A product from a reviewed subset group may price only a card whose number carries that
+    group's prefix (RC1); its printed total is the subset's own, as certification reads it.
+    """
+    subset_prefixes = subset_prefixes or {}
     lane = STANDARD_LANES[finish]
     linked = tcgdex_product(card, finish)
     if not groups:
@@ -133,10 +147,13 @@ def classify_printing(card, finish, entry, groups, index, products):
     official = entry.get("officialCount")
     found = {}
     for group in groups:
+        prefix = subset_prefixes.get(group["groupId"])
+        if prefix is not None and not re.fullmatch(prefix.lower() + r"[0-9]+", local.lower()):
+            continue
         for product in index.get((group["groupId"], local, normalized(card["name"])), []):
             _, market_total = number_parts(product["number"])
             app_total = denominator or (str(official) if official else None)
-            if market_total and app_total and not totals_match(market_total, app_total, local):
+            if prefix is None and market_total and app_total and not totals_match(market_total, app_total, local):
                 continue
             found[product["productID"]] = product
     if not found:
@@ -169,18 +186,20 @@ def classify_printing(card, finish, entry, groups, index, products):
 def generate(inventory: Mapping[str, Any], source_build: str, groups: list[dict],
              products: Mapping[int, Mapping[str, Any]], reviewed: list[dict],
              incomplete: Iterable[int] = (), slots: set | None = None,
-             reviewed_groups: Mapping[str, int] | None = None) -> dict[str, Any]:
+             reviewed_groups: Mapping[str, int] | None = None,
+             reviewed_subsets: Mapping[str, list[dict]] | None = None) -> dict[str, Any]:
     reviewed_keys = {(row["cardID"], row["variantID"]): row for row in reviewed}
     reviewed_lanes = {(row["groupID"], row["productID"], row["lane"]) for row in reviewed}
     # The reviewed finish files are the authority for every finish of the cards they cover.
     reviewed_cards = {row["cardID"] for row in reviewed}
-    by_set = group_sets(groups, inventory, reviewed_groups)
+    by_set = group_sets(groups, inventory, reviewed_groups, reviewed_subsets)
     incomplete = set(incomplete)
     index = market_index(products)
     printings, claims = [], defaultdict(list)
     for entry in inventory["sets"]:
         set_id = entry["id"]
         set_groups = sorted(by_set.get(set_id, []), key=lambda group: group["groupId"])
+        subset_prefixes = {subset["groupID"]: subset["numberPrefix"] for subset in (reviewed_subsets or {}).get(set_id, [])}
         for card in entry["cards"]:
             for finish in card["browseFinishes"]:
                 row = {"set": set_id, "printRun": entry.get("printRun"), "cardID": card["id"],
@@ -199,7 +218,8 @@ def generate(inventory: Mapping[str, Any], source_build: str, groups: list[dict]
                 elif card["id"] in reviewed_cards or set_id == "tcgplayer:24938":
                     row.update(status=AMBIGUOUS, reason="reviewedExceptionCard")
                 else:
-                    status, reason, product = classify_printing(card, finish, entry, set_groups, index, products)
+                    status, reason, product = classify_printing(card, finish, entry, set_groups, index, products,
+                                                                subset_prefixes)
                     row.update(status=status, reason=reason)
                     if product is not None:
                         row.update(groupID=product["groupID"], productID=product["productID"],
@@ -208,7 +228,7 @@ def generate(inventory: Mapping[str, Any], source_build: str, groups: list[dict]
                     if status == MAPPED:
                         claims[product["groupID"], product["productID"], STANDARD_LANES[finish]].append(row)
                 printings.append(row)
-    # Only printings the signed checklist lists as slots are exact printings.
+    # Only effective printings (signed checklist slots with certificate changes applied) are exact printings.
     if slots is not None:
         for row in printings:
             if row["status"] == MAPPED and row["reason"] != "reviewedRevision2" and (
@@ -324,15 +344,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     import pokemon_catalog_v2 as pk
+    from certify_pokemon_finish_coverage import reviewed_subset_groups
 
     inventory = json.loads(args.inventory.read_bytes())
     source_build, groups, products, incomplete = read_source(args.capture)
     inputs = pk.read_inputs(args.repo)
     result = generate(inventory, source_build, groups, products,
                       pk.reviewed_market_mappings(args.repo, inputs["finish"]), incomplete,
-                      pk.checklist_slots(inputs),
+                      pk.effective_slots(inputs),
                       {set_id: row["tcgplayerGroupID"] for set_id, row in
-                       inputs["finish"]["finish-coverage.json"]["sets"].items() if row.get("tcgplayerGroupID")})
+                       inputs["finish"]["finish-coverage.json"]["sets"].items() if row.get("tcgplayerGroupID")},
+                      reviewed_subset_groups(args.repo))
     pk.validate_market_mappings(result["mappings"])
     released = {entry["providerID"]: entry["set"]["releaseDate"] for entry in inputs["checklist"]["entries"]
                 if entry["set"].get("releaseDate")}
