@@ -93,7 +93,7 @@ def without_number_suffix(name, number):
     ]:
         return title
     match = re.fullmatch(
-        r"(.+) \((\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
+        r"(.+) \(((?:SV)?\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
         name, re.IGNORECASE,
     )
     if match and local_number(match[2]) == local_number(number):
@@ -224,6 +224,7 @@ class FinishEvidence:
     sha256: str
     delta_species_scope: dict | None = None
     ecard_holo_scope: dict | None = None
+    market_title_labels: dict | None = None
 
     def require_signed_review_closed(self):
         open_reviews = sorted(
@@ -271,6 +272,41 @@ def require_ecard_holo_group(groups, scope):
         raise ValueError(f"e-Card holo group {scope['groupID']} is no longer uniquely named {scope['groupName']!r}")
 
 
+def market_title_label_scope(root, set_id, group_id):
+    path = root / CONVENTIONS
+    if group_id is None or not path.is_file():
+        return None
+    rule = read_json(path).get("marketTitleLabels")
+    if not rule or (scope := rule["sets"].get(set_id)) is None or scope["groupID"] != group_id:
+        return None
+    labels, aliases = scope.get("labels", []), scope.get("aliases", {})
+    if (not scope.get("groupName") or not (labels or aliases) or not rule.get("decision") or not rule.get("sources")
+            or not all(isinstance(label, str) and label for label in labels)
+            or not all(isinstance(key, str) and key and isinstance(value, str) and value
+                       for key, value in aliases.items())):
+        raise ValueError(f"Invalid market title label scope for {set_id}")
+    return {**scope, "id": rule["id"], "decision": rule["decision"], "sources": rule["sources"]}
+
+
+def require_market_title_label_group(groups, scope):
+    names = [g["name"] for g in groups if g["groupId"] == scope["groupID"]]
+    if names != [scope["groupName"]]:
+        raise ValueError(f"Market title label group {scope['groupID']} is no longer uniquely named {scope['groupName']!r}")
+
+
+def without_title_labels(card, name, scope):
+    # Reviewed per set: identity labels the marketplace adds to one product at the card's number.
+    for market_title, checklist_title in scope.get("aliases", {}).items():
+        name = re.sub(rf"^{re.escape(market_title)}(?= \(| - |$)", checklist_title, name)
+    for label in scope.get("labels", []):
+        if label == "Prism Star":
+            if card["name"].endswith(" ◇"):
+                name = re.sub(r" Prism Star(?= \(| - |$)", " ◇", name)
+        else:
+            name = re.sub(rf" \({re.escape(label)}\)(?= \(| - |$)", "", name)
+    return name
+
+
 def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=None):
     legacy_raw = (root / SNAPSHOT / "legacy-finish-evidence.json").read_bytes()
     legacy = json.loads(legacy_raw)
@@ -298,13 +334,16 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     }
     scope = delta_species_title_scope(root, set_id, name, group_id)
     ecard_scope = ecard_holo_title_scope(root, set_id, name, group_id)
+    label_scope = market_title_label_scope(root, set_id, group_id)
     if scope:
         inputs["deltaSpeciesTitles"] = scope
     if ecard_scope:
         inputs["ecardHoloTitles"] = ecard_scope
+    if label_scope:
+        inputs["marketTitleLabels"] = label_scope
     evidence_hash = digest(packed(inputs))
     return cards, sources, name, FinishEvidence(
-        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope
+        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope
     )
 
 
@@ -318,10 +357,11 @@ def require_audited_minimum_projection(root, cards, evidence, *, already_certifi
         raise ValueError("Bundled finish minimums differ from the audited source. Regenerate finish-minimums.json.")
 
 
-def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False):
+def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False, title_labels=None):
     if local_number(card["number"]) != local_number(product["number"]):
         return None
-    name = without_number_suffix(product["name"], product["number"])
+    name = without_title_labels(card, product["name"], title_labels) if title_labels else product["name"]
+    name = without_number_suffix(name, product["number"])
     title, separator, qualifier = name.removesuffix(")").rpartition(" (") if name.endswith(")") else (name, "", "")
     qualifier_key = name_key(qualifier)
     if ecard_holo and "holo" in card["checklist"] and product["subtypes"] == ["Holofoil"]:
@@ -371,7 +411,7 @@ def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=Fals
 
 
 def compare(cards, minimums, products, *, historical=None, signed=None,
-            delta_species_scope=None, ecard_holo=False):
+            delta_species_scope=None, ecard_holo=False, title_labels=None):
     historical = historical or {}
     signed = signed or {}
     by_number = defaultdict(list)
@@ -388,6 +428,7 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
                 if (finishes := product_finishes(
                     cards[card_id], product, delta_species_scope=alias_scope,
                     ecard_holo=ecard_holo and len(numbered) == 1,
+                    title_labels=title_labels if len(numbered) == 1 else None,
                 )) is not None
             ]
             if len(candidates) == 1:
@@ -432,7 +473,8 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
 def compare_current(cards, products, evidence):
     return compare(cards, evidence.minimums, products, historical=evidence.historical, signed=evidence.signed,
                    delta_species_scope=evidence.delta_species_scope,
-                   ecard_holo=bool(evidence.ecard_holo_scope))
+                   ecard_holo=bool(evidence.ecard_holo_scope),
+                   title_labels=evidence.market_title_labels)
 
 
 def capture_directory(root, set_id, revision):
@@ -522,7 +564,7 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
     group_url = f"https://tcgcsv.com/tcgplayer/3/{group_id}"
     urls = {resource: f"{group_url}/{resource}" for resource in ("products", "prices")}
     marker = fetch(MARKER, 1024).decode().strip()
-    if evidence.delta_species_scope or evidence.ecard_holo_scope:
+    if evidence.delta_species_scope or evidence.ecard_holo_scope or evidence.market_title_labels:
         groups = json.loads(fetch(f"{BASE}/groups"))
         if groups.get("success") is not True or groups.get("errors"):
             raise ValueError("Could not verify the reviewed marketplace group")
@@ -530,6 +572,8 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
             require_delta_species_group(groups["results"], evidence.delta_species_scope)
         if evidence.ecard_holo_scope:
             require_ecard_holo_group(groups["results"], evidence.ecard_holo_scope)
+        if evidence.market_title_labels:
+            require_market_title_label_group(groups["results"], evidence.market_title_labels)
     raw = {resource: fetch(url) for resource, url in urls.items()}
     if not marker or marker != fetch(MARKER, 1024).decode().strip():
         raise ValueError("TCGCSV changed builds during capture")
@@ -1075,6 +1119,8 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
         require_delta_species_group(market.groups, evidence.delta_species_scope)
     if evidence.ecard_holo_scope:
         require_ecard_holo_group(market.groups, evidence.ecard_holo_scope)
+    if evidence.market_title_labels:
+        require_market_title_label_group(market.groups, evidence.market_title_labels)
     try:
         require_audited_minimum_projection(root, cards, evidence, already_certified=False)
     except ValueError as error:

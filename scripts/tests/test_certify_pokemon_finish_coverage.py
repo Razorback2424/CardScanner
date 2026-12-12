@@ -1066,6 +1066,76 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no longer uniquely named"):
             coverage.report(self.root, "sample", 55, self.fetch, revision="renamed-holos")
 
+    def test_market_title_labels_drop_only_reviewed_labels_at_a_lone_number(self):
+        scope = {"labels": ["Team Plasma", "Supporter", "Prism Star"],
+                 "aliases": {"Fairy Charm L": "Fairy Charm Lightning"}}
+        accepted = [
+            ({"name": "Dialga-EX", "number": "99"}, "Dialga EX (Team Plasma) (99 Full Art)", "99/101", "Holofoil"),
+            ({"name": "N", "number": "101"}, "N (Supporter) (Full Art)", "101/101", "Holofoil"),
+            ({"name": "Shaymin ◇", "number": "10"}, "Shaymin Prism Star", "10/181", "Holofoil"),
+            ({"name": "Fairy Charm Lightning", "number": "172"}, "Fairy Charm L", "172/214", "Normal"),
+        ]
+        for card, name, number, lane in accepted:
+            product = {"productId": 1, "name": name, "number": number, "subtypes": [lane]}
+            with self.subTest(name=name):
+                self.assertIsNone(coverage.product_finishes(card, product))
+                self.assertEqual(coverage.product_finishes(card, product, title_labels=scope),
+                                 {"holo" if lane == "Holofoil" else "normal"})
+        refused = [
+            ({"name": "Dialga-EX", "number": "99"}, "Dialga EX (Promo)", "99/101"),
+            ({"name": "Dialga-EX", "number": "99"}, "Palkia EX (Team Plasma)", "99/101"),
+            ({"name": "Dialga-EX", "number": "99"}, "Dialga EX (Team Plasma)", "98/101"),
+            ({"name": "Shaymin", "number": "10"}, "Shaymin Prism Star", "10/181"),
+            ({"name": "Fairy Charm Lightning", "number": "172"}, "Fairy Charm LP", "172/214"),
+        ]
+        for card, name, number in refused:
+            product = {"productId": 1, "name": name, "number": number, "subtypes": ["Holofoil"]}
+            with self.subTest(refused=name):
+                self.assertIsNone(coverage.product_finishes(card, product, title_labels=scope))
+        card = {"name": "N", "number": "92", "checklist": ["normal"]}
+        market = {"productId": 87675, "name": "N (Supporter)", "number": "92/101", "subtypes": ["Normal"]}
+        alone = coverage.compare({"a": card}, {}, {"92": [market]}, title_labels=scope)
+        self.assertEqual(alone["a"]["status"], "agree")
+        shared = coverage.compare({"a": card}, {}, {"92": [market, dict(market, productId=2, name="N")]},
+                                  title_labels=scope)
+        self.assertEqual([product["productId"] for product in shared["a"]["products"]], [2],
+                         "A labelled product that shares its number keeps the ordinary title check")
+
+    def test_shiny_vault_number_label_matches_only_its_own_number(self):
+        card = {"name": "Lycanroc-GX", "number": "SV66"}
+        product = {"productId": 197820, "name": "Lycanroc GX (SV66)", "number": "SV66/SV94",
+                   "subtypes": ["Holofoil"]}
+        self.assertEqual(coverage.product_finishes(card, product), {"holo"})
+        self.assertIsNone(coverage.product_finishes(dict(card, number="SV67"),
+                                                    dict(product, number="SV67/SV94")))
+
+    def test_market_title_labels_are_bound_to_the_reviewed_group_and_report(self):
+        self.keep_only("sample-001", products=(11,))
+        self.fixture["products"]["results"][0]["name"] = "Example One (Team Plasma)"
+        self.fixture["groups"] = {"success": True, "errors": [],
+                                  "results": [{"groupId": 55, "name": "Sample Set"}]}
+        self.assertEqual({row["reason"] for row in self.batch()[1]}, {"unmatchedMarket", "unmatchedMarketProduct"})
+        self.conventions(marketTitleLabels=self.convention(sets={
+            "sample": {"groupID": 55, "groupName": "Sample Set", "labels": ["Team Plasma"]},
+        }))
+        self.assertIsNone(coverage.market_title_label_scope(self.root, "sample", 56))
+        self.assertEqual(self.batch()[1], [])
+        captured = coverage.report(self.root, "sample", 55, self.fetch, revision="title-labels")
+        self.assertEqual(captured["cards"]["sample-001"]["status"], "agree")
+        archived = coverage.capture_directory(self.root, "sample", "title-labels")
+        replayed = coverage.replay(self.root, archived)["sets"]["sample@title-labels"]
+        self.assertEqual(replayed["cardRows"]["sample-001"]["replay"], captured["cards"]["sample-001"])
+        self.assertEqual(coverage.certify(self.root, "sample", revision="title-labels"), 1)
+
+        self.fixture["groups"]["results"][0]["name"] = "Renamed"
+        with self.assertRaisesRegex(ValueError, "no longer uniquely named"):
+            coverage.report(self.root, "sample", 55, self.fetch, revision="renamed-labels")
+        self.conventions(marketTitleLabels=self.convention(sets={
+            "sample": {"groupID": 55, "groupName": "Sample Set", "labels": [""]},
+        }))
+        with self.assertRaisesRegex(ValueError, "Invalid market title label scope"):
+            coverage.market_title_label_scope(self.root, "sample", 55)
+
 
 if __name__ == "__main__":
     unittest.main()
