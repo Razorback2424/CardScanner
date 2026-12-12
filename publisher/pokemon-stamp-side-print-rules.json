@@ -122,11 +122,42 @@
     "hgss2-26/cosmos": [1840, 125049, "Holofoil", "(HGSS Unleashed)"],
     "pl2-20/cosmos": [1840, 125052, "Holofoil", "(DPPt Rising Rivals)"],
     "pl3-15/cosmos": [1840, 95826, "Holofoil"],
-    "pl3-35/cosmos": [1840, 125074, "Holofoil", "(DPPt Supreme Victors)"]
+    "pl3-35/cosmos": [1840, 125074, "Holofoil", "(DPPt Supreme Victors)"],
+    "pl3-5/league": [1539, 164206, "Reverse Holofoil", "(Championship Promo)"],
+    "pl3-59/league": [1539, 164202, "Reverse Holofoil", "(Championship Promo)"],
+    "pl3-106/league": [1539, 164209, "Reverse Holofoil", "(Championship Promo)"],
+    "pl2-98/league": [1539, 246417, "Reverse Holofoil", "(Player Reward)"],
+    "ex7-86/jeremy-maron": [2282, 477580, "Normal"]
   },
   "singleApprovals": [
     {
-      "keys": ["dp1-103/cosmos", "dp2-21/cosmos", "dp3-31/cosmos", "dp5-20/cosmos", "dp5-24/cosmos", "ex1-93/cosmos", "ex1-94/cosmos", "ex10-29/cosmos", "ex14-14/cosmos", "ex14-27/cosmos", "ex14-28/cosmos", "ex16-14/cosmos", "ex2-93/cosmos", "ex7-15/cosmos", "ex7-20/cosmos", "ex8-16/cosmos", "ex8-22/cosmos", "hgss2-26/cosmos", "pl2-20/cosmos", "pl3-15/cosmos", "pl3-35/cosmos", "sv02-111/cosmos", "sv03.5-001/cosmos", "sv03.5-007/cosmos", "sv03.5-025/cosmos"],
+      "keys": [
+        "dp1-103/cosmos",
+        "dp2-21/cosmos",
+        "dp3-31/cosmos",
+        "dp5-20/cosmos",
+        "dp5-24/cosmos",
+        "ex1-93/cosmos",
+        "ex1-94/cosmos",
+        "ex10-29/cosmos",
+        "ex14-14/cosmos",
+        "ex14-27/cosmos",
+        "ex14-28/cosmos",
+        "ex16-14/cosmos",
+        "ex2-93/cosmos",
+        "ex7-15/cosmos",
+        "ex7-20/cosmos",
+        "ex8-16/cosmos",
+        "ex8-22/cosmos",
+        "hgss2-26/cosmos",
+        "pl2-20/cosmos",
+        "pl3-15/cosmos",
+        "pl3-35/cosmos",
+        "sv02-111/cosmos",
+        "sv03.5-001/cosmos",
+        "sv03.5-007/cosmos",
+        "sv03.5-025/cosmos"
+      ],
       "approvedBy": "Sean",
       "source": "Each card's Bulbapedia page (R8 singles, Cosmos/Cracked Ice side prints)",
       "approvals": [
@@ -140,6 +171,23 @@
         }
       ],
       "note": "The two approvals together cover these 25 entries; the brief did not record which four the second approval named."
+    },
+    {
+      "keys": [
+        "ex7-86/jeremy-maron",
+        "pl2-98/league",
+        "pl3-106/league",
+        "pl3-5/league",
+        "pl3-59/league"
+      ],
+      "approvedBy": "Sean",
+      "source": "Batch C research, 2026-12-12: Bulbapedia pages for Garchomp (Supreme Victors 5), Gabite (Supreme Victors 59), Gible (Supreme Victors 106) and Volkner's Philosophy (Rising Rivals 98); ex7-86's TCGplayer title spells the player 'Moran'",
+      "approvals": [
+        {
+          "approvedAt": "2026-12-12",
+          "approvalText": "Batch C is in (applied at the owner's instruction in chat)"
+        }
+      ]
     }
   ]
 }

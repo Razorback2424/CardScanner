@@ -1,3 +1,4 @@
+from dataclasses import replace
 from io import StringIO
 import json
 from pathlib import Path
@@ -211,12 +212,32 @@ class StampSidePrintTests(unittest.TestCase):
                 other = product(1, 2374, title, "130/197", "Reverse Holofoil")
                 self.assertEqual(run([slot], other)[slot.identity]["reason"], "ruleNoProduct")
 
-    def test_level_suffix_is_ignored_on_both_sides_and_nothing_else(self):
+    def test_level_and_lv_x_suffixes_are_ignored_on_titles(self):
         slot = Slot("dp6", "dp6-91", "91", "Dratini", "pokemonStamp|normal|city-championships|")
         level = product(1, 1539, "Dratini Lv. 12 - 91/146 (City Championships)", "91/146", "Normal")
         self.assertEqual(run([slot], level)[slot.identity]["binding"]["productId"], 1)
         lv_x = product(2, 1539, "Dratini LV.X - 91/146 (City Championships)", "91/146", "Normal")
-        self.assertEqual(run([slot], lv_x)[slot.identity]["reason"], "ruleNoProduct")
+        self.assertEqual(run([slot], lv_x)[slot.identity]["binding"]["productId"], 2)
+        other = product(3, 1539, "Dragonair LV.X - 91/146 (City Championships)", "91/146", "Normal")
+        self.assertEqual(run([slot], other)[slot.identity]["reason"], "ruleNoProduct")
+
+    def test_checklist_symbols_match_tcgplayer_spellings(self):
+        cases = (("Eevee δ", "Eevee (Delta Species) - 2007 (Jun Hasebe)"),
+                 ("Jolteon ☆", "Jolteon Star - 2008 (Jason Klaczynski)"),
+                 ("Nidoran♀", "Nidoran F - 2005 (Jeremy Maron)"),
+                 ("Nidoran ♂", "Nidoran M - 2005 (Jeremy Maron)"))
+        for name, title in cases:
+            with self.subTest(name=name):
+                slot = Slot("ex6", "ex6-70", "70", name, "pokemonStamp|normal|jeremy-maron|", release_year=2004)
+                if "Jun Hasebe" in title:
+                    slot = replace(slot, variant="pokemonStamp|normal|jun-hasebe|")
+                if "Klaczynski" in title:
+                    slot = replace(slot, variant="pokemonStamp|normal|jason-klaczynski|")
+                match = product(1, 2282, title, "70", "Normal")
+                self.assertEqual(run([slot], match)[slot.identity]["binding"]["productId"], 1)
+        slot = Slot("ex6", "ex6-70", "70", "Nidoran♀", "pokemonStamp|normal|jeremy-maron|", release_year=2004)
+        self.assertEqual(run([slot], product(1, 2282, "Nidoran M - 2005 (Jeremy Maron)", "70", "Normal"))
+                         [slot.identity]["reason"], "ruleNoProduct")
 
     def test_policy_lane_overrides_need_lane_reason_and_source(self):
         validate_policy(POLICY)

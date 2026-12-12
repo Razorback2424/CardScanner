@@ -1,0 +1,217 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "stampPass": {
+      "evaluated": 1395,
+      "closed": 1199,
+      "open": 196
+    },
+    "afterBatchC": {
+      "evaluated": 1395,
+      "closed": 1220,
+      "open": 175
+    },
+    "openSlotsWithoutRule": 1100
+  },
+  "changes": [
+    "Singles pl3-5, pl3-59, pl3-106, pl2-98 (crosshatch) and ex7-86/jeremy-maron (title spells 'Moran'); R4 unchanged",
+    "Titles: a trailing ' LV.X' is ignored",
+    "Slot names: δ, ☆, ♀, ♂ also match as ' ', ' Star ', ' F ', ' M '"
+  ],
+  "transitions": [
+    {
+      "identity": "dp3-131/pokemonStamp|normal|jason-klaczynski|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479788,
+      "lane": "Normal",
+      "matchedTitle": "Gardevoir LV.X - 2008 (Jason Klaczynski)"
+    },
+    {
+      "identity": "dp3-131/pokemonStamp|normal|michael-pramawat|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 480050,
+      "lane": "Normal",
+      "matchedTitle": "Gardevoir LV.X - 2010 (Michael Pramawat)"
+    },
+    {
+      "identity": "dp6-140/pokemonStamp|holo|michael-pramawat|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479995,
+      "lane": "Normal",
+      "matchedTitle": "Azelf LV.X - 2010 (Michael Pramawat)"
+    },
+    {
+      "identity": "dp6-144/pokemonStamp|holo|david-cohen|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479922,
+      "lane": "Normal",
+      "matchedTitle": "Mewtwo LV.X - 2009 (David Cohen)"
+    },
+    {
+      "identity": "dp6-146/pokemonStamp|holo|tsubasa-nakamura|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479978,
+      "lane": "Normal",
+      "matchedTitle": "Uxie LV.X - 2009 (Tsubasa Nakamura)"
+    },
+    {
+      "identity": "dp6-146/pokemonStamp|holo|yuta-komatsuda|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 480126,
+      "lane": "Normal",
+      "matchedTitle": "Uxie LV.X - 2010 (Yuta Komatsuda)"
+    },
+    {
+      "identity": "ex11-68/pokemonStamp|normal|jun-hasebe|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479543,
+      "lane": "Normal",
+      "matchedTitle": "Eevee (Delta Species) - 2007 (Jun Hasebe)"
+    },
+    {
+      "identity": "ex13-7/pokemonStamp|normal|jun-hasebe|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479668,
+      "lane": "Normal",
+      "matchedTitle": "Flygon (Delta Species) - 2007 (Jun Hasebe)"
+    },
+    {
+      "identity": "ex14-18/pokemonStamp|normal|jun-hasebe|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479660,
+      "lane": "Normal",
+      "matchedTitle": "Fearow (Delta Species) - 2007 (Jun Hasebe)"
+    },
+    {
+      "identity": "ex15-42/pokemonStamp|normal|jun-hasebe|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479741,
+      "lane": "Normal",
+      "matchedTitle": "Vibrava - 2007 (Jun Hasebe)"
+    },
+    {
+      "identity": "ex15-92/pokemonStamp|holo|jun-hasebe|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479669,
+      "lane": "Normal",
+      "matchedTitle": "Flygon ex (Delta Species) - 2007 (Jun Hasebe)"
+    },
+    {
+      "identity": "ex15-97/pokemonStamp|holo|tom-roos|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479726,
+      "lane": "Normal",
+      "matchedTitle": "Rayquaza ex (Delta Species) - 2007 (Tom Roos)"
+    },
+    {
+      "identity": "ex16-101/pokemonStamp|holo|jason-klaczynski|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479792,
+      "lane": "Normal",
+      "matchedTitle": "Jolteon Star - 2008 (Jason Klaczynski)"
+    },
+    {
+      "identity": "ex6-70/pokemonStamp|normal|jeremy-maron|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 477558,
+      "lane": "Normal",
+      "matchedTitle": "Nidoran F - 2005 (Jeremy Maron)"
+    },
+    {
+      "identity": "ex7-86/pokemonStamp|normal|jeremy-maron|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "single",
+      "productId": 477580,
+      "lane": "Normal",
+      "matchedTitle": "Rocket's Admin. - 2005 (Jeremy Moran)"
+    },
+    {
+      "identity": "pl2-71/pokemonStamp|normal|david-cohen|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479931,
+      "lane": "Normal",
+      "matchedTitle": "Nidoran F - 2009 (David Cohen)"
+    },
+    {
+      "identity": "pl2-71/pokemonStamp|normal|jason-martinez|",
+      "ruleBefore": "R1",
+      "before": "ruleNoProduct",
+      "ruleAfter": "R1",
+      "productId": 479930,
+      "lane": "Normal",
+      "matchedTitle": "Nidoran F - 2009 (Jason Martinez)"
+    },
+    {
+      "identity": "pl2-98/league",
+      "ruleBefore": "R4",
+      "before": "ruleNoProduct",
+      "ruleAfter": "single",
+      "productId": 246417,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Volkner's Philosophy - 98/111 (Player Reward)"
+    },
+    {
+      "identity": "pl3-106/league",
+      "ruleBefore": "R4",
+      "before": "ruleNoProduct",
+      "ruleAfter": "single",
+      "productId": 164209,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Gible - 106/147 (Championship Promo)"
+    },
+    {
+      "identity": "pl3-5/league",
+      "ruleBefore": "R4",
+      "before": "ruleNoProduct",
+      "ruleAfter": "single",
+      "productId": 164206,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Garchomp - 5/147 (Championship Promo)"
+    },
+    {
+      "identity": "pl3-59/league",
+      "ruleBefore": "R4",
+      "before": "ruleNoProduct",
+      "ruleAfter": "single",
+      "productId": 164202,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Gabite - 59/147 (Championship Promo)"
+    }
+  ],
+  "notApplied": {
+    "ecard1-138/takashi-yoneda": "Left open: a single would reverse the rule's Yoneda e-Card exclusion (medium confidence)",
+    "hgss1-103 -> bw4-92 and hgss1-90 -> col1-77": "Moving stamps between cards is a checklist (publisher) change, outside this replay's inputs",
+    "Professor Oak's New Theory, Dual Ball": "TCGplayer and Bulbapedia name different sets; needs a person"
+  }
+}

@@ -62,8 +62,23 @@ def without_level(names_found):
     return names_found | {LEVEL_SUFFIX.sub("", name) for name in names_found}
 
 
+LV_X_SUFFIX = re.compile(r"\s+lv\.?\s*x$")
+# Checklist symbols as TCGplayer spells them in titles ("Eevee (Delta Species)", "Mew Star", "Nidoran F").
+SLOT_SPELLINGS = {"δ": " ", "☆": " Star ", "♀": " F ", "♂": " M "}
+
+
+def slot_spelling(name):
+    for symbol, spelled in SLOT_SPELLINGS.items():
+        name = name.replace(symbol, spelled)
+    return name
+
+
 def names(title):
-    return without_level({card_name(title)} | title_parts(title)[0])
+    found = {card_name(title)} | title_parts(title)[0]
+    spelled = slot_spelling(title)
+    if spelled != title:
+        found |= {card_name(spelled)} | title_parts(spelled)[0]
+    return without_level(found)
 
 
 @dataclass(frozen=True)
@@ -160,6 +175,7 @@ def product_index(products):
         if product["numberSource"] == "marketField" and product["singleCardCandidate"]:
             title_names, tags = title_parts(product["name"])
             title_names = without_level(title_names)
+            title_names |= {LV_X_SUFFIX.sub("", name) for name in title_names}
             number = number_parts(product["number"])[0]
             if number:
                 for name in title_names:
