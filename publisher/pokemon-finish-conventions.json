@@ -585,7 +585,7 @@
   "reviewedHoloOnly": {
     "id": "reviewed-holo-only",
     "decision": "A holo rare whose historical Normal is flagged for review is holo-only when three independent signals agree for its set: Bulbapedia's variant list names no non-holo print, every theme deck, Battle Arena Deck and prerelease kit list read card by card leaves it out, and TCGplayer's Deck Exclusives group (where the set's known non-holo deck prints all appear) lists no non-holo copy at the same number and name. Each card is matched by number and name (Beartic in Power Play is bw2-31, not 30). Accepted for Boundaries Crossed, BREAKthrough, Steam Siege and Shining Legends only; the card's own products must sell no Normal lane and nothing may assert a Normal.",
-    "sources": ["Research batch 2 on the nine sets dropped from revision 2 (2026-12-12): Bulbapedia variant lists and deck/kit lists for bw7, xy8, xy11 and sm115", "TCGplayer Deck Exclusives (group 1840), capture 79dba24dddd03ea39918", "docs/research/pokemon-finish-coverage/collector-conventions.md#reviewed-holo-only-reviewed-holo-only-2026-12-12"],
+    "sources": ["Research batch 2 on the nine sets dropped from revision 2 (2026-12-12): Bulbapedia variant lists and deck/kit lists for bw7, xy8, xy11 and sm115", "TCGplayer Deck Exclusives (group 1840), capture 79dba24dddd03ea39918", "docs/research/pokemon-finish-coverage/collector-conventions.md#reviewed-holo-only-reviewed-holo-only-2026-12-12", "ACE SPECs bw7-137 to 140 and bw10-92 to 95: Bulbapedia's Boundaries Crossed set page (the foil is part of the ACE SPEC card design) and its ACE SPEC page (never received alternate printings with different rarities); no variant in either set's table or any deck list; TCGplayer rates each Rare Ace with only a Holofoil lane and lists no copy in Deck Exclusives; medium-high confidence, accepted by Sean 2026-12-12"],
     "cards": {
       "bw7-108": {"number": "108", "name": "Ditto"},
       "bw7-122": {"number": "122", "name": "Stoutland"},
@@ -624,13 +624,21 @@
       "xy8-82": {"number": "82", "name": "Mamoswine"},
       "xy8-84": {"number": "84", "name": "Gallade"},
       "xy8-85": {"number": "85", "name": "Meloetta"},
-      "xy8-94": {"number": "94", "name": "Yveltal"}
+      "xy8-94": {"number": "94", "name": "Yveltal"},
+      "bw7-137": {"number": "137", "name": "Computer Search"},
+      "bw7-138": {"number": "138", "name": "Crystal Edge"},
+      "bw7-139": {"number": "139", "name": "Crystal Wall"},
+      "bw7-140": {"number": "140", "name": "Gold Potion"},
+      "bw10-92": {"number": "92", "name": "G Booster"},
+      "bw10-93": {"number": "93", "name": "G Scope"},
+      "bw10-94": {"number": "94", "name": "Master Ball"},
+      "bw10-95": {"number": "95", "name": "Scoop Up Cyclone"}
     }
   },
   "reviewedNormalPrintings": {
     "id": "deck-exclusive-normal",
     "decision": "A Normal slot the checklist flags for review is kept when a reviewed TCGplayer product sells that card's non-holo printing, typically a theme deck, prerelease kit or Battle Arena Deck print listed in Deck Exclusives (1840). The product must be in the retained capture with the same exact title and a Normal lane, and its printed total must be the card's own set's (look-alikes from other sets are rejected at review, for example bw1-6, bw4-14 and sm12-139).",
-    "sources": ["https://www.tcgplayer.com/search/pokemon/deck-exclusives", "Research batch on the nine sets dropped from revision 2 (2026-12-12): 26 of 124 cards", "docs/research/pokemon-finish-coverage/collector-conventions.md#deck-exclusive-normal-deck-exclusive-normal-2026-12-12"],
+    "sources": ["https://www.tcgplayer.com/search/pokemon/deck-exclusives", "Research batch on the nine sets dropped from revision 2 (2026-12-12): 26 of 124 cards", "docs/research/pokemon-finish-coverage/collector-conventions.md#deck-exclusive-normal-deck-exclusive-normal-2026-12-12", "Research batch 3 on bw3, bw5, bw10, sm9, sm10 and sm11 (2026-12-12): 21 deck Normals with the deck named; Bulbapedia set tables and deck lists (research record dropped-sets/batch3-acespec-bw3-bw5-bw10-sm9-sm11.json); approved by Sean 2026-12-12"],
     "cards": {
       "bw1-5": {"groupID": 1840, "productId": 234975, "title": "Serperior - 5/114 (Green Tornado Theme Deck Exclusive)"},
       "bw1-19": {"groupID": 1840, "productId": 155560, "title": "Emboar - 19/114"},
@@ -657,7 +665,28 @@
       "xy8-54": {"groupID": 1840, "productId": 123472, "title": "Magnezone - 54/162 (XY BREAKthrough)"},
       "xy8-60": {"groupID": 1840, "productId": 123474, "title": "Gengar - 60/162 (XY BREAKthrough)"},
       "xy8-91": {"groupID": 1840, "productId": 123475, "title": "Zoroark - 91/162 (XY BREAKthrough)"},
-      "xy8-107": {"groupID": 1840, "productId": 204224, "title": "Xerneas - 107/162 (XY BREAKthrough)"}
+      "xy8-107": {"groupID": 1840, "productId": 204224, "title": "Xerneas - 107/162 (XY BREAKthrough)"},
+      "bw3-3": {"groupID": 1840, "productId": 191916, "title": "Leavanny - 3/101 (BW Noble Victories)", "deck": "Fast Daze theme deck"},
+      "bw3-15": {"groupID": 1840, "productId": 123623, "title": "Victini - 15/101 (BW Noble Victories)", "deck": "Battle Arena Decks: Rayquaza vs. Keldeo"},
+      "bw3-41": {"groupID": 1840, "productId": 216812, "title": "Eelektross - 41/101 (Noble Victories)", "deck": "Furious Knights theme deck"},
+      "bw3-84": {"groupID": 1840, "productId": 133797, "title": "Cobalion - 84/101 (Battle Arena Deck Exclusive)", "deck": "Ho-Oh Legendary Battle Deck"},
+      "bw5-29": {"groupID": 1840, "productId": 177163, "title": "Empoleon - 29/108 (Battle Arena Deck Exclusive)", "deck": "Shadows theme deck"},
+      "bw5-66": {"groupID": 1840, "productId": 217632, "title": "Krookodile - 66/108", "deck": "Raiders theme deck"},
+      "bw5-82": {"groupID": 1840, "productId": 133795, "title": "Blissey - 82/108 (Battle Arena Deck Exclusive)", "deck": "Lugia Legendary Battle Deck"},
+      "bw10-16": {"groupID": 1840, "productId": 131329, "title": "Blastoise - 16/101 (BW Plasma Blast)", "deck": "Solar Strike theme deck"},
+      "bw10-46": {"groupID": 1840, "productId": 131330, "title": "Golurk - 46/101 (BW Plasma Blast)", "deck": "Mind Wipe theme deck"},
+      "sm9-40": {"groupID": 1840, "productId": 200378, "title": "Zapdos - 40/181", "deck": "Battle Arena Rayquaza-GX; Pikachu & Zekrom-GX League Battle Deck"},
+      "sm9-99": {"groupID": 1840, "productId": 200377, "title": "Jirachi - 99/181", "deck": "Battle Arena Ultra Necrozma-GX; Pikachu & Zekrom-GX League Battle Deck"},
+      "sm9-140": {"groupID": 1840, "productId": 184469, "title": "Erika's Hospitality - 140/181 (SM Team Up)", "deck": "Team Up Build & Battle Box"},
+      "sm10-25": {"groupID": 1840, "productId": 215491, "title": "Volcanion - 25/214", "deck": "Reshiram & Charizard-GX League Battle Deck"},
+      "sm10-76": {"groupID": 1840, "productId": 220743, "title": "Mew - 76/214", "deck": "Towering Heights theme deck"},
+      "sm10-126": {"groupID": 1840, "productId": 189749, "title": "Lucario - 126/214 (SM Unbroken Bonds)", "deck": "Unbroken Bonds Build & Battle Box"},
+      "sm10-184": {"groupID": 1840, "productId": 189750, "title": "Red's Challenge - 184/214 (SM - Unbroken Bonds)", "deck": "Unbroken Bonds Build & Battle Box"},
+      "sm11-38": {"groupID": 1840, "productId": 196719, "title": "Froslass - 38/236 (SM Unified Minds)", "deck": "Unified Minds Build & Battle Box"},
+      "sm11-66": {"groupID": 1840, "productId": 216714, "title": "Eelektross - 66/236", "deck": "Pikachu & Zekrom-GX League Battle Deck"},
+      "sm11-114": {"groupID": 1840, "productId": 226264, "title": "Garchomp - 114/236 (SM Unified Minds)", "deck": "Towering Heights theme deck"},
+      "sm11-140": {"groupID": 1840, "productId": 228624, "title": "Hoopa - 140/236 (SM Unified Minds)", "deck": "Pikachu & Zekrom-GX League Battle Deck"},
+      "sm11-184": {"groupID": 1840, "productId": 196722, "title": "Silvally - 184/236 (SM Unified Minds)", "deck": "Laser Focus theme deck"}
     }
   },
   "stampSidePrintBindings": {

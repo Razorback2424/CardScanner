@@ -843,6 +843,53 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.conventions(holoOnlyEvidence=holo_only, reviewedHoloOnly=self.convention(
             id="reviewed-holo-only", cards={"sample-001": card}))
 
+    def test_reviewed_holo_only_reads_a_lone_normal_slot_as_holo(self):
+        self.holo_placeholder_card({"Holofoil": 4.0})
+        holo_only = self.holo_only(rarity="Rare Ace")
+        self.conventions(holoOnlyEvidence=holo_only, reviewedHoloOnly=self.convention(
+            id="reviewed-holo-only", cards={"sample-001": {"number": "1", "name": "Example One"}}))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
+        self.setUp()
+        self.holo_placeholder_card({"Holofoil": 4.0})
+        self.conventions(holoOnlyEvidence=self.holo_only(rarity="Rare Ace", deck=[("Example One - 1/4", "001/004")]),
+                         reviewedHoloOnly=self.convention(
+                             id="reviewed-holo-only", cards={"sample-001": {"number": "1", "name": "Example One"}}))
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "finishConflict")],
+                         "A Deck Exclusives non-holo copy blocks the rule")
+
+    def test_reviewed_normal_printing_proves_a_kept_normal_the_group_does_not_sell(self):
+        self.holo_placeholder_card({"Holofoil": 4.0, "Reverse Holofoil": 1.0})
+        self.holo_only(rarity="Holo Rare")
+        self.deck = [{"productId": 90, "categoryId": 3, "groupId": 1840, "name": "Example One - 1/4",
+                      "extendedData": [{"name": "Number", "value": "001/004"}]}]
+        conventions = dict(
+            holoRareParallel=self.convention(id="holo-rare-parallel", setIDs=["sample"], rarities=["Holo Rare"]),
+            reverseLane=self.convention(excludeSetIDs=[]),
+            reviewedNormalPrintings=self.convention(id="deck-exclusive-normal", cards={
+                "sample-001": {"groupID": 1840, "productId": 90, "title": "Example One - 1/4"}}))
+        self.conventions(**conventions)
+        market = self.market()
+        market.documents[1840]["prices"]["results"] = [{"productId": 90, "subTypeName": "Normal"}]
+        _, rows = self.batch(market, revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo", "normal", "reverse"])
+        self.setUp()
+        self.holo_placeholder_card({"Holofoil": 4.0, "Reverse Holofoil": 1.0})
+        self.holo_only(rarity="Holo Rare")
+        self.deck = [{"productId": 90, "categoryId": 3, "groupId": 1840, "name": "Example One - 1/4 (Staff)",
+                      "extendedData": [{"name": "Number", "value": "001/004"}]}]
+        self.conventions(**conventions)
+        market = self.market()
+        market.documents[1840]["prices"]["results"] = [{"productId": 90, "subTypeName": "Normal"}]
+        _, rows = self.batch(market)
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "standardFinishNotListed")], "A changed title proves nothing")
+
     def test_reviewed_holo_only_excludes_a_flagged_normal(self):
         self.reviewed_holo_only_setup()
         _, rows = self.batch(revision="batch")

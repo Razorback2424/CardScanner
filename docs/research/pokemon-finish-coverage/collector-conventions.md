@@ -493,6 +493,16 @@ as their own products and variants. Three cases are decided:
 - **Result** (same capture). 38 rows close and none open. BREAKthrough,
   Steam Siege and Shining Legends certify; Boundaries Crossed waits only on its
   four ACE SPECs (137 to 140).
+- **ACE SPECs** (accepted 2026-12-12, medium-high). The eight ACE SPECs of
+  Boundaries Crossed (137 to 140) and Plasma Blast (92 to 95) join the list.
+  Bulbapedia treats the foil as part of the ACE SPEC card design (border, name
+  strip, rule box and art background) and says ACE SPECs never received
+  alternate printings with different rarities. No set table or deck list has
+  a variant. TCGplayer rates each "Rare Ace", with only a Holofoil lane, and
+  Deck Exclusives has no copy. Where the checklist's only slot is Normal (the
+  Plasma Blast four), the reviewed card reads that slot as the holo. The same
+  guards apply: number and name, no Normal lane, and no Deck Exclusives
+  non-holo copy. Boundaries Crossed certifies.
 
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
@@ -525,6 +535,13 @@ as their own products and variants. Three cases are decided:
   review, each title must carry the card's own set's printed total and sell
   only a Normal lane; look-alikes from other sets are rejected (bw1-6, bw4-14
   and sm12-139 were rejected in the first batch).
+- **Kept Normals** (2026-12-12). The same reviewed products also prove a
+  Normal that was kept but is not flagged: Holo Rares where `holo-rare-parallel`
+  added holo and Normal stayed. 21 such deck prints were approved in bw3, bw5,
+  bw10, sm9, sm10 and sm11, each with its deck named. Name traps: Volcanion
+  must match /214; the deck Magnezone is Forbidden Light's, not sm11-60; the
+  deck Zeraora is sm10-60, not sm9-52. The 73 proposed holo-only cards in
+  those sets are held.
 - **Absence is not evidence.** The other direction never follows: a card with
   no Deck Exclusives listing is not holo-only for that reason. Excluding a
   flagged Normal needs a source showing the set's deck and kit product lists

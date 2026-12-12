@@ -1385,6 +1385,15 @@ class Conventions:
                          f"{[product['productId'] for product in row['products']]}")
             notes.append(proof)
             used.update({rule["id"], self.holo_only["id"]})
+        # A reviewed holo-only card whose only checklist slot is Normal (for example an ACE SPEC): the slot is the holo.
+        if (not row["normalNeedsReview"] and finishes == {"normal"} and row["checklist"] == ["normal"]
+                and not row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", []) and "holo" in market
+                and all("Holofoil" in product["subtypes"] for product in row["products"])
+                and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes = {"holo"}
+            notes.append(proof)
+            used.add(self.reviewed_holo_only["id"])
         # A Holo Rare the checklist lists only as Normal: its own products sell Holofoil, so holo is added.
         # Normal stays: nothing here shows the card was never printed non-holo (a theme deck print may exist).
         rule = self.holo_rare_parallel
@@ -1399,6 +1408,13 @@ class Conventions:
                 notes.append(f"{rule['id']}: TCGplayer rarity {rule['rarities']} with a Holofoil lane on products "
                              f"{[product['productId'] for product in row['products']]}; Normal kept")
                 used.add(rule["id"])
+        # A kept Normal that the card's own group does not sell: a reviewed deck product is its market evidence.
+        if ("normal" in finishes and "normal" not in market and not row["normalNeedsReview"]
+                and (printing := self.normal_printing(card_id))):
+            market.add("normal")
+            notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
+                         f"in group {printing['groupID']} ({printing['title']})")
+            used.add(self.normal_printings["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]

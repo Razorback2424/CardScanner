@@ -10326,6 +10326,1508 @@
         }
       },
       "reviewedAt": "2026-12-12"
+    },
+    "bw7": {
+      "tcgplayerGroupID": 1408,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/bw7/2026-12-12/report.json",
+      "cards": {
+        "bw7-1": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-2": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-3": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "bw7-4": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-5": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-6": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-7": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-8": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-9": [
+          "holo"
+        ],
+        "bw7-10": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-11": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-12": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-13": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-14": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-15": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-16": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-17": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-18": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-19": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-20": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-21": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-22": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-23": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-24": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-25": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-26": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-27": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-28": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-29": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-30": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-31": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "bw7-32": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-33": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-34": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-35": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-36": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-37": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-38": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-39": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-40": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-41": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "bw7-42": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-43": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-44": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-45": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-46": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-47": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-48": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-49": [
+          "holo"
+        ],
+        "bw7-50": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-51": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-52": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-53": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-54": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "bw7-55": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-56": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-57": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-58": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-59": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-60": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-61": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-62": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-63": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-64": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-65": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-66": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-67": [
+          "holo"
+        ],
+        "bw7-68": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-69": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-70": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-71": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-72": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-73": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-74": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-75": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-76": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-77": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "bw7-78": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-79": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-80": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-81": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-82": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-83": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-84": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-85": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-86": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-87": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-88": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-89": [
+          "holo"
+        ],
+        "bw7-90": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-91": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-92": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-93": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-94": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-95": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-96": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-97": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-98": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-99": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-100": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-101": [
+          "holo"
+        ],
+        "bw7-102": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-103": [
+          "holo"
+        ],
+        "bw7-104": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-105": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-106": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-107": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-108": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-109": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-110": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-111": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-112": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-113": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-114": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-115": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-116": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-117": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-118": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-119": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-120": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-121": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-122": [
+          "holo",
+          "reverse"
+        ],
+        "bw7-123": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-124": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-125": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-126": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-127": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-128": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-129": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-130": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-131": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-132": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-133": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-134": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-135": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-136": [
+          "normal",
+          "reverse"
+        ],
+        "bw7-137": [
+          "holo"
+        ],
+        "bw7-138": [
+          "holo"
+        ],
+        "bw7-139": [
+          "holo"
+        ],
+        "bw7-140": [
+          "holo"
+        ],
+        "bw7-141": [
+          "holo"
+        ],
+        "bw7-142": [
+          "holo"
+        ],
+        "bw7-143": [
+          "holo"
+        ],
+        "bw7-144": [
+          "holo"
+        ],
+        "bw7-145": [
+          "holo"
+        ],
+        "bw7-146": [
+          "holo"
+        ],
+        "bw7-147": [
+          "holo"
+        ],
+        "bw7-148": [
+          "holo"
+        ],
+        "bw7-149": [
+          "holo"
+        ],
+        "bw7-150": [
+          "holo"
+        ],
+        "bw7-151": [
+          "holo"
+        ],
+        "bw7-152": [
+          "holo"
+        ],
+        "bw7-153": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "bw7-1": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-10": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-100": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-101": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-102": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-103": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-104": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-105": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-106": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-107": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-108": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-109": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-11": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-110": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-111": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-112": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-113": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-114": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-115": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-116": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-117": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-118": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-119": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-12": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-120": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-121": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-122": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-123": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-124": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-125": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-126": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-127": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-128": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-129": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-13": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-130": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-131": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-132": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-133": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-134": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-135": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-136": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-137": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-138": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-139": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-14": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-140": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-141": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-142": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-143": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-144": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-145": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-146": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-147": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-148": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-149": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-15": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-150": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-151": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-152": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-153": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-16": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-17": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-18": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-19": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-2": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-20": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-21": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-22": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-23": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-24": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-25": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-26": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-27": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-28": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-29": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-3": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "bw7-30": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-31": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "bw7-32": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-33": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-34": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-35": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-36": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-37": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-38": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-39": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-4": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-40": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-41": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "bw7-42": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-43": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-44": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-45": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-46": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-47": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-48": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-49": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-5": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-50": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-51": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-52": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-53": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-54": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "bw7-55": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-56": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-57": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-58": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-59": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-6": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-60": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-61": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-62": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-63": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-64": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-65": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-66": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-67": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-68": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-69": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-7": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-70": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-71": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-72": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-73": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-74": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-75": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-76": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-77": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "bw7-78": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-79": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-8": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-80": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-81": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-82": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-83": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-84": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-85": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-86": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-87": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-88": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-89": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-9": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-90": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-91": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-92": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-93": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-94": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "bw7-95": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-96": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-97": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-98": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "bw7-99": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
     }
   }
 }
