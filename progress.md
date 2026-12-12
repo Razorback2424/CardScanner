@@ -1,3 +1,11 @@
+# 2026-12-12 — Pokémon certification: title labels, second pass; Dragons Exalted and Crown Zenith certified
+
+- Cause: the same kind of TCGplayer title label held 40 more sets. Examples are `(Prime)`, `(Shiny)`, `(Special)`, `Star` for `☆`, `LV.X`, LEGEND `(Top)`/`(Bottom)`, formes, Ancient Traits, `(Alternate Art Secret)`, `(Texture Full Art)` and Energy initials. A pairing of every unmatched card with the one renamed product at its number found them.
+- Rule: those sets are added to `market-title-labels`, each listing only the labels seen in its own pairs; the 11 certified sets' entries are unchanged. New label kinds: printed marks (`Star` → `☆`, only when the card prints it), `LV.X` (dropped only when the checklist name lacks it), and case-insensitive parenthetical labels. Also: Cyrus and Professor Willow join the bracketed trainer names, and number labels accept `AR`. The certifier has three new tests.
+- Measured on the same 2026-12-11 capture: 3,205 → 2,809 open rows, 430 closed and 34 opened; each opened row is an already-open card now matched and held on a real finish or stamp gap. Dragons Exalted (`bw6`, 128 cards) and Crown Zenith (`swsh12.5`, 160 cards) are certified; 36 sets in all.
+- Verification: Pokémon script tests 115 OK. `catalog_parity.py pokemon` shows only `finish-coverage.json` changed (157 sets, 32,428 printings). `pokemon_catalog_v2.py check` is lossless, and the unsigned revision 3 candidate builds. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 288 new cards.
+- Not mergeable alone: like #233 and #234, this merges only with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
 # 2026-12-12 — Pokémon certification: market title labels; 11 sets certified
 
 - Cause: TCGplayer adds identity labels the checklist lacks, so the card and its product matched nothing:
