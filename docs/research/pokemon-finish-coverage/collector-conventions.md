@@ -467,6 +467,27 @@ as their own products and variants. Three cases are decided:
   captures. All eight cards in the owner's review (`xy12-15`, `-25`, `-36`, `-38`,
   `-45`, `-53`, `-62`, `sm6-36`) are open again for a person.
 
+### Deck-exclusive Normal (`deck-exclusive-normal`, 2026-12-12)
+
+- **The problem.** 124 of the cards that took nine sets (bw1, bw2, bw4, bw7,
+  sm115, sm12, sm2, xy11, xy8) out of certification have a historical Normal
+  slot flagged for review. The set's own TCGplayer group sells only Holofoil
+  and Reverse Holofoil for them, but some had a non-holo print in a theme deck,
+  prerelease kit or Battle Arena Deck.
+- **Decision.** A flagged Normal is kept (`normalReview: include`) when a
+  reviewed product in `reviewedNormalPrintings` sells it. The product must be
+  in the retained capture with the same exact title and a Normal lane. At
+  review, each title must carry the card's own set's printed total and sell
+  only a Normal lane; look-alikes from other sets are rejected (bw1-6, bw4-14
+  and sm12-139 were rejected in the first batch).
+- **Absence is not evidence.** The other direction never follows: a card with
+  no Deck Exclusives listing is not holo-only for that reason. Excluding a
+  flagged Normal needs a source showing the set's deck and kit product lists
+  are complete (`holo-only-evidence`).
+- **Result** (same capture). The first research batch closes 26 cards and opens
+  none (2,678 → 2,652). 98 cards remain in the nine sets: 94 holo rares and the
+  four Boundaries Crossed ACE SPECs. They need the full deck and kit lists.
+
 ### Stamp and side-print bindings (`stamp-side-print-binding`, 2026-12-12)
 
 - **The problem.** Most of the remaining `parallelFinishNotListed` rows are

@@ -818,6 +818,40 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         _, rows = self.batch()
         self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "normalNeedsReview")])
 
+    def deck_normal_setup(self, title="Example One - 1/4", lanes=("Normal",), entry=None):
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.historical["cards"] = {"sample-001": {"setID": "sample", "number": "001", "minimum": ["reverse"],
+                                                   "normalNeedsReview": True}}
+        coverage.write_json(self.historical_path, self.historical)
+        self.lane_prices(11, {"Reverse Holofoil": 1.0})
+        self.deck = [{"productId": 90, "categoryId": 3, "groupId": 1840, "name": title,
+                      "extendedData": [{"name": "Number", "value": "001/004"}]}]
+        card = {"groupID": 1840, "productId": 90, "title": "Example One - 1/4", **(entry or {})}
+        self.conventions(reviewedNormalPrintings=self.convention(id="deck-exclusive-normal", cards={"sample-001": card}))
+        market = self.market()
+        market.documents[1840]["prices"]["results"] = [{"productId": 90, "subTypeName": lane} for lane in lanes]
+        return market
+
+    def test_reviewed_normal_printing_keeps_a_flagged_normal(self):
+        result, rows = self.batch(self.deck_normal_setup(), revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertIn("normal", certificate["cards"]["sample-001"])
+        resolution = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")[
+            "resolutions"]["sample-001"]
+        self.assertEqual((resolution["normalReview"], resolution["conventions"]), ("include", ["deck-exclusive-normal"]))
+        self.assertIn("product 90 in group 1840", resolution["reason"])
+
+    def test_reviewed_normal_printing_needs_the_exact_title_and_a_normal_lane(self):
+        for label, overrides in {"title changed": dict(title="Example One - 1/4 (Staff)"),
+                                 "no Normal lane": dict(lanes=("Holofoil",)),
+                                 "other product": dict(entry={"productId": 91})}.items():
+            with self.subTest(label):
+                self.setUp()
+                _, rows = self.batch(self.deck_normal_setup(**overrides))
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                                 [("sample-001", "normalNeedsReview")])
+
     def holo_placeholder_card(self, lanes):
         self.keep_only("sample-001", "tcgplayer:14")
         self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]

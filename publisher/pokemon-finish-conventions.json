@@ -582,6 +582,39 @@
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
     ]
   },
+  "reviewedNormalPrintings": {
+    "id": "deck-exclusive-normal",
+    "decision": "A Normal slot the checklist flags for review is kept when a reviewed TCGplayer product sells that card's non-holo printing, typically a theme deck, prerelease kit or Battle Arena Deck print listed in Deck Exclusives (1840). The product must be in the retained capture with the same exact title and a Normal lane, and its printed total must be the card's own set's (look-alikes from other sets are rejected at review, for example bw1-6, bw4-14 and sm12-139).",
+    "sources": ["https://www.tcgplayer.com/search/pokemon/deck-exclusives", "Research batch on the nine sets dropped from revision 2 (2026-12-12): 26 of 124 cards", "docs/research/pokemon-finish-coverage/collector-conventions.md#deck-exclusive-normal-deck-exclusive-normal-2026-12-12"],
+    "cards": {
+      "bw1-5": {"groupID": 1840, "productId": 234975, "title": "Serperior - 5/114 (Green Tornado Theme Deck Exclusive)"},
+      "bw1-19": {"groupID": 1840, "productId": 155560, "title": "Emboar - 19/114"},
+      "bw1-31": {"groupID": 1840, "productId": 204232, "title": "Samurott - 31/114"},
+      "bw1-71": {"groupID": 1840, "productId": 235686, "title": "Zoroark - 71/114"},
+      "bw4-20": {"groupID": 1840, "productId": 84165, "title": "Chandelure - 20/99"},
+      "bw4-46": {"groupID": 1840, "productId": 86950, "title": "Luxray - 46/99 (Non-Holo)"},
+      "bw4-74": {"groupID": 1840, "productId": 91410, "title": "Scrafty - 74/99(Next Destinies)"},
+      "bw7-3": {"groupID": 1840, "productId": 188910, "title": "Vileplume - 3/149 (BW Boundaries Crossed)"},
+      "bw7-31": {"groupID": 1840, "productId": 123456, "title": "Blastoise - 31/149 (Non-Holo)"},
+      "bw7-41": {"groupID": 1840, "productId": 123458, "title": "Samurott - 41/149 (BW Boundaries Crossed)"},
+      "bw7-54": {"groupID": 1840, "productId": 123457, "title": "Electivire - 54/149 (BW Boundaries Crossed)"},
+      "bw7-77": {"groupID": 1840, "productId": 245729, "title": "Meloetta - 77/149 (Boundaries Crossed)"},
+      "sm12-16": {"groupID": 1840, "productId": 202325, "title": "Sawsbuck - 16/236 (Prerelease Kit Exclusive)"},
+      "sm12-85": {"groupID": 1840, "productId": 202324, "title": "Dusknoir - 85/236 (Prerelease Kit Exclusive)"},
+      "sm12-204": {"groupID": 1840, "productId": 201953, "title": "Rosa - 204/236"},
+      "sm2-58": {"groupID": 1840, "productId": 131298, "title": "Mimikyu - 58/145 (SM Guardians Rising)"},
+      "sm2-59": {"groupID": 1840, "productId": 131296, "title": "Dhelmise - 59/145 (SM Guardians Rising)"},
+      "sm2-76": {"groupID": 1840, "productId": 164115, "title": "Mudsdale - 76/145 (Prerelease Kit Exclusive)"},
+      "xy11-40": {"groupID": 1840, "productId": 123463, "title": "Ampharos - 40/114 (XY Steam Siege)"},
+      "xy11-73": {"groupID": 1840, "productId": 123461, "title": "Klinklang - 73/114 (XY Steam Siege)"},
+      "xy8-33": {"groupID": 1840, "productId": 123443, "title": "Octillery - 33/162 (XY Breakthrough)"},
+      "xy8-38": {"groupID": 1840, "productId": 177162, "title": "Empoleon - 38/162 (Battle Arena Deck Exclusive)"},
+      "xy8-54": {"groupID": 1840, "productId": 123472, "title": "Magnezone - 54/162 (XY BREAKthrough)"},
+      "xy8-60": {"groupID": 1840, "productId": 123474, "title": "Gengar - 60/162 (XY BREAKthrough)"},
+      "xy8-91": {"groupID": 1840, "productId": 123475, "title": "Zoroark - 91/162 (XY BREAKthrough)"},
+      "xy8-107": {"groupID": 1840, "productId": 204224, "title": "Xerneas - 107/162 (XY BREAKthrough)"}
+    }
+  },
   "stampSidePrintBindings": {
     "id": "stamp-side-print-binding",
     "bindingsFile": "publisher/pokemon-stamp-bindings.json",

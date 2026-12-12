@@ -1088,6 +1088,8 @@ class Conventions:
         # Positive evidence that a card is printed only holo, required before any Normal slot is removed.
         self.holo_only = document.get("holoOnlyEvidence")
         # Reviewed stamp and side-print bindings: a stamped finish sold in another TCGplayer group.
+        # Reviewed products proving a flagged Normal exists (for example a theme deck print in Deck Exclusives).
+        self.normal_printings = document.get("reviewedNormalPrintings")
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
@@ -1095,7 +1097,7 @@ class Conventions:
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
-                           self.stamp_rule, *self.number_remaps.values()]:
+                           self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1146,6 +1148,19 @@ class Conventions:
                 raise ValueError(f"Invalid or duplicate stamp binding: {key}")
             bindings[key] = row
         return bindings
+
+    def normal_printing(self, card_id):
+        """The reviewed product proving this card's Normal printing, if the retained capture still sells it."""
+        rule = self.normal_printings
+        entry = (rule or {}).get("cards", {}).get(card_id)
+        if entry is None:
+            return None
+        for products in self.group_products(entry["groupID"]).values():
+            for product in products:
+                if (product["productId"] == entry["productId"] and product["name"] == entry["title"]
+                        and "Normal" in product["subtypes"]):
+                    return entry
+        return None
 
     def stamp_binding(self, card_id, finish):
         """(binding, product ID) when the reviewed binding's product sells its lane in the retained capture."""
@@ -1295,7 +1310,15 @@ class Conventions:
         # no audited minimum asserts it, and the card's own products sell no Normal lane.
         rule = self.normal_placeholder
         audited = self.audited_placeholder
-        if row["normalNeedsReview"] and audited and set_id in audited["setIDs"]:
+        if row["normalNeedsReview"] and (printing := self.normal_printing(card_id)):
+            # The flagged Normal is real: a reviewed product sells it.
+            finishes.add("normal")
+            market.add("normal")
+            normal_review = "include"
+            notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
+                         f"in group {printing['groupID']} ({printing['title']})")
+            used.add(self.normal_printings["id"])
+        elif row["normalNeedsReview"] and audited and set_id in audited["setIDs"]:
             # The audited minimum, not the historical file, marks this set's Normal placeholder for review.
             # Normal is excluded only when nothing asserts it and the card's own products sell no Normal lane.
             if (not row["minimum"] or "normal" in row["minimum"] or "legacyMinimum" in row
