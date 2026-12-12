@@ -1,0 +1,3130 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-11",
+  "setID": "sma",
+  "setName": "Hidden Fates Shiny Vault",
+  "tcgplayerGroupID": 2594,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-12T08:21:56+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/d971c6e326405b11.json": "76ea63e1081ec6d12ce7547f4d1d3f580d03afd1e886d0ce65bfd099d5f8da84"
+  },
+  "finishEvidenceSHA256": "89f8ee6773c0ee201afa2ee89ebad0ffdcd7e12002db0b8097aabcc03264ccec",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2594/products",
+      "sha256": "3308c61e51124e0cce0ec176c1307fa91c3c533198d5512f4f0a1fad46c3ace2"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2594/prices",
+      "sha256": "87faabb2dfea3208de4c0f1e3396c1242e2ed345665f0fcec6849154a2567883"
+    }
+  },
+  "cards": {
+    "sma-SV1": {
+      "number": "SV1",
+      "name": "Scyther",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197738,
+          "name": "Scyther",
+          "number": "SV1/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV10": {
+      "number": "SV10",
+      "name": "Quagsire",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197764,
+          "name": "Quagsire",
+          "number": "SV10/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV11": {
+      "number": "SV11",
+      "name": "Froakie",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197765,
+          "name": "Froakie",
+          "number": "SV11/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV12": {
+      "number": "SV12",
+      "name": "Frogadier",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197766,
+          "name": "Frogadier",
+          "number": "SV12/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV13": {
+      "number": "SV13",
+      "name": "Voltorb",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197767,
+          "name": "Voltorb",
+          "number": "SV13/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV14": {
+      "number": "SV14",
+      "name": "Xurkitree",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197768,
+          "name": "Xurkitree",
+          "number": "SV14/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV15": {
+      "number": "SV15",
+      "name": "Seviper",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197769,
+          "name": "Seviper",
+          "number": "SV15/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV16": {
+      "number": "SV16",
+      "name": "Shuppet",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197771,
+          "name": "Shuppet",
+          "number": "SV16/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV17": {
+      "number": "SV17",
+      "name": "Inkay",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197772,
+          "name": "Inkay",
+          "number": "SV17/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV18": {
+      "number": "SV18",
+      "name": "Malamar",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197773,
+          "name": "Malamar",
+          "number": "SV18/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV19": {
+      "number": "SV19",
+      "name": "Poipole",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197775,
+          "name": "Poipole",
+          "number": "SV19/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV2": {
+      "number": "SV2",
+      "name": "Rowlet",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197739,
+          "name": "Rowlet",
+          "number": "SV2/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV20": {
+      "number": "SV20",
+      "name": "Sudowoodo",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197777,
+          "name": "Sudowoodo",
+          "number": "SV20/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV21": {
+      "number": "SV21",
+      "name": "Riolu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197778,
+          "name": "Riolu",
+          "number": "SV21/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV22": {
+      "number": "SV22",
+      "name": "Lucario",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197779,
+          "name": "Lucario",
+          "number": "SV22/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV23": {
+      "number": "SV23",
+      "name": "Rockruff",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197781,
+          "name": "Rockruff",
+          "number": "SV23/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV24": {
+      "number": "SV24",
+      "name": "Buzzwole",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197783,
+          "name": "Buzzwole",
+          "number": "SV24/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV25": {
+      "number": "SV25",
+      "name": "Zorua",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197784,
+          "name": "Zorua",
+          "number": "SV25/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV26": {
+      "number": "SV26",
+      "name": "Guzzlord",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197786,
+          "name": "Guzzlord",
+          "number": "SV26/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV27": {
+      "number": "SV27",
+      "name": "Magnemite",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197788,
+          "name": "Magnemite",
+          "number": "SV27/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV28": {
+      "number": "SV28",
+      "name": "Magneton",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197790,
+          "name": "Magneton",
+          "number": "SV28/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV29": {
+      "number": "SV29",
+      "name": "Magnezone",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197792,
+          "name": "Magnezone",
+          "number": "SV29/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV3": {
+      "number": "SV3",
+      "name": "Dartrix",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197740,
+          "name": "Dartrix",
+          "number": "SV3/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV30": {
+      "number": "SV30",
+      "name": "Beldum",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197793,
+          "name": "Beldum",
+          "number": "SV30/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV31": {
+      "number": "SV31",
+      "name": "Metang",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197794,
+          "name": "Metang",
+          "number": "SV31/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV32": {
+      "number": "SV32",
+      "name": "Celesteela",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197796,
+          "name": "Celesteela",
+          "number": "SV32/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV33": {
+      "number": "SV33",
+      "name": "Kartana",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197798,
+          "name": "Kartana",
+          "number": "SV33/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV34": {
+      "number": "SV34",
+      "name": "Ralts",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197799,
+          "name": "Ralts",
+          "number": "SV34/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV35": {
+      "number": "SV35",
+      "name": "Kirlia",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197801,
+          "name": "Kirlia",
+          "number": "SV35/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV36": {
+      "number": "SV36",
+      "name": "Diancie",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197802,
+          "name": "Diancie",
+          "number": "SV36/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV37": {
+      "number": "SV37",
+      "name": "Altaria",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197804,
+          "name": "Altaria",
+          "number": "SV37/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV38": {
+      "number": "SV38",
+      "name": "Gible",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197805,
+          "name": "Gible",
+          "number": "SV38/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV39": {
+      "number": "SV39",
+      "name": "Gabite",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197807,
+          "name": "Gabite",
+          "number": "SV39/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV4": {
+      "number": "SV4",
+      "name": "Wimpod",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197741,
+          "name": "Wimpod",
+          "number": "SV4/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV40": {
+      "number": "SV40",
+      "name": "Garchomp",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197809,
+          "name": "Garchomp",
+          "number": "SV40/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV41": {
+      "number": "SV41",
+      "name": "Eevee",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197811,
+          "name": "Eevee",
+          "number": "SV41/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV42": {
+      "number": "SV42",
+      "name": "Swablu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197813,
+          "name": "Swablu",
+          "number": "SV42/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV43": {
+      "number": "SV43",
+      "name": "Noibat",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197815,
+          "name": "Noibat",
+          "number": "SV43/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV44": {
+      "number": "SV44",
+      "name": "Oranguru",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197817,
+          "name": "Oranguru",
+          "number": "SV44/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV45": {
+      "number": "SV45",
+      "name": "Type: Null",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197819,
+          "name": "Type: Null",
+          "number": "SV45/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV46": {
+      "number": "SV46",
+      "name": "Leafeon-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197770,
+          "name": "Leafeon GX",
+          "number": "SV46/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV47": {
+      "number": "SV47",
+      "name": "Decidueye-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197774,
+          "name": "Decidueye GX",
+          "number": "SV47/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV48": {
+      "number": "SV48",
+      "name": "Golisopod-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197776,
+          "name": "Golisopod GX",
+          "number": "SV48/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV49": {
+      "number": "SV49",
+      "name": "Charizard-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197780,
+          "name": "Charizard GX",
+          "number": "SV49/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV5": {
+      "number": "SV5",
+      "name": "Pheromosa",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197743,
+          "name": "Pheromosa",
+          "number": "SV5/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV50": {
+      "number": "SV50",
+      "name": "Ho-Oh-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197782,
+          "name": "Ho-Oh GX",
+          "number": "SV50/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV51": {
+      "number": "SV51",
+      "name": "Reshiram-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197785,
+          "name": "Reshiram GX",
+          "number": "SV51/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV52": {
+      "number": "SV52",
+      "name": "Turtonator-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197787,
+          "name": "Turtonator GX",
+          "number": "SV52/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV53": {
+      "number": "SV53",
+      "name": "Alolan Ninetales-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197789,
+          "name": "Alolan Ninetales GX",
+          "number": "SV53/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV54": {
+      "number": "SV54",
+      "name": "Articuno-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197791,
+          "name": "Articuno GX",
+          "number": "SV54/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV55": {
+      "number": "SV55",
+      "name": "Glaceon-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197795,
+          "name": "Glaceon GX",
+          "number": "SV55/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV56": {
+      "number": "SV56",
+      "name": "Greninja-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197797,
+          "name": "Greninja GX",
+          "number": "SV56/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV57": {
+      "number": "SV57",
+      "name": "Electrode-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197800,
+          "name": "Electrode GX",
+          "number": "SV57/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV58": {
+      "number": "SV58",
+      "name": "Xurkitree-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197803,
+          "name": "Xurkitree GX",
+          "number": "SV58/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV59": {
+      "number": "SV59",
+      "name": "Mewtwo-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197806,
+          "name": "Mewtwo GX",
+          "number": "SV59/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV6": {
+      "number": "SV6",
+      "name": "Charmander",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197744,
+          "name": "Charmander",
+          "number": "SV6/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV60": {
+      "number": "SV60",
+      "name": "Espeon-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197808,
+          "name": "Espeon GX",
+          "number": "SV60/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV61": {
+      "number": "SV61",
+      "name": "Banette-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197810,
+          "name": "Banette GX",
+          "number": "SV61/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV62": {
+      "number": "SV62",
+      "name": "Nihilego-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197812,
+          "name": "Nihilego GX",
+          "number": "SV62/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV63": {
+      "number": "SV63",
+      "name": "Naganadel-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197814,
+          "name": "Naganadel GX",
+          "number": "SV63/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV64": {
+      "number": "SV64",
+      "name": "Lucario-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197816,
+          "name": "Lucario GX",
+          "number": "SV64/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV65": {
+      "number": "SV65",
+      "name": "Zygarde-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197818,
+          "name": "Zygarde GX",
+          "number": "SV65/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV66": {
+      "number": "SV66",
+      "name": "Lycanroc-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197820,
+          "name": "Lycanroc GX (SV66)",
+          "number": "SV66/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV67": {
+      "number": "SV67",
+      "name": "Lycanroc-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197821,
+          "name": "Lycanroc GX (SV67)",
+          "number": "SV67/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV68": {
+      "number": "SV68",
+      "name": "Buzzwole-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197822,
+          "name": "Buzzwole GX",
+          "number": "SV68/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV69": {
+      "number": "SV69",
+      "name": "Umbreon-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197823,
+          "name": "Umbreon GX",
+          "number": "SV69/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV7": {
+      "number": "SV7",
+      "name": "Charmeleon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197745,
+          "name": "Charmeleon",
+          "number": "SV7/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV70": {
+      "number": "SV70",
+      "name": "Darkrai-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197824,
+          "name": "Darkrai GX",
+          "number": "SV70/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV71": {
+      "number": "SV71",
+      "name": "Guzzlord-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197825,
+          "name": "Guzzlord GX",
+          "number": "SV71/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV72": {
+      "number": "SV72",
+      "name": "Scizor-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197826,
+          "name": "Scizor GX",
+          "number": "SV72/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV73": {
+      "number": "SV73",
+      "name": "Kartana-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197827,
+          "name": "Kartana GX",
+          "number": "SV73/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV74": {
+      "number": "SV74",
+      "name": "Stakataka-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197828,
+          "name": "Stakataka GX",
+          "number": "SV74/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV75": {
+      "number": "SV75",
+      "name": "Gardevoir-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197829,
+          "name": "Gardevoir GX",
+          "number": "SV75/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV76": {
+      "number": "SV76",
+      "name": "Sylveon-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197830,
+          "name": "Sylveon GX",
+          "number": "SV76/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV77": {
+      "number": "SV77",
+      "name": "Altaria-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197831,
+          "name": "Altaria GX",
+          "number": "SV77/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV78": {
+      "number": "SV78",
+      "name": "Noivern-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197832,
+          "name": "Noivern GX",
+          "number": "SV78/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV79": {
+      "number": "SV79",
+      "name": "Silvally-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197833,
+          "name": "Silvally GX",
+          "number": "SV79/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV8": {
+      "number": "SV8",
+      "name": "Alolan Vulpix",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197762,
+          "name": "Alolan Vulpix",
+          "number": "SV8/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV80": {
+      "number": "SV80",
+      "name": "Drampa-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197834,
+          "name": "Drampa GX",
+          "number": "SV80/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV81": {
+      "number": "SV81",
+      "name": "Aether Foundation Employee",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197835,
+          "name": "Aether Foundation Employee",
+          "number": "SV81/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV82": {
+      "number": "SV82",
+      "name": "Cynthia",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197836,
+          "name": "Cynthia",
+          "number": "SV82/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV83": {
+      "number": "SV83",
+      "name": "Fisherman",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197837,
+          "name": "Fisherman",
+          "number": "SV83/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV84": {
+      "number": "SV84",
+      "name": "Guzma",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197838,
+          "name": "Guzma",
+          "number": "SV84/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV85": {
+      "number": "SV85",
+      "name": "Hiker",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197839,
+          "name": "Hiker",
+          "number": "SV85/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV86": {
+      "number": "SV86",
+      "name": "Lady",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197840,
+          "name": "Lady",
+          "number": "SV86/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV87": {
+      "number": "SV87",
+      "name": "Aether Paradise Conservation Area",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197841,
+          "name": "Aether Paradise Conservation Area",
+          "number": "SV87/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV88": {
+      "number": "SV88",
+      "name": "Brooklet Hill",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197842,
+          "name": "Brooklet Hill",
+          "number": "SV88/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV89": {
+      "number": "SV89",
+      "name": "Mt. Coronet",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197843,
+          "name": "Mt. Coronet",
+          "number": "SV89/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV9": {
+      "number": "SV9",
+      "name": "Wooper",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197763,
+          "name": "Wooper",
+          "number": "SV9/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV90": {
+      "number": "SV90",
+      "name": "Shrine of Punishment",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197844,
+          "name": "Shrine of Punishment",
+          "number": "SV90/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV91": {
+      "number": "SV91",
+      "name": "Tapu Bulu-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197845,
+          "name": "Tapu Bulu GX",
+          "number": "SV91/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV92": {
+      "number": "SV92",
+      "name": "Tapu Fini-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197846,
+          "name": "Tapu Fini GX",
+          "number": "SV92/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV93": {
+      "number": "SV93",
+      "name": "Tapu Koko-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197847,
+          "name": "Tapu Koko GX",
+          "number": "SV93/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sma-SV94": {
+      "number": "SV94",
+      "name": "Tapu Lele-GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 197848,
+          "name": "Tapu Lele GX",
+          "number": "SV94/SV94",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "resolutions": {
+    "sma-SV1": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197738]"
+    },
+    "sma-SV10": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197764]"
+    },
+    "sma-SV11": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197765]"
+    },
+    "sma-SV12": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197766]"
+    },
+    "sma-SV13": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197767]"
+    },
+    "sma-SV14": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197768]"
+    },
+    "sma-SV15": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197769]"
+    },
+    "sma-SV16": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197771]"
+    },
+    "sma-SV17": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197772]"
+    },
+    "sma-SV18": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197773]"
+    },
+    "sma-SV19": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197775]"
+    },
+    "sma-SV2": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197739]"
+    },
+    "sma-SV20": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197777]"
+    },
+    "sma-SV21": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197778]"
+    },
+    "sma-SV22": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197779]"
+    },
+    "sma-SV23": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197781]"
+    },
+    "sma-SV24": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197783]"
+    },
+    "sma-SV25": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197784]"
+    },
+    "sma-SV26": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197786]"
+    },
+    "sma-SV27": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197788]"
+    },
+    "sma-SV28": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197790]"
+    },
+    "sma-SV29": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197792]"
+    },
+    "sma-SV3": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197740]"
+    },
+    "sma-SV30": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197793]"
+    },
+    "sma-SV31": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197794]"
+    },
+    "sma-SV32": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197796]"
+    },
+    "sma-SV33": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197798]"
+    },
+    "sma-SV34": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197799]"
+    },
+    "sma-SV35": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197801]"
+    },
+    "sma-SV36": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197802]"
+    },
+    "sma-SV37": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197804]"
+    },
+    "sma-SV38": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197805]"
+    },
+    "sma-SV39": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197807]"
+    },
+    "sma-SV4": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197741]"
+    },
+    "sma-SV40": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197809]"
+    },
+    "sma-SV41": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197811]"
+    },
+    "sma-SV42": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197813]"
+    },
+    "sma-SV43": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197815]"
+    },
+    "sma-SV44": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197817]"
+    },
+    "sma-SV45": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197819]"
+    },
+    "sma-SV46": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197770]"
+    },
+    "sma-SV47": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197774]"
+    },
+    "sma-SV48": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197776]"
+    },
+    "sma-SV49": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197780]"
+    },
+    "sma-SV5": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197743]"
+    },
+    "sma-SV50": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197782]"
+    },
+    "sma-SV51": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197785]"
+    },
+    "sma-SV52": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197787]"
+    },
+    "sma-SV53": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197789]"
+    },
+    "sma-SV54": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197791]"
+    },
+    "sma-SV55": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197795]"
+    },
+    "sma-SV56": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197797]"
+    },
+    "sma-SV57": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197800]"
+    },
+    "sma-SV58": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197803]"
+    },
+    "sma-SV59": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197806]"
+    },
+    "sma-SV6": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197744]"
+    },
+    "sma-SV60": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197808]"
+    },
+    "sma-SV61": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197810]"
+    },
+    "sma-SV62": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197812]"
+    },
+    "sma-SV63": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197814]"
+    },
+    "sma-SV64": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197816]"
+    },
+    "sma-SV65": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197818]"
+    },
+    "sma-SV66": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197820]"
+    },
+    "sma-SV67": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197821]"
+    },
+    "sma-SV68": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197822]"
+    },
+    "sma-SV69": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197823]"
+    },
+    "sma-SV7": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197745]"
+    },
+    "sma-SV70": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197824]"
+    },
+    "sma-SV71": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197825]"
+    },
+    "sma-SV72": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197826]"
+    },
+    "sma-SV73": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197827]"
+    },
+    "sma-SV74": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197828]"
+    },
+    "sma-SV75": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197829]"
+    },
+    "sma-SV76": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197830]"
+    },
+    "sma-SV77": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197831]"
+    },
+    "sma-SV78": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197832]"
+    },
+    "sma-SV79": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197833]"
+    },
+    "sma-SV8": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197762]"
+    },
+    "sma-SV80": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197834]"
+    },
+    "sma-SV81": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197835]"
+    },
+    "sma-SV82": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197836]"
+    },
+    "sma-SV83": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197837]"
+    },
+    "sma-SV84": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197838]"
+    },
+    "sma-SV85": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197839]"
+    },
+    "sma-SV86": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197840]"
+    },
+    "sma-SV87": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197841]"
+    },
+    "sma-SV88": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197842]"
+    },
+    "sma-SV89": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197843]"
+    },
+    "sma-SV9": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197763]"
+    },
+    "sma-SV90": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197844]"
+    },
+    "sma-SV91": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197845]"
+    },
+    "sma-SV92": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197846]"
+    },
+    "sma-SV93": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197847]"
+    },
+    "sma-SV94": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [197848]"
+    }
+  }
+}

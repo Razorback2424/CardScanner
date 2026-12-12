@@ -1,3 +1,17 @@
+# 2026-12-12 — Pokémon certification: market title labels; 11 sets certified
+
+- Cause: TCGplayer adds identity labels the checklist lacks, so the card and its product matched nothing:
+  - `(Team Plasma)` in `bw8`–`bw11`;
+  - `(Supporter)` in `bw3`, `bw5` and `xy10`;
+  - `(Gold)` on Dark Explorers' gold Pokémon Catcher;
+  - `Prism Star` for `◇` in `sm5`–`sm9`;
+  - Unit Energy and Fairy Charm type initials in `sm5`, `sm8` and `sm10`;
+  - `(SV66)`-style number labels in the Shiny Vault.
+- Rule: `market-title-labels` in `publisher/pokemon-finish-conventions.json`, with its decision and sources in the [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#market-title-labels-market-title-labels-2026-12-12). It is pinned per set to the TCGplayer group ID and name, and lists the labels it may drop and the exact titles it may replace. It applies only to the one product at the card's number, and the title, number, denominator and finish checks still apply. The number-label check also accepts an `SV` prefix. The certifier has three new tests.
+- Measured on the same 2026-12-11 capture: 3,486 → 3,205 open rows, 281 closed and 0 opened. Eleven sets are certified (`bw3`, `bw5`, `bw8`, `bw9`, `bw10`, `sm5`, `sm7`, `sm8`, `sm9`, `sm10`, `sma`; 1,694 cards), so 34 sets are now certified.
+- Verification: Pokémon script tests 112 OK. `catalog_parity.py pokemon` shows 157 → 157 sets and 32,428 → 32,428 printings, with only `finish-coverage.json` changed. `pokemon_catalog_v2.py check` is lossless. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 1,694 new cards. An unsigned revision 3 candidate built from this branch is lossless (203 shards).
+- Not mergeable alone: like #233, this merges only together with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
 # 2026-12-11 — Pokémon certification: holo Normal placeholder; Unified Minds certified
 
 - Cause: in seven sets (`bw3`, `bw5`, `bw10`, `sm9`, `sm10`, `sm11`, `sma`) TCGdex gives nearly every card one Normal slot, holo cards included, so every Holo Rare, GX, Prism and Shiny Vault card was a `finishConflict` row.

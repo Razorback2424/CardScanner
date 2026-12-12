@@ -286,7 +286,54 @@ as their own products and variants. Three cases are decided:
   `sma`, `bw3`, `bw5`) are each held only by one to four title mismatches
   (`unmatchedMarket` pairs). TCGplayer writes `Prism Star` where the checklist
   has `◇`, and adds `(Supporter)`, `(Gold)` and `(SV66)` qualifiers. It also
-  lists `Fairy Charm L`. Plasma Blast (`bw10`) still has 22 such pairs.
+  lists `Fairy Charm L`. Plasma Blast (`bw10`) still has 22 such pairs. The
+  next section closes them.
+
+### Market title labels (`market-title-labels`, 2026-12-12)
+
+- **The problem.** TCGplayer adds identity labels that the checklist does not
+  carry. The product then matches no checklist card, and the card matches no
+  product (`unmatchedMarket` plus `unmatchedMarketProduct`). Each label is
+  confined to a few sets:
+  - `(Team Plasma)` on Team Plasma cards in Plasma Storm, Plasma Freeze,
+    Plasma Blast and Legendary Treasures (`bw8`–`bw11`), for example
+    [Volcarona](https://www.tcgplayer.com/product/90405);
+  - `(Supporter)` on N in Noble Victories, Dark Explorers and Fates Collide
+    (`bw3`, `bw5`, `xy10`) ([product](https://www.tcgplayer.com/product/87675));
+  - `(Gold)` on Dark Explorers' gold secret Pokémon Catcher 111/108
+    ([product](https://www.tcgplayer.com/product/88212));
+  - `Prism Star` spelled out where the checklist prints `◇`, in Ultra Prism
+    through Team Up (`sm5`–`sm9`) ([Shaymin](https://www.tcgplayer.com/product/183781));
+  - type initials for Unit Energy (`GRW`, `LPM`, `sm5`) and Fairy Charm
+    (`G`, `P`, `F`, `O`, `sm8`; `L`, `sm10`)
+    ([Unit Energy GRW](https://www.tcgplayer.com/product/157753),
+    [Fairy Charm L](https://www.tcgplayer.com/product/189273)).
+- **What collectors expect.** Each label names the same printed card, not
+  another printing. The Team Plasma banner and the Prism Star symbol are part
+  of the printed card ([Team Plasma](https://bulbapedia.bulbagarden.net/wiki/Team_Plasma_(TCG)),
+  [Prism Star](https://bulbapedia.bulbagarden.net/wiki/Prism_Star_(TCG))).
+  The type label and the initials restate the card's own name.
+- **Decision.** For each set the rule pins the TCGplayer group ID and name, and
+  lists the labels it may drop and the exact titles it may replace. A label is
+  dropped only when:
+  - the product is the only product at the card's collector number;
+  - the base title, number and denominator then agree;
+  - and every finish and stamp check still applies.
+
+  A label outside the list, such as `(Promo)`, keeps the ordinary title check.
+  So does a labelled product that shares its number with another product.
+  Reports bind the scope into their evidence hash, and `report`,
+  `report-all` and `certify` refuse a renamed group.
+- **Shiny Vault numbers.** `Lycanroc GX (SV66)` repeats the card's own number,
+  like the existing `(99 Full Art)` labels. The number-label check now also
+  accepts an `SV` prefix, and the number must still equal the card's.
+- **Result** (same 2026-12-11 capture). 3,486 → 3,205 open rows; 281 closed and
+  none opened. The 49 `normalNeedsReview` rows among them closed because the
+  existing historical Normal placeholder rule now has the matched Holofoil
+  product it requires. Eleven sets are certified (34 in all, 1,694 new cards):
+  `bw3`, `bw5`, `bw8`, `bw9`, `bw10`, `sm5`, `sm7`, `sm8`, `sm9`, `sm10` and
+  `sma`. `bw11`, `sm6`, `sm7.5` and `xy10` closed their title rows but stay
+  open on Normal review and finish conflicts.
 
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 

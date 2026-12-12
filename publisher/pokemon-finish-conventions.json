@@ -46,6 +46,132 @@
       "https://www.psacard.com/priceguide/non-sports-tcg-card-values/2006-poke-mon-ex-dragon-frontiers/4069"
     ]
   },
+  "marketTitleLabels": {
+    "id": "market-title-labels",
+    "decision": "In these English sets TCGplayer adds an identity label to a card's title: (Team Plasma) for the Team Plasma banner, (Supporter) for the trainer type, (Gold) for a gold secret rare, Prism Star for the printed ◇, and type initials for Unit Energy and Fairy Charm cards. The label names the same printed card, not another printing. Drop only the listed label or replace only the listed title, and only when the product is the one product at the card's collector number in the pinned group. The base title, number and denominator must still agree, and every finish and stamp check still applies.",
+    "sets": {
+      "bw3": {
+        "groupID": 1385,
+        "groupName": "Noble Victories",
+        "labels": [
+          "Supporter"
+        ]
+      },
+      "bw5": {
+        "groupID": 1386,
+        "groupName": "Dark Explorers",
+        "labels": [
+          "Supporter",
+          "Gold"
+        ]
+      },
+      "bw8": {
+        "groupID": 1413,
+        "groupName": "Plasma Storm",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw9": {
+        "groupID": 1382,
+        "groupName": "Plasma Freeze",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw10": {
+        "groupID": 1370,
+        "groupName": "Plasma Blast",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw11": {
+        "groupID": 1409,
+        "groupName": "Legendary Treasures",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "xy10": {
+        "groupID": 1780,
+        "groupName": "XY - Fates Collide",
+        "labels": [
+          "Supporter"
+        ]
+      },
+      "sm5": {
+        "groupID": 2178,
+        "groupName": "SM - Ultra Prism",
+        "labels": [
+          "Prism Star"
+        ],
+        "aliases": {
+          "Unit Energy GRW": "Unit Energy GrassFireWater",
+          "Unit Energy LPM": "Unit Energy LightningPsychicMetal"
+        }
+      },
+      "sm6": {
+        "groupID": 2209,
+        "groupName": "SM - Forbidden Light",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm7": {
+        "groupID": 2278,
+        "groupName": "SM - Celestial Storm",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm7.5": {
+        "groupID": 2295,
+        "groupName": "Dragon Majesty",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm8": {
+        "groupID": 2328,
+        "groupName": "SM - Lost Thunder",
+        "labels": [
+          "Prism Star"
+        ],
+        "aliases": {
+          "Fairy Charm G": "Fairy Charm Grass",
+          "Fairy Charm P": "Fairy Charm Psychic",
+          "Fairy Charm F": "Fairy Charm Fighting",
+          "Fairy Charm O": "Fairy Charm Dragon"
+        }
+      },
+      "sm9": {
+        "groupID": 2377,
+        "groupName": "SM - Team Up",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm10": {
+        "groupID": 2420,
+        "groupName": "SM - Unbroken Bonds",
+        "aliases": {
+          "Fairy Charm L": "Fairy Charm Lightning"
+        }
+      }
+    },
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Team_Plasma_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Prism_Star_(TCG)",
+      "https://www.tcgplayer.com/product/90405",
+      "https://www.tcgplayer.com/product/87675",
+      "https://www.tcgplayer.com/product/88212",
+      "https://www.tcgplayer.com/product/183781",
+      "https://www.tcgplayer.com/product/157753",
+      "https://www.tcgplayer.com/product/189273",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#market-title-labels-market-title-labels-2026-12-12"
+    ]
+  },
   "reverseLane": {
     "id": "reverse-holo-lane",
     "decision": "A card whose own set-group product has a Reverse Holofoil lane with a positive TCGplayer market price is certified with a reverse holo printing, even when the bundled TCGdex slots omit it. Collectors expect a reverse holo of every non-ultra card from Legendary Collection on, and TCGplayer sells it as a lane of the same product.",
