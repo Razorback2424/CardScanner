@@ -946,6 +946,8 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
             "a Holo Rare product": ("Holo Rare", ()),
             "a Deck Exclusives non-holo printing": ("Ultra Rare", [("Example One - 1/4 (Theme Deck Exclusive)", "001/004")]),
             "a Deck Exclusives (Non-Holo) printing": ("Ultra Rare", [("Example One - 1/4 (Sample Set) (Non-Holo)", "1/4")]),
+            # Side-group printed totals are unreliable: a listing blocks the proof whatever its total.
+            "a Deck Exclusives printing with another total": ("Ultra Rare", [("Example One - 1/99 (Another Set)", "001/099")]),
         }
         for rule_name, arrange in (("historical", historical), ("audited", audited), ("holo", holo)):
             for name, evidence in refusals.items():
@@ -958,11 +960,11 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                     _, rows = self.batch(revision="batch")
                     self.assertEqual([row["identity"] for row in rows], ["sample-001"])
                     self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
-            with self.subTest(rule_name, case="other printed total or holo deck printing"):
+            with self.subTest(rule_name, case="holo deck printing or another card"):
                 self.setUp()
                 rules = arrange()
                 rules["holoOnlyEvidence"] = self.holo_only("Ultra Rare", [
-                    ("Example One - 1/99 (Another Set)", "001/099"), ("Example One - 1/4 (Cosmos Holo)", "001/004")])
+                    ("Another Card - 1/4 (Theme Deck Exclusive)", "001/004"), ("Example One - 1/4 (Cosmos Holo)", "001/004")])
                 self.conventions(**rules)
                 _, rows = self.batch(revision="batch")
                 self.assertEqual(rows, [])
@@ -1365,6 +1367,14 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 found = coverage.product_finishes(lettered, {"productId": 2, "name": "Ampharos", "number": number,
                                                              "subtypes": ["Holofoil"]}, official_count=147)
                 self.assertEqual(found, {"holo"} if accepted else None)
+        manifest = coverage.read_json(self.snapshot / "manifest.json")
+        manifest["entries"][0]["officialCount"] = 4
+        coverage.write_json(self.snapshot / "manifest.json", manifest)
+        for group, expected in ((3, 4), *((side, None) for side in sorted(coverage.SIDE_GROUPS_WITHOUT_RELIABLE_TOTALS))):
+            with self.subTest(group=group):
+                evidence = coverage.current_inputs(self.root, "sample", {}, group_id=group)[3]
+                self.assertEqual(evidence.official_count, expected,
+                                 "Only a set's own main group carries a reliable printed total")
         subset = {"productId": 3, "name": "Snivy", "number": "RC1/RC25", "subtypes": ["Holofoil"], "groupId": 1465}
         self.assertEqual(coverage.product_finishes({"name": "Snivy", "number": "RC1"}, subset, official_count=113),
                          {"holo"}, "A reviewed subset group prints its own total")

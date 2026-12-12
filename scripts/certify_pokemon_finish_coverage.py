@@ -396,9 +396,10 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
         inputs["marketTitleLabels"] = label_scope
     evidence_hash = digest(packed(inputs))
     counts = {entry.get("officialCount") for entry in checklist_entries(snapshot or root / SNAPSHOT, set_id)}
+    main_group_total = group_id not in SIDE_GROUPS_WITHOUT_RELIABLE_TOTALS
     return cards, sources, name, FinishEvidence(
         minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope,
-        next(iter(counts)) if len(counts) == 1 else None,
+        next(iter(counts)) if len(counts) == 1 and main_group_total else None,
     )
 
 
@@ -410,6 +411,11 @@ def require_audited_minimum_projection(root, cards, evidence, *, already_certifi
     if (any(evidence.minimums.get(card_id) != row for card_id, row in applicable.items())
             or (not already_certified and applicable != evidence.minimums)):
         raise ValueError("Bundled finish minimums differ from the audited source. Regenerate finish-minimums.json.")
+
+
+# Side groups whose TCGplayer printed totals are wrong or vary by product. A printed
+# total is required only inside a set's own main group.
+SIDE_GROUPS_WITHOUT_RELIABLE_TOTALS = frozenset({1539, 1840, 2175, 2282, 2374, 22880})
 
 
 def printed_total_matches(product, official_count):
@@ -1137,7 +1143,8 @@ class Conventions:
 
         Every one of the card's matched products must carry a reviewed holo-only TCGplayer
         rarity, and no reviewed secondary group (Deck Exclusives) may list a non-holo
-        printing at the same number, printed total and name. A market group that omits a
+        printing at the same number and name. Side-group printed totals are unreliable, so
+        any such listing blocks the proof whatever its total. A market group that omits a
         Normal lane is never evidence on its own.
         """
         rule = self.holo_only
@@ -1151,10 +1158,9 @@ class Conventions:
             return None
         for secondary in rule["secondaryGroups"]:
             for product in self.group_products(secondary["groupID"]).get(local_number(row["number"]), []):
-                numerator, _, denominator = product["number"].partition("/")
                 stem = re.sub(r"\s*\([^)]*\)", "", product["name"].split(" - ")[0])
                 held = [label.lower() for label in re.findall(r"\(([^)]*)\)", product["name"])]
-                if (local_number(denominator) == str(official_count) and name_key(stem) == name_key(row["name"])
+                if (name_key(stem) == name_key(row["name"])
                         and not any("holo" in label and "non-holo" not in label for label in held)):
                     return None
         return f"{rule['id']}: TCGplayer rarity {sorted(found)}; no {[g['groupName'] for g in rule['secondaryGroups']]} printing"
