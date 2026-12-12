@@ -29,6 +29,7 @@ TITLE_NUMBER = re.compile(r"\s+(?:-\s+[a-z]*\d+[a-z]*(?:\s*/\s*[a-z]*\d+[a-z]*)?
 TITLE_TAG = re.compile(r"\s*(\([^()]+\)|\[[^\[\]]+\])$")
 WORLD_TITLE = re.compile(r"(.+)\s+-\s+(\d{4})\s+\(\s*([^()]+?)\s*\)")
 SIDE_GROUPS = (1840, 2289, 2374, 1539)
+PRERELEASE_PROMO_GROUPS = (1421, 1453)  # Diamond and Pearl Promos, HGSS Promos
 PHYSICAL_LANES = {**STANDARD_LANES, "cosmos": "Holofoil", "galaxy": "Holofoil",
                   "cracked-ice": "Holofoil", "tinsel": "Holofoil", "league": "Reverse Holofoil"}
 CONFIRMED_MAPPING_VERDICTS = {"CONFIRMED_MAP", "CONFIRMED_MAP_NEEDS_GROUP_24382_CAPTURE"}
@@ -143,7 +144,8 @@ def rule_for(slot, policy, deck_scope, set_groups):
         return Rule("R4", (1539,), "Reverse Holofoil", ("(League Promo)",))
     if (era in {"dp", "pl", "hgss", "col"} and stamp in {"pre-release", "pre-release,staff"}
             or stamp in policy["prereleaseStampOverrides"].get(card, ())):
-        return Rule("R5", (1423, 2374), tags=("(Prerelease)",), staff="staff" in stamp.split(","))
+        # TCGplayer files many DP and HGSS prerelease cards in its era promo groups.
+        return Rule("R5", (1423, 2374, *PRERELEASE_PROMO_GROUPS), tags=("(Prerelease)",), staff="staff" in stamp.split(","))
     if stamp == "player-rewards-program" and era in {"swsh", "sv", "me"} and slot.set_id != "sve":
         lane = "Holofoil" if slot.split_from else PHYSICAL_LANES.get(finish)
         return Rule("R6", (22880,), lane)
@@ -594,7 +596,7 @@ def main():
     capture_id = digest(build.encode())[:20]
     if args.capture.name != capture_id:
         raise ValueError(f"Expected capture directory named {capture_id}")
-    required_groups = {2155, 2175, 2282, 22880, 1423, *SIDE_GROUPS,
+    required_groups = {2155, 2175, 2282, 22880, 1423, *SIDE_GROUPS, *PRERELEASE_PROMO_GROUPS,
                        *(entry[0] for entry in policy["singles"].values()),
                        *(row["groupId"] for row in mappings.values()),
                        *(row["groupId"] for row in corrections.values())}
