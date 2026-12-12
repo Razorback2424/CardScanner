@@ -90,7 +90,7 @@ catalog less accurate or less stable.
 | Game | Last measured | Open | Next target |
 | --- | --- | --- | --- |
 | [One Piece](#one-piece) | Revision 8 candidate after the stamped-finish upgrade, 2026-12-07 | 2 rows in the revision 8 ledger; OP-18 118 of 119 cards certified | Sign revision 8; Sleeptids convention |
-| [Pokémon](#pokémon) | Combined overlay, 2026-11-21 | 3,852 rows | Unified Minds (`sm11`) finish conflicts |
+| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 3,486 rows; 23 certified sets | Market title qualifiers that hold `sm9`, `sm10`, `sma`, `bw3` and `bw5` |
 | [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
 | [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
 | [Magic](#magic) | Never reconciled | No ledger yet | Build the first Magic ledger |
@@ -156,37 +156,54 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
 3. Apply: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`.
    It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
    and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.
+   Since the v2 checklist migration (#161) that file is a publisher input: the
+   app reads the copy carried by the bundled or installed v2 revision. The app
+   build rebuilds the seed from these repository inputs and refuses to build
+   unless the result equals `TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`.
+   So a certificate change cannot merge alone. Build the next unsigned revision
+   with `python3 scripts/pokemon_catalog_v2.py candidate --repo . --with-market-mappings --review-id <id> --output-dir <SSD>`,
+   have the owner sign and publish it, and merge the certificate together with
+   the commit that bundles that signed `hosted-manifest.json`.
 4. Verify: `python3 -m unittest discover -s scripts/tests -p 'test_*pokemon*.py'`,
    then `xcodebuild -only-testing` for `VariantResolverTests` (it includes
    `testCertifiedFinishCoverageIsCompleteAndConsistent`, the guard that checks
    every certificate difference against cited evidence) and
-   `PokemonCatalogSliceC/D/FTests`.
+   `PokemonCatalogSliceC/D/FTests`. Until the signed manifest is bundled, the
+   app build fails its seed check, so before signing also run
+   `python3 scripts/catalog_parity.py pokemon --before <main checkout> --after .`
+   (only `finish-coverage.json` may differ), `python3 scripts/pokemon_catalog_v2.py check --repo .`
+   and the candidate build above.
 
-**State (2026-11-21):** 22 certified sets. The combined ledger of the Shiny
-Vault, Delta Species and e-Card passes
-(`PokemonNextBatchReview-20261121/ledger-pokemon-combined.json`) has 3,852
-open rows. All three passes are merged to `main`.
+**State (2026-12-11, branch `reconcile/pokemon-late-sm-holo-20261211`):** 23
+certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open rows
+(`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). The
+`holo-normal-placeholder` convention closed 370 rows and opened none, and
+Unified Minds (`sm11`) is certified (`ledger-2-certified.json`, 3,486 rows).
+The certificate is in the repository. Its PR merges only with the signed
+Pokémon revision 3 bundle; see step 3.
 
 | Reason | Rows |
 | --- | ---: |
 | `multiplePrintRuns` | 848 |
 | `parallelFinishNotListed` | 767 |
-| `unmatchedMarketProduct` | 548 |
-| `unmatchedMarket` | 451 |
-| `finishConflict` | 409 |
-| `normalNeedsReview` | 304 |
-| `standardFinishNotListed` | 167 |
+| `unmatchedMarketProduct` | 542 |
+| `unmatchedMarket` | 449 |
+| `normalNeedsReview` | 302 |
+| `standardFinishNotListed` | 153 |
 | `artworkFamily` | 146 |
-| `ambiguousMarketGroup` | 103 |
-| `marketExtraLane` | 67 |
+| `ambiguousMarketGroup` | 134 |
+| `marketExtraLane` | 66 |
 | `noMarketGroup` | 42 |
+| `finishConflict` | 37 |
 
 **Next targets:**
-1. **Unified Minds (`sm11`).** Review its 83 finish conflicts against the
-   publisher checklist and the set's exact market lanes. Check which cards have
-   real non-holo copies before proposing any rule for a Normal placeholder.
-   The publisher checklist and a candidate review are already on the SSD in
-   `PokemonNextBatchReview-20261121/`.
+1. **Market title qualifiers.** Five sets are each held only by one to four
+   `unmatchedMarket` pairs: Team Up (`sm9`), Unbroken Bonds (`sm10`), the
+   Shiny Vault (`sma`), Noble Victories (`bw3`) and Dark Explorers (`bw5`).
+   TCGplayer writes `Prism Star` where the checklist has `◇`, and adds
+   `(Supporter)`, `(Gold)` and `(SV66)` qualifiers. It also lists
+   `Fairy Charm L` for Fairy Charm Lightning. Each needs its own narrow,
+   tested title rule. Together they would certify five sets.
 2. **EX sets after the Delta Species pass.** Research the remaining standard
    finish gaps and the exact championship and prerelease products. Keep rows
    open where that evidence is missing.
@@ -432,6 +449,7 @@ The current state is in each game's section above.
 | 2026-11-21 | Pokémon | Combined overlay of the three passes | 4,485 → 3,852 |
 | 2026-12-02 | One Piece | Revision 8 OP-18 pricing candidate (#120) | 119 OP-18 mappings; 115-row exception ledger |
 | 2026-12-02 | One Piece | OP-18 certification pass | 38 printings verified; OP-18 92 → 118 of 119 certified; ledger 115 → 77 |
+| 2026-12-11 | Pokémon | Holo Normal placeholder in seven BW and late SM sets | 3,856 → 3,486 (fresh capture); `sm11` certified, 258 cards |
 
 ## Evidence on the SSD
 
@@ -440,7 +458,7 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 | Game | Folders |
 | --- | --- |
 | One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/`, `OnePieceOP18Certify-20261202/` (complete TCGCSV and Bandai captures, coverage and certification reports) |
-| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist) |
+| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–2) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
 | Magic | None yet |

@@ -248,6 +248,46 @@ as their own products and variants. Three cases are decided:
   (`PokemonFinishMinimumCatalog.projectingLegacy`). Cards whose audited minimum
   lists Normal stay open for a person.
 
+### Holo Normal placeholder (`holo-normal-placeholder`, 2026-12-11)
+
+- **The problem.** In seven sets TCGdex gives nearly every card a single
+  Normal slot, holo cards included: Noble Victories (`bw3`), Dark Explorers
+  (`bw5`), Plasma Blast (`bw10`), Team Up (`sm9`), Unbroken Bonds (`sm10`),
+  Unified Minds (`sm11`) and the Hidden Fates Shiny Vault (`sma`). For
+  example, TCGdex lists Rowlet & Alolan Exeggutor GX as normal only
+  ([API](https://api.tcgdex.net/v2/en/cards/sm11-1)). So does Shiny Vault
+  SV1 ([API](https://api.tcgdex.net/v2/en/cards/sma-SV1)). Unlike the historical
+  placeholder above, `legacy-finish-evidence.json` holds nothing for these
+  sets, so their holo cards were `finishConflict` rows (required Normal, market
+  Holofoil).
+- **What collectors expect.** Holo Rare, GX, Prism, secret and Shiny Vault
+  cards are printed holofoil only. Their non-holo counterpart is the reverse,
+  not a Normal print ([Holofoil](https://bulbapedia.bulbagarden.net/wiki/Holofoil)).
+  TCGplayer sells Rowlet & Alolan Exeggutor GX with a Holofoil lane only
+  ([product](https://www.tcgplayer.com/product/194915)).
+- **Decision.** The placeholder is read as the holo printing only when all
+  of these hold:
+  - the set is pinned;
+  - the card's only checklist slot is Normal;
+  - no audited minimum, historical evidence or signed finish asserts anything;
+  - every one of the card's own set-group products sells a Holofoil lane and
+    no Normal lane.
+
+  A theme-deck or other real non-holo print would show as a Normal lane and
+  keeps the row open. The rule never implies a reverse: a Reverse Holofoil
+  lane still needs the sold lane of `reverse-holo-lane`. Sets whose checklists
+  list real finishes for most cards (`sm6`, `sm7.5`, `sm3.5`, HeartGold &
+  SoulSilver) are left out, because a lone Normal there may be a real non-holo
+  print.
+- **Result** (fresh capture of 2026-12-11). 3,856 → 3,486 open rows; 370 closed
+  and none opened, all of them placeholder `finishConflict` rows in the seven
+  pinned sets. Unified Minds (`sm11`) is certified, 258 cards: 62 holo only,
+  21 holo and reverse, 175 normal and reverse. Five more sets (`sm9`, `sm10`,
+  `sma`, `bw3`, `bw5`) are each held only by one to four title mismatches
+  (`unmatchedMarket` pairs). TCGplayer writes `Prism Star` where the checklist
+  has `◇`, and adds `(Supporter)`, `(Gold)` and `(SV66)` qualifiers. It also
+  lists `Fairy Charm L`. Plasma Blast (`bw10`) still has 22 such pairs.
+
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
 - **The problem.** Sets such as Sword & Shield (`swsh1`), Sun & Moon (`sm1`)

@@ -1,3 +1,11 @@
+# 2026-12-11 — Pokémon certification: holo Normal placeholder; Unified Minds certified
+
+- Cause: in seven sets (`bw3`, `bw5`, `bw10`, `sm9`, `sm10`, `sm11`, `sma`) TCGdex gives nearly every card one Normal slot, holo cards included, so every Holo Rare, GX, Prism and Shiny Vault card was a `finishConflict` row.
+- Rule: `holo-normal-placeholder` in `publisher/pokemon-finish-conventions.json`, with its decision and sources in the [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#holo-normal-placeholder-holo-normal-placeholder-2026-12-11). It reads a lone Normal slot as the holo printing only in the pinned sets, and only when the card's own products sell Holofoil and no Normal lane and nothing audited, historical or signed asserts a finish. Reverse still needs the sold-lane rule. The certifier has three new tests, covering both directions.
+- Measured on a fresh TCGCSV capture of `main` `a67a1110`: 3,856 → 3,486 open rows, 370 closed and 0 opened, every one an intended placeholder row. Unified Minds (`sm11`) is certified, 258 cards; 23 sets are now certified.
+- Verification: Pokémon script tests 109 OK. `catalog_parity.py pokemon` shows 157 → 157 sets and 32,428 → 32,428 printings, with only `finish-coverage.json` changed. `pokemon_catalog_v2.py check` is lossless. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 258 `sm11` cards. An unsigned revision 3 candidate builds losslessly from this branch.
+- Not mergeable alone: the app build rebuilds the seed from these inputs and requires it to equal the bundled signed manifest, so CI's iOS jobs fail until revision 3 is signed and its `hosted-manifest.json` is bundled in the same merge. No signing, publication or device install.
+
 # 2026-12-11 — `55bfc3d3` installed on the owner's iPhone (profile renewal)
 
 - Why: the previous provisioning profile expired 2026-12-12 08:45. The new profile expires 2026-12-18 12:35 MST, so reinstall before then.
