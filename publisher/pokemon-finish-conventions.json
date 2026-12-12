@@ -575,6 +575,24 @@
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
     ]
   },
+  "auditedNormalPlaceholder": {
+    "id": "audited-normal-placeholder",
+    "decision": "In these sets TCGdex gives some holo cards a Normal slot that the audited finish minimums mark for review, with a minimum that lists no Normal. These are Dragon Vault's cards (an all-holo set) and the holo rares, EX and BREAK cards of Double Crisis, Rumble and Evolutions. When no audited, historical or signed source asserts Normal and the card's own TCGplayer products sell no Normal lane, the certificate records a Normal review decision of exclude. Every other finish still needs its market lane, and a card with no matched product stays open.",
+    "setIDs": [
+      "dc1",
+      "dv1",
+      "ru1",
+      "xy12"
+    ],
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Dragon_Vault_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Double_Crisis_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rumble_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Evolutions_(TCG)",
+      "https://www.tcgplayer.com/product/83670",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#audited-normal-placeholder-audited-normal-placeholder-2026-12-12"
+    ]
+  },
   "holoNormalPlaceholder": {
     "id": "holo-normal-placeholder",
     "decision": "In these sets TCGdex gives nearly every card one Normal placeholder, including Holo Rares, GX and Shiny Vault cards that are only printed holo. When the checklist's only slot is Normal, no audited, historical or signed finish asserts anything, and every one of the card's own set-group TCGplayer products sells a Holofoil lane and no Normal lane, the certificate reads the placeholder as the holo printing. It never implies a reverse: a Reverse Holofoil lane still needs the reverse-holo-lane convention's sold lane. Sets whose checklists list real finishes for most cards are not included, because a lone Normal there may be a real non-holo print.",

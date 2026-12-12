@@ -369,6 +369,34 @@ as their own products and variants. Three cases are decided:
   Exalted (`bw6`, 128 cards) and Crown Zenith (`swsh12.5`, 160 cards) are
   certified, 36 sets in all.
 
+### Audited Normal placeholder (`audited-normal-placeholder`, 2026-12-12)
+
+- **The problem.** In Dragon Vault (`dv1`), Double Crisis (`dc1`), Rumble
+  (`ru1`) and Evolutions (`xy12`), TCGdex gives some holo cards a Normal slot.
+  The audited finish minimums (`finish-minimums.json`) already mark that
+  Normal for review, with a minimum of holo or holo and reverse. The
+  historical placeholder rule does not apply, because the flag comes from the
+  audit rather than `legacy-finish-evidence.json`. These 70 cards were the only
+  rows holding the four sets.
+- **What collectors expect.** Dragon Vault is an all-holo set
+  ([Dragon Vault](https://bulbapedia.bulbagarden.net/wiki/Dragon_Vault_(TCG))).
+  The other cards involved are holo rares, EX and BREAK cards, which are not
+  also printed non-holo. Most Double Crisis and Rumble cards are Normal and are
+  not touched: their Normal is sold and unflagged.
+- **Decision.** Normal is excluded, with a recorded review decision of
+  `exclude`, only when all of these hold:
+  - the set is pinned;
+  - the audit flags Normal and its minimum lists no Normal;
+  - no historical or signed source asserts Normal;
+  - the card has matched products, and none of them sells a Normal lane.
+
+  Every remaining finish must still equal the market lanes. Certification
+  retires the cards' audited minimum rows, as it already does for every
+  certified set.
+- **Result** (same 2026-12-11 capture). 2,809 → 2,739 open rows; 70 closed and
+  none opened. Double Crisis (34 cards), Dragon Vault (21), Rumble (16) and
+  Evolutions (113) are certified; 40 sets in all.
+
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
 - **The problem.** Sets such as Sword & Shield (`swsh1`), Sun & Moon (`sm1`)

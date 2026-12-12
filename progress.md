@@ -1,3 +1,12 @@
+# 2026-12-12 — Pokémon certification: audited Normal placeholder; four sets certified
+
+- Cause: in Dragon Vault, Double Crisis, Rumble and Evolutions the audited finish minimums mark a holo card's Normal slot for review, but only the historical placeholder rule could exclude a flagged Normal, so 70 cards held the four sets.
+- Rule: `audited-normal-placeholder` in `publisher/pokemon-finish-conventions.json` ([collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#audited-normal-placeholder-audited-normal-placeholder-2026-12-12)). In the pinned sets it records Normal review `exclude` only when the audit flags Normal with a minimum that lists no Normal, nothing historical or signed asserts Normal, and the card's matched products sell no Normal lane. Two new tests cover both directions.
+- Measured on the same 2026-12-11 capture: 2,809 → 2,739 open rows, 70 closed and 0 opened. Double Crisis, Dragon Vault, Rumble and Evolutions are certified (184 cards); 40 sets in all. Certification retired their audited-minimum rows, so `finish-minimums.json` changes too.
+- Checked and left open: the Basic Energy target (`sve`, `mee`, `sm1`, `sv06.5`, `mfb`) needs product research, not a title rule; the runbook lists why.
+- Verification: Pokémon script tests 117 OK. `catalog_parity.py pokemon` shows only `finish-coverage.json` and `finish-minimums.json` changed (157 sets, 32,428 printings). `pokemon_catalog_v2.py check` is lossless, and the unsigned revision 3 candidate builds. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 184 new cards.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
 # 2026-12-12 — Pokémon certification: title labels, second pass; Dragons Exalted and Crown Zenith certified
 
 - Cause: the same kind of TCGplayer title label held 40 more sets. Examples are `(Prime)`, `(Shiny)`, `(Special)`, `Star` for `☆`, `LV.X`, LEGEND `(Top)`/`(Bottom)`, formes, Ancient Traits, `(Alternate Art Secret)`, `(Texture Full Art)` and Energy initials. A pairing of every unmatched card with the one renamed product at its number found them.

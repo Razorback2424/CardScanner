@@ -90,7 +90,7 @@ catalog less accurate or less stable.
 | Game | Last measured | Open | Next target |
 | --- | --- | --- | --- |
 | [One Piece](#one-piece) | Revision 8 candidate after the stamped-finish upgrade, 2026-12-07 | 2 rows in the revision 8 ledger; OP-18 118 of 119 cards certified | Sign revision 8; Sleeptids convention |
-| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 2,809 rows; 36 certified sets | Basic Energy numbering in `sm1`, `sve`, `mee` and `sv06.5` |
+| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 2,739 rows; 40 certified sets | Radiant Collection group for `bw11`; Normal review in `sm6`, `sm7.5`, `sm3.5` |
 | [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
 | [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
 | [Magic](#magic) | Never reconciled | No ledger yet | Build the first Magic ledger |
@@ -174,10 +174,10 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
    (only `finish-coverage.json` may differ), `python3 scripts/pokemon_catalog_v2.py check --repo .`
    and the candidate build above.
 
-**State (2026-12-12, branch `reconcile/pokemon-near-complete-20261212`):**
-36 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open
-rows (`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). Two
-conventions brought it to 2,809:
+**State (2026-12-12, branch `reconcile/pokemon-audited-normal-20261212`):**
+40 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open
+rows (`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). Three
+conventions brought it to 2,739:
 - `holo-normal-placeholder` closed 370 rows and certified Unified Minds
   (`sm11`), in [PR #233](https://github.com/Razorback2424/CardScanner/pull/233).
 - `market-title-labels` and the Shiny Vault number label closed 281 rows and
@@ -187,6 +187,8 @@ conventions brought it to 2,809:
   opened 34. Each opened row is an already-open card that now meets its real
   finish gap. It certified Dragons Exalted (`bw6`) and Crown Zenith
   (`swsh12.5`) (`ledger-6-certified.json`).
+- `audited-normal-placeholder` closed 70 rows and opened none. It certified
+  Double Crisis, Dragon Vault, Rumble and Evolutions (`ledger-8-certified.json`).
 
 The certificates are in the repository. These PRs merge only with the
 signed Pokémon revision 3 bundle; see step 3.
@@ -195,8 +197,8 @@ signed Pokémon revision 3 bundle; see step 3.
 | --- | ---: |
 | `multiplePrintRuns` | 848 |
 | `parallelFinishNotListed` | 785 |
-| `normalNeedsReview` | 245 |
 | `unmatchedMarketProduct` | 183 |
+| `normalNeedsReview` | 175 |
 | `standardFinishNotListed` | 166 |
 | `unmatchedMarket` | 154 |
 | `artworkFamily` | 146 |
@@ -206,23 +208,33 @@ signed Pokémon revision 3 bundle; see step 3.
 | `finishConflict` | 39 |
 
 **Next targets:**
-1. **Basic Energy numbering.** `sm1`, `sve`, `mee` and `sv06.5` are held only
-   by Energy rows. TCGplayer titles them `Basic Grass Energy - 001`, sometimes
-   with a second product at the same number (`(Cosmos Holo)`, `(Cracked Ice
-   Holo)`, `(30th Celebration)`, `(Reverse Holofoil)`), or lists none at the
-   checklist number (`sm1` 164–172). My First Battle (`mfb`) has no product at
-   any of its 34 numbers. Research the exact product layout before any rule.
-2. **Event, store and player stamps.** Most rows in nearly complete Sword &
+1. **Legendary Treasures Radiant Collection.** All 25 `bw11` rows are `RC`
+   cards with no matched product. Their products sit in a separate TCGplayer
+   group, so this needs a reviewed second group for the set, not a finish rule.
+2. **Normal review in `sm6`, `sm7.5` and `sm3.5`.** 87 rows in sets also held
+   by finish conflicts. Check whether the audit or the history marks Normal,
+   and why the existing placeholder rules refuse.
+3. **Basic Energy, checked 2026-12-12 and left open.**
+   - `sve` requires Poké Ball, cosmos, tinsel and stamped lanes that TCGplayer
+     does not sell.
+   - `mee` 2, 4, 5 and 7 also have a holo `(30th Celebration)` printing that
+     the checklist lacks.
+   - `sm1` 164–172 are listed by TCGplayer as `(2017 Unnumbered)`, so first
+     confirm whether the printed cards carry numbers.
+   - `sv06.5` has eight reverse-holo Energy products numbered 1–8 that the
+     checklist lacks.
+   - My First Battle (`mfb`) products have no numbers at all.
+4. **Event, store and player stamps.** Most rows in nearly complete Sword &
    Shield and Scarlet & Violet sets (`swsh4`, `swsh9`–`swsh12`, `sv10.5w`) are
    snowflake, GameStop/EB Games, Regional Championships, set-logo or World
    Championship player stamps with no market lane. See the stamp blocker below.
-3. **EX sets after the Delta Species pass.** Research the remaining standard
+5. **EX sets after the Delta Species pass.** Research the remaining standard
    finish gaps and the exact championship and prerelease products. Keep rows
    open where that evidence is missing.
-4. **Aquapolis Scizor `H21`.** Check its reverse evidence against the
+6. **Aquapolis Scizor `H21`.** Check its reverse evidence against the
    separately numbered Aquapolis printings. Keep missing Holofoil lanes as
    exceptions until an exact lane is captured.
-5. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
+7. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
    the TCGplayer group and exact title patterns that identify these finishes.
 
 **Blockers a convention cannot clear:**
@@ -464,6 +476,7 @@ The current state is in each game's section above.
 | 2026-12-11 | Pokémon | Holo Normal placeholder in seven BW and late SM sets | 3,856 → 3,486 (fresh capture); `sm11` certified, 258 cards |
 | 2026-12-12 | Pokémon | Market title labels and Shiny Vault number labels | 3,486 → 3,205 (same capture); 11 sets certified, 1,694 cards |
 | 2026-12-12 | Pokémon | Market title labels, second pass (40 sets) | 3,205 → 2,809 (same capture); `bw6` and `swsh12.5` certified, 288 cards |
+| 2026-12-12 | Pokémon | Audited Normal placeholder | 2,809 → 2,739 (same capture); `dc1`, `dv1`, `ru1`, `xy12` certified, 184 cards |
 
 ## Evidence on the SSD
 
@@ -472,7 +485,7 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 | Game | Folders |
 | --- | --- |
 | One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/`, `OnePieceOP18Certify-20261202/` (complete TCGCSV and Bandai captures, coverage and certification reports) |
-| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–6, unsigned revision 3 candidates) |
+| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–8, unsigned revision 3 candidates) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
 | Magic | None yet |

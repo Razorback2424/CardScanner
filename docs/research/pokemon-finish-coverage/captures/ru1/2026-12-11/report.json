@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-11",
+  "setID": "ru1",
+  "setName": "Pokémon Rumble",
+  "tcgplayerGroupID": 1433,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-12T09:03:46+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/6b6eef29d03fd47c.json": "ffdbe4efedac4f9101b6b865bc714e43c3c61626bb969f612ee1d303947cf777"
+  },
+  "finishEvidenceSHA256": "6bded81e75148cc2600bffe38c9fc00f8d888c46b8840e6f49c87f9ed524c8d3",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1433/products",
+      "sha256": "12066e3d69d1ffe7d92189c59bbe0c5b3f5f0df44d32c70cb9c4c7f07b2e0a1b"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1433/prices",
+      "sha256": "72e5649ea8425e9d3fcddaf379c92633cfb4b0852d6883c8affd97f1c936b91f"
+    }
+  },
+  "cards": {
+    "ru1-1": {
+      "number": "1",
+      "name": "Venusaur",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90320,
+          "name": "Venusaur",
+          "number": "1",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ru1-2": {
+      "number": "2",
+      "name": "Cherrim",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84256,
+          "name": "Cherrim",
+          "number": "2",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-3": {
+      "number": "3",
+      "name": "Ninetales",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87775,
+          "name": "Ninetales",
+          "number": "3",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-4": {
+      "number": "4",
+      "name": "Heatran",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 86051,
+          "name": "Heatran",
+          "number": "4",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-5": {
+      "number": "5",
+      "name": "Starmie",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89537,
+          "name": "Starmie",
+          "number": "5",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-6": {
+      "number": "6",
+      "name": "Gyarados",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 85996,
+          "name": "Gyarados",
+          "number": "6",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-7": {
+      "number": "7",
+      "name": "Pikachu",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 88096,
+          "name": "Pikachu",
+          "number": "7",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ru1-8": {
+      "number": "8",
+      "name": "Zapdos",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 90720,
+          "name": "Zapdos",
+          "number": "8",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-9": {
+      "number": "9",
+      "name": "Mewtwo",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 87423,
+          "name": "Mewtwo",
+          "number": "9",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ru1-10": {
+      "number": "10",
+      "name": "Mew",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87404,
+          "name": "Mew",
+          "number": "10",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-11": {
+      "number": "11",
+      "name": "Diglett",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84825,
+          "name": "Diglett",
+          "number": "11",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-12": {
+      "number": "12",
+      "name": "Lucario",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 86879,
+          "name": "Lucario",
+          "number": "12",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-13": {
+      "number": "13",
+      "name": "Skuntank",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89281,
+          "name": "Skuntank",
+          "number": "13",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-14": {
+      "number": "14",
+      "name": "Bastiodon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83737,
+          "name": "Bastiodon",
+          "number": "14",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-15": {
+      "number": "15",
+      "name": "Rattata",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88620,
+          "name": "Rattata",
+          "number": "15",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ru1-16": {
+      "number": "16",
+      "name": "Bibarel",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83820,
+          "name": "Bibarel",
+          "number": "16",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {
+    "ru1-1": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [90320]",
+      "normalReview": "exclude"
+    },
+    "ru1-7": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [88096]",
+      "normalReview": "exclude"
+    },
+    "ru1-9": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [87423]",
+      "normalReview": "exclude"
+    }
+  }
+}

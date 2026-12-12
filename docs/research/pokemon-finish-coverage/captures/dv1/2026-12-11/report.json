@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-11",
+  "setID": "dv1",
+  "setName": "Dragon Vault",
+  "tcgplayerGroupID": 1426,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-12T09:03:45+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/c9f8b4dc0fc75be7.json": "7cc75d32241b454ca804c7262016f3f64523a9f8aaf42fe989e0dee8948b745f"
+  },
+  "finishEvidenceSHA256": "2d3ba3db0c9ca094daa6cea23accf51d8761a4b64396ec6101d23be00483ea84",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1426/products",
+      "sha256": "94642c3a3068ff4f4566171da0d0391b79d0835e4b8b721e1e4e7342e465a6dd"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1426/prices",
+      "sha256": "e95b4b52caa769ff59fe58b042ab050d696a390c8aa99fcbdbc5b6386c96201b"
+    }
+  },
+  "cards": {
+    "dv1-1": {
+      "number": "1",
+      "name": "Dratini",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84937,
+          "name": "Dratini (1)",
+          "number": "1/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-2": {
+      "number": "2",
+      "name": "Dratini",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84938,
+          "name": "Dratini (2)",
+          "number": "2/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-3": {
+      "number": "3",
+      "name": "Dragonair",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84902,
+          "name": "Dragonair (3)",
+          "number": "3/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-4": {
+      "number": "4",
+      "name": "Dragonair",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84903,
+          "name": "Dragonair (4)",
+          "number": "4/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-5": {
+      "number": "5",
+      "name": "Dragonite",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84915,
+          "name": "Dragonite",
+          "number": "5/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-6": {
+      "number": "6",
+      "name": "Bagon",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 83701,
+          "name": "Bagon",
+          "number": "6/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-7": {
+      "number": "7",
+      "name": "Shelgon",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 89130,
+          "name": "Shelgon",
+          "number": "7/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-8": {
+      "number": "8",
+      "name": "Salamence",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 88900,
+          "name": "Salamence",
+          "number": "8/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-9": {
+      "number": "9",
+      "name": "Latias",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86654,
+          "name": "Latias",
+          "number": "9/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-10": {
+      "number": "10",
+      "name": "Latios",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86668,
+          "name": "Latios",
+          "number": "10/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-11": {
+      "number": "11",
+      "name": "Rayquaza",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 88631,
+          "name": "Rayquaza",
+          "number": "11/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-12": {
+      "number": "12",
+      "name": "Axew",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 83670,
+          "name": "Axew (12)",
+          "number": "12/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-13": {
+      "number": "13",
+      "name": "Axew",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 83671,
+          "name": "Axew (13)",
+          "number": "13/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-14": {
+      "number": "14",
+      "name": "Fraxure",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85559,
+          "name": "Fraxure (14)",
+          "number": "14/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-15": {
+      "number": "15",
+      "name": "Fraxure",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85560,
+          "name": "Fraxure (15)",
+          "number": "15/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-16": {
+      "number": "16",
+      "name": "Haxorus",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86034,
+          "name": "Haxorus",
+          "number": "16/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-17": {
+      "number": "17",
+      "name": "Druddigon",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84979,
+          "name": "Druddigon",
+          "number": "17/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-18": {
+      "number": "18",
+      "name": "Exp. Share",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85366,
+          "name": "Exp. Share",
+          "number": "18/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-19": {
+      "number": "19",
+      "name": "First Ticket",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85470,
+          "name": "First Ticket",
+          "number": "19/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-20": {
+      "number": "20",
+      "name": "Super Rod",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 89632,
+          "name": "Super Rod",
+          "number": "20/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "dv1-21": {
+      "number": "21",
+      "name": "Kyurem",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86563,
+          "name": "Kyurem",
+          "number": "21/20",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "resolutions": {
+    "dv1-1": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84937]",
+      "normalReview": "exclude"
+    },
+    "dv1-10": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [86668]",
+      "normalReview": "exclude"
+    },
+    "dv1-11": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [88631]",
+      "normalReview": "exclude"
+    },
+    "dv1-12": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [83670]",
+      "normalReview": "exclude"
+    },
+    "dv1-13": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [83671]",
+      "normalReview": "exclude"
+    },
+    "dv1-14": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [85559]",
+      "normalReview": "exclude"
+    },
+    "dv1-15": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [85560]",
+      "normalReview": "exclude"
+    },
+    "dv1-16": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [86034]",
+      "normalReview": "exclude"
+    },
+    "dv1-17": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84979]",
+      "normalReview": "exclude"
+    },
+    "dv1-18": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [85366]",
+      "normalReview": "exclude"
+    },
+    "dv1-19": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [85470]",
+      "normalReview": "exclude"
+    },
+    "dv1-2": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84938]",
+      "normalReview": "exclude"
+    },
+    "dv1-20": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [89632]",
+      "normalReview": "exclude"
+    },
+    "dv1-21": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [86563]",
+      "normalReview": "exclude"
+    },
+    "dv1-3": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84902]",
+      "normalReview": "exclude"
+    },
+    "dv1-4": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84903]",
+      "normalReview": "exclude"
+    },
+    "dv1-5": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [84915]",
+      "normalReview": "exclude"
+    },
+    "dv1-6": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [83701]",
+      "normalReview": "exclude"
+    },
+    "dv1-7": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [89130]",
+      "normalReview": "exclude"
+    },
+    "dv1-8": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [88900]",
+      "normalReview": "exclude"
+    },
+    "dv1-9": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [86654]",
+      "normalReview": "exclude"
+    }
+  }
+}

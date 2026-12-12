@@ -894,12 +894,13 @@ class Conventions:
         self.energy_reverse = document.get("energyReverseHolo")
         self.aliases = document.get("treatmentAliases")
         self.normal_placeholder = document.get("historicalNormalPlaceholder")
+        self.audited_placeholder = document.get("auditedNormalPlaceholder")
         self.holo_placeholder = document.get("holoNormalPlaceholder")
         self.number_remaps = {}
         for remap in document.get("numberRemaps", []):
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
-                           self.normal_placeholder, self.holo_placeholder, *self.number_remaps.values()]:
+                           self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1021,7 +1022,20 @@ class Conventions:
         # A whole-set Normal placeholder: the historical checklist marks Normal for review,
         # no audited minimum asserts it, and the card's own products sell no Normal lane.
         rule = self.normal_placeholder
-        if row["normalNeedsReview"]:
+        audited = self.audited_placeholder
+        if row["normalNeedsReview"] and audited and set_id in audited["setIDs"]:
+            # The audited minimum, not the historical file, marks this set's Normal placeholder for review.
+            # Normal is excluded only when nothing asserts it and the card's own products sell no Normal lane.
+            if (not row["minimum"] or "normal" in row["minimum"] or "legacyMinimum" in row
+                    or "normal" in row.get("signedStandardFinishes", []) or not row["products"]
+                    or any("Normal" in product["subtypes"] for product in row["products"])):
+                return None, market, required
+            finishes.discard("normal")
+            normal_review = "exclude"
+            notes.append(f"{audited['id']}: no Normal lane on TCGplayer products "
+                         f"{[product['productId'] for product in row['products']]}")
+            used.add(audited["id"])
+        elif row["normalNeedsReview"]:
             if (rule is None or set_id not in rule["setIDs"] or "normal" in required
                     or any("Normal" in product["subtypes"] for product in row["products"])):
                 return None, market, required
