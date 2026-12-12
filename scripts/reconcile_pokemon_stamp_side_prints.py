@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import re
@@ -29,11 +29,14 @@ TITLE_NUMBER = re.compile(r"\s+(?:-\s+[a-z]*\d+[a-z]*(?:\s*/\s*[a-z]*\d+[a-z]*)?
 TITLE_TAG = re.compile(r"\s*(\([^()]+\)|\[[^\[\]]+\])$")
 WORLD_TITLE = re.compile(r"(.+)\s+-\s+(\d{4})\s+\(\s*([^()]+?)\s*\)")
 SIDE_GROUPS = (1840, 2289, 2374, 1539)
-PHYSICAL_LANES = {**STANDARD_LANES, "cosmos": "Holofoil", "galaxy": "Holofoil"}
+PHYSICAL_LANES = {**STANDARD_LANES, "cosmos": "Holofoil", "galaxy": "Holofoil",
+                  "cracked-ice": "Holofoil", "tinsel": "Holofoil", "league": "Reverse Holofoil"}
+CONFIRMED_MAPPING_VERDICTS = {"CONFIRMED_MAP", "CONFIRMED_MAP_NEEDS_GROUP_24382_CAPTURE"}
 
 
 def card_name(name):
     folded = unicodedata.normalize("NFKD", name.casefold())
+    folded = re.sub(r"-(ex|gx)$", r" \1", folded)
     return " ".join("".join(c for c in folded if not unicodedata.combining(c) and c not in "'’").split())
 
 
@@ -66,6 +69,7 @@ class Slot:
     split_from: str | None = None
     checklist_holo: bool = False
     release_year: int | None = None
+    printed_total: int | None = None
 
     @property
     def identity(self):
@@ -91,7 +95,7 @@ class Rule:
     years: tuple[int, ...] = ()
 
 
-def rule_for(slot, policy, deck_scope):
+def rule_for(slot, policy, deck_scope, set_groups):
     finish, stamp = slot.treatment
     card, era = slot.card_id, re.match(r"[a-z]+", slot.set_id)
     era = era[0] if era else ""
@@ -116,29 +120,29 @@ def rule_for(slot, policy, deck_scope):
         return Rule("R4", (1539,), "Reverse Holofoil", ("(League Promo)",))
     if (era in {"dp", "pl", "hgss", "col"} and stamp in {"pre-release", "pre-release,staff"}
             or stamp in policy["prereleaseStampOverrides"].get(card, ())):
-        return Rule("R5", (1423,), tags=("(Prerelease)",), staff="staff" in stamp.split(","))
+        return Rule("R5", (1423, 2374), tags=("(Prerelease)",), staff="staff" in stamp.split(","))
     if stamp == "player-rewards-program" and era in {"swsh", "sv", "me"} and slot.set_id != "sve":
         lane = "Holofoil" if slot.split_from else PHYSICAL_LANES.get(finish)
         return Rule("R6", (22880,), lane)
     if stamp == "normal" and slot.identity in deck_scope:
         return Rule("R7", (1840,), "Normal")
     if stamp in {"cracked-ice", "cosmos"} and card not in {"sv02-053", "sv04-037"}:
-        return Rule("R8", SIDE_GROUPS)
+        linked = tuple(sorted(set_groups.get(slot.set_id, ())))
+        groups = tuple(dict.fromkeys((*SIDE_GROUPS, *linked))) if len(linked) == 1 else SIDE_GROUPS
+        return Rule("R8", groups)
     if (stamp == "snowflake" and era in {"swsh", "sv"}
             or card in {"sv02-053", "sv04-037"} and stamp == "cosmos"):
         return Rule("R9", (2374,), "Holofoil", ("(Holiday Calendar)",))
-    if stamp == "gamestop":
-        return Rule("R10", (2374,), "Holofoil", ("(Gamestop Exclusive)",))
-    if stamp == "eb-games":
-        return Rule("R10", (2374,), "Holofoil", ("(EB Games Exclusive)",))
-    championships = {"ex": (1539, "Holofoil"), "dp": (1423, "Normal"), "swsh": (1539, "Reverse Holofoil")}
+    if stamp in policy["retailerTags"]:
+        return Rule("R10", (2374,), PHYSICAL_LANES.get(finish), tuple(policy["retailerTags"][stamp]))
+    championships = {"ex": (1539,), "dp": (1423, 1539), "swsh": (1539,)}
     competition = set(stamp.split(",")) - {"staff"}
     if era in championships and competition <= policy["championshipTags"].keys() and len(competition) == 1:
-        group, lane = championships[era]
+        lane = PHYSICAL_LANES.get(finish)
         tag = policy["championshipTags"][next(iter(competition))]
         if card == "swsh8-237" and tag == "(National Championships)":
             tag = "(North America Championships)"
-        return Rule("R11", (group,), lane, (tag,), staff="staff" in stamp.split(","))
+        return Rule("R11", championships[era], lane, (tag,), staff="staff" in stamp.split(","))
     return None
 
 
@@ -154,10 +158,17 @@ def product_index(products):
     return index
 
 
+def championship_tag(tag):
+    return re.sub(r" championships?(?: promo)?\)$", " championship)", tag)
+
+
 def eligible_products(slot, rule, index):
     seen = set()
+    slot_names = names(slot.name)
+    if slot.set_id == "sve" and rule.id in {"R8", "batch3"} and slot.name.endswith(" Energy"):
+        slot_names.add(card_name(f"Basic {slot.name}"))
     for group in rule.groups:
-        for name in sorted(names(slot.name)):
+        for name in sorted(slot_names):
             for product, tags in index.get((group, number_parts(slot.number)[0], name), ()):
                 if product["productID"] in seen:
                     continue
@@ -170,11 +181,15 @@ def eligible_products(slot, rule, index):
                             or card_name(match[3]).replace(" ", "-") != rule.player):
                         continue
                 required = set(tag.casefold() for tag in rule.tags)
-                if rule.id == "R10" and "(eb games exclusive apac)" in tags:
-                    tags = tags | {"(eb games exclusive)"}
-                if not required <= tags:
+                if rule.id == "R10":
+                    tag_matches = bool(required & tags)
+                elif rule.id == "R11":
+                    tag_matches = {championship_tag(tag) for tag in required} <= {championship_tag(tag) for tag in tags}
+                else:
+                    tag_matches = required <= tags
+                if not tag_matches:
                     continue
-                if rule.id in {"R5", "R11"} and ("[staff]" in tags) != rule.staff:
+                if rule.id in {"R4", "R5", "R11"} and ("[staff]" in tags) != rule.staff:
                     continue
                 if rule.id == "R2" and tags:
                     continue
@@ -209,10 +224,15 @@ def assess(slot, rule, index, capture_id):
     for product, tags in eligible_products(slot, rule, index):
         lane = lane_for(slot, rule, product, tags)
         if lane in product["lanes"]:
-            matches.append((binding(rule, product, lane, capture_id), tags))
+            matches.append((binding(rule, product, lane, capture_id), tags, number_parts(product["number"])[1]))
         elif lane or rule.id == "R5":
-            missing_lane.append(binding(rule, product, None, capture_id))
-    candidates = sorted((match for match, _ in matches), key=lambda match: match["productId"])
+            missing_lane.append({**binding(rule, product, None, capture_id),
+                                 "capturedLanes": sorted(product["lanes"])})
+    if rule.id == "R7" and len(matches) > 1 and slot.printed_total:
+        same_total = [match for match in matches if match[2] == str(slot.printed_total)]
+        if same_total:
+            matches = same_total
+    candidates = sorted((match for match, _, _ in matches), key=lambda match: match["productId"])
     if len(matches) > 1:
         return {"reason": "ruleAmbiguous", "candidates": candidates}
     if not matches:
@@ -222,7 +242,7 @@ def assess(slot, rule, index, capture_id):
         elif missing_lane:
             result["productsWithoutExpectedLane"] = sorted(missing_lane, key=lambda match: match["productId"])
         return result
-    match, tags = matches[0]
+    match, tags, _ = matches[0]
     if rule.id == "R8" and tags - {"(cracked ice holo)", "(cosmos holo)", "(reverse cosmos holo)"}:
         return {"reason": "ruleNoProduct", "candidates": candidates}
     return {"binding": match}
@@ -243,7 +263,9 @@ def checklist_slots(root):
 
 def open_slots(open_csv, manifest, cards, policy):
     release_years = {}
+    totals = defaultdict(set)
     for entry in manifest["entries"]:
+        totals[entry["providerID"]].add(entry.get("officialCount"))
         release_date = entry["set"].get("releaseDate")
         if release_date:
             release_years[entry["providerID"]] = int(release_date[:4])
@@ -260,7 +282,8 @@ def open_slots(open_csv, manifest, cards, policy):
                 continue
             card_id = exact[0]
             slot = Slot(set_id, card_id, number, name, variant, titles, checklist_holo="holo" in ids[card_id],
-                        release_year=release_years.get(set_id))
+                        release_year=release_years.get(set_id),
+                        printed_total=next(iter(totals[set_id])) if len(totals[set_id]) == 1 else None)
             if card_id in policy["splitThankYou"] and slot.treatment[1] == "player-rewards-program,thank-you":
                 for stamp in ("player-rewards-program", "thank-you"):
                     new_id = f"pokemonStamp|{slot.treatment[0]}|{stamp}|"
@@ -291,23 +314,98 @@ def deck_candidates(slots, index, previous, set_groups):
 
 
 def compare_binding(match):
-    return {key: value for key, value in match.items() if key != "captureID"}
+    return {key: value for key, value in match.items() if key not in {"captureID", "laneOverride"}}
 
 
-def reconcile(slots, index, policy, capture_id, previous, set_groups):
+def read_batch3(data):
+    try:
+        document = json.loads(data)
+    except json.JSONDecodeError:
+        document = [json.loads(line) for line in data.splitlines() if line.strip()]
+    if isinstance(document, dict):
+        document = document["entries"] if "entries" in document else [document]
+    return document
+
+
+def batch3_mappings(document, slots):
+    """Resolve confirmed mapping records against exact open checklist slots."""
+    identities = defaultdict(list)
+    for slot in slots.values():
+        identities[slot.set_id, number_parts(slot.number)[0], card_name(slot.name), slot.variant].append(slot)
+    mappings = {}
+    for row in document:
+        if row["verdict"] not in CONFIRMED_MAPPING_VERDICTS:
+            continue
+        key = row["setId"], number_parts(row["number"])[0], card_name(row["name"]), row["openSlot"]
+        matches = identities[key]
+        if len(matches) != 1 or matches[0].treatment[0] != row["physicalFinish"]:
+            raise ValueError(f"Batch 3 record does not identify a unique open checklist slot: {key}")
+        identity = matches[0].identity
+        if identity in mappings:
+            raise ValueError(f"Duplicate Batch 3 mapping: {identity}")
+        mappings[identity] = row
+    return mappings
+
+
+def lane_override(finish, match, explicit, policy, group_lanes):
+    if explicit and all(explicit[key] == match[key] for key in ("productId", "groupId")):
+        override = explicit.get("laneOverride")
+        if override and explicit["providerLane"] == match["lane"]:
+            if all(isinstance(override.get(key), str) and override[key].strip() for key in ("reason", "source")):
+                return {key: override[key] for key in ("reason", "source")}
+    for override in policy.get("laneOverrides", ()):
+        if (override["physicalFinish"] == finish
+                and all(override[key] == match[key] for key in ("ruleID", "groupId", "lane"))
+                and ("productIds" not in override or match["productId"] in override["productIds"])
+                and (not override.get("requiresNormalOnlyGroup") or group_lanes.get(match["groupId"]) == {"Normal"})):
+            return {key: override[key] for key in ("reason", "source")}
+    return None
+
+
+def reconcile(slots, index, policy, capture_id, previous, set_groups, *, mappings=None, group_lanes=None,
+              finish_corrections=None):
     scope = deck_candidates(slots, index, previous, set_groups)
     results = {}
     bindings = defaultdict(list)
     for identity, slot in sorted(slots.items()):
-        if rule := rule_for(slot, policy, scope):
+        correction = (finish_corrections or {}).get(identity)
+        if correction:
+            slot = replace(slot, variant=correction["correctedVariantID"])
+        explicit = (mappings or {}).get(identity)
+        rule = rule_for(slot, policy, scope, set_groups)
+        if correction and rule is None and correction["groupId"] == 1938 and slot.variant == "holo":
+            rule = Rule("yellowA", (correction["groupId"],), "Holofoil")
+        if correction and rule is None:
+            raise ValueError(f"Finish correction has no matching rule: {identity}")
+        if explicit and (rule is None or rule.id != "R8"):
+            rule = Rule("batch3", (explicit["groupId"],), explicit["providerLane"], product_id=explicit["productId"])
+        if rule:
             outcome = assess(slot, rule, index, capture_id)
             if match := outcome.get("binding"):
-                bindings[match["productId"], match["lane"]].append(identity)
+                if correction and (any(match[key] != correction[key] for key in ("groupId", "productId", "matchedTitle"))
+                                   or match["lane"] not in correction["capturedLanes"]):
+                    outcome = {"reason": "ruleChanged", "candidates": [match]}
+                elif explicit and (any(match[key] != explicit[key] for key in ("groupId", "productId"))
+                                 or match["lane"] != explicit["providerLane"]
+                                 or "expectedTitle" in explicit and match["matchedTitle"] != explicit["expectedTitle"]):
+                    outcome = {"reason": "ruleChanged", "candidates": [match]}
+                elif match["lane"] != PHYSICAL_LANES.get(slot.treatment[0]):
+                    override = lane_override(slot.treatment[0], match, explicit, policy, group_lanes or {})
+                    if override:
+                        match["laneOverride"] = override
+                    else:
+                        outcome = {"reason": "laneOverrideRequired", "candidates": [match]}
+                if "binding" in outcome:
+                    bindings[match["productId"], match["lane"]].append(identity)
             metadata = {"setID": slot.set_id, "cardID": slot.card_id, "name": slot.name,
                         "number": slot.number, "physicalFinish": slot.treatment[0],
                         "variantID": slot.variant, "ruleID": rule.id}
             if slot.split_from:
                 metadata["splitFrom"] = slot.split_from
+            if explicit:
+                metadata["mappingEvidence"] = explicit.get("evidence", [])
+            if correction:
+                metadata["finishCorrection"] = correction
             results[identity] = {**metadata, **outcome}
     # The same provider product/lane cannot identify two different slots.
     for identities in bindings.values():
@@ -331,12 +429,87 @@ def reconcile(slots, index, policy, capture_id, previous, set_groups):
     return results
 
 
+def approved_corrections(document, slots, checklist):
+    fields = ("approvedBy", "approvedAt", "approvalText")
+    if document["version"] != 1 or not all(document["approval"].get(field) for field in fields):
+        raise ValueError("Finish corrections require a recorded approval")
+    variants_by_card = defaultdict(set)
+    for cards in checklist.values():
+        for card_id, variants in cards.items():
+            variants_by_card[card_id].update(variants)
+    corrections = {}
+    for row in document["entries"]:
+        identity = f'{row["cardID"]}/{row["slot"]}'
+        slot = slots.get(identity)
+        if (identity in corrections or slot is None or row["fromFinish"] != slot.treatment[0]
+                or card_name(row["name"]) != card_name(slot.name) or not row["sources"]
+                or row["correctedVariantID"] == row["slot"]
+                or "approval" in row and not all(row["approval"].get(field) for field in fields)):
+            raise ValueError(f"Invalid or duplicate finish correction: {identity}")
+        corrected_slot = replace(slot, variant=row["correctedVariantID"])
+        if (corrected_slot.treatment[0] != row["toFinish"] or corrected_slot.identity in slots
+                or corrected_slot.variant in variants_by_card[slot.card_id]):
+            raise ValueError(f"Finish correction collides with an existing slot or changes the wrong finish: {identity}")
+        corrections[identity] = row
+    return corrections
+
+
+def number_selection(value):
+    numbers = set()
+    for part in value.split("/"):
+        first, separator, last = part.strip().partition("-")
+        if separator and first.isdecimal() and last.isdecimal():
+            numbers.update(str(number) for number in range(int(first), int(last) + 1))
+        elif first := number_parts(part)[0]:
+            numbers.add(first)
+    return numbers
+
+
+def review_batch3(document, slots, products, results):
+    """Check retained observations without promoting pending or disputed rows."""
+    reviews = []
+    for row in document:
+        if row["verdict"] in CONFIRMED_MAPPING_VERDICTS:
+            continue
+        numbers = number_selection(row["number"])
+        slot_ids = sorted(slot.identity for slot in slots.values()
+                          if slot.set_id == row["setId"] and slot.variant == row["openSlot"]
+                          and number_parts(slot.number)[0] in numbers)
+        ids = row["productId"]
+        captured = []
+        if type(ids) is int:
+            candidates = [products[ids]] if ids in products else []
+        elif isinstance(ids, str):
+            ranges = [part.strip().split("..") for part in re.split(r"[/,]", ids)]
+            bounds = [(int(part[0]), int(part[-1])) for part in ranges]
+            candidates = [product for product in products.values()
+                          if product["groupID"] == row["groupId"] and any(
+                              low <= product["productID"] <= high for low, high in bounds)]
+        else:
+            candidates = []
+        for product in sorted(candidates, key=lambda product: product["productID"]):
+            # Some side releases reuse SVE numbers rather than the set's numbers.
+            if product["groupID"] != row["groupId"] or (type(ids) is not int
+                    and number_parts(product["number"])[0] not in numbers):
+                continue
+            captured.append({"productId": product["productID"], "matchedTitle": product["name"],
+                             "number": product["number"], "lanes": sorted(product["lanes"])})
+        captured_ids = {product["productId"] for product in captured}
+        reviews.append({**row, "openChecklistSlots": slot_ids, "capturedProducts": captured,
+                        "matchingBindings": [identity for identity in slot_ids
+                                             if results.get(identity, {}).get("binding", {}).get("productId")
+                                             in captured_ids]})
+    return reviews
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, required=True, help="Completed capture ID directory")
     parser.add_argument("--open-csv", type=Path, required=True, help="Corrected open-row CSV export")
     parser.add_argument("--checklist", type=Path, default=ROOT / "TradingCardScanner/PokemonChecklistSnapshot")
     parser.add_argument("--previous", type=Path, help="Prior Batch 2 report to check for binding drift")
+    parser.add_argument("--batch3-mappings", type=Path, help="Reviewed Batch 3 mappings (JSON or JSON Lines)")
+    parser.add_argument("--finish-corrections", type=Path, help="Approved physical finish and stamp corrections")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--ledger", type=Path, required=True)
     args = parser.parse_args()
@@ -345,12 +518,22 @@ def main():
     with args.open_csv.open(encoding="utf-8", newline="") as source:
         manifest, cards = checklist_slots(args.checklist)
         slots = open_slots(source, manifest, cards, policy)
+    mappings_bytes = args.batch3_mappings.read_bytes() if args.batch3_mappings else None
+    batch3 = read_batch3(mappings_bytes) if mappings_bytes is not None else []
+    mappings = batch3_mappings(batch3, slots)
+    correction_bytes = args.finish_corrections.read_bytes() if args.finish_corrections else None
+    correction_document = json.loads(correction_bytes) if correction_bytes is not None else None
+    corrections = approved_corrections(correction_document, slots, cards) if correction_document else {}
     build, groups, products, incomplete = read_source(args.capture)
     capture_id = digest(build.encode())[:20]
     if args.capture.name != capture_id:
         raise ValueError(f"Expected capture directory named {capture_id}")
     required_groups = {2155, 2175, 2282, 22880, 1423, *SIDE_GROUPS,
-                       *(entry[0] for entry in policy["singles"].values())}
+                       *(entry[0] for entry in policy["singles"].values()),
+                       *(row["groupId"] for row in mappings.values()),
+                       *(row["groupId"] for row in corrections.values())}
+    if mappings_bytes is not None:
+        required_groups.update((24382, 23529, 24461))
     unavailable = (required_groups - {group["groupId"] for group in groups}) | (required_groups & set(incomplete))
     if unavailable:
         raise ValueError(f"Required TCGCSV groups are missing or incomplete: {sorted(unavailable)}")
@@ -360,14 +543,22 @@ def main():
               "checklistFingerprint": manifest["directoryFingerprint"],
               "openCsvSHA256": digest(args.open_csv.read_bytes()), "rulesSHA256": digest(policy_bytes),
               "groupLinksSHA256": digest(group_links_bytes)}
+    if mappings_bytes is not None:
+        source["batch3MappingsSHA256"] = digest(mappings_bytes)
+    if correction_bytes is not None:
+        source["finishCorrectionsSHA256"] = digest(correction_bytes)
     previous = {}
     if args.previous:
         prior = json.loads(args.previous.read_bytes())
-        for key in ("checklistFingerprint", "openCsvSHA256", "rulesSHA256", "groupLinksSHA256"):
+        for key in ("checklistFingerprint", "openCsvSHA256", "groupLinksSHA256"):
             if prior["source"][key] != source[key]:
                 raise ValueError(f"Previous report has different replay inputs: {key}")
         previous = prior["slots"]
-    results = reconcile(slots, product_index(products), policy, capture_id, previous, links)
+    group_lanes = defaultdict(set)
+    for product in products.values():
+        group_lanes[product["groupID"]].update(product["lanes"])
+    results = reconcile(slots, product_index(products), policy, capture_id, previous, links,
+                        mappings=mappings, group_lanes=group_lanes, finish_corrections=corrections)
     summary = defaultdict(Counter)
     rows = []
     for identity, result in results.items():
@@ -379,6 +570,10 @@ def main():
         if reason:
             rows.append(catalog_exceptions.row("pokemon", result["setID"], identity, reason, evidence=result))
     report = {"version": 1, "source": source, "summary": summary, "slots": results}
+    if batch3:
+        report["batch3Review"] = review_batch3(batch3, slots, products, results)
+    if correction_document:
+        report["finishCorrectionApproval"] = correction_document["approval"]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     catalog_exceptions.write_ledger(args.ledger, rows, source=source)

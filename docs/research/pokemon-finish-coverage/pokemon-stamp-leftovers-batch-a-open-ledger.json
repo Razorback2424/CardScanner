@@ -1,0 +1,4657 @@
+{
+ "rows": [
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "bog-1",
+    "name": "Electabuzz",
+    "number": "1",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "bog",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "bog-1/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "bog"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "bog-2",
+    "name": "Hitmonchan",
+    "number": "2",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "bog",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "bog-2/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "bog"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "bog-3",
+    "name": "Professor Elm",
+    "number": "3",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "bog",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "bog-3/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "bog"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "bog-8",
+    "name": "Rocket’s Mewtwo",
+    "number": "8",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "bog",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "bog-8/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "bog"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "bog-9",
+    "name": "Rocket’s Hitmonchan",
+    "number": "9",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "bog",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "bog-9/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "bog"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "col1-33",
+    "existence": {
+     "captureID": "79dba24dddd03ea39918",
+     "capturedLanes": [],
+     "groupId": 1423,
+     "lane": null,
+     "matchedTitle": "Snorlax - 33/95 (Prerelease)",
+     "productId": 213021,
+     "ruleID": "R5"
+    },
+    "name": "Snorlax",
+    "number": "33",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "col1",
+    "variantID": "pokemonStamp|normal|set-logo|"
+   },
+   "game": "pokemon",
+   "identity": "col1-33/pokemonStamp|normal|set-logo|",
+   "reason": "ruleNoProduct",
+   "set": "col1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "col1-33",
+    "existence": {
+     "captureID": "79dba24dddd03ea39918",
+     "capturedLanes": [],
+     "groupId": 1423,
+     "lane": null,
+     "matchedTitle": "Snorlax - 33/95 (Prerelease) [Staff]",
+     "productId": 228494,
+     "ruleID": "R5"
+    },
+    "name": "Snorlax",
+    "number": "33",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "col1",
+    "variantID": "pokemonStamp|normal|staff|"
+   },
+   "game": "pokemon",
+   "identity": "col1-33/pokemonStamp|normal|staff|",
+   "reason": "ruleNoProduct",
+   "set": "col1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp1-103",
+    "name": "Turtwig",
+    "number": "103",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp1",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp1-103/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp1-7",
+    "name": "Luxray",
+    "number": "7",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Normal"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Luxray - 7/130 (National Championships) [Staff]",
+      "productId": 454438,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "dp1",
+    "variantID": "pokemonStamp|holo|national-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp1-7/pokemonStamp|holo|national-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp1-7",
+    "name": "Luxray",
+    "number": "7",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Normal"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Luxray - 7/130 (National Championships)",
+      "productId": 228815,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "dp1",
+    "variantID": "pokemonStamp|holo|national-championships|"
+   },
+   "game": "pokemon",
+   "identity": "dp1-7/pokemonStamp|holo|national-championships|",
+   "reason": "ruleNoProduct",
+   "set": "dp1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp2-21",
+    "name": "Bastiodon",
+    "number": "21",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp2",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp2-21/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp2-48",
+    "name": "Gabite",
+    "number": "48",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp2",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp2-48/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp2-48",
+    "name": "Gabite",
+    "number": "48",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp2",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "dp2-48/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "dp2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-106",
+    "name": "Shellos East Sea",
+    "number": "106",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1423,
+      "lane": null,
+      "matchedTitle": "Shellos East Sea - 106/132 (Origins Game Fair 2008) [Staff]",
+      "productId": 213027,
+      "ruleID": "single"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "single",
+    "setID": "dp3",
+    "variantID": "pokemonStamp|normal|origins-2008,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp3-106/pokemonStamp|normal|origins-2008,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-131",
+    "name": "Gardevoir",
+    "number": "131",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp3",
+    "variantID": "pokemonStamp|normal|jason-klaczynski|"
+   },
+   "game": "pokemon",
+   "identity": "dp3-131/pokemonStamp|normal|jason-klaczynski|",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-131",
+    "name": "Gardevoir",
+    "number": "131",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp3",
+    "variantID": "pokemonStamp|normal|michael-pramawat|"
+   },
+   "game": "pokemon",
+   "identity": "dp3-131/pokemonStamp|normal|michael-pramawat|",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-31",
+    "name": "Magmortar",
+    "number": "31",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp3",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp3-31/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-53",
+    "name": "Kirlia",
+    "number": "53",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp3",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp3-53/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp3-53",
+    "name": "Kirlia",
+    "number": "53",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp3",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "dp3-53/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "dp3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp4-49",
+    "name": "Porygon2",
+    "number": "49",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp4",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp4-49/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp4"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp4-49",
+    "name": "Porygon2",
+    "number": "49",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp4",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "dp4-49/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "dp4"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-20",
+    "name": "Glaceon",
+    "number": "20",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp5-20/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-20",
+    "name": "Glaceon",
+    "number": "20",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2155,
+      "lane": null,
+      "matchedTitle": "Glaceon - 20/100",
+      "productId": 153093,
+      "ruleID": "R2"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R2",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|countdown-calendar|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-20/pokemonStamp|normal|countdown-calendar|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-24",
+    "name": "Leafeon",
+    "number": "24",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp5-24/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-42",
+    "name": "Mothim",
+    "number": "42",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-42/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-42",
+    "name": "Mothim",
+    "number": "42",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-42/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-49",
+    "name": "Unown Q",
+    "number": "49",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Unown [Q] - 2010 (Mychael Bryan)",
+      "productId": 480120,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|mychael-bryan|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-49/pokemonStamp|normal|mychael-bryan|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-72",
+    "name": "Piplup",
+    "number": "72",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2155,
+      "lane": null,
+      "matchedTitle": "Piplup - 72/100",
+      "productId": 153102,
+      "ruleID": "R2"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R2",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|countdown-calendar|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-72/pokemonStamp|normal|countdown-calendar|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp5-88",
+    "name": "Warp Point",
+    "number": "88",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Warp Point - 2008 (Paul Atanassov)",
+      "productId": 479836,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp5",
+    "variantID": "pokemonStamp|normal|paul-atanassov|"
+   },
+   "game": "pokemon",
+   "identity": "dp5-88/pokemonStamp|normal|paul-atanassov|",
+   "reason": "ruleNoProduct",
+   "set": "dp5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-131",
+    "name": "Cynthia's Feelings",
+    "number": "131",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Cynthia's Feelings - 2010 (Mychael Bryan)",
+      "productId": 480024,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|normal|mychael-bryan|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-131/pokemonStamp|normal|mychael-bryan|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-140",
+    "name": "Azelf",
+    "number": "140",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|michael-pramawat|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-140/pokemonStamp|holo|michael-pramawat|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-144",
+    "name": "Mewtwo",
+    "number": "144",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|david-cohen|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-144/pokemonStamp|holo|david-cohen|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-146",
+    "name": "Uxie",
+    "number": "146",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|tsubasa-nakamura|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-146/pokemonStamp|holo|tsubasa-nakamura|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-146",
+    "name": "Uxie",
+    "number": "146",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|yuta-komatsuda|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-146/pokemonStamp|holo|yuta-komatsuda|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-2",
+    "name": "Dragonite",
+    "number": "2",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Dragonite - 2/146 (National Championships) [Staff]",
+      "productId": 185033,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|national-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-2/pokemonStamp|holo|national-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-2",
+    "name": "Dragonite",
+    "number": "2",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Normal"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Dragonite - 2/146 (National Championships)",
+      "productId": 221173,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|holo|national-championships|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-2/pokemonStamp|holo|national-championships|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-27",
+    "name": "Ditto",
+    "number": "27",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Ditto - 2009 (Tsubasa Nakamura)",
+      "productId": 479896,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "dp6",
+    "variantID": "pokemonStamp|normal|tsubasa-nakamura|"
+   },
+   "game": "pokemon",
+   "identity": "dp6-27/pokemonStamp|normal|tsubasa-nakamura|",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-30",
+    "name": "Heatran",
+    "number": "30",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp6",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp6-30/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp6-37",
+    "name": "Regigigas",
+    "number": "37",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp6",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp6-37/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp7-19",
+    "name": "Gyarados",
+    "number": "19",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp7",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp7-19/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "dp7-30",
+    "name": "Tyranitar",
+    "number": "30",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "dp7",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "dp7-30/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "dp7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard1-138",
+    "name": "Copycat",
+    "number": "138",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ecard1",
+    "variantID": "pokemonStamp|normal|takashi-yoneda|"
+   },
+   "game": "pokemon",
+   "identity": "ecard1-138/pokemonStamp|normal|takashi-yoneda|",
+   "reason": "ruleNoProduct",
+   "set": "ecard1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard1-148",
+    "name": "Professor Elm's Training Method",
+    "number": "148",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Professor Elm's Training Method - 2004 (Chris Fulop)",
+      "productId": 477418,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ecard1",
+    "variantID": "pokemonStamp|normal|chris-fulop|"
+   },
+   "game": "pokemon",
+   "identity": "ecard1-148/pokemonStamp|normal|chris-fulop|",
+   "reason": "ruleNoProduct",
+   "set": "ecard1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard2-130",
+    "name": "Pokémon Fan Club",
+    "number": "130",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Pokemon Fan Club - 2004 (Reed Weichler)",
+      "productId": 477413,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ecard2",
+    "variantID": "pokemonStamp|normal|reed-weichler|"
+   },
+   "game": "pokemon",
+   "identity": "ecard2-130/pokemonStamp|normal|reed-weichler|",
+   "reason": "ruleNoProduct",
+   "set": "ecard2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-138",
+    "name": "Oracle",
+    "number": "138",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Oracle - 2004 (Reed Weichler)",
+      "productId": 477411,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ecard3",
+    "variantID": "pokemonStamp|normal|reed-weichler|"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-138/pokemonStamp|normal|reed-weichler|",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-140",
+    "name": "Underground Expedition",
+    "number": "140",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ecard3",
+    "variantID": "pokemonStamp|normal|chris-fulop|"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-140/pokemonStamp|normal|chris-fulop|",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-146",
+    "name": "Charizard",
+    "number": "146",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ecard3",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-146/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-147",
+    "name": "Crobat",
+    "number": "147",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ecard3",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-147/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-149",
+    "name": "Ho-oh",
+    "number": "149",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ecard3",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-149/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ecard3-150",
+    "name": "Kabutops",
+    "number": "150",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ecard3",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ecard3-150/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ecard3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 1539,
+      "lane": "Holofoil",
+      "matchedTitle": "Darkness Energy (Special) - 93/109 (Cosmos Holo) [Winner]",
+      "productId": 224355,
+      "ruleID": "R8"
+     },
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 1539,
+      "lane": "Holofoil",
+      "matchedTitle": "Darkness Energy (Special) - 93/109 (Cosmos Holo)",
+      "productId": 562023,
+      "ruleID": "R8"
+     }
+    ],
+    "cardID": "ex1-93",
+    "name": "Darkness Energy",
+    "number": "93",
+    "physicalFinish": "cosmos",
+    "reason": "ruleAmbiguous",
+    "ruleID": "R8",
+    "setID": "ex1",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex1-93/cosmos",
+   "reason": "ruleAmbiguous",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-105",
+    "name": "Fighting Energy",
+    "number": "105",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|miska-saari|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-105/pokemonStamp|normal|miska-saari|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-106",
+    "name": "Water Energy",
+    "number": "106",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|hiroki-yano|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-106/pokemonStamp|normal|hiroki-yano|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-106",
+    "name": "Water Energy",
+    "number": "106",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|jimmy-ballard|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-106/pokemonStamp|normal|jimmy-ballard|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-107",
+    "name": "Psychic Energy",
+    "number": "107",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|miska-saari|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-107/pokemonStamp|normal|miska-saari|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-108",
+    "name": "Fire Energy",
+    "number": "108",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|jimmy-ballard|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-108/pokemonStamp|normal|jimmy-ballard|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-109",
+    "name": "Lightning Energy",
+    "number": "109",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|jason-klaczynski|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-109/pokemonStamp|normal|jason-klaczynski|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-76",
+    "name": "Treecko",
+    "number": "76",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|reed-weichler|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-76/pokemonStamp|normal|reed-weichler|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-94",
+    "name": "Metal Energy",
+    "number": "94",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex1",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex1-94/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex1-94",
+    "name": "Metal Energy",
+    "number": "94",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex1",
+    "variantID": "pokemonStamp|normal|tsuguyoshi-yamato|"
+   },
+   "game": "pokemon",
+   "identity": "ex1-94/pokemonStamp|normal|tsuguyoshi-yamato|",
+   "reason": "ruleNoProduct",
+   "set": "ex1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex10-29",
+    "name": "Lugia",
+    "number": "29",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex10",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex10-29/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex10"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex10-89",
+    "name": "Professor Elm's Training Method",
+    "number": "89",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Professor Elm's Training Method - 2006 (Jimmy Ballard)",
+      "productId": 477907,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex10",
+    "variantID": "pokemonStamp|normal|jimmy-ballard|"
+   },
+   "game": "pokemon",
+   "identity": "ex10-89/pokemonStamp|normal|jimmy-ballard|",
+   "reason": "ruleNoProduct",
+   "set": "ex10"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex10-93",
+    "name": "Warp Point",
+    "number": "93",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Warp Point - 2006 (Miska Saari)",
+      "productId": 477977,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex10",
+    "variantID": "pokemonStamp|normal|miska-saari|"
+   },
+   "game": "pokemon",
+   "identity": "ex10-93/pokemonStamp|normal|miska-saari|",
+   "reason": "ruleNoProduct",
+   "set": "ex10"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex11-68",
+    "name": "Eevee δ",
+    "number": "68",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex11",
+    "variantID": "pokemonStamp|normal|jun-hasebe|"
+   },
+   "game": "pokemon",
+   "identity": "ex11-68/pokemonStamp|normal|jun-hasebe|",
+   "reason": "ruleNoProduct",
+   "set": "ex11"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex12-6",
+    "name": "Golem",
+    "number": "6",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Normal"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Golem - 6/92 (Regional Championships)",
+      "productId": 251240,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex12",
+    "variantID": "pokemonStamp|holo|regional-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex12-6/pokemonStamp|holo|regional-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex12"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex13-7",
+    "name": "Flygon δ",
+    "number": "7",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex13",
+    "variantID": "pokemonStamp|normal|jun-hasebe|"
+   },
+   "game": "pokemon",
+   "identity": "ex13-7/pokemonStamp|normal|jun-hasebe|",
+   "reason": "ruleNoProduct",
+   "set": "ex13"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-14",
+    "name": "Blastoise",
+    "number": "14",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex14",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex14-14/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-14",
+    "name": "Blastoise",
+    "number": "14",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Blastoise - 14/100 (National Championships) [Staff]",
+      "productId": 174491,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex14",
+    "variantID": "pokemonStamp|normal|national-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "ex14-14/pokemonStamp|normal|national-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-18",
+    "name": "Fearow δ",
+    "number": "18",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex14",
+    "variantID": "pokemonStamp|normal|jun-hasebe|"
+   },
+   "game": "pokemon",
+   "identity": "ex14-18/pokemonStamp|normal|jun-hasebe|",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-27",
+    "name": "Swampert",
+    "number": "27",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex14",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex14-27/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-28",
+    "name": "Venusaur",
+    "number": "28",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex14",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex14-28/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex14-42",
+    "name": "Wartortle",
+    "number": "42",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex14",
+    "variantID": "pokemonStamp|normal|staff,state-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex14-42/pokemonStamp|normal|staff,state-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex14"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex15-1",
+    "name": "Ampharos δ",
+    "number": "1",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex15",
+    "variantID": "pokemonStamp|holo|tom-roos|"
+   },
+   "game": "pokemon",
+   "identity": "ex15-1/pokemonStamp|holo|tom-roos|",
+   "reason": "ruleNoProduct",
+   "set": "ex15"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex15-101",
+    "name": "Mew ☆ δ",
+    "number": "101",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex15",
+    "variantID": "pokemonStamp|holo|dylan-lefavour|"
+   },
+   "game": "pokemon",
+   "identity": "ex15-101/pokemonStamp|holo|dylan-lefavour|",
+   "reason": "ruleNoProduct",
+   "set": "ex15"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex15-42",
+    "name": "Vibrava δ",
+    "number": "42",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex15",
+    "variantID": "pokemonStamp|normal|jun-hasebe|"
+   },
+   "game": "pokemon",
+   "identity": "ex15-42/pokemonStamp|normal|jun-hasebe|",
+   "reason": "ruleNoProduct",
+   "set": "ex15"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex15-92",
+    "name": "Flygon ex δ",
+    "number": "92",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex15",
+    "variantID": "pokemonStamp|holo|jun-hasebe|"
+   },
+   "game": "pokemon",
+   "identity": "ex15-92/pokemonStamp|holo|jun-hasebe|",
+   "reason": "ruleNoProduct",
+   "set": "ex15"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex15-97",
+    "name": "Rayquaza ex δ",
+    "number": "97",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex15",
+    "variantID": "pokemonStamp|holo|tom-roos|"
+   },
+   "game": "pokemon",
+   "identity": "ex15-97/pokemonStamp|holo|tom-roos|",
+   "reason": "ruleNoProduct",
+   "set": "ex15"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex16-101",
+    "name": "Jolteon ☆",
+    "number": "101",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex16",
+    "variantID": "pokemonStamp|holo|jason-klaczynski|"
+   },
+   "game": "pokemon",
+   "identity": "ex16-101/pokemonStamp|holo|jason-klaczynski|",
+   "reason": "ruleNoProduct",
+   "set": "ex16"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex16-14",
+    "name": "Dusclops",
+    "number": "14",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex16",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex16-14/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex16"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex2-93",
+    "name": "Multi Energy",
+    "number": "93",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex2",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex2-93/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex3-100",
+    "name": "Charizard",
+    "number": "100",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Charizard - 100/97 (National Championships)",
+      "productId": 489929,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex3",
+    "variantID": "pokemonStamp|holo|national-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex3-100/pokemonStamp|holo|national-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex3-15",
+    "name": "Flygon",
+    "number": "15",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex3",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex3-15/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex3-19",
+    "name": "Salamence",
+    "number": "19",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex3",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex3-19/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex4-53",
+    "name": "Team Aqua's Electrike",
+    "number": "53",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex4",
+    "variantID": "pokemonStamp|normal|chris-fulop|"
+   },
+   "game": "pokemon",
+   "identity": "ex4-53/pokemonStamp|normal|chris-fulop|",
+   "reason": "ruleNoProduct",
+   "set": "ex4"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-100",
+    "name": "Vileplume ex",
+    "number": "100",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-100/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-61",
+    "name": "Feebas",
+    "number": "61",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Feebas - 2005 (Jeremy Maron)",
+      "productId": 477521,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex5",
+    "variantID": "pokemonStamp|normal|jeremy-maron|"
+   },
+   "game": "pokemon",
+   "identity": "ex5-61/pokemonStamp|normal|jeremy-maron|",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-9",
+    "name": "Machamp",
+    "number": "9",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Machamp - 9/101 (National Championships) [Staff]",
+      "productId": 265325,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex5",
+    "variantID": "pokemonStamp|normal|national-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "ex5-9/pokemonStamp|normal|national-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-9",
+    "name": "Machamp",
+    "number": "9",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Machamp - 9/101 (National Championships)",
+      "productId": 251241,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex5",
+    "variantID": "pokemonStamp|normal|national-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex5-9/pokemonStamp|normal|national-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-93",
+    "name": "Groudon ex",
+    "number": "93",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-93/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-94",
+    "name": "Kyogre ex",
+    "number": "94",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-94/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-95",
+    "name": "Metagross ex",
+    "number": "95",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-95/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-96",
+    "name": "Ninetales ex",
+    "number": "96",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-96/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-97",
+    "name": "Regice ex",
+    "number": "97",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-97/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-98",
+    "name": "Regirock ex",
+    "number": "98",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-98/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex5-99",
+    "name": "Registeel ex",
+    "number": "99",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex5",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "ex5-99/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "ex5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex6-70",
+    "name": "Nidoran♀",
+    "number": "70",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex6",
+    "variantID": "pokemonStamp|normal|jeremy-maron|"
+   },
+   "game": "pokemon",
+   "identity": "ex6-70/pokemonStamp|normal|jeremy-maron|",
+   "reason": "ruleNoProduct",
+   "set": "ex6"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex7-15",
+    "name": "Dark Dragonite",
+    "number": "15",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex7",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex7-15/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex7-20",
+    "name": "Dark Tyranitar",
+    "number": "20",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex7",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex7-20/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex7-83",
+    "name": "Copycat",
+    "number": "83",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex7",
+    "variantID": "pokemonStamp|normal|takashi-yoneda|"
+   },
+   "game": "pokemon",
+   "identity": "ex7-83/pokemonStamp|normal|takashi-yoneda|",
+   "reason": "ruleNoProduct",
+   "set": "ex7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex7-85",
+    "name": "Pow! Hand Extension",
+    "number": "85",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Pow! Hand Extension - 2005 (Curran Hill)",
+      "productId": 477569,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex7",
+    "variantID": "pokemonStamp|normal|curran-hill|"
+   },
+   "game": "pokemon",
+   "identity": "ex7-85/pokemonStamp|normal|curran-hill|",
+   "reason": "ruleNoProduct",
+   "set": "ex7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex7-86",
+    "name": "Rocket's Admin.",
+    "number": "86",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "ex7",
+    "variantID": "pokemonStamp|normal|jeremy-maron|"
+   },
+   "game": "pokemon",
+   "identity": "ex7-86/pokemonStamp|normal|jeremy-maron|",
+   "reason": "ruleNoProduct",
+   "set": "ex7"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex8-16",
+    "name": "Deoxys",
+    "number": "16",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex8",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex8-16/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex8"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex8-22",
+    "name": "Rayquaza",
+    "number": "22",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "ex8",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "ex8-22/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "ex8"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex9-3",
+    "name": "Exploud",
+    "number": "3",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex9",
+    "variantID": "pokemonStamp|holo|national-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "ex9-3/pokemonStamp|holo|national-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "ex9"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex9-3",
+    "name": "Exploud",
+    "number": "3",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Normal"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Exploud - 3/106 (National Championships)",
+      "productId": 251243,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex9",
+    "variantID": "pokemonStamp|holo|national-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex9-3/pokemonStamp|holo|national-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex9"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "ex9-35",
+    "name": "Loudred",
+    "number": "35",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "ex9",
+    "variantID": "pokemonStamp|normal|regional-championships|"
+   },
+   "game": "pokemon",
+   "identity": "ex9-35/pokemonStamp|normal|regional-championships|",
+   "reason": "ruleNoProduct",
+   "set": "ex9"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-101",
+    "name": "Professor Oak's New Theory",
+    "number": "101",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|chase-moloney|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-101/pokemonStamp|normal|chase-moloney|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-101",
+    "name": "Professor Oak's New Theory",
+    "number": "101",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|david-cohen|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-101/pokemonStamp|normal|david-cohen|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-101",
+    "name": "Professor Oak's New Theory",
+    "number": "101",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|ross-cawthorn|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-101/pokemonStamp|normal|ross-cawthorn|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-101",
+    "name": "Professor Oak's New Theory",
+    "number": "101",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|shuto-itagaki|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-101/pokemonStamp|normal|shuto-itagaki|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-101",
+    "name": "Professor Oak's New Theory",
+    "number": "101",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|zachary-bokhari|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-101/pokemonStamp|normal|zachary-bokhari|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-103",
+    "name": "Double Colorless Energy",
+    "number": "103",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|chase-moloney|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-103/pokemonStamp|normal|chase-moloney|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-103",
+    "name": "Double Colorless Energy",
+    "number": "103",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|igor-costa|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-103/pokemonStamp|normal|igor-costa|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-103",
+    "name": "Double Colorless Energy",
+    "number": "103",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|shuto-itagaki|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-103/pokemonStamp|normal|shuto-itagaki|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-103",
+    "name": "Double Colorless Energy",
+    "number": "103",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|zachary-bokhari|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-103/pokemonStamp|normal|zachary-bokhari|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-28",
+    "existence": {
+     "captureID": "79dba24dddd03ea39918",
+     "capturedLanes": [],
+     "groupId": 1423,
+     "lane": null,
+     "matchedTitle": "Pichu - 28/123 (Prerelease) [Staff]",
+     "productId": 213014,
+     "ruleID": "R5"
+    },
+    "name": "Pichu",
+    "number": "28",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|holo|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-28/pokemonStamp|holo|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-7",
+    "name": "Ninetales",
+    "number": "7",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "hgss1",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-7/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-90",
+    "name": "Copycat",
+    "number": "90",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|gustavo-wada|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-90/pokemonStamp|normal|gustavo-wada|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss1-90",
+    "name": "Copycat",
+    "number": "90",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss1",
+    "variantID": "pokemonStamp|normal|ross-cawthorn|"
+   },
+   "game": "pokemon",
+   "identity": "hgss1-90/pokemonStamp|normal|ross-cawthorn|",
+   "reason": "ruleNoProduct",
+   "set": "hgss1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss2-13",
+    "name": "Blastoise",
+    "number": "13",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss2",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "hgss2-13/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "hgss2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss2-13",
+    "name": "Blastoise",
+    "number": "13",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss2",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "hgss2-13/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "hgss2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss2-26",
+    "name": "Tyranitar",
+    "number": "26",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "hgss2",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "hgss2-26/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "hgss2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss2-72",
+    "name": "Dual Ball",
+    "number": "72",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "hgss2",
+    "variantID": "pokemonStamp|normal|igor-costa|"
+   },
+   "game": "pokemon",
+   "identity": "hgss2-72/pokemonStamp|normal|igor-costa|",
+   "reason": "ruleNoProduct",
+   "set": "hgss2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss3-17",
+    "existence": {
+     "captureID": "79dba24dddd03ea39918",
+     "capturedLanes": [],
+     "groupId": 1423,
+     "lane": null,
+     "matchedTitle": "Leafeon - 17/90 (Prerelease) [Staff]",
+     "productId": 228481,
+     "ruleID": "R5"
+    },
+    "name": "Leafeon",
+    "number": "17",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss3",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "hgss3-17/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "hgss3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss3-17",
+    "name": "Leafeon",
+    "number": "17",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss3",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "hgss3-17/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "hgss3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss4-20",
+    "name": "Electivire",
+    "number": "20",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss4",
+    "variantID": "pokemonStamp|holo|set-logo,staff|"
+   },
+   "game": "pokemon",
+   "identity": "hgss4-20/pokemonStamp|holo|set-logo,staff|",
+   "reason": "ruleNoProduct",
+   "set": "hgss4"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "hgss4-20",
+    "name": "Electivire",
+    "number": "20",
+    "physicalFinish": "holo",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "hgss4",
+    "variantID": "pokemonStamp|holo|set-logo|"
+   },
+   "game": "pokemon",
+   "identity": "hgss4-20/pokemonStamp|holo|set-logo|",
+   "reason": "ruleNoProduct",
+   "set": "hgss4"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-074",
+    "name": "Lunatone",
+    "number": "074",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-074/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-075",
+    "name": "Solrock",
+    "number": "075",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-075/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-101",
+    "name": "Latios",
+    "number": "101",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-101/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-116",
+    "name": "Fighting Gong",
+    "number": "116",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-116/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-117",
+    "name": "Forest of Vitality",
+    "number": "117",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-117/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-118",
+    "name": "Iron Defender",
+    "number": "118",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-118/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-119",
+    "name": "Lillie's Determination",
+    "number": "119",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-119/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-121",
+    "name": "Mega Signal",
+    "number": "121",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-121/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-122",
+    "name": "Mystery Garden",
+    "number": "122",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-122/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me01-124",
+    "name": "Premium Power Pro",
+    "number": "124",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me01",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me01-124/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me01"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me02.5-039",
+    "name": "Psyduck",
+    "number": "039",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me02.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me02.5-039/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me02.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me02.5-175",
+    "name": "Larry's Komala",
+    "number": "175",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me02.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me02.5-175/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me02.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me02.5-183",
+    "name": "Boss's Orders",
+    "number": "183",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me02.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me02.5-183/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me02.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me02.5-185",
+    "name": "Canari",
+    "number": "185",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me02.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me02.5-185/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me02.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me03-070",
+    "name": "Core Memory",
+    "number": "070",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 22880,
+      "lane": null,
+      "matchedTitle": "Core Memory - 070/088 (Cosmos Holo)",
+      "productId": 704406,
+      "ruleID": "R6"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R6",
+    "setID": "me03",
+    "variantID": "pokemonStamp|normal|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "me03-070/pokemonStamp|normal|player-rewards-program|",
+   "reason": "ruleNoProduct",
+   "set": "me03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me03-084",
+    "name": "Rosa's Encouragement",
+    "number": "084",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 22880,
+      "lane": null,
+      "matchedTitle": "Rosa's Encouragement - 084/088 (Cosmos Holo)",
+      "productId": 704459,
+      "ruleID": "R6"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R6",
+    "setID": "me03",
+    "variantID": "pokemonStamp|normal|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "me03-084/pokemonStamp|normal|player-rewards-program|",
+   "reason": "ruleNoProduct",
+   "set": "me03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me03-086",
+    "name": "Growing Grass Energy",
+    "number": "086",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me03",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me03-086/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me03-087",
+    "name": "Rocky Fighting Energy",
+    "number": "087",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me03",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me03-087/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "me03-088",
+    "name": "Telepathic Psychic Energy",
+    "number": "088",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "me03",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "me03-088/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "me03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl1-28",
+    "name": "Giratina",
+    "number": "28",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl1",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "pl1-28/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "pl1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl1-53",
+    "name": "Lucario",
+    "number": "53",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "pl1",
+    "variantID": "pokemonStamp|normal|pre-release,staff|"
+   },
+   "game": "pokemon",
+   "identity": "pl1-53/pokemonStamp|normal|pre-release,staff|",
+   "reason": "ruleNoProduct",
+   "set": "pl1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl1-53",
+    "name": "Lucario",
+    "number": "53",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R5",
+    "setID": "pl1",
+    "variantID": "pokemonStamp|normal|pre-release|"
+   },
+   "game": "pokemon",
+   "identity": "pl1-53/pokemonStamp|normal|pre-release|",
+   "reason": "ruleNoProduct",
+   "set": "pl1"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-102",
+    "name": "Upper Energy",
+    "number": "102",
+    "physicalFinish": "league",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Upper Energy - 102/111 (League Promo)",
+      "productId": 489693,
+      "ruleID": "R4"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R4",
+    "setID": "pl2",
+    "variantID": "league"
+   },
+   "game": "pokemon",
+   "identity": "pl2-102/league",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-109",
+    "name": "Luxray GL LV.X",
+    "number": "109",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "pl2",
+    "variantID": "pokemonStamp|normal|david-cohen|"
+   },
+   "game": "pokemon",
+   "identity": "pl2-109/pokemonStamp|normal|david-cohen|",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-20",
+    "name": "Gallade E4",
+    "number": "20",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "pl2-20/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-60",
+    "name": "Flareon E4",
+    "number": "60",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-60/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-62",
+    "name": "Gliscor E4",
+    "number": "62",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-62/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-71",
+    "name": "Nidoran ♀",
+    "number": "71",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "pl2",
+    "variantID": "pokemonStamp|normal|david-cohen|"
+   },
+   "game": "pokemon",
+   "identity": "pl2-71/pokemonStamp|normal|david-cohen|",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-71",
+    "name": "Nidoran ♀",
+    "number": "71",
+    "physicalFinish": "normal",
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "pl2",
+    "variantID": "pokemonStamp|normal|jason-martinez|"
+   },
+   "game": "pokemon",
+   "identity": "pl2-71/pokemonStamp|normal|jason-martinez|",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-8",
+    "name": "Lucario GL",
+    "number": "8",
+    "physicalFinish": "holo",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2282,
+      "lane": null,
+      "matchedTitle": "Lucario GL - 2010 (Yuta Komatsuda)",
+      "productId": 480072,
+      "ruleID": "R1"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R1",
+    "setID": "pl2",
+    "variantID": "pokemonStamp|holo|yuta-komatsuda|"
+   },
+   "game": "pokemon",
+   "identity": "pl2-8/pokemonStamp|holo|yuta-komatsuda|",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-98",
+    "name": "Volkner's Philosophy",
+    "number": "98",
+    "physicalFinish": "league",
+    "reason": "ruleNoProduct",
+    "ruleID": "R4",
+    "setID": "pl2",
+    "variantID": "league"
+   },
+   "game": "pokemon",
+   "identity": "pl2-98/league",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT1",
+    "name": "Fan Rotom",
+    "number": "RT1",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT1/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT2",
+    "name": "Frost Rotom",
+    "number": "RT2",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT2/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT3",
+    "name": "Heat Rotom",
+    "number": "RT3",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT3/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT4",
+    "name": "Mow Rotom",
+    "number": "RT4",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT4/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT5",
+    "name": "Wash Rotom",
+    "number": "RT5",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT5/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl2-RT6",
+    "name": "Charon's Choice",
+    "number": "RT6",
+    "physicalFinish": "cracked-ice",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl2",
+    "variantID": "cracked-ice"
+   },
+   "game": "pokemon",
+   "identity": "pl2-RT6/cracked-ice",
+   "reason": "ruleNoProduct",
+   "set": "pl2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl3-106",
+    "name": "Gible",
+    "number": "106",
+    "physicalFinish": "league",
+    "reason": "ruleNoProduct",
+    "ruleID": "R4",
+    "setID": "pl3",
+    "variantID": "league"
+   },
+   "game": "pokemon",
+   "identity": "pl3-106/league",
+   "reason": "ruleNoProduct",
+   "set": "pl3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl3-15",
+    "name": "Arcanine G",
+    "number": "15",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl3",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "pl3-15/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "pl3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl3-35",
+    "name": "Milotic C",
+    "number": "35",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "pl3",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "pl3-35/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "pl3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl3-5",
+    "name": "Garchomp",
+    "number": "5",
+    "physicalFinish": "league",
+    "reason": "ruleNoProduct",
+    "ruleID": "R4",
+    "setID": "pl3",
+    "variantID": "league"
+   },
+   "game": "pokemon",
+   "identity": "pl3-5/league",
+   "reason": "ruleNoProduct",
+   "set": "pl3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "pl3-59",
+    "name": "Gabite",
+    "number": "59",
+    "physicalFinish": "league",
+    "reason": "ruleNoProduct",
+    "ruleID": "R4",
+    "setID": "pl3",
+    "variantID": "league"
+   },
+   "game": "pokemon",
+   "identity": "pl3-59/league",
+   "reason": "ruleNoProduct",
+   "set": "pl3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Sprigatito - 012/193 (Pokemon Horizons Stamp)",
+      "productId": 602874,
+      "ruleID": "single"
+     }
+    ],
+    "cardID": "sv02-012",
+    "name": "Sprigatito",
+    "number": "012",
+    "physicalFinish": "normal",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 2374,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Sprigatito - 012/193 (Pokemon Horizons Stamp)",
+     "productId": 602874,
+     "ruleID": "single"
+    },
+    "reason": "laneOverrideRequired",
+    "ruleID": "single",
+    "setID": "sv02",
+    "variantID": "pokemonStamp|normal|horizons|"
+   },
+   "game": "pokemon",
+   "identity": "sv02-012/pokemonStamp|normal|horizons|",
+   "reason": "laneOverrideRequired",
+   "set": "sv02"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv02-058",
+    "name": "Frigibax",
+    "number": "058",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv02",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv02-058/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv02"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv02-111",
+    "name": "Pupitar",
+    "number": "111",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv02",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv02-111/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv02"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03-022",
+    "name": "Toedscruel ex",
+    "number": "022",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 22880,
+      "lane": null,
+      "matchedTitle": "Toedscruel ex - 022/197",
+      "productId": 538743,
+      "ruleID": "R6"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R6",
+    "setID": "sv03",
+    "variantID": "pokemonStamp|normal|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "sv03-022/pokemonStamp|normal|player-rewards-program|",
+   "reason": "ruleNoProduct",
+   "set": "sv03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03-130",
+    "name": "Umbreon",
+    "number": "130",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Umbreon - 130/197 (EBGames Exclusive)",
+      "productId": 525634,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv03",
+    "variantID": "pokemonStamp|normal|eb-games|"
+   },
+   "game": "pokemon",
+   "identity": "sv03-130/pokemonStamp|normal|eb-games|",
+   "reason": "ruleNoProduct",
+   "set": "sv03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03-130",
+    "name": "Umbreon",
+    "number": "130",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Umbreon - 130/197 (GameStop Exclusive)",
+      "productId": 512583,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv03",
+    "variantID": "pokemonStamp|normal|gamestop|"
+   },
+   "game": "pokemon",
+   "identity": "sv03-130/pokemonStamp|normal|gamestop|",
+   "reason": "ruleNoProduct",
+   "set": "sv03"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Holofoil",
+      "matchedTitle": "Pikachu - 025/165 (Holiday Calendar)",
+      "productId": 650942,
+      "ruleID": "R9"
+     }
+    ],
+    "cardID": "sv03.5-025",
+    "name": "Pikachu",
+    "number": "025",
+    "physicalFinish": "normal",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 2374,
+     "lane": "Holofoil",
+     "matchedTitle": "Pikachu - 025/165 (Holiday Calendar)",
+     "productId": 650942,
+     "ruleID": "R9"
+    },
+    "reason": "laneOverrideRequired",
+    "ruleID": "R9",
+    "setID": "sv03.5",
+    "variantID": "pokemonStamp|normal|snowflake|"
+   },
+   "game": "pokemon",
+   "identity": "sv03.5-025/pokemonStamp|normal|snowflake|",
+   "reason": "laneOverrideRequired",
+   "set": "sv03.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03.5-001",
+    "name": "Bulbasaur",
+    "number": "001",
+    "physicalFinish": "cosmos",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Bulbasaur - 001/165 (Reverse Cosmos Holo) (Costco Exclusive)",
+      "productId": 587935,
+      "ruleID": "R8"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv03.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv03.5-001/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv03.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03.5-004",
+    "name": "Charmander",
+    "number": "004",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Charmander - 004/165 (GameStop Exclusive)",
+      "productId": 517557,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv03.5",
+    "variantID": "pokemonStamp|normal|gamestop|"
+   },
+   "game": "pokemon",
+   "identity": "sv03.5-004/pokemonStamp|normal|gamestop|",
+   "reason": "ruleNoProduct",
+   "set": "sv03.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03.5-007",
+    "name": "Squirtle",
+    "number": "007",
+    "physicalFinish": "cosmos",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Squirtle - 007/165 (Reverse Cosmos Holo) (Costco Exclusive)",
+      "productId": 587937,
+      "ruleID": "R8"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv03.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv03.5-007/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv03.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv03.5-025",
+    "name": "Pikachu",
+    "number": "025",
+    "physicalFinish": "cosmos",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Pikachu - 025/165 (Reverse Cosmos Holo) (Costco Exclusive)",
+      "productId": 587938,
+      "ruleID": "R8"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv03.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv03.5-025/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv03.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv04-028",
+    "name": "Iron Moth",
+    "number": "028",
+    "physicalFinish": "reverse",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Iron Moth - 028/182 (EB Games Promo)",
+      "productId": 531781,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv04",
+    "variantID": "pokemonStamp|reverse|eb-games|"
+   },
+   "game": "pokemon",
+   "identity": "sv04-028/pokemonStamp|reverse|eb-games|",
+   "reason": "ruleNoProduct",
+   "set": "sv04"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv04-045",
+    "name": "Vanilluxe",
+    "number": "045",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv04",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv04-045/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv04"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv04-131",
+    "name": "Honedge",
+    "number": "131",
+    "physicalFinish": "cosmos",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Honedge - 131/182 (Cosmos Holo)",
+      "productId": 643130,
+      "ruleID": "R8"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv04",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv04-131/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv04"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv04.5-038",
+    "name": "Fidough",
+    "number": "038",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv04.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv04.5-038/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv04.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv04.5-062",
+    "name": "Maschiff",
+    "number": "062",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv04.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv04.5-062/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv04.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-024",
+    "name": "Rabsca",
+    "number": "024",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-024/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-078",
+    "name": "Flutter Mane",
+    "number": "078",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-078/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-119",
+    "name": "Koraidon",
+    "number": "119",
+    "physicalFinish": "galaxy",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Koraidon (Gamestop Promo)",
+      "productId": 543954,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv05",
+    "variantID": "pokemonStamp|galaxy|gamestop|"
+   },
+   "game": "pokemon",
+   "identity": "sv05-119/pokemonStamp|galaxy|gamestop|",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-119",
+    "name": "Koraidon",
+    "number": "119",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Holofoil"
+      ],
+      "groupId": 2374,
+      "lane": null,
+      "matchedTitle": "Koraidon - 119/162 (EB Games Promo)",
+      "productId": 550633,
+      "ruleID": "R10"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R10",
+    "setID": "sv05",
+    "variantID": "pokemonStamp|normal|eb-games|"
+   },
+   "game": "pokemon",
+   "identity": "sv05-119/pokemonStamp|normal|eb-games|",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-129",
+    "name": "Dudunsparce",
+    "number": "129",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1840,
+      "lane": null,
+      "matchedTitle": "Dudunsparce - 129/162 (Non-Holo)",
+      "productId": 693135,
+      "ruleID": "R7"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R7",
+    "setID": "sv05",
+    "variantID": "normal"
+   },
+   "game": "pokemon",
+   "identity": "sv05-129/normal",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-142",
+    "name": "Bianca's Devotion",
+    "number": "142",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-142/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-144",
+    "name": "Buddy-Buddy Poffin",
+    "number": "144",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-144/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-145",
+    "name": "Ciphermaniac's Codebreaking",
+    "number": "145",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-145/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-147",
+    "name": "Explorer's Guidance",
+    "number": "147",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-147/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-148",
+    "name": "Full Metal Lab",
+    "number": "148",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-148/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-156",
+    "name": "Perilous Jungle",
+    "number": "156",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-156/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-159",
+    "name": "Rescue Board",
+    "number": "159",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-159/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv05-161",
+    "name": "Mist Energy",
+    "number": "161",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv05",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv05-161/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv05"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv06-062",
+    "name": "Iron Bundle",
+    "number": "062",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv06",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv06-062/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv06"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv06-100",
+    "name": "Hisuian Arcanine",
+    "number": "100",
+    "physicalFinish": "normal",
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [],
+      "groupId": 1840,
+      "lane": null,
+      "matchedTitle": "Hisuian Arcanine - 100/167 (Non-Holo)",
+      "productId": 693138,
+      "ruleID": "R7"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R7",
+    "setID": "sv06",
+    "variantID": "normal"
+   },
+   "game": "pokemon",
+   "identity": "sv06-100/normal",
+   "reason": "ruleNoProduct",
+   "set": "sv06"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv08-092",
+    "name": "Tapu Lele",
+    "number": "092",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv08",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv08-092/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv08"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Eevee - 074/131 (Pokemon Day 2025) (Reverse Cosmos Holo)",
+      "productId": 619725,
+      "ruleID": "R8"
+     }
+    ],
+    "cardID": "sv08.5-074",
+    "name": "Eevee",
+    "number": "074",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv08.5",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv08.5-074/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv08.5"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-027",
+    "name": "N's Darmanitan",
+    "number": "027",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-027/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-041",
+    "name": "Wailord",
+    "number": "041",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-041/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-047",
+    "name": "Iono's Voltorb",
+    "number": "047",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-047/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-067",
+    "name": "Lillie's Ribombee",
+    "number": "067",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-067/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-116",
+    "name": "N's Reshiram",
+    "number": "116",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-116/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-148",
+    "name": "Hop's Choice Band",
+    "number": "148",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-148/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-150",
+    "name": "Levincia",
+    "number": "150",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-150/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-153",
+    "name": "N's PP Up",
+    "number": "153",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-153/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv09-154",
+    "name": "Postwick",
+    "number": "154",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv09",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv09-154/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv09"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv10-024",
+    "name": "Rellor",
+    "number": "024",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv10",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv10-024/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv10"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 22880,
+      "lane": "Holofoil",
+      "matchedTitle": "Zekrom ex - 034/086 (Left Stamp)",
+      "productId": 671743,
+      "ruleID": "R6"
+     },
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 22880,
+      "lane": "Holofoil",
+      "matchedTitle": "Zekrom ex - 034/086 (Right Stamp)",
+      "productId": 704471,
+      "ruleID": "R6"
+     }
+    ],
+    "cardID": "sv10.5b-034",
+    "name": "Zekrom ex",
+    "number": "034",
+    "physicalFinish": "holo",
+    "reason": "ruleAmbiguous",
+    "ruleID": "R6",
+    "setID": "sv10.5b",
+    "variantID": "pokemonStamp|holo|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "sv10.5b-034/pokemonStamp|holo|player-rewards-program|",
+   "reason": "ruleAmbiguous",
+   "set": "sv10.5b"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv10.5b-012",
+    "name": "Victini",
+    "number": "012",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv10.5b",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv10.5b-012/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv10.5b"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv10.5b-030",
+    "name": "Tynamo",
+    "number": "030",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv10.5b",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv10.5b-030/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv10.5b"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "sv10.5b-031",
+    "name": "Eelektrik",
+    "number": "031",
+    "physicalFinish": "cosmos",
+    "reason": "ruleNoProduct",
+    "ruleID": "R8",
+    "setID": "sv10.5b",
+    "variantID": "cosmos"
+   },
+   "game": "pokemon",
+   "identity": "sv10.5b-031/cosmos",
+   "reason": "ruleNoProduct",
+   "set": "sv10.5b"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "swsh10-150",
+    "name": "Roxanne",
+    "number": "150",
+    "physicalFinish": "normal",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1539,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Roxanne - 150/189 (Regional Championships)",
+     "productId": 282263,
+     "ruleID": "R11"
+    },
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Roxanne - 150/189 (Regional Championships)",
+      "productId": 282263,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "swsh10",
+    "variantID": "pokemonStamp|normal|regional-championships|"
+   },
+   "game": "pokemon",
+   "identity": "swsh10-150/pokemonStamp|normal|regional-championships|",
+   "reason": "ruleNoProduct",
+   "set": "swsh10"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Holofoil",
+      "matchedTitle": "Flapple - 022/192 (EB Games Exclusive)",
+      "productId": 497048,
+      "ruleID": "R10"
+     },
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Holofoil",
+      "matchedTitle": "Flapple - 022/192 (EB Games Exclusive APAC)",
+      "productId": 660334,
+      "ruleID": "R10"
+     }
+    ],
+    "cardID": "swsh2-22",
+    "name": "Flapple",
+    "number": "22",
+    "physicalFinish": "holo",
+    "reason": "ruleAmbiguous",
+    "ruleID": "R10",
+    "setID": "swsh2",
+    "variantID": "pokemonStamp|holo|eb-games|"
+   },
+   "game": "pokemon",
+   "identity": "swsh2-22/pokemonStamp|holo|eb-games|",
+   "reason": "ruleAmbiguous",
+   "set": "swsh2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "swsh2-154",
+    "name": "Boss's Orders (Giovanni)",
+    "number": "154",
+    "physicalFinish": "holo",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1539,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Boss's Orders - 154/192 (Regional Championships) [Staff]",
+     "productId": 499397,
+     "ruleID": "R11"
+    },
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Boss's Orders - 154/192 (Regional Championships) [Staff]",
+      "productId": 499397,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "swsh2",
+    "variantID": "pokemonStamp|holo|regional-championships,staff|"
+   },
+   "game": "pokemon",
+   "identity": "swsh2-154/pokemonStamp|holo|regional-championships,staff|",
+   "reason": "ruleNoProduct",
+   "set": "swsh2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "swsh2-154",
+    "name": "Boss's Orders (Giovanni)",
+    "number": "154",
+    "physicalFinish": "holo",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1539,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Boss's Orders - 154/192 (Regional Championships)",
+     "productId": 270479,
+     "ruleID": "R11"
+    },
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Boss's Orders - 154/192 (Regional Championships)",
+      "productId": 270479,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "swsh2",
+    "variantID": "pokemonStamp|holo|regional-championships|"
+   },
+   "game": "pokemon",
+   "identity": "swsh2-154/pokemonStamp|holo|regional-championships|",
+   "reason": "ruleNoProduct",
+   "set": "swsh2"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 2374,
+      "lane": "Reverse Holofoil",
+      "matchedTitle": "Hydreigon - 110/189 [Thank You]",
+      "productId": 228310,
+      "ruleID": "single"
+     }
+    ],
+    "cardID": "swsh3-110",
+    "name": "Hydreigon",
+    "number": "110",
+    "physicalFinish": "normal",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 2374,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Hydreigon - 110/189 [Thank You]",
+     "productId": 228310,
+     "ruleID": "single"
+    },
+    "reason": "laneOverrideRequired",
+    "ruleID": "single",
+    "setID": "swsh3",
+    "variantID": "pokemonStamp|normal|thank-you|"
+   },
+   "game": "pokemon",
+   "identity": "swsh3-110/pokemonStamp|normal|thank-you|",
+   "reason": "laneOverrideRequired",
+   "set": "swsh3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 22880,
+      "lane": "Holofoil",
+      "matchedTitle": "Bunnelby - 150/189",
+      "productId": 476083,
+      "ruleID": "R6"
+     }
+    ],
+    "cardID": "swsh3-150",
+    "name": "Bunnelby",
+    "number": "150",
+    "physicalFinish": "reverse",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 22880,
+     "lane": "Holofoil",
+     "matchedTitle": "Bunnelby - 150/189",
+     "productId": 476083,
+     "ruleID": "R6"
+    },
+    "reason": "laneOverrideRequired",
+    "ruleID": "R6",
+    "setID": "swsh3",
+    "splitFrom": "pokemonStamp|reverse|player-rewards-program,thank-you|",
+    "variantID": "pokemonStamp|reverse|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "swsh3-150/pokemonStamp|reverse|player-rewards-program|",
+   "reason": "laneOverrideRequired",
+   "set": "swsh3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "candidates": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "groupId": 22880,
+      "lane": "Holofoil",
+      "matchedTitle": "Turbo Patch - 172/189",
+      "productId": 476128,
+      "ruleID": "R6"
+     }
+    ],
+    "cardID": "swsh3-172",
+    "name": "Turbo Patch",
+    "number": "172",
+    "physicalFinish": "reverse",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 22880,
+     "lane": "Holofoil",
+     "matchedTitle": "Turbo Patch - 172/189",
+     "productId": 476128,
+     "ruleID": "R6"
+    },
+    "reason": "laneOverrideRequired",
+    "ruleID": "R6",
+    "setID": "swsh3",
+    "splitFrom": "pokemonStamp|reverse|player-rewards-program,thank-you|",
+    "variantID": "pokemonStamp|reverse|player-rewards-program|"
+   },
+   "game": "pokemon",
+   "identity": "swsh3-172/pokemonStamp|reverse|player-rewards-program|",
+   "reason": "laneOverrideRequired",
+   "set": "swsh3"
+  },
+  {
+   "detail": "",
+   "evidence": {
+    "cardID": "swsh9-132",
+    "name": "Boss's Orders",
+    "number": "132",
+    "physicalFinish": "holo",
+    "previousBinding": {
+     "captureID": "79dba24dddd03ea39918",
+     "groupId": 1539,
+     "lane": "Reverse Holofoil",
+     "matchedTitle": "Boss's Orders [Cyrus] - 132/172 (Regional Championships)",
+     "productId": 279328,
+     "ruleID": "R11"
+    },
+    "productsWithoutExpectedLane": [
+     {
+      "captureID": "79dba24dddd03ea39918",
+      "capturedLanes": [
+       "Reverse Holofoil"
+      ],
+      "groupId": 1539,
+      "lane": null,
+      "matchedTitle": "Boss's Orders [Cyrus] - 132/172 (Regional Championships)",
+      "productId": 279328,
+      "ruleID": "R11"
+     }
+    ],
+    "reason": "ruleNoProduct",
+    "ruleID": "R11",
+    "setID": "swsh9",
+    "variantID": "pokemonStamp|holo|regional-championships|"
+   },
+   "game": "pokemon",
+   "identity": "swsh9-132/pokemonStamp|holo|regional-championships|",
+   "reason": "ruleNoProduct",
+   "set": "swsh9"
+  }
+ ],
+ "source": {
+  "batch3MappingsSHA256": "a06e58d56369d69a8f65c71845c66451bcc5e2d0f6eced4f300f3d5a67d1b1c4",
+  "checklistFingerprint": "83ca3e37249c5894",
+  "finishCorrectionsSHA256": "f98feed08f56029e5cf06b9cd43fec7d022273c699af1bf34360af1e97c2c1fb",
+  "groupLinksSHA256": "7cbe2fbf850edffd30d80bf5810118b3030a8b3c926608085a886a8cc10de0d7",
+  "openCsvSHA256": "312fe1000b2263c320a7075fdba4a76207d6558b3b8e28e33c376cbafc274abb",
+  "rulesSHA256": "e25fc1b2cd6f9a5f77975e2b65c093e4e8b83368ae66759525485c11db4625fb",
+  "tcgcsvBuild": "2026-12-11T20:06:12+0000",
+  "tcgcsvCapture": "79dba24dddd03ea39918"
+ },
+ "summary": {
+  "byGame": {
+   "pokemon": 224
+  },
+  "byReason": {
+   "pokemon": {
+    "laneOverrideRequired": 5,
+    "ruleAmbiguous": 3,
+    "ruleNoProduct": 216
+   }
+  },
+  "bySet": {
+   "pokemon": {
+    "bog": 5,
+    "col1": 2,
+    "dp1": 3,
+    "dp2": 3,
+    "dp3": 6,
+    "dp4": 2,
+    "dp5": 8,
+    "dp6": 10,
+    "dp7": 2,
+    "ecard1": 2,
+    "ecard2": 1,
+    "ecard3": 6,
+    "ex1": 10,
+    "ex10": 3,
+    "ex11": 1,
+    "ex12": 1,
+    "ex13": 1,
+    "ex14": 6,
+    "ex15": 5,
+    "ex16": 2,
+    "ex2": 1,
+    "ex3": 3,
+    "ex4": 1,
+    "ex5": 11,
+    "ex6": 1,
+    "ex7": 5,
+    "ex8": 2,
+    "ex9": 3,
+    "hgss1": 13,
+    "hgss2": 4,
+    "hgss3": 2,
+    "hgss4": 2,
+    "me01": 10,
+    "me02.5": 4,
+    "me03": 5,
+    "pl1": 3,
+    "pl2": 15,
+    "pl3": 5,
+    "sv02": 3,
+    "sv03": 3,
+    "sv03.5": 5,
+    "sv04": 3,
+    "sv04.5": 2,
+    "sv05": 13,
+    "sv06": 2,
+    "sv08": 1,
+    "sv08.5": 1,
+    "sv09": 9,
+    "sv10": 1,
+    "sv10.5b": 4,
+    "swsh10": 1,
+    "swsh2": 3,
+    "swsh3": 3,
+    "swsh9": 1
+   }
+  },
+  "total": 224
+ },
+ "version": 1
+}

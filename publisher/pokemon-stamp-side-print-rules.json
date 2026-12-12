@@ -37,6 +37,30 @@
     "shuto-itagaki": [2012]
   },
   "playerAliases": {"ross-cawthorn": "ross-cawthon"},
+  "retailerTags": {
+    "gamestop": ["(GameStop Exclusive)", "(GameStop Promo)", "(GameStop)", "(Game Stop)"],
+    "eb-games": ["(EB Games Exclusive)", "(EBGames Exclusive)", "(EB Games Promo)", "(EB Games)", "(EB Games Exclusive APAC)"]
+  },
+  "laneOverrides": [
+    {
+      "ruleID": "R1",
+      "groupId": 2282,
+      "physicalFinish": "holo",
+      "lane": "Normal",
+      "requiresNormalOnlyGroup": true,
+      "reason": "TCGplayer files World Championship deck cards under Normal, including cards with holo checklist slots.",
+      "source": "https://tcgcsv.com/tcgplayer/3/2282/prices"
+    },
+    {
+      "ruleID": "R8",
+      "groupId": 2374,
+      "productIds": [596519, 599654],
+      "physicalFinish": "cosmos",
+      "lane": "Reverse Holofoil",
+      "reason": "The captured product title identifies the slot as Reverse Cosmos Holo and TCGplayer sells it under Reverse Holofoil.",
+      "source": "https://tcgcsv.com/tcgplayer/3/2374/products"
+    }
+  ],
   "championshipTags": {
     "regional-championships": "(Regional Championships)",
     "city-championships": "(City Championships)",

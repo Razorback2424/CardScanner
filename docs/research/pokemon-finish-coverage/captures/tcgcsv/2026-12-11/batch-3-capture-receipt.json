@@ -1,0 +1,78 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "upstreamBuild": "2026-12-11T20:06:12+0000",
+  "sourceManifestSHA256": "2a962142d48937a6f2a6c256c0ce51ba46835b01c4cd87eadfbdf969d0819279",
+  "groups": [
+    {
+      "groupId": 23529,
+      "name": "SV: Shrouded Fable",
+      "abbreviation": "SFA",
+      "isSupplemental": false,
+      "publishedOn": "2024-08-02T00:00:00",
+      "modifiedOn": "2026-12-10T22:02:39.773",
+      "categoryId": 3
+    },
+    {
+      "groupId": 24382,
+      "name": "SVE: Scarlet & Violet Energies",
+      "abbreviation": "SVE",
+      "isSupplemental": false,
+      "publishedOn": "2023-03-31T00:00:00",
+      "modifiedOn": "2026-11-30T14:26:17.14",
+      "categoryId": 3
+    },
+    {
+      "groupId": 24461,
+      "name": "MEE: Mega Evolution Energies",
+      "abbreviation": "MEE",
+      "isSupplemental": false,
+      "publishedOn": "2025-09-26T00:00:00",
+      "modifiedOn": "2026-11-30T14:33:26.32",
+      "categoryId": 3
+    }
+  ],
+  "files": [
+    {
+      "byteCount": 29154,
+      "observedAt": "2026-12-12T05:10:53+00:00",
+      "payloadSHA256": "cd34280f8bc6252d8217eac00037cb2d7945ca980293664a4fa2cd1c8f6d516a",
+      "rawFile": "3-23529-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/23529/prices"
+    },
+    {
+      "byteCount": 155736,
+      "observedAt": "2026-12-12T05:10:53+00:00",
+      "payloadSHA256": "c2e5cb5a24c4f5a558c59bd82f7f75e1954500de52ecc143493d55e9276cf07a",
+      "rawFile": "3-23529-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/23529/products"
+    },
+    {
+      "byteCount": 8622,
+      "observedAt": "2026-12-12T05:10:58+00:00",
+      "payloadSHA256": "114bab593028a8fa05109b5b9bdb1fff661704d4cad2254db9184492ad971ef8",
+      "rawFile": "3-24382-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/24382/prices"
+    },
+    {
+      "byteCount": 27785,
+      "observedAt": "2026-12-12T05:10:58+00:00",
+      "payloadSHA256": "5100a3957ede1521f76678ab00585d06a5230d01c43daf22509b4de46528b9b3",
+      "rawFile": "3-24382-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/24382/products"
+    },
+    {
+      "byteCount": 4283,
+      "observedAt": "2026-12-12T05:10:59+00:00",
+      "payloadSHA256": "a6148d32351fecf6b4ec3b69e14ccf0d9651ddc0fdf12e37c95e4921a207355a",
+      "rawFile": "3-24461-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/24461/prices"
+    },
+    {
+      "byteCount": 14246,
+      "observedAt": "2026-12-12T05:10:58+00:00",
+      "payloadSHA256": "63b1ca2219aa9b7f421a6ad4e462b355384cafdd802e3a2e2149d5c33b8ce4b1",
+      "rawFile": "3-24461-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/24461/products"
+    }
+  ]
+}
