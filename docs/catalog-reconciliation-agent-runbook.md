@@ -157,24 +157,30 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
    It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
    and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.
    Since the v2 checklist migration (#161) that file is a publisher input: the
-   app reads the copy carried by the bundled or installed v2 revision. A new
-   certificate reaches users, and the app guard below, only through the next
-   signed Pokémon revision that carries it.
+   app reads the copy carried by the bundled or installed v2 revision. The app
+   build rebuilds the seed from these repository inputs and refuses to build
+   unless the result equals `TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`.
+   So a certificate change cannot merge alone. Build the next unsigned revision
+   with `python3 scripts/pokemon_catalog_v2.py candidate --repo . --with-market-mappings --review-id <id> --output-dir <SSD>`,
+   have the owner sign and publish it, and merge the certificate together with
+   the commit that bundles that signed `hosted-manifest.json`.
 4. Verify: `python3 -m unittest discover -s scripts/tests -p 'test_*pokemon*.py'`,
    then `xcodebuild -only-testing` for `VariantResolverTests` (it includes
    `testCertifiedFinishCoverageIsCompleteAndConsistent`, the guard that checks
    every certificate difference against cited evidence) and
-   `PokemonCatalogSliceC/D/FTests`. Those tests read the bundled seed, so for a
-   repository-only certificate also run `python3 scripts/catalog_parity.py pokemon --before <main checkout> --after .`
-   (only `finish-coverage.json` may differ) and `python3 scripts/pokemon_catalog_v2.py check --repo .`.
+   `PokemonCatalogSliceC/D/FTests`. Until the signed manifest is bundled, the
+   app build fails its seed check, so before signing also run
+   `python3 scripts/catalog_parity.py pokemon --before <main checkout> --after .`
+   (only `finish-coverage.json` may differ), `python3 scripts/pokemon_catalog_v2.py check --repo .`
+   and the candidate build above.
 
 **State (2026-12-11, branch `reconcile/pokemon-late-sm-holo-20261211`):** 23
 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open rows
 (`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). The
 `holo-normal-placeholder` convention closed 370 rows and opened none, and
 Unified Minds (`sm11`) is certified (`ledger-2-certified.json`, 3,486 rows).
-The certificate is in the repository and ships with the next signed Pokémon
-revision.
+The certificate is in the repository. Its PR merges only with the signed
+Pokémon revision 3 bundle; see step 3.
 
 | Reason | Rows |
 | --- | ---: |
