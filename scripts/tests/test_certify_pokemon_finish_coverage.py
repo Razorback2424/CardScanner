@@ -549,6 +549,71 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.fixture["prices"]["results"] = [row for row in self.fixture["prices"]["results"]
                                              if row["productId"] in products]
 
+    def subset_market(self, subset_number="RC1/RC25", extra_products=()):
+        self.keep_only("sample-001", products=(11,))
+        radiant = dict(self.fixture["snapshot"][0], providerID="sample-rc1", collectorNumber="RC1",
+                       name="Example Radiant", masterSetVariant={"id": "holo"})
+        self.fixture["snapshot"].append(radiant)
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        products = [{"productId": 70, "categoryId": 3, "groupId": 56, "name": "Example Radiant",
+                     "extendedData": [{"name": "Number", "value": subset_number}]},
+                    {"productId": 71, "categoryId": 3, "groupId": 56, "name": "Example One",
+                     "extendedData": [{"name": "Number", "value": "1/4"}]}, *extra_products]
+        prices = [{"productId": row["productId"], "subTypeName": "Holofoil", "marketPrice": 2.0} for row in products]
+        market = self.market({56: {"name": "Sample Set: Radiant Collection",
+                                   "products": {"success": True, "errors": [], "results": products},
+                                   "prices": {"success": True, "errors": [], "results": prices}}})
+        market.documents[3] = {"groups": {"success": True, "errors": [], "results": market.groups}}
+        return market
+
+    def review_subset(self, **overrides):
+        entry = {"setID": "sample", "groupID": 56, "groupName": "Sample Set: Radiant Collection",
+                 "numberPrefix": "RC", "reason": "The subset is sold in its own group.", **overrides}
+        coverage.write_json(self.root / coverage.GROUP_LINKS, {"links": [], "subsetGroups": [entry]})
+
+    def test_subset_group_adds_only_its_prefixed_numbers_and_certifies(self):
+        market = self.subset_market()
+        _, rows = self.batch(market)
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-rc1", "unmatchedMarket")],
+                         "Without a reviewed subset group the subset card has no product")
+        self.review_subset()
+        result, rows = self.batch(market, revision="subset")
+        self.assertEqual((result["newlyCertified"], rows), (["sample"], []),
+                         "Group 56's unprefixed 1/4 product is ignored, not compared")
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["tcgplayerSubsetGroups"], [{"groupID": 56, "numberPrefix": "RC"}])
+        self.assertEqual(certificate["cards"]["sample-rc1"], ["holo"])
+        archived = coverage.capture_directory(self.root, "sample", "subset")
+        replayed = coverage.replay(self.root, archived)["sets"]["sample@subset"]
+        self.assertEqual(replayed["cardRows"]["sample-rc1"]["replay"]["status"], "agree")
+
+    def test_subset_group_refuses_collisions_renames_and_unreviewed_evidence(self):
+        self.review_subset()
+        market = self.subset_market(extra_products=[{"productId": 72, "categoryId": 3, "groupId": 56,
+            "name": "Example Radiant", "extendedData": [{"name": "Number", "value": "RC1/RC25"}]}])
+        market.documents[55]["products"]["results"].append({"productId": 73, "categoryId": 3, "groupId": 55,
+            "name": "Example Radiant", "extendedData": [{"name": "Number", "value": "RC1/RC25"}]})
+        with self.assertRaisesRegex(ValueError, "also sold in the main group"):
+            self.batch(market)
+
+        self.setUp()
+        self.review_subset(groupName="Renamed")
+        with self.assertRaisesRegex(ValueError, "no longer uniquely named"):
+            self.batch(self.subset_market())
+
+        self.setUp()
+        self.review_subset(numberPrefix="rc")
+        with self.assertRaisesRegex(ValueError, "Invalid reviewed subset group"):
+            self.batch(self.subset_market())
+
+        self.setUp()
+        market = self.subset_market()
+        self.review_subset()
+        coverage.report(self.root, "sample", 55, market.fetch, revision="subset")
+        self.review_subset(numberPrefix="SV")
+        with self.assertRaisesRegex(ValueError, "subset groups differ"):
+            coverage.certify(self.root, "sample", revision="subset")
+
     def test_report_all_ledgers_each_pending_card_with_one_reason_and_writes_nothing(self):
         coverage_path = self.snapshot / "finish-coverage.json"
         before = coverage_path.read_bytes()

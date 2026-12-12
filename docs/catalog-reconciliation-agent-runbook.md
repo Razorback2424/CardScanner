@@ -90,7 +90,7 @@ catalog less accurate or less stable.
 | Game | Last measured | Open | Next target |
 | --- | --- | --- | --- |
 | [One Piece](#one-piece) | Revision 8 candidate after the stamped-finish upgrade, 2026-12-07 | 2 rows in the revision 8 ledger; OP-18 118 of 119 cards certified | Sign revision 8; Sleeptids convention |
-| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 2,623 rows; 43 certified sets | Radiant Collection subset groups for `bw11` and `g1` |
+| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 2,566 rows; 44 certified sets | Basic Energy research; stamps; EX sets |
 | [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
 | [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
 | [Magic](#magic) | Never reconciled | No ledger yet | Build the first Magic ledger |
@@ -174,10 +174,10 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
    (only `finish-coverage.json` may differ), `python3 scripts/pokemon_catalog_v2.py check --repo .`
    and the candidate build above.
 
-**State (2026-12-12, branch `reconcile/pokemon-sm-secret-rares-20261212`):**
-43 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open
+**State (2026-12-12, branch `reconcile/pokemon-subset-groups-20261212`):**
+44 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open
 rows (`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). Three
-conventions brought it to 2,623:
+conventions and one group link brought it to 2,566:
 - `holo-normal-placeholder` closed 370 rows and certified Unified Minds
   (`sm11`), in [PR #233](https://github.com/Razorback2424/CardScanner/pull/233).
 - `market-title-labels` and the Shiny Vault number label closed 281 rows and
@@ -193,6 +193,8 @@ conventions brought it to 2,623:
   rows and opened none. The holo cases there are all gold or rainbow secret
   rares. It certified Shining Legends, Forbidden Light and Dragon Majesty
   (`ledger-10-certified.json`).
+- Reviewed Radiant Collection subset groups for `bw11` and `g1` closed 57 rows
+  and opened none. It certified Legendary Treasures (`ledger-12-certified.json`).
 
 The certificates are in the repository. These PRs merge only with the
 signed Pokémon revision 3 bundle; see step 3.
@@ -203,22 +205,19 @@ signed Pokémon revision 3 bundle; see step 3.
 | `parallelFinishNotListed` | 785 |
 | `unmatchedMarketProduct` | 182 |
 | `standardFinishNotListed` | 166 |
-| `unmatchedMarket` | 153 |
 | `artworkFamily` | 146 |
+| `unmatchedMarket` | 140 |
 | `ambiguousMarketGroup` | 134 |
-| `normalNeedsReview` | 88 |
 | `marketExtraLane` | 67 |
+| `normalNeedsReview` | 44 |
 | `noMarketGroup` | 42 |
 | `finishConflict` | 12 |
 
 **Next targets:**
-1. **Radiant Collection subset groups.** All 25 `bw11` rows and 32 of the 35
-   `g1` rows are `RC` cards with no matched product. TCGplayer sells them in
-   separate groups: `Legendary Treasures: Radiant Collection` (1465) and
-   `Generations: Radiant Collection` (1729). A certificate compares one group
-   today. Supporting a reviewed subset group touches `report`, `replay`,
-   `certify`, the batch path and the certificate's group field. The app never
-   reads that field, and the v2 seed carries the file as bytes.
+1. **Market mappings for subset groups.** `pokemon_market_mapping_expansion.py`
+   binds each certified set to its `tcgplayerGroupID` only, so Legendary
+   Treasures `RC` cards get no market mapping from group 1465 yet. Teach it to
+   read `tcgplayerSubsetGroups` with the same prefix limit.
 2. **Basic Energy, checked 2026-12-12 and left open.**
    - `sve` requires Poké Ball, cosmos, tinsel and stamped lanes that TCGplayer
      does not sell.
@@ -483,6 +482,7 @@ The current state is in each game's section above.
 | 2026-12-12 | Pokémon | Market title labels, second pass (40 sets) | 3,205 → 2,809 (same capture); `bw6` and `swsh12.5` certified, 288 cards |
 | 2026-12-12 | Pokémon | Audited Normal placeholder | 2,809 → 2,739 (same capture); `dc1`, `dv1`, `ru1`, `xy12` certified, 184 cards |
 | 2026-12-12 | Pokémon | Placeholder rules for `sm3.5`, `sm6`, `sm7.5` | 2,739 → 2,623 (same capture); three sets certified, 302 cards |
+| 2026-12-12 | Pokémon | Radiant Collection subset groups | 2,623 → 2,566 (same capture); `bw11` certified, 140 cards |
 
 ## Evidence on the SSD
 
@@ -491,7 +491,7 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 | Game | Folders |
 | --- | --- |
 | One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/`, `OnePieceOP18Certify-20261202/` (complete TCGCSV and Bandai captures, coverage and certification reports) |
-| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–10, unsigned revision 3 candidates) |
+| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–12, unsigned revision 3 candidates) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
 | Magic | None yet |

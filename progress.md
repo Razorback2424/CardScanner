@@ -1,3 +1,12 @@
+# 2026-12-12 — Pokémon certification: Radiant Collection subset groups; Legendary Treasures certified
+
+- Cause: TCGdex keeps the Radiant Collection (`RC` numbers) inside Legendary Treasures and Generations, but TCGplayer sells it in separate groups, and a certificate compared one group.
+- Change: reviewed `subsetGroups` in `publisher/pokemon-finish-coverage-groups.json`. Each pins the group's exact name and the `RC` number prefix; only prefixed products are added, and a number sold in both groups stops the set. Reports keep the subset group's bytes, certification checks them against the reviewed file, and the certificate records `tcgplayerSubsetGroups`, which the app's decoder ignores. Two new tests.
+- Measured on the same 2026-12-11 capture: 2,623 → 2,566 open rows, 57 closed and 0 opened. Legendary Treasures is certified (140 cards); 44 sets. Generations keeps three real blockers.
+- Verification: Pokémon script tests 119 OK. Parity shows only `finish-coverage.json` changed (157 sets, 32,428 printings). The v2 check is lossless and the unsigned revision 3 candidate builds. The guard mirror passes all 140 cards.
+- Follow-up: market-mapping expansion still reads only the main group.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`.
+
 # 2026-12-12 — Pokémon certification: Shining Legends, Forbidden Light and Dragon Majesty certified
 
 - Cause: these three sets were left out of the holo placeholder rule as a precaution. Their 27 lone-Normal holo cards turned out to be all gold or rainbow secret rares, and their 87 Normal-review rows have the audited-placeholder shape (audit lists holo, flags Normal; market sells only holo).
