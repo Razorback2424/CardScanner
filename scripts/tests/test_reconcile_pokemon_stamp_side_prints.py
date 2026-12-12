@@ -5,7 +5,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from reconcile_pokemon_stamp_side_prints import RULES, Slot, approved_corrections, open_slots, product_index, reconcile
+from reconcile_pokemon_stamp_side_prints import (RULES, Slot, approved_corrections, open_slots, product_index,
+                                                 reconcile, validate_policy)
 
 
 POLICY = json.loads(RULES.read_bytes())
@@ -57,8 +58,10 @@ class StampSidePrintTests(unittest.TestCase):
         self.assertEqual([row["productId"] for row in result["candidates"]], [1, 2])
 
     def test_retailer_spellings_follow_slot_lane_and_exclude_metal_cards(self):
-        for stamp, tags in POLICY["retailerTags"].items():
+        for stamp, spec in POLICY["retailerTags"].items():
             slot = Slot("sv03", "sv03-130", "130", "Umbreon", f"pokemonStamp|reverse|{stamp}|")
+            tags = [f"({store} {suffix})".replace(" )", ")") for store in spec["stores"] for suffix in spec["suffixes"]]
+            tags += [tag.upper().replace(" ", "") for tag in tags]
             for tag in tags:
                 with self.subTest(tag=tag):
                     match = product(1, 2374, f"Umbreon - 130/197 {tag}", "130/197", "Reverse Holofoil")
@@ -141,10 +144,15 @@ class StampSidePrintTests(unittest.TestCase):
         slot = Slot("sv02", "sv02-012", "012", "Sprigatito", "pokemonStamp|normal|horizons|")
         captured = product(602874, 2374, "Sprigatito (Horizons Stamp)", "012", "Reverse Holofoil")
         row = {"productId": 602874, "groupId": 2374, "providerLane": "Reverse Holofoil",
-               "expectedTitle": captured["name"], "laneOverride": {"reason": "Provider bucket", "source": ""}}
+               "expectedTitle": captured["name"],
+               "laneOverride": {"lane": "Reverse Holofoil", "reason": "Provider bucket", "source": ""}}
         self.assertEqual(run([slot], captured, mappings={slot.identity: row})[slot.identity]["reason"],
                          "laneOverrideRequired")
         row["laneOverride"]["source"] = "https://tcgcsv.com/tcgplayer/3/2374/prices"
+        row["laneOverride"]["lane"] = "Holofoil"
+        self.assertEqual(run([slot], captured, mappings={slot.identity: row})[slot.identity]["reason"],
+                         "laneOverrideRequired")
+        row["laneOverride"]["lane"] = "Reverse Holofoil"
         accepted = run([slot], captured, mappings={slot.identity: row})[slot.identity]
         self.assertEqual(accepted["binding"]["laneOverride"], row["laneOverride"])
         self.assertEqual(accepted["physicalFinish"], "normal")
@@ -194,6 +202,49 @@ class StampSidePrintTests(unittest.TestCase):
         outcomes = {row["variantID"]: row for row in report.values()}
         self.assertEqual(outcomes["pokemonStamp|reverse|player-rewards-program|"]["reason"], "laneOverrideRequired")
         self.assertEqual(outcomes["pokemonStamp|reverse|thank-you|"]["binding"]["productId"], 2)
+
+    def test_retailer_tags_do_not_match_another_store(self):
+        slot = Slot("sv03", "sv03-130", "130", "Umbreon", "pokemonStamp|reverse|gamestop|")
+        for title in ("Umbreon - 130/197 (EB Games Exclusive)", "Umbreon - 130/197 (GameStop Metal Card)",
+                      "Umbreon - 130/197 (Best Buy Exclusive)"):
+            with self.subTest(title=title):
+                other = product(1, 2374, title, "130/197", "Reverse Holofoil")
+                self.assertEqual(run([slot], other)[slot.identity]["reason"], "ruleNoProduct")
+
+    def test_level_suffix_is_ignored_on_both_sides_and_nothing_else(self):
+        slot = Slot("dp6", "dp6-91", "91", "Dratini", "pokemonStamp|normal|city-championships|")
+        level = product(1, 1539, "Dratini Lv. 12 - 91/146 (City Championships)", "91/146", "Normal")
+        self.assertEqual(run([slot], level)[slot.identity]["binding"]["productId"], 1)
+        lv_x = product(2, 1539, "Dratini LV.X - 91/146 (City Championships)", "91/146", "Normal")
+        self.assertEqual(run([slot], lv_x)[slot.identity]["reason"], "ruleNoProduct")
+
+    def test_policy_lane_overrides_need_lane_reason_and_source(self):
+        validate_policy(POLICY)
+        for missing in ("lane", "reason", "source"):
+            with self.subTest(missing=missing):
+                policy = json.loads(RULES.read_bytes())
+                del policy["laneOverrides"][0][missing]
+                with self.assertRaisesRegex(ValueError, "lane override"):
+                    validate_policy(policy)
+        policy = json.loads(RULES.read_bytes())
+        policy["singleApprovals"][0]["keys"].append("xy1-1/not-a-single")
+        with self.assertRaisesRegex(ValueError, "single approval"):
+            validate_policy(policy)
+
+    def test_approved_correction_without_a_rule_binds_only_its_named_product(self):
+        slot = Slot("sv02", "sv02-099", "099", "Example", "pokemonStamp|normal|unlisted-stamp|")
+        row = {"cardID": slot.card_id, "name": slot.name, "slot": slot.variant, "fromFinish": "normal",
+               "toFinish": "reverse", "correctedVariantID": "pokemonStamp|reverse|unlisted-stamp|",
+               "groupId": 2374, "productId": 7, "matchedTitle": "Example - 099/193 (Stamp)",
+               "capturedLanes": ["Reverse Holofoil"], "sources": ["capture"]}
+        decision = {"version": 1, "approval": {"approvedBy": "Reviewer", "approvedAt": "2026-12-12T00:00:00Z",
+                                               "approvalText": "Approved"}, "entries": [row]}
+        corrections = approved_corrections(decision, {slot.identity: slot}, {})
+        named = product(7, 2374, row["matchedTitle"], "099/193", "Reverse Holofoil")
+        other = product(8, 2374, "Example - 099/193 (Other Stamp)", "099/193", "Reverse Holofoil")
+        result = run([slot], named, other, corrections=corrections)[slot.identity]
+        self.assertEqual((result["ruleID"], result["binding"]["productId"]), ("correction", 7))
+        self.assertEqual(run([slot], other, corrections=corrections)[slot.identity]["reason"], "ruleNoProduct")
 
 
 if __name__ == "__main__":

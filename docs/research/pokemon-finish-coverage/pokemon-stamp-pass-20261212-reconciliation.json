@@ -1,0 +1,661 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchA": {
+      "evaluated": 1395,
+      "closed": 1171,
+      "open": 224
+    },
+    "afterStampPass": {
+      "evaluated": 1395,
+      "closed": 1199,
+      "open": 196
+    },
+    "openSlotsWithoutRule": 1100
+  },
+  "evaluatedCountExplanation": "1,387 to 1,395: the eight Yellow A alternates (g1-28a, sm4-63a, xy3-55a, xy4-24a, xy4-65a, xy6-77a, xy10-43a, xy10-54a) were open normal slots with no rule. The finish corrections approved 2026-12-12T10:35:02Z relabel them holo, which the yellowA rule (group 1938) evaluates. No slot was created; they moved from the unevaluated open rows into the report.",
+  "transitions": [
+    {
+      "identity": "dp1-103/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 177130,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "dp2-21/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 83734,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "dp3-31/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 219028,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "dp5-20/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 93312,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "dp5-24/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 93313,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex1-93/cosmos",
+      "before": "ruleAmbiguous",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 562023,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex1-94/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 599734,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex10-29/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 97708,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex14-14/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 174489,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex14-27/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 177124,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex14-28/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 177125,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex16-14/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 177120,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex2-93/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 228157,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex7-15/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 97956,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex7-20/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 97957,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex8-16/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 174493,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "ex8-22/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 43053,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "hgss2-26/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 125049,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "pl2-20/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 125052,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "pl3-15/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 95826,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "pl3-35/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 125074,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "sv02-012/pokemonStamp|normal|horizons|",
+      "before": "laneOverrideRequired",
+      "ruleBefore": "single",
+      "ruleAfter": "single",
+      "productId": 602874,
+      "lane": "Reverse Holofoil",
+      "decision": "D2 finish correction"
+    },
+    {
+      "identity": "sv02-111/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 610123,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "sv03.5-001/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 587935,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "sv03.5-007/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 587937,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "sv03.5-025/cosmos",
+      "before": "ruleNoProduct",
+      "ruleBefore": "R8",
+      "ruleAfter": "single",
+      "productId": 587938,
+      "lane": "Holofoil",
+      "decision": "D1 R8 single"
+    },
+    {
+      "identity": "sv03.5-025/pokemonStamp|normal|snowflake|",
+      "before": "laneOverrideRequired",
+      "ruleBefore": "R9",
+      "ruleAfter": "R9",
+      "productId": 650942,
+      "lane": "Holofoil",
+      "decision": "D2 finish correction"
+    },
+    {
+      "identity": "swsh3-110/pokemonStamp|normal|thank-you|",
+      "before": "laneOverrideRequired",
+      "ruleBefore": "single",
+      "ruleAfter": "single",
+      "productId": 228310,
+      "lane": "Reverse Holofoil",
+      "decision": "D2 finish correction"
+    }
+  ],
+  "byRule": {
+    "R1": {
+      "closed": 619,
+      "open": 56
+    },
+    "R10": {
+      "closed": 25,
+      "open": 7
+    },
+    "R11": {
+      "closed": 25,
+      "open": 17
+    },
+    "R2": {
+      "closed": 21,
+      "open": 2
+    },
+    "R3": {
+      "closed": 12,
+      "open": 0
+    },
+    "R4": {
+      "closed": 42,
+      "open": 5
+    },
+    "R5": {
+      "closed": 13,
+      "open": 19
+    },
+    "R6": {
+      "closed": 85,
+      "open": 6
+    },
+    "R7": {
+      "closed": 208,
+      "open": 2
+    },
+    "R8": {
+      "closed": 50,
+      "open": 81
+    },
+    "R9": {
+      "closed": 22,
+      "open": 0
+    },
+    "batch3": {
+      "closed": 24,
+      "open": 0
+    },
+    "single": {
+      "closed": 45,
+      "open": 1
+    },
+    "yellowA": {
+      "closed": 8,
+      "open": 0
+    }
+  },
+  "sectionCNotClosed": [
+    {
+      "identity": "pl3-5/league",
+      "productId": 164206,
+      "capturedTitle": "Garchomp - 5/147 (Championship Promo)",
+      "reason": "R4 requires the (League Promo) tag; the captured title carries another tag. Left open rather than widen R4."
+    },
+    {
+      "identity": "pl3-59/league",
+      "productId": 164202,
+      "capturedTitle": "Gabite - 59/147 (Championship Promo)",
+      "reason": "R4 requires the (League Promo) tag; the captured title carries another tag. Left open rather than widen R4."
+    },
+    {
+      "identity": "pl3-106/league",
+      "productId": 164209,
+      "capturedTitle": "Gible - 106/147 (Championship Promo)",
+      "reason": "R4 requires the (League Promo) tag; the captured title carries another tag. Left open rather than widen R4."
+    },
+    {
+      "identity": "pl2-98/league",
+      "productId": 246417,
+      "capturedTitle": "Volkner's Philosophy - 98/111 (Player Reward)",
+      "reason": "R4 requires the (League Promo) tag; the captured title carries another tag. Left open rather than widen R4."
+    }
+  ],
+  "group2282": {
+    "products": 2002,
+    "lanes": {
+      "Normal": 1955
+    },
+    "productsWithoutPrice": 47,
+    "otherLanes": 0
+  },
+  "r7ClosuresWithoutDeckTag": [
+    {
+      "identity": "bw1-19/normal",
+      "productId": 155560,
+      "matchedTitle": "Emboar - 19/114"
+    },
+    {
+      "identity": "bw1-31/normal",
+      "productId": 204232,
+      "matchedTitle": "Samurott - 31/114"
+    },
+    {
+      "identity": "bw1-71/normal",
+      "productId": 235686,
+      "matchedTitle": "Zoroark - 71/114"
+    },
+    {
+      "identity": "bw11-15/normal",
+      "productId": 177165,
+      "matchedTitle": "Virizion - 15/113"
+    },
+    {
+      "identity": "bw11-90/normal",
+      "productId": 213291,
+      "matchedTitle": "Zoroark - 90/113"
+    },
+    {
+      "identity": "bw4-20/normal",
+      "productId": 84165,
+      "matchedTitle": "Chandelure - 20/99"
+    },
+    {
+      "identity": "bw5-66/normal",
+      "productId": 217632,
+      "matchedTitle": "Krookodile - 66/108"
+    },
+    {
+      "identity": "bw6-28/normal",
+      "productId": 91393,
+      "matchedTitle": "Milotic - 28/124"
+    },
+    {
+      "identity": "bw6-52/normal",
+      "productId": 133796,
+      "matchedTitle": "Sigilyph - 52/124"
+    },
+    {
+      "identity": "bw8-46/normal",
+      "productId": 168356,
+      "matchedTitle": "Magnezone (Team Plasma) - 46/135"
+    },
+    {
+      "identity": "bw9-31/normal",
+      "productId": 224354,
+      "matchedTitle": "Kyurem - 31/116"
+    },
+    {
+      "identity": "bw9-64/normal",
+      "productId": 158738,
+      "matchedTitle": "Umbreon - 64/116"
+    },
+    {
+      "identity": "dp4-6/normal",
+      "productId": 168358,
+      "matchedTitle": "Porygon-Z - 6/106"
+    },
+    {
+      "identity": "ex10-13/normal",
+      "productId": 557367,
+      "matchedTitle": "Slowbro - 13/115"
+    },
+    {
+      "identity": "ex10-4/normal",
+      "productId": 557368,
+      "matchedTitle": "Feraligatr - 4/115"
+    },
+    {
+      "identity": "hgss3-10/normal",
+      "productId": 125045,
+      "matchedTitle": "Umbreon - 10/90"
+    },
+    {
+      "identity": "hgss4-5/normal",
+      "productId": 125069,
+      "matchedTitle": "Mamoswine - 5/102"
+    },
+    {
+      "identity": "hgss4-6/normal",
+      "productId": 125072,
+      "matchedTitle": "Nidoking - 6/102"
+    },
+    {
+      "identity": "me01-010/normal",
+      "productId": 657454,
+      "matchedTitle": "Meganium - 010/132"
+    },
+    {
+      "identity": "me01-064/normal",
+      "productId": 657455,
+      "matchedTitle": "Xerneas - 064/132"
+    },
+    {
+      "identity": "me01-073/normal",
+      "productId": 657456,
+      "matchedTitle": "Hariyama - 073/132"
+    },
+    {
+      "identity": "me02-014/normal",
+      "productId": 664004,
+      "matchedTitle": "Moltres - 014/094"
+    },
+    {
+      "identity": "me02-045/normal",
+      "productId": 664005,
+      "matchedTitle": "Zacian - 045/094"
+    },
+    {
+      "identity": "me02-053/normal",
+      "productId": 664006,
+      "matchedTitle": "Flygon - 053/094"
+    },
+    {
+      "identity": "me02-068/normal",
+      "productId": 663937,
+      "matchedTitle": "Toxtricity - 068/094"
+    },
+    {
+      "identity": "pl4-5/normal",
+      "productId": 125055,
+      "matchedTitle": "Luxray - 5/99"
+    },
+    {
+      "identity": "sm10-25/normal",
+      "productId": 215491,
+      "matchedTitle": "Volcanion - 25/214"
+    },
+    {
+      "identity": "sm10-76/normal",
+      "productId": 220743,
+      "matchedTitle": "Mew - 76/214"
+    },
+    {
+      "identity": "sm11-66/normal",
+      "productId": 216714,
+      "matchedTitle": "Eelektross - 66/236"
+    },
+    {
+      "identity": "sm12-204/normal",
+      "productId": 201953,
+      "matchedTitle": "Rosa - 204/236"
+    },
+    {
+      "identity": "sm8-97/normal",
+      "productId": 200553,
+      "matchedTitle": "Giratina - 97/214"
+    },
+    {
+      "identity": "sm9-40/normal",
+      "productId": 200378,
+      "matchedTitle": "Zapdos - 40/181"
+    },
+    {
+      "identity": "sm9-99/normal",
+      "productId": 200377,
+      "matchedTitle": "Jirachi - 99/181"
+    },
+    {
+      "identity": "sv03-062/normal",
+      "productId": 515291,
+      "matchedTitle": "Palafin - 062/197"
+    },
+    {
+      "identity": "sv03-072/normal",
+      "productId": 515290,
+      "matchedTitle": "Toxtricity - 072/197"
+    },
+    {
+      "identity": "sv03-085/normal",
+      "productId": 515288,
+      "matchedTitle": "Togekiss"
+    },
+    {
+      "identity": "sv05-041/normal",
+      "productId": 543956,
+      "matchedTitle": "Feraligatr - 041/162"
+    },
+    {
+      "identity": "sv05-062/normal",
+      "productId": 543961,
+      "matchedTitle": "Iron Thorns - 062/162"
+    },
+    {
+      "identity": "sv05-084/normal",
+      "productId": 543959,
+      "matchedTitle": "Relicanth - 084/162"
+    },
+    {
+      "identity": "sv05-119/normal",
+      "productId": 543957,
+      "matchedTitle": "Koraidon - 119/162"
+    },
+    {
+      "identity": "sv05-121/normal",
+      "productId": 543960,
+      "matchedTitle": "Miraidon - 121/162"
+    },
+    {
+      "identity": "sv06-033/normal",
+      "productId": 551684,
+      "matchedTitle": "Infernape - 033/167"
+    },
+    {
+      "identity": "sv06-053/normal",
+      "productId": 551685,
+      "matchedTitle": "Froslass - 053/167"
+    },
+    {
+      "identity": "sv06-095/normal",
+      "productId": 551686,
+      "matchedTitle": "Munkidori - 095/167"
+    },
+    {
+      "identity": "sv06-096/normal",
+      "productId": 552442,
+      "matchedTitle": "Fezandipiti - 096/167"
+    },
+    {
+      "identity": "sv06-111/normal",
+      "productId": 551683,
+      "matchedTitle": "Okidogi - 111/167"
+    },
+    {
+      "identity": "sv07-003/normal",
+      "productId": 576968,
+      "matchedTitle": "Ledian - 003/142"
+    },
+    {
+      "identity": "sv07-119/normal",
+      "productId": 576969,
+      "matchedTitle": "Bouffalant - 119/142"
+    },
+    {
+      "identity": "sv08-014/normal",
+      "productId": 594469,
+      "matchedTitle": "Rabsca"
+    },
+    {
+      "identity": "sv08-038/normal",
+      "productId": 594470,
+      "matchedTitle": "Gouging Fire - 038/191"
+    },
+    {
+      "identity": "sv09-055/normal",
+      "productId": 629834,
+      "matchedTitle": "Iono's Kilowattrel - 055/159"
+    },
+    {
+      "identity": "sv09-128/normal",
+      "productId": 629760,
+      "matchedTitle": "Noivern"
+    },
+    {
+      "identity": "sv10-020/normal",
+      "productId": 682473,
+      "matchedTitle": "Team Rocket's Spidops - 020/182"
+    },
+    {
+      "identity": "swsh4-121/normal",
+      "productId": 270101,
+      "matchedTitle": "Dialga - 121/185"
+    },
+    {
+      "identity": "swsh7-16/normal",
+      "productId": 247422,
+      "matchedTitle": "Eldegoss - 016/203"
+    },
+    {
+      "identity": "xy2-68/normal",
+      "productId": 236076,
+      "matchedTitle": "Carbink - 68/106"
+    },
+    {
+      "identity": "xy3-58/normal",
+      "productId": 233375,
+      "matchedTitle": "Landorus - 58/111"
+    },
+    {
+      "identity": "xy6-57/normal",
+      "productId": 131316,
+      "matchedTitle": "Salamence - 57/108"
+    },
+    {
+      "identity": "xy7-12/normal",
+      "productId": 131312,
+      "matchedTitle": "Virizion - 12/98"
+    }
+  ],
+  "held": "Section E of the 2026-12-12 brief: not applied."
+}

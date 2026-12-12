@@ -54,8 +54,16 @@ def title_parts(title):
     return {card_name(title), with_labels}, frozenset(tags)
 
 
+LEVEL_SUFFIX = re.compile(r"\s+lv\.?\s*\d+$")
+
+
+def without_level(names_found):
+    """Diamond & Pearl titles can carry the card's level ("Giratina Lv. 70"); the checklist name does not."""
+    return names_found | {LEVEL_SUFFIX.sub("", name) for name in names_found}
+
+
 def names(title):
-    return {card_name(title)} | title_parts(title)[0]
+    return without_level({card_name(title)} | title_parts(title)[0])
 
 
 @dataclass(frozen=True)
@@ -134,7 +142,7 @@ def rule_for(slot, policy, deck_scope, set_groups):
             or card in {"sv02-053", "sv04-037"} and stamp == "cosmos"):
         return Rule("R9", (2374,), "Holofoil", ("(Holiday Calendar)",))
     if stamp in policy["retailerTags"]:
-        return Rule("R10", (2374,), PHYSICAL_LANES.get(finish), tuple(policy["retailerTags"][stamp]))
+        return Rule("R10", (2374,), PHYSICAL_LANES.get(finish), tuple(sorted(retailer_forms(policy["retailerTags"][stamp]))))
     championships = {"ex": (1539,), "dp": (1423, 1539), "swsh": (1539,)}
     competition = set(stamp.split(",")) - {"staff"}
     if era in championships and competition <= policy["championshipTags"].keys() and len(competition) == 1:
@@ -151,11 +159,21 @@ def product_index(products):
     for product in products.values():
         if product["numberSource"] == "marketField" and product["singleCardCandidate"]:
             title_names, tags = title_parts(product["name"])
+            title_names = without_level(title_names)
             number = number_parts(product["number"])[0]
             if number:
                 for name in title_names:
                     index[product["groupID"], number, name].append((product, tags))
     return index
+
+
+def store_tag(tag):
+    """A retailer tag with case and spacing collapsed: (Game Stop Promo) and (GameStop promo) compare equal."""
+    return re.sub(r"[\s()\[\]]", "", tag.casefold())
+
+
+def retailer_forms(spec):
+    return {store_tag(f"{store} {suffix}") for store in spec["stores"] for suffix in spec["suffixes"]}
 
 
 def championship_tag(tag):
@@ -182,7 +200,7 @@ def eligible_products(slot, rule, index):
                         continue
                 required = set(tag.casefold() for tag in rule.tags)
                 if rule.id == "R10":
-                    tag_matches = bool(required & tags)
+                    tag_matches = bool(required & {store_tag(tag) for tag in tags})
                 elif rule.id == "R11":
                     tag_matches = {championship_tag(tag) for tag in required} <= {championship_tag(tag) for tag in tags}
                 else:
@@ -246,6 +264,25 @@ def assess(slot, rule, index, capture_id):
     if rule.id == "R8" and tags - {"(cracked ice holo)", "(cosmos holo)", "(reverse cosmos holo)"}:
         return {"reason": "ruleNoProduct", "candidates": candidates}
     return {"binding": match}
+
+
+def validate_policy(policy):
+    lanes = set(STANDARD_LANES.values())
+    for override in policy.get("laneOverrides", ()):
+        if not valid_override(override) or override["lane"] not in lanes:
+            raise ValueError(f"A lane override needs {{lane, reason, source}}: {override}")
+    for key, single in policy["singles"].items():
+        group, product, lane, *tags = single
+        if (type(group) is not int or type(product) is not int or lane not in lanes
+                or not all(isinstance(tag, str) and tag[0] in "([" for tag in tags)):
+            raise ValueError(f"Invalid single {key}")
+    for spec in policy["retailerTags"].values():
+        if not spec.get("stores") or "suffixes" not in spec:
+            raise ValueError("Retailer tags need stores and suffixes")
+    for approval in policy.get("singleApprovals", ()):
+        missing = set(approval["keys"]) - policy["singles"].keys()
+        if missing or not all(approval.get(field) for field in ("approvedBy", "approvals", "source")):
+            raise ValueError(f"Invalid single approval: {sorted(missing)}")
 
 
 def checklist_slots(root):
@@ -347,18 +384,26 @@ def batch3_mappings(document, slots):
     return mappings
 
 
+OVERRIDE_FIELDS = ("lane", "reason", "source")
+
+
+def valid_override(override):
+    return isinstance(override, dict) and all(isinstance(override.get(key), str) and override[key].strip()
+                                              for key in OVERRIDE_FIELDS)
+
+
 def lane_override(finish, match, explicit, policy, group_lanes):
+    """The schema field {lane, reason, source} that permits a provider lane other than the physical finish's."""
     if explicit and all(explicit[key] == match[key] for key in ("productId", "groupId")):
         override = explicit.get("laneOverride")
-        if override and explicit["providerLane"] == match["lane"]:
-            if all(isinstance(override.get(key), str) and override[key].strip() for key in ("reason", "source")):
-                return {key: override[key] for key in ("reason", "source")}
+        if valid_override(override) and override["lane"] == explicit["providerLane"] == match["lane"]:
+            return {key: override[key] for key in OVERRIDE_FIELDS}
     for override in policy.get("laneOverrides", ()):
         if (override["physicalFinish"] == finish
                 and all(override[key] == match[key] for key in ("ruleID", "groupId", "lane"))
                 and ("productIds" not in override or match["productId"] in override["productIds"])
                 and (not override.get("requiresNormalOnlyGroup") or group_lanes.get(match["groupId"]) == {"Normal"})):
-            return {key: override[key] for key in ("reason", "source")}
+            return {key: override[key] for key in OVERRIDE_FIELDS}
     return None
 
 
@@ -375,6 +420,10 @@ def reconcile(slots, index, policy, capture_id, previous, set_groups, *, mapping
         rule = rule_for(slot, policy, scope, set_groups)
         if correction and rule is None and correction["groupId"] == 1938 and slot.variant == "holo":
             rule = Rule("yellowA", (correction["groupId"],), "Holofoil")
+        elif correction and rule is None:
+            # An approved correction names its product; the lane follows the corrected physical finish.
+            rule = Rule("correction", (correction["groupId"],), PHYSICAL_LANES.get(slot.treatment[0]),
+                        product_id=correction["productId"])
         if correction and rule is None:
             raise ValueError(f"Finish correction has no matching rule: {identity}")
         if explicit and (rule is None or rule.id != "R8"):
@@ -515,6 +564,7 @@ def main():
     args = parser.parse_args()
     policy_bytes = RULES.read_bytes()
     policy = json.loads(policy_bytes)
+    validate_policy(policy)
     with args.open_csv.open(encoding="utf-8", newline="") as source:
         manifest, cards = checklist_slots(args.checklist)
         slots = open_slots(source, manifest, cards, policy)
@@ -569,7 +619,9 @@ def main():
             counts["existenceOnly"] += 1
         if reason:
             rows.append(catalog_exceptions.row("pokemon", result["setID"], identity, reason, evidence=result))
-    report = {"version": 1, "source": source, "summary": summary, "slots": results}
+    # Open-row slots with no rule are not evaluated and are not in `slots`.
+    report = {"version": 1, "source": source, "summary": summary, "slots": results,
+              "openSlotsWithoutRule": len(slots.keys() - results.keys())}
     if batch3:
         report["batch3Review"] = review_batch3(batch3, slots, products, results)
     if correction_document:

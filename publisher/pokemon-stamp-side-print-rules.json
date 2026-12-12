@@ -38,8 +38,14 @@
   },
   "playerAliases": {"ross-cawthorn": "ross-cawthon"},
   "retailerTags": {
-    "gamestop": ["(GameStop Exclusive)", "(GameStop Promo)", "(GameStop)", "(Game Stop)"],
-    "eb-games": ["(EB Games Exclusive)", "(EBGames Exclusive)", "(EB Games Promo)", "(EB Games)", "(EB Games Exclusive APAC)"]
+    "gamestop": {
+      "stores": ["GameStop", "Gamestop", "Game Stop"],
+      "suffixes": ["", "Exclusive", "Promo"]
+    },
+    "eb-games": {
+      "stores": ["EB Games", "EBGames"],
+      "suffixes": ["", "Exclusive", "Promo", "Exclusive APAC"]
+    }
   },
   "laneOverrides": [
     {
@@ -91,6 +97,49 @@
     "me02-008/cosmos": [2374, 664012, "Holofoil", "(Cosmos Holo)", "(Best Buy Exclusive)"],
     "sv04-158/galaxy": [2374, 631074, "Holofoil", "(Cosmos Holo)"],
     "ex3-15/winner": [1539, 240133, "Holofoil", "[Winner]"],
-    "ex3-19/winner": [1423, 213024, "Holofoil", "[Winner]"]
-  }
+    "ex3-19/winner": [1423, 213024, "Holofoil", "[Winner]"],
+    "dp1-103/cosmos": [1539, 177130, "Holofoil", "(Cosmos Holofoil)"],
+    "sv02-111/cosmos": [2374, 610123, "Holofoil", "(Cosmo Foil)"],
+    "sv03.5-001/cosmos": [2374, 587935, "Holofoil", "(Costco Exclusive)"],
+    "sv03.5-007/cosmos": [2374, 587937, "Holofoil", "(Costco Exclusive)"],
+    "sv03.5-025/cosmos": [2374, 587938, "Holofoil", "(Costco Exclusive)"],
+    "ex1-93/cosmos": [1539, 562023, "Holofoil", "(Cosmos Holo)"],
+    "ex1-94/cosmos": [1539, 599734, "Holofoil"],
+    "ex2-93/cosmos": [1539, 228157, "Holofoil", "(League Promo)"],
+    "dp3-31/cosmos": [1840, 219028, "Holofoil", "(Secret Wonders)"],
+    "dp5-20/cosmos": [1840, 93312, "Holofoil", "(DP Majestic Dawn)"],
+    "dp5-24/cosmos": [1840, 93313, "Holofoil", "(DP Majestic Dawn)"],
+    "ex8-16/cosmos": [1840, 174493, "Holofoil", "(EX Deoxys)"],
+    "ex8-22/cosmos": [1840, 43053, "Holofoil"],
+    "ex14-28/cosmos": [1840, 177125, "Holofoil", "(EX Crystal Guardians)"],
+    "dp2-21/cosmos": [1840, 83734, "Holofoil", "(DP Mysterious Treasures)"],
+    "ex7-15/cosmos": [1840, 97956, "Holofoil", "(EX Team Rocket Returns)"],
+    "ex7-20/cosmos": [1840, 97957, "Holofoil", "(EX Team Rocket Returns)"],
+    "ex10-29/cosmos": [1840, 97708, "Holofoil", "(EX Unseen Forces)"],
+    "ex14-14/cosmos": [1840, 174489, "Holofoil", "(EX Crystal Guardians)"],
+    "ex14-27/cosmos": [1840, 177124, "Holofoil", "(EX Crystal Guardians)"],
+    "ex16-14/cosmos": [1840, 177120, "Holofoil", "(EX Power Keepers)"],
+    "hgss2-26/cosmos": [1840, 125049, "Holofoil", "(HGSS Unleashed)"],
+    "pl2-20/cosmos": [1840, 125052, "Holofoil", "(DPPt Rising Rivals)"],
+    "pl3-15/cosmos": [1840, 95826, "Holofoil"],
+    "pl3-35/cosmos": [1840, 125074, "Holofoil", "(DPPt Supreme Victors)"]
+  },
+  "singleApprovals": [
+    {
+      "keys": ["dp1-103/cosmos", "dp2-21/cosmos", "dp3-31/cosmos", "dp5-20/cosmos", "dp5-24/cosmos", "ex1-93/cosmos", "ex1-94/cosmos", "ex10-29/cosmos", "ex14-14/cosmos", "ex14-27/cosmos", "ex14-28/cosmos", "ex16-14/cosmos", "ex2-93/cosmos", "ex7-15/cosmos", "ex7-20/cosmos", "ex8-16/cosmos", "ex8-22/cosmos", "hgss2-26/cosmos", "pl2-20/cosmos", "pl3-15/cosmos", "pl3-35/cosmos", "sv02-111/cosmos", "sv03.5-001/cosmos", "sv03.5-007/cosmos", "sv03.5-025/cosmos"],
+      "approvedBy": "Sean",
+      "source": "Each card's Bulbapedia page (R8 singles, Cosmos/Cracked Ice side prints)",
+      "approvals": [
+        {
+          "approvedAt": "2026-12-12T10:56:35Z",
+          "approvalText": "Approve those 21"
+        },
+        {
+          "approvedAt": "2026-12-12T10:56:58Z",
+          "approvalText": "Approve the four"
+        }
+      ],
+      "note": "The two approvals together cover these 25 entries; the brief did not record which four the second approval named."
+    }
+  ]
 }
