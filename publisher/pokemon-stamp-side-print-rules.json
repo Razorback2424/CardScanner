@@ -65,7 +65,8 @@
       "lane": "Reverse Holofoil",
       "reason": "The captured product title identifies the slot as Reverse Cosmos Holo and TCGplayer sells it under Reverse Holofoil.",
       "source": "https://tcgcsv.com/tcgplayer/3/2374/products"
-    }
+    },
+    {"ruleID": "single", "groupId": 2374, "productIds": [657214], "physicalFinish": "cosmos", "lane": "Normal", "reason": "TCGplayer sells Wailord 041/159 (Cosmos Foil) only under Normal; the title identifies the cosmos holo print.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"}
   ],
   "championshipTags": {
     "regional-championships": "(Regional Championships)",
@@ -129,7 +130,15 @@
     "pl2-98/league": [1539, 246417, "Reverse Holofoil", "(Player Reward)"],
     "ex7-86/jeremy-maron": [2282, 477580, "Normal"],
     "ex2-1/pre-release": [2374, 282797, "Holofoil", "(Prerelease)"],
-    "ex2-93/winner": [1539, 236462, "Holofoil", "[Winner]"]
+    "ex2-93/winner": [1539, 236462, "Holofoil", "[Winner]"],
+    "dp7-19/cosmos": [1840, 123196, "Holofoil", "(DP Stormfront)"],
+    "dp7-30/cosmos": [1840, 125079, "Holofoil", "(DP Stormfront)"],
+    "dp6-30/cosmos": [1840, 125067, "Holofoil", "(DP Legends Awakened)"],
+    "dp6-37/cosmos": [1840, 123629, "Holofoil", "(DP Legends Awakened)"],
+    "ex3-15/cosmos": [1539, 240132, "Holofoil", "(Pokemon League)"],
+    "ex3-19/cosmos": [1423, 213023, "Holofoil", "(e-League)"],
+    "sv09-041/cosmos": [2374, 657214, "Normal", "(Cosmos Foil)"],
+    "me02.5-175/cosmos": [2374, 679249, "Holofoil", "(Cosmo Holo)"]
   },
   "deckSources": {
     "bw1-19/normal": {"productId": 155560, "deck": "Red Frenzy", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
@@ -256,6 +265,26 @@
         {
           "approvedAt": "2026-12-12",
           "approvalText": "Batch F singles, suggested for approval by the owner in chat"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "dp7-19/cosmos",
+        "dp7-30/cosmos",
+        "dp6-30/cosmos",
+        "dp6-37/cosmos",
+        "ex3-15/cosmos",
+        "ex3-19/cosmos",
+        "sv09-041/cosmos",
+        "me02.5-175/cosmos"
+      ],
+      "approvedBy": "Sean",
+      "source": "Cosmos research, 2026-12-12: DP theme-deck cosmos holos in Deck Exclusives (dp7-19, dp7-30, dp6-30, dp6-37), EX e-League cosmos promos (ex3-15, ex3-19), Wailord sv09-041 (Cosmos Foil, sold as Normal) and Larry's Komala me02.5-175 (title spells 'Cosmo Holo'); each product checked against capture 79dba24dddd03ea39918",
+      "approvals": [
+        {
+          "approvedAt": "2026-12-12",
+          "approvalText": "Cosmos batch singles, suggested for approval by the owner in chat"
         }
       ]
     }

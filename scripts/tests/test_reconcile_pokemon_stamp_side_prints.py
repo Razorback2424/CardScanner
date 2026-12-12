@@ -293,5 +293,14 @@ class StampSidePrintTests(unittest.TestCase):
         self.assertEqual(rules["singles"]["ex2-93/winner"], [1539, 236462, "Holofoil", "[Winner]"])
         validate_policy(rules)
 
+    def test_cosmos_batch_singles_and_holiday_calendar_cards(self):
+        self.assertEqual(POLICY["singles"]["sv09-041/cosmos"], [2374, 657214, "Normal", "(Cosmos Foil)"])
+        self.assertTrue(any(o["ruleID"] == "single" and o.get("productIds") == [657214] and o["lane"] == "Normal"
+                            for o in POLICY["laneOverrides"]))
+        slot = Slot("sv04", "sv04-045", "45", "Vanilluxe", "cosmos")
+        holiday = product(1, 2374, "Vanilluxe (Holiday Calendar)", "045/182", "Holofoil")
+        self.assertEqual(run([slot], holiday)[slot.identity]["ruleID"], "R9")
+        validate_policy(POLICY)
+
 if __name__ == "__main__":
     unittest.main()

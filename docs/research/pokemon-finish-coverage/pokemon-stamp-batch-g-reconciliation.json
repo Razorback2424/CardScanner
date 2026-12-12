@@ -1,0 +1,33 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchF": {
+      "evaluated": 1397,
+      "closed": 1228,
+      "open": 169
+    },
+    "afterBatchG": {
+      "evaluated": 1397,
+      "closed": 1239,
+      "open": 158
+    }
+  },
+  "change": "Cosmos research (2026-12-12): eight singles (one with a lane override) and three Holiday Calendar cards for R9 with approved add-stamp finish corrections. Exactly these 11 slots close.",
+  "closed": {
+    "dp7-19/cosmos": "1840/123196 Holofoil (DP Stormfront)",
+    "dp7-30/cosmos": "1840/125079 Holofoil (DP Stormfront)",
+    "dp6-30/cosmos": "1840/125067 Holofoil (DP Legends Awakened)",
+    "dp6-37/cosmos": "1840/123629 Holofoil (DP Legends Awakened)",
+    "ex3-15/cosmos": "1539/240132 Holofoil (Pokemon League)",
+    "ex3-19/cosmos": "1423/213023 Holofoil (e-League)",
+    "sv09-041/cosmos": "2374/657214 Normal, lane override (Cosmos Foil)",
+    "me02.5-175/cosmos": "2374/679249 Holofoil (Cosmo Holo)",
+    "sv02-058/cosmos": "2374/565439 R9, snowflake stamp added",
+    "sv04-045/cosmos": "2374/565448 R9, snowflake stamp added",
+    "sv06-062/cosmos": "2374/565434 R9, snowflake stamp added"
+  },
+  "notApplied": {
+    "R8 cosmos tag variants": "Replayed with (Cosmos Foil), (Cosmo Holo) and (Cosmos Holofoil) accepted: closes no open slot, so not added.",
+    "Prize Pack (35 rows)": "R8 does not accept group 22880 for a plain cosmos slot. A Play! Pokémon stamped cosmos product proves the stamped print; the plain cosmos slot is relabeled only with a per-card source that no unstamped cosmos was printed."
+  }
+}

@@ -30,6 +30,8 @@ TITLE_TAG = re.compile(r"\s*(\([^()]+\)|\[[^\[\]]+\])$")
 WORLD_TITLE = re.compile(r"(.+)\s+-\s+(\d{4})\s+\(\s*([^()]+?)\s*\)")
 SIDE_GROUPS = (1840, 2289, 2374, 1539)
 PRERELEASE_PROMO_GROUPS = (1421, 1453)  # Diamond and Pearl Promos, HGSS Promos
+# Plain cosmos slots whose only cosmos print is the snowflake-stamped Holiday Calendar card (approved add-stamp corrections).
+HOLIDAY_CALENDAR_COSMOS = frozenset({"sv02-053", "sv02-058", "sv04-037", "sv04-045", "sv06-062"})
 PHYSICAL_LANES = {**STANDARD_LANES, "cosmos": "Holofoil", "galaxy": "Holofoil",
                   "cracked-ice": "Holofoil", "tinsel": "Holofoil", "league": "Reverse Holofoil"}
 CONFIRMED_MAPPING_VERDICTS = {"CONFIRMED_MAP", "CONFIRMED_MAP_NEEDS_GROUP_24382_CAPTURE"}
@@ -151,12 +153,12 @@ def rule_for(slot, policy, deck_scope, set_groups):
         return Rule("R6", (22880,), lane)
     if stamp == "normal" and slot.identity in deck_scope:
         return Rule("R7", (1840,), "Normal")
-    if stamp in {"cracked-ice", "cosmos"} and card not in {"sv02-053", "sv04-037"}:
+    if stamp in {"cracked-ice", "cosmos"} and card not in HOLIDAY_CALENDAR_COSMOS:
         linked = tuple(sorted(set_groups.get(slot.set_id, ())))
         groups = tuple(dict.fromkeys((*SIDE_GROUPS, *linked))) if len(linked) == 1 else SIDE_GROUPS
         return Rule("R8", groups)
     if (stamp == "snowflake" and era in {"swsh", "sv"}
-            or card in {"sv02-053", "sv04-037"} and stamp == "cosmos"):
+            or card in HOLIDAY_CALENDAR_COSMOS and stamp == "cosmos"):
         return Rule("R9", (2374,), "Holofoil", ("(Holiday Calendar)",))
     if stamp in policy["retailerTags"]:
         return Rule("R10", (2374,), PHYSICAL_LANES.get(finish), tuple(sorted(retailer_forms(policy["retailerTags"][stamp]))))
