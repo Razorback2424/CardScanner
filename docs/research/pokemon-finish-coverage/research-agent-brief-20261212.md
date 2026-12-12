@@ -64,57 +64,57 @@ set and the set certifies.
 
 | Set | Card | Reason | Missing finish | Own-group products |
 | --- | --- | --- | --- | --- |
-| sv10.5w | sv10.5w-051 Archeops | parallelFinishNotListed | ['pokemonStamp|holo|fossil-museum|'] | [642163, 642333, 642405] |
-| swsh11 | swsh11-076 Hisuian Zoroark | standardFinishNotListed | ['normal'] | [283957] |
-| swsh8 | swsh8-84 Snom | parallelFinishNotListed | ['pokemonStamp|normal|snowflake|'] | [253238] |
-| sv04.5 | sv04.5-038 Fidough | parallelFinishNotListed | ['cosmos'] | [534184] |
-| sv04.5 | sv04.5-062 Maschiff | parallelFinishNotListed | ['cosmos'] | [534424] |
-| swsh12 | swsh12-049 Pikachu | standardFinishNotListed | ['holo'] | [451703] |
-| swsh12 | swsh12-131 Dragonite | standardFinishNotListed | ['normal'] | [451784] |
-| swsh6 | swsh6-10 Abomasnow | parallelFinishNotListed | ['pokemonStamp|normal|snowflake|'] | [241659] |
-| swsh6 | swsh6-32 Delibird | parallelFinishNotListed | ['pokemonStamp|normal|snowflake|'] | [241685] |
-| swsh7 | swsh7-16 Eldegoss | standardFinishNotListed | ['normal'] | [246831] |
-| swsh7 | swsh7-43 Cryogonal | standardFinishNotListed | ['holo'] | [246865] |
-| swsh9 | swsh9-056 Mewtwo | parallelFinishNotListed | ['pokemonStamp|reverse|set-logo|'] | [263772] |
-| swsh9 | swsh9-132 Boss's Orders | parallelFinishNotListed | ['pokemonStamp|holo|regional-championships|'] | [263855] |
-| dp2 | dp2-52 Happiny | parallelFinishNotListed | ['pokemonStamp|normal|set-logo|'] | [86006] |
-| dp2 | dp2-94 Pikachu | parallelFinishNotListed | ['pokemonStamp|normal|set-logo|'] | [88086] |
-| dp2 | dp2-124 Time-Space Distortion | standardFinishNotListed | ['normal'] | [89920] |
-| pl4 | pl4-10 Tangrowth | standardFinishNotListed | ['normal'] | [89753] |
-| pl4 | pl4-5 Luxray | standardFinishNotListed | ['normal'] | [86949] |
-| pl4 | pl4-9 Swalot | standardFinishNotListed | ['normal'] | [89674] |
-| dp4 | dp4-16 Dialga | parallelFinishNotListed | ['pokemonStamp|normal|platinum|'] | [84799] |
-| dp4 | dp4-15 Claydol | standardFinishNotListed | ['holo'] | [84337] |
-| dp4 | dp4-6 Porygon-Z | standardFinishNotListed | ['normal'] | [88315] |
-| dp4 | dp4-98 Felicity's Drawing | standardFinishNotListed | ['holo'] | [85408] |
-| ex3 | ex3-100 Charizard | parallelFinishNotListed | ['pokemonStamp|holo|national-championships|'] | [84187] |
-| ex3 | ex3-32 Gyarados | parallelFinishNotListed | ['pokemonStamp|normal|pre-release|'] | [85990] |
+| sv10.5w | sv10.5w-051 Archeops | parallelFinishNotListed | ['pokemonStamp\|holo\|fossil-museum\|'] | [642163, 642333, 642405] |
+| swsh11 | swsh11-076 Hisuian Zoroark | standardFinishNotListed | normal | [283957] |
+| swsh8 | swsh8-84 Snom | parallelFinishNotListed | ['pokemonStamp\|normal\|snowflake\|'] | [253238] |
+| sv04.5 | sv04.5-038 Fidough | parallelFinishNotListed | cosmos | [534184] |
+| sv04.5 | sv04.5-062 Maschiff | parallelFinishNotListed | cosmos | [534424] |
+| swsh12 | swsh12-049 Pikachu | standardFinishNotListed | holo | [451703] |
+| swsh12 | swsh12-131 Dragonite | standardFinishNotListed | normal | [451784] |
+| swsh6 | swsh6-10 Abomasnow | parallelFinishNotListed | ['pokemonStamp\|normal\|snowflake\|'] | [241659] |
+| swsh6 | swsh6-32 Delibird | parallelFinishNotListed | ['pokemonStamp\|normal\|snowflake\|'] | [241685] |
+| swsh7 | swsh7-16 Eldegoss | standardFinishNotListed | normal | [246831] |
+| swsh7 | swsh7-43 Cryogonal | standardFinishNotListed | holo | [246865] |
+| swsh9 | swsh9-056 Mewtwo | parallelFinishNotListed | ['pokemonStamp\|reverse\|set-logo\|'] | [263772] |
+| swsh9 | swsh9-132 Boss's Orders | parallelFinishNotListed | ['pokemonStamp\|holo\|regional-championships\|'] | [263855] |
+| dp2 | dp2-52 Happiny | parallelFinishNotListed | ['pokemonStamp\|normal\|set-logo\|'] | [86006] |
+| dp2 | dp2-94 Pikachu | parallelFinishNotListed | ['pokemonStamp\|normal\|set-logo\|'] | [88086] |
+| dp2 | dp2-124 Time-Space Distortion | standardFinishNotListed | normal | [89920] |
+| pl4 | pl4-10 Tangrowth | standardFinishNotListed | normal | [89753] |
+| pl4 | pl4-5 Luxray | standardFinishNotListed | normal | [86949] |
+| pl4 | pl4-9 Swalot | standardFinishNotListed | normal | [89674] |
+| dp4 | dp4-16 Dialga | parallelFinishNotListed | ['pokemonStamp\|normal\|platinum\|'] | [84799] |
+| dp4 | dp4-15 Claydol | standardFinishNotListed | holo | [84337] |
+| dp4 | dp4-6 Porygon-Z | standardFinishNotListed | normal | [88315] |
+| dp4 | dp4-98 Felicity's Drawing | standardFinishNotListed | holo | [85408] |
+| ex3 | ex3-100 Charizard | parallelFinishNotListed | ['pokemonStamp\|holo\|national-championships\|'] | [84187] |
+| ex3 | ex3-32 Gyarados | parallelFinishNotListed | ['pokemonStamp\|normal\|pre-release\|'] | [85990] |
 | ex3 | ex3-88 TV Reporter | standardFinishNotListed | ['reverse'] | [90083] |
-| ex3 | ex3-97 Rayquaza ex | standardFinishNotListed | ['normal'] | [88642] |
-| ex4 | ex4-24 Team Aqua's Cacnea | parallelFinishNotListed | ['pokemonStamp|normal|pre-release|'] | [89774] |
-| ex4 | ex4-53 Team Aqua's Electrike | parallelFinishNotListed | ['pokemonStamp|normal|chris-fulop|'] | [89787] |
-| ex4 | ex4-3 Team Aqua's Kyogre | standardFinishNotListed | ['normal'] | [89788] |
-| ex4 | ex4-9 Team Magma's Groudon | standardFinishNotListed | ['normal'] | [89827] |
-| me02 | me02-014 Moltres | standardFinishNotListed | ['normal'] | [662201] |
-| me02 | me02-045 Zacian | standardFinishNotListed | ['normal'] | [662244] |
-| me02 | me02-053 Flygon | standardFinishNotListed | ['normal'] | [662159] |
-| me02 | me02-068 Toxtricity | standardFinishNotListed | ['normal'] | [660409] |
-| me02.5 | me02.5-039 Psyduck | parallelFinishNotListed | ['cosmos'] | [675851, 676884, 677024] |
-| me02.5 | me02.5-183 Boss's Orders | parallelFinishNotListed | ['cosmos'] | [675995] |
-| me02.5 | me02.5-185 Canari | parallelFinishNotListed | ['cosmos'] | [675997] |
-| me02.5 | me02.5-086 Mismagius | standardFinishNotListed | ['normal'] | [675898, 676919, 677059] |
-| sv08.5 | sv08.5-040 Sylveon | parallelFinishNotListed | ['pokemonStamp|holo|30th-pokeday|'] | [610395, 610563, 610664] |
-| sv08.5 | sv08.5-074 Eevee | parallelFinishNotListed | ['cosmos'] | [610429, 610590, 610691] |
-| sv08.5 | sv08.5-076 Snorlax ex | parallelFinishNotListed | ['pokemonStamp|holo|set-logo|'] | [610431] |
-| sv08.5 | sv08.5-082 Lugia ex | standardFinishNotListed | ['normal'] | [610437] |
-| swsh10 | swsh10-052 Hisuian Typhlosion | parallelFinishNotListed | ['pokemonStamp|holo|set-logo|'] | [272253] |
-| swsh10 | swsh10-084 Hisuian Decidueye VSTAR | parallelFinishNotListed | ['pokemonStamp|holo|set-logo|'] | [272285] |
-| swsh10 | swsh10-150 Roxanne | parallelFinishNotListed | ['pokemonStamp|normal|regional-championships|'] | [272402] |
-| swsh10 | swsh10-125 Stantler | standardFinishNotListed | ['holo'] | [272362] |
-| swsh4 | swsh4-185 Pokémon Center Lady | finishConflict | ['normal'] | [226545] |
-| swsh4 | swsh4-121 Dialga | standardFinishNotListed | ['normal'] | [226575] |
-| swsh4 | swsh4-25 Charizard | standardFinishNotListed | ['holo'] | [226395] |
-| swsh4 | swsh4-39 Drednaw | standardFinishNotListed | ['holo'] | [226424] |
+| ex3 | ex3-97 Rayquaza ex | standardFinishNotListed | normal | [88642] |
+| ex4 | ex4-24 Team Aqua's Cacnea | parallelFinishNotListed | ['pokemonStamp\|normal\|pre-release\|'] | [89774] |
+| ex4 | ex4-53 Team Aqua's Electrike | parallelFinishNotListed | ['pokemonStamp\|normal\|chris-fulop\|'] | [89787] |
+| ex4 | ex4-3 Team Aqua's Kyogre | standardFinishNotListed | normal | [89788] |
+| ex4 | ex4-9 Team Magma's Groudon | standardFinishNotListed | normal | [89827] |
+| me02 | me02-014 Moltres | standardFinishNotListed | normal | [662201] |
+| me02 | me02-045 Zacian | standardFinishNotListed | normal | [662244] |
+| me02 | me02-053 Flygon | standardFinishNotListed | normal | [662159] |
+| me02 | me02-068 Toxtricity | standardFinishNotListed | normal | [660409] |
+| me02.5 | me02.5-039 Psyduck | parallelFinishNotListed | cosmos | [675851, 676884, 677024] |
+| me02.5 | me02.5-183 Boss's Orders | parallelFinishNotListed | cosmos | [675995] |
+| me02.5 | me02.5-185 Canari | parallelFinishNotListed | cosmos | [675997] |
+| me02.5 | me02.5-086 Mismagius | standardFinishNotListed | normal | [675898, 676919, 677059] |
+| sv08.5 | sv08.5-040 Sylveon | parallelFinishNotListed | ['pokemonStamp\|holo\|30th-pokeday\|'] | [610395, 610563, 610664] |
+| sv08.5 | sv08.5-074 Eevee | parallelFinishNotListed | cosmos | [610429, 610590, 610691] |
+| sv08.5 | sv08.5-076 Snorlax ex | parallelFinishNotListed | ['pokemonStamp\|holo\|set-logo\|'] | [610431] |
+| sv08.5 | sv08.5-082 Lugia ex | standardFinishNotListed | normal | [610437] |
+| swsh10 | swsh10-052 Hisuian Typhlosion | parallelFinishNotListed | ['pokemonStamp\|holo\|set-logo\|'] | [272253] |
+| swsh10 | swsh10-084 Hisuian Decidueye VSTAR | parallelFinishNotListed | ['pokemonStamp\|holo\|set-logo\|'] | [272285] |
+| swsh10 | swsh10-150 Roxanne | parallelFinishNotListed | ['pokemonStamp\|normal\|regional-championships\|'] | [272402] |
+| swsh10 | swsh10-125 Stantler | standardFinishNotListed | holo | [272362] |
+| swsh4 | swsh4-185 Pokémon Center Lady | finishConflict | normal | [226545] |
+| swsh4 | swsh4-121 Dialga | standardFinishNotListed | normal | [226575] |
+| swsh4 | swsh4-25 Charizard | standardFinishNotListed | holo | [226395] |
+| swsh4 | swsh4-39 Drednaw | standardFinishNotListed | holo | [226424] |
 
 Notes:
 - **Snowflake slots** (swsh6-10, swsh6-32, swsh8-84) are already settled:
