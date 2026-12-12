@@ -1085,6 +1085,8 @@ class Conventions:
         self.normal_placeholder = document.get("historicalNormalPlaceholder")
         self.audited_placeholder = document.get("auditedNormalPlaceholder")
         self.holo_placeholder = document.get("holoNormalPlaceholder")
+        # Holo Rares whose checklist has only Normal: add the sold holo, keep Normal for review.
+        self.holo_rare_parallel = document.get("holoRareParallel")
         # Positive evidence that a card is printed only holo, required before any Normal slot is removed.
         self.holo_only = document.get("holoOnlyEvidence")
         # Reviewed stamp and side-print bindings: a stamped finish sold in another TCGplayer group.
@@ -1097,7 +1099,7 @@ class Conventions:
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
-                           self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
+                           self.holo_rare_parallel, self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1357,6 +1359,20 @@ class Conventions:
                          f"{[product['productId'] for product in row['products']]}")
             notes.append(proof)
             used.update({rule["id"], self.holo_only["id"]})
+        # A Holo Rare the checklist lists only as Normal: its own products sell Holofoil, so holo is added.
+        # Normal stays: nothing here shows the card was never printed non-holo (a theme deck print may exist).
+        rule = self.holo_rare_parallel
+        if (rule and set_id in rule["setIDs"] and not row["normalNeedsReview"] and finishes == {"normal"}
+                and row["checklist"] == ["normal"] and "holo" in market and row["products"]
+                and all("Holofoil" in product["subtypes"] for product in row["products"])):
+            rarity = dict(self.rarities(group))
+            for subset in subset_groups(self.root, set_id):
+                rarity.update(self.rarities(subset["groupID"]))
+            if {rarity.get(product["productId"], "") for product in row["products"]} == set(rule["rarities"]):
+                finishes.add("holo")
+                notes.append(f"{rule['id']}: TCGplayer rarity {rule['rarities']} with a Holofoil lane on products "
+                             f"{[product['productId'] for product in row['products']]}; Normal kept")
+                used.add(rule["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]

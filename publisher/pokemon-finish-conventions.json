@@ -668,6 +668,26 @@
       "docs/research/pokemon-finish-coverage/collector-conventions.md#audited-normal-placeholder-audited-normal-placeholder-2026-12-12"
     ]
   },
+  "holoRareParallel": {
+    "id": "holo-rare-parallel",
+    "decision": "In these sets TCGdex labels many Holo Rares Normal only. When the checklist's only slot is Normal and every one of the card's own set-group TCGplayer products carries the Holo Rare rarity and sells a Holofoil lane, holo is added. Normal is kept: a Holo Rare may also have a non-holo theme deck print, and removing Normal needs its own evidence (the deck and kit lists). Reverse is added only by the reverse-holo-lane convention's sold lane.",
+    "setIDs": [
+      "bw10",
+      "bw3",
+      "bw5",
+      "sm10",
+      "sm11",
+      "sm9"
+    ],
+    "rarities": [
+      "Holo Rare"
+    ],
+    "sources": [
+      "TCGplayer rarity and lanes, capture 79dba24dddd03ea39918",
+      "Bulbapedia set lists for Team Up, Unbroken Bonds and Unified Minds (sm9, sm10, sm11); TCG Collector for sm11 111-140",
+      "Research batch on finishConflict rows, 2026-12-12: 62 cards in sm9, sm10 and sm11 (19, 22, 21)"
+    ]
+  },
   "holoNormalPlaceholder": {
     "id": "holo-normal-placeholder",
     "decision": "In these sets TCGdex gives nearly every card one Normal placeholder (in Shining Legends, Forbidden Light and Dragon Majesty, only the gold and rainbow secret rares), including Holo Rares, GX and Shiny Vault cards that are only printed holo. When the checklist's only slot is Normal, no audited, historical or signed finish asserts anything, and every one of the card's own set-group TCGplayer products sells a Holofoil lane and no Normal lane, the certificate reads the placeholder as the holo printing. It never implies a reverse: a Reverse Holofoil lane still needs the reverse-holo-lane convention's sold lane. Sets whose checklists list real finishes for most cards are not included, because a lone Normal there may be a real non-holo print.",

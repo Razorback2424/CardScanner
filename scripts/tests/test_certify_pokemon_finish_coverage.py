@@ -882,6 +882,26 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.assertEqual(resolution["citation"], coverage.Conventions.PATH.as_posix())
         self.assertNotIn("normalReview", resolution)
 
+    def test_holo_rare_parallel_adds_holo_and_keeps_normal(self):
+        self.holo_placeholder_card({"Holofoil": 4.0, "Reverse Holofoil": 1.0})
+        self.holo_only(rarity="Holo Rare")
+        parallel = self.convention(id="holo-rare-parallel", setIDs=["sample"], rarities=["Holo Rare"])
+        self.conventions(holoRareParallel=parallel, reverseLane=self.convention(excludeSetIDs=[]))
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "standardFinishNotListed")])
+        self.assertIn("Required ['holo', 'normal', 'reverse']", rows[0]["detail"], "Normal is never removed")
+        for label, (rarity, set_ids) in {"another rarity": ("Rare Ace", ["sample"]),
+                                         "another set": ("Holo Rare", ["other"])}.items():
+            with self.subTest(label):
+                self.setUp()
+                self.holo_placeholder_card({"Holofoil": 4.0, "Reverse Holofoil": 1.0})
+                self.holo_only(rarity=rarity)
+                self.conventions(holoRareParallel=dict(parallel, setIDs=set_ids),
+                                 reverseLane=self.convention(excludeSetIDs=[]))
+                _, rows = self.batch()
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "finishConflict")])
+
     def test_holo_placeholder_convention_certifies_a_holo_only_card(self):
         self.holo_placeholder_card({"Holofoil": 4.0})
         self.conventions(holoNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=self.holo_only())

@@ -467,6 +467,24 @@ as their own products and variants. Three cases are decided:
   captures. All eight cards in the owner's review (`xy12-15`, `-25`, `-36`, `-38`,
   `-45`, `-53`, `-62`, `sm6-36`) are open again for a person.
 
+### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
+
+- **The problem.** In Dark Explorers, Dragons Exalted, Plasma Blast, Team Up,
+  Unbroken Bonds and Unified Minds (bw3, bw5, bw10, sm9, sm10, sm11), TCGdex
+  lists many Holo Rares with only a Normal slot. Each set's own TCGplayer group
+  sells them as Holofoil and Reverse Holofoil (`finishConflict`).
+- **Decision.** Holo is added when the checklist's only slot is Normal and
+  every one of the card's own-group products carries the TCGplayer rarity
+  "Holo Rare" and sells a Holofoil lane. Reverse is added only by the
+  `reverse-holo-lane` convention's sold lane. Normal is kept: a Holo Rare may
+  also have a non-holo theme deck print, and "Holo Rare" is not a holo-only
+  rarity in `holo-only-evidence`. Normal goes to the deck-list research.
+- **Check.** The rule's cards in sm9, sm10 and sm11 match the research list
+  exactly (19, 22 and 21; Bulbapedia set lists, TCG Collector for sm11 111-140).
+- **Result** (same capture). 94 rows change from `finishConflict` to
+  `standardFinishNotListed`, leaving only Normal; none close or open. The four
+  bw10 ACE SPECs (92 to 95, rarity "Rare Ace") stay `finishConflict`.
+
 ### Deck-exclusive Normal (`deck-exclusive-normal`, 2026-12-12)
 
 - **The problem.** 124 of the cards that took nine sets (bw1, bw2, bw4, bw7,
