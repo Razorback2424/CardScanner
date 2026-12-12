@@ -189,7 +189,9 @@
     "swsh7-16/normal": {"productId": 247422, "deck": "Evolving Skies Build & Battle Box", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
     "xy2-68/normal": {"productId": 236076, "deck": "Battle Arena Decks Xerneas vs Yveltal", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
     "xy3-58/normal": {"productId": 233375, "deck": "Dark Hammer (Furious Fists theme deck)", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
-    "xy6-57/normal": {"productId": 131316, "deck": "Aurora Blast", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"}
+    "xy6-57/normal": {"productId": 131316, "deck": "Aurora Blast", "source": "Bulbapedia card, deck or Build & Battle Box page; research record batchE-r7-deck-sources.json"},
+    "sm10-25/normal": {"productId": 215491, "deck": "Reshiram & Charizard-GX League Battle Deck", "source": "Bulbapedia Unbroken Bonds set table; also Pokéwiki and Poképédia; research record dropped-sets/batch3-acespec-bw3-bw5-bw10-sm9-sm11.json; approved by Sean 2026-12-12"},
+    "sm11-66/normal": {"productId": 216714, "deck": "Pikachu & Zekrom-GX League Battle Deck", "source": "Bulbapedia Unified Minds set table; also Pokéwiki and Poképédia; research record dropped-sets/batch3-acespec-bw3-bw5-bw10-sm9-sm11.json; approved by Sean 2026-12-12"}
   },
   "deckSourceApproval": {"approvedBy": "Sean", "approvedAt": "2026-12-12", "approvalText": "Sean approved adding the R7 deck-source requirement", "scope": "R7 closures whose TCGplayer title names no deck need a recorded deck source for the same product"},
   "singleApprovals": [
