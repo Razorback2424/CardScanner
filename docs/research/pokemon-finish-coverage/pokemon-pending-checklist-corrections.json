@@ -1,0 +1,13 @@
+{
+  "purpose": "Checklist (publisher) corrections the stamp replay cannot make. Send together in one publisher update.",
+  "entries": [
+    {"change": "move World Championship stamps", "from": "hgss1-103", "to": "bw4-92", "card": "Double Colorless Energy",
+     "evidence": "TCGplayer prints 92/99; Bulbapedia's list for Igor Costa's 2012 deck names Next Destinies 92", "status": "recommended"},
+    {"change": "move World Championship stamps", "from": "hgss1-90", "to": "col1-77", "card": "Copycat",
+     "evidence": "TCGplayer prints 77/95; Bulbapedia's list for Gustavo Wada's 2011 deck names Call of Legends 77", "status": "recommended"},
+    {"change": "possible stamp move", "from": "hgss1-101", "card": "Professor Oak's New Theory",
+     "evidence": "TCGplayer and Bulbapedia name different sets", "status": "needs a scan"},
+    {"change": "possible stamp move", "from": "hgss2-72", "card": "Dual Ball",
+     "evidence": "TCGplayer and Bulbapedia name different sets", "status": "needs a scan"}
+  ]
+}
