@@ -4,10 +4,10 @@
   "source": {
     "stampReport": "docs/research/pokemon-finish-coverage/pokemon-stamp-batch-g-report.json",
     "branch": "reconcile/pokemon-stamp-pass-20261212",
-    "commit": "4162019b",
-    "reportSHA256": "021419892309b5f977f435cb4009b7c7105f4939d8efa7d4145f8a8ad99811c6",
+    "commit": "dcd115a8",
+    "reportSHA256": "3118230f0939e9c6afb63680a627b2985e1796406b49370ed06a1cc9bf78eea3",
     "tcgcsvCapture": "79dba24dddd03ea39918",
-    "rulesSHA256": "69be94f7e3d4cc2c60d9e15e0a73785c7e7c88e2d98811c5956e0120049efbf0"
+    "rulesSHA256": "d0a341e1d781fb518de5f4db0c6d0a7fe9591b3517ed35e906b16523f47108c6"
   },
   "bindings": [
     {"cardID": "base4-63", "variantID": "pokemonStamp|normal|wotc|", "ruleID": "single", "groupId": 1418, "productId": 127206, "lane": "Normal", "matchedTitle": "Wartortle [W Stamped]"},
@@ -238,10 +238,8 @@
     {"cardID": "dp6-19", "variantID": "pokemonStamp|normal|stephen-silvestro|", "ruleID": "R1", "groupId": 2282, "productId": 479854, "lane": "Normal", "matchedTitle": "Azelf - 2009 (Stephen Silvestro)"},
     {"cardID": "dp6-19", "variantID": "pokemonStamp|normal|tsubasa-nakamura|", "ruleID": "R1", "groupId": 2282, "productId": 479853, "lane": "Normal", "matchedTitle": "Azelf - 2009 (Tsubasa Nakamura)"},
     {"cardID": "dp6-19", "variantID": "pokemonStamp|normal|yuta-komatsuda|", "ruleID": "R1", "groupId": 2282, "productId": 479994, "lane": "Normal", "matchedTitle": "Azelf (19) - 2010 (Yuta Komatsuda)"},
-    {"cardID": "dp6-30", "variantID": "cosmos", "ruleID": "single", "groupId": 1840, "productId": 125067, "lane": "Holofoil", "matchedTitle": "Heatran - 30/146 (DP Legends Awakened)"},
     {"cardID": "dp6-30", "variantID": "pokemonStamp|normal|regional-championships,staff|", "ruleID": "R11", "groupId": 1539, "productId": 186833, "lane": "Normal", "matchedTitle": "Heatran - 30/146 (Regional Championships) [Staff]"},
     {"cardID": "dp6-30", "variantID": "pokemonStamp|normal|regional-championships|", "ruleID": "R11", "groupId": 1539, "productId": 186827, "lane": "Normal", "matchedTitle": "Heatran - 30/146 (Regional Championships)"},
-    {"cardID": "dp6-37", "variantID": "cosmos", "ruleID": "single", "groupId": 1840, "productId": 123629, "lane": "Holofoil", "matchedTitle": "Regigigas - 37/146 (DP Legends Awakened)"},
     {"cardID": "dp6-4", "variantID": "pokemonStamp|reverse|platinum|", "ruleID": "R3", "groupId": 2175, "productId": 155606, "lane": "Reverse Holofoil", "matchedTitle": "Giratina - 4/146 [Platinum]"},
     {"cardID": "dp6-43", "variantID": "league", "ruleID": "R4", "groupId": 1539, "productId": 145871, "lane": "Reverse Holofoil", "matchedTitle": "Uxie - 43/146 (League Promo)"},
     {"cardID": "dp6-43", "variantID": "pokemonStamp|normal|david-cohen|", "ruleID": "R1", "groupId": 2282, "productId": 479977, "lane": "Normal", "matchedTitle": "Uxie - 2009 (David Cohen)"},
