@@ -605,6 +605,11 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         archived = coverage.capture_directory(self.root, "sample", "subset")
         replayed = coverage.replay(self.root, archived)["sets"]["sample@subset"]
         self.assertEqual(replayed["cardRows"]["sample-rc1"]["replay"]["status"], "agree")
+        self.assertEqual(replayed["cardRows"]["sample-rc1"]["replay"]["products"][0]["groupId"], 56,
+                         "A subset product keeps its source group")
+        self.review_subset(numberPrefix="SV")
+        with self.assertRaisesRegex(ValueError, "differ from the reviewed group links"):
+            coverage.replay(self.root, archived)
 
     def test_subset_group_refuses_collisions_renames_and_unreviewed_evidence(self):
         self.review_subset()
@@ -1341,6 +1346,42 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
             product = {"productId": 1, "name": name, "number": number, "subtypes": ["Holofoil"]}
             with self.subTest(refused=name):
                 self.assertIsNone(coverage.product_finishes(card, product, title_labels=scope))
+
+    def test_printed_total_must_be_the_sets_own(self):
+        card = {"name": "Example One", "number": "1", "checklist": ["holo"]}
+        product = {"productId": 1, "name": "Example One", "number": "1/4", "subtypes": ["Holofoil"]}
+        scope = {"labels": ["Shiny"]}
+        for number, accepted in (("1/4", True), ("001/004", True), ("1/99", False), ("1/104", False),
+                                 ("SV1/SV94", False), ("1", True)):
+            with self.subTest(number=number):
+                found = coverage.product_finishes(card, dict(product, number=number), official_count=4)
+                self.assertEqual(found, {"holo"} if accepted else None)
+        self.assertIsNone(coverage.product_finishes(card, dict(product, name="Example One (Shiny)", number="1/99"),
+                                                    title_labels=scope, official_count=4),
+                          "A reviewed label never overrides another printed total")
+        lettered = {"name": "Ampharos", "number": "H1", "checklist": ["holo"]}
+        for number, accepted in (("H1/H32", True), ("H1/147", True), ("H1/SV32", False), ("H1/99", False)):
+            with self.subTest(number=number):
+                found = coverage.product_finishes(lettered, {"productId": 2, "name": "Ampharos", "number": number,
+                                                             "subtypes": ["Holofoil"]}, official_count=147)
+                self.assertEqual(found, {"holo"} if accepted else None)
+        subset = {"productId": 3, "name": "Snivy", "number": "RC1/RC25", "subtypes": ["Holofoil"], "groupId": 1465}
+        self.assertEqual(coverage.product_finishes({"name": "Snivy", "number": "RC1"}, subset, official_count=113),
+                         {"holo"}, "A reviewed subset group prints its own total")
+
+    def test_labels_that_carry_printing_identity_never_merge_products_at_one_number(self):
+        scope = {"labels": ["Shiny", "Alternate Art Secret", "Alpha", "Prime"]}
+        card = {"name": "Example One", "number": "1", "checklist": ["holo"]}
+        plain = {"productId": 1, "name": "Example One", "number": "1/4", "subtypes": ["Holofoil"]}
+        for label in scope["labels"]:
+            labeled = dict(plain, productId=2, name=f"Example One ({label})")
+            with self.subTest(label=label):
+                shared = coverage.compare({"a": card}, {}, {"1": [plain, labeled]}, title_labels=scope, official_count=4)
+                self.assertEqual([product["productId"] for product in shared["a"]["products"]], [1])
+                self.assertIn("market:product:2", shared, "The labelled product stays an unmatched market row")
+                elsewhere = coverage.compare({"a": card}, {}, {"1": [dict(labeled, number="1/99")]},
+                                             title_labels=scope, official_count=4)
+                self.assertEqual(elsewhere["a"]["products"], [])
 
     def test_bracketed_trainer_names_include_cyrus_and_professor_willow(self):
         for card, name in (("Boss's Orders", "Boss's Orders [Cyrus]"),

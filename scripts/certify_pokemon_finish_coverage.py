@@ -212,14 +212,14 @@ def require_subset_group_names(groups, subsets):
             raise ValueError(f"Subset group {subset['groupID']} is no longer uniquely named {subset['groupName']!r}")
 
 
-def with_subset_products(products, subset_products, prefix):
+def with_subset_products(products, subset_products, prefix, group_id):
     merged = defaultdict(list, {number: list(items) for number, items in products.items()})
     for number, items in subset_products.items():
         if not re.fullmatch(prefix.lower() + r"[0-9]+", number):
             continue
         if number in products:
             raise ValueError(f"Subset number {number} is also sold in the main group")
-        merged[number].extend(items)
+        merged[number].extend({**item, "groupId": group_id} for item in items)
     return merged
 
 
@@ -265,6 +265,8 @@ class FinishEvidence:
     delta_species_scope: dict | None = None
     ecard_holo_scope: dict | None = None
     market_title_labels: dict | None = None
+    # The set's printed total. A product whose printed number states another total is a different card.
+    official_count: int | None = None
 
     def require_signed_review_closed(self):
         open_reviews = sorted(
@@ -386,8 +388,10 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     if label_scope:
         inputs["marketTitleLabels"] = label_scope
     evidence_hash = digest(packed(inputs))
+    counts = {entry.get("officialCount") for entry in checklist_entries(snapshot or root / SNAPSHOT, set_id)}
     return cards, sources, name, FinishEvidence(
-        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope
+        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope,
+        next(iter(counts)) if len(counts) == 1 else None,
     )
 
 
@@ -401,8 +405,28 @@ def require_audited_minimum_projection(root, cards, evidence, *, already_certifi
         raise ValueError("Bundled finish minimums differ from the audited source. Regenerate finish-minimums.json.")
 
 
-def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False, title_labels=None):
+def printed_total_matches(product, official_count):
+    """A plain stated printed total must be the set's own; a lettered number needs the same letters on its total.
+
+    A product from a reviewed subset group carries that group's own printed total; its
+    collector-number prefix was already checked when the group's products were added.
+    """
+    numerator, separator, denominator = product["number"].partition("/")
+    if not separator or not official_count or product.get("groupId") is not None:
+        return True
+    prefix = re.match(r"[A-Za-z]*", numerator.strip())[0].lower()
+    total = local_number(denominator)
+    if prefix:
+        # A lettered subset inside the set (H1/H32, SV1/SV94, TG01/TG30) prints its own prefixed total.
+        return bool(re.fullmatch(rf"{prefix}[0-9]+", total)) or total == str(official_count)
+    return total == str(official_count)
+
+
+def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False, title_labels=None,
+                     official_count=None):
     if local_number(card["number"]) != local_number(product["number"]):
+        return None
+    if not printed_total_matches(product, official_count):
         return None
     name = without_title_labels(card, product["name"], title_labels) if title_labels else product["name"]
     name = without_number_suffix(name, product["number"])
@@ -455,7 +479,7 @@ def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=Fals
 
 
 def compare(cards, minimums, products, *, historical=None, signed=None,
-            delta_species_scope=None, ecard_holo=False, title_labels=None):
+            delta_species_scope=None, ecard_holo=False, title_labels=None, official_count=None):
     historical = historical or {}
     signed = signed or {}
     by_number = defaultdict(list)
@@ -473,6 +497,7 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
                     cards[card_id], product, delta_species_scope=alias_scope,
                     ecard_holo=ecard_holo and len(numbered) == 1,
                     title_labels=title_labels if len(numbered) == 1 else None,
+                    official_count=official_count,
                 )) is not None
             ]
             if len(candidates) == 1:
@@ -518,7 +543,7 @@ def compare_current(cards, products, evidence):
     return compare(cards, evidence.minimums, products, historical=evidence.historical, signed=evidence.signed,
                    delta_species_scope=evidence.delta_species_scope,
                    ecard_holo=bool(evidence.ecard_holo_scope),
-                   title_labels=evidence.market_title_labels)
+                   title_labels=evidence.market_title_labels, official_count=evidence.official_count)
 
 
 def capture_directory(root, set_id, revision):
@@ -559,7 +584,7 @@ def retained_market(report, directory, *, versioned):
                 raise ValueError(f"Subset market {resource} bytes differ from capture for {report['setID']}")
         products = with_subset_products(
             products, numbered_products(subset_raw["products"], subset_raw["prices"], subset["groupID"]),
-            subset["numberPrefix"])
+            subset["numberPrefix"], subset["groupID"])
     return products
 
 
@@ -587,6 +612,10 @@ def replay(root, report_dir, market_dir=None, *, legacy_snapshot=None):
             snapshot=path.parent / "checklist" if versioned else legacy_snapshot, group_id=group)
         if original["checklistSources"] != sources:
             raise ValueError(f"Bundled checklist bytes differ from capture for {set_id}")
+        reviewed_subsets = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                            for subset in subset_groups(root, set_id)]
+        if original.get("tcgplayerSubsetGroups", []) != (reviewed_subsets if original.get("tcgplayerSubsetGroups") else []):
+            raise ValueError(f"Retained subset groups for {set_id} differ from the reviewed group links")
         products = retained_market(original, path.parent if versioned else market_dir, versioned=versioned)
         comparison = compare_current(cards, products, evidence)
         previous = original["cards"]
@@ -692,7 +721,7 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=
         key = f"subset-{subset['groupID']}"
         products = with_subset_products(
             products, numbered_products(raw[f"{key}-products"], raw[f"{key}-prices"], subset["groupID"]),
-            subset["numberPrefix"])
+            subset["numberPrefix"], subset["groupID"])
     comparison = compare_current(cards, products, evidence)
     result = {"schemaVersion": REPORT_VERSION, "captureRevision": capture.name,
               "setID": set_id, "setName": name, "tcgplayerGroupID": group_id,
@@ -1357,7 +1386,8 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
     if not structural:
         products = market.products(group)
         for subset in subsets:
-            products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"])
+            products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"],
+                                                 subset["groupID"])
     comparison = None if structural else compare_current(cards, products, evidence)
     if out is not None:
         out["comparison"] = comparison
