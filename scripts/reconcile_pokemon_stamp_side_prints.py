@@ -297,6 +297,10 @@ def validate_policy(policy):
     for spec in policy["retailerTags"].values():
         if not spec.get("stores") or "suffixes" not in spec:
             raise ValueError("Retailer tags need stores and suffixes")
+    for key, deck in policy.get("deckSources", {}).items():
+        if (type(deck.get("productId")) is not int
+                or not all(isinstance(deck.get(field), str) and deck[field].strip() for field in ("deck", "source"))):
+            raise ValueError(f"A deck source needs productId, deck and source: {key}")
     for approval in policy.get("singleApprovals", ()):
         missing = set(approval["keys"]) - policy["singles"].keys()
         if missing or not all(approval.get(field) for field in ("approvedBy", "approvals", "source")):
@@ -448,6 +452,10 @@ def reconcile(slots, index, policy, capture_id, previous, set_groups, *, mapping
             rule = Rule("batch3", (explicit["groupId"],), explicit["providerLane"], product_id=explicit["productId"])
         if rule:
             outcome = assess(slot, rule, index, capture_id)
+            if (rule.id == "R7" and (match := outcome.get("binding")) and not title_parts(match["matchedTitle"])[1]
+                    and (policy.get("deckSources", {}).get(identity) or {}).get("productId") != match["productId"]):
+                # A deck-exclusive title that names no deck needs a recorded deck source for this product.
+                outcome = {"reason": "deckSourceRequired", "candidates": [match]}
             if match := outcome.get("binding"):
                 if correction and (any(match[key] != correction[key] for key in ("groupId", "productId", "matchedTitle"))
                                    or match["lane"] not in correction["capturedLanes"]):
@@ -473,6 +481,8 @@ def reconcile(slots, index, policy, capture_id, previous, set_groups, *, mapping
                 metadata["mappingEvidence"] = explicit.get("evidence", [])
             if correction:
                 metadata["finishCorrection"] = correction
+            if rule.id == "R7" and identity in policy.get("deckSources", {}) and "binding" in outcome:
+                metadata["deckSource"] = policy["deckSources"][identity]
             results[identity] = {**metadata, **outcome}
     # The same provider product/lane cannot identify two different slots.
     for identities in bindings.values():

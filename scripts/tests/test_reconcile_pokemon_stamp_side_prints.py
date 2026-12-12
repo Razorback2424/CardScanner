@@ -268,5 +268,24 @@ class StampSidePrintTests(unittest.TestCase):
         self.assertEqual(run([slot], other, corrections=corrections)[slot.identity]["reason"], "ruleNoProduct")
 
 
+    def test_deck_title_without_a_deck_needs_a_recorded_source_for_that_product(self):
+        slot = Slot("bw1", "bw1-19", "19", "Emboar", "normal", ("Emboar - 19/114", "Emboar - 19/114 (Red Frenzy)"),
+                    checklist_holo=True)
+        plain = product(1, 1840, "Emboar - 19/114", "19/114", "Normal")
+        named = product(2, 1840, "Emboar - 19/114 (Red Frenzy)", "19/114", "Normal")
+        self.assertEqual(run([slot], named)[slot.identity]["binding"]["productId"], 2,
+                         "A title that names the deck is its own source")
+        self.assertEqual(run([slot], plain)[slot.identity]["reason"], "deckSourceRequired")
+        source = {"productId": 1, "deck": "Red Frenzy", "source": "Bulbapedia"}
+        policy = {**POLICY, "deckSources": {slot.identity: source}}
+        products = product_index({1: plain})
+        result = reconcile({slot.identity: slot}, products, policy, "capture-a", {}, {})[slot.identity]
+        self.assertEqual((result["binding"]["productId"], result["deckSource"]["deck"]), (1, "Red Frenzy"))
+        policy["deckSources"][slot.identity] = {**source, "productId": 9}
+        self.assertEqual(reconcile({slot.identity: slot}, products, policy, "capture-a", {}, {})[slot.identity]["reason"],
+                         "deckSourceRequired")
+        with self.assertRaisesRegex(ValueError, "deck source"):
+            validate_policy({**POLICY, "deckSources": {slot.identity: {"productId": 1, "deck": ""}}})
+
 if __name__ == "__main__":
     unittest.main()
