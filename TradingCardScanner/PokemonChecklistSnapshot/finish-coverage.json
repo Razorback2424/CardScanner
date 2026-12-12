@@ -37022,6 +37022,1059 @@
         ]
       },
       "reviewedAt": "2026-12-12"
+    },
+    "dc1": {
+      "tcgplayerGroupID": 1525,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/dc1/2026-12-11/report.json",
+      "cards": {
+        "dc1-1": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-2": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-3": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-4": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-5": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-6": [
+          "holo"
+        ],
+        "dc1-7": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-8": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-9": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-10": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-11": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-12": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-13": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-14": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-15": [
+          "holo"
+        ],
+        "dc1-16": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-17": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-18": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-19": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-20": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-21": [
+          "holo",
+          "reverse"
+        ],
+        "dc1-22": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-23": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-24": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-25": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-26": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-27": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-28": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-29": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-30": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-31": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-32": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-33": [
+          "normal",
+          "reverse"
+        ],
+        "dc1-34": [
+          "normal",
+          "reverse"
+        ]
+      },
+      "slotChanges": {
+        "dc1-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-14": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-15": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-2": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-21": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-5": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-6": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dc1-8": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "dv1": {
+      "tcgplayerGroupID": 1426,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/dv1/2026-12-11/report.json",
+      "cards": {
+        "dv1-1": [
+          "holo"
+        ],
+        "dv1-2": [
+          "holo"
+        ],
+        "dv1-3": [
+          "holo"
+        ],
+        "dv1-4": [
+          "holo"
+        ],
+        "dv1-5": [
+          "holo"
+        ],
+        "dv1-6": [
+          "holo"
+        ],
+        "dv1-7": [
+          "holo"
+        ],
+        "dv1-8": [
+          "holo"
+        ],
+        "dv1-9": [
+          "holo"
+        ],
+        "dv1-10": [
+          "holo"
+        ],
+        "dv1-11": [
+          "holo"
+        ],
+        "dv1-12": [
+          "holo"
+        ],
+        "dv1-13": [
+          "holo"
+        ],
+        "dv1-14": [
+          "holo"
+        ],
+        "dv1-15": [
+          "holo"
+        ],
+        "dv1-16": [
+          "holo"
+        ],
+        "dv1-17": [
+          "holo"
+        ],
+        "dv1-18": [
+          "holo"
+        ],
+        "dv1-19": [
+          "holo"
+        ],
+        "dv1-20": [
+          "holo"
+        ],
+        "dv1-21": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "dv1-1": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-10": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-12": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-13": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-14": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-15": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-16": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-17": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-18": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-19": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-2": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-20": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-21": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-3": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-4": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-5": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-6": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-7": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-8": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "dv1-9": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "ru1": {
+      "tcgplayerGroupID": 1433,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/ru1/2026-12-11/report.json",
+      "cards": {
+        "ru1-1": [
+          "holo"
+        ],
+        "ru1-2": [
+          "normal"
+        ],
+        "ru1-3": [
+          "normal"
+        ],
+        "ru1-4": [
+          "normal"
+        ],
+        "ru1-5": [
+          "normal"
+        ],
+        "ru1-6": [
+          "normal"
+        ],
+        "ru1-7": [
+          "holo"
+        ],
+        "ru1-8": [
+          "normal"
+        ],
+        "ru1-9": [
+          "holo"
+        ],
+        "ru1-10": [
+          "normal"
+        ],
+        "ru1-11": [
+          "normal"
+        ],
+        "ru1-12": [
+          "normal"
+        ],
+        "ru1-13": [
+          "normal"
+        ],
+        "ru1-14": [
+          "normal"
+        ],
+        "ru1-15": [
+          "normal"
+        ],
+        "ru1-16": [
+          "normal"
+        ]
+      },
+      "slotChanges": {
+        "ru1-1": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "ru1-7": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "ru1-9": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "xy12": {
+      "tcgplayerGroupID": 1842,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/xy12/2026-12-11/report.json",
+      "cards": {
+        "xy12-1": [
+          "holo"
+        ],
+        "xy12-2": [
+          "holo"
+        ],
+        "xy12-3": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-4": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-5": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-6": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-7": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-8": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-9": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-10": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-11": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-12": [
+          "holo"
+        ],
+        "xy12-13": [
+          "holo"
+        ],
+        "xy12-14": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-15": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-16": [
+          "holo"
+        ],
+        "xy12-17": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-18": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-19": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-20": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-21": [
+          "holo"
+        ],
+        "xy12-22": [
+          "holo"
+        ],
+        "xy12-23": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-24": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-25": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-26": [
+          "holo"
+        ],
+        "xy12-27": [
+          "holo"
+        ],
+        "xy12-28": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-29": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-30": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-31": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-32": [
+          "holo"
+        ],
+        "xy12-33": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-34": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-35": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-36": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-37": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-38": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-39": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-40": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-41": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-42": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-43": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-44": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-45": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-46": [
+          "holo"
+        ],
+        "xy12-47": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-48": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-49": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-50": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-51": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-52": [
+          "holo"
+        ],
+        "xy12-53": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-54": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-55": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-56": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-57": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-58": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-59": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-60": [
+          "holo"
+        ],
+        "xy12-61": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-62": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-63": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-64": [
+          "holo"
+        ],
+        "xy12-65": [
+          "holo"
+        ],
+        "xy12-66": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-67": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-68": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-69": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-70": [
+          "holo",
+          "reverse"
+        ],
+        "xy12-71": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-72": [
+          "holo"
+        ],
+        "xy12-73": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-74": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-75": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-76": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-77": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-78": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-79": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-80": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-81": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-82": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-83": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-84": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-85": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-86": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-87": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-88": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-89": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-90": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-91": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-92": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-93": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-94": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-95": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-96": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-97": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-98": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-99": [
+          "normal",
+          "reverse"
+        ],
+        "xy12-100": [
+          "holo"
+        ],
+        "xy12-101": [
+          "holo"
+        ],
+        "xy12-102": [
+          "holo"
+        ],
+        "xy12-103": [
+          "holo"
+        ],
+        "xy12-104": [
+          "holo"
+        ],
+        "xy12-105": [
+          "holo"
+        ],
+        "xy12-106": [
+          "holo"
+        ],
+        "xy12-107": [
+          "holo"
+        ],
+        "xy12-108": [
+          "holo"
+        ],
+        "xy12-109": [
+          "normal"
+        ],
+        "xy12-110": [
+          "normal"
+        ],
+        "xy12-111": [
+          "normal"
+        ],
+        "xy12-112": [
+          "normal"
+        ],
+        "xy12-113": [
+          "normal"
+        ]
+      },
+      "slotChanges": {
+        "xy12-1": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-100": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-101": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-102": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-103": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-104": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-105": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-106": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-107": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-108": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-12": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-13": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-15": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-16": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-2": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-21": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-22": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-25": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-26": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-27": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-32": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-34": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-36": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-38": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-42": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-45": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-46": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-52": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-53": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-59": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-60": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-62": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-63": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-64": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-65": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-70": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy12-72": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
     }
   }
 }

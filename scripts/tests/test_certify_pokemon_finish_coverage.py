@@ -789,6 +789,48 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 self.assertEqual([row["identity"] for row in rows], ["sample-001"], name)
                 self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
 
+    def audited_normal_card(self, lanes, minimum="holo"):
+        self.holo_placeholder_card(lanes)
+        self.ledger = [{"provider_id": "sample-001", "set_id": "sample", "collector_number": "001",
+                        "required_minimum_finishes": minimum,
+                        "extra_observed_finishes_requiring_review": "normal"}]
+        coverage.write_json(self.snapshot / "finish-minimums.json", coverage.minimum_table(self.ledger, set()))
+
+    def test_audited_normal_placeholder_excludes_an_unsold_audited_normal(self):
+        self.audited_normal_card({"Holofoil": 4.0})
+        _, rows = self.batch()
+        self.assertEqual([row["reason"] for row in rows], ["normalNeedsReview"], "No convention, no decision")
+        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
+        self.assertEqual(certificate["slotChanges"]["sample-001"], {"added": ["holo"], "removed": ["normal"]})
+        report_value = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")
+        self.assertEqual(report_value["resolutions"]["sample-001"]["normalReview"], "exclude")
+        self.assertNotIn("sample-001", coverage.read_json(self.snapshot / "finish-minimums.json"),
+                         "Certification retires the audited minimum")
+
+    def test_audited_normal_placeholder_refuses_other_sets_normal_lanes_and_asserted_normals(self):
+        cases = {
+            "another set": ({"Holofoil": 4.0}, ["other"], "holo", None),
+            "a Normal lane": ({"Holofoil": 4.0, "Normal": 0.5}, ["sample"], "holo", None),
+            "an audited Normal minimum": ({"Holofoil": 4.0}, ["sample"], "holo,normal", None),
+            "historical evidence": ({"Holofoil": 4.0}, ["sample"], "holo", ["holo"]),
+        }
+        for name, (lanes, set_ids, minimum, legacy) in cases.items():
+            with self.subTest(name):
+                self.setUp()
+                self.audited_normal_card(lanes, minimum)
+                if legacy:
+                    self.historical["cards"] = {"sample-001": {"setID": "sample", "number": "001",
+                                                               "minimum": legacy}}
+                    coverage.write_json(self.historical_path, self.historical)
+                self.conventions(auditedNormalPlaceholder=self.convention(setIDs=set_ids))
+                _, rows = self.batch()
+                self.assertEqual([row["identity"] for row in rows], ["sample-001"], name)
+                self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
+
     def test_treatment_alias_convention_keeps_only_the_priced_holo_printing(self):
         self.keep_only("sample-001", "tcgplayer:14")
         holo = dict(self.fixture["snapshot"][0], providerID="sample-005", collectorNumber="005", name="Example Five",
