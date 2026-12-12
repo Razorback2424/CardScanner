@@ -275,10 +275,15 @@ as their own products and variants. Three cases are decided:
 
   A theme-deck or other real non-holo print would show as a Normal lane and
   keeps the row open. The rule never implies a reverse: a Reverse Holofoil
-  lane still needs the sold lane of `reverse-holo-lane`. Sets whose checklists
-  list real finishes for most cards (`sm6`, `sm7.5`, `sm3.5`, HeartGold &
-  SoulSilver) are left out, because a lone Normal there may be a real non-holo
-  print.
+  lane still needs the sold lane of `reverse-holo-lane`. HeartGold &
+  SoulSilver is left out: its checklist lists real finishes for most cards, so
+  a lone Normal there may be a real non-holo print.
+- **Added 2026-12-12: `sm3.5`, `sm6`, `sm7.5`.** These checklists also list
+  real finishes for most cards and were first left out. The checklist puts a
+  lone Normal on only 27 of their cards with Holofoil-only products. All 27 are
+  gold or rainbow secret rares (TCGplayer rarity `Secret Rare`, for example
+  `Palkia GX (Secret)`), which are printed holo only. The per-card checks keep
+  any real non-holo print open.
 - **Result** (fresh capture of 2026-12-11). 3,856 → 3,486 open rows; 370 closed
   and none opened, all of them placeholder `finishConflict` rows in the seven
   pinned sets. Unified Minds (`sm11`) is certified, 258 cards: 62 holo only,
@@ -396,6 +401,13 @@ as their own products and variants. Three cases are decided:
 - **Result** (same 2026-12-11 capture). 2,809 → 2,739 open rows; 70 closed and
   none opened. Double Crisis (34 cards), Dragon Vault (21), Rumble (16) and
   Evolutions (113) are certified; 40 sets in all.
+- **Added 2026-12-12: `sm3.5`, `sm6`, `sm7.5`.** Their remaining 87 Normal
+  review rows had the same shape: the audit lists a holo minimum and flags
+  Normal, and the market sells only holo (and reverse). With these sets in both
+  placeholder rules, plus a `(Secret Shining)` title label for Shining Legends
+  Mewtwo GX 78, 116 rows closed and none opened (2,739 → 2,623). Shining Legends
+  (78 cards), Forbidden Light (146) and Dragon Majesty (78) are certified; 43
+  sets in all.
 
 ### Reviewed unnumbered Energy (`reviewedUnnumberedEnergy`)
 
