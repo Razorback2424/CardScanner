@@ -582,6 +582,28 @@
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
     ]
   },
+  "holoOnlyEvidence": {
+    "id": "holo-only-evidence",
+    "rarities": [
+      "Prism Rare",
+      "Rainbow Rare",
+      "Rare BREAK",
+      "Secret Rare",
+      "Shiny Holo Rare",
+      "Ultra Rare"
+    ],
+    "secondaryGroups": [
+      {
+        "groupID": 1840,
+        "groupName": "Deck Exclusives"
+      }
+    ],
+    "decision": "A marketplace group that omits a Normal lane is never evidence that no non-holo printing exists. Holo rares were routinely printed non-holo in theme decks, Battle Arena decks, Build & Battle and prerelease kits, which TCGplayer sells in its Deck Exclusives group rather than the expansion group. So no Normal-placeholder convention may remove or replace a Normal slot unless every one of the card's matched products carries one of these captured TCGplayer rarities (classes printed only holo: EX, GX, V and full-art Ultra Rares, gold and rainbow secret rares, BREAK, Prism Star and Shiny Vault cards) and Deck Exclusives lists no non-holo printing at the same number, printed total and name. Holo Rare, Rare ACE, Promo, Common and Uncommon cards keep their Normal slot open for review.",
+    "sources": [
+      "https://www.tcgplayer.com/search/pokemon/deck-exclusives",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#holo-only-evidence-holo-only-evidence-2026-12-12"
+    ]
+  },
   "auditedNormalPlaceholder": {
     "id": "audited-normal-placeholder",
     "decision": "In these sets TCGdex gives some holo cards a Normal slot that the audited finish minimums mark for review, with a minimum that lists no Normal. These are Dragon Vault's cards (an all-holo set) and the holo rares, EX, BREAK and GX cards of Double Crisis, Rumble, Evolutions, Shining Legends, Forbidden Light and Dragon Majesty. When no audited, historical or signed source asserts Normal and the card's own TCGplayer products sell no Normal lane, the certificate records a Normal review decision of exclude. Every other finish still needs its market lane, and a card with no matched product stays open.",

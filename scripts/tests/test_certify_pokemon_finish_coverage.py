@@ -516,6 +516,8 @@ class FakeMarket:
     def fetch(self, url, limit=None):
         if url == coverage.MARKER:
             return self.build.encode()
+        if url == f"{coverage.BASE}/groups":
+            return json.dumps({"success": True, "errors": [], "results": self.groups}).encode()
         group, resource = url.rsplit("/", 2)[-2:]
         return json.dumps(self.documents[int(group)][resource]).encode()
 
@@ -529,12 +531,29 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
     fetch = PokemonFinishCoverageTests.fetch
 
     def market(self, extra=None):
-        extra = extra or {}
+        extra = {1840: {"name": "Deck Exclusives", "products": {"success": True, "errors": [], "results": self.deck},
+                        "prices": {"success": True, "errors": [], "results": []}}, **(extra or {})}
         documents = {55: {"products": self.fixture["products"], "prices": self.fixture["prices"]}, **extra}
         groups = [{"groupId": 55, "name": "Sample Set", "categoryId": 3}]
         groups += [{"groupId": gid, "name": names["name"], "categoryId": 3}
                    for gid, names in extra.items()]
         return FakeMarket(groups, {gid: {k: v for k, v in docs.items() if k != "name"} for gid, docs in documents.items()})
+
+    deck = []
+
+    def holo_only(self, rarity="Ultra Rare", deck=()):
+        """Give product 11 a captured rarity, list Deck Exclusives products, and return the reviewed rule."""
+        for product in self.fixture["products"]["results"]:
+            if product["productId"] == 11:
+                product["extendedData"] = [field for field in product["extendedData"] if field["name"] != "Rarity"]
+                product["extendedData"].append({"name": "Rarity", "value": rarity})
+        self.deck = [{"productId": 900 + index, "categoryId": 3, "groupId": 1840, "name": name,
+                      "extendedData": [{"name": "Number", "value": number}]} for index, (name, number) in enumerate(deck)]
+        manifest = coverage.read_json(self.snapshot / "manifest.json")
+        manifest["entries"][0]["officialCount"] = 4
+        coverage.write_json(self.snapshot / "manifest.json", manifest)
+        return self.convention(id="holo-only-evidence", rarities=["Secret Rare", "Ultra Rare"],
+                               secondaryGroups=[{"groupID": 1840, "groupName": "Deck Exclusives"}])
 
     def batch(self, market=None, revision=None):
         path = self.root / "ledger.json"
@@ -776,7 +795,7 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.lane_prices(11, {"Reverse Holofoil": 1.0})
         _, rows = self.batch()
         self.assertEqual([row["reason"] for row in rows], ["normalNeedsReview"], "No convention, no decision")
-        self.conventions(historicalNormalPlaceholder=self.convention(setIDs=["sample"]))
+        self.conventions(historicalNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=self.holo_only())
         result, rows = self.batch(revision="batch")
         self.assertEqual(rows, [])
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
@@ -807,11 +826,13 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "finishConflict")],
                          "No convention, no decision")
         placeholder = self.convention(id="holo-normal-placeholder", setIDs=["sample"])
-        self.conventions(holoNormalPlaceholder=placeholder)
+        holo_only = self.holo_only()
+        self.conventions(holoNormalPlaceholder=placeholder, holoOnlyEvidence=holo_only)
         _, rows = self.batch()
         self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "marketExtraLane")],
                          "The placeholder never implies a reverse")
-        self.conventions(holoNormalPlaceholder=placeholder, reverseLane=self.convention(excludeSetIDs=[]))
+        self.conventions(holoNormalPlaceholder=placeholder, reverseLane=self.convention(excludeSetIDs=[]),
+                         holoOnlyEvidence=holo_only)
         _, rows = self.batch(revision="batch")
         self.assertEqual(rows, [])
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
@@ -824,7 +845,7 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
 
     def test_holo_placeholder_convention_certifies_a_holo_only_card(self):
         self.holo_placeholder_card({"Holofoil": 4.0})
-        self.conventions(holoNormalPlaceholder=self.convention(setIDs=["sample"]))
+        self.conventions(holoNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=self.holo_only())
         _, rows = self.batch(revision="batch")
         self.assertEqual(rows, [])
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
@@ -849,7 +870,7 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                     coverage.write_json(self.snapshot / "finish-minimums.json",
                                         coverage.minimum_table(self.ledger, set()))
                 self.conventions(holoNormalPlaceholder=self.convention(setIDs=set_ids),
-                                 reverseLane=self.convention(excludeSetIDs=[]))
+                                 reverseLane=self.convention(excludeSetIDs=[]), holoOnlyEvidence=self.holo_only())
                 _, rows = self.batch()
                 self.assertEqual([row["identity"] for row in rows], ["sample-001"], name)
                 self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
@@ -865,7 +886,7 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.audited_normal_card({"Holofoil": 4.0})
         _, rows = self.batch()
         self.assertEqual([row["reason"] for row in rows], ["normalNeedsReview"], "No convention, no decision")
-        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]))
+        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=self.holo_only())
         _, rows = self.batch(revision="batch")
         self.assertEqual(rows, [])
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
@@ -891,10 +912,98 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                     self.historical["cards"] = {"sample-001": {"setID": "sample", "number": "001",
                                                                "minimum": legacy}}
                     coverage.write_json(self.historical_path, self.historical)
-                self.conventions(auditedNormalPlaceholder=self.convention(setIDs=set_ids))
+                self.conventions(auditedNormalPlaceholder=self.convention(setIDs=set_ids),
+                                 holoOnlyEvidence=self.holo_only())
                 _, rows = self.batch()
                 self.assertEqual([row["identity"] for row in rows], ["sample-001"], name)
                 self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
+
+    def test_no_normal_placeholder_removes_normal_without_holo_only_evidence(self):
+        """A market group without a Normal lane is never evidence that no non-holo printing exists."""
+        def historical():
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.historical["cards"] = {"sample-001": {"setID": "sample", "number": "001", "minimum": ["reverse"],
+                                                       "normalNeedsReview": True}}
+            coverage.write_json(self.historical_path, self.historical)
+            self.lane_prices(11, {"Reverse Holofoil": 1.0})
+            return {"historicalNormalPlaceholder": self.convention(setIDs=["sample"])}
+
+        def audited():
+            self.audited_normal_card({"Holofoil": 4.0})
+            return {"auditedNormalPlaceholder": self.convention(setIDs=["sample"])}
+
+        def holo():
+            self.holo_placeholder_card({"Holofoil": 4.0})
+            return {"holoNormalPlaceholder": self.convention(setIDs=["sample"])}
+
+        refusals = {
+            "no holo-only rule": None,
+            "a Holo Rare product": ("Holo Rare", ()),
+            "a Deck Exclusives non-holo printing": ("Ultra Rare", [("Example One - 1/4 (Theme Deck Exclusive)", "001/004")]),
+            "a Deck Exclusives (Non-Holo) printing": ("Ultra Rare", [("Example One - 1/4 (Sample Set) (Non-Holo)", "1/4")]),
+        }
+        for rule_name, arrange in (("historical", historical), ("audited", audited), ("holo", holo)):
+            for name, evidence in refusals.items():
+                with self.subTest(rule_name, case=name):
+                    self.setUp()
+                    rules = arrange()
+                    if evidence:
+                        rules["holoOnlyEvidence"] = self.holo_only(*evidence)
+                    self.conventions(**rules)
+                    _, rows = self.batch(revision="batch")
+                    self.assertEqual([row["identity"] for row in rows], ["sample-001"])
+                    self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
+            with self.subTest(rule_name, case="other printed total or holo deck printing"):
+                self.setUp()
+                rules = arrange()
+                rules["holoOnlyEvidence"] = self.holo_only("Ultra Rare", [
+                    ("Example One - 1/99 (Another Set)", "001/099"), ("Example One - 1/4 (Cosmos Holo)", "001/004")])
+                self.conventions(**rules)
+                _, rows = self.batch(revision="batch")
+                self.assertEqual(rows, [])
+                resolution = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch")
+                                                / "report.json")["resolutions"]["sample-001"]
+                self.assertIn("holo-only-evidence", resolution["conventions"])
+
+    def test_mechanical_resolutions_must_rederive_from_the_retained_capture(self):
+        self.audited_normal_card({"Holofoil": 4.0})
+        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=self.holo_only())
+        self.batch(revision="batch")
+        capture = coverage.capture_directory(self.root, "sample", "batch")
+        report_value = coverage.read_json(capture / "report.json")
+        self.assertEqual(sorted(report_value["consultedGroupNames"].values()), ["Deck Exclusives", "Sample Set"])
+        self.assertIn("consulted-1840-products", report_value["marketSources"])
+        coverage.write_json(self.snapshot / "finish-coverage.json", {"schemaVersion": 1, "sets": {}})
+        coverage.write_json(self.snapshot / "finish-minimums.json", coverage.minimum_table(self.ledger, set()))
+        coverage.certify(self.root, "sample", revision="batch")  # the retained capture re-derives it
+        coverage.write_json(self.snapshot / "finish-coverage.json", {"schemaVersion": 1, "sets": {}})
+        coverage.write_json(self.snapshot / "finish-minimums.json", coverage.minimum_table(self.ledger, set()))
+        report_value["resolutions"]["sample-001"]["reason"] += " (edited)"
+        coverage.write_json(capture / "report.json", report_value)
+        with self.assertRaisesRegex(ValueError, "does not re-derive"):
+            coverage.certify(self.root, "sample", revision="batch")
+        report_value["resolutions"]["sample-001"]["reason"] = report_value["resolutions"]["sample-001"]["reason"][:-9]
+        coverage.write_json(capture / "report.json", report_value)
+        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]),
+                         holoOnlyEvidence=dict(self.holo_only(), rarities=["Secret Rare"]))
+        with self.assertRaisesRegex(ValueError, "does not re-derive"):
+            coverage.certify(self.root, "sample", revision="batch")
+
+    def test_revalidation_reports_certificate_drift_without_writing(self):
+        self.audited_normal_card({"Holofoil": 4.0})
+        holo_only = self.holo_only()
+        self.conventions(auditedNormalPlaceholder=self.convention(setIDs=["sample"]), holoOnlyEvidence=holo_only)
+        self.batch(revision="batch")
+        written = {path: path.read_bytes() for path in (self.snapshot / "finish-coverage.json",
+                                                       self.snapshot / "finish-minimums.json")}
+        path = self.root / "drift.json"
+        self.assertEqual(coverage.revalidate(self.root, None, path, fetch_market=self.market())["rows"], 0)
+        self.holo_only(deck=[("Example One - 1/4", "001/004")])
+        result = coverage.revalidate(self.root, None, path, fetch_market=self.market())
+        self.assertEqual(result["drifted"], {"sample": 1})
+        self.assertEqual([(row["identity"], row["reason"]) for row in catalog_exceptions.read_ledger(path)],
+                         [("sample-001", "certificateDrift")])
+        self.assertEqual({path: path.read_bytes() for path in written}, written, "Revalidation never writes")
 
     def test_treatment_alias_convention_keeps_only_the_priced_holo_printing(self):
         self.keep_only("sample-001", "tcgplayer:14")
