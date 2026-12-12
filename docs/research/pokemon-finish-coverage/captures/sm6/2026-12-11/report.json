@@ -1,0 +1,5105 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-11",
+  "setID": "sm6",
+  "setName": "Forbidden Light",
+  "tcgplayerGroupID": 2209,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-12T09:07:34+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/51be18019187df48.json": "bc910f82e588e1d490dde38c97e266eac60bc1b6a33c7558c2bda603b408c1ca"
+  },
+  "finishEvidenceSHA256": "723f854ebce4e44a2bdf98ca3e06e4aed060d4e639b5b5a62667df852cec43a8",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2209/products",
+      "sha256": "3e8b5aa1875d8469f9882c5f24269707918ef7ae8048146614c9bdc7108b5694"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2209/prices",
+      "sha256": "f75eafa5891ab6bbc685ede73aaecafcfd3cc8fe4ee6bdedfb919d78d9833f3c"
+    }
+  },
+  "cards": {
+    "sm6-1": {
+      "number": "1",
+      "name": "Exeggcute",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165648,
+          "name": "Exeggcute",
+          "number": "1/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-2": {
+      "number": "2",
+      "name": "Alolan Exeggutor",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165649,
+          "name": "Alolan Exeggutor",
+          "number": "2/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-3": {
+      "number": "3",
+      "name": "Snover",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165650,
+          "name": "Snover",
+          "number": "3/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-4": {
+      "number": "4",
+      "name": "Abomasnow",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165651,
+          "name": "Abomasnow",
+          "number": "4/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-5": {
+      "number": "5",
+      "name": "Scatterbug",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165652,
+          "name": "Scatterbug (5)",
+          "number": "5/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-6": {
+      "number": "6",
+      "name": "Scatterbug",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165653,
+          "name": "Scatterbug (6)",
+          "number": "6/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-7": {
+      "number": "7",
+      "name": "Spewpa",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165654,
+          "name": "Spewpa",
+          "number": "7/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-8": {
+      "number": "8",
+      "name": "Vivillon",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165655,
+          "name": "Vivillon",
+          "number": "8/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-9": {
+      "number": "9",
+      "name": "Skiddo",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165656,
+          "name": "Skiddo",
+          "number": "9/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-10": {
+      "number": "10",
+      "name": "Gogoat",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165657,
+          "name": "Gogoat",
+          "number": "10/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-11": {
+      "number": "11",
+      "name": "Pheromosa",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165658,
+          "name": "Pheromosa",
+          "number": "11/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-12": {
+      "number": "12",
+      "name": "Alolan Marowak",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165659,
+          "name": "Alolan Marowak",
+          "number": "12/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-13": {
+      "number": "13",
+      "name": "Heatran",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165660,
+          "name": "Heatran",
+          "number": "13/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-14": {
+      "number": "14",
+      "name": "Fennekin",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165661,
+          "name": "Fennekin (14)",
+          "number": "14/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-15": {
+      "number": "15",
+      "name": "Fennekin",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165662,
+          "name": "Fennekin (15)",
+          "number": "15/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-16": {
+      "number": "16",
+      "name": "Braixen",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165663,
+          "name": "Braixen",
+          "number": "16/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-17": {
+      "number": "17",
+      "name": "Delphox",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165664,
+          "name": "Delphox",
+          "number": "17/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-18": {
+      "number": "18",
+      "name": "Litleo",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165665,
+          "name": "Litleo",
+          "number": "18/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-19": {
+      "number": "19",
+      "name": "Pyroar",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165666,
+          "name": "Pyroar",
+          "number": "19/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-20": {
+      "number": "20",
+      "name": "Palkia GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165667,
+          "name": "Palkia GX",
+          "number": "20/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-21": {
+      "number": "21",
+      "name": "Froakie",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165670,
+          "name": "Froakie (21)",
+          "number": "21/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-22": {
+      "number": "22",
+      "name": "Froakie",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165671,
+          "name": "Froakie (22)",
+          "number": "22/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-23": {
+      "number": "23",
+      "name": "Frogadier",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165672,
+          "name": "Frogadier",
+          "number": "23/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-24": {
+      "number": "24",
+      "name": "Greninja GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165673,
+          "name": "Greninja GX",
+          "number": "24/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-25": {
+      "number": "25",
+      "name": "Clauncher",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165676,
+          "name": "Clauncher",
+          "number": "25/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-26": {
+      "number": "26",
+      "name": "Clawitzer",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165677,
+          "name": "Clawitzer",
+          "number": "26/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-27": {
+      "number": "27",
+      "name": "Amaura",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165678,
+          "name": "Amaura",
+          "number": "27/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-28": {
+      "number": "28",
+      "name": "Aurorus",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165679,
+          "name": "Aurorus",
+          "number": "28/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-29": {
+      "number": "29",
+      "name": "Bergmite",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165680,
+          "name": "Bergmite",
+          "number": "29/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-30": {
+      "number": "30",
+      "name": "Avalugg",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165681,
+          "name": "Avalugg",
+          "number": "30/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-31": {
+      "number": "31",
+      "name": "Volcanion ◇",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165682,
+          "name": "Volcanion Prism Star",
+          "number": "31/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-32": {
+      "number": "32",
+      "name": "Dewpider",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165683,
+          "name": "Dewpider",
+          "number": "32/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-33": {
+      "number": "33",
+      "name": "Araquanid",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165684,
+          "name": "Araquanid",
+          "number": "33/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-34": {
+      "number": "34",
+      "name": "Magnemite",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165685,
+          "name": "Magnemite",
+          "number": "34/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-35": {
+      "number": "35",
+      "name": "Magneton",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165686,
+          "name": "Magneton",
+          "number": "35/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-36": {
+      "number": "36",
+      "name": "Magnezone",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165687,
+          "name": "Magnezone",
+          "number": "36/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-37": {
+      "number": "37",
+      "name": "Helioptile",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165688,
+          "name": "Helioptile",
+          "number": "37/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-38": {
+      "number": "38",
+      "name": "Heliolisk",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165689,
+          "name": "Heliolisk",
+          "number": "38/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-39": {
+      "number": "39",
+      "name": "Xurkitree",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165690,
+          "name": "Xurkitree",
+          "number": "39/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-40": {
+      "number": "40",
+      "name": "Rotom",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165691,
+          "name": "Rotom",
+          "number": "40/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-41": {
+      "number": "41",
+      "name": "Uxie",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165692,
+          "name": "Uxie",
+          "number": "41/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-42": {
+      "number": "42",
+      "name": "Mesprit",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165693,
+          "name": "Mesprit",
+          "number": "42/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-43": {
+      "number": "43",
+      "name": "Azelf",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165694,
+          "name": "Azelf",
+          "number": "43/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-44": {
+      "number": "44",
+      "name": "Espurr",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165695,
+          "name": "Espurr",
+          "number": "44/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-45": {
+      "number": "45",
+      "name": "Meowstic",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165696,
+          "name": "Meowstic",
+          "number": "45/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-46": {
+      "number": "46",
+      "name": "Honedge",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165697,
+          "name": "Honedge (46)",
+          "number": "46/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-47": {
+      "number": "47",
+      "name": "Honedge",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165698,
+          "name": "Honedge (47)",
+          "number": "47/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-48": {
+      "number": "48",
+      "name": "Doublade",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165699,
+          "name": "Doublade",
+          "number": "48/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-49": {
+      "number": "49",
+      "name": "Aegislash",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165700,
+          "name": "Aegislash",
+          "number": "49/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-50": {
+      "number": "50",
+      "name": "Inkay",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 166464,
+          "name": "Inkay",
+          "number": "50/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-51": {
+      "number": "51",
+      "name": "Malamar",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165701,
+          "name": "Malamar",
+          "number": "51/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-52": {
+      "number": "52",
+      "name": "Skrelp",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165702,
+          "name": "Skrelp",
+          "number": "52/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-53": {
+      "number": "53",
+      "name": "Dragalge",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165703,
+          "name": "Dragalge",
+          "number": "53/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-54": {
+      "number": "54",
+      "name": "Hoopa",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165704,
+          "name": "Hoopa",
+          "number": "54/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-55": {
+      "number": "55",
+      "name": "Poipole",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165705,
+          "name": "Poipole",
+          "number": "55/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-56": {
+      "number": "56",
+      "name": "Naganadel GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165706,
+          "name": "Naganadel GX",
+          "number": "56/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-57": {
+      "number": "57",
+      "name": "Cubone",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165709,
+          "name": "Cubone",
+          "number": "57/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-58": {
+      "number": "58",
+      "name": "Torterra",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165710,
+          "name": "Torterra",
+          "number": "58/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-59": {
+      "number": "59",
+      "name": "Infernape",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165711,
+          "name": "Infernape",
+          "number": "59/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-60": {
+      "number": "60",
+      "name": "Gible",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165712,
+          "name": "Gible",
+          "number": "60/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-61": {
+      "number": "61",
+      "name": "Gabite",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165713,
+          "name": "Gabite",
+          "number": "61/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-62": {
+      "number": "62",
+      "name": "Garchomp",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165714,
+          "name": "Garchomp",
+          "number": "62/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-63": {
+      "number": "63",
+      "name": "Croagunk",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165715,
+          "name": "Croagunk",
+          "number": "63/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-64": {
+      "number": "64",
+      "name": "Toxicroak",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165716,
+          "name": "Toxicroak",
+          "number": "64/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-65": {
+      "number": "65",
+      "name": "Pancham",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165717,
+          "name": "Pancham",
+          "number": "65/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-66": {
+      "number": "66",
+      "name": "Binacle",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165718,
+          "name": "Binacle",
+          "number": "66/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-67": {
+      "number": "67",
+      "name": "Barbaracle",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165719,
+          "name": "Barbaracle",
+          "number": "67/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-68": {
+      "number": "68",
+      "name": "Tyrunt",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165720,
+          "name": "Tyrunt",
+          "number": "68/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-69": {
+      "number": "69",
+      "name": "Tyrantrum",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165721,
+          "name": "Tyrantrum",
+          "number": "69/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-70": {
+      "number": "70",
+      "name": "Hawlucha",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165722,
+          "name": "Hawlucha",
+          "number": "70/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-71": {
+      "number": "71",
+      "name": "Zygarde",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165723,
+          "name": "Zygarde (71)",
+          "number": "71/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-72": {
+      "number": "72",
+      "name": "Zygarde",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165724,
+          "name": "Zygarde (72)",
+          "number": "72/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-73": {
+      "number": "73",
+      "name": "Zygarde GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165725,
+          "name": "Zygarde GX",
+          "number": "73/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-74": {
+      "number": "74",
+      "name": "Diancie ◇",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165728,
+          "name": "Diancie Prism Star",
+          "number": "74/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-75": {
+      "number": "75",
+      "name": "Rockruff",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165729,
+          "name": "Rockruff",
+          "number": "75/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-76": {
+      "number": "76",
+      "name": "Lycanroc",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165730,
+          "name": "Lycanroc",
+          "number": "76/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-77": {
+      "number": "77",
+      "name": "Buzzwole",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165731,
+          "name": "Buzzwole",
+          "number": "77/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-78": {
+      "number": "78",
+      "name": "Pangoro",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165732,
+          "name": "Pangoro",
+          "number": "78/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-79": {
+      "number": "79",
+      "name": "Yveltal GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165733,
+          "name": "Yveltal GX",
+          "number": "79/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-80": {
+      "number": "80",
+      "name": "Guzzlord",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165736,
+          "name": "Guzzlord",
+          "number": "80/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-81": {
+      "number": "81",
+      "name": "Empoleon",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165737,
+          "name": "Empoleon",
+          "number": "81/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-82": {
+      "number": "82",
+      "name": "Dialga GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165738,
+          "name": "Dialga GX",
+          "number": "82/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-83": {
+      "number": "83",
+      "name": "Flabébé",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165741,
+          "name": "Flabebe (83)",
+          "number": "83/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-84": {
+      "number": "84",
+      "name": "Flabébé",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165742,
+          "name": "Flabebe (84)",
+          "number": "84/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-85": {
+      "number": "85",
+      "name": "Floette",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165743,
+          "name": "Floette",
+          "number": "85/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-86": {
+      "number": "86",
+      "name": "Florges",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165744,
+          "name": "Florges",
+          "number": "86/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-87": {
+      "number": "87",
+      "name": "Sylveon",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165745,
+          "name": "Sylveon",
+          "number": "87/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-88": {
+      "number": "88",
+      "name": "Dedenne",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165746,
+          "name": "Dedenne",
+          "number": "88/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-89": {
+      "number": "89",
+      "name": "Klefki",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165747,
+          "name": "Klefki",
+          "number": "89/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-90": {
+      "number": "90",
+      "name": "Xerneas GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165748,
+          "name": "Xerneas GX",
+          "number": "90/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-91": {
+      "number": "91",
+      "name": "Goomy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165751,
+          "name": "Goomy (91)",
+          "number": "91/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-92": {
+      "number": "92",
+      "name": "Goomy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165752,
+          "name": "Goomy (92)",
+          "number": "92/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-93": {
+      "number": "93",
+      "name": "Sliggoo",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165753,
+          "name": "Sliggoo",
+          "number": "93/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-94": {
+      "number": "94",
+      "name": "Goodra",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165754,
+          "name": "Goodra",
+          "number": "94/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-95": {
+      "number": "95",
+      "name": "Ultra Necrozma GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165755,
+          "name": "Ultra Necrozma GX",
+          "number": "95/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-96": {
+      "number": "96",
+      "name": "Arceus ◇",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165758,
+          "name": "Arceus Prism Star",
+          "number": "96/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-97": {
+      "number": "97",
+      "name": "Bunnelby",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165759,
+          "name": "Bunnelby",
+          "number": "97/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-98": {
+      "number": "98",
+      "name": "Diggersby",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165760,
+          "name": "Diggersby",
+          "number": "98/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-99": {
+      "number": "99",
+      "name": "Furfrou",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165761,
+          "name": "Furfrou",
+          "number": "99/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-100": {
+      "number": "100",
+      "name": "Noibat",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165762,
+          "name": "Noibat",
+          "number": "100/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-101": {
+      "number": "101",
+      "name": "Noivern",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165763,
+          "name": "Noivern",
+          "number": "101/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-102": {
+      "number": "102",
+      "name": "Beast Ring",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165764,
+          "name": "Beast Ring",
+          "number": "102/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-103": {
+      "number": "103",
+      "name": "Bonnie",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165767,
+          "name": "Bonnie",
+          "number": "103/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-104": {
+      "number": "104",
+      "name": "Crasher Wake",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165782,
+          "name": "Crasher Wake",
+          "number": "104/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-105": {
+      "number": "105",
+      "name": "Diantha",
+      "checklist": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "holo",
+        "reverse"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165768,
+          "name": "Diantha",
+          "number": "105/131",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-106": {
+      "number": "106",
+      "name": "Eneporter",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165785,
+          "name": "Eneporter",
+          "number": "106/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-107": {
+      "number": "107",
+      "name": "Fossil Excavation Map",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165770,
+          "name": "Fossil Excavation Map",
+          "number": "107/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-108": {
+      "number": "108",
+      "name": "Judge",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165771,
+          "name": "Judge",
+          "number": "108/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-109": {
+      "number": "109",
+      "name": "Lady",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165772,
+          "name": "Lady",
+          "number": "109/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-110": {
+      "number": "110",
+      "name": "Lysandre ◇",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165773,
+          "name": "Lysandre Prism Star",
+          "number": "110/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-111": {
+      "number": "111",
+      "name": "Lysandre Labs",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165774,
+          "name": "Lysandre Labs",
+          "number": "111/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-112": {
+      "number": "112",
+      "name": "Metal Frying Pan",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165786,
+          "name": "Metal Frying Pan",
+          "number": "112/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-113": {
+      "number": "113",
+      "name": "Mysterious Treasure",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165789,
+          "name": "Mysterious Treasure",
+          "number": "113/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-114": {
+      "number": "114",
+      "name": "Ultra Recon Squad",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165775,
+          "name": "Ultra Recon Squad",
+          "number": "114/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-115": {
+      "number": "115",
+      "name": "Ultra Space",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165777,
+          "name": "Ultra Space",
+          "number": "115/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-116": {
+      "number": "116",
+      "name": "Unidentified Fossil",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165778,
+          "name": "Unidentified Fossil",
+          "number": "116/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-117": {
+      "number": "117",
+      "name": "Beast Energy ◇",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165779,
+          "name": "Beast Energy Prism Star",
+          "number": "117/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-118": {
+      "number": "118",
+      "name": "Unit Energy FightingDarknessFairy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [
+        "normal",
+        "reverse"
+      ],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 165790,
+          "name": "Unit Energy FDY",
+          "number": "118/131",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sm6-119": {
+      "number": "119",
+      "name": "Palkia GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165668,
+          "name": "Palkia GX (Full Art)",
+          "number": "119/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-120": {
+      "number": "120",
+      "name": "Greninja GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165674,
+          "name": "Greninja GX (Full Art)",
+          "number": "120/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-121": {
+      "number": "121",
+      "name": "Naganadel GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165707,
+          "name": "Naganadel GX (Full Art)",
+          "number": "121/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-122": {
+      "number": "122",
+      "name": "Lucario GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165780,
+          "name": "Lucario GX (Full Art)",
+          "number": "122/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-123": {
+      "number": "123",
+      "name": "Zygarde GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165726,
+          "name": "Zygarde GX (Full Art)",
+          "number": "123/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-124": {
+      "number": "124",
+      "name": "Yveltal GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165734,
+          "name": "Yveltal GX (Full Art)",
+          "number": "124/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-125": {
+      "number": "125",
+      "name": "Dialga GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165739,
+          "name": "Dialga GX (Full Art)",
+          "number": "125/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-126": {
+      "number": "126",
+      "name": "Xerneas GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165749,
+          "name": "Xerneas GX (Full Art)",
+          "number": "126/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-127": {
+      "number": "127",
+      "name": "Ultra Necrozma GX",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165756,
+          "name": "Ultra Necrozma GX (Full Art)",
+          "number": "127/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-128": {
+      "number": "128",
+      "name": "Bonnie",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165766,
+          "name": "Bonnie (Full Art)",
+          "number": "128/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-129": {
+      "number": "129",
+      "name": "Crasher Wake",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165783,
+          "name": "Crasher Wake (Full Art)",
+          "number": "129/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-130": {
+      "number": "130",
+      "name": "Diantha",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165769,
+          "name": "Diantha (Full Art)",
+          "number": "130/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-131": {
+      "number": "131",
+      "name": "Ultra Recon Squad",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165776,
+          "name": "Ultra Recon Squad (Full Art)",
+          "number": "131/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-132": {
+      "number": "132",
+      "name": "Palkia GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165669,
+          "name": "Palkia GX (Secret)",
+          "number": "132/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-133": {
+      "number": "133",
+      "name": "Greninja GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165675,
+          "name": "Greninja GX (Secret)",
+          "number": "133/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-134": {
+      "number": "134",
+      "name": "Naganadel GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165708,
+          "name": "Naganadel GX (Secret)",
+          "number": "134/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-135": {
+      "number": "135",
+      "name": "Lucario GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165781,
+          "name": "Lucario GX (Secret)",
+          "number": "135/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-136": {
+      "number": "136",
+      "name": "Zygarde GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165727,
+          "name": "Zygarde GX (Secret)",
+          "number": "136/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-137": {
+      "number": "137",
+      "name": "Yveltal GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165735,
+          "name": "Yveltal GX (Secret)",
+          "number": "137/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-138": {
+      "number": "138",
+      "name": "Dialga GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165740,
+          "name": "Dialga GX (Secret)",
+          "number": "138/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-139": {
+      "number": "139",
+      "name": "Xerneas GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165750,
+          "name": "Xerneas GX (Secret)",
+          "number": "139/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-140": {
+      "number": "140",
+      "name": "Ultra Necrozma GX",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165757,
+          "name": "Ultra Necrozma GX (Secret)",
+          "number": "140/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-141": {
+      "number": "141",
+      "name": "Beast Ring",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165765,
+          "name": "Beast Ring (Secret)",
+          "number": "141/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-142": {
+      "number": "142",
+      "name": "Eneporter",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165784,
+          "name": "Eneporter (Secret)",
+          "number": "142/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-143": {
+      "number": "143",
+      "name": "Energy Recycler",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165792,
+          "name": "Energy Recycler (Secret)",
+          "number": "143/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-144": {
+      "number": "144",
+      "name": "Metal Frying Pan",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165787,
+          "name": "Metal Frying Pan (Secret)",
+          "number": "144/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-145": {
+      "number": "145",
+      "name": "Mysterious Treasure",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165788,
+          "name": "Mysterious Treasure (Secret)",
+          "number": "145/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sm6-146": {
+      "number": "146",
+      "name": "Unit Energy FightingDarknessFairy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 165791,
+          "name": "Unit Energy FDY (Secret)",
+          "number": "146/131",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "resolutions": {
+    "sm6-105": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165768]",
+      "normalReview": "exclude"
+    },
+    "sm6-11": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165658]",
+      "normalReview": "exclude"
+    },
+    "sm6-110": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165773]",
+      "normalReview": "exclude"
+    },
+    "sm6-117": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165779]",
+      "normalReview": "exclude"
+    },
+    "sm6-119": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165668]",
+      "normalReview": "exclude"
+    },
+    "sm6-120": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165674]",
+      "normalReview": "exclude"
+    },
+    "sm6-121": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165707]",
+      "normalReview": "exclude"
+    },
+    "sm6-122": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165780]",
+      "normalReview": "exclude"
+    },
+    "sm6-123": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165726]",
+      "normalReview": "exclude"
+    },
+    "sm6-124": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165734]",
+      "normalReview": "exclude"
+    },
+    "sm6-125": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165739]",
+      "normalReview": "exclude"
+    },
+    "sm6-126": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165749]",
+      "normalReview": "exclude"
+    },
+    "sm6-127": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165756]",
+      "normalReview": "exclude"
+    },
+    "sm6-128": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165766]",
+      "normalReview": "exclude"
+    },
+    "sm6-129": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165783]",
+      "normalReview": "exclude"
+    },
+    "sm6-130": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165769]",
+      "normalReview": "exclude"
+    },
+    "sm6-131": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165776]",
+      "normalReview": "exclude"
+    },
+    "sm6-132": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165669]"
+    },
+    "sm6-133": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165675]"
+    },
+    "sm6-134": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165708]"
+    },
+    "sm6-135": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165781]"
+    },
+    "sm6-136": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165727]"
+    },
+    "sm6-137": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165735]"
+    },
+    "sm6-138": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165740]"
+    },
+    "sm6-139": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165750]"
+    },
+    "sm6-140": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165757]"
+    },
+    "sm6-141": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165765]"
+    },
+    "sm6-142": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165784]"
+    },
+    "sm6-143": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165792]"
+    },
+    "sm6-144": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165787]"
+    },
+    "sm6-145": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165788]"
+    },
+    "sm6-146": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['holo-normal-placeholder']. holo-normal-placeholder: Normal placeholder is the Holofoil lane of TCGplayer products [165791]"
+    },
+    "sm6-17": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165664]",
+      "normalReview": "exclude"
+    },
+    "sm6-19": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165666]",
+      "normalReview": "exclude"
+    },
+    "sm6-20": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165667]",
+      "normalReview": "exclude"
+    },
+    "sm6-24": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165673]",
+      "normalReview": "exclude"
+    },
+    "sm6-28": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165679]",
+      "normalReview": "exclude"
+    },
+    "sm6-31": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165682]",
+      "normalReview": "exclude"
+    },
+    "sm6-36": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165687]",
+      "normalReview": "exclude"
+    },
+    "sm6-56": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165706]",
+      "normalReview": "exclude"
+    },
+    "sm6-59": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165711]",
+      "normalReview": "exclude"
+    },
+    "sm6-62": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165714]",
+      "normalReview": "exclude"
+    },
+    "sm6-69": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165721]",
+      "normalReview": "exclude"
+    },
+    "sm6-73": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165725]",
+      "normalReview": "exclude"
+    },
+    "sm6-74": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165728]",
+      "normalReview": "exclude"
+    },
+    "sm6-79": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165733]",
+      "normalReview": "exclude"
+    },
+    "sm6-80": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165736]",
+      "normalReview": "exclude"
+    },
+    "sm6-81": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165737]",
+      "normalReview": "exclude"
+    },
+    "sm6-82": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165738]",
+      "normalReview": "exclude"
+    },
+    "sm6-90": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165748]",
+      "normalReview": "exclude"
+    },
+    "sm6-94": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165754]",
+      "normalReview": "exclude"
+    },
+    "sm6-95": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165755]",
+      "normalReview": "exclude"
+    },
+    "sm6-96": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "reason": "Conventions ['audited-normal-placeholder']. audited-normal-placeholder: no Normal lane on TCGplayer products [165758]",
+      "normalReview": "exclude"
+    }
+  }
+}

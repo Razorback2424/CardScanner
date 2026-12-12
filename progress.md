@@ -1,3 +1,11 @@
+# 2026-12-12 — Pokémon certification: Shining Legends, Forbidden Light and Dragon Majesty certified
+
+- Cause: these three sets were left out of the holo placeholder rule as a precaution. Their 27 lone-Normal holo cards turned out to be all gold or rainbow secret rares, and their 87 Normal-review rows have the audited-placeholder shape (audit lists holo, flags Normal; market sells only holo).
+- Change: `sm3.5`, `sm6` and `sm7.5` join `holo-normal-placeholder` and `audited-normal-placeholder`, and Shining Legends gets a `(Secret Shining)` title label. Decisions and [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md) record why.
+- Measured on the same 2026-12-11 capture: 2,739 → 2,623 open rows, 116 closed and 0 opened. Shining Legends (78), Forbidden Light (146) and Dragon Majesty (78) are certified; 43 sets in all.
+- Verification: Pokémon script tests 117 OK. Parity shows only `finish-coverage.json` and `finish-minimums.json` changed (157 sets, 32,428 printings). The v2 check is lossless and the unsigned revision 3 candidate builds. The guard mirror passes all 302 new cards.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`.
+
 # 2026-12-12 — Pokémon certification: audited Normal placeholder; four sets certified
 
 - Cause: in Dragon Vault, Double Crisis, Rumble and Evolutions the audited finish minimums mark a holo card's Normal slot for review, but only the historical placeholder rule could exclude a flagged Normal, so 70 cards held the four sets.

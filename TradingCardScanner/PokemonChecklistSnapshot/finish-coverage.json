@@ -38075,6 +38075,1819 @@
         }
       },
       "reviewedAt": "2026-12-12"
+    },
+    "sm3.5": {
+      "tcgplayerGroupID": 2054,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/sm3.5/2026-12-11/report.json",
+      "cards": {
+        "sm3.5-1": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-2": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-3": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-4": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-5": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-6": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-7": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-8": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-9": [
+          "holo"
+        ],
+        "sm3.5-10": [
+          "holo"
+        ],
+        "sm3.5-11": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-12": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-13": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-14": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-15": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-16": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-17": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-18": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-19": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-20": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-21": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-22": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-23": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-24": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-25": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-26": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-27": [
+          "holo"
+        ],
+        "sm3.5-28": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-29": [
+          "holo"
+        ],
+        "sm3.5-30": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-31": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-32": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-33": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-34": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-35": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-36": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-37": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-38": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-39": [
+          "holo"
+        ],
+        "sm3.5-40": [
+          "holo"
+        ],
+        "sm3.5-41": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-42": [
+          "holo"
+        ],
+        "sm3.5-43": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-44": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-45": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-46": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-47": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-48": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-49": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-50": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-51": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-52": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-53": [
+          "holo"
+        ],
+        "sm3.5-54": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-55": [
+          "holo",
+          "reverse"
+        ],
+        "sm3.5-56": [
+          "holo"
+        ],
+        "sm3.5-57": [
+          "holo"
+        ],
+        "sm3.5-58": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-59": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-60": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-61": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-62": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-63": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-64": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-65": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-66": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-67": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-68": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-69": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-70": [
+          "normal",
+          "reverse"
+        ],
+        "sm3.5-71": [
+          "holo"
+        ],
+        "sm3.5-72": [
+          "holo"
+        ],
+        "sm3.5-73": [
+          "holo"
+        ],
+        "sm3.5-74": [
+          "holo"
+        ],
+        "sm3.5-75": [
+          "holo"
+        ],
+        "sm3.5-76": [
+          "holo"
+        ],
+        "sm3.5-77": [
+          "holo"
+        ],
+        "sm3.5-78": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "sm3.5-10": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-14": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-24": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-25": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-26": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-27": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-29": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-32": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-35": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-39": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-40": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-41": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-42": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-45": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-53": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-54": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-55": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-56": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-57": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-7": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-71": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-72": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-73": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-74": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-75": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-76": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-77": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-78": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-8": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm3.5-9": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "sm6": {
+      "tcgplayerGroupID": 2209,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/sm6/2026-12-11/report.json",
+      "cards": {
+        "sm6-1": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-2": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-3": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-4": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-5": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-6": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-7": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-8": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-9": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-10": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-11": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-12": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-13": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-14": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-15": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-16": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-17": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-18": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-19": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-20": [
+          "holo"
+        ],
+        "sm6-21": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-22": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-23": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-24": [
+          "holo"
+        ],
+        "sm6-25": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-26": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-27": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-28": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-29": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-30": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-31": [
+          "holo"
+        ],
+        "sm6-32": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-33": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-34": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-35": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-36": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-37": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-38": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-39": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-40": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-41": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-42": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-43": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-44": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-45": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-46": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-47": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-48": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-49": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-50": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-51": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-52": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-53": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-54": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-55": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-56": [
+          "holo"
+        ],
+        "sm6-57": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-58": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-59": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-60": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-61": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-62": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-63": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-64": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-65": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-66": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-67": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-68": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-69": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-70": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-71": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-72": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-73": [
+          "holo"
+        ],
+        "sm6-74": [
+          "holo"
+        ],
+        "sm6-75": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-76": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-77": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-78": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-79": [
+          "holo"
+        ],
+        "sm6-80": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-81": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-82": [
+          "holo"
+        ],
+        "sm6-83": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-84": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-85": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-86": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-87": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-88": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-89": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-90": [
+          "holo"
+        ],
+        "sm6-91": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-92": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-93": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-94": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-95": [
+          "holo"
+        ],
+        "sm6-96": [
+          "holo"
+        ],
+        "sm6-97": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-98": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-99": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-100": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-101": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-102": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-103": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-104": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-105": [
+          "holo",
+          "reverse"
+        ],
+        "sm6-106": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-107": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-108": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-109": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-110": [
+          "holo"
+        ],
+        "sm6-111": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-112": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-113": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-114": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-115": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-116": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-117": [
+          "holo"
+        ],
+        "sm6-118": [
+          "normal",
+          "reverse"
+        ],
+        "sm6-119": [
+          "holo"
+        ],
+        "sm6-120": [
+          "holo"
+        ],
+        "sm6-121": [
+          "holo"
+        ],
+        "sm6-122": [
+          "holo"
+        ],
+        "sm6-123": [
+          "holo"
+        ],
+        "sm6-124": [
+          "holo"
+        ],
+        "sm6-125": [
+          "holo"
+        ],
+        "sm6-126": [
+          "holo"
+        ],
+        "sm6-127": [
+          "holo"
+        ],
+        "sm6-128": [
+          "holo"
+        ],
+        "sm6-129": [
+          "holo"
+        ],
+        "sm6-130": [
+          "holo"
+        ],
+        "sm6-131": [
+          "holo"
+        ],
+        "sm6-132": [
+          "holo"
+        ],
+        "sm6-133": [
+          "holo"
+        ],
+        "sm6-134": [
+          "holo"
+        ],
+        "sm6-135": [
+          "holo"
+        ],
+        "sm6-136": [
+          "holo"
+        ],
+        "sm6-137": [
+          "holo"
+        ],
+        "sm6-138": [
+          "holo"
+        ],
+        "sm6-139": [
+          "holo"
+        ],
+        "sm6-140": [
+          "holo"
+        ],
+        "sm6-141": [
+          "holo"
+        ],
+        "sm6-142": [
+          "holo"
+        ],
+        "sm6-143": [
+          "holo"
+        ],
+        "sm6-144": [
+          "holo"
+        ],
+        "sm6-145": [
+          "holo"
+        ],
+        "sm6-146": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "sm6-105": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-110": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-117": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-119": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-120": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-121": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-122": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-123": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-124": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-125": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-126": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-127": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-128": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-129": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-130": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-131": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-132": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-133": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-134": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-135": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-136": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-137": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-138": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-139": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-140": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-141": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-142": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-143": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-144": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-145": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-146": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-17": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-19": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-20": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-24": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-28": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-31": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-36": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-56": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-59": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-62": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-69": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-73": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-74": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-79": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-80": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-81": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-82": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-90": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-94": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-95": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm6-96": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    "sm7.5": {
+      "tcgplayerGroupID": 2295,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/sm7.5/2026-12-11/report.json",
+      "cards": {
+        "sm7.5-1": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-2": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-3": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-4": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-5": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-6": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-7": [
+          "holo"
+        ],
+        "sm7.5-8": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-9": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-10": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-11": [
+          "holo"
+        ],
+        "sm7.5-12": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-13": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-14": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-15": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-16": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-17": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-18": [
+          "holo"
+        ],
+        "sm7.5-19": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-20": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-21": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-22": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-23": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-24": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-25": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-26": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-27": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-28": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-29": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-30": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-31": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-32": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-33": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-34": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-35": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-36": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-37": [
+          "holo"
+        ],
+        "sm7.5-38": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-39": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-40": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-41": [
+          "holo"
+        ],
+        "sm7.5-42": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-43": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-44": [
+          "holo"
+        ],
+        "sm7.5-45": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-46": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-47": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-48": [
+          "holo"
+        ],
+        "sm7.5-49": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-50": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-51": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-52": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-53": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-54": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-55": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-56": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-57": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-58": [
+          "holo",
+          "reverse"
+        ],
+        "sm7.5-59": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-60": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-61": [
+          "holo"
+        ],
+        "sm7.5-62": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-63": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-64": [
+          "normal",
+          "reverse"
+        ],
+        "sm7.5-65": [
+          "holo"
+        ],
+        "sm7.5-66": [
+          "holo"
+        ],
+        "sm7.5-67": [
+          "holo"
+        ],
+        "sm7.5-68": [
+          "holo"
+        ],
+        "sm7.5-69": [
+          "holo"
+        ],
+        "sm7.5-70": [
+          "holo"
+        ],
+        "sm7.5-71": [
+          "holo"
+        ],
+        "sm7.5-72": [
+          "holo"
+        ],
+        "sm7.5-73": [
+          "holo"
+        ],
+        "sm7.5-74": [
+          "holo"
+        ],
+        "sm7.5-75": [
+          "holo"
+        ],
+        "sm7.5-76": [
+          "holo"
+        ],
+        "sm7.5-77": [
+          "holo"
+        ],
+        "sm7.5-78": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "sm7.5-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-18": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-20": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-24": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-3": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-33": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-37": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-40": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-41": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-44": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-46": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-47": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-48": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-54": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-58": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-6": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-61": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-65": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-66": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-67": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-68": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-69": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-7": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-70": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-71": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-72": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-73": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-74": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-75": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-76": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-77": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "sm7.5-78": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-12"
     }
   }
 }
