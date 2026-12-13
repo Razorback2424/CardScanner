@@ -912,6 +912,50 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 _, rows = self.batch()
                 self.assertIn(("sample-001", "normalNeedsReview"), [(row["identity"], row["reason"]) for row in rows])
 
+    def test_reviewed_holo_only_skips_a_recorded_other_set_look_alike(self):
+        look_alike = {"otherSetLookAlikes": {"900": "001/009"}, "printedTotal": "4"}
+        self.reviewed_holo_only_setup(entry=look_alike, deck=[("Example One - 1/9", "001/009")])
+        _, rows = self.batch()
+        self.assertEqual(rows, [], "A recorded product from another set no longer blocks the proof")
+        cases = {"the card's own total": dict(entry=dict(look_alike, printedTotal="9")),
+                 "a changed captured number": dict(entry=dict(look_alike, otherSetLookAlikes={"900": "001/010"})),
+                 "an unrecorded product": dict(entry=dict(look_alike, otherSetLookAlikes={"901": "001/009"}))}
+        for label, overrides in cases.items():
+            with self.subTest(label):
+                self.setUp()
+                self.reviewed_holo_only_setup(deck=[("Example One - 1/9", "001/009")], **overrides)
+                _, rows = self.batch()
+                self.assertIn(("sample-001", "normalNeedsReview"), [(row["identity"], row["reason"]) for row in rows])
+
+    def holo_and_normal_card(self, entry):
+        self.keep_only("sample-001", "tcgplayer:14")
+        normal = next(slot for slot in self.fixture["snapshot"]
+                      if slot["providerID"] == "sample-001" and slot["masterSetVariant"]["id"] == "normal")
+        self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"]
+        self.fixture["snapshot"] += [normal, dict(normal, masterSetVariant=dict(normal["masterSetVariant"], id="holo"))]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        self.lane_prices(11, {"Holofoil": 4.0})
+        self.conventions(holoOnlyEvidence=self.holo_only(rarity="Holo Rare"), reviewedHoloOnly=self.convention(
+            id="reviewed-holo-only", cards={"sample-001": {"number": "1", "name": "Example One", **entry}}))
+
+    def test_reviewed_holo_only_removes_an_unflagged_checklist_normal_only_when_the_entry_opts_in(self):
+        self.holo_and_normal_card({})
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "standardFinishNotListed")], "Holo-only alone never removes a listed Normal")
+        self.setUp()
+        self.holo_and_normal_card({"removesChecklistNormal": True, "evidence": "Set list: Rare Holo, no other print"})
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
+        self.assertEqual(certificate["slotChanges"]["sample-001"], {"removed": ["normal"]})
+        self.setUp()
+        self.holo_and_normal_card({"removesChecklistNormal": True})
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "standardFinishNotListed")], "The entry must cite its evidence")
+
     def test_reviewed_normal_printing_keeps_a_flagged_normal(self):
         result, rows = self.batch(self.deck_normal_setup(), revision="batch")
         self.assertEqual(rows, [])

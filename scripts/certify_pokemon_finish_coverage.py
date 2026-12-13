@@ -1190,10 +1190,18 @@ class Conventions:
                 for row in rows}
         return self.rarity_tables[group_id]
 
-    def deck_exclusive_non_holo(self, row):
-        """True when a reviewed secondary group (Deck Exclusives) lists a non-holo print at this number and name."""
+    def deck_exclusive_non_holo(self, row, look_alikes=None, printed_total=None):
+        """True when a reviewed secondary group (Deck Exclusives) lists a non-holo print at this number and name.
+
+        A reviewed other-set look-alike is skipped only while its captured number still matches the
+        recorded one and that number's printed total is not the card's own set total.
+        """
         for secondary in self.holo_only["secondaryGroups"]:
             for product in self.group_products(secondary["groupID"]).get(local_number(row["number"]), []):
+                recorded = (look_alikes or {}).get(str(product["productId"]))
+                if (recorded is not None and printed_total and product.get("number") == recorded
+                        and "/" in recorded and recorded.split("/")[1].lstrip("0") != str(printed_total).lstrip("0")):
+                    continue
                 stem = re.sub(r"\s*\([^)]*\)", "", product["name"].split(" - ")[0])
                 held = [label.lower() for label in re.findall(r"\(([^)]*)\)", product["name"])]
                 if (name_key(stem) == name_key(row["name"])
@@ -1208,7 +1216,7 @@ class Conventions:
         if (entry is None or self.holo_only is None or local_number(row["number"]) != local_number(entry["number"])
                 or name_key(row["name"]) != name_key(entry["name"]) or not row["products"]
                 or any("Normal" in product["subtypes"] for product in row["products"])
-                or self.deck_exclusive_non_holo(row)):
+                or self.deck_exclusive_non_holo(row, entry.get("otherSetLookAlikes"), entry.get("printedTotal"))):
             return None
         return (f"{rule['id']}: {entry['name']} {entry['number']} has no non-holo print in the set's variant list, "
                 f"its deck and kit lists or {[g['groupName'] for g in self.holo_only['secondaryGroups']]}")
@@ -1393,6 +1401,18 @@ class Conventions:
                 and (proof := self.reviewed_holo_only_proof(card_id, row))):
             finishes = {"holo"}
             notes.append(proof)
+            used.add(self.reviewed_holo_only["id"])
+        # A reviewed holo-only card whose checklist also lists an unflagged Normal: the entry must opt in with
+        # removesChecklistNormal and cite a source naming the card holo-only (for example a Prime's holo border).
+        entry = (self.reviewed_holo_only or {}).get("cards", {}).get(card_id) or {}
+        if (entry.get("removesChecklistNormal") is True and entry.get("evidence") and not row["normalNeedsReview"]
+                and "normal" in finishes and "normal" not in market and "holo" in market and "holo" in finishes
+                and "normal" not in row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", []) and row["products"]
+                and not any("Normal" in product["subtypes"] for product in row["products"])
+                and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes.discard("normal")
+            notes.append(f"{proof}; checklist Normal removed: {entry['evidence']}")
             used.add(self.reviewed_holo_only["id"])
         # A Holo Rare the checklist lists only as Normal: its own products sell Holofoil, so holo is added.
         # Normal stays: nothing here shows the card was never printed non-holo (a theme deck print may exist).

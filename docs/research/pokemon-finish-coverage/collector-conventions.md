@@ -503,6 +503,38 @@ as their own products and variants. Three cases are decided:
   Plasma Blast four), the reviewed card reads that slot as the holo. The same
   guards apply: number and name, no Normal lane, and no Deck Exclusives
   non-holo copy. Boundaries Crossed certifies.
+- **Second batch** (approved by Sean 2026-12-13; research records
+  `final-p2-p6`, `p3-*`, `p4-*`, `finish-f3` and `finish-f5`). 419 more cards
+  from the three-signal review join the list. That includes the 73 kept
+  Normals of bw3, bw5, bw10, sm9, sm10 and sm11 and the held bw1, bw2, bw4,
+  sm12 and sm2 cards. With the 118 new deck Normals below, 24 more sets
+  certify on the same capture: bw1 to bw6, bw8 to bw10, dc1, dv1, me02, sm2,
+  sm5 to sm12, sm7.5, swsh11 and xy12.
+- **Other-set look-alikes.** A Deck Exclusives product at the same number and
+  name still blocks the proof, unless the card's entry names that exact
+  product in `otherSetLookAlikes`, with the number research recorded, and its
+  `printedTotal`. The product is skipped only while the capture shows that
+  same number and the number's printed total is another set's. Six cards use
+  this: sm9-91 (BREAKthrough Zoroark), bw1-6, bw4-14 (two products), sm12-139,
+  bw6-40 (Steam Siege Ampharos) and sm7-3 (Furious Fists Victreebel).
+- **Unflagged checklist Normal.** Being reviewed holo-only never removes a
+  Normal the checklist lists without a review flag. An entry may opt in with
+  `removesChecklistNormal` and an `evidence` sentence naming a direct source.
+  Even then, the usual guards hold: no minimum, legacy minimum or signed
+  finish names Normal; the card's own products exist, sell holo and sell no
+  Normal lane; and Deck Exclusives has no non-holo copy. The certificate
+  records the removal in `slotChanges`. Twelve cards use it:
+  - the six Primes and three LEGEND halves in HeartGold & SoulSilver to
+    Call of Legends, whose holo borders, or whole holo card, are part of the
+    card design;
+  - Milotic ex5-12;
+  - Lugia ex sv08.5-082;
+  - Hisuian Zoroark swsh11-076.
+- **Still open.** These 18 accepted cards stay open: det1 1, 3, 4, 7, 8, 14,
+  15 and 16; xy1-17; xy2-13, 69, 107 and 108; xy4-97 and 98; xy5-149 and 151;
+  and xy6-46, 52 and 72. Their own TCGplayer products are not matched yet
+  (for example "M Charizard EX"), so there is no market evidence to check.
+  They close once product matching lands.
 
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
