@@ -1,0 +1,46 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "approval": "Sean delegated decisions 1-9 on 2026-12-13: 'I want everything to be complete and accurate and trustworthy so a collector doesn't get frustrated. Whatever you think lands us there.'",
+  "decisions": {
+    "1": "Certification reads closed standard-finish stamp-pass bindings (R7 deck Normals, Yellow A alternates); corrective branch.",
+    "2": "Batch G kept as committed: items 1-4 kept, dp6-30 and dp6-37 reverted (dcd115a8). No change.",
+    "3": "Set-logo rule SL1: a modern (SWSH, SV, ME) set-logo slot binds only a Miscellaneous Promos product titled '(<the card's own set> Stamped)'. Five normal -> cosmos corrections; Mewtwo swsh9-056 as a Holofoil single.",
+    "4": "swsh7-43 and swsh12-049 holo -> snowflake cosmos (Holiday Calendar); ex4-24 prerelease single 2374/282798 with a Holofoil lane override. dp2-124 held for a person.",
+    "5": "DCE hgss1-103 -> bw4-92 and Copycat hgss1-90 -> col1-77 approved for the publisher update; Multi Energy ex2-93 already applied.",
+    "6": "Label pokemon-day for Eevee sv08.5-074 (cosmos, Reverse Holofoil lane) and Sylveon sv08.5-040, matching sv04.5-040.",
+    "7": "dp4-6 Porygon-Z deck source 1840/168358 (Normal-only Deck Exclusives product, with Bulbapedia and pokecardvalues; Serebii's icon is the set rarity).",
+    "8": "One Piece reissues are separate printings, as Bandai and the marketplaces list them. Applied with the next One Piece capture (Sleeptids OP18-093 _p1/_p2).",
+    "9": "dp4-16 was already applied under Sean's 2026-12-12 approval ('I approve all off then') in publisher/pokemon/reviewed-finish-corrections.json. No change."
+  },
+  "counts": {
+    "before": {
+      "closed": 1244,
+      "ruleNoProduct": 148,
+      "deckSourceRequired": 1,
+      "ruleAmbiguous": 2,
+      "laneOverrideRequired": 2
+    },
+    "after": {
+      "closed": 1258,
+      "ruleNoProduct": 168,
+      "ruleAmbiguous": 2,
+      "laneOverrideRequired": 2
+    }
+  },
+  "closed": [
+    "dp4-6/normal",
+    "ex4-24/pokemonStamp|normal|pre-release|",
+    "me01-064/pokemonStamp|normal|set-logo|",
+    "sv05-096/pokemonStamp|normal|set-logo|",
+    "sv05-118/pokemonStamp|normal|set-logo|",
+    "sv07-022/pokemonStamp|normal|set-logo|",
+    "sv07-102/pokemonStamp|normal|set-logo|",
+    "sv07-107/pokemonStamp|holo|set-logo|",
+    "sv08.5-040/pokemonStamp|holo|30th-pokeday|",
+    "sv08.5-074/cosmos",
+    "sv10-051/pokemonStamp|holo|set-logo|",
+    "swsh12-049/holo",
+    "swsh7-43/holo",
+    "swsh9-056/pokemonStamp|reverse|set-logo|"
+  ]
+}

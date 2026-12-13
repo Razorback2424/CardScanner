@@ -1,0 +1,27 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "approval": "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows')",
+  "researchRecord": "pokemon-open-rows-research/dropped-sets/final-p2-p6-20261212.json",
+  "change": "deckSources for bw11-15, sv09-055, sv09-128, swsh4-121 and xy7-12 (each product equals the bound R7 product)",
+  "held": {
+    "dp4-6/normal": "decision 7: Serebii shows a holo icon; Bulbapedia and pokecardvalues say non-holo"
+  },
+  "counts": {
+    "before": {
+      "closed": 1239,
+      "R7": {
+        "closed": 202,
+        "deckSourceRequired": 6,
+        "ruleNoProduct": 2
+      }
+    },
+    "after": {
+      "closed": 1244,
+      "R7": {
+        "closed": 207,
+        "deckSourceRequired": 1,
+        "ruleNoProduct": 2
+      }
+    }
+  }
+}

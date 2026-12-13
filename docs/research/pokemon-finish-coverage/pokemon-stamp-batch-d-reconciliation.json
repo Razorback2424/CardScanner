@@ -1,0 +1,160 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchC": {
+      "evaluated": 1395,
+      "closed": 1220,
+      "open": 175
+    },
+    "afterBatchD": {
+      "evaluated": 1395,
+      "closed": 1231,
+      "open": 164
+    }
+  },
+  "change": "R5 also searches 1421 (Diamond and Pearl Promos, 66 products) and 1453 (HGSS Promos, 38 products), both already complete in this capture",
+  "transitions": [
+    {
+      "identity": "dp2-48/pokemonStamp|normal|pre-release,staff|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 164205,
+      "lane": "Normal",
+      "matchedTitle": "Gabite - 48/123 (Prerelease) [Staff]"
+    },
+    {
+      "identity": "dp2-48/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 164204,
+      "lane": "Normal",
+      "matchedTitle": "Gabite - 48/124 (Prerelease)"
+    },
+    {
+      "identity": "dp3-53/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 233308,
+      "lane": "Normal",
+      "matchedTitle": "Kirlia - 53/132 (Prerelease)"
+    },
+    {
+      "identity": "dp4-49/pokemonStamp|normal|pre-release,staff|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 232871,
+      "lane": "Normal",
+      "matchedTitle": "Porygon2 - 49/106 (Prerelease) [Staff]"
+    },
+    {
+      "identity": "dp4-49/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 232870,
+      "lane": "Normal",
+      "matchedTitle": "Porygon2 - 49/106 (Prerelease)"
+    },
+    {
+      "identity": "dp5-42/pokemonStamp|normal|pre-release,staff|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 532629,
+      "lane": "Normal",
+      "matchedTitle": "Mothim - 42/100 (Prerelease) [Staff]"
+    },
+    {
+      "identity": "dp5-42/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 232881,
+      "lane": "Normal",
+      "matchedTitle": "Mothim - 42/100 (Prerelease)"
+    },
+    {
+      "identity": "hgss2-13/pokemonStamp|normal|pre-release,staff|",
+      "before": "ruleNoProduct",
+      "after": "laneOverrideRequired",
+      "candidates": [
+        {
+          "captureID": "79dba24dddd03ea39918",
+          "groupId": 1453,
+          "lane": "Holofoil",
+          "matchedTitle": "Blastoise - 13/95 (Prerelease) [Staff]",
+          "productId": 211518,
+          "ruleID": "R5"
+        }
+      ]
+    },
+    {
+      "identity": "hgss2-13/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "laneOverrideRequired",
+      "candidates": [
+        {
+          "captureID": "79dba24dddd03ea39918",
+          "groupId": 1453,
+          "lane": "Holofoil",
+          "matchedTitle": "Blastoise - 13/95 (Prerelease)",
+          "productId": 211517,
+          "ruleID": "R5"
+        }
+      ]
+    },
+    {
+      "identity": "hgss3-17/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "laneOverrideRequired",
+      "candidates": [
+        {
+          "captureID": "79dba24dddd03ea39918",
+          "groupId": 1453,
+          "lane": "Holofoil",
+          "matchedTitle": "Leafeon - 17/90 (Prerelease)",
+          "productId": 221177,
+          "ruleID": "R5"
+        }
+      ]
+    },
+    {
+      "identity": "hgss4-20/pokemonStamp|holo|set-logo,staff|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 224196,
+      "lane": "Holofoil",
+      "matchedTitle": "Electivire - 20/102 (Prerelease) [Staff]"
+    },
+    {
+      "identity": "hgss4-20/pokemonStamp|holo|set-logo|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 224195,
+      "lane": "Holofoil",
+      "matchedTitle": "Electivire - 20/102 (Prerelease)"
+    },
+    {
+      "identity": "pl1-53/pokemonStamp|normal|pre-release,staff|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 187216,
+      "lane": "Normal",
+      "matchedTitle": "Lucario - 53/127 (Prerelease) [Staff]"
+    },
+    {
+      "identity": "pl1-53/pokemonStamp|normal|pre-release|",
+      "before": "ruleNoProduct",
+      "after": "closed",
+      "productId": 187215,
+      "lane": "Normal",
+      "matchedTitle": "Lucario - 53/127 (Prerelease)"
+    }
+  ],
+  "holoLaneNeedsDecision": [
+    "hgss2-13 Blastoise prerelease and its Staff copy, and hgss3-17 Leafeon prerelease: group 1453 sells them only as Holofoil; the checklist says normal. Needs a finish correction or a lane override."
+  ],
+  "unpricedProducts": [
+    "col1-33 Snorlax 213021 and Staff 228494 (1423)",
+    "dp5-20 Glaceon 153093, dp5-72 Piplup 153102 (2155)",
+    "hgss1-28 Pichu Staff 213014 (1423)",
+    "hgss3-17 Leafeon Staff 228481 (1423)"
+  ]
+}

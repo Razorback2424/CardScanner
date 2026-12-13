@@ -1,0 +1,17 @@
+{
+  "item": "Prerelease finish check after Sean's batch D (48825aee)",
+  "slots": ["hgss2-13/pokemonStamp|normal|pre-release|", "hgss2-13/pokemonStamp|normal|pre-release,staff|", "hgss3-17/pokemonStamp|normal|pre-release|"],
+  "verdict": "physically holo; propose finish correction normal -> holo (like Electivire hgss4-20), for Sean's sign-off",
+  "confidence": "strong secondary, no primary statement found",
+  "evidence": {
+    "primary": "Bulbapedia card pages (Blastoise (Unleashed 13), Leafeon (Undaunted 17)) confirm these were the Prerelease promos with Staff versions but do not state the finish",
+    "secondary": [
+      "TCGplayer group 1453 lists both only in a Holofoil lane",
+      "pokecardvalues.co.uk lists 'Blastoise 13/95 holo prerelease stamp' and 'Leafeon 17/90 holo prerelease stamp' plus 'Leafeon Holo Staff Prerelease' (card pages hgss2-13 and hgss3-17)",
+      "pricecharting graded sales: Blastoise PSA 9/10 and CGC 9 titles say 'PreRelease HOLO' (Unleashed, Blastoise Pre-Release 13); Leafeon PSA 10/9/7/6 titles say 'Prerelease Holo', others omit finish, none say non-holo (Undaunted, Leafeon Prerelease 17)"
+    ]
+  },
+  "note": "Leafeon's Staff slot (hgss3-17 pre-release,staff) is the unpriced 228481 row; pokecardvalues lists its Staff version as holo too, so the same correction would apply to it.",
+  "approved": "Sean, 2026-12-12",
+  "appliedIn": "b4240e02 (publisher/pokemon/reviewed-finish-corrections.json)"
+}

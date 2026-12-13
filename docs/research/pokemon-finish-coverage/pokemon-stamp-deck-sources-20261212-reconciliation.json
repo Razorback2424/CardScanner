@@ -1,0 +1,28 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchG": {
+      "evaluated": 1397,
+      "closed": 1237,
+      "open": 160
+    },
+    "afterDeckSources": {
+      "evaluated": 1397,
+      "closed": 1239,
+      "open": 158
+    }
+  },
+  "change": "Two R7 deck sources approved by Sean 2026-12-12 re-close the slots batch E reopened, on the same products R7 originally bound.",
+  "closed": {
+    "sm10-25/normal": "1840/215491 Reshiram & Charizard-GX League Battle Deck",
+    "sm11-66/normal": "1840/216714 Pikachu & Zekrom-GX League Battle Deck"
+  },
+  "stillDeckSourceRequired": [
+    "bw11-15/normal",
+    "dp4-6/normal",
+    "sv09-055/normal",
+    "sv09-128/normal",
+    "swsh4-121/normal",
+    "xy7-12/normal"
+  ]
+}

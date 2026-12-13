@@ -1,0 +1,62 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "counts": {
+    "batchD2": {
+      "evaluated": 1395,
+      "closed": 1234,
+      "open": 161
+    },
+    "afterBatchE": {
+      "evaluated": 1395,
+      "closed": 1226,
+      "open": 169
+    }
+  },
+  "change": "R7 closures whose TCGplayer title names no deck need a recorded deck source for the same product (approved by Sean, 2026-12-12). 51 sources recorded from research record batchE-r7-deck-sources.json.",
+  "reopenedNeedsAPerson": [
+    {
+      "identity": "bw11-15/normal",
+      "productId": 177165,
+      "matchedTitle": "Virizion - 15/113"
+    },
+    {
+      "identity": "dp4-6/normal",
+      "productId": 168358,
+      "matchedTitle": "Porygon-Z - 6/106"
+    },
+    {
+      "identity": "sm10-25/normal",
+      "productId": 215491,
+      "matchedTitle": "Volcanion - 25/214"
+    },
+    {
+      "identity": "sm11-66/normal",
+      "productId": 216714,
+      "matchedTitle": "Eelektross - 66/236"
+    },
+    {
+      "identity": "sv09-055/normal",
+      "productId": 629834,
+      "matchedTitle": "Iono's Kilowattrel - 055/159"
+    },
+    {
+      "identity": "sv09-128/normal",
+      "productId": 629760,
+      "matchedTitle": "Noivern"
+    },
+    {
+      "identity": "swsh4-121/normal",
+      "productId": 270101,
+      "matchedTitle": "Dialga - 121/185"
+    },
+    {
+      "identity": "xy7-12/normal",
+      "productId": 131312,
+      "matchedTitle": "Virizion - 12/98"
+    }
+  ],
+  "reopenReasons": {
+    "sv09-055/normal": "The source names the Journey Together Build & Battle Box but not the finish",
+    "other seven": "Only shop listings say 'theme deck exclusive' without naming a deck"
+  }
+}

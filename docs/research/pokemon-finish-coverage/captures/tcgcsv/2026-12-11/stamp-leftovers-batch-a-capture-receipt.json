@@ -1,0 +1,78 @@
+{
+  "captureID": "79dba24dddd03ea39918",
+  "upstreamBuild": "2026-12-11T20:06:12+0000",
+  "sourceManifestSHA256": "2a962142d48937a6f2a6c256c0ce51ba46835b01c4cd87eadfbdf969d0819279",
+  "groups": [
+    {
+      "groupId": 1423,
+      "name": "Nintendo Promos",
+      "abbreviation": "PR",
+      "isSupplemental": false,
+      "publishedOn": "2003-08-01T00:00:00",
+      "modifiedOn": "2026-12-04T18:55:38.543",
+      "categoryId": 3
+    },
+    {
+      "groupId": 2155,
+      "name": "Countdown Calendar Promos",
+      "abbreviation": "CCP",
+      "isSupplemental": true,
+      "publishedOn": "2008-10-01T00:00:00",
+      "modifiedOn": "2025-12-08T23:43:27.863",
+      "categoryId": 3
+    },
+    {
+      "groupId": 2282,
+      "name": "World Championship Decks",
+      "abbreviation": "WCD",
+      "isSupplemental": false,
+      "publishedOn": "2018-07-01T00:00:00",
+      "modifiedOn": "2026-10-19T18:36:32.967",
+      "categoryId": 3
+    }
+  ],
+  "files": [
+    {
+      "byteCount": 11632,
+      "observedAt": "2026-12-12T05:09:23+00:00",
+      "payloadSHA256": "f645880aa51e579e351ff632bf1e7dc47250b10fa3593aa1fee927d0cc41cde0",
+      "rawFile": "3-1423-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/1423/prices"
+    },
+    {
+      "byteCount": 119430,
+      "observedAt": "2026-12-12T05:09:23+00:00",
+      "payloadSHA256": "b9b80c6956c8c40ba53bbc48bc6e749f2862df802478d2eced07d17b33739715",
+      "rawFile": "3-1423-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/1423/products"
+    },
+    {
+      "byteCount": 3403,
+      "observedAt": "2026-12-12T05:09:28+00:00",
+      "payloadSHA256": "63e3b7785cc8f0fe5450205b318c82fb56b6ce8ef7ae6081c8761fad2bb93b5e",
+      "rawFile": "3-2155-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/2155/prices"
+    },
+    {
+      "byteCount": 31238,
+      "observedAt": "2026-12-12T05:09:28+00:00",
+      "payloadSHA256": "3adbbe27d378f5ec4c95afae7e549171abfe4c38903c889fc2ad13d5d1a1eb88",
+      "rawFile": "3-2155-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/2155/products"
+    },
+    {
+      "byteCount": 290361,
+      "observedAt": "2026-12-12T05:10:25+00:00",
+      "payloadSHA256": "66b1970beba54a992db2ca946eb54d566501e801800e5c7b27d58f10def3d11e",
+      "rawFile": "3-2282-prices.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/2282/prices"
+    },
+    {
+      "byteCount": 2275486,
+      "observedAt": "2026-12-12T05:10:25+00:00",
+      "payloadSHA256": "79484516fbc41750cef1e9e2730a10a4ca0a4fe7b5e7b3b38735c19011c3b80d",
+      "rawFile": "3-2282-products.json",
+      "sourceURL": "https://tcgcsv.com/tcgplayer/3/2282/products"
+    }
+  ]
+}
