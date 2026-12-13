@@ -261,10 +261,12 @@
 		A0010152 /* BrowsePriceObservationDayResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010152 /* BrowsePriceObservationDayResolver.swift */; };
 		FACE2001 /* OwnedCatalogPrice.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE2002 /* OwnedCatalogPrice.swift */; };
 		A0010052 /* BrowseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010052 /* BrowseView.swift */; };
+		A0B00001 /* BrowseLanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B00001 /* BrowseLanding.swift */; };
 		A00100C3 /* ArtworkFallbacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C3 /* ArtworkFallbacks.swift */; };
 		A00100C4 /* CatalogSetCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C4 /* CatalogSetCompletion.swift */; };
 		ABC10001 /* CatalogSetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC10001 /* CatalogSetPresentation.swift */; };
 		ABC10002 /* BrowsePresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC10002 /* BrowsePresentationTests.swift */; };
+		A0B00002 /* BrowseLandingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B00002 /* BrowseLandingTests.swift */; };
 		A0F17E02 /* BrowseFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F17E02 /* BrowseFilterTests.swift */; };
 		A00100C2 /* CatalogSetTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C2 /* CatalogSetTile.swift */; };
 		A0010053 /* CatalogCardDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010053 /* CatalogCardDetailView.swift */; };
@@ -696,10 +698,12 @@
 		B0010152 /* BrowsePriceObservationDayResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsePriceObservationDayResolver.swift; sourceTree = "<group>"; };
 		FACE2002 /* OwnedCatalogPrice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnedCatalogPrice.swift; sourceTree = "<group>"; };
 		B0010052 /* BrowseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseView.swift; sourceTree = "<group>"; };
+		B0B00001 /* BrowseLanding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseLanding.swift; sourceTree = "<group>"; };
 		B00100C3 /* ArtworkFallbacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkFallbacks.swift; sourceTree = "<group>"; };
 		B00100C4 /* CatalogSetCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSetCompletion.swift; sourceTree = "<group>"; };
 		BBC10001 /* CatalogSetPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSetPresentation.swift; sourceTree = "<group>"; };
 		BBC10002 /* BrowsePresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsePresentationTests.swift; sourceTree = "<group>"; };
+		B0B00002 /* BrowseLandingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseLandingTests.swift; sourceTree = "<group>"; };
 		B0F17E02 /* BrowseFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseFilterTests.swift; sourceTree = "<group>"; };
 		B00100C2 /* CatalogSetTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSetTile.swift; sourceTree = "<group>"; };
 		B0010053 /* CatalogCardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogCardDetailView.swift; sourceTree = "<group>"; };
@@ -1190,6 +1194,7 @@
 				B0010109 /* PrivacyAndSupportSettingsView.swift */,
 				B0010071 /* CollectionActivityLogView.swift */,
 				B0010052 /* BrowseView.swift */,
+				B0B00001 /* BrowseLanding.swift */,
 				B00100C2 /* CatalogSetTile.swift */,
 				B0010053 /* CatalogCardDetailView.swift */,
 				B0010008 /* CameraPreview.swift */,
@@ -1327,6 +1332,7 @@
 				B0020024 /* BrowseFeatureTests.swift */,
 				C2A55E9A34B6491AA7E72302 /* PokemonClassicCollectionArtworkTests.swift */,
 				BBC10002 /* BrowsePresentationTests.swift */,
+				B0B00002 /* BrowseLandingTests.swift */,
 				B0F17E02 /* BrowseFilterTests.swift */,
 				B0090303 /* PokemonTCGCSVPriceTests.swift */,
 				B0090304 /* TCGCSV30th.json */,
@@ -1897,6 +1903,7 @@
 				A00100C4 /* CatalogSetCompletion.swift in Sources */,
 				ABC10001 /* CatalogSetPresentation.swift in Sources */,
 				A0010052 /* BrowseView.swift in Sources */,
+				A0B00001 /* BrowseLanding.swift in Sources */,
 				A00100C3 /* ArtworkFallbacks.swift in Sources */,
 				A00100C2 /* CatalogSetTile.swift in Sources */,
 				A0010053 /* CatalogCardDetailView.swift in Sources */,
@@ -1992,6 +1999,7 @@
 				A0020024 /* BrowseFeatureTests.swift in Sources */,
 				C2A55E9A34B6491AA7E72301 /* PokemonClassicCollectionArtworkTests.swift in Sources */,
 				ABC10002 /* BrowsePresentationTests.swift in Sources */,
+				A0B00002 /* BrowseLandingTests.swift in Sources */,
 				A0F17E02 /* BrowseFilterTests.swift in Sources */,
 				A0090303 /* PokemonTCGCSVPriceTests.swift in Sources */,
 				A0020150 /* BrowsePriceHistoryTests.swift in Sources */,
