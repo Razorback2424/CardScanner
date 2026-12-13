@@ -529,6 +529,9 @@ struct BrowseView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @Environment(\.displayScale) private var displayScale
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
     let catalog: any BrowseCatalogProviding
@@ -544,8 +547,16 @@ struct BrowseView: View {
     @State private var rootRetryingPrices = false
     @State private var rootSortRequest: UUID?
     @State private var gameQueries: [CardGame: CatalogGameBrowseQuery] = [:]
+    @State private var selectedReleaseSetID: String?
+    @State private var frozenGameOrder: [CardGame]?
+    @State private var containerWidth: CGFloat = 402
     @FocusState private var searchFocused: Bool
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
+    @ScaledMetric(relativeTo: .largeTitle) private var mastheadTitleSize: CGFloat = 32
+    @ScaledMetric(relativeTo: .title) private var gamesHeadingSize: CGFloat = 28
+    @ScaledMetric(relativeTo: .body) private var searchFontSize: CGFloat = 16
+    @ScaledMetric(relativeTo: .body) private var searchIconSize: CGFloat = 17
+    @ScaledMetric(relativeTo: .body) private var gearIconSize: CGFloat = 20
 
     init(
         catalog: any BrowseCatalogProviding = BrowseCatalog(),
@@ -577,25 +588,117 @@ struct BrowseView: View {
     }
 #endif
 
+    private var landingStyle: BrowseLandingStyle {
+        BrowseLandingStyle(
+            colorScheme: colorScheme,
+            contrast: colorSchemeContrast,
+            displayScale: displayScale
+        )
+    }
+
+    private var eligibleGames: [CardGame] {
+        recoveryGame.map { [$0] } ?? model.gameRegistry.games(supporting: .browse)
+    }
+
+    private var horizontalInset: CGFloat {
+        BrowseLandingStyle.horizontalInset(forContainerWidth: containerWidth)
+    }
+
+    private var usableContentWidth: CGFloat {
+        let cappedWidth = min(containerWidth, ContentWidthLimit.standard.points)
+        return max(cappedWidth - horizontalInset * 2, 160)
+    }
+
+    private var orderedGames: [CardGame] {
+        let eligible = eligibleGames
+        guard let frozen = frozenGameOrder else {
+            return eligible
+        }
+        let eligibleSet = Set(eligible)
+        let kept = frozen.filter { eligibleSet.contains($0) }
+        let missing = eligible.filter { !kept.contains($0) }
+        return kept + missing
+    }
+
+    private var isReleaseSectionVisible: Bool {
+        if let releaseRail = displayedReleaseRail, !releaseRail.sets.isEmpty {
+            return true
+        }
+        return isRailPending
+    }
+
     var body: some View {
         let priceRequest = RootPriceRequest(scope: rootPriceScope, cards: rootPriceCards)
+        let style = landingStyle
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 18) {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                if recoveryGame == nil {
+                    mastheadView(style: style)
+                    Spacer().frame(height: 12)
+                }
+
                 searchField
+
                 if model.isSearching {
+                    Spacer().frame(height: 18)
                     searchBody
                 } else {
-                    recentlyReleasedRail
+                    if isReleaseSectionVisible {
+                        Spacer().frame(height: 32)
+                        recentlyReleasedRail
+                        Spacer().frame(height: 28)
+                        Rectangle()
+                            .fill(style.separatorColor)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: style.separatorThickness)
+                        Spacer().frame(height: 18)
+                    } else {
+                        Spacer().frame(height: 28)
+                    }
+
                     gameChooser
                 }
             }
-            .padding(16)
+            .padding(.horizontal, horizontalInset)
+            .padding(.top, recoveryGame == nil ? 0 : 12)
             .contentWidthLimit(.standard)
             .safeAreaPadding(.bottom, 24)
         }
+        .background {
+            style.canvas.ignoresSafeArea()
+        }
+        .overlay(alignment: .bottom) {
+            if recoveryGame == nil {
+                LinearGradient(
+                    stops: [
+                        .init(color: style.canvas.opacity(0), location: 0.0),
+                        .init(color: style.canvas.opacity(style.isDark ? 0.55 : 0.48), location: 0.45),
+                        .init(color: style.canvas.opacity(style.isDark ? 0.88 : 0.84), location: 1.0)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 112)
+                .ignoresSafeArea(edges: .bottom)
+                .allowsHitTesting(false)
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            if width > 0, abs(containerWidth - width) > 0.5 {
+                containerWidth = width
+            }
+        }
         .scrollDismissesKeyboard(.interactively)
-        .onAppear { model.resumeSearch() }
-        .onDisappear { model.suspendSearch() }
+        .onAppear {
+            model.resumeSearch()
+            freezeGameOrderIfReady()
+        }
+        .onDisappear {
+            model.suspendSearch()
+            frozenGameOrder = nil
+        }
         .onChange(of: model.searchText) { _, _ in resetRootSortWork() }
         .onChange(of: model.selectedGame) { _, _ in resetRootSortWork() }
         .onChange(of: model.selectedSets) { _, _ in resetRootSortWork() }
@@ -613,14 +716,16 @@ struct BrowseView: View {
         }
         .navigationTitle("Browse")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
+        .toolbar(recoveryGame == nil ? .hidden : .visible, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gearshape") {
-                    isShowingSettings = true
+            if recoveryGame != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Settings", systemImage: "gearshape") {
+                        isShowingSettings = true
+                    }
+                    .labelStyle(.iconOnly)
+                    .accessibilityLabel("Settings")
                 }
-                .labelStyle(.iconOnly)
-                .accessibilityLabel("Settings")
             }
         }
         .toolbar {
@@ -645,10 +750,12 @@ struct BrowseView: View {
         }
         .onChange(of: projectionStore.revision) { _, _ in
             requestSetCompletionRebuild()
+            freezeGameOrderIfReady()
         }
         .onChange(of: model.sets) { _, _ in
             requestSetCompletionRebuild()
             if isCatalogLoadedForRail { model.rememberReleaseRail(releaseRail.sets) }
+            reconcileSelectedReleaseSetID()
         }
         .onChange(of: model.catalogRevision) { _, _ in
             requestSetCompletionRebuild(invalidateCatalog: true)
@@ -663,6 +770,44 @@ struct BrowseView: View {
                 selection: $model.selectedSets
             )
         }
+    }
+
+    private func mastheadView(style: BrowseLandingStyle) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text("Browse")
+                .font(.system(size: mastheadTitleSize, weight: .bold, design: .serif))
+                .tracking(-0.8)
+                .foregroundStyle(style.displaySerif)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            Button {
+                isShowingSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: gearIconSize, weight: .regular))
+                    .foregroundStyle(style.gearTint)
+                    .frame(width: 44, height: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Settings")
+        }
+        .frame(minHeight: 44)
+    }
+
+    private func freezeGameOrderIfReady() {
+        guard frozenGameOrder == nil, let snapshot = projectionStore.snapshot else { return }
+#if DEBUG
+        let rows = Self.isMissingArtworkReview ? [] : snapshot.rows
+#else
+        let rows = snapshot.rows
+#endif
+        frozenGameOrder = BrowseLandingRanking.rankedGames(eligibleGames, rows: rows)
+    }
+
+    private func reconcileSelectedReleaseSetID() {
+        let currentSets = displayedReleaseRail?.sets ?? []
+        selectedReleaseSetID = BrowseLandingSelection.reconcile(selectedID: selectedReleaseSetID, sets: currentSets)
     }
 
     @MainActor
@@ -693,23 +838,36 @@ struct BrowseView: View {
     }
 
     private var searchField: some View {
-        VStack(spacing: 10) {
+        let style = landingStyle
+        return VStack(spacing: 10) {
             HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search the catalog", text: $model.searchText)
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: searchIconSize, weight: .regular))
+                    .foregroundStyle(style.searchPrompt)
+                TextField(
+                    "",
+                    text: $model.searchText,
+                    prompt: Text("Search the catalog").foregroundStyle(style.searchPrompt)
+                )
+                    .font(.system(size: searchFontSize, weight: .regular))
+                    .foregroundStyle(style.searchTypedText)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .focused($searchFocused)
                 if !model.searchText.isEmpty {
                     Button("Clear", systemImage: "xmark.circle.fill") { model.searchText = "" }
                         .labelStyle(.iconOnly)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(style.searchPrompt)
                         .accessibilityLabel("Clear search")
                 }
             }
-            .padding(.horizontal, 14)
-            .frame(minHeight: 48)
-            .background(.quaternary.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
+            .padding(.horizontal, 16)
+            .frame(minHeight: 44)
+            .background(style.searchBackground, in: Capsule())
+            .overlay {
+                Capsule()
+                    .strokeBorder(style.searchBorder, lineWidth: 0.5)
+            }
 
             if model.isSearching {
                 let filtersLayout = dynamicTypeSize.isAccessibilitySize
@@ -939,75 +1097,24 @@ struct BrowseView: View {
     @ViewBuilder
     private var recentlyReleasedRail: some View {
         if let releaseRail = displayedReleaseRail, !releaseRail.sets.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(releaseRail.title)
-                    .font(.title2.bold())
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: 12) {
-                        ForEach(releaseRail.sets) { set in
-                            NavigationLink(value: set) {
-                                CatalogSetTile(
-                                    set: set,
-                                    completion: setCompletionStore.currentIndex(ownershipRevision: projectionStore.revision)?.completion(
-                                        for: set,
-                                        tier: masterSetTier
-                                    ) ?? ownership.directoryProgress(for: set),
-                                    layout: .rail,
-                                    showsNewBadge: releaseRail.showsNewBadges,
-                                    catalog: model.catalog
-                                )
-                            }
-                            .buttonStyle(.plain)
-                            .containerRelativeFrame(.horizontal) { width, _ in
-                                min(max(width * 0.72, 220), 300)
-                            }
-                        }
-                    }
-                    .padding(.vertical, 1)
-                }
-                .scrollIndicators(.hidden)
-            }
+            BrowseReleasePager(
+                sets: releaseRail.sets,
+                showsNewBadges: releaseRail.showsNewBadges,
+                catalog: model.catalog,
+                catalogRevision: model.catalogRevision,
+                completionForSet: { set in
+                    setCompletionStore.currentIndex(ownershipRevision: projectionStore.revision)?.completion(
+                        for: set,
+                        tier: masterSetTier
+                    ) ?? ownership.directoryProgress(for: set)
+                },
+                usableWidth: usableContentWidth,
+                style: landingStyle,
+                selectedSetID: $selectedReleaseSetID
+            )
         } else if isRailPending {
-            releaseRailPlaceholder
+            BrowseReleaseSkeleton(usableWidth: usableContentWidth, style: landingStyle)
         }
-    }
-
-    /// Mirrors `CatalogSetTile`'s rail layout (title, 112pt artwork, name,
-    /// metadata, reserved notice line) so the swap to real tiles is in place.
-    private var releaseRailPlaceholder: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Just released")
-                .font(.title2.bold())
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(0..<CatalogSetOrdering.releaseRailLimit, id: \.self) { _ in
-                        VStack(alignment: .leading, spacing: 7) {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(.quaternary.opacity(0.65))
-                                .frame(height: CatalogSetTileLayout.rail.artworkHeight)
-                            Text("Placeholder set name")
-                                .font(.subheadline.weight(.semibold))
-                            Text("SET · 100 cards")
-                                .font(.caption)
-                            Text("Some cards are browse only")
-                                .font(.caption.weight(.medium))
-                                .hidden()
-                        }
-                        .containerRelativeFrame(.horizontal) { width, _ in
-                            min(max(width * 0.72, 220), 300)
-                        }
-                    }
-                }
-                .padding(.vertical, 1)
-            }
-            .scrollDisabled(true)
-        }
-        .redacted(reason: .placeholder)
-        .allowsHitTesting(false)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Loading recent sets")
     }
 
     @ViewBuilder private var gameChooser: some View {
@@ -1016,187 +1123,52 @@ struct BrowseView: View {
 #else
         let rows = projectionStore.snapshot?.rows ?? []
 #endif
-        Text("Browse by game")
-            .font(.headline)
-        ForEach(recoveryGame.map { [$0] } ?? model.gameRegistry.games(supporting: .browse)) { game in
-            if let sets = model.sets[game] {
-                let summary = CatalogGameSummary(game: game, sets: sets, rows: rows)
-                NavigationLink {
-                    CatalogGameBrowseView(
-                        game: game,
-                        sets: sets,
-                        catalog: model.catalog,
-                        sealedModel: model.sealedModel,
-                        onOpenSettings: { isShowingSettings = true },
-                        query: Binding(
-                            get: { gameQueries[game] ?? .init() },
-                            set: { gameQueries[game] = $0 }
+        let style = landingStyle
+        let columnCount = BrowseLandingStyle.galleryColumnCount(
+            usableWidth: usableContentWidth,
+            dynamicTypeSize: dynamicTypeSize
+        )
+        let columns = Array(
+            repeating: GridItem(.flexible(minimum: 80), spacing: 12, alignment: .top),
+            count: columnCount
+        )
+
+        Text("Games")
+            .font(.system(size: gamesHeadingSize, weight: .bold, design: .serif))
+            .tracking(-0.6)
+            .foregroundStyle(style.displaySerif)
+
+        Spacer().frame(height: 14)
+
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
+            ForEach(orderedGames) { game in
+                if let sets = model.sets[game] {
+                    let summary = CatalogGameSummary(game: game, sets: sets, rows: rows)
+                    NavigationLink {
+                        CatalogGameBrowseView(
+                            game: game,
+                            sets: sets,
+                            catalog: model.catalog,
+                            sealedModel: model.sealedModel,
+                            onOpenSettings: { isShowingSettings = true },
+                            query: Binding(
+                                get: { gameQueries[game] ?? .init() },
+                                set: { gameQueries[game] = $0 }
+                            )
                         )
-                    )
-                } label: {
-                    CatalogGameRow(summary: summary, catalog: model.catalog)
-                }
-                .buttonStyle(.plain)
-            } else if let error = model.setErrors[game] {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Couldn't load \(game.label) sets").font(.headline)
-                    Text(error).font(.caption).foregroundStyle(.secondary)
-                    Button("Retry") { Task { await model.retrySets(game) } }
-                }
-                .padding(16)
-            } else {
-                HStack { ProgressView(); Text("Loading \(game.label) sets…") }
-                    .frame(minHeight: 92) // Matches CatalogGameRow so loaded rows do not shift.
-            }
-        }
-    }
-
-    private struct CatalogGameArtwork: Identifiable {
-        let slot: Int
-        let candidates: [PokemonArtworkFallbacks.Candidate]
-        let placeholderText: String
-
-        var id: Int { slot }
-    }
-
-    private struct CatalogGameRow: View {
-        let summary: CatalogGameSummary
-        let catalog: any BrowseCatalogProviding
-        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-        private var hasArtworkSources: Bool {
-            summary.recentArtworkRows.contains { $0.lowImageURL != nil || $0.highImageURL != nil }
-                || summary.recentSetArtwork.contains { !($0.artworkFallbackURLs ?? []).isEmpty }
-        }
-
-        var body: some View {
-            HStack(spacing: 18) {
-                if !dynamicTypeSize.isAccessibilitySize && (summary.game != .onePiece || hasArtworkSources) {
-                    CatalogGameFan(
-                        game: summary.game,
-                        ownedRows: summary.recentArtworkRows,
-                        fallbackSets: summary.recentSetArtwork,
-                        catalog: catalog
-                    )
-                    .accessibilityHidden(true)
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(summary.game.label)
-                        .font(.headline)
-                    Text(summary.subtitle)
-                        .font(.subheadline)
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
-                        .minimumScaleFactor(0.85)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                Spacer(minLength: 12)
-
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .frame(minHeight: 92)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-    }
-
-    private struct CatalogGameFan: View {
-        let game: CardGame
-        let ownedRows: [CollectionRow]
-        let fallbackSets: [CatalogSet]
-        let catalog: any BrowseCatalogProviding
-        @State private var magicArtwork: [CatalogSetID: [URL]] = [:]
-        @State private var loadedSources: [Int: [PokemonArtworkFallbacks.Candidate]] = [:]
-        private static let horizontalOffsets: [CGFloat] = [4, 28, 52]
-
-        private var hasLoadedArtwork: Bool {
-            artworks.contains { !$0.candidates.isEmpty && loadedSources[$0.slot] == $0.candidates }
-        }
-
-        private var artworks: [CatalogGameArtwork] {
-            var result = ownedRows.prefix(3).enumerated().map { index, row in
-                let artwork = CatalogCardArtworkSource(
-                    collectionRow: row,
-                    prefersFullSize: false
-                )
-                return CatalogGameArtwork(
-                    slot: index,
-                    candidates: artwork.remoteCandidates,
-                    placeholderText: row.name
-                )
-            }
-
-            for set in fallbackSets where result.count < 3 {
-                let candidates: [PokemonArtworkFallbacks.Candidate] = game == .magic
-                    ? (magicArtwork[set.catalogID] ?? []).map { .remote($0) }
-                    : (set.artworkFallbackURLs?.isEmpty == false
-                        ? (set.artworkFallbackURLs ?? []).map { .remote($0) }
-                        : PokemonArtworkFallbacks.setSource(for: set, kind: .logo).candidates)
-                result.append(
-                    CatalogGameArtwork(
-                        slot: result.count,
-                        candidates: candidates,
-                        placeholderText: set.code
-                    )
-                )
-            }
-
-            while result.count < 3 {
-                result.append(
-                    CatalogGameArtwork(
-                        slot: result.count,
-                        candidates: [],
-                        placeholderText: game.label
-                    )
-                )
-            }
-            return result
-        }
-
-        var body: some View {
-            ZStack(alignment: .topLeading) {
-                if game != .onePiece {
-                    CatalogGameEmblem(game: game)
-                        .frame(width: 100, height: 68)
-                        .opacity(hasLoadedArtwork ? 0 : 1)
-                }
-                ForEach(artworks) { artwork in
-                    let index = artwork.slot
-                    CatalogCachedImage(
-                        candidates: artwork.candidates,
-                        targetPixelSize: 160,
-                        showsPlaceholder: false,
-                        onPhaseChange: { phase in
-                            if phase == .loaded { loadedSources[index] = artwork.candidates }
-                            if phase == .failed, loadedSources[index] == artwork.candidates {
-                                loadedSources[index] = nil
-                            }
-                        }
-                    )
-                    .frame(width: 40, height: 56)
-                    .clipShape(RoundedRectangle(cornerRadius: 5))
-                    .rotationEffect(.degrees(Double(index - 1) * 7))
-                    .offset(
-                        x: Self.horizontalOffsets[index],
-                        y: index == 1 ? 4 : 8
-                    )
-                    .opacity(!artwork.candidates.isEmpty && loadedSources[index] == artwork.candidates ? 1 : 0)
-                }
-            }
-            .frame(width: 100, height: 68, alignment: .topLeading)
-            .task(id: fallbackSets.map(\.id) + ownedRows.map(\.id)) {
-                guard game == .magic, ownedRows.count < 3 else { return }
-                for set in fallbackSets.prefix(3 - ownedRows.count) {
-                    let urls = (try? await catalog.artwork(for: set))?.cardURLs ?? []
-                    guard !Task.isCancelled else { return }
-                    magicArtwork[set.catalogID] = urls
+                    } label: {
+                        BrowseGameTile(
+                            summary: summary,
+                            style: style
+                        )
+                    }
+                    .buttonStyle(.plain)
+                } else if let error = model.setErrors[game] {
+                    BrowseGameErrorTile(game: game, error: error, style: style) {
+                        Task { await model.retrySets(game) }
+                    }
+                } else {
+                    BrowseGameLoadingTile(game: game, style: style)
                 }
             }
         }
@@ -1335,8 +1307,10 @@ struct BrowseView: View {
         switch result {
         case let .card(summary):
             CatalogCardDetailView(summary: summary, catalog: model.catalog, openingFinishID: openingFinishID)
+                .toolbar(.visible, for: .navigationBar)
         case let .sealed(game, product):
             SealedProductDetailView(game: game, product: product)
+                .toolbar(.visible, for: .navigationBar)
         }
     }
 }
@@ -1804,6 +1778,7 @@ private struct CatalogGameBrowseView: View {
         }
         .navigationTitle(game.label)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
