@@ -66,7 +66,10 @@
       "reason": "The captured product title identifies the slot as Reverse Cosmos Holo and TCGplayer sells it under Reverse Holofoil.",
       "source": "https://tcgcsv.com/tcgplayer/3/2374/products"
     },
-    {"ruleID": "single", "groupId": 2374, "productIds": [657214], "physicalFinish": "cosmos", "lane": "Normal", "reason": "TCGplayer sells Wailord 041/159 (Cosmos Foil) only under Normal; the title identifies the cosmos holo print.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"}
+    {"ruleID": "single", "groupId": 2374, "productIds": [657214], "physicalFinish": "cosmos", "lane": "Normal", "reason": "TCGplayer sells Wailord 041/159 (Cosmos Foil) only under Normal; the title identifies the cosmos holo print.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"},
+    {"ruleID": "single", "groupId": 2374, "productIds": [282798], "physicalFinish": "normal", "lane": "Holofoil", "reason": "TCGplayer sells the Team Aqua's Cacnea 24/95 prerelease promo only under Holofoil; it is the one prerelease Cacnea, so the product is that printing whatever the lane name.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"},
+    {"ruleID": "single", "groupId": 2374, "productIds": [277678], "physicalFinish": "reverse", "lane": "Holofoil", "reason": "TCGplayer prices the one Brilliant Stars-stamped Mewtwo 056/172 only under Holofoil.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"},
+    {"ruleID": "single", "groupId": 2374, "productIds": [619725], "physicalFinish": "cosmos", "lane": "Reverse Holofoil", "reason": "TCGplayer titles the Pokémon Day 2025 Eevee '(Reverse Cosmos Holo)' and sells it under Reverse Holofoil.", "source": "https://tcgcsv.com/tcgplayer/3/2374/products"}
   ],
   "championshipTags": {
     "regional-championships": "(Regional Championships)",
@@ -130,6 +133,9 @@
     "pl2-98/league": [1539, 246417, "Reverse Holofoil", "(Player Reward)"],
     "ex7-86/jeremy-maron": [2282, 477580, "Normal"],
     "ex2-1/pre-release": [2374, 282797, "Holofoil", "(Prerelease)"],
+    "ex4-24/pre-release": [2374, 282798, "Holofoil", "(Prerelease)"],
+    "swsh9-056/set-logo": [2374, 277678, "Holofoil", "(Brilliant Stars Stamped)"],
+    "sv08.5-074/pokemon-day": [2374, 619725, "Reverse Holofoil", "(Pokemon Day 2025)"],
     "ex2-93/winner": [1539, 236462, "Holofoil", "[Winner]"],
     "dp7-19/cosmos": [1840, 123196, "Holofoil", "(DP Stormfront)"],
     "dp7-30/cosmos": [1840, 125079, "Holofoil", "(DP Stormfront)"],
@@ -196,7 +202,8 @@
     "sv09-055/normal": {"productId": 629834, "deck": "Journey Together Build & Battle Box", "source": "Bulbapedia, Journey Together Build & Battle Box: exclusive Non Holofoil versions, 055/159; research record dropped-sets/final-p2-p6-20261212.json; approved by Sean 2026-12-13"},
     "sv09-128/normal": {"productId": 629760, "deck": "Journey Together Build & Battle Box", "source": "Bulbapedia, Journey Together Build & Battle Box: exclusive Non Holofoil versions, 128/159; research record dropped-sets/final-p2-p6-20261212.json; approved by Sean 2026-12-13"},
     "swsh4-121/normal": {"productId": 270101, "deck": "V Battle Deck: Corviknight V", "source": "Bulbapedia, Lycanroc V Battle Deck: non-holo prints unique to these decks; decklist row 121/185 Dialga; research record dropped-sets/final-p2-p6-20261212.json; approved by Sean 2026-12-13"},
-    "xy7-12/normal": {"productId": 131312, "deck": "Stone Heart", "source": "Bulbapedia, Stone Heart (TCG): Non Holofoil version of Virizion is exclusive to this deck; research record dropped-sets/final-p2-p6-20261212.json; approved by Sean 2026-12-13"}
+    "xy7-12/normal": {"productId": 131312, "deck": "Stone Heart", "source": "Bulbapedia, Stone Heart (TCG): Non Holofoil version of Virizion is exclusive to this deck; research record dropped-sets/final-p2-p6-20261212.json; approved by Sean 2026-12-13"},
+    "dp4-6/normal": {"productId": 168358, "deck": "Eternal Time", "source": "Bulbapedia (Eternal Time theme deck) and pokecardvalues list a non-holo Porygon-Z; TCGplayer lists Porygon-Z - 6/106 in Deck Exclusives (1840/168358) with only a Normal lane; Serebii's holo icon is the set rarity. Decision 7, delegated by Sean 2026-12-13"}
   },
   "deckSourceApproval": {"approvedBy": "Sean", "approvedAt": "2026-12-12", "approvalText": "Sean approved adding the R7 deck-source requirement", "scope": "R7 closures whose TCGplayer title names no deck need a recorded deck source for the same product"},
   "singleApprovals": [
@@ -294,6 +301,7 @@
           "approvalText": "Owner confirmed keeping these six and withdrew dp6-30 and dp6-37 (medium-high confidence; one source page did not load)"
         }
       ]
-    }
+    },
+    {"keys": ["ex4-24/pre-release", "swsh9-056/set-logo", "sv08.5-074/pokemon-day"], "approvedBy": "Sean", "source": "Research batch J (handoff report 2026-12-12, decision 4): the Team Aqua's Cacnea prerelease promo, the one prerelease Cacnea product (2374/282798); set-logo replay (decision 3): the one Brilliant Stars-stamped Mewtwo (2374/277678); Pokémon Day label (decision 6): the one Pokémon Day 2025 Eevee (2374/619725)", "approvals": [{"approvedAt": "2026-12-13", "approvalText": "Owner delegated the open stamp decisions: 'I want everything to be complete and accurate and trustworthy so a collector doesn't get frustrated. Whatever you think lands us there.'"}]}
   ]
 }

@@ -302,5 +302,19 @@ class StampSidePrintTests(unittest.TestCase):
         self.assertEqual(run([slot], holiday)[slot.identity]["ruleID"], "R9")
         validate_policy(POLICY)
 
+    def test_set_logo_stamp_binds_only_a_product_stamped_with_the_cards_own_set(self):
+        slot = Slot("sv05", "sv05-012", "12", "Tapu Bulu", "pokemonStamp|holo|set-logo|", set_name="Temporal Forces")
+        own = product(1, 2374, "Tapu Bulu - 012/162 (Temporal Forces Stamped)", "012/162", "Holofoil")
+        result = run([slot], own)[slot.identity]
+        self.assertEqual((result["ruleID"], result["binding"]["productId"]), ("SL1", 1))
+        for other in (product(2, 2374, "Tapu Bulu - 012/162 (Paldea Evolved Stamped)", "012/162", "Holofoil"),
+                      product(3, 2374, "Tapu Bulu - 012/162 (Pikachu Stamped)", "012/162", "Holofoil"),
+                      product(4, 2374, "Tapu Bulu - 012/162 (Temporal Forces Stamped)", "012/162", "Normal")):
+            with self.subTest(other["name"], lanes=list(other["lanes"])):
+                self.assertNotIn("binding", run([slot], other)[slot.identity])
+        older = Slot("dp1", "dp1-35", "35", "Pachirisu", "pokemonStamp|normal|set-logo|", set_name="Diamond & Pearl")
+        self.assertNotIn("binding", run([older], product(5, 2374, "Pachirisu (Diamond & Pearl Stamped)", "35/130",
+                                                          "Normal")).get(older.identity, {}))
+
 if __name__ == "__main__":
     unittest.main()

@@ -7,7 +7,7 @@
       "to": "bw4-92",
       "card": "Double Colorless Energy",
       "evidence": "TCGplayer prints 92/99; Bulbapedia's list for Igor Costa's 2012 deck names Next Destinies 92",
-      "status": "recommended"
+      "status": "approved 2026-12-13 (decision 5)"
     },
     {
       "change": "move World Championship stamps",
@@ -15,7 +15,7 @@
       "to": "col1-77",
       "card": "Copycat",
       "evidence": "TCGplayer prints 77/95; Bulbapedia's list for Gustavo Wada's 2011 deck names Call of Legends 77",
-      "status": "recommended"
+      "status": "approved 2026-12-13 (decision 5)"
     },
     {
       "change": "possible stamp move",
@@ -52,6 +52,47 @@
       "to": "pokemonStamp|cosmos|snowflake|",
       "evidence": "The only cosmos print is the snowflake-stamped Holiday Calendar card (TCGplayer group 2374 '(Holiday Calendar)' products; Bulbapedia card pages). Approved finish corrections in publisher/pokemon/reviewed-finish-corrections.json.",
       "status": "approved 2026-12-12; the stamp replay binds them, certification needs the checklist slot"
+    },
+    {
+      "change": "add stamp",
+      "cards": [
+        "swsh7-43",
+        "swsh12-049"
+      ],
+      "from": "holo",
+      "to": "pokemonStamp|cosmos|snowflake|",
+      "evidence": "The holo slot is the Holiday Calendar print, cosmos holofoil with a snowflake stamp (TCGplayer 2374/514443 and 2374/514446 '(Holiday Calendar)', Holofoil only); the set prints are non-holo commons. Decision 4.",
+      "status": "approved 2026-12-13; the stamp replay binds them, certification needs the checklist slot"
+    },
+    {
+      "change": "relabel finish",
+      "cards": [
+        "me01-064",
+        "sv05-096",
+        "sv05-118",
+        "sv07-022",
+        "sv07-102"
+      ],
+      "from": "pokemonStamp|normal|set-logo|",
+      "to": "pokemonStamp|cosmos|set-logo|",
+      "evidence": "Each set-stamped promo is one TCGplayer product titled '(<set> Stamped)' sold only as Holofoil; the stamped prints are cosmos holofoil. Decision 3.",
+      "status": "approved 2026-12-13; the stamp replay binds them, certification needs the checklist slot"
+    },
+    {
+      "change": "add stamp",
+      "card": "sv08.5-074",
+      "from": "cosmos",
+      "to": "pokemonStamp|cosmos|pokemon-day|",
+      "evidence": "The only cosmos Eevee 074 is TCGplayer 2374/619725 'Eevee - 074/131 (Pokemon Day 2025) (Reverse Cosmos Holo)'. Decision 6: label pokemon-day, as sv04.5-040.",
+      "status": "approved 2026-12-13; the stamp replay binds them, certification needs the checklist slot"
+    },
+    {
+      "change": "relabel stamp",
+      "card": "sv08.5-040",
+      "from": "pokemonStamp|holo|30th-pokeday|",
+      "to": "pokemonStamp|holo|pokemon-day|",
+      "evidence": "TCGplayer 2374/621114 'Sylveon - 040/131 (Pokemon Day)'; one label for every Pokémon Day stamp. Decision 6.",
+      "status": "approved 2026-12-13; the stamp replay binds them, certification needs the checklist slot"
     }
   ]
 }

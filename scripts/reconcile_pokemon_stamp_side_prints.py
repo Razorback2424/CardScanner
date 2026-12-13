@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "publisher/pokemon-stamp-side-print-rules.json"
 TITLE_NUMBER = re.compile(r"\s+(?:-\s+[a-z]*\d+[a-z]*(?:\s*/\s*[a-z]*\d+[a-z]*)?"
                           r"|[a-z]*\d+[a-z]*\s*/\s*[a-z]*\d+[a-z]*)$", re.I)
+SET_LOGO_TAG = re.compile(r"\((.+) stamp(?:ed)?\)")
 TITLE_TAG = re.compile(r"\s*(\([^()]+\)|\[[^\[\]]+\])$")
 WORLD_TITLE = re.compile(r"(.+)\s+-\s+(\d{4})\s+\(\s*([^()]+?)\s*\)")
 SIDE_GROUPS = (1840, 2289, 2374, 1539)
@@ -96,6 +97,7 @@ class Slot:
     checklist_holo: bool = False
     release_year: int | None = None
     printed_total: int | None = None
+    set_name: str | None = None
 
     @property
     def identity(self):
@@ -151,6 +153,9 @@ def rule_for(slot, policy, deck_scope, set_groups):
     if stamp == "player-rewards-program" and era in {"swsh", "sv", "me"} and slot.set_id != "sve":
         lane = "Holofoil" if slot.split_from else PHYSICAL_LANES.get(finish)
         return Rule("R6", (22880,), lane)
+    if stamp == "set-logo" and era in {"swsh", "sv", "me"} and slot.set_name:
+        # A modern set-logo stamp: TCGplayer titles it "(<the card's own set> Stamped)" in Miscellaneous Promos.
+        return Rule("SL1", (2374,), None, (slot.set_name,))
     if stamp == "normal" and slot.identity in deck_scope:
         return Rule("R7", (1840,), "Normal")
     if stamp in {"cracked-ice", "cosmos"} and card not in HOLIDAY_CALENDAR_COSMOS:
@@ -219,7 +224,10 @@ def eligible_products(slot, rule, index):
                             or card_name(match[3]).replace(" ", "-") != rule.player):
                         continue
                 required = set(tag.casefold() for tag in rule.tags)
-                if rule.id == "R10":
+                if rule.id == "SL1":
+                    tag_matches = any(SET_LOGO_TAG.fullmatch(tag) and card_name(SET_LOGO_TAG.fullmatch(tag)[1])
+                                      == card_name(rule.tags[0]) for tag in tags)
+                elif rule.id == "R10":
                     tag_matches = bool(required & {store_tag(tag) for tag in tags})
                 elif rule.id == "R11":
                     tag_matches = {championship_tag(tag) for tag in required} <= {championship_tag(tag) for tag in tags}
@@ -324,8 +332,10 @@ def checklist_slots(root):
 
 def open_slots(open_csv, manifest, cards, policy):
     release_years = {}
+    set_names = {}
     totals = defaultdict(set)
     for entry in manifest["entries"]:
+        set_names[entry["providerID"]] = entry["set"].get("name")
         totals[entry["providerID"]].add(entry.get("officialCount"))
         release_date = entry["set"].get("releaseDate")
         if release_date:
@@ -344,7 +354,8 @@ def open_slots(open_csv, manifest, cards, policy):
             card_id = exact[0]
             slot = Slot(set_id, card_id, number, name, variant, titles, checklist_holo="holo" in ids[card_id],
                         release_year=release_years.get(set_id),
-                        printed_total=next(iter(totals[set_id])) if len(totals[set_id]) == 1 else None)
+                        printed_total=next(iter(totals[set_id])) if len(totals[set_id]) == 1 else None,
+                        set_name=set_names.get(set_id))
             if card_id in policy["splitThankYou"] and slot.treatment[1] == "player-rewards-program,thank-you":
                 for stamp in ("player-rewards-program", "thank-you"):
                     new_id = f"pokemonStamp|{slot.treatment[0]}|{stamp}|"
