@@ -3832,8 +3832,9 @@ final class JustTCGContractTests: XCTestCase {
         }
     }
 
-    /// D9: the newest Magic ledger disagrees with ten of the reviewed direct-product proofs. Until
-    /// those rows are dispositioned, the vendor fallback must not look their products up.
+    /// D9: the newest Magic ledger disagreed with ten of the reviewed direct-product proofs; nine are now released by
+    /// reviewed vendor numbers. Until the last is dispositioned,
+    /// the vendor fallback must not look its product up.
     func testMagicVendorHoldsSkipTheLedgerFlaggedReviewedProofs() throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "magic-direct-product-proof", withExtension: "json",
             subdirectory: "TradingCards/SetPricingAudit"))
@@ -3845,7 +3846,8 @@ final class JustTCGContractTests: XCTestCase {
             let product = (source["tcgplayer_id"] as? Int).map(String.init)
             return MagicVendorHolds.isHeld(printingID: id, productID: product) ? id : nil
         }
-        XCTAssertEqual(held.count, 10)
+        // Nine of the original ten were released by reviewed-vendor-numbers.json (same printing, vendor numbering differs).
+        XCTAssertEqual(held.count, 1)
         for id in held {
             let product = try XCTUnwrap(MagicVendorHolds.ledgerProductsByPrinting[id]?.first)
             XCTAssertTrue(MagicVendorHolds.filtering([.tcgplayerID(product)], printingID: id).isEmpty, id)
