@@ -45,11 +45,39 @@ class MagicVendorHoldTests(unittest.TestCase):
             ledger = Path(temp) / "exceptions-2099-01-01.json.gz"
             output = Path(temp) / "holds.swift"
             write_ledger(ledger, [disagrees(UUID_A, 7)])
-            arguments = ["--ledger", str(ledger), "--output", str(output)]
+            arguments = ["--ledger", str(ledger), "--output", str(output), "--reviewed", str(Path(temp) / "none.json")]
             self.assertEqual(holds_writer.main(arguments + ["--check"]), 1)
             self.assertEqual(holds_writer.main(arguments), 0)
             self.assertEqual(holds_writer.main(arguments + ["--check"]), 0)
             self.assertIn(UUID_A, output.read_text())
+
+    def test_a_reviewed_vendor_number_releases_only_the_unchanged_pair(self):
+        observed = {"productID": 7, "vendorName": "Armageddon", "vendorNumbers": ["255"],
+                    "differentName": False, "differentNumber": True}
+        held = row("magic", "4ed", UUID_A, "marketplaceProductDisagrees", "Hold vendor fallback.",
+                   {"products": [observed, {"productID": 8, "issue": "absentFromCapture"}]})
+        reviewed = {(UUID_A, 7): {"vendorName": "Armageddon", "vendorNumbers": ["255"]},
+                    (UUID_A, 8): {"vendorName": "Armageddon", "vendorNumbers": ["255"]}}
+        self.assertEqual(holds_writer.holds([held], reviewed), {UUID_A: ["8"]})
+        for change in ({"vendorNumbers": ["256"]}, {"vendorName": "Armageddon (Retro Frame)"},
+                       {"differentName": True}):
+            with self.subTest(change=change):
+                changed = row("magic", "4ed", UUID_A, "marketplaceProductDisagrees", "Hold vendor fallback.",
+                              {"products": [{**observed, **change}]})
+                self.assertEqual(holds_writer.holds([changed], reviewed), {UUID_A: ["7"]})
+
+    def test_reviewed_pairs_are_validated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "reviewed.json"
+            good = {"printing": UUID_A, "productID": 7, "vendorName": "X", "vendorNumbers": ["1"], "source": "s"}
+            for document in ({"pairs": [good]}, {"decision": "d", "sources": ["s"], "pairs": [good, good]},
+                             {"decision": "d", "sources": ["s"], "pairs": [{**good, "productID": "7"}]},
+                             {"decision": "d", "sources": ["s"], "pairs": [{**good, "printing": UUID_A.upper()}]}):
+                path.write_text(__import__("json").dumps(document))
+                with self.subTest(document=document), self.assertRaises(LedgerError):
+                    holds_writer.reviewed_pairs(path)
+            path.write_text(__import__("json").dumps({"decision": "d", "sources": ["s"], "pairs": [good]}))
+            self.assertEqual(list(holds_writer.reviewed_pairs(path)), [(UUID_A, 7)])
 
     def test_checked_in_table_matches_the_newest_checked_in_ledger(self):
         ledger = holds_writer.latest_ledger(REPO / holds_writer.DEFAULT_LEDGER_DIR)
