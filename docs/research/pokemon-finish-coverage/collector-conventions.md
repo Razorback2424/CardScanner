@@ -530,11 +530,12 @@ as their own products and variants. Three cases are decided:
   - Milotic ex5-12;
   - Lugia ex sv08.5-082;
   - Hisuian Zoroark swsh11-076.
-- **Still open.** These 18 accepted cards stay open: det1 1, 3, 4, 7, 8, 14,
-  15 and 16; xy1-17; xy2-13, 69, 107 and 108; xy4-97 and 98; xy5-149 and 151;
-  and xy6-46, 52 and 72. Their own TCGplayer products are not matched yet
-  (for example "M Charizard EX"), so there is no market evidence to check.
-  They close once product matching lands.
+- **Still open.** These 18 accepted holo-only cards stay open: det1 1, 3, 4,
+  7, 8, 14, 15 and 16; xy1-17; xy2-13, 69, 107 and 108; xy4-97 and 98; xy5-149
+  and 151; and xy6-46. So do two deck Normals, xy6-52 and xy6-72. None of
+  their own TCGplayer products are matched yet (for example "M Charizard EX"),
+  so there is no market evidence to check. They close once product matching
+  lands.
 
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
