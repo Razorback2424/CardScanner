@@ -1396,6 +1396,39 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stamp binding"):
             coverage.Conventions.read_stamp_bindings(self.root, {"bindingsFile": "publisher/pokemon-stamp-bindings.json"})
 
+    def deck_binding_setup(self, binding=None, title="Example One - 1/4", lane="Normal"):
+        """sample-001 lists normal and reverse; its own group sells only Reverse Holofoil, and a closed
+        stamp-pass deck-source binding names a Deck Exclusives product for the Normal."""
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                    if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] in ("normal", "reverse")]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        self.lane_prices(11, {"Reverse Holofoil": 1.0})
+        row = {"cardID": "sample-001", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 70,
+               "lane": "Normal", "matchedTitle": "Example One - 1/4", **(binding or {})}
+        coverage.write_json(self.root / "publisher/pokemon-stamp-bindings.json", {"schemaVersion": 1, "bindings": [row]})
+        self.conventions(stampSidePrintBindings=self.convention(
+            id="stamp-side-print-binding", bindingsFile="publisher/pokemon-stamp-bindings.json"))
+        product = {"productId": 70, "categoryId": 3, "groupId": 1840, "name": title,
+                   "extendedData": [{"name": "Number", "value": "001/004"}]}
+        return self.market({
+            1840: {"name": "Deck Exclusives", "products": {"success": True, "errors": [], "results": [product]},
+                   "prices": {"success": True, "errors": [], "results": [{"productId": 70, "subTypeName": lane}]}}})
+
+    def test_a_closed_deck_source_binding_proves_a_normal_the_cards_own_group_does_not_sell(self):
+        _, rows = self.batch(self.deck_binding_setup(), revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal", "reverse"])
+        for label, overrides in {"lane not sold": dict(lane="Holofoil"),
+                                 "title changed": dict(title="Example One - 1/4 (Staff)"),
+                                 "binding lane is not the finish's lane": dict(binding={"lane": "Holofoil"}, lane="Holofoil")}.items():
+            with self.subTest(label):
+                self.setUp()
+                _, rows = self.batch(self.deck_binding_setup(**overrides))
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                                 [("sample-001", "standardFinishNotListed")])
+
     def test_cosmos_appearance_rule_certifies_with_a_cited_resolution(self):
         market = self.cosmos_setup()
         result, rows = self.batch(market, revision="batch")

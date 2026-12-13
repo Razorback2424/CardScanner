@@ -588,6 +588,25 @@ These two rules are both opt-in per card and both cite their evidence.
 - **Result** (same capture). 85 rows close. hgss1-76 now shows its real gap,
   a standard finish with no product.
 
+### Stamp-pass bindings for standard finishes (decision 1, 2026-12-13)
+
+- **The gap.** The stamp replay binds a theme-deck Normal (rule R7, with a
+  named deck source) and the Yellow A alternates (Alternate Art Promos), but
+  certification read bindings only for stamped and parallel finishes.
+- **The change.** A closed binding now proves a standard finish the card's
+  own group does not sell:
+  - a Normal: R7 deck sources, checked like a reviewed Normal printing;
+  - a holo or reverse: Yellow A alternates.
+
+  The binding's lane must be that finish's own lane, and the retained capture
+  must still sell it under the reviewed title.
+- **Owner decisions 2 to 9** are recorded in
+  `pokemon-stamp-decisions-20261213-reconciliation.json` on the stamp branch.
+  They are the set-logo rule, the Holiday Calendar and Pokémon Day labels,
+  the ex4-24 prerelease, the dp4-6 deck source and the publisher moves.
+- **Result.** 37 rows close and nothing reopens. Chaos Rising (me04),
+  Pitch Black (me05) and Arceus (pl4) certify (51).
+
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
 - **The problem.** In Dark Explorers, Dragons Exalted, Plasma Blast, Team Up,

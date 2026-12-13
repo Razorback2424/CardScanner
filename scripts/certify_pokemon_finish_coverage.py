@@ -1201,16 +1201,34 @@ class Conventions:
         return bindings
 
     def normal_printing(self, card_id):
-        """The reviewed product proving this card's Normal printing, if the retained capture still sells it."""
+        """The reviewed product proving this card's Normal printing, if the retained capture still sells it:
+        a reviewed Normal printing, else a closed deck-source binding from the stamp pass."""
         rule = self.normal_printings
         entry = (rule or {}).get("cards", {}).get(card_id)
         if entry is None:
-            return None
+            binding = self.standard_binding(card_id, "normal")
+            return binding and {"convention": self.stamp_rule["id"], "productId": binding["productId"],
+                                "groupID": binding["groupId"], "title": binding["matchedTitle"],
+                                "ruleID": binding["ruleID"]}
         for products in self.group_products(entry["groupID"]).values():
             for product in products:
                 if (product["productId"] == entry["productId"] and product["name"] == entry["title"]
                         and "Normal" in product["subtypes"]):
-                    return entry
+                    return {**entry, "convention": rule["id"]}
+        return None
+
+    def standard_binding(self, card_id, finish):
+        """A closed stamp-pass binding proving a standard finish on another product (a theme-deck Normal in
+        Deck Exclusives, a Yellow A alternate in Alternate Art Promos), only when the binding's lane is that
+        finish's lane and the retained capture still sells it under the reviewed title."""
+        binding = self.stamp_bindings.get((card_id, finish))
+        if binding is None or finish not in STANDARD_FINISHES or LANES.get(binding["lane"].lower()) != finish:
+            return None
+        for products in self.group_products(binding["groupId"]).values():
+            for product in products:
+                if (product["productId"] == binding["productId"] and product["name"] == binding["matchedTitle"]
+                        and binding["lane"] in product["subtypes"]):
+                    return binding
         return None
 
     def stamp_binding(self, card_id, finish):
@@ -1390,9 +1408,9 @@ class Conventions:
             finishes.add("normal")
             market.add("normal")
             normal_review = "include"
-            notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
+            notes.append(f"{printing['convention']}: Normal is TCGplayer product {printing['productId']} "
                          f"in group {printing['groupID']} ({printing['title']})")
-            used.add(self.normal_printings["id"])
+            used.add(printing["convention"])
         elif (row["normalNeedsReview"] and "normal" not in row["minimum"]
               and "normal" not in row.get("legacyMinimum", [])
               and "normal" not in row.get("signedStandardFinishes", [])
@@ -1479,9 +1497,16 @@ class Conventions:
         if ("normal" in finishes and "normal" not in market and not row["normalNeedsReview"]
                 and (printing := self.normal_printing(card_id))):
             market.add("normal")
-            notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
+            notes.append(f"{printing['convention']}: Normal is TCGplayer product {printing['productId']} "
                          f"in group {printing['groupID']} ({printing['title']})")
-            used.add(self.normal_printings["id"])
+            used.add(printing["convention"])
+        # A holo or reverse the card's own group does not sell: a closed stamp-pass binding is its evidence.
+        for finish in sorted(finishes & {"holo", "reverse"} - market):
+            if binding := self.standard_binding(card_id, finish):
+                market.add(finish)
+                notes.append(f"{self.stamp_rule['id']}: {finish} is {binding['lane']} of TCGplayer product "
+                             f"{binding['productId']} in group {binding['groupId']} ({binding['ruleID']})")
+                used.add(self.stamp_rule["id"])
         # A reviewed checklist finish that was never printed in English (for example a German-only calendar
         # stamp, or a parallel that is the standard finish listed twice): removed with its cited evidence.
         removal = ((self.checklist_removals or {}).get("cards") or {}).get(card_id)
