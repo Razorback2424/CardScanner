@@ -1498,6 +1498,47 @@ final class JustTCGContractTests: XCTestCase {
         XCTAssertEqual(RecordingURLProtocol.recorded().count, 1, "Paused requests must not reach the provider")
     }
 
+    func testLorcanaSealedBrowseUsesV2SeedWhenLegacySeedIsAbsent() async throws {
+        let suite = "LorcanaV2Sealed-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [RecordingURLProtocol.self]
+        var settings = JustTCGTransport.Configuration()
+        settings.baseURL = URL(string: "https://justtcg.test")!
+        settings.minimumRequestInterval = 0
+        RecordingURLProtocol.reset(body: "{}")
+
+        let client = JustTCGV1Client(
+            transport: .init(
+                configuration: settings,
+                session: URLSession(configuration: config),
+                ledger: .init(defaults: defaults),
+                pacer: .init(),
+                apiKeyOverride: "fixture-key"
+            ),
+            lorcanaSealedProvider: {
+                try JustTCGV1Client.resolveLorcanaSealedProvider(
+                    v2Seed: { try LorcanaCatalogV2Seed.main.get().catalog },
+                    legacyBundled: { throw BrowseCatalogError.badResponse }
+                )
+            }
+        )
+
+        let sets = try await client.sealedSets(game: .lorcana)
+        XCTAssertFalse(sets.isEmpty)
+
+        let noMatches = try await client.searchSealedProducts(game: .lorcana, setID: nil, query: "pika", offset: 0)
+        XCTAssertTrue(noMatches.items.isEmpty)
+        XCTAssertFalse(noMatches.hasMore)
+
+        let matches = try await client.searchSealedProducts(game: .lorcana, setID: nil, query: "first chapter", offset: 0)
+        XCTAssertFalse(matches.items.isEmpty)
+
+        XCTAssertTrue(RecordingURLProtocol.recorded().isEmpty,
+                      "Bundled Lorcana v2 discovery must not use JustTCG transport")
+    }
+
     func testMarketplaceArtworkUsesTheCanonicalProductCDN() {
         XCTAssertEqual(
             JustTCGV1Client.productImageURL(tcgplayerID: "515661")?.absoluteString,

@@ -20,9 +20,29 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
     static let apiVersion = "v1"
 
     private let transport: JustTCGTransport
+    private let lorcanaSealedProvider: @Sendable () async throws -> any SealedBrowseProviding
 
-    init(transport: JustTCGTransport) {
+    init(
+        transport: JustTCGTransport,
+        lorcanaSealedProvider: @escaping @Sendable () async throws -> any SealedBrowseProviding = JustTCGV1Client.defaultLorcanaSealedProvider
+    ) {
         self.transport = transport
+        self.lorcanaSealedProvider = lorcanaSealedProvider
+    }
+
+    static func defaultLorcanaSealedProvider() async throws -> any SealedBrowseProviding {
+        try resolveLorcanaSealedProvider()
+    }
+
+    static func resolveLorcanaSealedProvider(
+        v2Seed: () throws -> LorcanaDiscoveryCatalog = { try LorcanaCatalogV2Seed.main.get().catalog },
+        legacyBundled: () throws -> LorcanaDiscoveryCatalog = { try LorcanaDiscoveryCatalog.bundled.get() }
+    ) throws -> any SealedBrowseProviding {
+        do {
+            return try v2Seed()
+        } catch {
+            return try legacyBundled()
+        }
     }
 
     // MARK: - Batch pricing
@@ -83,7 +103,7 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
     /// is unreliable, and a wrong mapping shows the user the wrong products —
     /// so sealed browse deliberately uses their directory as published.
     func sealedSets(game: CardGame) async throws -> [SealedSetSummary] {
-        if game == .lorcana { return try await LorcanaDiscoveryCatalog.bundled.get().sealedSets(game: game) }
+        if game == .lorcana { return try await lorcanaSealedProvider().sealedSets(game: game) }
         let response: SetsResponse = try await transport.get(
             "v1/sets",
             query: [("game", try Self.gameSlug(for: game))],
@@ -114,7 +134,7 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
         limit: Int = JustTCGQuota.maximumPageSize
     ) async throws -> MarketCatalogPage<SealedProductSummary> {
         if game == .lorcana {
-            return try await LorcanaDiscoveryCatalog.bundled.get().searchSealedProducts(
+            return try await lorcanaSealedProvider().searchSealedProducts(
                 game: game, setID: setID, query: query, offset: offset)
         }
         var parameters: [(String, String)] = [
