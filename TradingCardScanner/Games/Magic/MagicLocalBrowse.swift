@@ -53,7 +53,7 @@ struct MagicLocalBrowse: Sendable {
         return (browseSet, Self.ordered(try await catalog.cards(inSet: browseSet.providerID)))
     }
 
-    /// Card and face names containing the normalized query, plus fast
+    /// Card, face and illustrator names containing the normalized query, plus fast
     /// collector-number lookup (`<set> <number>`, `<set>/<number>`, or a bare
     /// number when set filters are active). Ordered with exact collector-number
     /// hits first, then Oracle name hits by name and newest set first. A page
@@ -70,7 +70,11 @@ struct MagicLocalBrowse: Sendable {
         let numberMatches = try await collectorNumberMatches(rawQuery: raw, sets: sets, selected: selected)
         let numberMatchIDs = Set(numberMatches.map(\.id))
         let hits = await catalog.browseSearch(query)
-        guard cursor == nil || (resumed.count == 3 && resumed[0] < hits.count) else {
+        let selectedCodes = selected.isEmpty ? Set(sets.keys) : selected
+        let artistCodes = await catalog.illustratorSets(matching: query, in: selectedCodes)
+            .compactMap { sets[$0] }.sorted(by: Self.newestSetFirst)
+        guard cursor == nil || (resumed.count == 3 && (resumed[0] < hits.count
+              || resumed[0] == hits.count && resumed[1] < artistCodes.count)) else {
             throw CatalogLookupError.staleCatalog
         }
         // The position is an Oracle hit, one of its sets, and a printing there.
@@ -105,6 +109,27 @@ struct MagicLocalBrowse: Sendable {
             }
             hit += 1
             setOffset = 0
+        }
+        while setOffset < artistCodes.count {
+            if items.count >= Self.pageSize {
+                return .init(items: items, nextCursor: try encode([hits.count, setOffset, printing], scope: scope))
+            }
+            try Task.checkCancellation()
+            let set = artistCodes[setOffset]
+            let matches = try await catalog.cards(inSet: set.providerID).filter {
+                CatalogIllustrators.matches(query, credits: $0.illustrators) && !$0.matchesCatalogName(query)
+            }
+            let printings = Self.ordered(matches)
+            guard printing <= printings.count else { throw CatalogLookupError.staleCatalog }
+            while printing < printings.count, items.count < Self.pageSize {
+                let summary = BrowseCatalog.magicSummary(printings[printing], in: set)
+                if !numberMatchIDs.contains(summary.id) { items.append(summary) }
+                printing += 1
+            }
+            if printing == printings.count {
+                printing = 0
+                setOffset += 1
+            }
         }
         return .init(items: items, nextCursor: nil)
     }

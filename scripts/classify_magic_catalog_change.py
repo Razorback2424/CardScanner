@@ -30,8 +30,8 @@ from catalog_sharding import canonical_bytes
 
 
 CLASSES = ("none", "auto", "review")
-AUTO_SET_FIELDS = frozenset({"displayName", "releaseDate", "cardCount", "iconSVGURL", "tileArtwork"})
-AUTO_PRINTING_FIELDS = frozenset({"imageStamp", "faceImageStamps"})
+AUTO_SET_FIELDS = frozenset({"displayName", "releaseDate", "cardCount", "iconSVGURL", "tileArtwork", "illustrators"})
+AUTO_PRINTING_FIELDS = frozenset({"imageStamp", "faceImageStamps", "illustratorCredits"})
 EXAMPLES = 5
 
 

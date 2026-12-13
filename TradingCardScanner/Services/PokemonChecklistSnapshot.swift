@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import OSLog
 import UIKit
 import PokemonCatalogCore
 
@@ -288,7 +289,7 @@ enum PokemonChecklistReviewedProjection {
             providerFingerprint: entry.providerFingerprint, providerProbeFingerprint: entry.providerProbeFingerprint,
             officialCount: entry.officialCount,
             standardSlotCount: cards.filter { !$0.isExpandedMasterSetVariant }.count,
-            expandedSlotCount: cards.count, resource: entry.resource)
+            expandedSlotCount: cards.count, resource: entry.resource, illustratorNames: entry.illustratorNames)
     }
 }
 
@@ -346,6 +347,8 @@ struct PokemonChecklistSnapshotEntry: Codable, Sendable, Equatable {
     /// the provider and lets a future schema change use a new path safely.
     let resource: String
 
+    let illustratorNames: [String]?
+
     init(
         set: CatalogSet,
         providerID: String,
@@ -354,7 +357,8 @@ struct PokemonChecklistSnapshotEntry: Codable, Sendable, Equatable {
         officialCount: Int? = nil,
         standardSlotCount: Int? = nil,
         expandedSlotCount: Int? = nil,
-        resource: String
+        resource: String,
+        illustratorNames: [String]? = nil
     ) {
         self.set = set
         self.providerID = providerID
@@ -364,11 +368,12 @@ struct PokemonChecklistSnapshotEntry: Codable, Sendable, Equatable {
         self.standardSlotCount = standardSlotCount
         self.expandedSlotCount = expandedSlotCount
         self.resource = resource
+        self.illustratorNames = illustratorNames
     }
 
     private enum CodingKeys: String, CodingKey {
         case set, providerID, providerFingerprint, providerProbeFingerprint
-        case officialCount, standardSlotCount, expandedSlotCount, resource
+        case officialCount, standardSlotCount, expandedSlotCount, resource, illustratorNames
     }
 
     init(from decoder: Decoder) throws {
@@ -393,6 +398,7 @@ struct PokemonChecklistSnapshotEntry: Codable, Sendable, Equatable {
         standardSlotCount = try values.decodeIfPresent(Int.self, forKey: .standardSlotCount)
         expandedSlotCount = try values.decodeIfPresent(Int.self, forKey: .expandedSlotCount)
         resource = try values.decode(String.self, forKey: .resource)
+        illustratorNames = try values.decodeIfPresent([String].self, forKey: .illustratorNames)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -405,6 +411,7 @@ struct PokemonChecklistSnapshotEntry: Codable, Sendable, Equatable {
         try values.encodeIfPresent(standardSlotCount, forKey: .standardSlotCount)
         try values.encodeIfPresent(expandedSlotCount, forKey: .expandedSlotCount)
         try values.encode(resource, forKey: .resource)
+        try values.encodeIfPresent(illustratorNames, forKey: .illustratorNames)
     }
 }
 
@@ -490,7 +497,8 @@ struct PokemonChecklistSnapshot: Sendable, Equatable, Codable {
                             ?? existing.standardSlotCount,
                         expandedSlotCount: entry.expandedSlotCount
                             ?? existing.expandedSlotCount,
-                        resource: entry.resource
+                        resource: entry.resource,
+                        illustratorNames: entry.illustratorNames
                     )
                 } else {
                     entriesByID[entry.set.id] = entry
@@ -521,7 +529,8 @@ struct PokemonChecklistSnapshot: Sendable, Equatable, Codable {
         generatedAt: Date = .now
     ) -> PokemonChecklistSnapshot {
         let entries = builtSets.map { value in
-            PokemonChecklistSnapshotEntry(
+            let illustrators = Set(value.cards.flatMap { $0.illustratorCredits ?? [] })
+            return PokemonChecklistSnapshotEntry(
                 set: value.set,
                 providerID: value.set.providerID,
                 providerFingerprint: value.providerFingerprint,
@@ -529,7 +538,8 @@ struct PokemonChecklistSnapshot: Sendable, Equatable, Codable {
                 officialCount: value.officialCount,
                 standardSlotCount: value.standardSlotCount,
                 expandedSlotCount: value.expandedSlotCount,
-                resource: "sets/\(StableCatalogFingerprint.string(value.set.id + value.providerFingerprint)).json"
+                resource: "sets/\(StableCatalogFingerprint.string(value.set.id + value.providerFingerprint)).json",
+                illustratorNames: illustrators.isEmpty ? nil : illustrators.sorted()
             )
         }
         let manifest = PokemonChecklistSnapshotManifest(
@@ -608,7 +618,8 @@ enum PokemonMasterSetChecklistBuilder {
                     }, pricing: nil, variantsDetailed: card.variantsDetailed?.map {
                         .init(type: $0.type, subtype: $0.subtype, stamp: $0.stamp, foil: $0.foil, size: $0.size,
                               variantId: $0.variantID, pricing: nil, languages: $0.languages, thirdParty: nil)
-                    }, hasPlainHoloLane: card.hasPlainHoloLane, hasPlainReverseLane: card.hasPlainReverseLane)
+                    }, hasPlainHoloLane: card.hasPlainHoloLane, hasPlainReverseLane: card.hasPlainReverseLane,
+                    illustrator: card.illustrator)
                 return (card.id, detail)
             }, uniquingKeysWith: { first, _ in first })
             let sets = try build(providerSet: provider, baseSet: signedBaseSet(provider: provider, descriptor: descriptor),
@@ -735,6 +746,10 @@ enum PokemonMasterSetChecklistBuilder {
                     }
                     // Display only: keeps rarity available offline.
                     base.rarity = card.rarity
+                    if let illustrator = card.illustrator {
+                        let credits = CatalogIllustrators.cleaned([illustrator])
+                        if !credits.isEmpty { base.illustratorCredits = credits }
+                    }
                     let requirements = PokemonMasterSetDefinition.requiredVariants(for: card)
                     // Retain the identity when the provider is silent, with no
                     // affirmative finish slot. Silence must not create Normal.
@@ -1017,7 +1032,17 @@ struct TCGdexBrowseTransport: PokemonBrowseTransport, Sendable {
     }
 
     func fetchCard(id: String, ignoringCache: Bool) async throws -> TCGdexCard {
-        try await service.fetchCard(id: id, ignoringCache: ignoringCache)
+        ProviderRequestLog.record("tcgdex.card")
+        return try await service.fetchCard(id: id, ignoringCache: ignoringCache)
+    }
+}
+
+/// One debug-level line per provider request Browse makes, so request
+/// volume can be counted on a device or simulator with `log stream`.
+enum ProviderRequestLog {
+    private static let logger = Logger(subsystem: "TradingCardScanner", category: "ProviderRequests")
+    static func record(_ kind: StaticString) {
+        logger.debug("provider request \(kind, privacy: .public)")
     }
 }
 
@@ -1153,6 +1178,7 @@ actor PokemonChecklistStore {
         let number: String?
         let canonicalNumber: String?
         let providerID: String
+        let illustrators: [String]
     }
     private var searchRowsBySet: [String: [SearchRow]] = [:]
     private var searchGeneration = 0
@@ -1251,6 +1277,11 @@ actor PokemonChecklistStore {
         Dictionary(uniqueKeysWithValues: bundledValidEntries().map { ($0.set.id, $0.set.sortRank) })
     }
 
+    func illustratorNames(in setIDs: Set<String>) -> [String] {
+        mergeEntries(bundled: downloadedValidEntries(), downloaded: signedEntries)
+            .filter { setIDs.contains($0.providerID) }.flatMap { $0.illustratorNames ?? [] }
+    }
+
     /// Provider ids present in the shipped snapshot. A downloaded overlay may
     /// contain a set that a later signed release withdraws; Browse keeps the
     /// historical/bundled directory visible while hiding that remote-only set.
@@ -1328,7 +1359,8 @@ actor PokemonChecklistStore {
             let parsed = PokemonChecklistSearchQuery(normalized: query, setCode: set.code, officialCount: officialCount)
             for row in searchRows(for: set.catalogID) {
                 guard parsed.matches(name: row.name, number: row.number, canonicalNumber: row.canonicalNumber,
-                                     providerID: row.providerID) else { continue }
+                                     providerID: row.providerID)
+                        || (query.count >= 2 && row.illustrators.contains { $0.contains(query) }) else { continue }
                 guard skipped >= offset else { skipped += 1; continue }
                 if matches.count == limit {
                     return .init(items: matches, nextCursor: String(offset + limit))
@@ -1353,7 +1385,8 @@ actor PokemonChecklistStore {
             return SearchRow(card: identity, name: CardNameSearch.normalize(source.displayName),
                 number: printedNumber.map(CardNameSearch.normalize),
                 canonicalNumber: printedNumber.map(PokemonChecklistSearchQuery.canonicalNumber),
-                providerID: CardNameSearch.normalize(source.providerID))
+                providerID: CardNameSearch.normalize(source.providerID),
+                illustrators: source.illustrators.map(CardNameSearch.normalize))
         }
         searchRowsBySet[setID.id] = rows
         return rows

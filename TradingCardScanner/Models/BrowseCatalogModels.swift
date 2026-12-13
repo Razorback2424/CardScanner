@@ -201,6 +201,12 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
     var isSoleSlotForCard = false
     /// The printed rarity where the offline catalog carries it (Pokémon).
     var rarity: String? = nil
+    var illustratorCredits: [String]? = nil
+
+    var illustrators: [String] {
+        illustratorCredits ?? CatalogIllustrators.bundled(for: game)?
+            .credits(providerID: providerID, setID: setID.providerID) ?? []
+    }
     var pokemonPrintRun: PokemonPrintRun? { setID.pokemonPrintRun }
     var displayName: String {
         guard game == .pokemon else { return name }
@@ -239,7 +245,8 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
         collectionAvailabilityNotice: String? = nil,
         searchFields: CatalogCardSearchFields? = nil,
         verifiedBrowseFinishes: [PhysicalVariant]? = nil,
-        printingReleaseDate: Date? = nil
+        printingReleaseDate: Date? = nil,
+        illustratorCredits: [String]? = nil
     ) {
         self.game = game
         self.providerID = providerID
@@ -255,6 +262,7 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
         self.collectionAvailabilityNotice = collectionAvailabilityNotice
         self.searchFields = searchFields
         self.printingReleaseDate = printingReleaseDate
+        self.illustratorCredits = illustratorCredits
         let storedTreatmentIDs = MagicTreatmentKeyCodec.storedIDs(from: magicTreatmentIDsRaw)
         self.magicTreatmentIDsRaw = storedTreatmentIDs
         let treatmentIDSet = Set(MagicTreatmentKeyCodec.canonicalIDs(from: storedTreatmentIDs))
@@ -290,7 +298,8 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
             collectionAvailabilityNotice: collectionAvailabilityNotice,
             searchFields: searchFields,
             verifiedBrowseFinishes: verifiedBrowseFinishes,
-            printingReleaseDate: printingReleaseDate
+            printingReleaseDate: printingReleaseDate,
+            illustratorCredits: illustratorCredits
         ).withRarity(rarity)
     }
 
@@ -310,7 +319,7 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
         case magicTreatmentIDsRaw, magicTreatmentQualifiers, magicFinishIDs
         case verifiedBrowseFinishes
         case masterSetVariant, isExpandedMasterSetVariant, isSoleSlotForCard
-        case rarity
+        case rarity, illustratorCredits
         case printingReleaseDate
     }
 
@@ -360,6 +369,7 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
             forKey: .isSoleSlotForCard
         ) ?? false
         rarity = try container.decodeIfPresent(String.self, forKey: .rarity)
+        illustratorCredits = try container.decodeIfPresent([String].self, forKey: .illustratorCredits)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -368,6 +378,7 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
         try container.encodeIfPresent(collectionAvailabilityNotice, forKey: .collectionAvailabilityNotice)
         try container.encodeIfPresent(searchFields, forKey: .searchFields)
         try container.encodeIfPresent(printingReleaseDate, forKey: .printingReleaseDate)
+        try container.encodeIfPresent(illustratorCredits, forKey: .illustratorCredits)
         try container.encode(game, forKey: .game)
         try container.encode(providerID, forKey: .providerID)
         try container.encode(setID, forKey: .setID)
@@ -510,6 +521,10 @@ struct CatalogCardDisplayGroup: Identifiable, Hashable, Sendable {
 
     var id: String { identity.id }
 
+    var showsPokemonPrintRuns: Bool {
+        identity.setID.pokemonPrintRun == nil && summaries.contains { $0.pokemonPrintRun != nil }
+    }
+
     /// Normal is the primary card surface. A nil variant is the ordinary
     /// printing used by search and Magic, so it is also preferred when present.
     var preferredSummary: CatalogCardSummary {
@@ -535,7 +550,8 @@ enum CatalogCardDisplayGrouping {
 
     static func groups(
         for summaries: [CatalogCardSummary],
-        preparedIdentities: [CatalogCardDisplayIdentity]? = nil
+        preparedIdentities: [CatalogCardDisplayIdentity]? = nil,
+        groupPokemonPrintRuns: Bool = false
     ) -> [CatalogCardDisplayGroup] {
         var groups: [CatalogCardDisplayGroup] = []
         var indexByIdentity: [CatalogCardDisplayIdentity: Int] = [:]
@@ -549,6 +565,16 @@ enum CatalogCardDisplayGrouping {
                     ?? summary.collectorNumber.lowercased()
             )
             let number = identity.collectorNumber
+            // Game-wide search presents the artwork once while retaining
+            // each print run's exact summary for details, ownership and prices.
+            if groupPokemonPrintRuns, identity.game == .pokemon, identity.setID.pokemonPrintRun != nil {
+                identity = CatalogCardDisplayIdentity(
+                    game: identity.game,
+                    setID: CatalogSetID(game: identity.game, providerID: identity.setID.providerID),
+                    providerID: identity.providerID,
+                    collectorNumber: number
+                )
+            }
 
             // An unexpected duplicate unqualified Magic row is still a
             // separate tile. Explicit finish slots share their printing tile.
@@ -1089,7 +1115,7 @@ struct SortPriceHint: Codable, Equatable, Sendable {
 
     func isFresh(now: Date = .now) -> Bool {
         let age = now.timeIntervalSince(checkedAt)
-        return age >= 0 && age < PriceDisplay.staleAfter
+        return age >= 0 && age <= PriceDisplay.staleAfter(for: source)
     }
 }
 
@@ -1789,6 +1815,7 @@ struct CatalogSetCardSearch {
         _ card: CatalogCardSummary, name: String, number: String?, canonicalPokemonNumber: String?, normalizedProviderID: String
     ) -> Bool {
         if query.normalized.isEmpty { return true }
+        if CatalogIllustrators.matches(query.normalized, credits: card.illustrators) { return true }
         if let pokemon {
             return pokemon.matches(name: name, number: number, canonicalNumber: canonicalPokemonNumber,
                                    providerID: normalizedProviderID, allowsSingleCharacterNameSearch: true)
@@ -1859,6 +1886,7 @@ protocol BrowseCatalogProviding: Sendable {
     func cards(in set: CatalogSet, cursor: String?) async throws -> CatalogPage<CatalogCardSummary>
     /// A small, complete local set can be searched without loading provider pages.
     func completeLocalCards(in set: CatalogSet) async throws -> [CatalogCardSummary]?
+    func illustratorNames(for game: CardGame, setIDs: Set<String>) async -> [String]
     /// Decorative artwork only; does not fetch prices or alter set membership.
     func artwork(for set: CatalogSet) async throws -> CatalogSetArtwork
     func searchCards(
@@ -1881,6 +1909,8 @@ protocol BrowseCatalogProviding: Sendable {
     func price(for summary: CatalogCardSummary, variant: PhysicalVariant, refreshingPrices: Bool) async throws -> PriceLookup
     nonisolated func sortPrices(for cards: [CatalogCardSummary]) -> AsyncStream<[String: Double]>
     nonisolated func sortPriceUpdates(for cards: [CatalogCardSummary]) -> AsyncStream<CatalogPriceUpdate>
+    /// Prices already on the device, with no provider request.
+    func cachedSortPriceUpdate(for cards: [CatalogCardSummary]) async -> CatalogPriceUpdate
     func resetPriceResolution(for ids: [String]) async
     /// Starts an opportunistic local-snapshot refresh. Existing test doubles
     /// and non-Pokémon catalog implementations do not need to participate.
@@ -1896,7 +1926,13 @@ protocol BrowseCatalogProviding: Sendable {
 extension BrowseCatalogProviding {
     var gameRegistry: CardGameRegistry { .standard }
     func completeLocalCards(in set: CatalogSet) async throws -> [CatalogCardSummary]? { nil }
+    func illustratorNames(for game: CardGame, setIDs: Set<String>) async -> [String] {
+        CatalogIllustrators.bundled(for: game)?.names(in: setIDs) ?? []
+    }
     func installedDetails(for summary: CatalogCardSummary) async -> CatalogCardDetails? { nil }
+    func cachedSortPriceUpdate(for cards: [CatalogCardSummary]) async -> CatalogPriceUpdate {
+        CatalogPriceUpdate(prices: [:], resolvedIDs: [], unresolvedIDs: [])
+    }
     func offlinePrice(for summary: CatalogCardSummary, card: IdentifiedCard, variant: PhysicalVariant) async -> PriceLookup? { nil }
     func lastForcedPriceRefresh(for summary: CatalogCardSummary) async -> Date? { nil }
     func referenceQuotes(for summary: CatalogCardSummary, variants: [PhysicalVariant]) async -> [String: NormalizedPrice] { [:] }

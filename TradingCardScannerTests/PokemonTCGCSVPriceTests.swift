@@ -870,8 +870,10 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
                     products: products, prices: data, setID: "30th-c", feedBuild: "build", fetchedAt: date
                 )
                 XCTAssertEqual(result.quote(cardID: "30th-c-014", variant: .holo, printRun: nil, now: date), .unavailable(.tcgCSV))
+                XCTAssertEqual(result.quote(cardID: "30th-c-014", variant: .holo, printRun: nil,
+                    now: date.addingTimeInterval(30 * 3_600)), .unavailable(.tcgCSV))
                 XCTAssertNil(result.quote(cardID: "30th-c-014", variant: .holo, printRun: nil,
-                    now: date.addingTimeInterval(2 * 86_400)), "An old absence cannot disprove a quote")
+                    now: date.addingTimeInterval(37 * 3_600)), "An old absence cannot disprove a quote")
                 XCTAssertEqual(result.valuesByCardID.count, 29)
             } else {
                 XCTAssertThrowsError(try PokemonTCGCSVPriceService.decodeSnapshot(
@@ -2040,7 +2042,11 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         let fresh = try await quote()
         XCTAssertEqual(fresh, .price(original))
         XCTAssertEqual(server.requests.count, count)
-        server.advance(2 * 86_400)
+        server.advance(30 * 3_600)
+        let currentMiss = try await source.quote(category: 71, group: 1, productID: 1,
+            name: "Fixture", number: nil, lane: "Foil", minimumFetchedAt: nil)
+        XCTAssertEqual(currentMiss, .unavailable(.tcgCSV))
+        server.advance(18 * 3_600)
         server.fail = true
         let stale = try await quote()
         XCTAssertEqual(stale, .price(original))

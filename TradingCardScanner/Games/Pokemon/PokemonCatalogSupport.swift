@@ -234,7 +234,8 @@ enum PokemonOfflineCardFactory {
                 ),
             pricing: nil,
             variantsDetailed: detailedVariants.isEmpty ? nil : detailedVariants,
-            projectedCatalogVariants: variants
+            projectedCatalogVariants: variants,
+            illustrator: summaries.lazy.compactMap { $0.illustratorCredits?.first }.first
         )
     }
 
@@ -857,10 +858,11 @@ actor ResolvedPokemonCardCache {
         /// therefore never served as a cache hit.
         let variants: [PhysicalVariant]
         let catalogFingerprint: String?
+        let illustrator: String?
 
         enum CodingKeys: String, CodingKey {
             case key, storedAt, cardID, localID, name, image, rarity
-            case setID, setName, officialCount, setCode, variants, catalogFingerprint
+            case setID, setName, officialCount, setCode, variants, catalogFingerprint, illustrator
         }
 
         init(
@@ -876,7 +878,8 @@ actor ResolvedPokemonCardCache {
             officialCount: Int,
             setCode: String,
             variants: [PhysicalVariant],
-            catalogFingerprint: String?
+            catalogFingerprint: String?,
+            illustrator: String? = nil
         ) {
             self.key = key
             self.storedAt = storedAt
@@ -891,6 +894,7 @@ actor ResolvedPokemonCardCache {
             self.setCode = setCode
             self.variants = variants
             self.catalogFingerprint = catalogFingerprint
+            self.illustrator = illustrator
         }
 
         init(from decoder: Decoder) throws {
@@ -908,6 +912,7 @@ actor ResolvedPokemonCardCache {
             setCode = try container.decode(String.self, forKey: .setCode)
             variants = try container.decodeIfPresent([PhysicalVariant].self, forKey: .variants) ?? []
             catalogFingerprint = try container.decodeIfPresent(String.self, forKey: .catalogFingerprint)
+            illustrator = try container.decodeIfPresent(String.self, forKey: .illustrator)
         }
     }
 
@@ -1004,7 +1009,8 @@ actor ResolvedPokemonCardCache {
                         thirdParty: nil
                     )
                 },
-            projectedCatalogVariants: entry.variants
+            projectedCatalogVariants: entry.variants,
+            illustrator: entry.illustrator
         )
         return CachedCard(card: card, setCode: entry.setCode, storedAt: entry.storedAt,
             catalogFingerprint: entry.catalogFingerprint)
@@ -1041,7 +1047,8 @@ actor ResolvedPokemonCardCache {
             officialCount: officialCount ?? card.set.cardCount.official,
             setCode: setCode,
             variants: variants,
-            catalogFingerprint: catalogFingerprint
+            catalogFingerprint: catalogFingerprint,
+            illustrator: card.illustrator
         )
         if entries.count > Self.maxEntries {
             let oldest = entries.values

@@ -26,6 +26,10 @@ private actor ArtworkNetwork {
         held.removeValue(forKey: url)?.resume(returning: image)
     }
 
+    func cancel(_ url: URL) {
+        held.removeValue(forKey: url)?.resume(throwing: CancellationError())
+    }
+
     func isHolding(_ url: URL) -> Bool { held[url] != nil }
 }
 
@@ -89,6 +93,37 @@ final class CacheFirstArtworkTests: XCTestCase {
         XCTAssertTrue(loader.matchesSource(full, reloadToken: 0))
         let requested = await network.requested
         XCTAssertEqual(requested, [], "A thumbnail that fills the slot needs no full-size download")
+    }
+
+    func testAddingAnAlternativeKeepsAUsableCachedThumbnail() async {
+        let fallback = URL(string: "https://images.example.com/card/fallback.png")!
+        let small = artwork(pixels: 204)
+        let network = ArtworkNetwork()
+        let loader = loader(network: network, device: DeviceArtwork([thumbnail: small]))
+
+        loader.load(full, targetPixelSize: 256, cachedAlternatives: [thumbnail])
+        await settle(loader)
+        loader.load(full, targetPixelSize: 256, cachedAlternatives: [thumbnail, fallback])
+        await settle(loader)
+
+        XCTAssertTrue(loader.image === small)
+        let requested = await network.requested
+        XCTAssertEqual(requested, [])
+    }
+
+    func testAddingARecoveryURLKeepsTheFailedTierReadyForFallback() async {
+        let recovered = URL(string: "https://images.example.com/card/recovered.png")!
+        let network = ArtworkNetwork()
+        let loader = loader(network: network, device: DeviceArtwork())
+
+        loader.load(full, targetPixelSize: 256, cachedAlternatives: [thumbnail])
+        await settle(loader)
+        loader.load(full, targetPixelSize: 256, cachedAlternatives: [thumbnail, recovered])
+
+        XCTAssertTrue(loader.failed, "The fallback must stay mounted when recovery adds a URL")
+        await settle(loader)
+        let requested = await network.requested
+        XCTAssertEqual(requested, [full])
     }
 
     func testCachedThumbnailShowsFirstThenUpgradesInALargeSlot() async {
@@ -227,6 +262,24 @@ final class CacheFirstArtworkTests: XCTestCase {
 
         XCTAssertTrue(loader.image === small)
         XCTAssertTrue(loader.matchesSource(full, reloadToken: 0))
+    }
+
+    func testCancellingAnUpgradeDoesNotFetchTheNextCandidate() async {
+        let intermediate = URL(string: "https://images.example.com/card/intermediate.png")!
+        let small = artwork(pixels: 204)
+        let network = ArtworkNetwork([full: .held])
+        let loader = loader(network: network, device: DeviceArtwork([thumbnail: small]))
+        loader.load(full, targetPixelSize: 1_024, cachedAlternatives: [intermediate, thumbnail])
+        for _ in 0..<2_000 { if await network.isHolding(full) { break }; await Task.yield() }
+        XCTAssertTrue(loader.image === small)
+
+        loader.cancel()
+        await network.cancel(full)
+        for _ in 0..<50 { await Task.yield() }
+
+        let requested = await network.requested
+        XCTAssertEqual(requested, [full])
+        XCTAssertTrue(loader.image === small)
     }
 
     // MARK: The upgrade threshold

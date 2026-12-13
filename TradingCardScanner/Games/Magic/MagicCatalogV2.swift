@@ -30,12 +30,15 @@ actor MagicCatalogV2 {
     private struct SetMetadata: Decodable, Sendable {
         let descriptor: MagicCatalogSetDescriptor
         let artwork: [Artwork]
+        let illustrators: [String]?
 
-        private enum CodingKeys: String, CodingKey { case tileArtwork }
+        private enum CodingKeys: String, CodingKey { case tileArtwork, illustrators }
 
         init(from decoder: Decoder) throws {
             descriptor = try MagicCatalogSetDescriptor(from: decoder)
-            artwork = try decoder.container(keyedBy: CodingKeys.self).decode([Artwork].self, forKey: .tileArtwork)
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            artwork = try container.decode([Artwork].self, forKey: .tileArtwork)
+            illustrators = try container.decodeIfPresent([String].self, forKey: .illustrators)
         }
     }
 
@@ -72,9 +75,11 @@ actor MagicCatalogV2 {
         let tcgplayerEtchedID: Int?
         let imageStamp: String?
         let faceImageStamps: [String?]?
+        let illustratorCredits: [String]?
 
         private enum CodingKeys: String, CodingKey {
             case id, set, oracleKey, layout, rarity, frame, variation, finishes, oversized, imageStamp, faceImageStamps
+            case illustratorCredits
             case collectorNumber = "collector_number"
             case releasedAt = "released_at"
             case frameEffects = "frame_effects"
@@ -104,7 +109,8 @@ actor MagicCatalogV2 {
                 frameEffects: frameEffects, variation: variation, variationOf: variationOf, finishes: finishes,
                 releasedAt: releasedAt, prices: nil, imageURIs: try images(imageStamp, face: "front"),
                 cardFaces: faces.isEmpty ? nil : faces, purchaseURIs: nil, tcgplayerID: tcgplayerID,
-                tcgplayerEtchedID: tcgplayerEtchedID
+                tcgplayerEtchedID: tcgplayerEtchedID,
+                catalogIllustratorCredits: illustratorCredits
             )
         }
 
@@ -302,6 +308,20 @@ actor MagicCatalogV2 {
     /// The printings of one Oracle card in one set.
     func cards(inSet code: String, oracleID: String) throws -> [ScryfallCard] {
         try contents(for: code.lowercased())?.byOracle[oracleID] ?? []
+    }
+
+    func illustratorSets(matching query: String, in setCodes: Set<String>) -> Set<String> {
+        let indexed = Set(setCodes.filter { sets[$0]?.illustrators != nil })
+        let legacy = CatalogIllustrators.bundled(for: .magic)?.matchingSets(query, in: setCodes.subtracting(indexed)) ?? []
+        return legacy.union(indexed.filter { CatalogIllustrators.matches(query, credits: sets[$0]?.illustrators ?? []) })
+    }
+
+    func illustratorNames(in setCodes: Set<String>) -> [String] {
+        let legacy = Set(setCodes.filter { sets[$0]?.illustrators == nil })
+        let bundled = CatalogIllustrators.bundled(for: .magic)?.names(in: legacy) ?? []
+        return setCodes.reduce(into: Set(bundled)) { names, code in
+            names.formUnion(sets[code]?.illustrators ?? [])
+        }.sorted()
     }
 
     private func buildBrowseSearchIndex() -> [BrowseSearchRow] {

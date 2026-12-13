@@ -34,6 +34,7 @@ struct ResolvedCatalogCard: Identifiable, Sendable {
     var id: String { "\(game.rawValue):\(providerID)" }
     var physicalPrintingID: String { providerID }
     var setID: String { variantEvidence.setID }
+    var illustrators: [String] { legacyIdentity?.illustrators ?? [] }
 
     init(game: CardGame, physicalPrintingID: String, canonicalCardID: String,
          language: String, name: String, setName: String, setCode: String,

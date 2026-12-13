@@ -663,7 +663,7 @@ struct CatalogCardDetailView: View {
             .compactMap { $0 }.joined(separator: " · ")
         return CardDetailIdentityHeader(name: details.card.name, setName: details.set.name,
             designation: designation, rarity: details.card.rarity, setLinkID: "card-set-link",
-            accent: artworkAccent) {
+            accent: artworkAccent, illustrators: details.card.illustrators.isEmpty ? summary.illustrators : details.card.illustrators) {
             CatalogSetCardsView(set: details.set, catalog: catalog)
         }
     }
@@ -2011,6 +2011,10 @@ private struct CatalogPrintingDetailsView: View {
                 LabeledContent("Card number", value: summary.printedCollectorNumber ?? "Unnumbered")
                 if let rarity = CardRarityToken(raw: details.card.rarity) {
                     LabeledContent("Rarity", value: rarity.label)
+                }
+                let illustrators = details.card.illustrators.isEmpty ? summary.illustrators : details.card.illustrators
+                if !illustrators.isEmpty {
+                    LabeledContent("Illustrator", value: illustrators.formatted(.list(type: .and)))
                 }
                 if let run = summary.pokemonPrintRun {
                     LabeledContent("Print run", value: run.label)

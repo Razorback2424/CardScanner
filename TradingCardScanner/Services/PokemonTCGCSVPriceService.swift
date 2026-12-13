@@ -17,7 +17,8 @@ struct PokemonTCGCSVSnapshot: Codable, Sendable {
         guard PokemonTCGCSVMapping.byCardID[cardID]?.setID == setID,
               variant == .holo, printRun == nil || printRun == .unlimited, fetchedAt <= now else { return nil }
         guard let amount = valuesByCardID[cardID] else {
-            return legacyPositiveOnly != true && PriceDisplay.freshness(asOf: fetchedAt, now: now) == .current
+            return legacyPositiveOnly != true
+                && PriceDisplay.freshness(asOf: fetchedAt, source: .tcgCSV, now: now) == .current
                 ? .unavailable(.tcgCSV) : nil
         }
         return .price(NormalizedPrice(
@@ -369,7 +370,7 @@ struct PokemonMarketPriceResolver: Sendable {
             let snapshot = try await source.snapshot(setID: legacy.setID, retry: !allowsStaleFallback)
             try Task.checkCancellation()
             if minimumFetchedAt.map({ snapshot.fetchedAt < $0 }) == true
-                || (!allowsStaleFallback && PriceDisplay.freshness(asOf: snapshot.fetchedAt, now: .now) != .current) {
+                || (!allowsStaleFallback && PriceDisplay.freshness(asOf: snapshot.fetchedAt, source: .tcgCSV) != .current) {
                 throw PriceQuoteError.providerUnavailable
             }
             return snapshot.quote(cardID: mapping.cardID, variant: variant, printRun: printRun) ?? .unavailable(nil)

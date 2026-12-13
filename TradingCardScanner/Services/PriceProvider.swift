@@ -22,7 +22,7 @@ struct NormalizedPrice: Codable, Equatable, Sendable {
     var effectiveAsOf: Date { sourceUpdatedAt ?? fetchedAt }
 
     func isStale(now: Date = .now) -> Bool {
-        PriceDisplay.freshness(asOf: effectiveAsOf, now: now) != .current
+        PriceDisplay.freshness(asOf: effectiveAsOf, source: source, now: now) != .current
     }
 
     var isUsableUSD: Bool {

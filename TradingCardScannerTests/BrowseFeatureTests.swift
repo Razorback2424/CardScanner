@@ -45,7 +45,7 @@ final class BrowseLoadingRefinementTests: XCTestCase {
                 return
             }
             let items = loader.request.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems }
-            XCTAssertEqual(items?.first { $0.name == "q" }?.value, #"name:"chocobo" lang:en game:paper"#)
+            XCTAssertEqual(items?.first { $0.name == "q" }?.value, #"(name:"chocobo" or artist:"chocobo") lang:en game:paper"#)
             XCTAssertEqual(items?.first { $0.name == "unique" }?.value, "prints")
             XCTAssertEqual(items?.first { $0.name == "include_variations" }?.value, "true")
             loader.respond(Data(#"""
@@ -414,6 +414,21 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         let decodedAfterBare = await local.decodedSetCount
         XCTAssertEqual(decodedAfterBare, 1, "Bare numeric query with no set filter never scans all set shards")
         XCTAssertEqual(requests.value, 0, "Collector-number search never asks Scryfall")
+    }
+
+    func testMagicLocalAuthoritySearchesIllustratorsAcrossPagesOffline() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root); BrowseRefinementURLProtocol.setHandler(nil) }
+        let (catalog, _, requests, session) = try offlineLocalAuthorityBrowse(root: root)
+        defer { session.invalidateAndCancel() }
+        let first = try await catalog.searchCards(named: "Mark Poole", game: .magic, setIDs: [], cursor: nil)
+        let cursor = try XCTUnwrap(first.nextCursor)
+        let next = try await catalog.searchCards(named: "Mark Poole", game: .magic, setIDs: [], cursor: cursor)
+        XCTAssertEqual(first.items.count, MagicLocalBrowse.pageSize)
+        XCTAssertFalse(next.items.isEmpty)
+        XCTAssertTrue(Set(first.items.map(\.id)).isDisjoint(with: Set(next.items.map(\.id))))
+        XCTAssertTrue((first.items + next.items).allSatisfy { $0.illustrators.contains("Mark Poole") })
+        XCTAssertEqual(requests.value, 0)
     }
 
     func testMagicBrowseCanFindCollectibleEditionBySetAndByName() async throws {
@@ -1806,17 +1821,182 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(calls, 0, "A freshly downloaded list is reused, not fetched again")
     }
 
+    func testOlderBulkQuoteCannotReplaceNewerExactQuote() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture()
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        let transport = PriceConsistencyTransport(set: fixture.set, card: fixture.card)
+        let catalog = BrowseCatalog(cache: cache, pokemonTransport: transport, pokemonPriceSource: FailingSortBulkSource(),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+        for await _ in catalog.sortPriceUpdates(for: [fixture.summary]) {}
+
+        // The exact provider goes down; a list downloaded later holds a
+        // weeks-old, lower price for the same card.
+        await transport.setFailure()
+        await catalog.resetPriceResolution(for: [fixture.summary.id])
+        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 60]],
+            providerUpdatedAtByCardID: [fixture.card.id: Date.now.addingTimeInterval(-42 * 86_400)]), for: "fixture")
+        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertEqual(last?.prices[fixture.summary.id], 42, "A newer exact quote must outrank an older list price")
+    }
+
+    func testSetListFallbackKeepsExactConfirmedMiss() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        var fixture = try priceConsistencyFixture(hasExactPrice: false)
+        // The exact source answers for this card, but with no normal-finish price.
+        fixture.card = try decode(TCGdexCard.self, from: """
+        {"id":"fixture-001","localId":"001","name":"Ordinary","set":{"id":"fixture","name":"Fixture","cardCount":{"total":1,"official":1}},"variants":{"firstEdition":false,"normal":true,"holo":true,"reverse":false},"pricing":{"tcgplayer":{"holofoil":{"marketPrice":5}}}}
+        """)
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        let container = try ModelContainer(for: ReferenceQuote.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
+        let key = CatalogQuoteKey.make(for: fixture.summary, variant: .normal)
+        try seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: nil, fetchedAt: Date.now.addingTimeInterval(-3 * 86_400)),
+            key: key, in: container)
+        let checklists = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil)
+        func browse() -> BrowseCatalog {
+            BrowseCatalog(cache: cache, pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
+                pokemonPriceSource: FailingSortBulkSource(), checklistStore: checklists)
+        }
+        let first = browse()
+        await first.setQuoteStoreProvider { _ in store }
+        await first.resetPriceResolution(for: [fixture.summary.id])
+        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 30]],
+            providerUpdatedAtByCardID: [fixture.card.id: Date.now.addingTimeInterval(-86_400)]), for: "fixture")
+        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
+        var last: CatalogPriceUpdate?
+        for await update in first.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertEqual(last?.prices[fixture.summary.id], 30)
+
+        let relaunched = browse()
+        await relaunched.setQuoteStoreProvider { _ in store }
+        let detail = await relaunched.referenceQuotes(for: fixture.summary, variants: [.normal])
+        XCTAssertNil(detail[PhysicalVariant.normal.id],
+            "The exact provider's miss must survive the set-list fallback and keep the disproved quote out")
+    }
+
+    func testBulkPriceWithoutProviderDateIsNotPresented() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture(hasExactPrice: false)
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]]), for: "fixture")
+        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
+        let catalog = BrowseCatalog(cache: cache,
+            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
+            pokemonPriceSource: FailingSortBulkSource(),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertNil(last?.prices[fixture.summary.id],
+            "A download time says nothing about how current a list price is")
+    }
+
+    func testCurrentExactQuoteSkipsSetListDownload() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture()
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
+        let source = FailingSortBulkSource()
+        let catalog = BrowseCatalog(cache: cache,
+            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card), pokemonPriceSource: source,
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertEqual(last?.prices[fixture.summary.id], 42)
+        let calls = await source.calls
+        XCTAssertEqual(calls, 0, "A current exact quote needs no set-wide download")
+    }
+
+    func testCachedSortPriceUpdateMakesNoProviderRequest() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture()
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        let checklists = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil)
+        let warm = BrowseCatalog(cache: cache, pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
+            checklistStore: checklists)
+        for await _ in warm.sortPriceUpdates(for: [fixture.summary]) {}
+
+        let transport = PriceConsistencyTransport(set: fixture.set, card: fixture.card)
+        let relaunched = BrowseCatalog(cache: cache, pokemonTransport: transport, checklistStore: checklists)
+        let update = await relaunched.cachedSortPriceUpdate(for: [fixture.summary])
+        XCTAssertEqual(update.prices[fixture.summary.id], 42, "A saved price shows as soon as its tile appears")
+        let requests = await transport.flags
+        XCTAssertTrue(requests.isEmpty, "Reading saved prices must not ask the provider")
+    }
+
+    func testThirtyHourTCGCSVHintStaysResolvedAfterLoadingFromDisk() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let fixture = try priceConsistencyFixture()
+        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
+        let captured = Date.now.addingTimeInterval(-30 * 3_600)
+        await cache.storeSortPrices([fixture.summary.id: .init(price: 18, checkedAt: captured, source: .tcgCSV)],
+                                    for: fixture.summary.setID.id)
+        let transport = PriceConsistencyTransport(set: fixture.set, card: fixture.card)
+        let catalog = BrowseCatalog(cache: cache, pokemonTransport: transport,
+                                    checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
+
+        let cached = await catalog.cachedSortPriceUpdate(for: [fixture.summary])
+        XCTAssertEqual(cached.resolvedIDs, [fixture.summary.id])
+        var last: CatalogPriceUpdate?
+        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
+        XCTAssertEqual(last?.prices[fixture.summary.id], 18)
+        XCTAssertEqual(last?.resolvedIDs, [fixture.summary.id])
+        let requests = await transport.flags
+        XCTAssertTrue(requests.isEmpty)
+    }
+
+    func testVisiblePriceQueueKeepsInterruptedChecksDue() {
+        let cards = (1...3).map { index in
+            CatalogCardSummary(game: .pokemon, providerID: "q-\(index)",
+                setID: CatalogSetID(game: .pokemon, providerID: "q"), setName: "Q", setCode: "Q",
+                name: "Card \(index)", collectorNumber: "\(index)", thumbnailURL: nil, imageURL: nil)
+        }
+        var queue = CatalogVisiblePriceQueue()
+        XCTAssertTrue(queue.batch(from: nil).isEmpty, "A card never on screen is never requested")
+        XCTAssertEqual(queue.batch(from: cards).map(\.id), cards.map(\.id),
+                       "A price sort or filter still checks every candidate")
+
+        XCTAssertTrue(queue.show([cards[0]]))
+        XCTAssertTrue(queue.show([cards[1]]))
+        XCTAssertEqual(queue.batch(from: nil).map(\.id), [cards[1].id, cards[0].id], "Newest tiles price first")
+
+        // Leaving for card detail cancels the check before it finishes.
+        XCTAssertTrue(queue.show([cards[1]]), "Returning tiles whose check never finished are still due")
+        XCTAssertTrue(queue.hasPending(from: nil))
+
+        queue.markChecked([cards[0].id, cards[1].id])
+        XCTAssertFalse(queue.show([cards[1]]), "A finished check is not repeated")
+        XCTAssertFalse(queue.hasPending(from: nil))
+        queue.reopen([cards[0].id])
+        XCTAssertEqual(queue.batch(from: nil).map(\.id), [cards[0].id], "Retry makes a card due again")
+
+        XCTAssertEqual(queue.takeCacheReads(cards).count, 3)
+        XCTAssertTrue(queue.takeCacheReads(cards).isEmpty, "Saved prices are read once per screen")
+    }
+
     func testStaleBulkSortQuoteKeepsOriginalDateAcrossColdReopen() async throws {
         let root = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let fixture = try priceConsistencyFixture(hasExactPrice: false)
         let cacheRoot = root.appendingPathComponent("pages")
         let cache = CatalogCacheStore(root: cacheRoot)
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]]), for: "fixture")
+        let date = Date(timeIntervalSinceReferenceDate: (Date.now.addingTimeInterval(-172800)
+            .timeIntervalSinceReferenceDate).rounded())
+        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]],
+            providerUpdatedAtByCardID: [fixture.card.id: date]), for: "fixture")
         await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
         let directory = cacheRoot.appendingPathComponent("PokemonBulkPrices")
         let file = try XCTUnwrap(FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil).first)
-        let date = Date.now.addingTimeInterval(-172800)
         var envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         envelope["storedAt"] = date.timeIntervalSinceReferenceDate
         try JSONSerialization.data(withJSONObject: envelope).write(to: file)
@@ -2367,29 +2547,6 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(card.id, "card:\(cardSummary.id)")
         XCTAssertEqual(sealed.id, "sealed:pokemon:product-1:")
         XCTAssertNotEqual(card.id, sealed.id)
-    }
-
-    func testInactiveSealedSegmentDoesNotRequestCardSearch() {
-        let normalizedSetQuery = CardNameSearch.normalize("Vendor Set")
-
-        XCTAssertFalse(
-            CatalogGameCardSearchPolicy.shouldRequest(
-                isActive: false,
-                normalizedQuery: normalizedSetQuery
-            )
-        )
-        XCTAssertTrue(
-            CatalogGameCardSearchPolicy.shouldRequest(
-                isActive: true,
-                normalizedQuery: normalizedSetQuery
-            )
-        )
-        XCTAssertFalse(
-            CatalogGameCardSearchPolicy.shouldRequest(
-                isActive: true,
-                normalizedQuery: "a"
-            )
-        )
     }
 
     func testCatalogSearchRankingUsesNameBucketsThenStableTieBreakers() {
@@ -4671,6 +4828,146 @@ final class BrowseFeatureTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testRootSearchMatchingSetsRespectsGameSetFilterAndResultKind() async {
+        let registry = CardGameRegistry(descriptors: [
+            .init(game: .pokemon, displayName: "Pokémon", sortOrder: 0, capabilities: [.browse]),
+            .init(game: .magic, displayName: "Magic", sortOrder: 1, capabilities: [.browse])
+        ])
+        let catalog = EmptyBrowseCatalog(gameRegistry: registry)
+        let older = CatalogSet(
+            catalogID: .init(game: .pokemon, providerID: "xyk"),
+            name: "XY Trainer Kit Pikachu",
+            code: "XYK",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 30,
+            releaseDate: Date(timeIntervalSince1970: 1_400_000_000),
+            sortRank: 1
+        )
+        let newer = CatalogSet(
+            catalogID: .init(game: .pokemon, providerID: "det1"),
+            name: "Detective Pikachu",
+            code: "DET",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 18,
+            releaseDate: Date(timeIntervalSince1970: 1_550_000_000),
+            sortRank: 2
+        )
+        let unrelated = CatalogSet(
+            catalogID: .init(game: .pokemon, providerID: "ssp"),
+            name: "Surging Sparks",
+            code: "SSP",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 191,
+            releaseDate: Date(timeIntervalSince1970: 1_730_000_000),
+            sortRank: 3
+        )
+        let magicCodeMatch = CatalogSet(
+            catalogID: .init(game: .magic, providerID: "pik"),
+            name: "Starter Kit",
+            code: "PIKA",
+            logoURL: nil,
+            symbolURL: nil,
+            cardCount: 50,
+            releaseDate: Date(timeIntervalSince1970: 1_700_000_000),
+            sortRank: 4
+        )
+        await catalog.setDirectory([older, newer, unrelated], for: .pokemon)
+        await catalog.setDirectory([magicCodeMatch], for: .magic)
+
+        let model = BrowseViewModel(catalog: catalog, includesSealedProducts: false)
+        await model.loadSets()
+
+        model.searchText = "pika"
+        XCTAssertEqual(model.matchingSets.map(\.providerID), ["pik", "det1", "xyk"])
+
+        model.selectedGame = .pokemon
+        XCTAssertEqual(model.matchingSets.map(\.providerID), ["det1", "xyk"])
+
+        model.selectedSets = [older.catalogID]
+        XCTAssertEqual(model.matchingSets.map(\.providerID), ["xyk"])
+
+        model.selectedResultKind = .sealed
+        XCTAssertTrue(model.matchingSets.isEmpty)
+    }
+
+    @MainActor
+    func testRootOrderedCardSearchSummariesPreservesCatalogOrder() async {
+        let registry = CardGameRegistry(descriptors: [
+            .init(game: .pokemon, displayName: "Pokémon", sortOrder: 0, capabilities: [.browse]),
+            .init(game: .magic, displayName: "Magic", sortOrder: 1, capabilities: [.browse])
+        ])
+        let catalog = EmptyBrowseCatalog(gameRegistry: registry)
+        let newest = browseDisplaySummary(
+            game: .pokemon,
+            providerID: "sv10-1",
+            setID: CatalogSetID(game: .pokemon, providerID: "sv10"),
+            name: "Pikachu",
+            number: "001"
+        )
+        let olderPromo = browseDisplaySummary(
+            game: .pokemon,
+            providerID: "2023sv-6",
+            setID: CatalogSetID(game: .pokemon, providerID: "2023sv"),
+            name: "Pikachu",
+            number: "006"
+        )
+        await catalog.setSearchResults([newest, olderPromo])
+
+        let model = BrowseViewModel(catalog: catalog, includesSealedProducts: false)
+        model.searchText = "pika"
+        let singleLoaded = await waitUntil { !model.isLoadingSearchFirstPages && model.orderedCardSearchSummaries.count == 2 }
+        XCTAssertTrue(singleLoaded)
+        XCTAssertEqual(model.orderedCardSearchSummaries.map(\.providerID), ["sv10-1", "2023sv-6"])
+
+        let pokeExact = browseDisplaySummary(
+            game: .pokemon,
+            providerID: "z-poke-exact",
+            setID: CatalogSetID(game: .pokemon, providerID: "sv09"),
+            name: "Pikachu",
+            number: "003"
+        )
+        let pokePrefix = browseDisplaySummary(
+            game: .pokemon,
+            providerID: "z-poke-prefix",
+            setID: CatalogSetID(game: .pokemon, providerID: "sv10"),
+            name: "Pikachu V",
+            number: "002"
+        )
+        let pokeSecondPrefix = browseDisplaySummary(
+            game: .pokemon,
+            providerID: "a-poke-prefix-older",
+            setID: CatalogSetID(game: .pokemon, providerID: "2023sv"),
+            name: "Pikachu ex",
+            number: "004"
+        )
+        let magicExact = browseDisplaySummary(
+            game: .magic,
+            providerID: "a-magic-exact",
+            setID: CatalogSetID(game: .magic, providerID: "fin"),
+            name: "Pikachu",
+            number: "010"
+        )
+        let magicContains = browseDisplaySummary(
+            game: .magic,
+            providerID: "b-magic-contains",
+            setID: CatalogSetID(game: .magic, providerID: "fin"),
+            name: "Spiky Pikachu",
+            number: "011"
+        )
+        await catalog.setSearchResults([pokeExact, pokePrefix, pokeSecondPrefix, magicExact, magicContains])
+        model.searchText = "pikachu"
+        let multiLoaded = await waitUntil { !model.isLoadingSearchFirstPages && model.orderedCardSearchSummaries.count == 5 }
+        XCTAssertTrue(multiLoaded)
+        XCTAssertEqual(
+            model.orderedCardSearchSummaries.map(\.providerID),
+            ["z-poke-exact", "a-magic-exact", "z-poke-prefix", "a-poke-prefix-older", "b-magic-contains"]
+        )
+    }
+
     func testCatalogImageCacheRejectsHTMLMIMEBeforeImageDecode() async throws {
         let directory = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -6346,6 +6643,23 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let wrongName = try await search("Charizard TG05")
         XCTAssertTrue(wrongName.isEmpty)
 
+        let counts = await transport.requestCounts()
+        XCTAssertEqual(counts.set + counts.card, 0)
+    }
+
+    func testInstalledPokemonSearchFindsIllustratorAndShowsCreditOffline() async throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let transport = FakePokemonBrowseTransport()
+        let store = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main)
+        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+            pokemonTransport: transport, checklistStore: store)
+        let set = CatalogSetID(game: .pokemon, providerID: "base1", pokemonPrintRun: .unlimited)
+        let page = try await catalog.searchCards(named: "Mitsuhiro Arita", game: .pokemon, setIDs: [set], cursor: nil)
+        let charizard = try XCTUnwrap(page.items.first { $0.providerID == "base1-4" })
+        XCTAssertEqual(charizard.illustrators, ["Mitsuhiro Arita"])
+        let installed = await catalog.installedDetails(for: charizard)
+        XCTAssertEqual(installed?.card.illustrators, ["Mitsuhiro Arita"])
         let counts = await transport.requestCounts()
         XCTAssertEqual(counts.set + counts.card, 0)
     }
@@ -10311,7 +10625,13 @@ private actor RecordingPokemonBulkPriceSource: PokemonBulkPriceSource {
     private var pairs: [String] = []
 
     init(map: PokemonBulkPriceMap) {
-        self.map = map
+        // The live list dates every card's price; Browse shows no list price
+        // without one. Stamp a recent date where a fixture gives none.
+        let recent = Date.now.addingTimeInterval(-3600)
+        self.map = PokemonBulkPriceMap(valuesByCanonicalKey: map.valuesByCardID,
+            providerUpdatedAtByCanonicalKey: map.valuesByCardID.keys.reduce(into: map.providerUpdatedAtByCardID) {
+                if $0[$1] == nil { $0[$1] = recent }
+            })
     }
 
     func fetchBulkPrices(
@@ -10643,15 +10963,15 @@ final class BrowsePaginationRenderTests: XCTestCase {
         let set = fixtureSet("no-price-matches")
         let catalog = RenderPagingCatalog(sets: [set], cardsPerPage: 24, mockPrice: 10)
         let window = try host(CatalogGameCardsView(game: .magic, sets: [set], catalog: catalog,
-            isActive: true, search: .constant(""), filters: .init(price: .custom(min: 50, max: nil))))
+            search: .constant("fixture"), filters: .init(price: .custom(min: 50, max: nil))))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
         try await Task.sleep(for: .milliseconds(450))
         let requests = await catalog.requests
-        XCTAssertEqual(requests, ["no-price-matches:start"])
+        XCTAssertEqual(requests, ["search:start"])
     }
 
-    func testMissingBrowseGridRefreshesAfterOwnershipChanges() async throws {
+    func testMissingSearchResultsRefreshAfterOwnershipChanges() async throws {
         let set = fixtureSet("ownership-change")
         let catalog = RenderPagingCatalog(sets: [set], pageCount: 1)
         let projection = CollectionProjectionStore()
@@ -10660,7 +10980,7 @@ final class BrowsePaginationRenderTests: XCTestCase {
         await projection.rebuild(container: container)
         var batches: [[CatalogCardSummary]] = []
         let window = try host(CatalogGameCardsView(game: .magic, sets: [set], catalog: catalog,
-            isActive: true, search: .constant(""), filters: .init(ownership: .notOwned),
+            search: .constant("fixture"), filters: .init(ownership: .notOwned),
             onCardsLoaded: { batches.append($0) }).environmentObject(projection))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
@@ -10693,7 +11013,7 @@ final class BrowsePaginationRenderTests: XCTestCase {
         let catalog = RenderPagingCatalog(sets: [set], pageCount: 1, startsWithEmptySearch: true)
         var batches: [[CatalogCardSummary]] = []
         let window = try host(CatalogGameCardsView(game: .magic, sets: [set], catalog: catalog,
-            isActive: true, search: .constant("fixture"), onCardsLoaded: { batches.append($0) }))
+            search: .constant("fixture"), onCardsLoaded: { batches.append($0) }))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
         XCTAssertEqual(batches, [[]])
@@ -11174,13 +11494,13 @@ final class BrowsePaginationRenderTests: XCTestCase {
         let catalog = RenderPagingCatalog(sets: [set], cardsPerPage: 40)
         var scrollProxy: ScrollViewProxy?
         let window = try host(CatalogGameCardsView(
-            game: .magic, sets: [set], catalog: catalog, isActive: true, search: .constant("")
+            game: .magic, sets: [set], catalog: catalog, search: .constant("fixture")
         ), height: 800, onScrollReady: { scrollProxy = $0 })
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
         try await Task.sleep(for: .milliseconds(250))
         let initial = await catalog.requests
-        XCTAssertEqual(initial, ["first:start"])
+        XCTAssertEqual(initial, ["search:start"])
         let scroll = try XCTUnwrap(findScrollView(in: window))
         XCTAssertGreaterThan(scroll.contentSize.height, scroll.bounds.height)
         let proxy = try XCTUnwrap(scrollProxy)
@@ -11194,30 +11514,166 @@ final class BrowsePaginationRenderTests: XCTestCase {
             try await waitForRequests(count, catalog: catalog)
         }
         let requests = await catalog.requests
-        XCTAssertEqual(requests, ["first:start", "first:1", "first:2"])
-    }
-
-    func testGameFooterLoadsThreePagesAndThenTheNextSet() async throws {
-        let sets = [fixtureSet("first", rank: 2), fixtureSet("second", rank: 1)]
-        let catalog = RenderPagingCatalog(sets: sets)
-        let window = try host(CatalogGameCardsView(
-            game: .magic, sets: sets, catalog: catalog, isActive: true, search: .constant("")
-        ))
-        defer { window.isHidden = true; window.rootViewController = nil }
-        try await waitForRequests(6, catalog: catalog)
-        let requests = await catalog.requests
-        XCTAssertEqual(requests, ["first:start", "first:1", "first:2", "second:start", "second:1", "second:2"])
+        XCTAssertEqual(requests, ["search:start", "search:1", "search:2"])
     }
 
     func testGameSearchFooterLoadsThreePages() async throws {
         let catalog = RenderPagingCatalog(sets: [fixtureSet("first")])
         let window = try host(CatalogGameCardsView(
-            game: .magic, sets: [], catalog: catalog, isActive: true, search: .constant("fixture")
+            game: .magic, sets: [], catalog: catalog, search: .constant("fixture")
         ))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(3, catalog: catalog)
         let requests = await catalog.requests
         XCTAssertEqual(requests, ["search:start", "search:1", "search:2"])
+    }
+
+    func testIllustratorFilterCanStartBrowseWithoutTypingASearch() async throws {
+        let set = fixtureSet("illustrator")
+        let catalog = RenderPagingCatalog(sets: [set], pageCount: 1)
+        let window = try host(CatalogGameCardsView(game: .magic, sets: [set], catalog: catalog,
+            search: .constant(""), filters: .init(illustrator: "Mark Poole")))
+        defer { window.isHidden = true; window.rootViewController = nil }
+        try await waitForRequests(1, catalog: catalog)
+        let query = await catalog.lastSearchQuery
+        XCTAssertEqual(query, "Mark Poole")
+    }
+
+    func testReplacingScrolledPokemonSearchReturnsToFirstIllustratorResults() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let browse = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+            pokemonTransport: FakePokemonBrowseTransport(),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main))
+        let sets = try await browse.sets(for: .pokemon).filter { $0.providerID == "neo2" }
+        let page = try await browse.searchCards(named: "yuka morii", game: .pokemon,
+            setIDs: Set(sets.map(\.catalogID)), cursor: nil)
+        XCTAssertEqual(page.items.count, 8)
+        let visibleCards = CatalogCardDisplayGrouping.groups(for: page.items, groupPokemonPrintRuns: true)
+        XCTAssertEqual(Set(visibleCards.map { $0.preferredSummary.name }), ["Corsola", "Caterpie", "Kabuto", "Omanyte"])
+        XCTAssertEqual(visibleCards.count, 4)
+        XCTAssertTrue(visibleCards.allSatisfy { Set($0.summaries.compactMap(\.pokemonPrintRun)) == [.firstEdition, .unlimited] })
+
+        let initialSet = try XCTUnwrap(sets.first)
+        let initial = (1...40).map { number in
+            CatalogCardSummary(game: .pokemon, providerID: "initial-\(number)", setID: initialSet.catalogID,
+                setName: initialSet.name, setCode: "N2", name: "Previous result", collectorNumber: String(number),
+                thumbnailURL: nil, imageURL: nil, masterSetVariant: .normal)
+        }
+        let catalog = RenderPagingCatalog(sets: sets, pageCount: 1, mockPrice: 2.50,
+            searchFixtures: ["previous": [initial], "yuka morii": [page.items]])
+        let state = CatalogIllustratorSearchRenderState()
+        let window = try host(CatalogIllustratorSearchRenderHarness(state: state, sets: sets, catalog: catalog),
+            height: 760, width: 402)
+        window.overrideUserInterfaceStyle = .dark
+        defer { window.isHidden = true; window.rootViewController = nil }
+        try await waitForRequests(1, catalog: catalog)
+        let scroll = try XCTUnwrap(findScrollView(in: window))
+        for _ in 0..<80 where scroll.contentSize.height < 2_000 {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertGreaterThan(scroll.contentSize.height, 2_000)
+        scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: 1_800), animated: false)
+        try await Task.sleep(for: .milliseconds(150))
+        XCTAssertGreaterThan(scroll.contentOffset.y, 1_000)
+
+        state.query = "yuka morii"
+        try await waitForRequests(2, catalog: catalog)
+        for _ in 0..<80 where scroll.contentSize.height > 1_500 || scroll.contentSize.height < 500 {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        // The grid has 12 points of leading padding. SwiftUI may align either
+        // that padding or the first tile with the top of the visible results.
+        XCTAssertLessThanOrEqual(scroll.contentOffset.y + scroll.adjustedContentInset.top, 13,
+                                 "The first row should be fully visible without scrolling")
+        XCTAssertGreaterThan(scroll.contentSize.height, 500, "The result grid should be visible after the query changes")
+        XCTAssertLessThan(scroll.contentSize.height, 1_500)
+
+        try await Task.sleep(for: .milliseconds(750))
+        let screenshot = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let attachment = XCTAttachment(image: screenshot)
+        attachment.name = "Yuka Morii Browse results after scroll reset"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func testOldestSearchSortLoadsBeyondTheFirstPageBeforeShowingResults() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let browse = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
+            pokemonTransport: FakePokemonBrowseTransport(),
+            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main))
+        let sets = try await browse.sets(for: .pokemon)
+        let first = try await browse.searchCards(named: "yuka", game: .pokemon, setIDs: [], cursor: nil)
+        XCTAssertEqual(first.items.count, 60)
+        XCTAssertNotNil(first.nextCursor)
+        XCTAssertFalse(first.items.contains { $0.providerID == "neo2-37" })
+        let neoDiscovery = Set(sets.lazy.filter { $0.providerID == "neo2" }.map(\.catalogID))
+        let old = try await browse.searchCards(named: "yuka", game: .pokemon, setIDs: neoDiscovery, cursor: nil)
+        XCTAssertTrue(old.items.contains { $0.providerID == "neo2-37" })
+
+        let catalog = RenderPagingCatalog(sets: sets, mockPrice: 2.50,
+            searchFixtures: ["yuka": [first.items, old.items]], heldSearchCursor: "1")
+        let state = CatalogIllustratorSearchRenderState()
+        state.query = "yuka"
+        state.sort = .recommended
+        let window = try host(CatalogIllustratorSearchRenderHarness(state: state, sets: sets, catalog: catalog),
+            height: 760, width: 402)
+        window.overrideUserInterfaceStyle = .dark
+        defer { window.isHidden = true; window.rootViewController = nil }
+        try await waitForRequests(1, catalog: catalog)
+        let scroll = try XCTUnwrap(findScrollView(in: window))
+        for _ in 0..<60 where scroll.contentSize.height < 2_000 {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertGreaterThan(scroll.contentSize.height, 2_000)
+
+        state.sort = .releaseAscending
+        try await waitForRequests(2, catalog: catalog)
+        defer { Task { await catalog.releaseFirstPage() } }
+        var sorting = try renderedText(in: window)
+        for _ in 0..<20 where !sorting.text.localizedCaseInsensitiveContains("Sorting all matches") {
+            try await Task.sleep(for: .milliseconds(50))
+            sorting = try renderedText(in: window)
+        }
+        XCTAssertTrue(sorting.text.localizedCaseInsensitiveContains("Sorting all matches"), sorting.text)
+        XCTAssertFalse(sorting.text.localizedCaseInsensitiveContains("loaded matches"))
+        XCTAssertLessThan(scroll.contentSize.height, 500, "The first page must not look like a complete sort")
+
+        await catalog.releaseFirstPage()
+        var result = sorting
+        for _ in 0..<35 {
+            try await Task.sleep(for: .milliseconds(60))
+            result = try renderedText(in: window)
+            if result.text.localizedCaseInsensitiveContains("Corsola"),
+               result.text.localizedCaseInsensitiveContains("Caterpie") { break }
+        }
+        XCTAssertTrue(result.text.localizedCaseInsensitiveContains("Corsola"), result.text)
+        XCTAssertTrue(result.text.localizedCaseInsensitiveContains("Caterpie"), result.text)
+        XCTAssertFalse(result.text.localizedCaseInsensitiveContains("Sort All Results"))
+        XCTAssertFalse(result.text.localizedCaseInsensitiveContains("Sorting all matches"))
+        let requests = await catalog.requests
+        XCTAssertEqual(requests, ["search:start", "search:1"])
+        try await Task.sleep(for: .milliseconds(500))
+        let final = try renderedText(in: window)
+        let attachment = XCTAttachment(image: final.image)
+        attachment.name = "Oldest Yuka Morii matches after automatic sort"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func renderedText(in window: UIWindow) throws -> (image: UIImage, text: String) {
+        window.rootViewController?.view.layoutIfNeeded()
+        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .fast
+        try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage), options: [:]).perform([request])
+        let text = request.results?.compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ") ?? ""
+        return (image, text)
     }
 
     func testSetFooterLoadsThreePages() async throws {
@@ -11322,24 +11778,28 @@ final class BrowsePaginationRenderTests: XCTestCase {
 
     func testGameCatalogUpdateDiscardsDelayedOldResponseAndCursor() async throws {
         let oldSet = fixtureSet("withdrawn")
+        let replacement = fixtureSet("replacement")
         let catalog = RenderPagingCatalog(sets: [oldSet], holdsFirstPage: true)
+        var receivedSetIDs: [CatalogSetID] = []
         let window = try host(CatalogGameCardsView(
-            game: .magic, sets: [oldSet], catalog: catalog, isActive: true, search: .constant("")
+            game: .magic, sets: [oldSet], catalog: catalog, search: .constant("fixture"),
+            onCardsLoaded: { receivedSetIDs += $0.map(\.setID) }
         ))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
-        await catalog.publish(sets: [fixtureSet("replacement")])
+        await catalog.publish(sets: [replacement])
         try await waitForRequests(4, catalog: catalog)
         await catalog.releaseFirstPage()
         try await Task.sleep(for: .milliseconds(150))
         let requests = await catalog.requests
-        XCTAssertEqual(requests, ["withdrawn:start", "replacement:start", "replacement:1", "replacement:2"])
+        XCTAssertEqual(requests, ["search:start", "search:start", "search:1", "search:2"])
+        XCTAssertEqual(receivedSetIDs, Array(repeating: replacement.catalogID, count: 3))
     }
 
     func testActiveGameSearchRestartsOnCatalogUpdate() async throws {
         let catalog = RenderPagingCatalog(sets: [fixtureSet("old")])
         let window = try host(CatalogGameCardsView(
-            game: .magic, sets: [], catalog: catalog, isActive: true, search: .constant("fixture")
+            game: .magic, sets: [], catalog: catalog, search: .constant("fixture")
         ))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(3, catalog: catalog)
@@ -11355,7 +11815,7 @@ final class BrowsePaginationRenderTests: XCTestCase {
         let directory = [matching, later]
         let catalog = RenderPagingCatalog(sets: directory)
         let window = try host(CatalogGameCardsView(
-            game: .magic, sets: directory, catalog: catalog, isActive: true, search: .constant("fixture")
+            game: .magic, sets: directory, catalog: catalog, search: .constant("fixture")
         ))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(3, catalog: catalog)
@@ -11376,23 +11836,23 @@ final class BrowsePaginationRenderTests: XCTestCase {
         XCTAssertEqual(refreshed, preserved + preserved)
     }
 
-    func testFilteredWalkIgnoresPublicationsOutsideItsSelectedSets() async throws {
+    func testFilteredSearchIgnoresPublicationsOutsideItsSelectedSets() async throws {
         let selected = fixtureSet("selected"), unrelated = fixtureSet("other")
         let directory = [selected, unrelated]
         let catalog = RenderPagingCatalog(sets: directory, pageCount: 1)
         let window = try host(CatalogGameCardsView(game: .magic, sets: directory, catalog: catalog,
-            isActive: true, search: .constant(""), filters: .init(setIDs: [selected.catalogID])))
+            search: .constant("fixture"), filters: .init(setIDs: [selected.catalogID])))
         defer { window.isHidden = true; window.rootViewController = nil }
         try await waitForRequests(1, catalog: catalog)
         try await Task.sleep(for: .milliseconds(100))
         await catalog.publish(sets: directory, providerSetID: unrelated.providerID)
         try await Task.sleep(for: .milliseconds(250))
         let preserved = await catalog.requests
-        XCTAssertEqual(preserved, ["selected:start"])
+        XCTAssertEqual(preserved, ["search:start"])
         await catalog.publish(sets: directory, providerSetID: selected.providerID)
         try await waitForRequests(2, catalog: catalog)
         let reloaded = await catalog.requests
-        XCTAssertEqual(reloaded, ["selected:start", "selected:start"])
+        XCTAssertEqual(reloaded, ["search:start", "search:start"])
     }
 
     private func fixtureSet(_ id: String, rank: Int = 0) -> CatalogSet {
@@ -11411,7 +11871,7 @@ final class BrowsePaginationRenderTests: XCTestCase {
         return view.subviews.lazy.compactMap { self.findTextField(in: $0) }.first
     }
 
-    private func host<V: View>(_ view: V, height: CGFloat = 2400,
+    private func host<V: View>(_ view: V, height: CGFloat = 2400, width: CGFloat = 600,
                                onScrollReady: @escaping (ScrollViewProxy) -> Void = { _ in }) throws -> UIWindow {
         // Keep every small fixture page within the viewport: the footer must
         // continue while visible, without needing to recreate the screen.
@@ -11419,7 +11879,7 @@ final class BrowsePaginationRenderTests: XCTestCase {
             .compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive })
         let window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: 600, height: height)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: height)
         let controller = UIHostingController(rootView: NavigationStack {
             ScrollViewReader { proxy in
                 view.environmentObject(CollectionProjectionStore())
@@ -11443,6 +11903,32 @@ final class BrowsePaginationRenderTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(100))
         let actual = await catalog.requests.count
         XCTAssertEqual(actual, count)
+    }
+}
+
+@MainActor
+private final class CatalogIllustratorSearchRenderState: ObservableObject {
+    @Published var query = "previous"
+    @Published var sort = CatalogBrowseSort.releaseAscending
+}
+
+private struct CatalogIllustratorSearchRenderHarness: View {
+    @ObservedObject var state: CatalogIllustratorSearchRenderState
+    let sets: [CatalogSet]
+    let catalog: any BrowseCatalogProviding
+
+    var body: some View {
+        CatalogGameCardsView(game: .pokemon, sets: sets, catalog: catalog,
+            search: $state.query, sort: state.sort, onCancelSort: { state.sort = .recommended })
+            .navigationTitle("Pokémon")
+            .navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .top) {
+                TextField("Search Pokémon", text: $state.query)
+                    .padding(12)
+                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(.horizontal, 16)
+                    .background(.background)
+            }
     }
 }
 
@@ -11488,6 +11974,7 @@ private struct CatalogNavigationRenderHarness: View {
 private actor RenderPagingCatalog: BrowseCatalogProviding {
     private var directory: [CatalogSet]
     private(set) var requests: [String] = []
+    private(set) var lastSearchQuery: String?
     private(set) var directoryRequests = 0
     private var holdsFirstPage: Bool
     private let cardsPerPage: Int
@@ -11496,6 +11983,8 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
     private let mockPrice: Double?
     private let customCards: [CatalogCardSummary]?
     private let customPrices: [String: Double]?
+    private let searchFixtures: [String: [[CatalogCardSummary]]]
+    private var heldSearchCursor: String?
     private var priceStarts = 0
     private var priceCancellations = 0
     private var firstPageGate: CheckedContinuation<Void, Never>?
@@ -11505,7 +11994,8 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
     init(sets: [CatalogSet], holdsFirstPage: Bool = false, cardsPerPage: Int = 1,
          pageCount: Int = 3, holdsPrices: Bool = false, startsWithEmptySearch: Bool = false,
          mockPrice: Double? = nil, customCards: [CatalogCardSummary]? = nil,
-         customPrices: [String: Double]? = nil) {
+         customPrices: [String: Double]? = nil, searchFixtures: [String: [[CatalogCardSummary]]] = [:],
+         heldSearchCursor: String? = nil) {
         directory = sets
         self.holdsFirstPage = holdsFirstPage
         self.cardsPerPage = cardsPerPage
@@ -11514,6 +12004,8 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
         self.mockPrice = mockPrice
         self.customCards = customCards
         self.customPrices = customPrices
+        self.searchFixtures = searchFixtures
+        self.heldSearchCursor = heldSearchCursor
         searchIsEmpty = startsWithEmptySearch
     }
     func catalogUpdates() async -> AsyncStream<BrowseCatalogUpdate> {
@@ -11541,6 +12033,16 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
         try await page(route: set.providerID, set: set, cursor: cursor)
     }
     func searchCards(named query: String, game: CardGame, setIDs: Set<CatalogSetID>, cursor: String?) async throws -> CatalogPage<CatalogCardSummary> {
+        lastSearchQuery = query
+        if let pages = searchFixtures[query] {
+            requests.append("search:\(cursor ?? "start")")
+            if let cursor, cursor == heldSearchCursor {
+                heldSearchCursor = nil
+                await withCheckedContinuation { firstPageGate = $0 }
+            }
+            let page = cursor.flatMap(Int.init) ?? 0
+            return .init(items: pages[page], nextCursor: page + 1 < pages.count ? String(page + 1) : nil)
+        }
         let empty = searchIsEmpty
         let result = try await page(route: "search", set: directory[0], cursor: cursor)
         return empty ? .init(items: [], nextCursor: result.nextCursor) : result

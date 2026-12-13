@@ -462,12 +462,15 @@ struct PriceDisplay: Equatable, Sendable {
     static func datedFreshnessLabel(asOf: Date, source: PriceSource? = nil, now: Date = .now,
                                     calendar: Calendar = .current) -> String {
         let freshness = freshness(asOf: asOf, source: source, now: now)
-        // `.current` is a 24-hour window, so a capture from late yesterday is
-        // still current; say "yesterday" rather than contradict the date shown.
-        let label = freshness == .current && !calendar.isDate(asOf, inSameDayAs: now)
-            ? String(localized: "Updated yesterday")
-            : freshness.label
-        return String(localized: "\(label) · \(asOf.formatted(date: .abbreviated, time: .omitted))")
+        let date = asOf.formatted(date: .abbreviated, time: .omitted)
+        var label = freshness.label
+        if freshness == .current, !calendar.isDate(asOf, inSameDayAs: now) {
+            guard isYesterday(asOf, now: now, calendar: calendar) else {
+                return String(localized: "Updated \(date)")
+            }
+            label = String(localized: "Updated yesterday")
+        }
+        return String(localized: "\(label) · \(date)")
     }
 
     static func datedFreshnessLabel(asOf: Date, checkedAt: Date?, refreshFailed: Bool = false,
@@ -495,12 +498,15 @@ struct PriceDisplay: Equatable, Sendable {
     }
 
     static func relativeMarketDay(asOf: Date, now: Date = .now, calendar: Calendar = .current) -> String {
-        let startOfToday = calendar.startOfDay(for: now)
-        if let yesterday = calendar.date(byAdding: .day, value: -1, to: startOfToday),
-           calendar.isDate(asOf, inSameDayAs: yesterday) {
-            return String(localized: "yesterday")
-        }
+        if isYesterday(asOf, now: now, calendar: calendar) { return String(localized: "yesterday") }
         return asOf.formatted(date: .abbreviated, time: .omitted)
+    }
+
+    private static func isYesterday(_ asOf: Date, now: Date, calendar: Calendar) -> Bool {
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now)) else {
+            return false
+        }
+        return calendar.isDate(asOf, inSameDayAs: yesterday)
     }
 
     var datedFreshnessLabel: String? {

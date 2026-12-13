@@ -16,6 +16,13 @@ private extension EnvironmentValues {
     }
 }
 
+struct CatalogSealedSearchMatch: Identifiable, Equatable {
+    let game: CardGame
+    let product: SealedProductSummary
+
+    var id: String { "\(game.rawValue):\(product.id):\(product.variantID ?? "")" }
+}
+
 @MainActor
 final class BrowseViewModel: ObservableObject {
     struct Lane {
@@ -93,6 +100,65 @@ final class BrowseViewModel: ObservableObject {
         guard selectedResultKind != .sealed else { return [] }
         guard selectedGame == nil, !selectedSets.isEmpty else { return searchGames }
         return searchGames.filter { game in selectedSets.contains { $0.game == game } }
+    }
+
+    var matchingSets: [CatalogSet] {
+        let query = normalizedQuery
+        guard selectedResultKind != .sealed, query.count >= 2 else { return [] }
+        let candidateSets = cardSearchGames.flatMap { game -> [CatalogSet] in
+            let gameSets = sets[game] ?? []
+            let selectedForGame = effectiveSetIDs(for: game)
+            guard !selectedForGame.isEmpty else { return gameSets }
+            return gameSets.filter { selectedForGame.contains($0.catalogID) }
+        }
+        return CatalogSetOrdering.newestFirst(candidateSets).filter {
+            CardNameSearch.normalize($0.name).contains(query)
+                || CardNameSearch.normalize($0.code) == query
+        }
+    }
+
+    var matchingSealedProducts: [CatalogSealedSearchMatch] {
+        guard selectedResultKind != .card, includesSealedProducts, normalizedQuery.count >= 2 else {
+            return []
+        }
+        return searchGames.filter { sealedLaneIsRequested(for: $0) }.flatMap { game in
+            (sealedModel.searchLanes[game]?.products ?? []).map {
+                CatalogSealedSearchMatch(game: game, product: $0)
+            }
+        }
+    }
+
+    var orderedCardSearchSummaries: [CatalogCardSummary] {
+        let laneCards = cardSearchGames.compactMap { game -> [CatalogCardSummary]? in
+            let cards = lanes[game]?.cards ?? []
+            return cards.isEmpty ? nil : cards
+        }
+        guard !laneCards.isEmpty else { return [] }
+        if laneCards.count == 1 {
+            return deduplicated(laneCards[0])
+        }
+        let query = normalizedQuery
+        struct RankedSummary {
+            let bucket: Int
+            let gameOrderIndex: Int
+            let laneIndex: Int
+            let card: CatalogCardSummary
+        }
+        let ranked = laneCards.enumerated().flatMap { laneIndex, cards in
+            cards.enumerated().map { gameOrderIndex, card in
+                RankedSummary(
+                    bucket: CatalogSearchResultRanking.relevance(of: card.name, query: query),
+                    gameOrderIndex: gameOrderIndex,
+                    laneIndex: laneIndex,
+                    card: card
+                )
+            }
+        }.sorted { lhs, rhs in
+            if lhs.bucket != rhs.bucket { return lhs.bucket < rhs.bucket }
+            if lhs.gameOrderIndex != rhs.gameOrderIndex { return lhs.gameOrderIndex < rhs.gameOrderIndex }
+            return lhs.laneIndex < rhs.laneIndex
+        }
+        return deduplicated(ranked.map(\.card))
     }
 
     private var queryCardGames: [CardGame] {
@@ -536,15 +602,21 @@ struct BrowseView: View {
     @StateObject private var model: BrowseViewModel
     @State private var showsSetFilter = false
     @State private var isShowingSettings = false
+    @State private var selectedSearchSet: CatalogSet?
     @State private var rootSort = CatalogBrowseSort.recommended
     @State private var rootQuotes: [String: CatalogBrowseQuote] = [:]
-    @State private var rootPriceSlots: [String: [CatalogCardSummary]] = [:]
-    @State private var rootAttemptedPrices: Set<String> = []
+    @State private var rootPriceCandidates: [CatalogCardSummary] = []
+    @State private var rootPriceQueue = CatalogVisiblePriceQueue()
     @State private var rootPriceScope = UUID()
-    @State private var rootRetryingPrices = false
-    @State private var rootSortRequest: UUID?
+    @State private var rootPriceRevision = 0
+    @State private var rootPriceRetry = 0
+    @State private var isLoadingRootPrices = false
+    @State private var activeRootPriceLoad: UUID?
+    @State private var rootResultRows: [CatalogBrowsePresentation.Row] = []
+    @State private var rootPresentedCards: [CatalogCardSummary] = []
+    @State private var rootPresentedSort = CatalogBrowseSort.recommended
+    @State private var rootPresentedPriceRevision = 0
     @State private var gameQueries: [CardGame: CatalogGameBrowseQuery] = [:]
-    @FocusState private var searchFocused: Bool
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
 
     init(
@@ -578,24 +650,47 @@ struct BrowseView: View {
 #endif
 
     var body: some View {
-        let priceRequest = RootPriceRequest(scope: rootPriceScope, cards: rootPriceCards)
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 18) {
-                searchField
-                if model.isSearching {
-                    searchBody
-                } else {
-                    recentlyReleasedRail
-                    gameChooser
+        let presentationRequest = rootPresentationRequest
+        let priceRequest = RootPriceRequest(
+            scope: rootPriceScope,
+            retry: rootPriceRetry,
+            pricesAllCandidates: pricesAllRootCandidates,
+            hasPending: !needsMoreRootMatchesToSort && hasPendingRootPriceSlots
+        )
+        ZStack {
+            if model.isSearching {
+                ScrollView {
+                    LazyVStack {
+                        searchBody
+                    }
+                }
+                .safeAreaPadding(.bottom, 24)
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 18) {
+                        recentlyReleasedRail
+                        gameChooser
+                    }
+                    .padding(16)
+                    .contentWidthLimit(.standard)
+                    .safeAreaPadding(.bottom, 24)
                 }
             }
-            .padding(16)
-            .contentWidthLimit(.standard)
-            .safeAreaPadding(.bottom, 24)
         }
         .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 0) {
+                CatalogSearchField(text: $model.searchText, prompt: searchPrompt)
+                if model.isSearching, hasActiveRootFilters {
+                    rootFilterChips
+                }
+            }
+        }
         .onAppear { model.resumeSearch() }
         .onDisappear { model.suspendSearch() }
+        .onChange(of: model.isSearching) { _, searching in
+            if !searching { rootSort = .recommended }
+        }
         .onChange(of: model.searchText) { _, _ in resetRootSortWork() }
         .onChange(of: model.selectedGame) { _, _ in resetRootSortWork() }
         .onChange(of: model.selectedSets) { _, _ in resetRootSortWork() }
@@ -604,9 +699,11 @@ struct BrowseView: View {
             resetRootSortWork()
         }
         .onChange(of: model.catalogRevision) { _, _ in resetRootSortWork() }
-        .onChange(of: rootSort) { _, _ in rootSortRequest = nil }
+        .task(id: presentationRequest) {
+            await prepareRootPresentation(presentationRequest, ownership: ownership)
+        }
         .task(id: priceRequest) {
-            await loadRootPriceQuotes(priceRequest.cards, scope: priceRequest.scope)
+            await loadRootResultPrices(request: priceRequest)
         }
         .task(id: rootSortRequest) {
             if let rootSortRequest { await finishRootSort(rootSortRequest) }
@@ -615,18 +712,23 @@ struct BrowseView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gearshape") {
-                    isShowingSettings = true
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if model.isSearching {
+                    CatalogToolbarSortMenu(
+                        title: "Sort results",
+                        selection: $rootSort,
+                        options: CatalogBrowseSort.allCases,
+                        label: \.label,
+                        isDefault: rootSort == .recommended
+                    )
+                    rootFilterMenu
+                } else {
+                    Button("Settings", systemImage: "gearshape") {
+                        isShowingSettings = true
+                    }
+                    .labelStyle(.iconOnly)
+                    .accessibilityLabel("Settings")
                 }
-                .labelStyle(.iconOnly)
-                .accessibilityLabel("Settings")
-            }
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { searchFocused = false }
             }
         }
         .sheet(isPresented: $isShowingSettings) {
@@ -640,6 +742,10 @@ struct BrowseView: View {
         .navigationDestination(for: CatalogSet.self) { set in
             CatalogSetCardsView(set: set, catalog: model.catalog)
         }
+        .navigationDestination(item: $selectedSearchSet) { set in
+            CatalogSetCardsView(set: set, catalog: model.catalog)
+        }
+        .environment(\.openCatalogSet) { selectedSearchSet = $0 }
         .task {
             await model.observeCatalogUpdates()
         }
@@ -692,183 +798,334 @@ struct BrowseView: View {
         }
     }
 
-    private var searchField: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search the catalog", text: $model.searchText)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($searchFocused)
-                if !model.searchText.isEmpty {
-                    Button("Clear", systemImage: "xmark.circle.fill") { model.searchText = "" }
-                        .labelStyle(.iconOnly)
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel("Clear search")
+    private var searchPrompt: String {
+        recoveryGame.map { "Search \($0.label) cards" } ?? "Search the catalog"
+    }
+
+    private var hasActiveRootFilters: Bool {
+        (recoveryGame == nil && model.selectedGame != nil)
+            || (model.selectedResultKind != .sealed && activeSetCount > 0)
+            || (recoveryGame == nil && model.selectedResultKind != nil)
+    }
+
+    private var rootFilterMenu: some View {
+        Menu {
+            if recoveryGame == nil {
+                Picker("Game", selection: $model.selectedGame) {
+                    Text("All Games").tag(nil as CardGame?)
+                    ForEach(model.gameRegistry.games(supporting: .browse)) { game in
+                        Text(game.label).tag(game as CardGame?)
+                    }
+                }
+                Picker("Show", selection: $model.selectedResultKind) {
+                    Text("All").tag(nil as CatalogResultKind?)
+                    Text("Cards").tag(CatalogResultKind.card as CatalogResultKind?)
+                    Text("Sealed").tag(CatalogResultKind.sealed as CatalogResultKind?)
                 }
             }
-            .padding(.horizontal, 14)
-            .frame(minHeight: 48)
-            .background(.quaternary.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
-
-            if model.isSearching {
-                let filtersLayout = dynamicTypeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-                    : AnyLayout(HStackLayout(spacing: 8))
-                filtersLayout {
-                    if recoveryGame == nil {
-                        Menu {
-                            Button("All Games") { model.selectedGame = nil }
-                            ForEach(model.gameRegistry.games(supporting: .browse)) { game in
-                                Button(game.label) { model.selectedGame = game }
-                            }
-                        } label: {
-                            Label(model.selectedGame?.label ?? "All Games", systemImage: "gamecontroller")
-                        }
-                        .buttonStyle(.bordered)
-                    }
-
-                    if model.selectedResultKind != .sealed {
-                        Button {
-                            showsSetFilter = true
-                        } label: {
-                            Label(
-                                activeSetCount == 0 ? "All Sets" : "\(activeSetCount) Sets",
-                                systemImage: "square.stack.3d.up"
-                            )
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityHint("Filters card results only")
-                    }
-                    if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+            if model.selectedResultKind != .sealed {
+                Button("Filter by Sets…", systemImage: "square.stack.3d.up") {
+                    showsSetFilter = true
                 }
-                .font(.subheadline)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if recoveryGame == nil {
-                    ViewThatFits(in: .horizontal) {
-                        HStack { rootContentPicker; rootSortControl }
-                        VStack(alignment: .leading) { rootContentPicker; rootSortControl }
-                    }
+            }
+            if hasActiveRootFilters {
+                Button("Clear Filters", role: .destructive) {
+                    clearRootFilters()
+                }
+            }
+        } label: {
+            Label("Filters", systemImage: "line.3.horizontal.decrease")
+                .foregroundStyle(hasActiveRootFilters ? Color("RefreshAccent") : Color.primary)
+        }
+        .accessibilityLabel("Filters")
+        .accessibilityIdentifier("catalog-root-filter")
+    }
+
+    private struct RootFilterChip: Identifiable {
+        let id: String
+        let label: String
+        let remove: () -> Void
+    }
+
+    private var activeRootChips: [RootFilterChip] {
+        var chips: [RootFilterChip] = []
+        if recoveryGame == nil, let game = model.selectedGame {
+            chips.append(RootFilterChip(id: "game", label: game.label) {
+                model.selectedGame = nil
+            })
+        }
+        if recoveryGame == nil, let kind = model.selectedResultKind {
+            chips.append(RootFilterChip(id: "kind", label: kind == .card ? "Cards" : "Sealed") {
+                model.selectedResultKind = nil
+            })
+        }
+        if model.selectedResultKind != .sealed, activeSetCount > 0 {
+            let label: String
+            if activeSetCount == 1, let setName = singleActiveSetName {
+                label = setName
+            } else {
+                label = "\(activeSetCount) sets"
+            }
+            chips.append(RootFilterChip(id: "sets", label: label) {
+                clearSelectedSetsForScope()
+            })
+        }
+        return chips
+    }
+
+    private var singleActiveSetName: String? {
+        let scoped = model.selectedSets.filter { model.selectedGame == nil || $0.game == model.selectedGame }
+        guard let onlyID = scoped.first, scoped.count == 1 else { return nil }
+        return model.sets[onlyID.game]?.first { $0.catalogID == onlyID }?.name
+    }
+
+    private var rootFilterChips: some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                CatalogVariantChipWrap(horizontalSpacing: 8, verticalSpacing: 0) { rootChipButtons }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) { rootChipButtons }
+                        .padding(.horizontal, 16)
                 }
             }
         }
+        .padding(.bottom, 4)
+        .background(Color(uiColor: .systemBackground))
     }
 
-    private var rootContentPicker: some View {
-        Picker("Result type", selection: $model.selectedResultKind) {
-            Text("All").tag(nil as CatalogResultKind?)
-            Text("Cards").tag(CatalogResultKind.card as CatalogResultKind?)
-            Text("Sealed").tag(CatalogResultKind.sealed as CatalogResultKind?)
+    @ViewBuilder private var rootChipButtons: some View {
+        ForEach(activeRootChips) { chip in
+            Button {
+                chip.remove()
+            } label: {
+                HStack(spacing: 4) {
+                    Text(chip.label).lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                    Image(systemName: "xmark").font(.caption2.weight(.bold))
+                }
+                .font(.subheadline.weight(.medium))
+                .padding(.horizontal, 12)
+                .frame(minHeight: 32)
+                .background(Color("RefreshAccent").opacity(0.18), in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .frame(minHeight: 44)
+            .accessibilityLabel("Remove filter \(chip.label)")
         }
-        .pickerStyle(.segmented)
+        Button("Clear") { clearRootFilters() }
+            .font(.subheadline.weight(.medium))
+            .frame(minHeight: 44)
+            .accessibilityLabel("Clear filters")
     }
 
-    @ViewBuilder private var rootSortControl: some View {
-        if model.selectedResultKind != nil { CatalogBrowseSortMenu(sort: $rootSort) }
-    }
-
-    private var rootPriceCards: [CatalogCardSummary] {
-        guard model.selectedResultKind == .card, rootSort.needsPrices else { return [] }
-        return model.searchResults.compactMap { result in
-            if case let .card(card) = result { return card }
-            return nil
+    private func clearSelectedSetsForScope() {
+        if let game = model.selectedGame {
+            model.selectedSets = model.selectedSets.filter { $0.game != game }
+        } else {
+            model.selectedSets.removeAll()
         }
+    }
+
+    private func clearRootFilters() {
+        if recoveryGame == nil {
+            model.selectedGame = nil
+            model.selectedResultKind = nil
+        }
+        model.selectedSets.removeAll()
+    }
+
+    private struct RootPresentationRequest: Equatable {
+        let cards: [CatalogCardSummary]
+        let sets: [CatalogSet]
+        let sort: CatalogBrowseSort
+        let ownershipRevision: UInt?
+        let priceScope: UUID
+        let priceRevision: Int
     }
 
     private struct RootPriceRequest: Equatable {
         let scope: UUID
-        let cards: [CatalogCardSummary]
+        let retry: Int
+        let pricesAllCandidates: Bool
+        let hasPending: Bool
     }
 
-    private struct RootSearchRow: Identifiable {
-        let result: CatalogSearchResult
-        let price: Double?
-        let priceLabel: String?
-        let pricedFinishID: String?
-        let date: Date?
-        var id: String { result.id }
+    private struct RootSortRequest: Equatable {
+        let scope: UUID
+        let sort: CatalogBrowseSort
+    }
+
+    private var allLoadedSets: [CatalogSet] {
+        CatalogSetOrdering.newestFirst(model.searchGames.flatMap { model.sets[$0] ?? [] })
+    }
+
+    private var needsMoreRootMatchesToSort: Bool {
+        rootSort != .recommended && (model.isLoadingSearchFirstPages || model.hasSearchPagination)
+    }
+
+    private var rootPresentationCards: [CatalogCardSummary] {
+        guard model.isSearching, model.selectedResultKind != .sealed, !needsMoreRootMatchesToSort else { return [] }
+        return model.orderedCardSearchSummaries
+    }
+
+    private var rootPresentationRequest: RootPresentationRequest {
+        RootPresentationRequest(
+            cards: rootPresentationCards,
+            sets: allLoadedSets,
+            sort: rootSort,
+            ownershipRevision: projectionStore.revision,
+            priceScope: rootPriceScope,
+            priceRevision: rootPriceRevision
+        )
+    }
+
+    private var pricesAllRootCandidates: Bool {
+        rootSort.needsPrices && model.selectedResultKind != .sealed
+    }
+
+    private var hasPendingRootPriceSlots: Bool {
+        rootPriceQueue.hasPending(from: pricesAllRootCandidates ? rootPriceCandidates : nil)
+    }
+
+    private func nextRootPriceBatch() -> [CatalogCardSummary] {
+        rootPriceQueue.batch(from: pricesAllRootCandidates ? rootPriceCandidates : nil)
+    }
+
+    private var hasUnattemptedRootPriceCandidates: Bool {
+        rootPriceQueue.hasPending(from: rootPriceCandidates)
+    }
+
+    private var rootSortRequest: RootSortRequest? {
+        guard rootSort != .recommended, !model.isLoadingSearchFirstPages, model.hasSearchPagination else { return nil }
+        return RootSortRequest(scope: rootPriceScope, sort: rootSort)
     }
 
     private func resetRootSortWork() {
-        rootSortRequest = nil
         rootPriceScope = UUID()
+        rootPriceCandidates = []
+        rootPriceQueue = CatalogVisiblePriceQueue()
+        rootResultRows = []
+        rootPresentedCards = []
+        rootPresentedSort = .recommended
+        rootPresentedPriceRevision = 0
         rootQuotes = [:]
-        rootPriceSlots = [:]
-        rootAttemptedPrices = []
-        rootRetryingPrices = false
+        rootPriceRevision = 0
+        isLoadingRootPrices = false
+        activeRootPriceLoad = nil
     }
 
-    private func loadRootPriceQuotes(_ cards: [CatalogCardSummary], scope: UUID) async {
-        guard !Task.isCancelled, scope == rootPriceScope else { return }
-        let newCards = cards.filter { !rootAttemptedPrices.contains($0.id) }
-        let pokemonSets = Dictionary((model.sets[.pokemon] ?? []).map { ($0.catalogID, $0) },
-                                     uniquingKeysWith: { first, _ in first })
-        var expansion = CatalogSearchFinishExpansion()
-        for start in stride(from: 0, to: newCards.count, by: 12) {
-            let batch = newCards[start..<min(start + 12, newCards.count)]
-            var slots: [String: [CatalogCardSummary]] = [:]
-            for card in batch {
-                let expanded = try? await expansion.expand([card], setsByID: pokemonSets) { set in
-                    try await catalog.completeLocalCards(in: set) ?? []
-                }
-                guard !Task.isCancelled, scope == rootPriceScope else { return }
-                slots[card.id] = (expanded ?? [card]).flatMap { printing -> [CatalogCardSummary] in
-                    let finishes = CatalogBrowseFilters.explicitFinishes(of: printing)
-                    return finishes.isEmpty ? [printing] : finishes
-                }
+    private func prepareRootPresentation(_ request: RootPresentationRequest, ownership: CatalogOwnershipIndex) async {
+        let quoteSnapshot = rootQuotes
+        let projection = Task.detached(priority: .userInitiated) {
+            let candidates = CatalogBrowsePresentation.candidates(
+                request.cards,
+                filters: .none,
+                ownership: ownership
+            )
+            guard !Task.isCancelled else { return (candidates, [CatalogBrowsePresentation.Row]()) }
+            let rows = CatalogBrowsePresentation.rows(
+                candidates,
+                filters: .none,
+                sort: request.sort,
+                sets: request.sets,
+                quotes: quoteSnapshot,
+                ownership: ownership,
+                groupPokemonPrintRuns: true
+            )
+            return (candidates, rows)
+        }
+        let result = await withTaskCancellationHandler { await projection.value } onCancel: { projection.cancel() }
+        guard !Task.isCancelled, request.priceScope == rootPriceScope,
+              request.cards == rootPresentationCards else { return }
+        if rootPriceCandidates != result.0 { rootPriceCandidates = result.0 }
+        rootResultRows = result.1
+        rootPresentedCards = request.cards
+        rootPresentedSort = request.sort
+        rootPresentedPriceRevision = request.priceRevision
+    }
+
+    private func loadRootResultPrices(request: RootPriceRequest) async {
+        guard request.scope == rootPriceScope, request.hasPending else { return }
+        let load = UUID()
+        activeRootPriceLoad = load
+        isLoadingRootPrices = true
+        defer {
+            if activeRootPriceLoad == load {
+                activeRootPriceLoad = nil
+                isLoadingRootPrices = false
             }
-            rootPriceSlots.merge(slots) { _, latest in latest }
-            let candidates = batch.flatMap { slots[$0.id] ?? [] }
-            for await update in catalog.sortPriceUpdates(for: candidates) {
-                guard !Task.isCancelled, scope == rootPriceScope else { return }
-                for card in candidates {
-                    rootQuotes[card.id] = CatalogBrowseQuote.merging(update, id: card.id, previous: rootQuotes[card.id])
+        }
+        while !Task.isCancelled, request.scope == rootPriceScope {
+            let batch = nextRootPriceBatch()
+            guard !batch.isEmpty else { return }
+            for await update in catalog.sortPriceUpdates(for: batch) {
+                guard !Task.isCancelled, request.scope == rootPriceScope else { return }
+                var changed = false
+                for card in batch {
+                    let previous = rootQuotes[card.id]
+                    let merged = CatalogBrowseQuote.merging(update, id: card.id, previous: previous)
+                    guard merged != previous else { continue }
+                    rootQuotes[card.id] = merged
+                    changed = true
                 }
+                if changed { rootPriceRevision += 1 }
             }
-            guard !Task.isCancelled, scope == rootPriceScope else { return }
-            for card in candidates where rootQuotes[card.id] == nil {
+            guard !Task.isCancelled, request.scope == rootPriceScope else { return }
+            var changed = false
+            for card in batch where rootQuotes[card.id] == nil || rootQuotes[card.id]?.status == .pending {
                 rootQuotes[card.id] = .failed
+                changed = true
             }
-            rootAttemptedPrices.formUnion(batch.map(\.id))
+            rootPriceQueue.markChecked(batch.map(\.id))
+            if changed { rootPriceRevision += 1 }
+            await Task.yield()
+        }
+    }
+
+    private func requestRootPricesForTile(_ group: CatalogCardDisplayGroup) {
+        rootPriceQueue.show(group.summaries)
+    }
+
+    private func showRootCachedPrices(_ group: CatalogCardDisplayGroup) {
+        let cards = rootPriceQueue.takeCacheReads(group.summaries)
+        guard !cards.isEmpty else { return }
+        let scope = rootPriceScope
+        Task {
+            let update = await catalog.cachedSortPriceUpdate(for: cards)
+            guard scope == rootPriceScope else { return }
+            var changed = false
+            for card in cards {
+                let previous = rootQuotes[card.id]
+                let merged = CatalogBrowseQuote.merging(update, id: card.id, previous: previous)
+                guard merged != previous else { continue }
+                rootQuotes[card.id] = merged
+                changed = true
+            }
+            if changed { rootPriceRevision += 1 }
         }
     }
 
     private func retryRootPrices() async {
         let scope = rootPriceScope
-        rootRetryingPrices = true
-        let ids = Set(rootQuotes.filter { $0.value.canRetry }.keys)
-        await catalog.resetPriceResolution(for: Array(ids))
+        let ids = rootQuotes.filter { $0.value.canRetry }.map(\.key)
+        await catalog.resetPriceResolution(for: ids)
         guard scope == rootPriceScope else { return }
-        let affected = rootPriceSlots.filter { $0.value.contains(where: { ids.contains($0.id) }) }
-        rootAttemptedPrices.subtract(affected.keys)
-        rootRetryingPrices = false
-        rootPriceScope = UUID()
+        rootPriceQueue.reopen(ids)
+        rootPriceRetry += 1
     }
 
-    private func rootResultQuote(_ result: CatalogSearchResult) -> (Double?, String?, String?) {
-        switch result {
-        case let .sealed(_, product): return (product.marketPriceUSD, nil, nil)
-        case let .card(summary):
-            guard rootSort.needsPrices else { return (nil, nil, nil) }
-            let ownership = projectionStore.snapshot?.ownership
-            let candidates = rootPriceSlots[summary.id] ?? [summary]
-            let ranked = candidates.compactMap { card -> (Double, String?, String?)? in
-                let quote = CatalogBrowsePresentation.effectiveQuote(card, quoted: rootQuotes[card.id], ownership: ownership)
-                guard let amount = quote.amount else { return nil }
-                let label = [card.masterSetVariant?.label, quote.freshnessLabel].compactMap { $0 }.joined(separator: " · ")
-                return (amount, label.isEmpty ? nil : label, card.masterSetVariant?.id)
-            }.max { $0.0 < $1.0 }
-            return ranked ?? (nil, nil, nil)
-        }
-    }
-
-    private func rootResultDate(_ result: CatalogSearchResult) -> Date? {
-        switch result {
-        case let .sealed(_, product): return product.releaseDate
-        case let .card(card):
-            return card.printingReleaseDate ?? model.sets[card.game]?.first { $0.catalogID == card.setID }?.releaseDate
-        }
+    private var sortedSealedMatches: [CatalogSealedSearchMatch] {
+        let matches = model.matchingSealedProducts
+        guard rootSort != .recommended else { return matches }
+        return rootSort.ordered(
+            matches,
+            price: { $0.product.marketPriceUSD },
+            date: { $0.product.releaseDate },
+            name: { $0.product.name },
+            tie: { $0.id < $1.id }
+        )
     }
 
     private var rootPaginationSignature: [String] {
@@ -877,9 +1134,7 @@ struct BrowseView: View {
         }
     }
 
-    private func finishRootSort(_ request: UUID) async {
-        defer { if rootSortRequest == request { rootSortRequest = nil } }
-        guard !model.isLoadingSearchFirstPages else { return }
+    private func finishRootSort(_ request: RootSortRequest) async {
         while rootSortRequest == request, !Task.isCancelled, model.hasSearchPagination {
             do { try await model.waitForSearchPagination() } catch { return }
             guard rootSortRequest == request, !Task.isCancelled else { return }
@@ -1203,112 +1458,160 @@ struct BrowseView: View {
     }
 
     @ViewBuilder private var searchBody: some View {
+        let cards = rootPresentationCards
         if !model.canSearch {
             ContentUnavailableView(
                 "Keep typing",
                 systemImage: "text.cursor",
                 description: Text("Enter at least two characters.")
             )
+            .padding(.top, 40)
+        } else if needsMoreRootMatchesToSort {
+            CatalogSearchSortProgress { rootSort = .recommended }
         } else {
             switch model.searchState {
+            case .results where rootSort.needsPrices && model.selectedResultKind != .sealed && !cards.isEmpty
+                && (rootPresentedCards != cards || isLoadingRootPrices || hasUnattemptedRootPriceCandidates
+                    || rootPresentedPriceRevision != rootPriceRevision):
+                CatalogSearchSortProgress(title: "Checking market prices…") { rootSort = .recommended }
             case let .results(hasFailures):
                 if hasFailures {
                     searchPartialFailureBanner
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .contentWidthLimit(.wide)
                 }
-                let rows = model.searchResults.map { result in
-                    let (price, label, finishID) = rootResultQuote(result)
-                    return RootSearchRow(result: result, price: price, priceLabel: label, pricedFinishID: finishID,
-                                         date: rootSort.usesReleaseDate ? rootResultDate(result) : nil)
-                }
-                let results = rootSort.ordered(rows, price: { $0.price }, date: { $0.date },
-                    name: { $0.result.name }, tie: { $0.result.id < $1.result.id })
-                LazyVStack(alignment: .leading, spacing: 12) {
-                    if model.selectedResultKind == .card, rootSort.needsPrices {
-                        if rootRetryingPrices || rootAttemptedPrices.count < rows.count {
-                            Label("Checking market prices…", systemImage: "clock")
-                                .font(.footnote)
-                        } else if rootQuotes.values.contains(where: \.canRetry) {
-                            Button("Retry Prices") { Task { await retryRootPrices() } }
-                                .font(.footnote)
-                        }
-                    }
-                    if rootSort != .recommended, model.hasSearchPagination || hasFailures || model.isLoadingSearchFirstPages {
-                        HStack {
-                            Text("Sorting \(results.count) loaded matches")
-                            if rootSortRequest != nil {
-                                Button("Cancel") { rootSortRequest = nil }
-                            } else if model.hasSearchPagination {
-                                Button("Sort All Results") { rootSortRequest = UUID() }
-                                    .disabled(model.isLoadingSearchFirstPages)
+                if model.selectedResultKind == .sealed {
+                    let matches = sortedSealedMatches
+                    if matches.isEmpty {
+                        ContentUnavailableView(
+                            "No sealed results",
+                            systemImage: "shippingbox",
+                            description: Text("Try another product name.")
+                        )
+                        .padding(.top, 40)
+                    } else {
+                        let columns = [GridItem(.adaptive(minimum: 150), spacing: 12, alignment: .top)]
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+                            ForEach(matches) { match in
+                                NavigationLink {
+                                    SealedProductDetailView(game: match.game, product: match.product)
+                                } label: {
+                                    SealedProductTile(product: match.product)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
-                        .font(.footnote)
+                        .padding(12)
+                        .contentWidthLimit(.wide)
                     }
-                    ForEach(results) { row in
-                        NavigationLink {
-                            searchDestination(for: row.result, openingFinishID: row.pricedFinishID)
-                        } label: {
-                            CatalogSearchResultRow(result: row.result, marketPrice: row.price,
-                                priceLabel: row.priceLabel, releaseDate: row.date)
+                } else {
+                    let sealedMatches = model.selectedResultKind == .card ? [] : sortedSealedMatches
+                    if !cards.isEmpty,
+                       !rootSort.needsPrices || (!isLoadingRootPrices && !hasUnattemptedRootPriceCandidates),
+                       rootQuotes.values.contains(where: \.canRetry) {
+                        Button("Retry Prices") { Task { await retryRootPrices() } }
+                            .font(.footnote)
+                            .padding(.top, 4)
+                    }
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: sealedMatches,
+                        showsCardsHeader: !rootResultRows.isEmpty
+                    )
+                    if !rootResultRows.isEmpty {
+                        CatalogCardGrid(
+                            groups: rootResultRows.map(\.group),
+                            catalog: model.catalog,
+                            owned: ownership,
+                            browseRows: rootResultRows,
+                            showsReleaseDate: rootSort.usesReleaseDate,
+                            onTileShown: showRootCachedPrices,
+                            onTileVisible: requestRootPricesForTile
+                        )
+                        .padding(12)
+                        .contentWidthLimit(.wide)
+                    } else if !cards.isEmpty && rootPresentedCards.isEmpty {
+                        VStack(spacing: 12) {
+                            ProgressView()
+                            Text("Searching…")
+                                .font(.headline)
                         }
-                        .buttonStyle(.plain)
+                        .padding(.top, 80)
                     }
-                    if model.hasSearchPagination, rootSortRequest == nil {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background {
-                                // One visible footer, with independent task identities:
-                                // a newly ready lane can start without cancelling peers.
-                                ForEach(model.cardSearchGames, id: \.self) { game in
-                                    Color.clear.frame(width: 0, height: 0)
-                                        .task(id: model.lanes[game]?.paginationKey) {
-                                            await model.loadMore(game)
-                                        }
-                                }
-                                ForEach(model.searchGames, id: \.self) { game in
-                                    Color.clear.frame(width: 0, height: 0)
-                                        .task(id: model.sealedModel.searchLanes[game]?.paginationKey) {
-                                            await model.loadMoreSealed(game)
-                                        }
-                                }
+                }
+                if model.hasSearchPagination, rootSort == .recommended,
+                   !rootResultRows.isEmpty || cards.isEmpty || model.selectedResultKind == .sealed {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background {
+                            // One visible footer, with independent task identities:
+                            // a newly ready lane can start without cancelling peers.
+                            ForEach(model.cardSearchGames, id: \.self) { game in
+                                Color.clear.frame(width: 0, height: 0)
+                                    .task(id: model.lanes[game]?.paginationKey) {
+                                        await model.loadMore(game)
+                                    }
                             }
-                    }
+                            ForEach(model.searchGames, id: \.self) { game in
+                                Color.clear.frame(width: 0, height: 0)
+                                    .task(id: model.sealedModel.searchLanes[game]?.paginationKey) {
+                                        await model.loadMoreSealed(game)
+                                    }
+                            }
+                        }
                 }
             case .loading:
-                HStack {
+                VStack(spacing: 12) {
                     ProgressView()
                     Text("Searching…")
+                        .font(.headline)
                 }
-                .frame(maxWidth: .infinity, minHeight: 120)
+                .padding(.top, 80)
             case .idle:
                 EmptyView()
             case let .canContinue(hasFailures):
-                if hasFailures { searchPartialFailureBanner }
+                if hasFailures {
+                    searchPartialFailureBanner
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .contentWidthLimit(.wide)
+                }
                 Button("Continue search") { Task { await model.continueSearch() } }
                     .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
+                    .padding(.top, 16)
             case .failed:
                 ContentUnavailableView(
                     "Search failed",
                     systemImage: "wifi.exclamationmark",
                     description: Text("Some catalog providers could not be reached.")
                 )
+                .padding(.top, 40)
                 Button("Retry") { model.retrySearch() }
                     .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
             case let .empty(needsSealedSetup):
-                ContentUnavailableView(
-                    "No catalog results",
-                    systemImage: "magnifyingglass",
-                    description: Text("Try another card or product name.")
-                )
-                if needsSealedSetup {
-                    Button("Set up sealed browsing", systemImage: "key") {
-                        isShowingSettings = true
+                if !model.matchingSets.isEmpty {
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: [],
+                        showsCardsHeader: false
+                    )
+                } else {
+                    ContentUnavailableView(
+                        "No catalog results",
+                        systemImage: "magnifyingglass",
+                        description: Text("Try another card or product name.")
+                    )
+                    .padding(.top, 40)
+                    if needsSealedSetup {
+                        Button("Set up sealed browsing", systemImage: "key") {
+                            isShowingSettings = true
+                        }
+                        .buttonStyle(.borderedProminent)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
                 }
             }
         }
@@ -1328,149 +1631,6 @@ struct BrowseView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .combine)
-    }
-
-    @ViewBuilder
-    private func searchDestination(for result: CatalogSearchResult, openingFinishID: String?) -> some View {
-        switch result {
-        case let .card(summary):
-            CatalogCardDetailView(summary: summary, catalog: model.catalog, openingFinishID: openingFinishID)
-        case let .sealed(game, product):
-            SealedProductDetailView(game: game, product: product)
-        }
-    }
-}
-
-private struct CatalogSearchResultRow: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let result: CatalogSearchResult
-    var marketPrice: Double? = nil
-    var priceLabel: String? = nil
-    var releaseDate: Date? = nil
-
-    private var cardArtwork: CatalogCardArtworkSource? {
-        switch result {
-        case let .card(summary):
-            return CatalogCardArtworkSource(
-                game: summary.game,
-                setCode: summary.setCode,
-                collectorNumber: summary.collectorNumber,
-                thumbnailURL: summary.thumbnailURL,
-                imageURL: summary.imageURL,
-                prefersFullSize: false,
-                limitlessArtworkAuthorized: summary.limitlessArtworkAuthorized,
-                providerID: summary.providerID,
-                providerSetID: summary.setID.providerID
-            )
-        case .sealed:
-            return nil
-        }
-    }
-
-    private var imageURL: URL? {
-        switch result {
-        case .card:
-            return cardArtwork?.primaryURL
-        case let .sealed(_, product):
-            return product.imageURL
-        }
-    }
-
-    private var imageFallbacks: [URL] { cardArtwork?.fallbacks ?? [] }
-
-    private var availabilityNotice: String? {
-        guard case let .card(summary) = result else { return nil }
-        return summary.collectionAvailabilityNotice
-    }
-
-    private var secondaryText: String {
-        switch result {
-        case let .card(summary):
-            return "\(summary.setName) · \(summary.setAndCollectorLabel)"
-        case let .sealed(_, product):
-            return product.setName ?? "Vendor catalog"
-        }
-    }
-
-    var body: some View {
-        HStack(spacing: 12) {
-            CatalogCachedImage(
-                url: imageURL,
-                fallbacks: imageFallbacks,
-                targetPixelSize: 256,
-                placeholderSymbol: result.kind == .card
-                    ? "rectangle.portrait"
-                    : "shippingbox.fill"
-            )
-            .frame(width: 62, height: 82)
-            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 6) {
-                let badgesLayout = dynamicTypeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
-                    : AnyLayout(HStackLayout(spacing: 6))
-                badgesLayout {
-                    CatalogSearchBadge(text: result.kind == .card ? "Card" : "Sealed")
-                    CatalogSearchBadge(text: result.game.label)
-                }
-
-                Text(result.name)
-                    .font(.headline)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-
-                Text(secondaryText)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-
-                if let marketPrice {
-                    Text([marketPrice.formatted(.currency(code: "USD")), priceLabel]
-                        .compactMap { $0 }.joined(separator: " · "))
-                        .font(.subheadline.weight(.semibold))
-                }
-                if let releaseDate {
-                    Text(CatalogBrowseSort.releaseDateLabel(releaseDate))
-                        .font(.caption)
-                }
-
-                if let notice = availabilityNotice {
-                    Text(notice)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Spacer(minLength: 8)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(
-            "\(result.name), \(result.kind == .card ? "Card" : "Sealed"), \(result.game.label), \(secondaryText)"
-                + (marketPrice.map { ", \($0.formatted(.currency(code: "USD")))" } ?? "")
-                + (priceLabel.map { ", \($0)" } ?? "")
-                + (releaseDate.map { ", \(CatalogBrowseSort.releaseDateLabel($0))" } ?? "")
-                + (availabilityNotice.map { ", \($0)" } ?? "")
-        )
-    }
-}
-
-private struct CatalogSearchBadge: View {
-    let text: String
-
-    var body: some View {
-        Text(text)
-            .font(.caption2.weight(.bold))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
-            .background(.thinMaterial, in: Capsule())
     }
 }
 
@@ -1630,14 +1790,6 @@ struct CatalogBrowseSortMenu: View {
     }
 }
 
-enum CatalogGameCardSearchPolicy {
-    /// `normalizedQuery` is expected to have already been normalized by the
-    /// owning view, so this remains a cheap gate on the task's hot path.
-    static func shouldRequest(isActive: Bool, normalizedQuery: String, game: CardGame = .magic) -> Bool {
-        isActive && CatalogCardSearchQuery.isEligible(normalizedQuery, for: game)
-    }
-}
-
 /// A price stream may outlive the page that requested it. Keep the two pieces
 /// of identity together so every incremental emission is rejected when either
 /// the card content or the owning request has changed.
@@ -1746,6 +1898,7 @@ private struct CatalogGameBrowseView: View {
     @Binding var query: CatalogGameBrowseQuery
 
     @State private var isShowingFilters = false
+    @State private var isChoosingIllustrator = false
     @State private var facets = CatalogBrowseFacets()
     @State private var checklistFinishes: [PhysicalVariant] = []
     @State private var selectedSet: CatalogSet?
@@ -1756,7 +1909,7 @@ private struct CatalogGameBrowseView: View {
                              catalog: checklistFinishes, for: game)
     }
     private var normalizedSearch: String { CardNameSearch.normalize(query.search) }
-    private var isSearching: Bool { !normalizedSearch.isEmpty }
+    private var isSearching: Bool { !normalizedSearch.isEmpty || query.filters.illustrator != nil }
     /// Sealed products come from a separate vendor catalog. Offer them only
     /// where this build can actually load them, and never while picking a card.
     private var showsSealed: Bool {
@@ -1764,7 +1917,8 @@ private struct CatalogGameBrowseView: View {
             && sealedModel.isConfigured(for: game)
     }
     private var searchPrompt: String {
-        showsSealed ? "Search \(game.label) cards and sealed" : "Search \(game.label) cards"
+        if CatalogIllustrators.supports(game), !showsSealed { return "Name, number, or illustrator" }
+        return showsSealed ? "Search \(game.label) cards and sealed" : "Search \(game.label) cards"
     }
     private var sealedSearchKey: String { showsSealed ? normalizedSearch : "" }
 
@@ -1778,33 +1932,42 @@ private struct CatalogGameBrowseView: View {
                     game: game,
                     sets: sets,
                     catalog: catalog,
-                    isActive: true,
                     search: $query.search,
                     filters: query.filters,
                     sort: query.sort,
+                    onCancelSort: { query.sort = .recommended },
                     onClearFilters: { query.filters = .none },
-                    onCardsLoaded: { facets.record($0) },
-                    header: AnyView(CatalogGameSearchMatches(
-                        game: game,
+                    onCardsLoaded: { facets.record($0) }
+                ) {
+                    CatalogGameSearchMatches(
                         sets: matchingSets,
                         catalog: catalog,
-                        sealedProducts: showsSealed ? sealedModel.searchLanes[game]?.products ?? [] : []
-                    ))
-                )
+                        sealedMatches: (showsSealed ? sealedModel.searchLanes[game]?.products ?? [] : []).map {
+                            CatalogSealedSearchMatch(game: game, product: $0)
+                        }
+                    )
+                }
             } else {
                 CatalogSetDirectoryContent(
                     game: game,
                     sets: sets,
                     catalog: catalog,
                     sort: query.setSort,
-                    filter: query.setFilter,
-                    leading: showsSealed ? AnyView(sealedEntry) : nil
-                )
+                    filter: query.setFilter
+                ) {
+                    if showsSealed { sealedEntry }
+                }
             }
         }
         .navigationTitle(game.label)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
+        .onChange(of: isSearching) { _, searching in
+            if !searching {
+                isShowingFilters = false
+                query.filters = .none
+            }
+        }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 0) {
                 CatalogSearchField(text: $query.search, prompt: searchPrompt)
@@ -1821,7 +1984,8 @@ private struct CatalogGameBrowseView: View {
                 game: game,
                 sets: orderedSets,
                 finishOptions: finishOptions,
-                treatmentOptions: facets.treatmentOptions(for: game)
+                treatmentOptions: facets.treatmentOptions(for: game),
+                catalog: catalog
             )
         ))
         .toolbar {
@@ -1845,6 +2009,11 @@ private struct CatalogGameBrowseView: View {
                                 Text(option.label).tag(option)
                             }
                         }
+                        if CatalogIllustrators.supports(game) {
+                            Button("Filter Cards by Illustrator", systemImage: "paintbrush") {
+                                isChoosingIllustrator = true
+                            }
+                        }
                     } label: {
                         Label("Filters", systemImage: "line.3.horizontal.decrease")
                             .foregroundStyle(query.setFilter == .all ? Color.primary : Color("RefreshAccent"))
@@ -1857,6 +2026,17 @@ private struct CatalogGameBrowseView: View {
         }
         .navigationDestination(item: $selectedSet) { set in
             CatalogSetCardsView(set: set, catalog: catalog)
+        }
+        .sheet(isPresented: $isChoosingIllustrator) {
+            NavigationStack {
+                CatalogIllustratorPicker(game: game, sets: orderedSets, catalog: catalog,
+                    selection: $query.filters.illustrator)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") { isChoosingIllustrator = false }
+                        }
+                    }
+            }
         }
         .environment(\.openCatalogSet) { selectedSet = $0 }
         .task(id: sealedSearchKey) {
@@ -1944,23 +2124,23 @@ private struct CatalogToolbarSortMenu<Option: Hashable & Identifiable>: View {
     }
 }
 
-/// Set and sealed matches shown above card results while searching a game.
+/// Set and sealed matches shown above card results while searching.
 private struct CatalogGameSearchMatches: View {
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
     @Environment(\.openCatalogSet) private var openCatalogSet
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
-    let game: CardGame
     let sets: [CatalogSet]
     let catalog: any BrowseCatalogProviding
-    let sealedProducts: [SealedProductSummary]
+    let sealedMatches: [CatalogSealedSearchMatch]
+    var showsCardsHeader: Bool = true
 
     var body: some View {
-        if !sets.isEmpty || !sealedProducts.isEmpty {
+        if !sets.isEmpty || !sealedMatches.isEmpty {
             VStack(alignment: .leading, spacing: 18) {
                 if !sets.isEmpty { setMatches }
-                if !sealedProducts.isEmpty { sealedMatches }
-                Text("Cards").font(.headline)
+                if !sealedMatches.isEmpty { sealedRail }
+                if showsCardsHeader { Text("Cards").font(.headline) }
             }
             .padding(.horizontal, 16)
             .padding(.top, 4)
@@ -1996,16 +2176,16 @@ private struct CatalogGameSearchMatches: View {
         }
     }
 
-    private var sealedMatches: some View {
+    private var sealedRail: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Sealed").font(.headline)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: 12) {
-                    ForEach(sealedProducts) { product in
+                    ForEach(sealedMatches) { match in
                         NavigationLink {
-                            SealedProductDetailView(game: game, product: product)
+                            SealedProductDetailView(game: match.game, product: match.product)
                         } label: {
-                            SealedProductTile(product: product).frame(width: 150)
+                            SealedProductTile(product: match.product).frame(width: 150)
                         }
                         .buttonStyle(.plain)
                     }
@@ -2072,39 +2252,40 @@ private struct CatalogPaginationViewport: ViewModifier {
     }
 }
 
-struct CatalogGameCardsView: View {
+private struct CatalogSearchSortProgress: View {
+    var title: LocalizedStringKey = "Sorting all matches…"
+    let cancel: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ProgressView()
+            Text(title)
+            if let cancel { Button("Cancel", action: cancel) }
+        }
+        .frame(maxWidth: .infinity, minHeight: 120)
+        .accessibilityIdentifier("catalog-search-sorting")
+    }
+}
+
+struct CatalogGameCardsView<Header: View>: View {
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     let game: CardGame
     let sets: [CatalogSet]
     let catalog: any BrowseCatalogProviding
-    let isActive: Bool
     @Binding var search: String
     var filters: CatalogBrowseFilters = .none
     var sort: CatalogBrowseSort = .recommended
+    var onCancelSort: (() -> Void)?
     var onClearFilters: () -> Void = {}
     /// Every page the grid receives, so the owner can learn which finishes exist.
     var onCardsLoaded: ([CatalogCardSummary]) -> Void = { _ in }
     /// Shown above search results, for matches that are not cards.
-    var header: AnyView? = nil
+    let header: Header
 
-    @State private var cards: [CatalogCardSummary] = []
-    /// The filtered walk runs over `filteredSets`, not `orderedSets`, so it
-    /// keeps its own position. `nil` means every chosen set has been read.
-    @State private var filteredPosition: CatalogSetWalkPosition? = .start
-    @State private var filteredStoppedAtLimit = false
-    @State private var filteredScannedCount = 0
-    @State private var visitedSetPositions: Set<CatalogSetWalkPosition> = []
     @State private var searchStoppedAtLimit = false
-    @State private var nextSetIndex = 0
-    @State private var activeSet: CatalogSet?
     @State private var refreshedSets: [CatalogSet]?
     @State private var directoryNeedsReload = false
-    @State private var contentRevision = 0
     @State private var viewport = CGRect.zero
-    @State private var cursor: String?
-    @State private var visitedDefaultCursors: Set<String> = []
-    @State private var isLoading = false
-    @State private var error: String?
     @State private var searchCards: [CatalogCardSummary] = []
     @State private var searchCursor: String?
     @State private var searchIsLoading = false
@@ -2116,21 +2297,19 @@ struct CatalogGameCardsView: View {
     @State private var ownershipRevision: UInt?
     @State private var resultRows: [CatalogBrowsePresentation.Row] = []
     @State private var presentedCards: [CatalogCardSummary] = []
-    @State private var visibleCardID: String?
+    @State private var presentedSort = CatalogBrowseSort.recommended
+    @State private var presentedPriceRevision = 0
+    @State private var searchScrollPosition = ScrollPosition(idType: String.self)
     @State private var priceCandidates: [CatalogCardSummary] = []
-    @State private var visiblePriceSlots: [String: CatalogCardSummary] = [:]
-    /// First-appearance order, so the most recently shown tiles price first.
-    @State private var visiblePriceOrder: [String] = []
+    @State private var priceQueue = CatalogVisiblePriceQueue()
     @State private var quotes: [String: CatalogBrowseQuote] = [:]
-    @State private var attemptedPrices: Set<String> = []
     @State private var priceScope = UUID()
     @State private var priceRevision = 0
     @State private var priceRetry = 0
     @State private var isLoadingPrices = false
     @State private var activePriceLoad: UUID?
-    @State private var completeSortRequest: UUID?
-    @State private var localSortRequest: UUID?
-    @State private var skippedSets = false
+    @State private var sortRetry = 0
+    @State private var paginationRevision = 0
     @State private var activeSearchQuery: String?
     @State private var catalogUpdateSequence: UInt64?
 
@@ -2142,7 +2321,6 @@ struct CatalogGameCardsView: View {
         let ownershipRevision: UInt?
         let priceScope: UUID
         let priceRevision: Int
-        let isActive: Bool
     }
 
     /// Deliberately excludes the card list: a newly visible tile or page must
@@ -2150,30 +2328,52 @@ struct CatalogGameCardsView: View {
     private struct PriceRequest: Equatable {
         let scope: UUID
         let retry: Int
-        let isActive: Bool
         let pricesAllCandidates: Bool
         let hasPending: Bool
+    }
+
+    private struct SortRequest: Equatable {
+        let search: UUID
+        let sort: CatalogBrowseSort
+        let retry: Int
+    }
+
+    init(
+        game: CardGame,
+        sets: [CatalogSet],
+        catalog: any BrowseCatalogProviding,
+        search: Binding<String>,
+        filters: CatalogBrowseFilters = .none,
+        sort: CatalogBrowseSort = .recommended,
+        onCancelSort: (() -> Void)? = nil,
+        onClearFilters: @escaping () -> Void = {},
+        onCardsLoaded: @escaping ([CatalogCardSummary]) -> Void = { _ in },
+        @ViewBuilder header: () -> Header = { EmptyView() }
+    ) {
+        self.game = game
+        self.sets = sets
+        self.catalog = catalog
+        self._search = search
+        self.filters = filters
+        self.sort = sort
+        self.onCancelSort = onCancelSort
+        self.onClearFilters = onClearFilters
+        self.onCardsLoaded = onCardsLoaded
+        self.header = header()
     }
 
     private var pricesAllCandidates: Bool { sort.needsPrices || filters.needsPrices }
 
     private var hasPendingPriceSlots: Bool {
-        if pricesAllCandidates { return hasUnattemptedPriceCandidates }
-        return visiblePriceOrder.reversed().contains { !attemptedPrices.contains($0) }
+        priceQueue.hasPending(from: pricesAllCandidates ? priceCandidates : nil)
     }
 
-    /// Stop walking once we have the next request's worth of eligible slots.
     private func nextPriceBatch() -> [CatalogCardSummary] {
-        if pricesAllCandidates {
-            return Array(priceCandidates.lazy.filter { !attemptedPrices.contains($0.id) }.prefix(24))
-        }
-        return Array(visiblePriceOrder.reversed().lazy.compactMap { id in
-            attemptedPrices.contains(id) ? nil : visiblePriceSlots[id]
-        }.prefix(24))
+        priceQueue.batch(from: pricesAllCandidates ? priceCandidates : nil)
     }
 
     private var hasUnattemptedPriceCandidates: Bool {
-        priceCandidates.contains { !attemptedPrices.contains($0.id) }
+        priceQueue.hasPending(from: priceCandidates)
     }
 
     private var orderedSets: [CatalogSet] {
@@ -2186,78 +2386,49 @@ struct CatalogGameCardsView: View {
         projectionStore.snapshot?.ownership ?? CatalogOwnershipIndex(rows: [])
     }
 
-    private var normalizedSearch: String {
-        CardNameSearch.normalize(search)
-    }
-
     private var providerSearch: String {
-        search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.isEmpty ? filters.illustrator ?? "" : text
     }
 
-    private var hasSearchText: Bool { !normalizedSearch.isEmpty }
-    private var isSearchQuery: Bool { CatalogCardSearchQuery.isEligible(normalizedSearch, for: game) }
-    private var hasMoreSets: Bool {
-        activeSet != nil || nextSetIndex < orderedSets.count
-    }
+    private var isSearchQuery: Bool { CatalogCardSearchQuery.isEligible(CardNameSearch.normalize(providerSearch), for: game) }
 
-    private var indexAfterFailedSet: Int? {
-        guard !directoryNeedsReload, error != nil else { return nil }
-        let index = nextSetIndex + (activeSet == nil ? 1 : 0)
-        return index < orderedSets.count ? index : nil
-    }
+    private var needsMoreMatchesToSort: Bool { sort != .recommended && searchCursor != nil }
 
-    private var defaultPaginationKey: String {
-        let nextSetID = activeSet?.id ?? orderedSets.dropFirst(nextSetIndex).first?.id ?? ""
-        return "\(contentRevision)-\(nextSetID)-\(cursor ?? "")"
+    private var completeSortRequest: SortRequest? {
+        guard needsMoreMatchesToSort, activeSearchQuery == providerSearch, let searchRequestKey else { return nil }
+        return SortRequest(search: searchRequestKey, sort: sort, retry: sortRetry)
     }
 
     var body: some View {
         let owned = projectionStore.snapshot?.ownership ?? CatalogOwnershipIndex(rows: [])
-        let request = PresentationRequest(cards: hasSearchText ? searchCards : cards, sets: orderedSets,
+        let request = PresentationRequest(cards: needsMoreMatchesToSort ? [] : searchCards, sets: orderedSets,
             filters: filters, sort: sort, ownershipRevision: projectionStore.revision, priceScope: priceScope,
-            priceRevision: priceRevision, isActive: isActive)
-        let priceRequest = PriceRequest(scope: priceScope, retry: priceRetry, isActive: isActive,
+            priceRevision: priceRevision)
+        let priceRequest = PriceRequest(scope: priceScope, retry: priceRetry,
                                         pricesAllCandidates: pricesAllCandidates,
-                                        hasPending: hasPendingPriceSlots)
+                                        hasPending: !needsMoreMatchesToSort && hasPendingPriceSlots)
         return ScrollView {
             LazyVStack {
-                if hasSearchText, let header { header }
+                header
                 resultStatus
-                if hasSearchText {
-                    searchContent(owned: owned)
-                } else {
-                    defaultContent(owned: owned)
-                }
+                searchContent(owned: owned)
             }
         }
         .modifier(CatalogPaginationViewport(viewport: $viewport))
-        .scrollPosition(id: $visibleCardID, anchor: .top)
+        .scrollPosition($searchScrollPosition, anchor: .top)
         .task(id: request) { await preparePresentation(request, ownership: owned) }
         .task(id: priceRequest) { await loadResultPrices(request: priceRequest) }
         .task(id: completeSortRequest) {
             if let completeSortRequest { await completeSort(completeSortRequest) }
         }
-        .task(id: "\(contentRevision)-\(isActive)-\(hasSearchText)") {
-            if isActive, cards.isEmpty { await retryDefault() }
-        }
-        .onChange(of: providerSearch) { _, _ in
-            resetResultPrices()
-            invalidateDefaultRequest()
-        }
-        .onChange(of: sort) { _, _ in completeSortRequest = nil }
-        .onChange(of: isActive) { _, active in
-            invalidateDefaultRequest()
-            if active { refreshOwnershipFilter() }
-            else { completeSortRequest = nil }
-        }
+        .onChange(of: sort) { _, _ in searchScrollPosition.scrollTo(edge: .top) }
         .onAppear {
             isVisible = true
             refreshOwnershipFilter()
         }
         .onDisappear {
             isVisible = false
-            invalidateDefaultRequest()
-            completeSortRequest = nil
             searchRequestKey = nil
             searchIsLoading = false
         }
@@ -2268,19 +2439,14 @@ struct CatalogGameCardsView: View {
             refreshedSets = nil
             if directoryNeedsReload {
                 directoryNeedsReload = false
-                resetContent()
+                resetSearchContent()
             } else {
                 updateVisibleContent(from: previous, to: newSets, publication: nil)
             }
         }
         .task { await observeCatalogUpdates() }
-        .task(id: "\(isActive)-\(providerSearch)-\(searchRevision)") {
-            guard isActive else { return }
-            guard CatalogGameCardSearchPolicy.shouldRequest(
-                isActive: isActive,
-                normalizedQuery: normalizedSearch,
-                game: game
-            ) else {
+        .task(id: "\(providerSearch)-\(searchRevision)") {
+            guard isSearchQuery else {
                 clearSearchResults()
                 return
             }
@@ -2299,48 +2465,45 @@ struct CatalogGameCardsView: View {
             await loadSearchPage(query: query, requestKey: requestKey, cursor: nil)
         }
         .onChange(of: filters) { _, _ in
-            // A filter change is a new question: start both walks over.
             ownershipRevision = projectionStore.cardOwnershipRevision
-            resetContent()
+            resetSearchContent()
         }
         .safeAreaPadding(.bottom, 24)
     }
 
     private func preparePresentation(_ request: PresentationRequest, ownership: CatalogOwnershipIndex) async {
-        guard request.isActive else { return }
         let quoteSnapshot = quotes
         let projection = Task.detached(priority: .userInitiated) {
             let candidates = CatalogBrowsePresentation.candidates(request.cards, filters: request.filters, ownership: ownership)
             guard !Task.isCancelled else { return (candidates, [CatalogBrowsePresentation.Row]()) }
             let rows = CatalogBrowsePresentation.rows(candidates, filters: request.filters, sort: request.sort,
-                sets: request.sets, quotes: quoteSnapshot, ownership: ownership)
+                sets: request.sets, quotes: quoteSnapshot, ownership: ownership, groupPokemonPrintRuns: true)
             return (candidates, rows)
         }
         let result = await withTaskCancellationHandler { await projection.value } onCancel: { projection.cancel() }
         guard !Task.isCancelled, request.priceScope == priceScope,
-              request.cards == (hasSearchText ? searchCards : cards) else { return }
+              request.cards == searchCards else { return }
         if priceCandidates != result.0 { priceCandidates = result.0 }
         resultRows = result.1
         presentedCards = request.cards
+        presentedSort = request.sort
+        presentedPriceRevision = request.priceRevision
     }
 
     private func resetResultPrices() {
-        completeSortRequest = nil
         priceScope = UUID()
         priceCandidates = []
-        visiblePriceSlots = [:]
-        visiblePriceOrder = []
+        priceQueue = CatalogVisiblePriceQueue()
         resultRows = []
         presentedCards = []
-        visibleCardID = nil
+        searchScrollPosition.scrollTo(edge: .top)
         quotes = [:]
-        attemptedPrices = []
         isLoadingPrices = false
         activePriceLoad = nil
     }
 
     private func loadResultPrices(request: PriceRequest) async {
-        guard request.isActive, request.scope == priceScope, request.hasPending else { return }
+        guard request.scope == priceScope, request.hasPending else { return }
         let load = UUID()
         activePriceLoad = load
         isLoadingPrices = true
@@ -2373,19 +2536,10 @@ struct CatalogGameCardsView: View {
                 quotes[card.id] = .failed
                 changed = true
             }
-            attemptedPrices.formUnion(batch.map(\.id))
+            priceQueue.markChecked(batch.map(\.id))
             if changed { priceRevision += 1 }
             await Task.yield()
         }
-    }
-
-    private var hasMoreForSort: Bool {
-        hasSearchText ? searchCursor != nil : (filters.isActive ? filteredPosition != nil : hasMoreSets)
-    }
-
-    private var hasResultCandidates: Bool { !(hasSearchText ? searchCards : cards).isEmpty }
-    private var isPartialSort: Bool {
-        hasMoreForSort || (hasSearchText ? searchError != nil : skippedSets || error != nil)
     }
 
     private var isCheckingFilterPrices: Bool {
@@ -2397,35 +2551,19 @@ struct CatalogGameCardsView: View {
     }
 
     @ViewBuilder private var resultStatus: some View {
-        if hasResultCandidates || (sort != .recommended && hasMoreForSort) {
-            if sort != .recommended, isPartialSort {
-                HStack {
-                    if completeSortRequest != nil {
-                        ProgressView()
-                        Text("Loading more matches…")
-                        Button("Cancel") { completeSortRequest = nil }
-                    } else {
-                        Text("Sorting \(resultRows.count) loaded matches")
-                        if hasMoreForSort {
-                            Button("Sort All Results") { completeSortRequest = UUID() }
-                                .disabled(isLoading || searchIsLoading)
-                        }
-                    }
-                }
-                .font(.footnote)
-                .padding(.horizontal, 16)
-            }
-            if pricesAllCandidates, isLoadingPrices || hasUnattemptedPriceCandidates {
+        if !searchCards.isEmpty, !needsMoreMatchesToSort {
+            if !sort.needsPrices, pricesAllCandidates, isLoadingPrices || hasUnattemptedPriceCandidates {
                 Label("Checking market prices…", systemImage: "clock")
                     .font(.footnote)
-            } else if quotes.values.contains(where: \.canRetry) {
+            } else if !sort.needsPrices || (!isLoadingPrices && !hasUnattemptedPriceCandidates),
+                      quotes.values.contains(where: \.canRetry) {
                 Button("Retry Prices") {
                     Task {
                         let scope = priceScope
                         let ids = quotes.filter { $0.value.canRetry }.map(\.key)
                         await catalog.resetPriceResolution(for: ids)
                         guard scope == priceScope else { return }
-                        attemptedPrices.subtract(ids)
+                        priceQueue.reopen(ids)
                         priceRetry += 1
                     }
                 }
@@ -2434,188 +2572,25 @@ struct CatalogGameCardsView: View {
         }
     }
 
-    private func completeSort(_ request: UUID) async {
-        defer { if completeSortRequest == request { completeSortRequest = nil } }
-        if !hasSearchText, !skippedSets, error == nil,
-           await loadCompleteLocalScope(request: request) { return }
-        while !Task.isCancelled, completeSortRequest == request, hasMoreForSort,
-              !searchIsLoading, !isLoading {
-            if hasSearchText {
-                let previous = searchCursor
-                await loadMoreSearch(query: providerSearch)
-                if searchError != nil || searchCursor == previous { return }
-            } else {
-                let previousPosition = filteredPosition
-                let previousKey = defaultPaginationKey
-                await loadDefaultMore()
-                let advanced = filters.isActive ? filteredPosition != previousPosition : defaultPaginationKey != previousKey
-                if error != nil || !advanced { return }
-            }
+    private func completeSort(_ request: SortRequest) async {
+        // The first page or a cancelled scroll footer may still own the cursor.
+        while searchIsLoading, completeSortRequest == request {
+            do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+        }
+        while !Task.isCancelled, completeSortRequest == request, searchError == nil {
+            let previous = searchCursor
+            await loadMoreSearch(query: providerSearch)
+            if searchError != nil || searchCursor == previous { return }
             await Task.yield()
         }
     }
 
-    private func loadCompleteLocalScope(request: UUID) async -> Bool {
-        guard !isLoading else { return false }
-        let revision = contentRevision
-        let scope = filters.isActive ? filteredSets : orderedSets
-        let owned = ownershipIndex
-        let ownershipRevision = projectionStore.cardOwnershipRevision
-        isLoading = true
-        localSortRequest = request
-        defer {
-            if localSortRequest == request { localSortRequest = nil }
-            if revision == contentRevision { isLoading = false }
-        }
-        var allCards: [CatalogCardSummary] = []
-        for set in scope {
-            guard !Task.isCancelled, completeSortRequest == request, revision == contentRevision else { return false }
-            guard let local = try? await catalog.completeLocalCards(in: set) else { return false }
-            allCards += local
-        }
-        guard !Task.isCancelled, completeSortRequest == request, revision == contentRevision,
-              filters.ownership == .all || ownershipRevision == projectionStore.cardOwnershipRevision else { return false }
-        let candidates = allCards.filter {
-            !filters.matchingPrintings(for: $0, isOwned: owned.owns, expandFinishes: true).isEmpty
-        }
-        cards = deduplicated(candidates)
-        onCardsLoaded(cards)
-        nextSetIndex = orderedSets.count
-        activeSet = nil
-        cursor = nil
-        filteredPosition = nil
-        filteredStoppedAtLimit = false
-        filteredScannedCount = allCards.count
-        return true
-    }
-
     private func refreshOwnershipFilter() {
-        guard isVisible, isActive else { return }
+        guard isVisible else { return }
         let previous = ownershipRevision
         ownershipRevision = projectionStore.cardOwnershipRevision
         if filters.ownership != .all, let previous, previous != ownershipRevision {
-            resetContent()
-        }
-    }
-
-    @ViewBuilder
-    private func defaultContent(owned: CatalogOwnershipIndex) -> some View {
-        if cards.isEmpty && isLoading {
-            VStack(spacing: 12) {
-                ProgressView()
-                Text(filters.isActive ? "Finding matching cards…" : "Loading \(game.label) cards…")
-                    .font(.headline)
-            }
-            .padding(.horizontal, 32)
-            .padding(.top, 80)
-        } else if cards.isEmpty, let error {
-            ContentUnavailableView(
-                "Couldn't load \(game.label) cards",
-                systemImage: "wifi.exclamationmark",
-                description: Text(error)
-            )
-            Button("Retry") { Task { await retryDefault() } }
-                .buttonStyle(.borderedProminent)
-            skipFailedSetButton
-        } else {
-            if let error, !cards.isEmpty {
-                Label(error, systemImage: "wifi.exclamationmark")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-            }
-            if resultRows.isEmpty, filters.isActive, !isLoadingPrices,
-               (cards.isEmpty || !priceCandidates.isEmpty && !hasUnattemptedPriceCandidates) {
-                ContentUnavailableView(
-                    hasFailedFilterPrices ? "Some prices couldn’t be checked"
-                        : filteredPosition == nil ? "No cards match these filters" : "No matches yet",
-                    systemImage: "line.3.horizontal.decrease.circle",
-                    description: Text(hasFailedFilterPrices ? "Retry prices to check more cards against this filter."
-                        : filteredPosition == nil ? "Try removing a filter."
-                            : "Checked \(filteredScannedCount) cards so far.")
-                )
-                Button("Clear Filters", action: onClearFilters)
-                    .buttonStyle(.bordered)
-            } else if cards.isEmpty {
-                ContentUnavailableView(
-                    "No cards found",
-                    systemImage: "rectangle.on.rectangle.slash",
-                    description: Text("This game has no cards in the catalogue.")
-                )
-            } else if !resultRows.isEmpty {
-                CatalogCardGrid(
-                    groups: resultRows.map(\.group),
-                    catalog: catalog,
-                    owned: owned,
-                    browseRows: resultRows,
-                    showsReleaseDate: sort.usesReleaseDate,
-                    onTileVisible: requestPricesForTile
-                )
-                    .padding(12)
-                    .contentWidthLimit(.wide)
-            }
-            if error != nil, !cards.isEmpty {
-                Button("Retry") { Task { await loadDefaultMore() } }
-                    .buttonStyle(.bordered)
-                skipFailedSetButton
-            } else if completeSortRequest == nil, filters.isActive {
-                filteredFooter
-            } else if completeSortRequest == nil, hasMoreSets, presentedCards == cards,
-                      nextSetIndex > 0 || !cards.isEmpty {
-                // The cursor advances before the off-main presentation is
-                // ready. Mount the footer after the new rows so the previous
-                // page's visible footer cannot trigger another load.
-                CatalogPaginationFooter(requestID: defaultPaginationKey, viewport: viewport) { await loadDefaultMore() }
-            }
-        }
-    }
-
-    /// A selective filter pauses after a bounded batch rather than reading the
-    /// whole catalog behind the user's back.
-    @ViewBuilder
-    private var filteredFooter: some View {
-        if filteredPosition != nil {
-            if filters.needsPrices, resultRows.isEmpty, isCheckingFilterPrices {
-                EmptyView()
-            } else if filteredStoppedAtLimit || (filters.needsPrices && resultRows.isEmpty) {
-                Button("Keep Searching More Sets") { Task { await loadDefaultMore() } }
-                    .buttonStyle(.bordered)
-                    .padding(.bottom, 8)
-            } else if !cards.isEmpty, presentedCards == cards {
-                CatalogPaginationFooter(
-                    requestID: "\(contentRevision)-filtered-\(String(describing: filteredPosition))", viewport: viewport
-                ) { await loadDefaultMore() }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var skipFailedSetButton: some View {
-        if filters.isActive {
-            if error != nil, let next = filteredPosition?.skippingSet(setCount: filteredSets.count) {
-                Button("Skip this set") {
-                    Task {
-                        filteredPosition = next
-                        skippedSets = true
-                        error = nil
-                        await loadDefaultMore()
-                    }
-                }
-                .buttonStyle(.bordered)
-            }
-        } else if indexAfterFailedSet != nil {
-            Button("Skip this set") {
-                Task {
-                    guard let index = indexAfterFailedSet else { return }
-                    nextSetIndex = index
-                    skippedSets = true
-                    activeSet = nil
-                    cursor = nil
-                    visitedDefaultCursors = []
-                    await loadDefaultMore()
-                }
-            }
-            .buttonStyle(.bordered)
+            resetSearchContent()
         }
     }
 
@@ -2627,7 +2602,24 @@ struct CatalogGameCardsView: View {
                 systemImage: "text.cursor",
                 description: Text("Enter at least two characters.")
             )
-        } else if searchCards.isEmpty && searchIsLoading {
+        } else if needsMoreMatchesToSort {
+            if let message = searchError {
+                ContentUnavailableView("Couldn’t sort all matches", systemImage: "wifi.exclamationmark",
+                                       description: Text(message))
+                Button("Retry") {
+                    searchError = nil
+                    sortRetry += 1
+                }
+                .buttonStyle(.borderedProminent)
+            } else {
+                CatalogSearchSortProgress(cancel: onCancelSort)
+            }
+        } else if sort.needsPrices, !searchCards.isEmpty,
+                  presentedCards != searchCards || isLoadingPrices || hasUnattemptedPriceCandidates
+                    || presentedPriceRevision != priceRevision {
+            CatalogSearchSortProgress(title: "Checking market prices…", cancel: onCancelSort)
+        } else if (searchCards.isEmpty && searchIsLoading)
+                    || (!searchCards.isEmpty && (presentedCards.isEmpty || presentedSort != sort)) {
             VStack(spacing: 12) {
                 ProgressView()
                 Text("Searching…")
@@ -2648,7 +2640,7 @@ struct CatalogGameCardsView: View {
                 }
             }
                 .buttonStyle(.borderedProminent)
-        } else if searchCards.isEmpty, searchCursor != nil, completeSortRequest == nil {
+        } else if searchCards.isEmpty, searchCursor != nil {
             Button("Continue search") { Task { await loadMoreSearch(query: providerSearch) } }
                 .buttonStyle(.borderedProminent)
         } else if resultRows.isEmpty, filters.isActive, searchCursor == nil, searchError == nil,
@@ -2672,6 +2664,7 @@ struct CatalogGameCardsView: View {
                 CatalogCardGrid(
                     groups: resultRows.map(\.group), catalog: catalog, owned: owned,
                     browseRows: resultRows, showsReleaseDate: sort.usesReleaseDate,
+                    onTileShown: showCachedPrices,
                     onTileVisible: requestPricesForTile
                 )
                 .padding(12)
@@ -2681,94 +2674,19 @@ struct CatalogGameCardsView: View {
                 Text(searchError).font(.footnote).foregroundStyle(.secondary)
                 Button("Retry") { Task { await loadMoreSearch(query: providerSearch) } }
                     .buttonStyle(.bordered)
-            } else if completeSortRequest == nil, searchCursor != nil,
+            } else if searchCursor != nil,
                       filters.needsPrices && resultRows.isEmpty && isCheckingFilterPrices {
                 EmptyView()
-            } else if completeSortRequest == nil, searchCursor != nil,
+            } else if searchCursor != nil,
                       searchStoppedAtLimit || (filters.needsPrices && resultRows.isEmpty) {
                 Button("Keep Searching") { Task { await loadMoreSearch(query: providerSearch) } }
                     .buttonStyle(.bordered)
-            } else if completeSortRequest == nil, searchCursor != nil, presentedCards == searchCards {
+            } else if searchCursor != nil, presentedCards == searchCards {
                 CatalogPaginationFooter(
-                    requestID: "\(searchRequestKey?.uuidString ?? "")-\(searchCursor ?? "")", viewport: viewport
+                    requestID: "\(searchRequestKey?.uuidString ?? "")-\(searchCursor ?? "")-\(paginationRevision)", viewport: viewport
                 ) { await loadMoreSearch(query: providerSearch) }
             }
         }
-    }
-
-    private func loadDefaultMore() async {
-        if filters.isActive {
-            await loadFilteredMore()
-            return
-        }
-        guard isActive, !isLoading, !hasSearchText, hasMoreSets else { return }
-        let revision = contentRevision
-        let set = activeSet ?? orderedSets[nextSetIndex]
-        let startedNewSet = activeSet == nil
-        isLoading = true
-        error = nil
-        defer { if revision == contentRevision { isLoading = false } }
-        do {
-            let page = try await catalog.cards(in: set, cursor: cursor)
-            // The revision is the staleness guard. A footer task cancelled only
-            // because the grid re-laid out must keep its page, or the unchanged
-            // cursor refetches it.
-            guard revision == contentRevision else { return }
-            if let next = page.nextCursor, next == cursor || visitedDefaultCursors.contains(next) {
-                throw BrowseCatalogError.badResponse
-            }
-            if let cursor { visitedDefaultCursors.insert(cursor) }
-            if startedNewSet { nextSetIndex += 1 }
-            cards = deduplicated(cards + page.items)
-            onCardsLoaded(page.items)
-            cursor = page.nextCursor
-            activeSet = page.nextCursor == nil ? nil : set
-            if activeSet == nil { visitedDefaultCursors = [] }
-        } catch {
-            guard !Task.isCancelled, revision == contentRevision else { return }
-            self.error = error.localizedDescription
-        }
-    }
-
-    private func loadFilteredMore() async {
-        guard isActive, !isLoading, !hasSearchText, let start = filteredPosition else { return }
-        let sets = filteredSets
-        guard start.setIndex < sets.count else {
-            filteredPosition = nil
-            return
-        }
-        let revision = contentRevision
-        let catalog = catalog
-        let owned = ownershipIndex
-        let capturedOwnershipRevision = projectionStore.cardOwnershipRevision
-        isLoading = true
-        error = nil
-        defer { if revision == contentRevision { isLoading = false } }
-        var discoveryFilters = filters
-        discoveryFilters.price = nil
-        let fill = await CatalogFilteredPager.fill(
-            from: start,
-            filters: discoveryFilters,
-            expandFinishes: true,
-            visitedPositions: visitedSetPositions,
-            existingIDs: Set(cards.map(\.id)),
-            loadPage: CatalogFilteredPager.setWalkLoader(sets: sets) { set, cursor in
-                try await catalog.cards(in: set, cursor: cursor)
-            },
-            isOwned: { owned.owns($0) },
-            resolvePrices: { _ in [:] },
-            isCurrent: {
-                revision == contentRevision && (filters.ownership == .all || projectionStore.cardOwnershipRevision == capturedOwnershipRevision)
-            }
-        )
-        guard let fill, !Task.isCancelled, revision == contentRevision else { return }
-        cards += fill.matches
-        onCardsLoaded(fill.matches)
-        filteredPosition = fill.position
-        visitedSetPositions = fill.visitedPositions
-        filteredStoppedAtLimit = fill.stoppedAtPageLimit
-        filteredScannedCount += fill.scannedCount
-        if let failure = fill.error { error = failure.localizedDescription }
     }
 
     private func searchStep(query: String, cursor: String?, isCurrent: () -> Bool) async
@@ -2826,27 +2744,6 @@ struct CatalogGameCardsView: View {
         return result.items
     }
 
-    private func resetContent() {
-        resetDefaultContent()
-        resetSearchContent()
-    }
-
-    private func resetDefaultContent() {
-        invalidateDefaultRequest()
-        if !hasSearchText { resetResultPrices() }
-        cards = []
-        skippedSets = false
-        nextSetIndex = 0
-        activeSet = nil
-        cursor = nil
-        visitedDefaultCursors = []
-        error = nil
-        filteredPosition = .start
-        visitedSetPositions = []
-        filteredStoppedAtLimit = false
-        filteredScannedCount = 0
-    }
-
     private func resetSearchContent() {
         clearSearchResults()
         searchRevision += 1
@@ -2855,7 +2752,7 @@ struct CatalogGameCardsView: View {
     private func clearSearchResults() {
         searchRequestKey = nil
         activeSearchQuery = nil
-        if hasSearchText { resetResultPrices() }
+        resetResultPrices()
         searchCards = []
         searchCursor = nil
         visitedSearchPositions = []
@@ -2871,26 +2768,6 @@ struct CatalogGameCardsView: View {
         let newOrder = CatalogSetOrdering.newestFirst(newDirectory)
         let oldScope = filters.isActive ? filters.restrictedSets(oldOrder) : oldOrder
         let newScope = filters.isActive ? filters.restrictedSets(newOrder) : newOrder
-        let prefixCount: Int
-        if localSortRequest != nil {
-            // A full local snapshot can already contain any set in scope.
-            prefixCount = max(oldScope.count, newScope.count)
-        } else if filters.isActive {
-            // An in-flight fill can read several consecutive sets before it
-            // publishes its position. Protect that entire window.
-            let pending = isLoading ? CatalogFilteredPager.Limits().maxPagesPerFill : 1
-            prefixCount = filteredPosition.map { $0.setIndex + pending } ?? max(oldScope.count, newScope.count)
-        } else {
-            let pending = activeSet == nil && (isLoading || error != nil) ? 1 : 0
-            prefixCount = nextSetIndex + pending
-        }
-        let prefix = oldScope.prefix(prefixCount)
-        if !prefix.elementsEqual(newScope.prefix(prefixCount))
-            || (oldScope.isEmpty && !newScope.isEmpty)
-            || prefix.contains(where: { publication?.affects(game: game, providerSetID: $0.providerID) == true }) {
-            resetDefaultContent()
-        }
-
         let oldIDs = Set(oldScope.map(\.catalogID))
         let newIDs = Set(newScope.map(\.catalogID))
         let affectsSearchScope = newIDs.contains { id in
@@ -2903,12 +2780,6 @@ struct CatalogGameCardsView: View {
             || searchCards.contains(where: { publication?.affects(game: game, providerSetID: $0.setID.providerID) == true }) {
             resetSearchContent()
         }
-    }
-
-    private func invalidateDefaultRequest() {
-        contentRevision += 1
-        localSortRequest = nil
-        isLoading = false
     }
 
     private func observeCatalogUpdates() async {
@@ -2928,30 +2799,10 @@ struct CatalogGameCardsView: View {
                     // Clear old-generation rows before awaiting the new directory.
                     refreshedSets = []
                     directoryNeedsReload = true
-                    resetContent()
+                    resetSearchContent()
                 }
             }
             catalogUpdateSequence = update.sequence ?? catalogUpdateSequence
-        }
-    }
-
-    private func retryDefault() async {
-        guard directoryNeedsReload else {
-            await loadDefaultMore()
-            return
-        }
-        let revision = contentRevision
-        isLoading = true
-        defer { if revision == contentRevision { isLoading = false } }
-        do {
-            let directory = try await catalog.sets(for: game)
-            guard !Task.isCancelled, revision == contentRevision else { return }
-            refreshedSets = directory
-            directoryNeedsReload = false
-            resetContent()
-        } catch {
-            guard !Task.isCancelled, revision == contentRevision else { return }
-            self.error = error.localizedDescription
         }
     }
 
@@ -2961,13 +2812,14 @@ struct CatalogGameCardsView: View {
     }
 
     private func loadSearchPage(query: String, requestKey: UUID, cursor: String?) async {
-        let isCurrent = { isActive && providerSearch == query && searchRequestKey == requestKey }
+        let isCurrent = { isVisible && providerSearch == query && searchRequestKey == requestKey }
         guard isCurrent() else { return }
         searchIsLoading = true
         searchError = nil
         defer {
             if searchRequestKey == requestKey {
                 searchIsLoading = false
+                if Task.isCancelled, cursor != nil { paginationRevision += 1 }
             }
         }
         guard let fill = await searchStep(query: query, cursor: cursor, isCurrent: isCurrent),
@@ -2980,22 +2832,34 @@ struct CatalogGameCardsView: View {
         searchError = fill.error?.localizedDescription
     }
 
-    private func deduplicated(_ values: [CatalogCardSummary]) -> [CatalogCardSummary] {
-        var seen: Set<String> = []
-        return values.filter { seen.insert($0.id).inserted }
+    private func requestPricesForTile(_ group: CatalogCardDisplayGroup) {
+        priceQueue.show(group.summaries)
     }
 
-    private func requestPricesForTile(_ group: CatalogCardDisplayGroup) {
-        for card in group.summaries where visiblePriceSlots[card.id] != card {
-            if visiblePriceSlots[card.id] == nil { visiblePriceOrder.append(card.id) }
-            visiblePriceSlots[card.id] = card
+    /// Saved prices appear as soon as a tile does; no provider request.
+    private func showCachedPrices(_ group: CatalogCardDisplayGroup) {
+        let cards = priceQueue.takeCacheReads(group.summaries)
+        guard !cards.isEmpty else { return }
+        let scope = priceScope
+        Task {
+            let update = await catalog.cachedSortPriceUpdate(for: cards)
+            guard scope == priceScope else { return }
+            var changed = false
+            for card in cards {
+                let previous = quotes[card.id]
+                let merged = CatalogBrowseQuote.merging(update, id: card.id, previous: previous)
+                guard merged != previous else { continue }
+                quotes[card.id] = merged
+                changed = true
+            }
+            if changed { priceRevision += 1 }
         }
     }
 }
 
 /// A game's sets, grouped by release year when sorted by date. The owner
 /// supplies sort and filter from its toolbar and handles opening a set.
-private struct CatalogSetDirectoryContent: View {
+private struct CatalogSetDirectoryContent<Leading: View>: View {
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -3005,7 +2869,7 @@ private struct CatalogSetDirectoryContent: View {
     let sort: CatalogSetListSort
     let filter: CatalogSetListFilter
     /// Shown above the sets, such as the sealed products entry.
-    var leading: AnyView? = nil
+    @ViewBuilder var leading: () -> Leading
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
 
     private var columns: [GridItem] {
@@ -3043,7 +2907,7 @@ private struct CatalogSetDirectoryContent: View {
         let groups = CatalogSetListGrouping.groups(for: visibleSets, sort: sort)
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
-                if let leading { leading }
+                leading()
 
                 if visibleSets.isEmpty {
                     ContentUnavailableView(
@@ -3228,7 +3092,7 @@ struct CatalogSetCardsView: View {
     @AppStorage("pokemonMasterSetTier") private var masterSetTier: PokemonMasterSetTier = .standard
     @State private var priceLoadState = CatalogPriceLoadState()
     @State private var explicitPriceScope: [CatalogCardSummary]?
-    @State private var completedPriceChecks: [String: Date] = [:]
+    @State private var priceQueue = CatalogVisiblePriceQueue()
     @State private var contentGeneration = UUID()
     @StateObject private var presentation = CatalogSetPresentationStore()
     @State private var entryInterval: OSSignpostIntervalState?
@@ -3255,7 +3119,6 @@ struct CatalogSetCardsView: View {
     @State private var queuedPricePriority: TaskPriority = .utility
     /// Cards whose tiles have stayed on screen. Without a price sort or
     /// filter, only these are priced: each price can cost a request.
-    @State private var seenPriceCardIDs: Set<String> = []
     @State private var seenPriceTask: Task<Void, Never>?
     @State private var isScrolledPastTitle = false
     @ScaledMetric(relativeTo: .title) private var setTitleSize: CGFloat = 26
@@ -3369,6 +3232,8 @@ struct CatalogSetCardsView: View {
                                     ownership: owned
                                 )
                             },
+                            priceTriggerRevision: paginationRevision,
+                            onTileShown: showCachedPrices,
                             onTileVisible: markTileSeen
                         )
                             .padding(12)
@@ -3432,7 +3297,8 @@ struct CatalogSetCardsView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("catalog-set-header")
                 }
-                CatalogSearchField(text: $search, prompt: "Name or number")
+                CatalogSearchField(text: $search,
+                    prompt: CatalogIllustrators.supports(set.game) ? "Name, number, or illustrator" : "Name or number")
                 if setFilters.isActive {
                     CatalogBrowseFilterChips(filters: $setFilters, sets: [set], finishOptions: finishOptions)
                 }
@@ -3441,7 +3307,9 @@ struct CatalogSetCardsView: View {
         .modifier(CollectionFilterPresentation(isPresented: $showsFilters,
             filters: CatalogBrowseFilterSheet(isPresented: $showsFilters, filters: $setFilters, game: set.game,
                 sets: [set], finishOptions: finishOptions,
-                treatmentOptions: CatalogBrowseFacets().treatmentOptions(for: set.game), allowsSetSelection: false)))
+                treatmentOptions: CatalogBrowseFacets().treatmentOptions(for: set.game), catalog: catalog,
+                allowsSetSelection: false,
+                knownIllustrators: Set(cards.flatMap { $0.illustratorCredits ?? [] }))))
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text(set.name)
@@ -3471,7 +3339,7 @@ struct CatalogSetCardsView: View {
                 await requestReload()
             } else if cards.isEmpty {
                 await load(reset: true)
-            } else if needsPrices || (!priceLoadState.hasLoadedPrices && shouldPrefetchPrices) {
+            } else if needsPrices || (shouldPrefetchPrices && hasDueShownPrices) {
                 startPriceLoading(
                     for: contentGeneration,
                     whileLoadingCards: false,
@@ -3486,7 +3354,7 @@ struct CatalogSetCardsView: View {
                 id: PerformanceSignpost.makeID(), "state=pending")
             if !visibleGroups.isEmpty { endEntryInterval(displayed: true) }
             refreshVisibleGroups()
-            if !cards.isEmpty, needsPrices || (!priceLoadState.hasLoadedPrices && shouldPrefetchPrices) {
+            if !cards.isEmpty, needsPrices || (shouldPrefetchPrices && hasDueShownPrices) {
                 startPriceLoading(
                     for: contentGeneration,
                     whileLoadingCards: false,
@@ -3498,6 +3366,8 @@ struct CatalogSetCardsView: View {
         .onDisappear {
             isVisible = false
             presentation.cancel()
+            seenPriceTask?.cancel()
+            seenPriceTask = nil
             endEntryInterval()
             if isLoading {
                 if isReloadingCatalog { reloadAfterCurrentLoad = true }
@@ -3787,9 +3657,11 @@ struct CatalogSetCardsView: View {
         priceLoadState.invalidate()
         priceReloadAfterCurrentLoad = false
         if reset {
+            seenPriceTask?.cancel()
+            seenPriceTask = nil
             browseQuotes.removeAll()
             explicitPriceScope = nil
-            completedPriceChecks.removeAll()
+            priceQueue = CatalogVisiblePriceQueue()
         }
         isLoading = true
         isReloadingCatalog = reset && preservingLoadedPages
@@ -3801,10 +3673,8 @@ struct CatalogSetCardsView: View {
                 isLoadingAllCards = false
                 if reloadAfterCurrentLoad {
                     Task { await requestReload() }
-                } else if priceReloadAfterCurrentLoad,
-                          priceLoadState.requestID == nil,
-                          needsPrices,
-                          !cards.isEmpty {
+                } else if !Task.isCancelled, priceLoadState.requestID == nil, !cards.isEmpty,
+                          (priceReloadAfterCurrentLoad || (shouldPrefetchPrices && hasDueShownPrices)) {
                     let priority = queuedPricePriority
                     priceReloadAfterCurrentLoad = false
                     startPriceLoading(
@@ -3895,18 +3765,62 @@ struct CatalogSetCardsView: View {
         !ProcessInfo.processInfo.isLowPowerModeEnabled
     }
 
-    /// Batches tiles that settle together into one price request.
+    /// Every price slot (each card and its explicit finishes) on this screen.
+    private var allPriceSlots: [CatalogCardSummary] {
+        deduplicated(cards + cards.flatMap(CatalogBrowseFilters.explicitFinishes))
+    }
+
+    /// Slots belonging to tiles that have been on screen.
+    private var shownPriceCandidates: [CatalogCardSummary] {
+        allPriceSlots.filter { priceQueue.wasShown($0) }
+    }
+
+    private var hasDueShownPrices: Bool {
+        let now = Date.now
+        return priceQueue.hasPending(from: shownPriceCandidates, isDue: { isPriceCheckDue($0, now: now) })
+    }
+
+    /// Unchecked slots are due; finished checks age out so the catalog can
+    /// revalidate old prices and negative answers.
+    private func isPriceCheckDue(_ card: CatalogCardSummary, now: Date) -> Bool {
+        guard let checkedAt = priceQueue.checkedAt(card.id) else { return true }
+        let age = now.timeIntervalSince(checkedAt)
+        let maxAge: TimeInterval = browseQuotes[card.id]?.amount == nil ? 6 * 3600 : 24 * 3600
+        return age < 0 || age >= maxAge
+    }
+
+    /// A tile's slots, including finishes the display group folds together.
+    private func priceSlots(for group: CatalogCardDisplayGroup) -> [CatalogCardSummary] {
+        let providerIDs = Set(group.summaries.map(\.providerID))
+        return allPriceSlots.filter { providerIDs.contains($0.providerID) }
+    }
+
+    /// Saved prices appear as soon as a tile does; no provider request.
+    private func showCachedPrices(_ group: CatalogCardDisplayGroup) {
+        let slots = priceQueue.takeCacheReads(priceSlots(for: group))
+        guard !slots.isEmpty else { return }
+        let generation = contentGeneration
+        Task {
+            let update = await catalog.cachedSortPriceUpdate(for: slots)
+            guard generation == contentGeneration else { return }
+            for card in slots {
+                browseQuotes[card.id] = CatalogBrowseQuote.merging(update, id: card.id, previous: browseQuotes[card.id])
+            }
+        }
+    }
+
     private func markTileSeen(_ group: CatalogCardDisplayGroup) {
-        let ids = Set(group.summaries.map(\.providerID))
-        guard !ids.isSubset(of: seenPriceCardIDs) else { return }
-        seenPriceCardIDs.formUnion(ids)
-        guard !needsPrices, seenPriceTask == nil else { return }
+        let now = Date.now
+        let isDue = priceQueue.show(priceSlots(for: group), isDue: { isPriceCheckDue($0, now: now) })
+        guard isDue, !needsPrices, seenPriceTask == nil else { return }
+        // Tiles that settle together go out as one request.
         seenPriceTask = Task {
-            try? await Task.sleep(for: .milliseconds(150))
-            seenPriceTask = nil
+            await Task.yield()
             guard !Task.isCancelled else { return }
+            seenPriceTask = nil
             if priceLoadState.requestID != nil {
                 priceReloadAfterCurrentLoad = true
+                queuedPricePriority = .utility
                 return
             }
             startPriceLoading(for: contentGeneration, whileLoadingCards: false, priority: .utility)
@@ -3950,16 +3864,9 @@ struct CatalogSetCardsView: View {
             priceLoadState.invalidate()
         }
         explicitPriceScope = scope
-        let candidates = scope ?? deduplicated(cards + cards.flatMap(CatalogBrowseFilters.explicitFinishes))
-            .filter { seenPriceCardIDs.contains($0.providerID) }
         let now = Date.now
-        let requestedCards = candidates.filter { card in
-            guard let checkedAt = completedPriceChecks[card.id] else { return true }
-            let age = now.timeIntervalSince(checkedAt)
-            // Let the catalog revalidate old prices and negative answers.
-            let maxAge: TimeInterval = browseQuotes[card.id]?.amount == nil ? 6 * 3600 : 24 * 3600
-            return age < 0 || age >= maxAge
-        }
+        let requestedCards = priceQueue.batch(from: scope ?? shownPriceCandidates, limit: .max,
+                                              isDue: { isPriceCheckDue($0, now: now) })
         priceReloadAfterCurrentLoad = false
         guard !requestedCards.isEmpty else { return }
         let requestID = UUID()
@@ -4032,7 +3939,7 @@ struct CatalogSetCardsView: View {
             browseQuotes[card.id] = .failed
         }
         let checkedAt = Date.now
-        for card in requestedCards { completedPriceChecks[card.id] = checkedAt }
+        priceQueue.markChecked(requestedCards.map(\.id), at: checkedAt)
         // Completion means the ordering stream drained. A slot can resolve to
         // no USD price (or be a virtual print-run slot), so price-map coverage
         // is not a valid definition of whether loading finished.
@@ -4054,7 +3961,7 @@ struct CatalogSetCardsView: View {
         Task { @MainActor in
             await catalog.resetPriceResolution(for: retryIDs)
             guard !Task.isCancelled, generation == contentGeneration else { return }
-            for id in retryIDs { completedPriceChecks[id] = nil }
+            priceQueue.reopen(retryIDs)
             startPriceLoading(
                 for: generation,
                 whileLoadingCards: false,
@@ -4069,6 +3976,87 @@ struct CatalogSetCardsView: View {
     }
 }
 
+/// Which cards Browse should check prices for. Shared by the game page and
+/// the set screen so both follow one rule: seeing a tile queues its cards,
+/// and only a finished check removes them. A check cut short by leaving the
+/// screen stays due, so returning tiles ask again.
+struct CatalogVisiblePriceQueue: Equatable {
+    private var shown: [String: CatalogCardSummary] = [:]
+    /// First-appearance order, so the most recently shown tiles price first.
+    private var order: [String] = []
+    private var checked: [String: Date] = [:]
+    private var cacheRead: Set<String> = []
+
+    /// Records tiles on screen. True when any of them still needs a check.
+    @discardableResult
+    mutating func show(_ cards: [CatalogCardSummary], isDue: ((CatalogCardSummary) -> Bool)? = nil) -> Bool {
+        for card in cards where shown[card.id] != card {
+            if shown[card.id] == nil { order.append(card.id) }
+            shown[card.id] = card
+        }
+        return cards.contains { isDue?($0) ?? (checked[$0.id] == nil) }
+    }
+
+    /// The next cards to check: every due candidate when a price sort or
+    /// filter needs them all, otherwise due tiles that have been on screen.
+    func batch(from candidates: [CatalogCardSummary]?, limit: Int = 24,
+               isDue: ((CatalogCardSummary) -> Bool)? = nil) -> [CatalogCardSummary] {
+        let due = { (card: CatalogCardSummary) in isDue?(card) ?? (checked[card.id] == nil) }
+        if let candidates { return Array(candidates.lazy.filter(due).prefix(limit)) }
+        return Array(order.reversed().lazy.compactMap { shown[$0] }.filter(due).prefix(limit))
+    }
+
+    func hasPending(from candidates: [CatalogCardSummary]?, isDue: ((CatalogCardSummary) -> Bool)? = nil) -> Bool {
+        !batch(from: candidates, limit: 1, isDue: isDue).isEmpty
+    }
+
+    func wasShown(_ card: CatalogCardSummary) -> Bool { shown[card.id] != nil }
+    func checkedAt(_ id: String) -> Date? { checked[id] }
+
+    mutating func markChecked<S: Sequence>(_ ids: S, at date: Date = .now) where S.Element == String {
+        for id in ids { checked[id] = date }
+    }
+
+    mutating func reopen<S: Sequence>(_ ids: S) where S.Element == String {
+        for id in ids { checked[id] = nil }
+    }
+
+    /// Cards whose saved prices have not been read yet. Reading them costs
+    /// no provider request, so it happens as soon as a tile appears.
+    mutating func takeCacheReads(_ cards: [CatalogCardSummary]) -> [CatalogCardSummary] {
+        cards.filter { cacheRead.insert($0.id).inserted }
+    }
+}
+
+/// Reports a tile to its screen: at once for saved prices, and again once it
+/// has stayed in the viewport long enough to justify a provider request, so
+/// a fast scroll past hundreds of cards sends none.
+private struct CatalogTilePriceTrigger: ViewModifier {
+    let group: CatalogCardDisplayGroup
+    let revision: Int
+    let onShown: (CatalogCardDisplayGroup) -> Void
+    let onSettled: (CatalogCardDisplayGroup) -> Void
+    @State private var isOnScreen = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollVisibilityChange(threshold: 0.2) { isOnScreen = $0 }
+            .task(id: TriggerID(group: group.id, revision: revision, isOnScreen: isOnScreen)) {
+                guard isOnScreen else { return }
+                onShown(group)
+                try? await Task.sleep(for: .milliseconds(350))
+                guard !Task.isCancelled else { return }
+                onSettled(group)
+            }
+    }
+
+    private struct TriggerID: Equatable {
+        let group: CatalogCardDisplayGroup.ID
+        let revision: Int
+        let isOnScreen: Bool
+    }
+}
+
 private struct CatalogCardGrid: View {
     let groups: [CatalogCardDisplayGroup]
     let catalog: any BrowseCatalogProviding
@@ -4077,6 +4065,8 @@ private struct CatalogCardGrid: View {
     let browseRows: [String: CatalogBrowsePresentation.Row]
     let showsReleaseDate: Bool
     let rowResolver: ((CatalogCardDisplayGroup) -> CatalogBrowsePresentation.Row)?
+    let priceTriggerRevision: Int
+    let onTileShown: (CatalogCardDisplayGroup) -> Void
     let onTileVisible: (CatalogCardDisplayGroup) -> Void
     /// Adaptive so the catalog gains columns with the window instead of stretching
     /// two of them across a thirteen-inch iPad. Top alignment locks neighboring
@@ -4091,6 +4081,8 @@ private struct CatalogCardGrid: View {
         browseRows: [CatalogBrowsePresentation.Row] = [],
         showsReleaseDate: Bool = false,
         rowResolver: ((CatalogCardDisplayGroup) -> CatalogBrowsePresentation.Row)? = nil,
+        priceTriggerRevision: Int = 0,
+        onTileShown: @escaping (CatalogCardDisplayGroup) -> Void = { _ in },
         onTileVisible: @escaping (CatalogCardDisplayGroup) -> Void = { _ in }
     ) {
         self.groups = groups
@@ -4100,6 +4092,8 @@ private struct CatalogCardGrid: View {
         self.browseRows = Dictionary(browseRows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.showsReleaseDate = showsReleaseDate
         self.rowResolver = rowResolver
+        self.priceTriggerRevision = priceTriggerRevision
+        self.onTileShown = onTileShown
         self.onTileVisible = onTileVisible
     }
 
@@ -4116,13 +4110,8 @@ private struct CatalogCardGrid: View {
                     browseRow: resolvedRow,
                     showsReleaseDate: showsReleaseDate
                 )
-                // Ask for prices only once a tile stays on screen, so a fast
-                // scroll past hundreds of cards sends no requests for them.
-                .task(id: displayGroup.id) {
-                    try? await Task.sleep(for: .milliseconds(350))
-                    guard !Task.isCancelled else { return }
-                    onTileVisible(displayGroup)
-                }
+                .modifier(CatalogTilePriceTrigger(group: displayGroup, revision: priceTriggerRevision, onShown: onTileShown,
+                                                  onSettled: onTileVisible))
             }
         }
         .scrollTargetLayout()
@@ -4159,10 +4148,13 @@ private struct CatalogCardDisplayGroupTile: View {
         catalogArtworkIsMissing || failedArtworkID == preferred.id ? preferred.id : nil
     }
 
-    private func recoverArtwork(for summary: CatalogCardSummary) async {
-        guard recoveredArtwork?.id != summary.id,
-              let details = try? await catalog.details(for: summary),
-              !Task.isCancelled else { return }
+    /// True once nothing is left to try: recovered, or answered with nothing
+    /// better. False only when the details request itself failed.
+    @discardableResult
+    private func recoverArtwork(for summary: CatalogCardSummary) async -> Bool {
+        guard recoveredArtwork?.id != summary.id else { return true }
+        guard let details = try? await catalog.details(for: summary) else { return false }
+        guard !Task.isCancelled else { return true }
         let displayURL = details.card.displayImageURL
         let url = displayURL == summary.imageURL || displayURL == summary.thumbnailURL ? nil : displayURL
         let variants = details.card.variantEvidence.catalogVariants
@@ -4170,12 +4162,13 @@ private struct CatalogCardDisplayGroupTile: View {
         let productID = TCGplayerLinkBuilder.destination(
             for: details.card, variant: variant, pokemonPrintRun: summary.pokemonPrintRun
         )?.productID
-        guard url != nil || productID != nil else { return }
+        guard url != nil || productID != nil else { return true }
         recoveredArtwork = (summary.id, url, productID)
+        return true
     }
 
-    private var openingFinish: PhysicalVariant? {
-        browseRow?.representative?.masterSetVariant ?? preferred.masterSetVariant
+    private var openingSummary: CatalogCardSummary {
+        browseRow?.representative ?? preferred
     }
 
     private var releaseLabel: String? {
@@ -4204,7 +4197,9 @@ private struct CatalogCardDisplayGroupTile: View {
         )
         return VStack(alignment: .leading, spacing: 0) {
             NavigationLink {
-                CatalogCardDetailView(summary: preferred, catalog: catalog, openingFinishID: openingFinish?.id)
+                CatalogCardDetailView(
+                    summary: openingSummary, catalog: catalog, openingFinishID: openingSummary.masterSetVariant?.id
+                )
             } label: {
                 cardMainContent(totalOwnedQuantity: totalOwned)
             }
@@ -4261,7 +4256,14 @@ private struct CatalogCardDisplayGroupTile: View {
             )
             .task(id: artworkRecoveryID) {
                 guard artworkRecoveryID != nil else { return }
-                await recoverArtwork(for: preferred)
+                // Same dwell as prices, through the same shared detail cache,
+                // so a fast scroll recovers no artwork. A temporary failure
+                // retries twice, then waits for the tile to return.
+                for delay in [350, 3_000, 15_000] {
+                    try? await Task.sleep(for: .milliseconds(delay))
+                    guard !Task.isCancelled else { return }
+                    if await recoverArtwork(for: preferred) { return }
+                }
             }
             .frame(maxWidth: .infinity)
             .aspectRatio(0.727, contentMode: .fit)
@@ -4979,16 +4981,25 @@ final class CatalogImageLoader: ObservableObject {
     @Published var failed = false
     @Published var phase: CatalogImageLoadPhase = .idle
     private var task: Task<Void, Never>?
-    private struct Request: Equatable {
+    private struct Request {
         let url: URL?
         let reloadToken: Int
         let targetPixelSize: Int?
         var alternatives: [URL] = []
+
+        func matchesSource(of other: Request) -> Bool {
+            url == other.url && reloadToken == other.reloadToken
+        }
+
+        func containsArtwork(from source: URL) -> Bool {
+            url == source || alternatives.contains(source)
+        }
     }
     private var request: Request?
     /// Completed artwork belongs to its source even after pending work is
     /// cancelled when the view disappears.
     private var displayedRequest: Request?
+    private var displayedURL: URL?
     private var generation = 0
     private let fetch: @Sendable (URL, Int?) async throws -> UIImage
     /// Device-only lookup (memory, then disk). Never touches the network.
@@ -5043,8 +5054,14 @@ final class CatalogImageLoader: ObservableObject {
     func load(_ url: URL?, targetPixelSize: Int?, reloadToken: Int = 0, cachedAlternatives: [URL] = []) {
         let next = Request(url: url, reloadToken: reloadToken, targetPixelSize: targetPixelSize,
                            alternatives: cachedAlternatives.filter { $0 != url })
-        guard next != request else { return }
-        let retainsArtwork = displayedRequest?.url == url && displayedRequest?.reloadToken == reloadToken
+        let retainsArtwork = displayedRequest?.matchesSource(of: next) == true
+            && displayedURL.map(next.containsArtwork) == true
+        if let request, request.matchesSource(of: next), request.targetPixelSize == targetPixelSize {
+            // Added choices can be used by the recursive fallback without
+            // replacing a usable image or replaying this tier's request.
+            if failed || (!isLoading && retainsArtwork)
+                || request.alternatives.allSatisfy(next.alternatives.contains) { return }
+        }
         request = next
         generation &+= 1
         let expectedGeneration = generation
@@ -5053,10 +5070,11 @@ final class CatalogImageLoader: ObservableObject {
         if !retainsArtwork {
             image = nil
             displayedRequest = nil
+            displayedURL = nil
         }
         failed = false
         phase = .idle
-        if displayedRequest == next, image != nil {
+        if retainsArtwork, displayedRequest?.targetPixelSize == targetPixelSize {
             isLoading = false
             phase = .loaded
             return
@@ -5078,6 +5096,7 @@ final class CatalogImageLoader: ObservableObject {
                 if let preferred = await cachedLookup(url, targetPixelSize) {
                     guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
                     self?.displayedRequest = next
+                    self?.displayedURL = url
                     self?.image = preferred
                     self?.phase = .loaded
                     self?.isLoading = false
@@ -5088,12 +5107,15 @@ final class CatalogImageLoader: ObservableObject {
                     guard let cached = await cachedLookup(alternative, targetPixelSize) else { continue }
                     guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
                     self?.displayedRequest = next
+                    self?.displayedURL = alternative
                     self?.image = cached
                     self?.phase = .loaded
                     if Self.needsUpgrade(cached, targetPixelSize: targetPixelSize) {
                         for better in [url] + alternatives.prefix(index) {
+                            guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
                             guard let upgraded = try? await fetch(better, targetPixelSize) else { continue }
                             guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
+                            self?.displayedURL = better
                             self?.image = upgraded
                             break
                         }
@@ -5106,6 +5128,7 @@ final class CatalogImageLoader: ObservableObject {
                 let image = try await fetch(url, targetPixelSize)
                 guard !Task.isCancelled, self?.generation == expectedGeneration else { return }
                 self?.displayedRequest = next
+                self?.displayedURL = url
                 self?.image = image
                 self?.phase = .loaded
             } catch {

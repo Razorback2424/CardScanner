@@ -10,7 +10,9 @@ struct CatalogBrowseFilterSheet: View {
     let sets: [CatalogSet]
     let finishOptions: [PhysicalVariant]
     let treatmentOptions: [MagicTreatment]
+    let catalog: any BrowseCatalogProviding
     var allowsSetSelection = true
+    var knownIllustrators: Set<String> = []
 
     var body: some View {
         NavigationStack {
@@ -80,6 +82,14 @@ struct CatalogBrowseFilterSheet: View {
                             )
                         }
                     }
+                    if CatalogIllustrators.supports(game) {
+                        NavigationLink {
+                            CatalogIllustratorPicker(game: game, sets: illustratorSets,
+                                catalog: catalog, knownIllustrators: knownIllustrators, selection: $filters.illustrator)
+                        } label: {
+                            detailRow("Illustrator", value: filters.illustrator ?? "Any")
+                        }
+                    }
                 }
 
                 if filters.isActive {
@@ -122,6 +132,10 @@ struct CatalogBrowseFilterSheet: View {
         }
     }
 
+    private var illustratorSets: [CatalogSet] {
+        sets.filter { filters.includesSet($0.catalogID) }
+    }
+
     private var printRunSelection: Binding<Set<String>> {
         Binding(
             get: { Set(filters.pokemonPrintRuns.map(\.rawValue)) },
@@ -139,6 +153,67 @@ struct CatalogBrowseFilterSheet: View {
         case 1: return "1 \(singular)"
         default: return "\(count) \(singular == "finish" ? "finishes" : singular + "s")"
         }
+    }
+}
+
+struct CatalogIllustratorPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    let game: CardGame
+    let sets: [CatalogSet]
+    let catalog: any BrowseCatalogProviding
+    var knownIllustrators: Set<String> = []
+    @Binding var selection: String?
+    @State private var names: [String]?
+    @State private var search = ""
+
+    private var setIDs: Set<String> { Set(sets.map(\.providerID)) }
+
+    var body: some View {
+        let query = CardNameSearch.normalize(search)
+        List {
+            if query.isEmpty {
+                option("Any Illustrator", value: nil)
+            }
+            if let names {
+                let matches = names.filter { query.isEmpty || CardNameSearch.normalize($0).contains(query) }
+                if matches.isEmpty {
+                    Text(query.isEmpty ? "No illustrator credits available" : "No matching illustrators")
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(matches, id: \.self) { option($0, value: $0) }
+            } else {
+                ProgressView("Loading illustrators")
+            }
+        }
+        .navigationTitle("Illustrator")
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $search, prompt: "Find an illustrator")
+        .task(id: setIDs) {
+            let game = game
+            let setIDs = setIDs
+            let knownIllustrators = knownIllustrators
+            let available = await catalog.illustratorNames(for: game, setIDs: setIDs)
+            guard !Task.isCancelled else { return }
+            self.names = CatalogIllustrators.cleaned(available + knownIllustrators.sorted()).sorted {
+                $0.localizedStandardCompare($1) == .orderedAscending
+            }
+        }
+    }
+
+    private func option(_ label: String, value: String?) -> some View {
+        let selected = selection.map(CardNameSearch.normalize) == value.map(CardNameSearch.normalize)
+        return Button {
+            selection = value
+            dismiss()
+        } label: {
+            HStack {
+                Text(label)
+                Spacer()
+                if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
+            }
+        }
+        .foregroundStyle(.primary)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -179,6 +254,9 @@ struct CatalogBrowseFilterChips: View {
             chips.append(Chip(id: "treatment-\(id)", label: MagicTreatment(id: id)?.label ?? id) {
                 $0.magicTreatmentIDs.remove(id)
             })
+        }
+        if let illustrator = filters.illustrator {
+            chips.append(Chip(id: "illustrator", label: illustrator) { $0.illustrator = nil })
         }
         if let price = filters.price {
             chips.append(Chip(id: "price", label: price.label) { $0.price = nil })

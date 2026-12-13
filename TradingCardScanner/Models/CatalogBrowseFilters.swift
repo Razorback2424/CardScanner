@@ -10,6 +10,7 @@ struct CatalogBrowseFilters: Equatable, Sendable {
     /// Finish ids: a Pokémon master-set `PhysicalVariant.id`, or a Magic finish id.
     var variantIDs: Set<String> = []
     var magicTreatmentIDs: Set<String> = []
+    var illustrator: String?
     var ownership: CatalogOwnershipFilter = .all
     var price: PriceFilter?
 
@@ -20,7 +21,7 @@ struct CatalogBrowseFilters: Equatable, Sendable {
     /// One per filter group in use, for the button badge and accessibility label.
     var activeCount: Int {
         [!setIDs.isEmpty, !pokemonPrintRuns.isEmpty, !variantIDs.isEmpty, !magicTreatmentIDs.isEmpty,
-         ownership != .all, price != nil].filter { $0 }.count
+         illustrator != nil, ownership != .all, price != nil].filter { $0 }.count
     }
 
     /// Only a price question needs quotes, which are the expensive part of a fill.
@@ -65,6 +66,10 @@ struct CatalogBrowseFilters: Equatable, Sendable {
         isOwned: (CatalogCardSummary) -> Bool,
         expandFinishes: Bool = false
     ) -> [CatalogCardSummary] {
+        if let illustrator {
+            let selected = CardNameSearch.normalize(illustrator)
+            guard card.illustrators.contains(where: { CardNameSearch.normalize($0) == selected }) else { return [] }
+        }
         let explicit = scopesFinish(of: card) || expandFinishes ? Self.explicitFinishes(of: card) : []
         let candidates = explicit.isEmpty ? [card] : explicit
         let requested = Set(magicTreatmentIDs.compactMap { MagicTreatment(id: $0)?.id })
@@ -229,7 +234,7 @@ struct CatalogBrowseQuote: Equatable, Sendable {
     }
 
     /// Compact alert copy shown on grid tiles only when a displayed price is
-    /// genuinely stale (> 24h old, historical, or retained after a failed refresh).
+    /// outside its source's freshness window or retained after a failed refresh.
     /// Returns `nil` for fresh priced quotes and unpriced statuses.
     func staleAlertLabel(now: Date = .now) -> String? {
         guard amount != nil else { return nil }
@@ -350,7 +355,7 @@ struct CatalogBrowsePresentation: Sendable {
 
     static func rows(_ candidates: [CatalogCardSummary], filters: CatalogBrowseFilters,
                      sort: CatalogBrowseSort, sets: [CatalogSet], quotes: [String: CatalogBrowseQuote],
-                     ownership: CatalogOwnershipIndex) -> [Row] {
+                     ownership: CatalogOwnershipIndex, groupPokemonPrintRuns: Bool = false) -> [Row] {
         var resolved = quotes
         let matching = candidates.filter { card in
             resolved[card.id] = effectiveQuote(card, quoted: resolved[card.id], ownership: ownership)
@@ -358,14 +363,15 @@ struct CatalogBrowsePresentation: Sendable {
         }
         let dates = Dictionary(sets.compactMap { set in set.releaseDate.map { (set.catalogID, $0) } },
                                uniquingKeysWith: { first, _ in first })
-        let rows = CatalogCardDisplayGrouping.groups(for: matching).map { group in
+        let rows = CatalogCardDisplayGrouping.groups(for: matching, groupPokemonPrintRuns: groupPokemonPrintRuns).map { group in
             let card = group.preferredSummary
             let setDate = dates[card.setID] ?? dates[CatalogSetID(game: card.game, providerID: card.setID.providerID)]
             return row(group, setDate: setDate, quotes: resolved)
         }
         return sort.ordered(rows, price: \.price, date: \.releaseDate, name: { $0.group.preferredSummary.name }) {
             let lhs = $0.group.preferredSummary, rhs = $1.group.preferredSummary
-            if lhs.setID.id != rhs.setID.id { return lhs.setID.id < rhs.setID.id }
+            let leftSet = $0.group.identity.setID.id, rightSet = $1.group.identity.setID.id
+            if leftSet != rightSet { return leftSet < rightSet }
             let number = CollectorNumber.compare(lhs.collectorNumber, rhs.collectorNumber)
             return number == .orderedSame ? $0.id < $1.id : number == .orderedAscending
         }
@@ -441,7 +447,8 @@ struct CatalogFinishLedgerItem: Identifiable, Equatable, Sendable {
         ownedCounts: [String: Int],
         now: Date = .now
     ) -> [Self] {
-        group.summaries.compactMap { summary in
+        let showsPrintRuns = group.showsPokemonPrintRuns
+        return group.summaries.compactMap { summary in
             let applicableTreatments = summary.masterSetVariant.map {
                 summary.magicTreatmentEvidence.applicableTreatments(for: $0)
             } ?? summary.magicTreatments
@@ -457,7 +464,17 @@ struct CatalogFinishLedgerItem: Identifiable, Equatable, Sendable {
             let staleAlertLabel = quote?.staleAlertLabel(now: now)
             let fallbackLabel = (group.summaries.count > 1 || amount != nil || statusLabel != nil) ? "Market" : nil
             let finishAwareLabel = summary.magicTreatmentEvidence.displayLabel(with: summary.masterSetVariant)
-            guard let label = finishAwareLabel ?? fallbackLabel else {
+            let label: String?
+            if showsPrintRuns, let run = summary.pokemonPrintRun {
+                label = if let finishAwareLabel, summary.masterSetVariant != .normal {
+                    "\(run.label) · \(finishAwareLabel)"
+                } else {
+                    run.label
+                }
+            } else {
+                label = finishAwareLabel ?? fallbackLabel
+            }
+            guard let label else {
                 return nil
             }
             return Self(
@@ -547,26 +564,6 @@ enum CatalogPriceResolution: Hashable, Sendable {
     }
 }
 
-/// Position in the newest-first, set-by-set walk the game grid uses.
-struct CatalogSetWalkPosition: Hashable, Sendable {
-    var setIndex: Int
-    var cursor: String?
-
-    static let start = CatalogSetWalkPosition(setIndex: 0, cursor: nil)
-
-    /// The position after a page of `set` at `self` returned `nextCursor`, or
-    /// `nil` when the walk is exhausted.
-    func advanced(by nextCursor: String?, setCount: Int) -> CatalogSetWalkPosition? {
-        if let nextCursor { return CatalogSetWalkPosition(setIndex: setIndex, cursor: nextCursor) }
-        return skippingSet(setCount: setCount)
-    }
-
-    /// Moves past the current set, for "Skip this set" after a failure.
-    func skippingSet(setCount: Int) -> CatalogSetWalkPosition? {
-        setIndex + 1 < setCount ? CatalogSetWalkPosition(setIndex: setIndex + 1, cursor: nil) : nil
-    }
-}
-
 /// Position in a single cursor-paged search stream.
 struct CatalogSearchPosition: Hashable, Sendable {
     var cursor: String?
@@ -574,15 +571,14 @@ struct CatalogSearchPosition: Hashable, Sendable {
 }
 
 /// Loads pages until enough cards match the filters, without a silent crawl of
-/// the whole catalog. Positions are generic so the set walk and service search
-/// share one loop.
+/// the whole catalog.
 @MainActor
 enum CatalogFilteredPager {
     struct Limits: Equatable, Sendable {
         /// Stop once this many matches have arrived.
         var targetMatchCount = 24
         /// Stop after this many pages in one fill even if matches are few, so
-        /// the view can offer to keep searching older sets.
+        /// the view can offer to keep searching.
         var maxPagesPerFill = 8
     }
 
@@ -671,22 +667,6 @@ enum CatalogFilteredPager {
             }
         }
         return fill
-    }
-
-    /// The set-walk loader: adapts a `cards(in:cursor:)` call to positions.
-    static func setWalkLoader(
-        sets: [CatalogSet],
-        cards: @escaping (CatalogSet, String?) async throws -> CatalogPage<CatalogCardSummary>
-    ) -> (CatalogSetWalkPosition) async throws -> Page<CatalogSetWalkPosition> {
-        { position in
-            let page = try await cards(sets[position.setIndex], position.cursor)
-            return Page(items: page.items, next: position.advanced(by: page.nextCursor, setCount: sets.count))
-        }
-    }
-
-    /// The first position of a set walk, or `nil` when no set remains.
-    static func setWalkStart(sets: [CatalogSet]) -> CatalogSetWalkPosition? {
-        sets.isEmpty ? nil : .start
     }
 
     /// The search loader: adapts a cursor-paged search call to positions.

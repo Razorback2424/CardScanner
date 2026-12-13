@@ -221,7 +221,8 @@ actor PokemonHistoricalCatalog {
             set: materializedSet,
             variants: card.variants,
             pricing: card.pricing,
-            variantsDetailed: card.variantsDetailed
+            variantsDetailed: card.variantsDetailed,
+            illustrator: card.illustrator
         )
         materializedCard.recoveredArtwork = card.recoveredArtwork
         return .pokemon(

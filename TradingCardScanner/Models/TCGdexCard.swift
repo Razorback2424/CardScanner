@@ -15,6 +15,7 @@ struct TCGdexCard: Decodable, Identifiable, Sendable {
     let name: String
     let image: String?
     let rarity: String?
+    var illustrator: String?
     let set: TCGdexSetBrief
     /// Optional on purpose. A record that omits variants is a catalog that has
     /// nothing to say about finish — which the resolver records honestly. Making
@@ -60,7 +61,7 @@ struct TCGdexCard: Decodable, Identifiable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, localId, name, image, rarity, set, variants, pricing
+        case id, localId, name, image, rarity, illustrator, set, variants, pricing
         case variantsDetailed = "variants_detailed"
     }
 
@@ -70,6 +71,7 @@ struct TCGdexCard: Decodable, Identifiable, Sendable {
         name = try container.decode(String.self, forKey: .name)
         image = try container.decodeIfPresent(String.self, forKey: .image)
         rarity = try container.decodeIfPresent(String.self, forKey: .rarity)
+        illustrator = try? container.decodeIfPresent(String.self, forKey: .illustrator)
         set = try container.decode(TCGdexSetBrief.self, forKey: .set)
         variants = try container.decodeIfPresent(TCGdexVariants.self, forKey: .variants)
         pricing = try container.decodeIfPresent(TCGdexPricing.self, forKey: .pricing)
@@ -103,13 +105,15 @@ struct TCGdexCard: Decodable, Identifiable, Sendable {
         variantsDetailed: [TCGdexDetailedVariant]?,
         projectedCatalogVariants: [PhysicalVariant]? = nil,
         hasPlainHoloLane: Bool = false,
-        hasPlainReverseLane: Bool = false
+        hasPlainReverseLane: Bool = false,
+        illustrator: String? = nil
     ) {
         self.id = id
         self.localId = localId
         self.name = name
         self.image = image
         self.rarity = rarity
+        self.illustrator = illustrator
         self.set = set
         self.variants = variants
         self.pricing = pricing
@@ -117,6 +121,13 @@ struct TCGdexCard: Decodable, Identifiable, Sendable {
         self.projectedCatalogVariants = projectedCatalogVariants
         self.hasPlainHoloLane = hasPlainHoloLane
         self.hasPlainReverseLane = hasPlainReverseLane
+    }
+
+    var illustrators: [String] {
+        let credits = CatalogIllustrators.cleaned([illustrator])
+        return credits.isEmpty
+            ? CatalogIllustrators.bundled(for: .pokemon)?.credits(providerID: id, setID: set.id) ?? []
+            : credits
     }
 
     var highImageURL: URL? {
@@ -494,6 +505,7 @@ struct PokemonTCGAPICard: Decodable, Sendable {
     let set: PokemonTCGAPISet
     let images: PokemonTCGAPIImages
     var rarity: String? = nil
+    var artist: String? = nil
 }
 
 struct PokemonTCGAPISet: Decodable, Sendable {
@@ -793,9 +805,12 @@ struct ScryfallCard: Codable, Identifiable, Sendable {
     /// Some etched printings have a separate marketplace product from the
     /// same collector-number card's ordinary foil/nonfoil product.
     let tcgplayerEtchedID: Int?
+    var artist: String? = nil
+    var artistIDs: [String]? = nil
+    var catalogIllustratorCredits: [String]? = nil
 
     enum CodingKeys: String, CodingKey {
-        case object, id, name, digital, frame, layout, rarity, finishes, prices
+        case object, id, name, digital, frame, layout, rarity, finishes, prices, artist
         case games, oversized
         case oracleID = "oracle_id"
         case setID = "set_id"
@@ -813,10 +828,30 @@ struct ScryfallCard: Codable, Identifiable, Sendable {
         case purchaseURIs = "purchase_uris"
         case tcgplayerID = "tcgplayer_id"
         case tcgplayerEtchedID = "tcgplayer_etched_id"
+        case artistIDs = "artist_ids"
+        case catalogIllustratorCredits = "illustratorCredits"
     }
 
     var releaseDate: Date? {
         releasedAt.flatMap(FlexibleDate.parse)
+    }
+
+    var illustrators: [String] {
+        if let catalogIllustratorCredits, !catalogIllustratorCredits.isEmpty { return catalogIllustratorCredits }
+        let faceCredits = CatalogIllustrators.cleaned(cardFaces?.flatMap {
+            CatalogIllustrators.scryfallNames($0.artist, artistIDs: $0.artistIDs).map(Optional.some)
+        } ?? [])
+        if !faceCredits.isEmpty { return faceCredits }
+        let credits = CatalogIllustrators.scryfallNames(artist, artistIDs: artistIDs)
+        return credits.isEmpty
+            ? CatalogIllustrators.bundled(for: .magic)?.credits(providerID: id, setID: setCode) ?? []
+            : credits
+    }
+
+    func matchesCatalogName(_ normalizedQuery: String) -> Bool {
+        ([name] + (cardFaces?.compactMap(\.name) ?? [])).contains {
+            CardNameSearch.normalize($0).contains(normalizedQuery)
+        }
     }
 
     var catalogVariants: [PhysicalVariant] {
@@ -931,7 +966,13 @@ struct ScryfallPrices: Codable, Sendable {
 struct ScryfallCardFace: Codable, Sendable {
     let name: String?
     let imageURIs: ScryfallImageURIs?
-    enum CodingKeys: String, CodingKey { case name; case imageURIs = "image_uris" }
+    var artist: String? = nil
+    var artistIDs: [String]? = nil
+    enum CodingKeys: String, CodingKey {
+        case name, artist
+        case imageURIs = "image_uris"
+        case artistIDs = "artist_ids"
+    }
 }
 
 struct ScryfallImageURIs: Codable, Sendable {

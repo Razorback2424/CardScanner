@@ -25,7 +25,9 @@ import sys
 
 from audit_catalog_coverage import Audit, decode_json, footer_key, one_piece_registry, uid, validate_pokemon_slots
 from build_lorcana_market_catalog import validate_source_universes
-from build_magic_catalog import bulk_rows as magic_bulk_rows, load_and_reassemble_magic_v2, oracle_key, scope_exclusion
+from build_magic_catalog import (
+    bulk_rows as magic_bulk_rows, illustrator_credits, load_and_reassemble_magic_v2, oracle_key, scope_exclusion,
+)
 from market_price_feeds import read_site
 
 MIRROR_CATEGORIES = {"yugioh": 2, "pokemon": 3, "one-piece": 68, "lorcana": 71}
@@ -253,6 +255,8 @@ def pokemon(path):
     result = {"sets": sets, "printings": printings, "finishes": finishes, "signedSets": signed_sets,
               "signedPrintings": signed_printings, "signedChecklists": snapshot["checklists"],
               "rarities": snapshot["cardRarities"], "finishEvidence": supplementary}
+    if "cardIllustrators" in snapshot:
+        result["illustrators"] = snapshot["cardIllustrators"]
     sources = audit or Audit(Path(__file__).resolve().parents[1])
     mappings = {name: (audit.json(f"publisher/pokemon-{name}.json") if audit
                        else finish(f"pokemon-{name}.json"))
@@ -305,7 +309,7 @@ def magic(path):
 
 
 def magic_v2_projection(descriptors, printings):
-    sets = {row["scryfallSetID"]: {key: value for key, value in row.items() if key != "tileArtwork"}
+    sets = {row["scryfallSetID"]: {key: value for key, value in row.items() if key not in ("tileArtwork", "illustrators")}
             for row in descriptors}
     set_ids = {row["code"].lower(): identity for identity, row in sets.items()}
     return {
@@ -315,6 +319,8 @@ def magic_v2_projection(descriptors, printings):
         "finishes": {identity: sorted(row["finishes"]) for identity, row in printings.items()},
         "marketplaceMappings": {identity: {key: row[key] for key in ("tcgplayer_id", "tcgplayer_etched_id")
                                             if row.get(key) is not None} for identity, row in printings.items()},
+        "illustrators": {identity: row["illustratorCredits"] for identity, row in printings.items()
+                         if row.get("illustratorCredits")},
     }
 
 
@@ -349,6 +355,8 @@ def magic_source_projection(path, descriptors):
                                ("set", "collector_number", "finishes", "tcgplayer_id", "tcgplayer_etched_id")
                                if key in row}
         printings[identity]["oracleKey"] = oracle_key(row)
+        if credits := illustrator_credits(row):
+            printings[identity]["illustratorCredits"] = credits
     if not printings:
         raise ValueError("Magic bulk capture has no English paper printings")
     return magic_v2_projection(descriptors, printings)

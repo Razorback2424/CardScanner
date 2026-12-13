@@ -162,24 +162,31 @@ final class PokemonCatalogCoreTests: XCTestCase {
         )
     }
 
-    func testBuilderSignsRarityOutsideTheChecklistInputs() throws {
+    func testBuilderSignsDisplayMetadataOutsideTheChecklistInputs() throws {
         let base = providerFixture(sets: [.init(id: "sv99", name: "Recorded Test Set", code: "TST",
             releaseDate: "2026-09-18", imageURLs: ["https://assets.tcgdex.net/en/sv/sv99/001"])])
         let fixture = PokemonCatalogProviderFixture(directory: base.directory, sets: base.sets,
-            cards: base.cards.map { $0.withRarity("Illustration Rare") }, secondary: base.secondary)
+            cards: base.cards.map { $0.withDisplayMetadata(rarity: "Illustration Rare", illustrator: "Fixture Artist") },
+            secondary: base.secondary)
         let result = try PokemonCatalogBuilder().build(
             .init(fixture: fixture, humanInputs: [], revision: 1, generatedAt: generatedAt))
         let inputs = try XCTUnwrap(result.snapshot.checklistInputs)
-        XCTAssertTrue(inputs.values.flatMap(\.cards).allSatisfy { $0.rarity == nil })
+        XCTAssertTrue(inputs.values.flatMap(\.cards).allSatisfy { $0.rarity == nil && $0.illustrator == nil })
         XCTAssertEqual(Set(result.snapshot.cardRarities?.values.map { $0 } ?? []), ["Illustration Rare"])
         XCTAssertNotNil(result.release.cardRaritySHA256)
-        let verified = try result.snapshot.verifiedChecklistInputsWithRarity(for: result.release)
-        XCTAssertTrue(verified.values.flatMap(\.cards).allSatisfy { $0.rarity == "Illustration Rare" })
+        XCTAssertEqual(Set(result.snapshot.cardIllustrators?.values.map { $0 } ?? []), ["Fixture Artist"])
+        XCTAssertNotNil(result.release.cardIllustratorSHA256)
+        let verified = try result.snapshot.verifiedChecklistInputsWithDisplayMetadata(for: result.release)
+        XCTAssertTrue(verified.values.flatMap(\.cards).allSatisfy {
+            $0.rarity == "Illustration Rare" && $0.illustrator == "Fixture Artist"
+        })
 
         let unrated = try PokemonCatalogBuilder().build(
             .init(fixture: base, humanInputs: [], revision: 1, generatedAt: generatedAt))
         XCTAssertEqual(unrated.release.checklistInputSHA256, result.release.checklistInputSHA256)
         XCTAssertNil(unrated.release.cardRaritySHA256)
+        XCTAssertNil(unrated.release.cardIllustratorSHA256)
+        XCTAssertThrowsError(try unrated.snapshot.verifiedChecklistInputsWithDisplayMetadata(for: result.release))
         XCTAssertEqual(PokemonCatalogChangeClassifier.classify(previousRelease: unrated.release,
             currentRelease: result.release).changeClass, .contentOnly)
     }

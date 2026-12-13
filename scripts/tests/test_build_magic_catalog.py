@@ -72,8 +72,10 @@ class MagicV2BuilderTests(unittest.TestCase):
                      "finishes": ["etched"], "tcgplayer_etched_id": 345, "image_uris": None}
         reversible = {**normal, "id": uuid(112), "oracle_id": None, "name": "Front // Back", "layout": "reversible_card",
                       "image_uris": None, "card_faces": [
-                          {"name": "Front", "oracle_id": uuid(201), "image_uris": images(uuid(112), "front", "1800")},
-                          {"name": "Back", "oracle_id": uuid(200), "image_uris": images(uuid(112), "back", "1810")},
+                          {"name": "Front", "oracle_id": uuid(201), "artist": "Ana Rocha",
+                           "image_uris": images(uuid(112), "front", "1800")},
+                          {"name": "Back", "oracle_id": uuid(200), "artist": "José Silva",
+                           "image_uris": images(uuid(112), "back", "1810")},
                       ]}
         self.cards = [
             normal, variation, reversible,
@@ -118,6 +120,8 @@ class MagicV2BuilderTests(unittest.TestCase):
                 {"id": uuid(112), "face": "front", "stamp": "1800"},
             ])
             self.assertEqual(assembled["printings"][uuid(112)]["faceImageStamps"], ["1800", "1810"])
+            self.assertEqual(assembled["printings"][uuid(112)]["illustratorCredits"], ["Ana Rocha", "José Silva"])
+            self.assertEqual(assembled["sets"]["tst"]["illustrators"], ["Ana Rocha", "José Silva"])
             self.assertEqual(assembled["printings"][uuid(112)]["oracleKey"], f"{uuid(200)}:{uuid(201)}")
             self.assertEqual(assembled["families"], self.families)
 

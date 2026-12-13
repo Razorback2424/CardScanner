@@ -338,11 +338,16 @@ public struct PokemonCatalogProviderCard: Codable, Equatable, Sendable {
     /// checklist inputs never carry it: older apps re-encode those inputs to
     /// check their digest. It travels in the snapshot's own rarity table.
     public let rarity: String?
+    public let illustrator: String?
 
     public func withRarity(_ rarity: String?) -> PokemonCatalogProviderCard {
+        withDisplayMetadata(rarity: rarity, illustrator: illustrator)
+    }
+
+    public func withDisplayMetadata(rarity: String?, illustrator: String?) -> PokemonCatalogProviderCard {
         PokemonCatalogProviderCard(id: id, localID: localID, name: name, image: image, setID: setID,
             variants: variants, variantsDetailed: variantsDetailed, hasPlainHoloLane: hasPlainHoloLane,
-            hasPlainReverseLane: hasPlainReverseLane, rarity: rarity)
+            hasPlainReverseLane: hasPlainReverseLane, rarity: rarity, illustrator: illustrator)
     }
 
     public init(
@@ -355,7 +360,8 @@ public struct PokemonCatalogProviderCard: Codable, Equatable, Sendable {
         variantsDetailed: [PokemonCatalogProviderDetailedVariant]? = nil,
         hasPlainHoloLane: Bool = false,
         hasPlainReverseLane: Bool = false,
-        rarity: String? = nil
+        rarity: String? = nil,
+        illustrator: String? = nil
     ) {
         self.id = id
         self.localID = localID
@@ -367,10 +373,11 @@ public struct PokemonCatalogProviderCard: Codable, Equatable, Sendable {
         self.hasPlainHoloLane = hasPlainHoloLane
         self.hasPlainReverseLane = hasPlainReverseLane
         self.rarity = rarity
+        self.illustrator = illustrator
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, rarity
+        case id, rarity, illustrator
         case localID = "localId"
         case name
         case image
@@ -431,6 +438,9 @@ public struct PokemonCatalogProviderCard: Codable, Equatable, Sendable {
         hasPlainReverseLane = try container.decodeIfPresent(Bool.self, forKey: .hasPlainReverseLane) ?? lanes?.reverse ?? false
         rarity = (try? container.decodeIfPresent(String.self, forKey: .rarity))?
             .trimmingCharacters(in: .whitespacesAndNewlines).nonEmptyRarity
+        let credit = (try? container.decodeIfPresent(String.self, forKey: .illustrator))?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        illustrator = credit?.isEmpty == false ? credit : nil
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -446,6 +456,7 @@ public struct PokemonCatalogProviderCard: Codable, Equatable, Sendable {
         if hasPlainReverseLane { try container.encode(true, forKey: .hasPlainReverseLane) }
         // Omitted when absent, so inputs signed before rarity keep their digest.
         try container.encodeIfPresent(rarity, forKey: .rarity)
+        try container.encodeIfPresent(illustrator, forKey: .illustrator)
     }
 }
 

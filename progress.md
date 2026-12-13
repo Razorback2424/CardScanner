@@ -1,3 +1,10 @@
+# 2026-12-13 — Pokémon Browse search scroll and print-run repair
+
+- Pokémon game search returns to the top when the query or filters change and shows a loading state while the first results are prepared.
+- Game-search tiles group 1st Edition and Unlimited rows by numbered card. Each row still opens its exact print run with its own price and ownership.
+- The Yuka Morii regression replaced a scrolled query and verified four Neo Discovery tiles for eight print-run results. The dark-mode iPhone 17 Pro simulator capture showed the first results immediately and both edition labels. All 67 focused tests passed.
+- The signed ReleaseLocal build was installed in place and launched on the owner's iPhone after verifying a fresh backup.
+
 # 2026-12-11 — `55bfc3d3` installed on the owner's iPhone (profile renewal)
 
 - Why: the previous provisioning profile expired 2026-12-12 08:45. The new profile expires 2026-12-18 12:35 MST, so reinstall before then.

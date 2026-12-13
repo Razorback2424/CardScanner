@@ -5,7 +5,7 @@ Pokémon v1 ships three bundled inputs that the v2 channel must carry over
 unchanged:
 
 - the signed release `PokemonCatalogRelease/catalog-release.json` (set
-  metadata plus the `checklistInputSHA256` and `cardRaritySHA256` bindings);
+  metadata plus the checklist, rarity and illustrator digest bindings);
 - `PokemonCatalogRelease/pokemon-catalog-snapshot.json`, the signed checklist
   inputs, checklists and card rarities those digests bind;
 - `PokemonChecklistSnapshot/`, the checklist directory with each set's rows,
@@ -135,10 +135,22 @@ def release_payload(envelope: bytes) -> dict[str, Any]:
 def validate_documents(release: Mapping[str, Any], snapshot: Mapping[str, Any], checklist: Mapping[str, Any],
                        resources: Mapping[str, Any], finish: Mapping[str, Any]) -> None:
     """The cross-file bindings a release, its snapshot and the checklist directory must keep."""
-    require_allowed_keys(release, required=RELEASE_KEYS, allowed=RELEASE_KEYS, context="pokemon.release")
+    require_allowed_keys(release, required=RELEASE_KEYS, allowed=RELEASE_KEYS | {"cardIllustratorSHA256"},
+                         context="pokemon.release")
     if release["catalogKind"] != "pokemon" or release["schemaVersion"] != 1:
         raise ValueError("Unsupported Pokémon release")
-    require_allowed_keys(snapshot, required=SNAPSHOT_KEYS, allowed=SNAPSHOT_KEYS, context="pokemon.snapshot")
+    require_allowed_keys(snapshot, required=SNAPSHOT_KEYS, allowed=SNAPSHOT_KEYS | {"cardIllustrators"},
+                         context="pokemon.snapshot")
+    if ("cardIllustrators" in snapshot) != ("cardIllustratorSHA256" in release):
+        raise ValueError("Pokémon illustrator table and digest must be present together")
+    if "cardIllustrators" in snapshot:
+        credits = snapshot["cardIllustrators"]
+        if (not isinstance(credits, dict) or not credits
+                or not all(key == key.lower() and key and isinstance(name, str) and name.strip()
+                           for key, name in credits.items())
+                or not isinstance(release["cardIllustratorSHA256"], str)
+                or not re.fullmatch("[a-f0-9]{64}", release["cardIllustratorSHA256"])):
+            raise ValueError("Invalid Pokémon illustrator credits")
     require_allowed_keys(checklist, required=CHECKLIST_KEYS, allowed=CHECKLIST_KEYS, context="pokemon.checklist")
     if snapshot["schemaVersion"] != 1 or checklist["schemaVersion"] != 1:
         raise ValueError("Unsupported Pokémon snapshot or checklist")
@@ -348,6 +360,8 @@ def build_pokemon_v2(
         "checklist": {key: checklist[key] for key in ("directoryFingerprint", "generatedAt", "rulesVersion",
                                                       "schemaVersion")},
     }
+    if "cardIllustrators" in snapshot:
+        meta["snapshot"]["cardIllustrators"] = snapshot["cardIllustrators"]
     _shard(entries, blobs, "meta", "metadata", meta)
     finish_evidence = {"files": dict(inputs["finishText"])}
     if "marketMappings" in inputs:

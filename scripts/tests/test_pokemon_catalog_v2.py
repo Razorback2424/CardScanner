@@ -96,6 +96,19 @@ class PokemonCatalogV2Tests(unittest.TestCase):
             self.assertEqual(canonical_bytes(assembled["finish"][name]), canonical_bytes(self.inputs["finish"][name]))
         self.assertEqual(assembled["snapshot"]["cardRarities"], self.inputs["snapshot"]["cardRarities"])
 
+    def test_optional_illustrator_table_round_trips_without_rewriting_checklists(self):
+        credits = {"base1-4": "Mitsuhiro Arita"}
+        release = dict(pk.release_payload(self.inputs["envelope"]),
+                       cardIllustratorSHA256=sha256_hex(canonical_bytes(credits)))
+        inputs = dict(self.inputs, envelope=envelope(release),
+                      snapshot=dict(self.inputs["snapshot"], cardIllustrators=credits))
+        manifest, shards = pk.build_pokemon_v2(inputs)
+        self.assertReassembles(inputs, manifest, shards)
+        before = {row["id"]: row["sha256"] for row in self.manifest["shards"]}
+        self.assertEqual([row["id"] for row in manifest["shards"] if before[row["id"]] != row["sha256"]], ["meta"])
+        with self.assertRaisesRegex(ValueError, "table and digest"):
+            pk.build_pokemon_v2(dict(inputs, envelope=self.inputs["envelope"]))
+
     def test_mismatched_or_missing_inputs_are_refused(self):
         broken = copy.deepcopy(self.inputs)
         broken["snapshot"]["checklists"].pop(next(iter(broken["snapshot"]["checklists"])))

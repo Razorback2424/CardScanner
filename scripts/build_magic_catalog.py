@@ -102,6 +102,21 @@ def image_stamp(images, printing_id, face):
     return stamp
 
 
+def illustrator_credits(row):
+    def credited_names(card):
+        name = card.get("artist")
+        if not isinstance(name, str) or not name.strip():
+            return []
+        names = name.split(" & ")
+        ids = card.get("artist_ids") or []
+        return [item.strip() for item in names] if len(names) == len(ids) and all(
+            item.strip() for item in names
+        ) else [name.strip()]
+
+    faces = [name for face in row.get("card_faces", []) for name in credited_names(face)]
+    return list(dict.fromkeys(faces or credited_names(row)))
+
+
 def compact_printing(row):
     printing = {key: row[key] for key in PRINTING_REQUIRED}
     printing.update({key: row[key] for key in PRINTING_OPTIONAL if row.get(key) is not None})
@@ -109,6 +124,8 @@ def compact_printing(row):
     printing["oracleKey"] = key
     card = {"id": key, "name": row["name"], "layout": row["layout"]}
     printing_id = canonical_id(row["id"])
+    if credits := illustrator_credits(row):
+        printing["illustratorCredits"] = credits
     if stamp := image_stamp(row.get("image_uris"), printing_id, "front"):
         printing["imageStamp"] = stamp
     if faces := row.get("card_faces"):
@@ -123,7 +140,9 @@ def compact_printing(row):
 def validate_printing(row):
     fields = set(row)
     required = set(PRINTING_REQUIRED) | {"oracleKey"}
-    if not required <= fields or fields - required - set(PRINTING_OPTIONAL) - {"imageStamp", "faceImageStamps"}:
+    if not required <= fields or fields - required - set(PRINTING_OPTIONAL) - {
+        "imageStamp", "faceImageStamps", "illustratorCredits",
+    }:
         raise ValueError(f"Unexpected or missing Magic printing fields for {row.get('id')}")
     canonical_id(row["id"])
     for key in ("collector_number", "layout", "rarity", "frame", "released_at"):
@@ -132,7 +151,7 @@ def validate_printing(row):
     for key in ("variation", "oversized"):
         if type(row[key]) is not bool:
             raise ValueError(f"Invalid Magic printing field {key} for {row['id']}")
-    for key in ("frame_effects", "promo_types", "finishes"):
+    for key in ("frame_effects", "promo_types", "finishes", "illustratorCredits"):
         if key in row and (not isinstance(row[key], list)
                            or not all(isinstance(value, str) and value for value in row[key])):
             raise ValueError(f"Invalid Magic printing field {key} for {row['id']}")
@@ -163,6 +182,10 @@ def tile_artwork(rows):
     return hints
 
 
+def set_illustrators(rows):
+    return sorted({artist for row in rows for artist in row.get("illustratorCredits", [])})
+
+
 def index_sets(descriptors):
     by_code = {}
     ids = set()
@@ -172,7 +195,7 @@ def index_sets(descriptors):
         fields = descriptor.keys()
         if (not CODE.fullmatch(code) or code in by_code or set_id in ids
                 or not DESCRIPTOR_REQUIRED <= fields
-                or fields - DESCRIPTOR_REQUIRED - DESCRIPTOR_OPTIONAL - {"tileArtwork"}
+                or fields - DESCRIPTOR_REQUIRED - DESCRIPTOR_OPTIONAL - {"tileArtwork", "illustrators"}
                 or type(descriptor["browseEnabled"]) is not bool
                 or type(descriptor["scanEnabled"]) is not bool):
             raise ValueError(f"Invalid or duplicate Magic set descriptor for {code}")
@@ -297,7 +320,8 @@ def build_magic_v2(source, descriptors, families, *, revision=1, previous=None, 
         "schemaVersion": 1,
         "policyVersion": POLICY_VERSION,
         "source": receipt,
-        "sets": [{**descriptor, "tileArtwork": tile_artwork(groups.get(code, ()))
+        "sets": [{**descriptor, "illustrators": set_illustrators(groups.get(code, ())),
+                  "tileArtwork": tile_artwork(groups.get(code, ()))
                   if descriptor["browseEnabled"] else []} for code, descriptor in sorted(metadata.items())],
     }
     partitions = [
@@ -385,6 +409,8 @@ def validate_magic_v2_assembled(manifest, shards):
             raise ValueError(f"Magic set {code} is dated after the historical cutoff but holds an earlier printing")
         if sets[code]["browseEnabled"]:
             artwork[code] = tile_artwork(rows)
+        if "illustrators" in sets[code] and sets[code]["illustrators"] != set_illustrators(rows):
+            raise ValueError(f"Magic illustrators do not match set printings for {code}")
     if any(sets[code].get("tileArtwork") != artwork.get(code, []) for code in sets):
         raise ValueError("Magic set artwork does not match set printings")
     if set(cards) != set(memberships) or any(cards[key]["setCodes"] != sorted(codes)

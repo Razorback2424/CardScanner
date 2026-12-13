@@ -25,6 +25,22 @@ final class BrowseFilterTests: XCTestCase {
 
     // MARK: Matching
 
+    func testIllustratorFilterUsesCompleteCreditAndCombinesWithOtherFilters() {
+        let set = set("artist-fixture", game: .magic)
+        var printing = card("1", set: set, variant: nil, finishes: ["foil", "nonfoil"])
+        printing.illustratorCredits = ["José Silva", "A. Lee"]
+        var samePrefix = card("2", set: set, variant: .foil)
+        samePrefix.illustratorCredits = ["José Silva Jr."]
+        let uncredited = card("3", set: set, variant: .foil)
+        let filters = CatalogBrowseFilters(variantIDs: ["foil"], illustrator: "Jose Silva", ownership: .owned)
+        let matches = filters.matchingPrintings(for: printing, isOwned: { $0.masterSetVariant == .foil })
+        XCTAssertEqual(matches.map(\.masterSetVariant), [.foil])
+        XCTAssertFalse(filters.matchesWithoutPrice(samePrefix, isOwned: true))
+        XCTAssertFalse(filters.matchesWithoutPrice(uncredited, isOwned: true))
+        XCTAssertEqual(filters.activeCount, 3)
+        XCTAssertFalse(filters.needsPrices)
+    }
+
     func testSetPriceScopeUsesSearchTierAndFinishBeforeResolvingPrices() {
         let set = set("a")
         let normal = card("1", set: set)
@@ -277,6 +293,38 @@ final class BrowseFilterTests: XCTestCase {
         XCTAssertFalse(filters.matchesWithoutPrice(first, isOwned: false))
     }
 
+    func testGameSearchShowsOneArtworkWithSeparatePrintRunPrices() throws {
+        func corsola(_ run: PokemonPrintRun) -> CatalogCardSummary {
+            .init(game: .pokemon, providerID: "neo2-37",
+                  setID: .init(game: .pokemon, providerID: "neo2", pokemonPrintRun: run),
+                  setName: "Neo Discovery", setCode: "N2", name: "Corsola", collectorNumber: "37",
+                  thumbnailURL: nil, imageURL: nil, masterSetVariant: .normal)
+        }
+        let first = corsola(.firstEdition)
+        let unlimited = corsola(.unlimited)
+        let ownership = CatalogOwnershipIndex(rows: [])
+        let quotes: [String: CatalogBrowseQuote] = [
+            first.id: .init(amount: 12, status: .priced),
+            unlimited.id: .init(amount: 4, status: .priced)
+        ]
+        let initial = CatalogBrowsePresentation.rows([unlimited], filters: .none, sort: .recommended,
+            sets: [], quotes: quotes, ownership: ownership, groupPokemonPrintRuns: true)
+        let combined = CatalogBrowsePresentation.rows([unlimited, first], filters: .none, sort: .recommended,
+            sets: [], quotes: quotes, ownership: ownership, groupPokemonPrintRuns: true)
+        XCTAssertEqual(combined.map(\.id), initial.map(\.id), "A later print run should join the existing tile")
+        let row = try XCTUnwrap(combined.first)
+        let ledger = CatalogFinishLedgerItem.rows(for: row.group, browseRow: row, ownedCounts: [:])
+        XCTAssertEqual(ledger.map(\.label), ["1st Edition", "Unlimited"])
+        XCTAssertEqual(ledger.map(\.summary), [first, unlimited])
+        XCTAssertEqual(ledger.map(\.amount), [12, 4])
+        XCTAssertEqual(row.representative, first)
+
+        let filters = CatalogBrowseFilters(pokemonPrintRuns: [.unlimited])
+        let filtered = CatalogBrowsePresentation.candidates([unlimited, first], filters: filters, ownership: ownership)
+        XCTAssertEqual(filtered, [unlimited])
+        XCTAssertEqual(CatalogCardDisplayGrouping.groups(for: [first, unlimited]).count, 2)
+    }
+
     func testPokemonMissingSearchExpandsFinishesWithoutAnExplicitFinishFilter() async throws {
         let set = set("base1")
         let holo = card("4", set: set, variant: .holo)
@@ -372,31 +420,17 @@ final class BrowseFilterTests: XCTestCase {
         openContinuation.finish()
     }
 
-    // MARK: Positions
-
-    func testSetWalkPositionAdvancesThroughCursorsThenSets() {
-        let start = CatalogSetWalkPosition.start
-        XCTAssertEqual(start.advanced(by: "p2", setCount: 2), CatalogSetWalkPosition(setIndex: 0, cursor: "p2"))
-        XCTAssertEqual(start.advanced(by: nil, setCount: 2), CatalogSetWalkPosition(setIndex: 1, cursor: nil))
-        XCTAssertNil(CatalogSetWalkPosition(setIndex: 1, cursor: "x").advanced(by: nil, setCount: 2))
-        XCTAssertEqual(CatalogSetWalkPosition(setIndex: 0, cursor: "x").skippingSet(setCount: 2)?.setIndex, 1)
-        XCTAssertNil(CatalogFilteredPager.setWalkStart(sets: []))
-    }
-
     // MARK: Pager
 
-    /// Builds a set walk over `pages[setID]`, recording each request.
-    private func walk(
-        _ sets: [CatalogSet], pages: [String: [[CatalogCardSummary]]], failing: Set<String> = [],
-        requests: @escaping (String) -> Void = { _ in }
-    ) -> (CatalogSetWalkPosition) async throws -> CatalogFilteredPager.Page<CatalogSetWalkPosition> {
-        CatalogFilteredPager.setWalkLoader(sets: sets) { set, cursor in
-            let id = set.catalogID.providerID
+    private func searchPages(
+        _ pages: [[CatalogCardSummary]], failing: Int? = nil,
+        requests: @escaping (Int) -> Void = { _ in }
+    ) -> (CatalogSearchPosition) async throws -> CatalogFilteredPager.Page<CatalogSearchPosition> {
+        CatalogFilteredPager.searchLoader { cursor in
             let index = Int(cursor ?? "0") ?? 0
-            requests("\(id)#\(index)")
-            if failing.contains("\(id)#\(index)") { throw PageFailure() }
-            let setPages = pages[id] ?? [[]]
-            return CatalogPage(items: setPages[index], nextCursor: index + 1 < setPages.count ? String(index + 1) : nil)
+            requests(index)
+            if failing == index { throw PageFailure() }
+            return CatalogPage(items: pages[index], nextCursor: index + 1 < pages.count ? String(index + 1) : nil)
         }
     }
 
@@ -405,29 +439,29 @@ final class BrowseFilterTests: XCTestCase {
         return [:]
     }
 
-    func testFillKeepsLoadingAcrossSetsUntilTargetMatchesArrive() async throws {
+    func testFillKeepsLoadingSearchPagesUntilTargetMatchesArrive() async throws {
         let a = set("a"), b = set("b"), c = set("c")
         let pages = [
-            "a": [[card("1", set: a, variant: .normal), card("2", set: a, variant: .holo)],
-                  [card("3", set: a, variant: .normal)]],
-            "b": [[card("1", set: b, variant: .holo)]],
-            "c": [[card("1", set: c, variant: .holo), card("2", set: c, variant: .holo)]],
+            [card("1", set: a, variant: .normal), card("2", set: a, variant: .holo)],
+            [card("3", set: a, variant: .normal)],
+            [card("1", set: b, variant: .holo)],
+            [card("1", set: c, variant: .holo), card("2", set: c, variant: .holo)],
         ]
-        var requested: [String] = []
+        var requested: [Int] = []
         var filters = CatalogBrowseFilters()
         filters.variantIDs = ["holo"]
         let fillResult = await CatalogFilteredPager.fill(
             from: .start, filters: filters, limits: .init(targetMatchCount: 2, maxPagesPerFill: 10),
-            loadPage: walk([a, b, c], pages: pages) { requested.append($0) },
+            loadPage: searchPages(pages) { requested.append($0) },
             isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
         let fill = try XCTUnwrap(fillResult)
-        XCTAssertEqual(fill.matches.map(\.id), [pages["a"]![0][1].id, pages["b"]![0][0].id])
-        XCTAssertEqual(requested, ["a#0", "a#1", "b#0"])
-        XCTAssertEqual(fill.position, CatalogSetWalkPosition(setIndex: 2, cursor: nil))
+        XCTAssertEqual(fill.matches.map(\.id), [pages[0][1].id, pages[2][0].id])
+        XCTAssertEqual(requested, [0, 1, 2])
+        XCTAssertEqual(fill.position, CatalogSearchPosition(cursor: "3"))
         XCTAssertFalse(fill.stoppedAtPageLimit)
 
         let restResult = await CatalogFilteredPager.fill(
-            from: fill.position, filters: filters, loadPage: walk([a, b, c], pages: pages),
+            from: fill.position, filters: filters, loadPage: searchPages(pages),
             isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
         let rest = try XCTUnwrap(restResult)
         XCTAssertEqual(rest.matches.count, 2)
@@ -436,52 +470,46 @@ final class BrowseFilterTests: XCTestCase {
 
     func testFillStopsAtPageCapSoSelectiveFiltersDoNotCrawlSilently() async throws {
         let sets = (0..<5).map { set("s\($0)") }
-        let pages = Dictionary(uniqueKeysWithValues: sets.map {
-            ($0.catalogID.providerID, [[card("1", set: $0, variant: .normal)]])
-        })
+        let pages = sets.map { [card("1", set: $0, variant: .normal)] }
         var filters = CatalogBrowseFilters()
         filters.variantIDs = ["masterBall"]
         let fillResult = await CatalogFilteredPager.fill(
             from: .start, filters: filters, limits: .init(targetMatchCount: 24, maxPagesPerFill: 3),
-            loadPage: walk(sets, pages: pages), isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
+            loadPage: searchPages(pages), isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
         let fill = try XCTUnwrap(fillResult)
         XCTAssertTrue(fill.matches.isEmpty)
         XCTAssertTrue(fill.stoppedAtPageLimit)
         XCTAssertEqual(fill.pagesLoaded, 3)
         XCTAssertEqual(fill.scannedCount, 3)
-        XCTAssertEqual(fill.position, CatalogSetWalkPosition(setIndex: 3, cursor: nil))
+        XCTAssertEqual(fill.position, CatalogSearchPosition(cursor: "3"))
         XCTAssertFalse(fill.isExhausted)
     }
 
-    func testFillOnlyWalksRestrictedSets() async throws {
+    func testFillExcludesSearchResultsOutsideRestrictedSets() async throws {
         let a = set("a"), b = set("b")
         var filters = CatalogBrowseFilters()
         filters.setIDs = [b.catalogID]
-        let sets = filters.restrictedSets([a, b])
-        var requested: [String] = []
         let fillResult = await CatalogFilteredPager.fill(
-            from: CatalogFilteredPager.setWalkStart(sets: sets), filters: filters,
-            loadPage: walk(sets, pages: ["a": [[card("1", set: a)]], "b": [[card("1", set: b)]]]) { requested.append($0) },
+            from: .start, filters: filters,
+            loadPage: searchPages([[card("1", set: a), card("1", set: b)]]),
             isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
         let fill = try XCTUnwrap(fillResult)
-        XCTAssertEqual(requested, ["b#0"])
         XCTAssertEqual(fill.matches.map(\.setID), [b.catalogID])
         XCTAssertTrue(fill.isExhausted)
     }
 
     func testFillKeepsPartialMatchesAndFailedPositionOnError() async throws {
         let a = set("a"), b = set("b")
-        let pages = ["a": [[card("1", set: a)]], "b": [[card("1", set: b)]]]
+        let pages = [[card("1", set: a)], [card("1", set: b)]]
         let fillResult = await CatalogFilteredPager.fill(
             from: .start, filters: CatalogBrowseFilters(ownership: .notOwned),
-            loadPage: walk([a, b], pages: pages, failing: ["b#0"]),
+            loadPage: searchPages(pages, failing: 1),
             isOwned: { _ in false }, resolvePrices: noPrices, isCurrent: { true })
         let fill = try XCTUnwrap(fillResult)
         XCTAssertEqual(fill.matches.count, 1)
         XCTAssertNotNil(fill.error)
-        XCTAssertEqual(fill.position, CatalogSetWalkPosition(setIndex: 1, cursor: nil))
+        XCTAssertEqual(fill.position, CatalogSearchPosition(cursor: "1"))
         XCTAssertFalse(fill.isExhausted)
-        XCTAssertNil(fill.position?.skippingSet(setCount: 2))
     }
 
     func testFillPricesOnlyCheapMatchesAndHoldsPendingBack() async throws {
@@ -496,7 +524,7 @@ final class BrowseFilterTests: XCTestCase {
         var priced: [String] = []
         let fillResult = await CatalogFilteredPager.fill(
             from: .start, filters: filters,
-            loadPage: walk([a], pages: ["a": [[cheap, pricey, unknown, normal]]]),
+            loadPage: searchPages([[cheap, pricey, unknown, normal]]),
             isOwned: { _ in false },
             resolvePrices: { cards in
                 priced = cards.map(\.id)
@@ -515,7 +543,7 @@ final class BrowseFilterTests: XCTestCase {
         var current = true
         let staleAfterLoad = await CatalogFilteredPager.fill(
             from: .start, filters: .none,
-            loadPage: { (_: CatalogSetWalkPosition) in
+            loadPage: { (_: CatalogSearchPosition) in
                 current = false
                 return .init(items: [self.card("1", set: a)], next: nil)
             },
@@ -526,7 +554,7 @@ final class BrowseFilterTests: XCTestCase {
         var filters = CatalogBrowseFilters()
         filters.price = .unpriced
         let staleAfterPricing = await CatalogFilteredPager.fill(
-            from: .start, filters: filters, loadPage: walk([a], pages: ["a": [[card("1", set: a)]]]),
+            from: .start, filters: filters, loadPage: searchPages([[card("1", set: a)]]),
             isOwned: { _ in false },
             resolvePrices: { cards in
                 current = false

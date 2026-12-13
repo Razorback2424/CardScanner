@@ -768,7 +768,7 @@ actor TCGCSVProductPriceSource {
         let fetched = result.value
         let snapshot = snapshots[groupKey].flatMap { $0.verifiedBuildID == fetched.verifiedBuildID && $0.isNewer(than: fetched) ? $0 : nil } ?? fetched
         guard snapshot.legacyPositiveOnly != true, isServable(snapshot) else { throw PriceQuoteError.providerUnavailable }
-        let hasCurrentCapture = PriceDisplay.freshness(asOf: snapshot.fetchedAt, now: now()) == .current
+        let hasCurrentCapture = PriceDisplay.freshness(asOf: snapshot.fetchedAt, source: .tcgCSV, now: now()) == .current
         guard matchesProduct(snapshot) else { throw PriceQuoteError.identityMismatch }
         let rows = snapshot.prices.filter { $0.productId == productID && $0.subTypeName == lane }
         guard rows.count <= 1 else { throw PriceQuoteError.identityMismatch }
@@ -882,7 +882,7 @@ actor TCGCSVProductPriceSource {
         // An older one would be shown as stale while its replacement downloads;
         // it waits for the check and stands in only if that check fails.
         let currentServable = servable.flatMap {
-            PriceDisplay.freshness(asOf: $0.fetchedAt, now: now()) == .current ? $0 : nil
+            PriceDisplay.freshness(asOf: $0.fetchedAt, source: .tcgCSV, now: now()) == .current ? $0 : nil
         }
         let immediateFallback = minimumFetchedAt == nil && !forceRefresh
             && !TCGCSVPriceMirror.awaitsRevalidation && (!waitForKnownBuild

@@ -132,7 +132,8 @@ public enum PokemonCatalogChangeClassifier {
             overall = .baselineMigration
         } else if classes.contains(.contentOnly)
                     || previousRelease?.checklistInputSHA256 != currentRelease.checklistInputSHA256
-                    || previousRelease?.cardRaritySHA256 != currentRelease.cardRaritySHA256 {
+                    || previousRelease?.cardRaritySHA256 != currentRelease.cardRaritySHA256
+                    || previousRelease?.cardIllustratorSHA256 != currentRelease.cardIllustratorSHA256 {
             overall = .contentOnly
         } else {
             overall = .none

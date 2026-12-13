@@ -15,6 +15,7 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
     /// Display rarity by lowercased provider card ID, authenticated by the
     /// release's `cardRaritySHA256`.
     public let cardRarities: [String: String]?
+    public let cardIllustrators: [String: String]?
 
     public init(
         schemaVersion: Int = PokemonCatalogSnapshot.currentSchemaVersion,
@@ -24,7 +25,8 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
         entries: [PokemonCatalogSnapshotEntry],
         checklists: [String: [PokemonCatalogCardSummary]],
         checklistInputs: [String: PokemonCatalogChecklistInput]? = nil,
-        cardRarities: [String: String]? = nil
+        cardRarities: [String: String]? = nil,
+        cardIllustrators: [String: String]? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.rulesVersion = rulesVersion
@@ -34,31 +36,43 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
         self.checklists = checklists
         self.checklistInputs = checklistInputs
         self.cardRarities = cardRarities
+        self.cardIllustrators = cardIllustrators
     }
 
-    /// Checklist inputs with each card's signed rarity attached. A release
-    /// without a rarity digest yields the inputs unchanged.
-    public func verifiedChecklistInputsWithRarity(for release: PokemonCatalogRelease) throws
+    /// Display credits travel separately from the older, byte-stable signed inputs.
+    public func verifiedChecklistInputsWithDisplayMetadata(for release: PokemonCatalogRelease) throws
         -> [String: PokemonCatalogChecklistInput] {
         let inputs = try verifiedChecklistInputs(for: release)
         let rarities = try verifiedCardRarities(for: release)
-        guard !rarities.isEmpty else { return inputs }
+        let illustrators = try verifiedDisplayTable(cardIllustrators, expected: release.cardIllustratorSHA256)
+        guard !rarities.isEmpty || !illustrators.isEmpty else { return inputs }
         return inputs.mapValues { input in
             PokemonCatalogChecklistInput(providerSet: input.providerSet, cards: input.cards.map {
-                $0.withRarity(rarities[$0.id.lowercased()])
+                let id = $0.id.lowercased()
+                return $0.withDisplayMetadata(rarity: rarities.isEmpty ? $0.rarity : rarities[id],
+                                              illustrator: illustrators[id])
             })
         }
     }
 
+    public func verifiedChecklistInputsWithRarity(for release: PokemonCatalogRelease) throws
+        -> [String: PokemonCatalogChecklistInput] {
+        try verifiedChecklistInputsWithDisplayMetadata(for: release)
+    }
+
     public func verifiedCardRarities(for release: PokemonCatalogRelease) throws -> [String: String] {
-        guard let expected = release.cardRaritySHA256 else {
-            guard cardRarities == nil else { throw PokemonCatalogCandidateValidationError.checklistInputsMismatch }
+        try verifiedDisplayTable(cardRarities, expected: release.cardRaritySHA256)
+    }
+
+    private func verifiedDisplayTable(_ table: [String: String]?, expected: String?) throws -> [String: String] {
+        guard let expected else {
+            guard table == nil else { throw PokemonCatalogCandidateValidationError.checklistInputsMismatch }
             return [:]
         }
-        guard let cardRarities, try PokemonCatalogCardRarities.digest(cardRarities) == expected else {
+        guard let table, try PokemonCatalogCardDisplayMetadata.digest(table) == expected else {
             throw PokemonCatalogCandidateValidationError.checklistInputsMismatch
         }
-        return cardRarities
+        return table
     }
 
     public func verifiedChecklistInputs(for release: PokemonCatalogRelease) throws -> [String: PokemonCatalogChecklistInput] {
@@ -90,12 +104,14 @@ public struct PokemonCatalogSnapshot: Codable, Equatable, Sendable {
     }
 }
 
-public enum PokemonCatalogCardRarities {
-    /// Rarity by lowercased provider card ID, from the inputs' own cards.
-    public static func table(_ inputs: [String: PokemonCatalogChecklistInput]) -> [String: String] {
+public enum PokemonCatalogCardDisplayMetadata {
+    /// Display-only data by lowercased provider card ID, from the inputs' own cards.
+    public static func table(
+        _ inputs: [String: PokemonCatalogChecklistInput], field: KeyPath<PokemonCatalogProviderCard, String?> = \.rarity
+    ) -> [String: String] {
         var table: [String: String] = [:]
         for card in inputs.values.flatMap(\.cards) {
-            if let rarity = card.rarity { table[card.id.lowercased()] = rarity }
+            if let value = card[keyPath: field] { table[card.id.lowercased()] = value }
         }
         return table
     }
@@ -104,6 +120,8 @@ public enum PokemonCatalogCardRarities {
         try SHA256.hash(data: PokemonCatalogJSON.encode(table)).map { String(format: "%02x", $0) }.joined()
     }
 }
+
+public typealias PokemonCatalogCardRarities = PokemonCatalogCardDisplayMetadata
 
 public struct PokemonCatalogChecklistInput: Codable, Equatable, Sendable {
     public let providerSet: PokemonCatalogProviderSet

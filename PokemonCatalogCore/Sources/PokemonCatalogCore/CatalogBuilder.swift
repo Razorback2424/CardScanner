@@ -480,11 +480,13 @@ public struct PokemonCatalogBuilder: Sendable {
                 }
             }
         }
-        // Rarity leaves the signed inputs (older apps re-encode them to check
-        // their digest) and travels in its own signed table.
-        let cardRarities = PokemonCatalogCardRarities.table(checklistInputs)
+        // Older apps re-encode the signed inputs to check their digest.
+        let cardRarities = PokemonCatalogCardDisplayMetadata.table(checklistInputs, field: \.rarity)
+        let cardIllustrators = PokemonCatalogCardDisplayMetadata.table(checklistInputs, field: \.illustrator)
         checklistInputs = checklistInputs.mapValues {
-            PokemonCatalogChecklistInput(providerSet: $0.providerSet, cards: $0.cards.map { $0.withRarity(nil) })
+            PokemonCatalogChecklistInput(providerSet: $0.providerSet, cards: $0.cards.map {
+                $0.withDisplayMetadata(rarity: nil, illustrator: nil)
+            })
         }
         let release = PokemonCatalogRelease(
             catalogKind: PokemonCatalogRelease.currentCatalogKind,
@@ -493,7 +495,8 @@ public struct PokemonCatalogBuilder: Sendable {
             sets: descriptors.sorted(by: descriptorSort),
             englishExclusions: englishExclusions,
             checklistInputSHA256: checklistInputs.isEmpty ? nil : try PokemonCatalogChecklistInput.digest(checklistInputs),
-            cardRaritySHA256: cardRarities.isEmpty ? nil : try PokemonCatalogCardRarities.digest(cardRarities)
+            cardRaritySHA256: cardRarities.isEmpty ? nil : try PokemonCatalogCardDisplayMetadata.digest(cardRarities),
+            cardIllustratorSHA256: cardIllustrators.isEmpty ? nil : try PokemonCatalogCardDisplayMetadata.digest(cardIllustrators)
         )
         try PokemonCatalogReleaseValidator.validate(
             release,
@@ -510,7 +513,8 @@ public struct PokemonCatalogBuilder: Sendable {
             entries: sortedEntries,
             checklists: checklists,
             checklistInputs: checklistInputs.isEmpty ? nil : checklistInputs,
-            cardRarities: cardRarities.isEmpty ? nil : cardRarities
+            cardRarities: cardRarities.isEmpty ? nil : cardRarities,
+            cardIllustrators: cardIllustrators.isEmpty ? nil : cardIllustrators
         )
         let classification = PokemonCatalogChangeClassifier.classify(
             previousRelease: request.activeRelease,

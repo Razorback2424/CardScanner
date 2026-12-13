@@ -65,6 +65,29 @@ final class DailyMarketFeedFreshnessTests: XCTestCase {
         XCTAssertEqual(display.availability(now: now), .stale)
     }
 
+    func testNormalizedPriceAndSortHintUseTheCaptureWindow() throws {
+        let now = Date(timeIntervalSinceReferenceDate: 820_000_000)
+        let captured = now.addingTimeInterval(-36 * hour)
+        let price = try XCTUnwrap(quote(1.25, capturedAt: captured).usablePrice)
+        let hint = SortPriceHint(price: 1.25, checkedAt: captured, source: .tcgCSV)
+
+        XCTAssertFalse(price.isStale(now: now))
+        XCTAssertTrue(hint.isFresh(now: now))
+        XCTAssertTrue(price.isStale(now: now.addingTimeInterval(1)))
+        XCTAssertFalse(hint.isFresh(now: now.addingTimeInterval(1)))
+        XCTAssertFalse(SortPriceHint(price: 1.25, checkedAt: captured, source: .scryfall).isFresh(now: now))
+    }
+
+    func testCurrentCaptureFromTwoCalendarDaysAgoUsesItsDate() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
+        let captured = try XCTUnwrap(calendar.date(from: .init(year: 2026, month: 12, day: 7, hour: 20)))
+        let now = captured.addingTimeInterval(35 * hour)
+
+        XCTAssertEqual(PriceDisplay.datedFreshnessLabel(asOf: captured, source: .tcgCSV, now: now, calendar: calendar),
+                       "Updated \(captured.formatted(date: .abbreviated, time: .omitted))")
+    }
+
     func testPortfolioBannerJudgesEachHoldingByItsOwnSource() {
         let now = Date(timeIntervalSinceReferenceDate: 820_000_000)
         func summary(_ quotes: [(Date, PriceSource)]) -> PortfolioSummary {

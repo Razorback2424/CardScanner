@@ -45,6 +45,8 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
     /// Authenticates the snapshot's card rarity table. Additive: older apps
     /// ignore both, and releases without it simply carry no rarity.
     public let cardRaritySHA256: String?
+    /// Authenticates the snapshot's optional illustrator credits.
+    public let cardIllustratorSHA256: String?
 
     public init(
         schemaVersion: Int = PokemonCatalogRelease.currentSchemaVersion,
@@ -54,7 +56,8 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
         sets: [PokemonCatalogSetDescriptor],
         englishExclusions: PokemonCatalogEnglishExclusions? = nil,
         checklistInputSHA256: String? = nil,
-        cardRaritySHA256: String? = nil
+        cardRaritySHA256: String? = nil,
+        cardIllustratorSHA256: String? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.catalogKind = catalogKind
@@ -64,6 +67,7 @@ public struct PokemonCatalogRelease: Codable, Equatable, Sendable {
         self.englishExclusions = englishExclusions
         self.checklistInputSHA256 = checklistInputSHA256
         self.cardRaritySHA256 = cardRaritySHA256
+        self.cardIllustratorSHA256 = cardIllustratorSHA256
     }
 }
 

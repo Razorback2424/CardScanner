@@ -151,6 +151,13 @@ enum LegacyResolvedCard: Identifiable, Sendable {
         }
     }
 
+    var illustrators: [String] {
+        switch self {
+        case let .pokemon(card, _): card.illustrators
+        case let .magic(card): card.illustrators
+        }
+    }
+
     var displayImageURL: URL? {
         switch self {
         case let .pokemon(card, _): return card.highImageURL

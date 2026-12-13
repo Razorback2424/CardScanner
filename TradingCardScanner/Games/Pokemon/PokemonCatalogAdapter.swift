@@ -501,7 +501,8 @@ actor PokemonCatalogEngine {
             ),
             variants: nil,
             pricing: nil,
-            variantsDetailed: nil
+            variantsDetailed: nil,
+            illustrator: card.artist
         )
     }
 
@@ -651,7 +652,8 @@ actor PokemonCatalogEngine {
             variants: card.variants,
             pricing: card.pricing,
             variantsDetailed: card.variantsDetailed,
-            projectedCatalogVariants: card.projectedCatalogVariants
+            projectedCatalogVariants: card.projectedCatalogVariants,
+            illustrator: card.illustrator
         )
         return .pokemon(signedCard.applyingAdditionalVariants(from: registry), setCode: setCode)
     }

@@ -368,6 +368,7 @@ struct PokemonTCGAPIService: PokemonBulkPriceSource, PokemonSecondarySetSource, 
         var providerUpdatedAtByCanonicalKey: [String: Date] = [:]
 
         while true {
+            ProviderRequestLog.record("setlist.page")
             let cardsURL = baseURL.appendingPathComponent("cards")
             guard var components = URLComponents(
                 url: cardsURL,

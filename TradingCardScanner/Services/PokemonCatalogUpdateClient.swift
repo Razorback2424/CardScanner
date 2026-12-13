@@ -218,7 +218,7 @@ actor PokemonCatalogUpdateClient {
             throw UpdateError.payloadTooLarge(bytes: data.count)
         }
         return try PokemonCatalogJSON.decode(PokemonCatalogCore.PokemonCatalogSnapshot.self, from: data)
-            .verifiedChecklistInputsWithRarity(for: release)
+            .verifiedChecklistInputsWithDisplayMetadata(for: release)
     }
 
     func resetConditionalState() {

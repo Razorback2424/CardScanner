@@ -651,6 +651,12 @@ actor BrowseCatalog: BrowseCatalogProviding {
         return MagicLocalBrowse(catalog: catalog)
     }
 
+    func illustratorNames(for game: CardGame, setIDs: Set<String>) async -> [String] {
+        await CatalogIllustrators.names(for: game, in: setIDs,
+            loadPokemonNames: { await self.checklistStore.illustratorNames(in: setIDs) },
+            loadMagic: { await self.localMagicBrowse()?.catalog })
+    }
+
     private func synchronizeMagicCatalogAuthority() async {
         guard let coordinator = magicCatalogCoordinator else { return }
         await coordinator.loadPersistedOrBundled()
@@ -1155,7 +1161,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 ? ""
                 : " (\(selected.map { "e:\($0)" }.joined(separator: " or ")))"
             let loaded = try await magicCards(
-                query: "name:\"\(escapedScryfall(providerQuery))\" lang:en game:paper\(setClause)",
+                query: "(name:\"\(escapedScryfall(providerQuery))\" or artist:\"\(escapedScryfall(providerQuery))\") lang:en game:paper\(setClause)",
                 cursor: cursor
             )
             installMagicPrices(loaded.prices, for: loaded.page.items)
@@ -1841,97 +1847,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
         // A long-lived Browse actor must recheck prices that arrived after a
         // set opened. In particular, a negative result is never permanent.
         let now = now()
-        for card in cards {
-            guard let checkedAt = sortPriceCheckedAt[card.id] else { continue }
-            if !TCGCSVPriceMirror.hasValidCapture(source: sortPriceSources[card.id], capturedAt: checkedAt, now: now) {
-                sortPriceCache[card.id] = nil
-                sortPriceEvidence[card.id] = nil
-                sortPriceSources[card.id] = nil
-                sortPriceCheckedAt[card.id] = nil
-                resolvedSortPrices.remove(card.id)
-                continue
-            }
-            let maxAge: TimeInterval = sortPriceCache[card.id] == nil
-                ? 6 * 60 * 60 : 24 * 60 * 60
-            let age = now.timeIntervalSince(checkedAt)
-            guard age < 0 || age >= maxAge || sortPriceEvidence[card.id]?.isStale(now: now) == true else { continue }
-            resolvedSortPrices.remove(card.id)
-            missingMappingSortPrices.remove(card.id)
-            printingReviewSortPrices.remove(card.id)
-        }
-
+        // Disk hints show before the shared quote store is ready.
+        let store = await applyCachedSortEvidence(for: cards, now: now, isCurrent: isCurrent, afterHints: emit)
         let cardsBySet = Dictionary(grouping: cards, by: \.setID.id)
-        for (setID, setCards) in cardsBySet {
-            // Mapping-owned prices must be revalidated against the current catalog.
-            // The provider already caches its daily snapshots; bare sort hints lack mapping evidence.
-            if let game = setCards.first?.game,
-               priceQuoteService.supportsStoredPrintingRefresh(for: game) { continue }
-            guard let cached = await cache.sortPrices(for: setID) else { continue }
-            let currentIDs = Set(setCards.map(\.id))
-            for (id, hint) in cached.value where currentIDs.contains(id) && isCurrent(id) {
-                guard TCGCSVPriceMirror.hasValidCapture(source: hint.source, capturedAt: hint.checkedAt, now: now) else { continue }
-                // A newer provider check may have disproved a persisted price.
-                // Do not resurrect that old ordering hint on this screen.
-                if resolvedSortPrices.contains(id),
-                   let checkedAt = sortPriceCheckedAt[id], checkedAt >= hint.checkedAt,
-                   sortPriceCache[id] == nil { continue }
-                if let date = sortPriceCheckedAt[id], date > hint.checkedAt { continue }
-                if sortPriceEvidence[id] != nil, sortPriceCheckedAt[id] == hint.checkedAt { continue }
-                sortPriceCache[id] = hint.price
-                sortPriceCheckedAt[id] = hint.checkedAt
-                sortPriceSources[id] = hint.source
-                sortPriceEvidence[id] = nil
-                if sortPriceRetries.contains(id) {
-                    // Retain last-known evidence while an explicit retry
-                    // checks the provider, even when this hint is still fresh.
-                    resolvedSortPrices.remove(id)
-                    unresolvedSortPrices.insert(id)
-                } else if hint.isFresh() {
-                    resolvedSortPrices.insert(id)
-                } else {
-                    resolvedSortPrices.remove(id)
-                }
-            }
-        }
-
         emit()
-        let store = await referenceQuoteStore()
         guard !Task.isCancelled else { return }
-        if let store {
-            let keysByCard = cards.map { ($0, CatalogQuoteKey.gridKeys(for: $0)) }
-            // A quote its own source later disproved stays last-known evidence
-            // elsewhere, but is not promoted to a current sort price here.
-            let quotes = await store.quotes(forKeys: Array(Set(keysByCard.flatMap { $0.1.map(\.rawValue) })), now: now,
-                                            excludingConfirmedMisses: true)
-            guard !Task.isCancelled else { return }
-            var overlaidQuote = false
-            for (card, keys) in keysByCard where isCurrent(card.id) {
-                let exact = keys.compactMap { quotes[$0.rawValue] }
-                guard let best = exact.max(by: { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }) else { continue }
-                if exact.count < keys.count, let previous = sortPriceCache[card.id],
-                   best.unitMarketPriceUSD < previous { continue }
-                if let prior = sortPriceEvidence[card.id] {
-                    guard best == prior || QuoteEvidenceOrdering.isNewer(best, than: prior, game: card.game, now: now) else { continue }
-                } else if let date = sortPriceCheckedAt[card.id] {
-                    let matchesHint = best.fetchedAt == date && best.unitMarketPriceUSD == sortPriceCache[card.id]
-                        && best.source == sortPriceSources[card.id]
-                    guard matchesHint || QuoteEvidenceOrdering.isNewer(best, thanHintCheckedAt: date, game: card.game) else { continue }
-                }
-                setSortPrice(best, for: card.id)
-                overlaidQuote = true
-                if !sortPriceRetries.contains(card.id), exact.count == keys.count,
-                   exact.allSatisfy({ !$0.isStale(now: now) }) {
-                    resolvedSortPrices.insert(card.id)
-                    unresolvedSortPrices.remove(card.id)
-                    missingMappingSortPrices.remove(card.id)
-                    printingReviewSortPrices.remove(card.id)
-                } else {
-                    resolvedSortPrices.remove(card.id)
-                    unresolvedSortPrices.insert(card.id)
-                }
-            }
-            if overlaidQuote { emit() }
-        }
 
         let pending = providerGroups(from: cards.filter { isCurrent($0.id) && !resolvedSortPrices.contains($0.id) },
                                      batchingMagic: await localMagicBrowse() != nil)
@@ -1992,15 +1912,17 @@ actor BrowseCatalog: BrowseCatalogProviding {
                         printingReviewSortPrices.remove(slot.id)
                         switch slot.resolution {
                         case let .priced(price, asOf, source):
+                            let completedAt = self.now()
                             missingMappingSortPrices.remove(slot.id)
                             let exact = slot.quotes.values.max { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }
                             let retained: NormalizedPrice? = sortPriceEvidence[slot.id].flatMap { previous in
                                 guard let exact, slot.quotes.count == 1, CatalogQuoteKey.gridKeys(for: summary).count == 1,
-                                      !QuoteEvidenceOrdering.isNewer(exact, than: previous, game: summary.game, now: now) else { return nil }
+                                      !QuoteEvidenceOrdering.isNewer(exact, than: previous, game: summary.game, now: completedAt) else { return nil }
                                 return previous
                             }
                             let shown = retained ?? exact
-                            if shown.map({ !$0.isStale(now: now) }) ?? SortPriceHint(price: price, checkedAt: asOf).isFresh() {
+                            let hint = SortPriceHint(price: price, checkedAt: asOf, source: source)
+                            if shown.map({ !$0.isStale(now: completedAt) }) ?? hint.isFresh(now: completedAt) {
                                 resolvedSortPrices.insert(slot.id)
                                 unresolvedSortPrices.remove(slot.id)
                             } else {
@@ -2036,6 +1958,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
                             unresolvedSortPrices.remove(slot.id)
                             sortPriceCache.removeValue(forKey: slot.id)
                             sortPriceEvidence[slot.id] = nil
+                            sortPriceSources[slot.id] = nil
                             sortPriceCheckedAt[slot.id] = .now
                         case .unresolved:
                             missingMappingSortPrices.remove(slot.id)
@@ -2189,6 +2112,127 @@ actor BrowseCatalog: BrowseCatalogProviding {
             }
         }
         return groups
+    }
+
+    /// Applies everything already on the device, with no provider request:
+    /// saved ordering hints and the reference quote store. Returns the store
+    /// so the network pass can persist what it learns.
+    private func applyCachedSortEvidence(
+        for cards: [CatalogCardSummary], now: Date, isCurrent: (String) -> Bool,
+        afterHints: () -> Void = {}
+    ) async -> ReferenceQuoteStore? {
+        for card in cards {
+            guard let checkedAt = sortPriceCheckedAt[card.id] else { continue }
+            if !TCGCSVPriceMirror.hasValidCapture(source: sortPriceSources[card.id], capturedAt: checkedAt, now: now) {
+                sortPriceCache[card.id] = nil
+                sortPriceEvidence[card.id] = nil
+                sortPriceSources[card.id] = nil
+                sortPriceCheckedAt[card.id] = nil
+                resolvedSortPrices.remove(card.id)
+                continue
+            }
+            let age = now.timeIntervalSince(checkedAt)
+            let isFresh: Bool
+            if let price = sortPriceCache[card.id] {
+                let hint = SortPriceHint(price: price, checkedAt: checkedAt, source: sortPriceSources[card.id])
+                isFresh = hint.isFresh(now: now) && sortPriceEvidence[card.id]?.isStale(now: now) != true
+            } else {
+                isFresh = age >= 0 && age < 6 * 60 * 60
+            }
+            guard !isFresh else { continue }
+            resolvedSortPrices.remove(card.id)
+            missingMappingSortPrices.remove(card.id)
+            printingReviewSortPrices.remove(card.id)
+        }
+
+        let cardsBySet = Dictionary(grouping: cards, by: \.setID.id)
+        for (setID, setCards) in cardsBySet {
+            // Mapping-owned prices must be revalidated against the current catalog.
+            // The provider already caches its daily snapshots; bare sort hints lack mapping evidence.
+            if let game = setCards.first?.game,
+               priceQuoteService.supportsStoredPrintingRefresh(for: game) { continue }
+            guard let cached = await cache.sortPrices(for: setID) else { continue }
+            let currentIDs = Set(setCards.map(\.id))
+            for (id, hint) in cached.value where currentIDs.contains(id) && isCurrent(id) {
+                guard TCGCSVPriceMirror.hasValidCapture(source: hint.source, capturedAt: hint.checkedAt, now: now) else { continue }
+                // A newer provider check may have disproved a persisted price.
+                // Do not resurrect that old ordering hint on this screen.
+                if resolvedSortPrices.contains(id),
+                   let checkedAt = sortPriceCheckedAt[id], checkedAt >= hint.checkedAt,
+                   sortPriceCache[id] == nil { continue }
+                if let date = sortPriceCheckedAt[id], date > hint.checkedAt { continue }
+                if sortPriceEvidence[id] != nil, sortPriceCheckedAt[id] == hint.checkedAt { continue }
+                sortPriceCache[id] = hint.price
+                sortPriceCheckedAt[id] = hint.checkedAt
+                sortPriceSources[id] = hint.source
+                sortPriceEvidence[id] = nil
+                if sortPriceRetries.contains(id) {
+                    // Retain last-known evidence while an explicit retry
+                    // checks the provider, even when this hint is still fresh.
+                    resolvedSortPrices.remove(id)
+                    unresolvedSortPrices.insert(id)
+                } else if hint.isFresh(now: now) {
+                    resolvedSortPrices.insert(id)
+                    unresolvedSortPrices.remove(id)
+                } else {
+                    resolvedSortPrices.remove(id)
+                }
+            }
+        }
+
+        afterHints()
+        let store = await referenceQuoteStore()
+        guard !Task.isCancelled else { return nil }
+        if let store {
+            let keysByCard = cards.map { ($0, CatalogQuoteKey.gridKeys(for: $0)) }
+            // A quote its own source later disproved stays last-known evidence
+            // elsewhere, but is not promoted to a current sort price here.
+            let quotes = await store.quotes(forKeys: Array(Set(keysByCard.flatMap { $0.1.map(\.rawValue) })), now: now,
+                                            excludingConfirmedMisses: true)
+            guard !Task.isCancelled else { return store }
+            for (card, keys) in keysByCard where isCurrent(card.id) {
+                let exact = keys.compactMap { quotes[$0.rawValue] }
+                guard let best = exact.max(by: { $0.unitMarketPriceUSD < $1.unitMarketPriceUSD }) else { continue }
+                if exact.count < keys.count, let previous = sortPriceCache[card.id],
+                   best.unitMarketPriceUSD < previous { continue }
+                if let prior = sortPriceEvidence[card.id] {
+                    guard best == prior || QuoteEvidenceOrdering.isNewer(best, than: prior, game: card.game, now: now) else { continue }
+                } else if let date = sortPriceCheckedAt[card.id] {
+                    let matchesHint = best.fetchedAt == date && best.unitMarketPriceUSD == sortPriceCache[card.id]
+                        && best.source == sortPriceSources[card.id]
+                    guard matchesHint || QuoteEvidenceOrdering.isNewer(best, thanHintCheckedAt: date, game: card.game) else { continue }
+                }
+                setSortPrice(best, for: card.id)
+                if !sortPriceRetries.contains(card.id), exact.count == keys.count,
+                   exact.allSatisfy({ !$0.isStale(now: now) }) {
+                    resolvedSortPrices.insert(card.id)
+                    unresolvedSortPrices.remove(card.id)
+                    missingMappingSortPrices.remove(card.id)
+                    printingReviewSortPrices.remove(card.id)
+                } else {
+                    resolvedSortPrices.remove(card.id)
+                    unresolvedSortPrices.insert(card.id)
+                }
+            }
+        }
+        return store
+    }
+
+    /// Prices the device already holds for these cards, without any provider
+    /// request. Browse shows these at once; only cards this leaves unresolved
+    /// need a network check.
+    func cachedSortPriceUpdate(for cards: [CatalogCardSummary]) async -> CatalogPriceUpdate {
+        for game in Set(cards.map(\.game)) {
+            await synchronizeGameBrowseAuthority(for: game)
+        }
+        let cards = cards.filter { summary in
+            gameBrowseAdapters.adapter(for: summary.game).map { $0.generation == summary.catalogGeneration } ?? true
+        }
+        guard !cards.isEmpty, !Task.isCancelled else {
+            return CatalogPriceUpdate(prices: [:], resolvedIDs: [], unresolvedIDs: [])
+        }
+        _ = await applyCachedSortEvidence(for: cards, now: now(), isCurrent: { _ in true })
+        return currentPriceUpdate(for: cards)
     }
 
     private func currentPriceUpdate(for cards: [CatalogCardSummary]) -> CatalogPriceUpdate {
@@ -2409,10 +2453,10 @@ actor BrowseCatalog: BrowseCatalogProviding {
             let needsBulk: Bool
             switch exact.resolution {
             case .priced:
-                // The set-wide list is older than the per-card source (its
-                // provider dates lag by weeks), so it cannot improve on an
-                // exact quote, stale or not. Skip that download.
-                needsBulk = false
+                // A current exact quote is final. An older one stays, but a
+                // set list already on the device may hold stronger evidence.
+                let current = exact.quotes.values.contains { !$0.isStale(now: now()) }
+                needsBulk = !current
             case .unresolved, .noUSDQuote: needsBulk = true
             case .mappingMissing, .printingNeedsReview: needsBulk = false
             }
@@ -2428,26 +2472,76 @@ actor BrowseCatalog: BrowseCatalogProviding {
     private func loadPokemonBulkFallbacks(_ fallbacks: [PokemonBulkFallback], request: UUID) async -> SortPriceGroupResult {
         let active = fallbacks.filter { activeSortPriceSlots[request]?.contains($0.summary.id) == true }
         guard let first = active.first, !Task.isCancelled else { return .init(slots: []) }
-        await preparePokemonBulkPrices(for: [first.summary])
+        let setID = first.summary.setID.providerID
+        // Only a card with no exact quote justifies downloading a set list. A
+        // card with an older exact quote consults a list already on the device.
+        let mayDownload = active.contains { $0.exact.quotes.isEmpty }
+        let snapshot: PokemonBulkSnapshot?
+        if mayDownload {
+            await preparePokemonBulkPrices(for: [first.summary])
+            snapshot = pokemonBulkPriceCache[setID.lowercased()]
+        } else {
+            snapshot = await cachedPokemonBulkSnapshot(setID: setID)
+        }
         guard !Task.isCancelled else { return .init(slots: []) }
-        let snapshot = pokemonBulkPriceCache[first.summary.setID.providerID.lowercased()]
+        let checkedAt = now()
 
         return SortPriceGroupResult(slots: active.map { fallback in
             let summary = fallback.summary
-            if let snapshot, let price = snapshot.value.price(for: summary.providerID, variant: summary.masterSetVariant) {
-                // Date the price by the provider's own update, not by when the
-                // list was downloaded, so an old list shows as stale.
-                let asOf = min(snapshot.storedAt, snapshot.value.providerUpdatedAt(for: summary.providerID) ?? snapshot.storedAt)
-                return SortPriceSlot(id: summary.id, resolution: .priced(price, asOf: asOf, source: .tcgplayer))
+            let exact = fallback.exact
+            if let snapshot, let candidate = Self.bulkQuote(in: snapshot, for: summary),
+               bulkQuoteWins(candidate, over: fallback, now: checkedAt) {
+                return SortPriceSlot(id: summary.id,
+                    resolution: .priced(candidate.unitMarketPriceUSD, asOf: candidate.effectiveAsOf, source: .tcgplayer),
+                    misses: exact.misses)
             }
-            guard fallback.exact.resolution == .noUSDQuote else { return fallback.exact }
+            guard exact.resolution == .noUSDQuote else { return exact }
             // The exact provider's miss is conclusive only when a current
             // set snapshot also covers the requested printing and finish.
             let confirmed = snapshot?.isFresh == true
                 && snapshot?.value.covers(providerID: summary.providerID, variant: summary.masterSetVariant) == true
             return SortPriceSlot(id: summary.id, resolution: confirmed ? .noUSDQuote : .unresolved,
-                                 quotes: fallback.exact.quotes)
+                                 quotes: exact.quotes, misses: exact.misses)
         })
+    }
+
+    /// A set-list price as evidence. Dated by the provider's own update; a
+    /// price with no provider date is never presented, because its download
+    /// time says nothing about how current the market price is.
+    private static func bulkQuote(in snapshot: PokemonBulkSnapshot, for summary: CatalogCardSummary) -> NormalizedPrice? {
+        guard let amount = snapshot.value.price(for: summary.providerID, variant: summary.masterSetVariant),
+              let updated = snapshot.value.providerUpdatedAt(for: summary.providerID) else { return nil }
+        let quote = NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: summary.masterSetVariant.flatMap(PokemonBulkPriceMap.listingKey(for:)) ?? "set-list",
+            sourceUpdatedAt: min(updated, snapshot.storedAt), fetchedAt: snapshot.storedAt)
+        return quote.isUsableUSD ? quote : nil
+    }
+
+    /// Stronger evidence wins, never merely the latest download: the exact
+    /// answer, then evidence this screen already showed, each compared with
+    /// `QuoteEvidenceOrdering`. The exact answer's confirmed misses travel
+    /// with the slot either way, so the quote store keeps them.
+    private func bulkQuoteWins(_ candidate: NormalizedPrice, over fallback: PokemonBulkFallback, now: Date) -> Bool {
+        let id = fallback.summary.id
+        for quote in fallback.exact.quotes.values
+        where !QuoteEvidenceOrdering.isNewer(candidate, than: quote, game: .pokemon, now: now) { return false }
+        if let saved = sortPriceEvidence[id] {
+            return QuoteEvidenceOrdering.isNewer(candidate, than: saved, game: .pokemon, now: now)
+        }
+        if sortPriceCache[id] != nil, let hintDate = sortPriceCheckedAt[id] {
+            return QuoteEvidenceOrdering.isNewer(candidate, thanHintCheckedAt: hintDate, game: .pokemon)
+        }
+        return true
+    }
+
+    /// A set list already on the device (memory or disk), without a download.
+    private func cachedPokemonBulkSnapshot(setID: String) async -> PokemonBulkSnapshot? {
+        let key = setID.lowercased()
+        if let cached = pokemonBulkPriceCache[key] { return cached }
+        guard let persisted = await cache.pokemonBulkPrices(for: setID), persisted.value.isStage4Compatible else { return nil }
+        let snapshot = PokemonBulkSnapshot(value: persisted.value, storedAt: persisted.storedAt)
+        pokemonBulkPriceCache[key] = snapshot
+        return snapshot
     }
 
     /// Resolve and fetch one bulk map per TCGdex set for fallback and catalog-health checks.
@@ -2496,11 +2590,14 @@ actor BrowseCatalog: BrowseCatalogProviding {
               !PokemonVariantRules.requiresPhysicalReview(cardID: summary.providerID, variant: variant),
               let lane = PokemonBulkPriceMap.listingKey(for: variant),
               let snapshot = pokemonBulkPriceCache[setID.lowercased()],
-              let amount = snapshot.value.price(for: summary.providerID, variant: variant)
+              let amount = snapshot.value.price(for: summary.providerID, variant: variant),
+              // Without the provider's date the download time would pass
+              // for a current market price.
+              let updated = snapshot.value.providerUpdatedAt(for: summary.providerID)
         else { return nil }
         let quote = NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD",
             source: .tcgplayer, sourceVariantID: lane,
-            sourceUpdatedAt: snapshot.value.providerUpdatedAt(for: summary.providerID), fetchedAt: snapshot.storedAt)
+            sourceUpdatedAt: min(updated, snapshot.storedAt), fetchedAt: snapshot.storedAt)
         return quote.isUsableUSD && !quote.isStale() ? quote : nil
     }
 
@@ -3016,6 +3113,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
     nonisolated static func magicSummary(_ card: ScryfallCard, in set: CatalogSet) -> CatalogCardSummary {
         let evidence = card.magicTreatmentEvidence
+        let illustrators = card.illustrators
         return CatalogCardSummary(
                 game: .magic,
                 providerID: card.id,
@@ -3031,7 +3129,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
                 ),
                 magicTreatmentQualifiers: evidence.qualifiers,
                 magicFinishIDs: card.finishes,
-                printingReleaseDate: card.releaseDate
+                printingReleaseDate: card.releaseDate,
+                illustratorCredits: illustrators.isEmpty ? nil : illustrators
         )
     }
 

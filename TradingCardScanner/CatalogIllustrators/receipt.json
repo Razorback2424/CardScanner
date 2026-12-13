@@ -1,0 +1,18 @@
+{
+  "magic": {
+    "capture": {
+      "sha256": {
+        "default-cards.jsonl.gz": "9702a96600ad4368a292a41a5eae1d28d500e9e813b58551fe3bb8b8ae264a3a",
+        "migrations.json": "d5d9c5c9f6c5a7b51b98eca961898e25bd3318bc6fb8c6b82a44afdff575ce0d",
+        "sets.json": "58d0e95c74783a043cc54ca37e5ea57945103be4a86d15d09d32c63b0eeabefc"
+      },
+      "updated_at": "2026-12-03T22:06:58.044+00:00"
+    },
+    "source": "https://scryfall.com/docs/api/bulk-data"
+  },
+  "pokemon": {
+    "archiveSHA256": "4721b71ff4c02b57fecf6de0965608d19fb53a4e791aa551857fa37e2d934373",
+    "commit": "110917524aefd6eee70d40e008e73bf629c227ff",
+    "source": "https://github.com/tcgdex/cards-database"
+  }
+}

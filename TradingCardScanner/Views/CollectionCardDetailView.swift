@@ -578,8 +578,10 @@ private struct CollectionCardDetailContent: View {
 
     private var cardIdentitySection: some View {
         VStack(alignment: .leading, spacing: 6) {
+            let loadedCredits = gradedCatalogCard?.illustrators ?? shareCatalogCard?.illustrators ?? []
+            let credits = loadedCredits.isEmpty ? catalogSummary?.illustrators ?? [] : loadedCredits
             CardDetailIdentityHeader(name: card.name, setName: card.setName, designation: printingDesignation,
-                rarity: card.rarity, setLinkID: "collection-set-link", accent: artworkAccent) {
+                rarity: card.rarity, setLinkID: "collection-set-link", accent: artworkAccent, illustrators: credits) {
                 setDestination
             }
 
@@ -1847,6 +1849,7 @@ struct CardDetailIdentityHeader<SetDestination: View>: View {
     /// Colour sampled from the card's artwork. Ties the set name to the card
     /// instead of a fixed app tint; falls back to the app tint while loading.
     var accent: ArtworkAccent? = nil
+    var illustrators: [String] = []
     @ViewBuilder let setDestination: () -> SetDestination
 
     var body: some View {
@@ -1886,6 +1889,11 @@ struct CardDetailIdentityHeader<SetDestination: View>: View {
                     .font(.title3.weight(.bold))
                     .fontWidth(.expanded)
                     .foregroundStyle(.primary)
+            }
+            if !illustrators.isEmpty {
+                Text("Illustrated by \(illustrators.formatted(.list(type: .and)))")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
         }
         .foregroundStyle(.primary)
