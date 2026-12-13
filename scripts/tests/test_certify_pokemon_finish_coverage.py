@@ -912,6 +912,28 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 _, rows = self.batch()
                 self.assertIn(("sample-001", "normalNeedsReview"), [(row["identity"], row["reason"]) for row in rows])
 
+    def test_reviewed_product_match_binds_only_the_title_number_and_lanes_the_reviewer_saw(self):
+        cards = {"sample-1": {"name": "Grass Energy", "number": "1", "checklist": ["normal", "reverse"]}}
+        product = {"productId": 31, "name": "Basic Grass Energy - 001", "number": "001",
+                   "subtypes": ["Normal", "Reverse Holofoil"]}
+        match = {31: {"cardID": "sample-1", "title": "Basic Grass Energy - 001", "number": "001",
+                      "lanes": ["Normal", "Reverse Holofoil"]}}
+        comparison = coverage.compare(cards, {}, {"1": [product]})
+        self.assertEqual(comparison["market:product:31"]["status"], "unmatched", "The name matcher cannot read it")
+        comparison = coverage.compare(cards, {}, {"1": [product]}, product_matches=match)
+        self.assertEqual((comparison["sample-1"]["status"], comparison["sample-1"]["market"]),
+                         ("agree", ["normal", "reverse"]))
+        self.assertNotIn("market:product:31", comparison)
+        for label, changed in {"title": dict(product, name="Basic Grass Energy - 001 (Holo)"),
+                               "number": dict(product, number="002"),
+                               "lanes": dict(product, subtypes=["Holofoil", "Normal", "Reverse Holofoil"])}.items():
+            with self.subTest(label):
+                comparison = coverage.compare(cards, {}, {"1": [changed]}, product_matches=match)
+                self.assertNotEqual(comparison["sample-1"]["status"], "agree")
+        other = {31: dict(match[31], cardID="sample-9")}
+        comparison = coverage.compare(cards, {}, {"1": [product]}, product_matches=other)
+        self.assertIn("market:product:31", comparison, "A card at another number is never bound")
+
     def test_reviewed_holo_only_skips_a_recorded_other_set_look_alike(self):
         look_alike = {"otherSetLookAlikes": {"900": "001/009"}, "printedTotal": "4"}
         self.reviewed_holo_only_setup(entry=look_alike, deck=[("Example One - 1/9", "001/009")])

@@ -42222,6 +42222,1774 @@
         }
       },
       "reviewedAt": "2026-12-13"
+    },
+    "det1": {
+      "tcgplayerGroupID": 2409,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/det1/2026-12-13/report.json",
+      "cards": {
+        "det1-1": [
+          "holo"
+        ],
+        "det1-2": [
+          "holo"
+        ],
+        "det1-3": [
+          "holo"
+        ],
+        "det1-4": [
+          "holo"
+        ],
+        "det1-5": [
+          "holo"
+        ],
+        "det1-6": [
+          "holo"
+        ],
+        "det1-7": [
+          "holo"
+        ],
+        "det1-8": [
+          "holo"
+        ],
+        "det1-9": [
+          "holo"
+        ],
+        "det1-10": [
+          "holo"
+        ],
+        "det1-11": [
+          "holo"
+        ],
+        "det1-12": [
+          "holo"
+        ],
+        "det1-13": [
+          "holo"
+        ],
+        "det1-14": [
+          "holo"
+        ],
+        "det1-15": [
+          "holo"
+        ],
+        "det1-16": [
+          "holo"
+        ],
+        "det1-17": [
+          "holo"
+        ],
+        "det1-18": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "det1-1": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-10": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-11": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-12": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-13": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-14": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-15": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-16": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-17": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-18": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-2": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-3": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-4": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-5": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-6": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-7": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-8": {
+          "removed": [
+            "normal"
+          ]
+        },
+        "det1-9": {
+          "removed": [
+            "normal"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    "xy5": {
+      "tcgplayerGroupID": 1509,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/xy5/2026-12-13/report.json",
+      "cards": {
+        "xy5-1": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-2": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-3": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-4": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-5": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-6": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-7": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-8": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-9": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-10": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-11": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-12": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-13": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-14": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-15": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-16": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-17": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-18": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-19": [
+          "holo"
+        ],
+        "xy5-20": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-21": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-22": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-23": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-24": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-25": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-26": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-27": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-28": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-29": [
+          "holo"
+        ],
+        "xy5-30": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-31": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-32": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-33": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-34": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-35": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-36": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-37": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-38": [
+          "holo"
+        ],
+        "xy5-39": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-40": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-41": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-42": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-43": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-44": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "xy5-45": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-46": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-47": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-48": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-49": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-50": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-51": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-52": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-53": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-54": [
+          "holo"
+        ],
+        "xy5-55": [
+          "holo"
+        ],
+        "xy5-56": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "xy5-57": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-58": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-59": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-60": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-61": [
+          "holo",
+          "normal",
+          "reverse"
+        ],
+        "xy5-62": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-63": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-64": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-65": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-66": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-67": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-68": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-69": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-70": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-71": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-72": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-73": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-74": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-75": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-76": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-77": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-78": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-79": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-80": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-81": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-82": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-83": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-84": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-85": [
+          "holo"
+        ],
+        "xy5-86": [
+          "holo"
+        ],
+        "xy5-87": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-88": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-89": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-90": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-91": [
+          "holo"
+        ],
+        "xy5-92": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-93": [
+          "holo"
+        ],
+        "xy5-94": [
+          "holo"
+        ],
+        "xy5-95": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-96": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-97": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-98": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-99": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-100": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-101": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-102": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-103": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-104": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-105": [
+          "holo"
+        ],
+        "xy5-106": [
+          "holo"
+        ],
+        "xy5-107": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-108": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-109": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-110": [
+          "holo",
+          "reverse"
+        ],
+        "xy5-111": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-112": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-113": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-114": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-115": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-116": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-117": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-118": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-119": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-120": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-121": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-122": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-123": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-124": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-125": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-126": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-127": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-128": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-129": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-130": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-131": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-132": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-133": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-134": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-135": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-136": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-137": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-138": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-139": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-140": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-141": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-142": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-143": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-144": [
+          "normal",
+          "reverse"
+        ],
+        "xy5-145": [
+          "holo"
+        ],
+        "xy5-146": [
+          "holo"
+        ],
+        "xy5-147": [
+          "holo"
+        ],
+        "xy5-148": [
+          "holo"
+        ],
+        "xy5-149": [
+          "holo"
+        ],
+        "xy5-150": [
+          "holo"
+        ],
+        "xy5-151": [
+          "holo"
+        ],
+        "xy5-152": [
+          "holo"
+        ],
+        "xy5-153": [
+          "holo"
+        ],
+        "xy5-154": [
+          "holo"
+        ],
+        "xy5-155": [
+          "holo"
+        ],
+        "xy5-156": [
+          "holo"
+        ],
+        "xy5-157": [
+          "holo"
+        ],
+        "xy5-158": [
+          "holo"
+        ],
+        "xy5-159": [
+          "holo"
+        ],
+        "xy5-160": [
+          "holo"
+        ],
+        "xy5-161": [
+          "holo"
+        ],
+        "xy5-162": [
+          "holo"
+        ],
+        "xy5-163": [
+          "holo"
+        ],
+        "xy5-164": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "xy5-1": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-10": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-100": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-101": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-102": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-103": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-104": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-105": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-106": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-107": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-108": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-109": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-11": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-110": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-111": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-112": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-113": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-114": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-115": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-116": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-117": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-118": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-119": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-12": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-120": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-121": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-122": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-123": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-124": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-125": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-126": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-127": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-128": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-129": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-13": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-130": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-131": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-132": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-133": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-134": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-135": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-136": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-137": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-138": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-139": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-14": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-140": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-141": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-142": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-143": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-144": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-145": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-146": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-147": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-148": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-149": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-15": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-150": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-151": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-152": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-153": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-154": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-155": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-156": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-157": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-158": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-159": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-16": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-160": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-161": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-162": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-163": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-164": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-17": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-18": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-19": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-2": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-20": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-21": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-22": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-23": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-24": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-25": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-26": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-27": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-28": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-29": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-3": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-30": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-31": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-32": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-33": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-34": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-35": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-36": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-37": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-38": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-39": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-4": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-40": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-41": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-42": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-43": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-44": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "xy5-45": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-46": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-47": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-48": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-49": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-5": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-50": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-51": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-52": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-53": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-54": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-55": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-56": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "xy5-57": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-58": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-59": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-6": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-60": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-61": {
+          "added": [
+            "holo",
+            "reverse"
+          ]
+        },
+        "xy5-62": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-63": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-64": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-65": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-66": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-67": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-68": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-69": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-7": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-70": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-71": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-72": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-73": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-74": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-75": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-76": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-77": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-78": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-79": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-8": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-80": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-81": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-82": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-83": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-84": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-85": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-86": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-87": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-88": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-89": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-9": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-90": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-91": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-92": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-93": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-94": {
+          "added": [
+            "holo"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-95": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-96": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-97": {
+          "added": [
+            "holo",
+            "reverse"
+          ],
+          "removed": [
+            "normal"
+          ]
+        },
+        "xy5-98": {
+          "added": [
+            "reverse"
+          ]
+        },
+        "xy5-99": {
+          "added": [
+            "reverse"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-13"
     }
   }
 }

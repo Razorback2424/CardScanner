@@ -537,6 +537,31 @@ as their own products and variants. Three cases are decided:
   so there is no market evidence to check. They close once product matching
   lands.
 
+### Reviewed product match (`reviewed-product-match`, 2026-12-13)
+
+- **The problem.** Some TCGplayer titles defeat the name matcher even though
+  the product is plainly the card: "Basic Grass Energy - 001" for Grass
+  Energy, "Mew Star" for Mew ★, a Delta Species Ditto titled with its
+  disguise, or a printed number inside the title.
+- **Decision** (approved by Sean 2026-12-13; research U1, U2, U3/F4 and F3).
+  A reviewed entry binds one product ID to the card at the same printed
+  number in the set's own group. It binds only while the captured title,
+  number and exact lane set equal what the reviewer saw. Every lane must be
+  Normal, Holofoil or Reverse Holofoil, so a parallel can never stand in for
+  a standard finish.
+- **Left out:**
+  - 19 products with no price rows in the capture (no lane evidence; see
+    decision C7);
+  - the eight Mega Evolution energies 009 to 016, which the checklist does
+    not list;
+  - the eight SVE energies 009 to 016, whose Holofoil lane is the Prismatic
+    Evolutions print, plus sve-006;
+  - the 28 Unseen Forces Unown, which wait on the shared `exu` group decision.
+- **Result** (same capture). 76 products bind and 152 rows close. 25 cards
+  that were unmatched now show their real gap, mostly a stamped or parallel
+  finish with no product. Detective Pikachu (det1) and Primal Clash (xy5)
+  certify.
+
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
 - **The problem.** In Dark Explorers, Dragons Exalted, Plasma Blast, Team Up,

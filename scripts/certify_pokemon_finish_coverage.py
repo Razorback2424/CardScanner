@@ -275,6 +275,8 @@ class FinishEvidence:
     market_title_labels: dict | None = None
     # The set's printed total. A product whose printed number states another total is a different card.
     official_count: int | None = None
+    # Reviewed product ID → card binding for products whose title the name matcher cannot read.
+    product_matches: dict | None = None
 
     def require_signed_review_closed(self):
         open_reviews = sorted(
@@ -338,6 +340,30 @@ def market_title_label_scope(root, set_id, group_id):
     return {**scope, "id": rule["id"], "decision": rule["decision"], "sources": rule["sources"]}
 
 
+def reviewed_product_match_scope(root, set_id, group_id):
+    """This set's reviewed product matches: product ID → the card it is, with the exact captured title,
+    number and lanes the reviewer saw. A product binds only while all three are unchanged."""
+    path = root / CONVENTIONS
+    if group_id is None or not path.is_file():
+        return None
+    rule = read_json(path).get("reviewedProductMatches")
+    if not rule:
+        return None
+    if not rule.get("id") or not rule.get("decision") or not rule.get("sources"):
+        raise ValueError("Invalid reviewed product matches")
+    products = {}
+    for product_id, entry in rule["products"].items():
+        if entry.get("setID") != set_id:
+            continue
+        if (not product_id.isdigit() or entry.get("groupID") != group_id or not entry.get("cardID")
+                or not entry.get("title") or not entry.get("number") or not entry.get("lanes")
+                or any(lane not in ("Normal", "Holofoil", "Reverse Holofoil") for lane in entry["lanes"])
+                or entry["lanes"] != sorted(set(entry["lanes"]))):
+            raise ValueError(f"Invalid reviewed product match {product_id} for {set_id}")
+        products[int(product_id)] = entry
+    return {"id": rule["id"], "products": products} if products else None
+
+
 def require_market_title_label_group(groups, scope):
     names = [g["name"] for g in groups if g["groupId"] == scope["groupID"]]
     if names != [scope["groupName"]]:
@@ -389,6 +415,9 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     scope = delta_species_title_scope(root, set_id, name, group_id)
     ecard_scope = ecard_holo_title_scope(root, set_id, name, group_id)
     label_scope = market_title_label_scope(root, set_id, group_id)
+    match_scope = reviewed_product_match_scope(root, set_id, group_id)
+    if match_scope:
+        inputs["reviewedProductMatches"] = {str(key): value for key, value in sorted(match_scope["products"].items())}
     if scope:
         inputs["deltaSpeciesTitles"] = scope
     if ecard_scope:
@@ -401,6 +430,7 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     return cards, sources, name, FinishEvidence(
         minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope,
         next(iter(counts)) if len(counts) == 1 and main_group_total else None,
+        product_matches=match_scope["products"] if match_scope else None,
     )
 
 
@@ -492,8 +522,18 @@ def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=Fals
     return finishes
 
 
+def reviewed_match(product_matches, product, card_ids):
+    """(card ID, finishes) for a reviewed product match whose captured title, number and lanes are unchanged."""
+    entry = (product_matches or {}).get(product["productId"])
+    if (entry is None or entry["cardID"] not in card_ids or product["name"] != entry["title"]
+            or product["number"] != entry["number"] or product["subtypes"] != entry["lanes"]):
+        return None
+    return entry["cardID"], {LANES[name_key(lane)] for lane in entry["lanes"]}
+
+
 def compare(cards, minimums, products, *, historical=None, signed=None,
-            delta_species_scope=None, ecard_holo=False, title_labels=None, official_count=None):
+            delta_species_scope=None, ecard_holo=False, title_labels=None, official_count=None,
+            product_matches=None):
     historical = historical or {}
     signed = signed or {}
     by_number = defaultdict(list)
@@ -505,6 +545,9 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
         alias_scope = delta_species_scope if len(numbered) == 1 else None
         matched = defaultdict(list)
         for product in numbered:
+            if reviewed := reviewed_match(product_matches, product, card_ids):
+                matched[reviewed[0]].append((product, reviewed[1]))
+                continue
             candidates = [
                 (card_id, finishes) for card_id in card_ids
                 if (finishes := product_finishes(
@@ -557,7 +600,8 @@ def compare_current(cards, products, evidence):
     return compare(cards, evidence.minimums, products, historical=evidence.historical, signed=evidence.signed,
                    delta_species_scope=evidence.delta_species_scope,
                    ecard_holo=bool(evidence.ecard_holo_scope),
-                   title_labels=evidence.market_title_labels, official_count=evidence.official_count)
+                   title_labels=evidence.market_title_labels, official_count=evidence.official_count,
+                   product_matches=evidence.product_matches)
 
 
 def capture_directory(root, set_id, revision):
