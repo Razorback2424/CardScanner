@@ -1138,6 +1138,8 @@ class Conventions:
         self.normal_printings = document.get("reviewedNormalPrintings")
         # Reviewed holo rares with no non-holo print in the set's variant list or any deck or kit list.
         self.reviewed_holo_only = document.get("reviewedHoloOnly")
+        self.checklist_removals = document.get("reviewedChecklistRemovals")
+        self.lane_mislabels = document.get("reviewedMarketLaneMislabels")
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
@@ -1145,7 +1147,8 @@ class Conventions:
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
-                           self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings, *self.number_remaps.values()]:
+                           self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
+                           self.checklist_removals, self.lane_mislabels, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1479,6 +1482,27 @@ class Conventions:
             notes.append(f"{self.normal_printings['id']}: Normal is TCGplayer product {printing['productId']} "
                          f"in group {printing['groupID']} ({printing['title']})")
             used.add(self.normal_printings["id"])
+        # A reviewed checklist finish that was never printed in English (for example a German-only calendar
+        # stamp, or a parallel that is the standard finish listed twice): removed with its cited evidence.
+        removal = ((self.checklist_removals or {}).get("cards") or {}).get(card_id)
+        if (removal and removal.get("evidence") and (finish := removal.get("finish")) in finishes
+                and finish not in market and finish not in row["minimum"]
+                and finish not in row.get("legacyMinimum", []) and finish not in row.get("signedStandardFinishes", [])):
+            finishes.discard(finish)
+            notes.append(f"{self.checklist_removals['id']}: {finish} removed: {removal['evidence']}")
+            used.add(self.checklist_removals["id"])
+        # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
+        mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
+        if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
+                and not row["normalNeedsReview"] and "normal" not in row["checklist"]
+                and "normal" not in row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", [])
+                and {product["productId"] for product in row["products"] if "Normal" in product["subtypes"]}
+                <= set(mislabel.get("productIds", []))):
+            market.discard("normal")
+            notes.append(f"{self.lane_mislabels['id']}: Normal lane on TCGplayer products {mislabel['productIds']} "
+                         f"is a mislabel: {mislabel['evidence']}")
+            used.add(self.lane_mislabels["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]

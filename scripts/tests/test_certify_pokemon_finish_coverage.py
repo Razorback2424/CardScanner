@@ -934,6 +934,55 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         comparison = coverage.compare(cards, {}, {"1": [product]}, product_matches=other)
         self.assertIn("market:product:31", comparison, "A card at another number is never bound")
 
+    def test_reviewed_market_lane_mislabel_ignores_only_the_named_products_normal_lane(self):
+        def setup(entry):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                        if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] == "reverse"]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, {"Reverse Holofoil": 1.0, "Normal": 1.1})
+            self.conventions(reviewedMarketLaneMislabels=self.convention(
+                id="reviewed-market-lane-mislabel", cards={"sample-001": entry}))
+        setup({"productIds": [11], "evidence": "Printed holographic only; same price under both lanes"})
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["reverse"])
+        for label, entry in {"another product": {"productIds": [12], "evidence": "x"},
+                             "no evidence": {"productIds": [11]}}.items():
+            with self.subTest(label):
+                setup(entry)
+                _, rows = self.batch()
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                                 [("sample-001", "marketExtraLane")])
+
+    def test_reviewed_checklist_removal_drops_a_cited_finish_no_lane_sells(self):
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.lane_prices(11, {"Normal": 0.5})
+        self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                    if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] in ("normal", "reverse")]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "standardFinishNotListed")])
+        removal = {"finish": "reverse", "evidence": "Never printed in English"}
+        self.conventions(reviewedChecklistRemovals=self.convention(id="reviewed-checklist-removal",
+                                                                   cards={"sample-001": removal}))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual((certificate["cards"]["sample-001"], certificate["slotChanges"]["sample-001"]),
+                         (["normal"], {"removed": ["reverse"]}))
+        self.setUp()
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.lane_prices(11, {"Normal": 0.5, "Reverse Holofoil": 1.0})
+        self.conventions(reviewedChecklistRemovals=self.convention(id="reviewed-checklist-removal",
+                                                                   cards={"sample-001": removal}))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal", "reverse"], "A sold lane is never removed")
+
     def test_reviewed_holo_only_skips_a_recorded_other_set_look_alike(self):
         look_alike = {"otherSetLookAlikes": {"900": "001/009"}, "printedTotal": "4"}
         self.reviewed_holo_only_setup(entry=look_alike, deck=[("Example One - 1/9", "001/009")])

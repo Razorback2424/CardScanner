@@ -562,6 +562,32 @@ as their own products and variants. Three cases are decided:
   finish with no product. Detective Pikachu (det1) and Primal Clash (xy5)
   certify.
 
+### Reviewed checklist removal and market-lane mislabel (2026-12-13)
+
+These two rules are both opt-in per card and both cite their evidence.
+
+- **Checklist removal** (`reviewed-checklist-removal`). This removes one
+  listed finish that was never printed in English:
+  - 20 snowflake stamps on HeartGold & SoulSilver and Unleashed cards, which
+    exist only in the German Surprise Calendar;
+  - 10 cracked-ice parallels on the Rising Rivals RT and Hidden Legends ex
+    cards, where the parallel is the card's one foil listed twice.
+
+  A removal applies only while no market lane sells the finish and no
+  audited, legacy or signed minimum names it.
+- **Market-lane mislabel** (`reviewed-market-lane-mislabel`, decision C8).
+  This ignores the Normal lane on the named products of 56 EX-era holo cards
+  (EX FireRed & LeafGreen to EX Emerald). TCGplayer prices the same card
+  under both lanes (Clefable ex 84350: Normal about $100, Holofoil about
+  $96). Bulbapedia shows a holographic print only, and all eight theme decks
+  of these sets were read; the era's one non-holo deck print, Wildfire
+  Manectric, is its own Deck Exclusives product. The lane is ignored only
+  while the checklist and every minimum leave Normal out and no other
+  product sells it.
+- **Held** (from research F6): 12 basic energies and 2 reverse-lane energies.
+- **Result** (same capture). 85 rows close. hgss1-76 now shows its real gap,
+  a standard finish with no product.
+
 ### Holo Rare parallel (`holo-rare-parallel`, 2026-12-12)
 
 - **The problem.** In Dark Explorers, Dragons Exalted, Plasma Blast, Team Up,
