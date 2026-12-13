@@ -123,7 +123,18 @@ def redispose(rows):
     return result
 
 
-def reconcile(source, groups, products):
+DERIVED_CHANGED = ("derivedProductChanged",
+                   "Derived product no longer matches the capture; the app link needs a fresh derivation.")
+
+
+def derived_products(path):
+    """Printing ID → derived product entry (scripts/derive_magic_marketplace_products.py), or {}."""
+    if path is None or not path.exists():
+        return {}
+    return {entry["printing"]: entry for entry in json.loads(path.read_text(encoding="utf-8"))["entries"]}
+
+
+def reconcile(source, groups, products, derived=None):
     directory = {record["code"]: record for record in directory_rows(source / "sets.json", "set")}
     visible_groups = {name_key(record["name"]) for record in groups.values()}
     pending = []
@@ -143,7 +154,13 @@ def reconcile(source, groups, products):
         def record(reason, detail, **evidence):
             pending.append(row("magic", code, identity, reason, detail, evidence))
 
-        if ordinary is None and etched is None:
+        if ordinary is None and etched is None and (link := (derived or {}).get(identity)):
+            product = products.get(link["productID"])
+            if (product is None or product["groupId"] != link["groupID"] or product["name"] != link["title"]
+                    or [field["value"].strip() for field in product.get("extendedData", [])
+                        if field["name"] == "Number" and field["value"].strip()] != link["vendorNumbers"]):
+                record(*DERIVED_CHANGED, productID=link["productID"], title=link["title"])
+        elif ordinary is None and etched is None:
             record("noMarketplaceID", "Deferred until Scryfall publishes an exact product ID.")
         if "etched" in printing["finishes"] and (etched is None or etched == ordinary):
             record("noEtchedMarketplaceID", "Deferred until an independent etched listing is verified.")
@@ -191,6 +208,9 @@ def main(argv=None):
     parser.add_argument("--tcgcsv-capture", type=Path)
     parser.add_argument("--redispose", type=Path, help="Re-derive an older ledger's review rows from its evidence")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--derived-products", type=Path,
+                        default=Path("docs/research/magic-catalog/derived-marketplace-products.json"),
+                        help="Derived products for printings Scryfall has none for (default: %(default)s)")
     args = parser.parse_args(argv)
     if bool(args.redispose) == bool(args.source and args.tcgcsv_capture):
         parser.error("Give --source and --tcgcsv-capture, or --redispose")
@@ -203,7 +223,7 @@ def main(argv=None):
             return 0
         receipt = capture_receipt(args.source)
         build, groups, products = vendor_catalog(args.tcgcsv_capture)
-        pending, excluded = reconcile(args.source, groups, products)
+        pending, excluded = reconcile(args.source, groups, products, derived_products(args.derived_products))
         document = write_ledger(args.output, pending, source={
             "scryfall": receipt, "tcgcsvBuild": build, "tcgcsvGroups": len(groups), "tcgcsvProducts": len(products),
             "tcgcsvCaptureSHA256": digest(args.tcgcsv_capture / "capture.json"),

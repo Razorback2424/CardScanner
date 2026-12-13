@@ -3834,6 +3834,29 @@ final class JustTCGContractTests: XCTestCase {
 
     /// D9: the newest Magic ledger disagrees with ten of the reviewed direct-product proofs. Until
     /// those rows are dispositioned, the vendor fallback must not look their products up.
+    /// A derived product prices only a nonfoil printing Scryfall publishes no product for.
+    func testMagicDerivedProductPricesOnlyANonfoilPrintingWithoutAScryfallProduct() throws {
+        let fixture = try directMagicFixture()
+        var art = fixture.source
+        art.removeValue(forKey: "tcgplayer_id"); art.removeValue(forKey: "tcgplayer_etched_id")
+        art["finishes"] = ["nonfoil"]
+        let id = try XCTUnwrap(art["id"] as? String)
+        let card = try decodeMagicSource(art)
+        XCTAssertNil(card.tcgplayerProductID(for: .nonfoil))
+        try MagicDerivedProducts.$overrideForTesting.withValue([id.lowercased(): 4242]) {
+            XCTAssertEqual(card.tcgplayerProductID(for: .nonfoil), 4242)
+            XCTAssertEqual(card.tcgplayerProductID(for: nil), 4242)
+            XCTAssertNil(card.tcgplayerProductID(for: .foil))
+            art["finishes"] = ["nonfoil", "foil"]
+            XCTAssertNil(try decodeMagicSource(art).tcgplayerProductID(for: nil), "Two finishes, one nonfoil product")
+            var published = fixture.source
+            published["finishes"] = ["nonfoil"]; published.removeValue(forKey: "tcgplayer_etched_id")
+            let scryfall = try decodeMagicSource(published)
+            XCTAssertEqual(scryfall.tcgplayerProductID(for: .nonfoil), scryfall.tcgplayerID, "Scryfall's product wins")
+        }
+        XCTAssertGreaterThan(MagicDerivedProducts.nonfoilProductByPrinting.count, 2_000)
+    }
+
     func testMagicVendorHoldsSkipTheLedgerFlaggedReviewedProofs() throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "magic-direct-product-proof", withExtension: "json",
             subdirectory: "TradingCards/SetPricingAudit"))

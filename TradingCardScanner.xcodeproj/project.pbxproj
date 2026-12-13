@@ -417,6 +417,7 @@
 		F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000023; };
 		F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000025; };
 		F34A00000000000000000026 /* MagicVendorHolds.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000026; };
+		F34A00000000000000000027 /* MagicDerivedProducts.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000027; };
 		F34A00000000000000000024 /* MagicCatalogV2Seed in Resources */ = {isa = PBXBuildFile; fileRef = F34B00000000000000000024; };
 		F17A00000000000000000006 /* OnePieceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17B00000000000000000006; };
 
@@ -859,6 +860,7 @@
 		F34B00000000000000000023 /* MagicCatalogV2Bootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicCatalogV2Bootstrap.swift; sourceTree = "<group>"; };
 		F34B00000000000000000025 /* MagicLocalBrowse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicLocalBrowse.swift; sourceTree = "<group>"; };
 		F34B00000000000000000026 /* MagicVendorHolds.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicVendorHolds.generated.swift; sourceTree = "<group>"; };
+		F34B00000000000000000027 /* MagicDerivedProducts.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Magic/MagicDerivedProducts.generated.swift; sourceTree = "<group>"; };
 		F34B00000000000000000024 /* MagicCatalogV2Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MagicCatalogV2Seed; sourceTree = "<group>"; };
 		F17B00000000000000000006 /* OnePieceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePieceIntegrationTests.swift; sourceTree = "<group>"; };
 
@@ -991,6 +993,7 @@
 				F34B00000000000000000023,
 				F34B00000000000000000025,
 				F34B00000000000000000026,
+				F34B00000000000000000027,
 				F35B00000000000000000001,
 				F35B00000000000000000002,
 				F35B00000000000000000003,
@@ -1812,6 +1815,7 @@
 				F34A00000000000000000023 /* MagicCatalogV2Bootstrap.swift in Sources */,
 				F34A00000000000000000025 /* MagicLocalBrowse.swift in Sources */,
 				F34A00000000000000000026 /* MagicVendorHolds.generated.swift in Sources */,
+				F34A00000000000000000027 /* MagicDerivedProducts.generated.swift in Sources */,
 				F35A00000000000000000001 /* PokemonCatalogAdapter.swift in Sources */,
 				F35A00000000000000000002 /* PokemonCatalogSupport.swift in Sources */,
 				F35A00000000000000000003 /* PokemonHistoricalCatalog.swift in Sources */,
