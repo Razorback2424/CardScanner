@@ -537,6 +537,16 @@ as their own products and variants. Three cases are decided:
   so there is no market evidence to check. They close once product matching
   lands.
 
+- Radiant Collection (2026-12-13, Sean's answer at 23:39Z): all 19 flagged
+  Legendary Treasures RC cards (bw11 RC1–RC10 and RC12–RC20) and 12 Generations
+  RC Uncommons (g1 RC5, RC8, RC10, RC13, RC15, RC16, RC18–RC20, RC22, RC24 and
+  RC27) are holo-only. Pokémon's Legendary Treasures announcement and Bulbapedia
+  describe a special overcoat and foil patterns. In Generations the split is by
+  card, not by set: the RC Commons are non-foil (Elite Fourum) and keep their
+  Normal, and the Uncommons are foil. RC cards come only in boosters, and Deck
+  Exclusives lists none. Rarity is unchanged, and no global rarity rule changes.
+  Research: [research-p4-radiant-collection-20261213.json](research-p4-radiant-collection-20261213.json).
+
 ### Reviewed product match (`reviewed-product-match`, 2026-12-13)
 
 - **The problem.** Some TCGplayer titles defeat the name matcher even though

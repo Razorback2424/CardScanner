@@ -1,0 +1,693 @@
+{
+ "game": "pokemon",
+ "batch": "Radiant Collection: bw11 RC (19) and g1 RC (12), closed as holo-only on Sean's answer (updated 2026-12-13 23:45Z)",
+ "capture": "79dba24dddd03ea39918",
+ "sourceLegend": {
+  "bw11:rcSet": "Bulbapedia, Legendary Treasures (TCG), read 2026-12-13: 'Radiant Collection cards have a special coating and foil patterns.' No Additional cards row at an RC number",
+  "bw11:rcPokewiki": "pokewiki.de, Legendaere Schaetze (TCG), read 2026-12-13: RC1-RC20 are Common or Uncommon (no holo rarity label); RC11 Meloetta-EX is the only Rare Holo below RC21",
+  "g1:rcSet": "Bulbapedia, Generations (TCG), read 2026-12-13: each pack held 8 main-set cards and 2 Radiant Collection cards; RC list gives Common or Uncommon, with no finish column; the only RC Additional cards row is RC6 Flareon-EX Vertical Sheen Holofoil",
+  "g1:rcPokewiki": "pokewiki.de, Generationen (TCG), read 2026-12-13: all 12 flagged RC cards are 'Nicht so haeufige Sammelkarte' (Uncommon)",
+  "g1:rc13page": "Bulbapedia, Jirachi (Generations RC13): Uncommon, in the Holographic cards category; no finish sentence (Snivy Legendary Treasures RC1, by contrast, is not in that category)",
+  "rc:secondary": "Bleeding Cool, 'A Holographic History of the Pokemon TCG Radiant Collection' (secondary): Legendary Treasures' sparkle holo style 'extended through the entire Radiant Collection'; in Generations, flat foil was 'used on the Full Arts and sparingly used on some of the non-Full Arts', and Jirachi has 'no holographic pattern to the actual foil'",
+  "rc:decks": "RC cards appear only in booster packs; no deck or capture 1840 product carries an RC number",
+  "sean:answer": "Sean's answer in chat, 2026-12-13 23:39Z (research he pasted, opening 'Yes'): all 19 Legendary Treasures RC Commons/Uncommons are Holofoil-only with rarity unchanged; Generations RC split by card, Commons Normal and Uncommons/EX/Full Arts Holofoil, with all 12 held numbers on his Holofoil list; no global rule",
+  "sean:ltAnnouncement": "Quoted in Sean's answer (not read by me): Pokémon's official Legendary Treasures announcement, '25 Radiant Collection cards will have a special overcoat and foil patterns, in addition to having their own numbering and rarity scheme'. Bulbapedia's set page (bw11:rcSet) says the same",
+  "g1:eliteFourum": "Elite Fourum, 'Generations Radiant Collection: some non-holo Radiant', read 2026-12-13: blastoiserules1, Feb 28 2016, 'The Common Radiant Collection cards found in Generations are ALL Non-Foil. The Uncommon are Foil.' The thread opens with a collector's non-holo Raichu RC9 (a Common). All 12 held g1 rows are Uncommons per g1:rcPokewiki, so this puts them on the foil side",
+  "g1:tcgplayerGuide": "TCGplayer Generations Radiant Collection price guide, cited in Sean's answer as listing Charizard, Dedenne, Altaria and others as Holofoil and Charmander, Charmeleon, Chikorita, Espurr as Normal. Fetched 2026-12-13: the page needs JavaScript and showed no card data, so I couldn't confirm it"
+ },
+ "records": [
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC1",
+   "name": "Snivy",
+   "printed": "RC1/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89382, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC2",
+   "name": "Servine",
+   "printed": "RC2/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89080, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC3",
+   "name": "Serperior",
+   "printed": "RC3/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89075, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC4",
+   "name": "Growlithe",
+   "printed": "RC4/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 85963, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC5",
+   "name": "Torchic",
+   "printed": "RC5/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89964, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC6",
+   "name": "Piplup",
+   "printed": "RC6/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 88154, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC7",
+   "name": "Pikachu",
+   "printed": "RC7/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 88105, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC8",
+   "name": "Ralts",
+   "printed": "RC8/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 88567, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC9",
+   "name": "Kirlia",
+   "printed": "RC9/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 86472, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC10",
+   "name": "Gardevoir",
+   "printed": "RC10/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 85639, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC12",
+   "name": "Stunfisk",
+   "printed": "RC12/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89583, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC13",
+   "name": "Purrloin",
+   "printed": "RC13/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 88462, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC14",
+   "name": "Eevee",
+   "printed": "RC14/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 85094, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC15",
+   "name": "Teddiursa",
+   "printed": "RC15/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 89862, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC16",
+   "name": "Ursaring",
+   "printed": "RC16/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 90257, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC17",
+   "name": "Audino",
+   "printed": "RC17/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 83665, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC18",
+   "name": "Minccino",
+   "printed": "RC18/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 87479, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC19",
+   "name": "Cinccino",
+   "printed": "RC19/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 84321, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "bw11-RC20",
+   "name": "Elesa",
+   "printed": "RC20/RC25",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 85174, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "sean:ltAnnouncement",
+    "bw11:rcSet",
+    "bw11:rcPokewiki",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC5",
+   "name": "Charizard",
+   "printed": "RC5/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113746, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC8",
+   "name": "Froslass",
+   "printed": "RC8/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113750, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC10",
+   "name": "Dedenne",
+   "printed": "RC10/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113752, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC13",
+   "name": "Jirachi",
+   "printed": "RC13/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113755, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC15",
+   "name": "Meowstic",
+   "printed": "RC15/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113757, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC16",
+   "name": "Yveltal",
+   "printed": "RC16/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113758, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC18",
+   "name": "Floette",
+   "printed": "RC18/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113760, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC19",
+   "name": "Swirlix",
+   "printed": "RC19/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113761, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC20",
+   "name": "Slurpuff",
+   "printed": "RC20/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113762, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC22",
+   "name": "Diancie",
+   "printed": "RC22/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113765, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC24",
+   "name": "Altaria",
+   "printed": "RC24/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113767, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  },
+  {
+   "type": "holoOnly",
+   "identity": "g1-RC27",
+   "name": "Wally",
+   "printed": "RC27/RC32",
+   "slot": "normal",
+   "captureCheck": "no 1840 product; own product 113770, price lane not in this capture copy",
+   "change": "Normal -> excluded (holo-only); rarity unchanged",
+   "sources": [
+    "sean:answer",
+    "g1:eliteFourum",
+    "g1:tcgplayerGuide",
+    "g1:rcPokewiki",
+    "g1:rcSet",
+    "rc:decks"
+   ],
+   "confidence": "high",
+   "recommend": "apply",
+   "nameTraps": "the main-set card of the same name is another print",
+   "basis": "Sean's call, 2026-12-13 23:39Z"
+  }
+ ],
+ "note": "All 31 close as holo-only on Sean's answer of 2026-12-13 23:39Z. Rarity metadata stays as it is; no Reverse Holofoil or Normal variant is created. The Generations split is by card, not a set rule: the 13 Generations RC Commons (RC1, 2, 3, 4, 7, 9, 11, 12, 14, 17, 23, 25, 26) are Normal per Sean's list and are not rows in this file, so nothing here changes them. No global rarity-to-finish rule changes. Nothing has been applied; this is research output for Sean's agent.",
+ "expected": {
+  "rowsClosing": [
+   "bw11-RC1",
+   "bw11-RC2",
+   "bw11-RC3",
+   "bw11-RC4",
+   "bw11-RC5",
+   "bw11-RC6",
+   "bw11-RC7",
+   "bw11-RC8",
+   "bw11-RC9",
+   "bw11-RC10",
+   "bw11-RC12",
+   "bw11-RC13",
+   "bw11-RC14",
+   "bw11-RC15",
+   "bw11-RC16",
+   "bw11-RC17",
+   "bw11-RC18",
+   "bw11-RC19",
+   "bw11-RC20",
+   "g1-RC5",
+   "g1-RC8",
+   "g1-RC10",
+   "g1-RC13",
+   "g1-RC15",
+   "g1-RC16",
+   "g1-RC18",
+   "g1-RC19",
+   "g1-RC20",
+   "g1-RC22",
+   "g1-RC24",
+   "g1-RC27"
+  ],
+  "setsCompleting": [
+   "bw11",
+   "g1"
+  ],
+  "nothingElseChanges": true
+ }
+}
