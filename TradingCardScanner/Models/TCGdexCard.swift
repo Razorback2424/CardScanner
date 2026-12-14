@@ -863,6 +863,11 @@ struct ScryfallCard: Codable, Identifiable, Sendable {
     /// has the same published handle.
     func tcgplayerProductID(for finish: PhysicalVariant?) -> Int? {
         guard let scope = tcgplayerFinishScope(for: finish) else { return nil }
+        if tcgplayerID == nil, tcgplayerEtchedID == nil {
+            // Scryfall publishes no product: a derived one prices the nonfoil card only.
+            guard scope == [PhysicalVariant.nonfoil.id] else { return nil }
+            return MagicDerivedProducts.nonfoilProductID(printingID: id)
+        }
         let ordinary = tcgplayerID.flatMap { $0 > 0 ? $0 : nil }
         let etched = tcgplayerEtchedID.flatMap { $0 > 0 ? $0 : nil } ?? ordinary
         let products = scope.compactMap { $0 == "etched" ? etched : ordinary }
