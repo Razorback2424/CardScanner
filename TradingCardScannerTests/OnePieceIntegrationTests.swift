@@ -2731,6 +2731,13 @@ final class OnePieceIntegrationTests: XCTestCase {
         XCTAssertEqual(details.card.physicalPrintingID, summary.providerID)
         XCTAssertEqual(details.card.canonicalCardID, "one-piece:en:OP01-120")
         XCTAssertEqual(details.set.catalogID, bundle.catalogID)
+        let request = CatalogCardSummary(game: summary.game, providerID: summary.providerID,
+            setID: .init(game: summary.game, providerID: "legacy"), setName: "", setCode: "",
+            name: "", collectorNumber: "", thumbnailURL: nil, imageURL: nil,
+            catalogGeneration: summary.catalogGeneration)
+        let correction = try await CollectionActivityEditor.correctionDetails(for: request, in: browse)
+        XCTAssertEqual(correction.card.providerID, summary.providerID)
+        XCTAssertEqual(correction.card.variantEvidence.catalogVariants, details.card.variantEvidence.catalogVariants)
         XCTAssertEqual(details.retrievedAt, now)
         XCTAssertTrue(browse.gameRegistry.supports(.onePiece, .browse))
         XCTAssertFalse(browse.gameRegistry.supports(.onePiece, .collectionWrite))

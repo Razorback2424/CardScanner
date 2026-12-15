@@ -2482,6 +2482,12 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
                                             variant: .holo, pokemonPrintRun: nil)
         guard case let .lookup(.price(price)) = result else { return XCTFail("Expected free exact-product quote") }
         XCTAssertEqual(price.source, .tcgCSV)
+
+        let retired = PriceFallbackQuoteResolver(context: container.mainContext,
+            tcgCSVSource: RecordedTCGCSV(snapshot: try snapshot("30th-c")), shouldContinue: { false })
+        let stale = await retired.resolve(card: .pokemon(try Self.card("30th-c-014"), setCode: "30C"),
+                                         variant: .holo, pokemonPrintRun: nil)
+        guard case .failed(.cancelled) = stale else { return XCTFail("Retired session returned a quote") }
     }
 
     func testQuoteRefreshStillPricesKnownIdentityDuringCatalogOutage() async throws {

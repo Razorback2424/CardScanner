@@ -30,6 +30,19 @@ private actor RefreshTestBarrier {
 final class RefreshStructuralWriteTests: XCTestCase {
     private var container: ModelContainer?
 
+    func testInvalidatedCheckpointDiscardsStagedQuotesWithoutReplay() throws {
+        let container = try makeContainer()
+        let staged = PriceStore(context: ModelContext(container), checkpointsInFreshContext: true)
+        let quote = PriceLookup.price(.init(unitMarketPriceUSD: 50, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "normal", sourceUpdatedAt: .now, fetchedAt: .now))
+        XCTAssertTrue(staged.store(quote, game: .pokemon, printingID: "test-001", variantID: "normal"))
+        XCTAssertFalse(staged.save(shouldContinue: { false }))
+        XCTAssertTrue(staged.save())
+        let fresh = ModelContext(container)
+        XCTAssertEqual(try fresh.fetchCount(FetchDescriptor<PriceRecord>()), 0)
+        XCTAssertEqual(try fresh.fetchCount(FetchDescriptor<PriceObservation>()), 0)
+    }
+
     func testPriceCheckReconciliationCannotRecreateARemovedOwner() async throws {
         let container = try makeContainer()
         let card = try ProductionRowFixtures.pokemonCard()

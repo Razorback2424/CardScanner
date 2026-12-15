@@ -415,6 +415,13 @@ final class YuGiOhPricingTests: XCTestCase {
         let details = try await browse.details(for: summary)
         let variant = try XCTUnwrap(details.card.variantEvidence.catalogVariants.first)
         XCTAssertEqual(variant, .yugiohFirstEdition)
+        let request = CatalogCardSummary(game: summary.game, providerID: summary.providerID,
+            setID: .init(game: summary.game, providerID: "legacy"), setName: "", setCode: "",
+            name: "", collectorNumber: "", thumbnailURL: nil, imageURL: nil,
+            catalogGeneration: summary.catalogGeneration)
+        let correction = try await CollectionActivityEditor.correctionDetails(for: request, in: browse)
+        XCTAssertEqual(correction.card.providerID, summary.providerID)
+        XCTAssertEqual(correction.card.variantEvidence.catalogVariants, details.card.variantEvidence.catalogVariants)
         let history = await CardMarketHistoryRequest(card: details.card, variant: variant, printRun: nil)
             .resolvingMarketMapping(in: runtimes)
         XCTAssertEqual(history.exactProductID, "731476")

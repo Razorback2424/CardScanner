@@ -566,7 +566,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 id: PerformanceSignpost.makeID(),
                 "writes=\(writeCount)"
             )
-            let saved = store.save()
+            let saved = store.save { (storageContinuation?() ?? true) && (force || !Task.isCancelled) }
             var appliedRows = 0
             var skippedRows = 0
             var rowPatchSaveFailed = false
@@ -1230,6 +1230,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                     timeout: .wait,
                     callerLabel: "PriceRefreshController.applyPendingRowPatches"
                 ) { context -> (applied: Int, skipped: Int) in
+                    guard storageContinuation?() ?? true else { throw CancellationError() }
                     var applied = 0
                     var skipped = 0
                     for patch in batch {
@@ -1290,12 +1291,15 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                             applied += 1
                         }
                     }
+                    guard storageContinuation?() ?? true else { throw CancellationError() }
                     if context.hasChanges { try context.save() }
                     return (applied, skipped)
                 }
                 applied += result.applied
                 skipped += result.skipped
                 pendingRowPatches.removeFirst(batch.count)
+            } catch is CancellationError {
+                return (false, applied, skipped + pendingRowPatches.count)
             } catch {
                 refreshStore?.index?.reload()
                 identityIndex?.reload()
@@ -1414,7 +1418,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             pendingRowPatches.removeAll()
             return false
         }
-        guard store.save() else {
+        guard store.save(shouldContinue: { (storageContinuation?() ?? true) && !Task.isCancelled }) else {
             identityIndex?.reload()
             pendingRowPatches.removeAll()
             return false
@@ -1551,9 +1555,14 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 if case .unavailable = quote { deduplicatedCandidates.append(candidate) }
             } else { deduplicatedCandidates.append(candidate) }
         }
+        guard storageContinuation?() ?? true, !Task.isCancelled else {
+            store.discardPendingWrites()
+            fallbackOutcome = "cancelled"
+            return (0, false, false, 0)
+        }
         if csvWriteCount > 0 {
             // The free lane has no paid-vendor identity store to checkpoint.
-            let saved = store.save()
+            let saved = store.save { (storageContinuation?() ?? true) && !Task.isCancelled }
             csvPersistenceFailed = csvPersistenceFailed || !saved
             if !saved { csvPriced = 0; csvChanged = false }
         }
@@ -2021,7 +2030,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 || Date.now.timeIntervalSince(lastCommitAt)
                     >= PriceRefreshController.checkpointBudget
             guard due, stagedWriteCount > 0 else { return }
-            if (storageContinuation?() ?? true), !Task.isCancelled, store.save() {
+            if (storageContinuation?() ?? true), !Task.isCancelled,
+               store.save(shouldContinue: { (storageContinuation?() ?? true) && !Task.isCancelled }) {
                 let patchResult = applyPendingRowPatches()
                 persistenceFailed = persistenceFailed || !patchResult.saved
                 priced += stagedPriced

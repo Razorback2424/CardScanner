@@ -249,6 +249,7 @@ struct ContentView: View {
         }
 #endif
         .task {
+            guard let storageToken = launchStorageToken else { return }
             await browseCatalog.setQuoteStoreProvider(generation: {
                 await CollectionStorageGeneration.shared.currentToken()
             }) { token in
@@ -257,13 +258,14 @@ struct ContentView: View {
 #if DEBUG || CARD_FINISH_PERF_HARNESS
             await seedDebugRouteFixtures()
 #endif
-            await runLaunchSequence()
+            await runLaunchSequence(storageToken: storageToken)
         }
         .task {
             guard let runtimes else { return }
             await runtimes.observeCollectionCatalogActivations(for: modelContext.container)
         }
         .task {
+            guard launchStorageToken != nil else { return }
             refresh.registerPortfolio(portfolio)
             refresh.registerPriceSnapshotStore(priceSnapshot)
             refresh.registerRevisionStore(revisionStore)
@@ -273,9 +275,10 @@ struct ContentView: View {
         .task(id: hasStartedPortfolio) {
             guard hasStartedPortfolio else { return }
             let storageGeneration = CollectionStorageGeneration.shared
-            guard let storageToken = storageGeneration.currentToken() else { return }
+            guard let storageToken = launchStorageToken else { return }
             let shouldContinue = storageGeneration.continuation(for: storageToken)
             await projectionStore.rebuild(container: modelContext.container)
+            guard !Task.isCancelled, shouldContinue() else { return }
 #if DEBUG && LOCAL_ONLY_SIGNING
             // Let launch migrations and the initial projection settle before
             // the acceptance route starts a scanner bulk-write interval.
@@ -593,19 +596,29 @@ struct ContentView: View {
 #endif
 
     @MainActor
-    private func runLaunchSequence() async {
-        await backfillExistingCollectionAtLaunch()
-        let storageGeneration = CollectionStorageGeneration.shared
-        guard let storageToken = storageGeneration.currentToken() else { return }
+    private var launchStorageToken: StorageGenerationToken? {
+        let storage = CollectionStorageGeneration.shared
+        guard !Task.isCancelled, storage.activeSession()?.container === modelContext.container else { return nil }
+        return storage.currentToken()
+    }
+
+    private func runLaunchSequence(storageToken: StorageGenerationToken) async {
+        let shouldContinue = CollectionStorageGeneration.shared.continuation(for: storageToken)
+        guard !Task.isCancelled, shouldContinue() else { return }
+        await backfillExistingCollectionAtLaunch(shouldContinue: shouldContinue)
+        guard !Task.isCancelled, shouldContinue() else { return }
         _ = await BackgroundPriceRefresh.preemptActiveRunForForeground()
+        guard !Task.isCancelled, shouldContinue() else { return }
         await refresh.preemptBackgroundPass()
+        guard !Task.isCancelled, shouldContinue() else { return }
         let magicInterval = PerformanceSignpost.beginInterval("Launch.magicLocal", id: PerformanceSignpost.makeID(), "")
         _ = await MagicTreatmentMigrationCoordinator.shared.runLocal(
             in: modelContext,
             storageToken: storageToken,
-            shouldContinue: storageGeneration.continuation(for: storageToken)
+            shouldContinue: shouldContinue
         )
         PerformanceSignpost.endInterval("Launch.magicLocal", magicInterval, "")
+        guard !Task.isCancelled, shouldContinue() else { return }
         refresh.registerPortfolio(portfolio)
         refresh.registerPriceSnapshotStore(priceSnapshot)
         refresh.registerRevisionStore(revisionStore)
@@ -613,6 +626,7 @@ struct ContentView: View {
         portfolio.start(context: modelContext)
         hasStartedPortfolio = true
         await installDeferredPriceAuthorities(storageToken: storageToken)
+        guard !Task.isCancelled, shouldContinue() else { return }
         scheduleForegroundPriceCatchUp(storageToken: storageToken)
     }
 
@@ -681,7 +695,7 @@ struct ContentView: View {
     /// thread, and report persistent store failures instead of silently
     /// skipping this one-time migration.
     @MainActor
-    private func backfillExistingCollectionAtLaunch() async {
+    private func backfillExistingCollectionAtLaunch(shouldContinue: @escaping StorageGenerationContinuation) async {
         let container = modelContext.container
         runtimes?.configureCollectionAuthority(for: container)
         // Portfolio startup waits on this check, so it is launch-critical work
@@ -689,7 +703,7 @@ struct ContentView: View {
         let interval = PerformanceSignpost.beginInterval("Launch.backfill", id: PerformanceSignpost.makeID(), "")
         defer { PerformanceSignpost.endInterval("Launch.backfill", interval, "") }
         do {
-            try await Task.detached(priority: .userInitiated) {
+            let backfill = Task.detached(priority: .userInitiated) {
                 // Almost every launch has nothing to backfill. Answer that from
                 // a read context so launch never queues for the write lock
                 // behind an unrelated writer just to learn it had no work.
@@ -701,9 +715,19 @@ struct ContentView: View {
                     container: container,
                     timeout: .wait
                 ) { context in
-                    try CollectionStore(context: context).backfillExistingCollectionIfNeeded()
+                    guard !Task.isCancelled, shouldContinue() else { throw CancellationError() }
+                    try CollectionStore(context: context).backfillExistingCollectionIfNeeded {
+                        !Task.isCancelled && shouldContinue()
+                    }
                 }
-            }.value
+            }
+            try await withTaskCancellationHandler {
+                try await backfill.value
+            } onCancel: {
+                backfill.cancel()
+            }
+        } catch is CancellationError {
+            return
         } catch {
             Self.logger.error(
                 "Launch collection-history backfill failed: \(error.localizedDescription, privacy: .private)"

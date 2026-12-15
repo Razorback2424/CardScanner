@@ -1216,7 +1216,8 @@ final class CollectionActivityHistoryTests: XCTestCase {
                 let receipt = try XCTUnwrap(result)
                 XCTAssertEqual(receipt.0.variant, .reverse)
                 XCTAssertEqual(receipt.0.printingID, receipt.0.catalogID)
-                XCTAssertEqual(receipt.2, .pokemon)
+                XCTAssertEqual(receipt.input.game, .pokemon)
+                XCTAssertEqual(receipt.collectionKey, try identifiedCard().collectionKey(variant: .reverse))
                 correctedPriceKey = receipt.1
             }
             let heartbeatRanWhileLocked = try await holder.value
@@ -3121,6 +3122,32 @@ final class CollectionActivityHistoryTests: XCTestCase {
             try store.setQuantity(CollectionQuantityLimits.maximum + 1, for: row)
         )
         XCTAssertEqual(row.quantity, CollectionQuantityLimits.maximum)
+    }
+
+    func testActivityCorrectionUsesCombinedCopiesAndRejectsInsufficientQuantity() throws {
+        let context = try makeContext()
+        let first = makeCollectedCard(quantity: 1)
+        let second = makeCollectedCard(quantity: 2)
+        context.insert(first)
+        context.insert(second)
+        try context.save()
+        let claim = CollectionActivity(card: first, source: .scan, quantity: 3)
+        XCTAssertTrue(CollectionActivityEditor.hasEnoughCopies(for: claim, in: context))
+        second.quantity = 1
+        XCTAssertFalse(CollectionActivityEditor.hasEnoughCopies(for: claim, in: context))
+    }
+
+    func testRetiredLaunchBackfillRollsBackActivitiesAndAnchors() throws {
+        let context = try makeContext()
+        context.insert(makeCollectedCard(quantity: 1))
+        try context.save()
+        XCTAssertThrowsError(try CollectionStore(context: context)
+            .backfillExistingCollectionIfNeeded(shouldContinue: { false })) {
+            XCTAssertTrue($0 is CancellationError)
+        }
+        let fresh = ModelContext(context.container)
+        XCTAssertEqual(try fresh.fetchCount(FetchDescriptor<CollectionActivity>()), 0)
+        XCTAssertNil(try XCTUnwrap(fresh.fetch(FetchDescriptor<CollectedCard>()).first).activityBackfillAnchor)
     }
 
     func testExistingActivityRowsBackfillToAddedWithTheirLegacyQuantity() throws {

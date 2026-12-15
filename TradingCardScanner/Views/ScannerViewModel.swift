@@ -6400,7 +6400,7 @@ final class ScannerViewModel: ObservableObject {
         // context. The identity is a value snapshot, so no SwiftData model is
         // retained while the paced vendor request is in flight.
         let fallbackContext = ModelContext(modelContainer)
-        let resolver = PriceFallbackQuoteResolver(context: fallbackContext)
+        let resolver = PriceFallbackQuoteResolver(context: fallbackContext, shouldContinue: writerContinuation)
         let fallbackQuoteOverride = self.fallbackQuoteOverride
         let resolveFallback = { @MainActor in
             if let fallbackQuoteOverride {

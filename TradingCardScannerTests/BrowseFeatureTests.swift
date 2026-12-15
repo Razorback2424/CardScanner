@@ -11491,7 +11491,8 @@ final class BrowsePaginationRenderTests: XCTestCase {
 
     func testGamePaginationWaitsUntilFooterIsScrolledIntoView() async throws {
         let set = fixtureSet("first")
-        let catalog = RenderPagingCatalog(sets: [set], cardsPerPage: 40)
+        let catalog = RenderPagingCatalog(sets: [set], cardsPerPage: 40, heldSearchCursor: "1")
+        defer { Task { await catalog.releaseFirstPage() } }
         var scrollProxy: ScrollViewProxy?
         let window = try host(CatalogGameCardsView(
             game: .magic, sets: [set], catalog: catalog, search: .constant("fixture")
@@ -11512,6 +11513,13 @@ final class BrowsePaginationRenderTests: XCTestCase {
                 try await Task.sleep(for: .milliseconds(30))
             }
             try await waitForRequests(count, catalog: catalog)
+            if count == 2 {
+                // Hide the footer while page two is still in flight. Returning
+                // to it should request page three, never page two again.
+                scroll.setContentOffset(CGPoint(x: 0, y: -scroll.adjustedContentInset.top), animated: false)
+                try await Task.sleep(for: .milliseconds(150))
+                await catalog.releaseFirstPage()
+            }
         }
         let requests = await catalog.requests
         XCTAssertEqual(requests, ["search:start", "search:1", "search:2"])
@@ -12049,7 +12057,8 @@ private actor RenderPagingCatalog: BrowseCatalogProviding {
     }
     private func page(route: String, set: CatalogSet, cursor: String?) async throws -> CatalogPage<CatalogCardSummary> {
         requests.append("\(route):\(cursor ?? "start")")
-        if holdsFirstPage {
+        if holdsFirstPage || (route == "search" && cursor != nil && cursor == heldSearchCursor) {
+            if cursor == heldSearchCursor { heldSearchCursor = nil }
             holdsFirstPage = false
             // Deliberately ignore cancellation to exercise application guards.
             await withCheckedContinuation { firstPageGate = $0 }

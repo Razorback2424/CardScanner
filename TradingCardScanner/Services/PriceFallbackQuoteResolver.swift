@@ -109,19 +109,22 @@ final class PriceFallbackQuoteResolver {
     private let transport: JustTCGTransport
     private let marketPrices: PokemonMarketPriceResolver
     private let gameRegistry: CardGameRegistry
+    private let shouldContinue: StorageGenerationContinuation
 
     init(
         context: ModelContext,
         productService: ProductPriceService = ProductPriceService.shared,
         transport: JustTCGTransport = JustTCGTransport.shared,
         tcgCSVSource: any PokemonTCGCSVPriceSource = PokemonTCGCSVPriceService.shared,
-        gameRegistry: CardGameRegistry = .standard
+        gameRegistry: CardGameRegistry = .standard,
+        shouldContinue: @escaping StorageGenerationContinuation = { true }
     ) {
         self.context = context
         self.productService = productService
         self.transport = transport
         self.marketPrices = PokemonMarketPriceResolver(source: tcgCSVSource)
         self.gameRegistry = gameRegistry
+        self.shouldContinue = shouldContinue
     }
 
     /// Whether a catalog answer leaves work for the USD fallback. A non-USD
@@ -185,6 +188,7 @@ final class PriceFallbackQuoteResolver {
            ProductFinish.printing(for: input.variant) == nil, let catalogID = input.catalogID {
             do {
                 let provider = try await TCGdexService().fetchCard(id: catalogID, recoversArtwork: false)
+                guard !Task.isCancelled, shouldContinue() else { return .failed(.cancelled) }
                 guard provider.id == catalogID else { return .failed(.notMatched) }
                 let card = IdentifiedCard.pokemon(provider, setCode: "")
                 let quote = CardPricing.price(for: card, variant: input.variant, magicTreatments: [],
@@ -270,14 +274,13 @@ final class PriceFallbackQuoteResolver {
             bulkQuote = nil
             bulkFailed = true
         }
-        guard !Task.isCancelled else { return .failed(.cancelled) }
+        guard !Task.isCancelled, shouldContinue() else { return .failed(.cancelled) }
         if let bulkQuote, case .price = bulkQuote { return .lookup(bulkQuote) }
         guard UserDefaults.standard.bool(forKey: "usesPriceFallback") else {
             if let bulkQuote { return .lookup(bulkQuote) }
             if bulkFailed { return .failed(.requestFailed) }
             return .failed(.disabled)
         }
-        guard !Task.isCancelled else { return .failed(.cancelled) }
         let key = ProductIdentity.key(
             game: game,
             printingID: printingID,
@@ -360,7 +363,7 @@ final class PriceFallbackQuoteResolver {
             variant: variant,
             lane: .interactive
         )
-        guard !Task.isCancelled else { return .failed(.cancelled) }
+        guard !Task.isCancelled, shouldContinue() else { return .failed(.cancelled) }
         // The expensive search is also the mapping resolution. Persist it
         // before returning the quote so the next Price Check or collection
         // refresh can use a keyed batch request instead of searching again.
@@ -524,7 +527,7 @@ final class PriceFallbackQuoteResolver {
                 includePriceHistory: false,
                 lane: .interactive
             )
-            guard !Task.isCancelled else { return .failed(.cancelled) }
+            guard !Task.isCancelled, shouldContinue() else { return .failed(.cancelled) }
 
             switch JustTCGRefreshCoordinator.exactListing(
                 lookup: lookup,

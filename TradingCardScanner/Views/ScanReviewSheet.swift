@@ -19,6 +19,8 @@ struct ScanReviewSheet: View {
     @State private var variant: PhysicalVariant?
     @State private var resolution: VariantResolution
     @State private var isConfirmingDelete = false
+    @State private var isUndoing = false
+    @State private var undoFailed = false
     @State private var correctionFailure: String?
     @State private var isUpdatingCorrection = false
     @State private var isReportingVariant = false
@@ -101,6 +103,13 @@ struct ScanReviewSheet: View {
                 .padding(20)
                 .contentWidthLimit(.standard)
             }
+            .disabled(isUndoing)
+            .interactiveDismissDisabled(isUndoing)
+            .alert("Couldn’t Undo Scan", isPresented: $undoFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Check your collection before trying again.")
+            }
             .task(id: variant?.id) {
                 // A checklist-resolved card carries no market handle; recover
                 // the exact product so the price can be checked and pictured.
@@ -121,9 +130,10 @@ struct ScanReviewSheet: View {
                     } label: {
                         Label("Undo Scan", systemImage: "arrow.uturn.backward")
                     }
+                    .disabled(isUpdatingCorrection || isUndoing)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("Done") { dismiss() }.disabled(isUndoing)
                 }
             }
             .sheet(isPresented: $isFixingMatch, onDismiss: {
@@ -164,9 +174,14 @@ struct ScanReviewSheet: View {
                 titleVisibility: .visible
             ) {
                 Button("Undo Scan", role: .destructive) {
+                    guard !isUpdatingCorrection, !isUndoing else { return }
+                    isUndoing = true
                     Task { @MainActor in
+                        defer { isUndoing = false }
                         if await onDelete() {
                             dismiss()
+                        } else {
+                            undoFailed = true
                         }
                     }
                 }
@@ -247,7 +262,7 @@ struct ScanReviewSheet: View {
                     set: { newValue in
                         guard let newValue,
                               newValue != variant,
-                              !isUpdatingCorrection else { return }
+                              !isUpdatingCorrection, !isUndoing else { return }
                         isUpdatingCorrection = true
                         Task { @MainActor in
                             let outcome = await onCorrect(newValue)

@@ -749,7 +749,7 @@ struct CollectionActivityEditor: View {
             && activity.kind.hasQuantityClaim
             && activity.itemKind == .rawCard
             && activity.remainingQuantity > 0
-            && collectionCard.map { $0.quantity >= activity.remainingQuantity } == true
+            && Self.hasEnoughCopies(for: activity, in: modelContext)
             && CollectionStore(context: modelContext).hasValidLineage(
                 activity.ledgerOperationIDs,
                 for: activity.collectionKey,
@@ -812,7 +812,7 @@ struct CollectionActivityEditor: View {
         let catalog: any BrowseCatalogProviding = catalogOverride
             ?? sharedBrowseCatalog ?? gameRuntimes?.makeBrowseCatalog() ?? BrowseCatalog()
         do {
-            let details = try await catalog.details(for: summary)
+            let details = try await Self.correctionDetails(for: summary, in: catalog)
             guard !Task.isCancelled, generation == finishLoadGeneration, summary == correctionSummary else { return }
             guard details.card.game == summary.game, details.card.providerID == summary.providerID,
                   details.collectionWriteUnavailableReason == nil else {
@@ -832,13 +832,32 @@ struct CollectionActivityEditor: View {
         )
     }
 
+    // Adapter catalogs require their exact current row, including release
+    // membership and finish evidence that ownership records don't carry.
+    static func correctionDetails(for summary: CatalogCardSummary,
+                                  in catalog: any BrowseCatalogProviding) async throws -> CatalogCardDetails {
+        guard summary.catalogGeneration != nil else { return try await catalog.details(for: summary) }
+        let sets = try await catalog.sets(for: summary.game)
+        for set in sets where set.physicalPrintingIDs?.contains(summary.providerID) == true {
+            try Task.checkCancellation()
+            if let row = try await catalog.completeLocalCards(in: set)?.first(where: {
+                $0.game == summary.game && $0.providerID == summary.providerID && $0.setID == set.catalogID
+            }) {
+                return try await catalog.details(for: row)
+            }
+        }
+        throw CatalogLookupError.invalidPrintingChoice
+    }
+
+    static func hasEnoughCopies(for activity: CollectionActivity, in context: ModelContext) -> Bool {
+        guard let quantity = try? CollectionStore(context: context).logicalQuantity(
+            forAnyKey: activity.collectionKey, magicTreatmentIDsRaw: activity.magicTreatmentIDsRaw
+        ) else { return false }
+        return quantity >= activity.remainingQuantity
+    }
+
     private var collectionCard: CollectedCard? {
-        let key = activity.collectionKey
-        var descriptor = FetchDescriptor<CollectedCard>(
-            predicate: #Predicate { $0.collectionKey == key }
-        )
-        descriptor.fetchLimit = 1
-        return try? modelContext.fetch(descriptor).first
+        CollectionStore(context: modelContext).card(forKey: activity.collectionKey)
     }
 
     private func save() {
@@ -867,11 +886,12 @@ struct CollectionActivityEditor: View {
                         catalogCard: catalogCard, shouldContinue: shouldContinue)
                 }
                 guard generation.isCurrent(token) else { return }
-                guard let (input, priceKey, game) = result else {
+                guard let result else {
                     errorMessage = "This entry could not be corrected."
                     return
                 }
-                queueFallbackPrice(input: input, priceKey: priceKey, game: game, shouldContinue: shouldContinue)
+                queueFallbackPrice(input: result.input, priceKey: result.priceKey,
+                                   collectionKey: result.collectionKey, shouldContinue: shouldContinue)
                 didSaveCorrection = true
                 dismiss()
             } catch is CancellationError {
@@ -885,7 +905,7 @@ struct CollectionActivityEditor: View {
     private func queueFallbackPrice(
         input: PriceFallbackCardInput,
         priceKey: String,
-        game: CardGame,
+        collectionKey: String,
         shouldContinue: @escaping StorageGenerationContinuation
     ) {
         // A correction can land on a destination row that already has a valid
@@ -894,7 +914,7 @@ struct CollectionActivityEditor: View {
         let prices = PriceStore(context: modelContext)
         let existing = prices.record(forKey: priceKey)
         let usesFallback = UserDefaults.standard.bool(forKey: "usesPriceFallback")
-        let hasFinishedPrice = game == .pokemon
+        let hasFinishedPrice = input.game == .pokemon
             ? PriceRefreshController.hasFinishedPokemonPrice(
                 amount: existing?.effectiveUnitMarketPriceUSD,
                 currencyCode: existing?.currencyCode
@@ -909,7 +929,7 @@ struct CollectionActivityEditor: View {
         fallbackQuoteTask?.cancel()
         let container = modelContext.container
         let fallbackContext = ModelContext(container)
-        let resolver = PriceFallbackQuoteResolver(context: fallbackContext)
+        let resolver = PriceFallbackQuoteResolver(context: fallbackContext, shouldContinue: shouldContinue)
         fallbackQuoteTask = Task { @MainActor in
             switch await resolver.resolve(input) {
             case let .lookup(quote):
@@ -925,7 +945,7 @@ struct CollectionActivityEditor: View {
                 let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
                 _ = try? await writer.storeCatalogPrice(quote, game: input.game, printingID: input.printingID,
                     variantID: input.variant?.id, treatments: input.treatmentIDs,
-                    marketVariantID: marketVariantID, shouldContinue: shouldContinue)
+                    marketVariantID: marketVariantID, collectionKey: collectionKey, shouldContinue: shouldContinue)
             case .failed:
                 break
             }

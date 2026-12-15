@@ -2123,7 +2123,9 @@ actor CollectionActivityWriter: BackgroundModelActor {
     }
 
     func backfill(shouldContinue: StorageGenerationContinuation) throws {
-        try perform(shouldContinue: shouldContinue) { try $0.backfillExistingCollectionIfNeeded() }
+        try perform(shouldContinue: shouldContinue) { store in
+            try store.backfillExistingCollectionIfNeeded { !Task.isCancelled && shouldContinue() }
+        }
     }
 
     func remove(activityID: UUID, quantity: Int, shouldContinue: StorageGenerationContinuation) throws {
@@ -2142,14 +2144,14 @@ actor CollectionActivityWriter: BackgroundModelActor {
         collectionKey: String, treatments: [String], activityID: UUID, quantity: Int,
         variant: PhysicalVariant, catalogCard: IdentifiedCard,
         shouldContinue: StorageGenerationContinuation
-    ) throws -> (PriceFallbackCardInput, String, CardGame)? {
+    ) throws -> (input: PriceFallbackCardInput, priceKey: String, collectionKey: String)? {
         try perform(shouldContinue: shouldContinue) { store in
             guard let mutation = try store.recordVariantCorrection(forCollectionKey: collectionKey,
                 magicTreatmentIDsRaw: treatments, to: .init(variant: variant, resolution: .userConfirmed),
                 activityID: activityID, quantity: quantity, catalogCard: catalogCard),
                 let card = store.card(forKey: mutation.collectionKey) else { return nil }
             return (PriceFallbackCardInput(card: card, variant: card.variant, pokemonPrintRun: card.pokemonPrintRun),
-                card.priceKey, card.cardGame)
+                card.priceKey, mutation.collectionKey)
         }
     }
 }
@@ -2693,7 +2695,8 @@ struct CollectionStore {
     }
 
     func backfillExistingCollectionIfNeeded(
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = .standard,
+        shouldContinue: StorageGenerationContinuation = { true }
     ) throws {
         do {
             let watermarkKey = Self.existingCollectionBackfillVersionKey(for: context.container)
@@ -2776,6 +2779,7 @@ struct CollectionStore {
                 didChange = true
             }
 
+            guard shouldContinue() else { throw CancellationError() }
             if didChange { try commit() }
             defaults.set(
                 Self.existingCollectionBackfillVersion,

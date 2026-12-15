@@ -266,7 +266,7 @@ final class PriceCheckCoordinator {
     ) {
         container = context.container
         collectionPrices = PriceStore(context: context)
-        let fallbackResolver = PriceFallbackQuoteResolver(context: context)
+        let fallbackResolver = PriceFallbackQuoteResolver(context: context, shouldContinue: storageIsCurrent)
         self.refreshProvider = refreshProvider
             ?? LivePriceCheckRefreshProvider(quoteService: quoteService, fallbackResolver: fallbackResolver)
         self.gradedResolver = gradedResolver

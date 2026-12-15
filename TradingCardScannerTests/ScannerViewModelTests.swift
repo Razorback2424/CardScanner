@@ -2607,6 +2607,17 @@ final class ScannerViewModelTests: XCTestCase {
         XCTAssertEqual(TradeDraft.difference(give: model.tradeDraft.total(on: .give),
                                              receive: model.tradeDraft.total(on: .receive)), .zero)
 
+        var draft = model.tradeDraft
+        let key = draft.entries[0].refreshKey
+        draft.entries[1].result.quote = .unavailable(nil)
+        draft.entries[1].result.shouldAutoRefresh = true
+        draft.alignQuotes(for: key)
+        XCTAssertNil(draft.entries[1].result.quote.usablePrice)
+        draft.entries[1].result.shouldAutoRefresh = false
+        draft.alignQuotes(for: key)
+        XCTAssertEqual(draft.entries[1].unitPrice, newer)
+        XCTAssertEqual(draft.total(on: .receive).missing, 0)
+
         // A different card keeps its own quote.
         let other = UUID()
         confirm(model, scannerIdentifier(cardNumber: "002"), encounterID: other)

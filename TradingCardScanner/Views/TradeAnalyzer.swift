@@ -226,8 +226,8 @@ struct TradeDraft {
         }
         guard let newest, let newestPrice = newest.quote.usablePrice else { return }
         for index in matching where !entries[index].result.shouldAutoRefresh {
-            guard let price = entries[index].result.quote.usablePrice,
-                  QuoteEvidenceOrdering.isNewer(newestPrice, than: price, game: newest.card.game) else { continue }
+            if let price = entries[index].result.quote.usablePrice,
+               !QuoteEvidenceOrdering.isNewer(newestPrice, than: price, game: newest.card.game) { continue }
             entries[index].result.adoptEvidence(from: newest)
         }
     }

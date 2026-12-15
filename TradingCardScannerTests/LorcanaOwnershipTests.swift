@@ -510,6 +510,12 @@ final class LorcanaOwnershipTests: XCTestCase {
         let store = CollectionStore(context: container.mainContext)
         let mutation = try store.add(card, resolved: .init(variant: .foil, resolution: .userConfirmed))
         XCTAssertEqual(try container.mainContext.fetch(FetchDescriptor<CollectedCard>()).first?.collectionKey, card.collectionKey(variant: .foil))
+        let owned = try XCTUnwrap(store.card(forKey: mutation.collectionKey))
+        let request = CollectionActivityEditor.correctionSummary(for: owned,
+            catalogGeneration: runtimes.runtime(for: .lorcana)?.browse?.generation)
+        let correction = try await CollectionActivityEditor.correctionDetails(for: request, in: browse)
+        XCTAssertEqual(correction.card.providerID, card.providerID)
+        XCTAssertNil(correction.collectionWriteUnavailableReason)
         try store.undo(mutation)
         XCTAssertTrue(try container.mainContext.fetch(FetchDescriptor<CollectedCard>()).isEmpty)
         XCTAssertThrowsError(try store.add(card, resolved: .init(variant: .reverse, resolution: .userConfirmed)))

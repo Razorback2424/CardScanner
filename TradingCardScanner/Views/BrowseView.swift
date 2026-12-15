@@ -2327,6 +2327,7 @@ struct CatalogGameCardsView<Header: View>: View {
     @State private var viewport = CGRect.zero
     @State private var searchCards: [CatalogCardSummary] = []
     @State private var searchCursor: String?
+    @State private var searchPageTask: Task<Void, Never>?
     @State private var searchIsLoading = false
     @State private var searchError: String?
     @State private var searchRevision = 0
@@ -2468,6 +2469,8 @@ struct CatalogGameCardsView<Header: View>: View {
         }
         .onDisappear {
             isVisible = false
+            searchPageTask?.cancel()
+            searchPageTask = nil
             searchRequestKey = nil
             searchIsLoading = false
         }
@@ -2723,7 +2726,7 @@ struct CatalogGameCardsView<Header: View>: View {
             } else if searchCursor != nil, presentedCards == searchCards {
                 CatalogPaginationFooter(
                     requestID: "\(searchRequestKey?.uuidString ?? "")-\(searchCursor ?? "")-\(paginationRevision)", viewport: viewport
-                ) { await loadMoreSearch(query: providerSearch) }
+                ) { requestVisibleSearchPage() }
             }
         }
     }
@@ -2789,6 +2792,8 @@ struct CatalogGameCardsView<Header: View>: View {
     }
 
     private func clearSearchResults() {
+        searchPageTask?.cancel()
+        searchPageTask = nil
         searchRequestKey = nil
         activeSearchQuery = nil
         resetResultPrices()
@@ -2842,6 +2847,20 @@ struct CatalogGameCardsView<Header: View>: View {
                 }
             }
             catalogUpdateSequence = update.sequence ?? catalogUpdateSequence
+        }
+    }
+
+    // Visibility starts a page, but the search owns it. A lazy footer can
+    // disappear while the provider is still returning that same cursor.
+    private func requestVisibleSearchPage() {
+        guard !searchIsLoading, searchPageTask == nil,
+              let cursor = searchCursor, let key = searchRequestKey else { return }
+        let query = providerSearch
+        searchPageTask = Task { @MainActor in
+            guard !Task.isCancelled else { return }
+            defer { if searchRequestKey == key { searchPageTask = nil } }
+            guard searchRequestKey == key, searchCursor == cursor else { return }
+            await loadMoreSearch(query: query)
         }
     }
 

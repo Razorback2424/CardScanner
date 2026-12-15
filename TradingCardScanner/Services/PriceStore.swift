@@ -1616,7 +1616,7 @@ struct PriceStore {
     /// together with unrelated work. Production refreshes use a dedicated
     /// context as an additional isolation boundary.
     @discardableResult
-    func save() -> Bool {
+    func save(shouldContinue: () -> Bool = { true }) -> Bool {
         if let checkpoint {
             guard !checkpoint.writes.isEmpty else { return true }
             defer { discardPendingWrites() }
@@ -1631,6 +1631,7 @@ struct PriceStore {
                     guard freshIndex.isUsable else { throw CheckpointError.writeFailed }
                     let fresh = PriceStore(context: freshContext, index: freshIndex)
                     for write in checkpoint.writes { try write(fresh) }
+                    guard shouldContinue() else { throw CancellationError() }
                     try freshContext.save()
                     // Keep the planning/display cache current without retaining
                     // checkpoint contexts or saving these read-side copies.
@@ -1668,6 +1669,7 @@ struct PriceStore {
             )
         }
         do {
+            guard shouldContinue() else { throw CancellationError() }
             try context.save()
             outcome = "saved"
             return true

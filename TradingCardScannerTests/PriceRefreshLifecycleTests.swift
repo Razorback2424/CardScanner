@@ -943,11 +943,17 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         }
         await gate.waitUntilStarted()
 
-        await BackgroundPriceRefresh.preemptBackgroundRunForForeground(
-            task: backgroundRun,
+        let overlappingRun = Task {
+            try? await Task.sleep(for: .seconds(2))
+            return Task.isCancelled
+        }
+        await BackgroundPriceRefresh.preemptBackgroundRunsForForeground(
+            tasks: [backgroundRun, overlappingRun],
             refreshController: controller
         )
 
+        let overlappingWasCancelled = await overlappingRun.value
+        XCTAssertTrue(overlappingWasCancelled)
         let wasPreempted = await backgroundRun.value
         XCTAssertTrue(wasPreempted)
         XCTAssertFalse(controller.isPassInFlight)

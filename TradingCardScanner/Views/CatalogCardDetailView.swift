@@ -1611,7 +1611,7 @@ struct CatalogCardDetailView: View {
         guard fallbackQuoteTasks[key] == nil else { return }
 
         let fallbackContext = ModelContext(writer.modelContainer)
-        let resolver = PriceFallbackQuoteResolver(context: fallbackContext)
+        let resolver = PriceFallbackQuoteResolver(context: fallbackContext, shouldContinue: shouldContinue)
         let reusesDetailQuote: Bool
         if let variant, case let .price(quote) = mappedPrices[variant.id], quote.source == .justTCG {
             reusesDetailQuote = true

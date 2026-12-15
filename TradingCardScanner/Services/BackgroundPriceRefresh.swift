@@ -257,34 +257,32 @@ enum BackgroundPriceRefresh {
     static let retryProcessingDelay: TimeInterval = 60 * 60
     private static let logger = Logger(subsystem: identifierPrefix, category: "BackgroundPriceRefresh")
     private static var hasRegistered = false
-    @MainActor private static var activeRun: (id: UUID, task: Task<Bool, Never>)?
+    @MainActor private static var activeRuns: [UUID: Task<Bool, Never>] = [:]
 
     /// Stops the headless phase as well as the price queue when foreground
     /// startup takes ownership. The local migration phase can otherwise hold
     /// the shared migration gate before the refresh controller knows about it.
     @MainActor
     static func preemptActiveRunForForeground() async -> Bool {
-        guard let activeRun else { return false }
-        await preemptBackgroundRunForForeground(
-            task: activeRun.task,
-            refreshController: PriceRefreshController.shared
-        )
-        if self.activeRun?.id == activeRun.id { self.activeRun = nil }
+        let runs = activeRuns
+        guard !runs.isEmpty else { return false }
+        await preemptBackgroundRunsForForeground(tasks: Array(runs.values), refreshController: .shared)
+        for id in runs.keys { activeRuns[id] = nil }
         return true
     }
 
     @MainActor
-    static func preemptBackgroundRunForForeground(
-        task: Task<Bool, Never>,
+    static func preemptBackgroundRunsForForeground(
+        tasks: [Task<Bool, Never>],
         refreshController: PriceRefreshController
     ) async {
-        task.cancel()
+        for task in tasks { task.cancel() }
         // The controller queue is an unstructured child. Cancelling only the
         // BG task does not cancel that queue, so stop it before awaiting the
         // enclosing run or foreground startup can still wait for the whole
         // provider pass.
         _ = await refreshController.preemptBackgroundPass()
-        _ = await task.value
+        for task in tasks { _ = await task.value }
     }
 
     @MainActor
@@ -303,15 +301,15 @@ enum BackgroundPriceRefresh {
 
         BGTaskScheduler.shared.register(
             forTaskWithIdentifier: processingIdentifier,
-            using: nil
+            using: .main
         ) { task in
-            handle(task, kind: .processing)
+            MainActor.assumeIsolated { handle(task, kind: .processing) }
         }
         BGTaskScheduler.shared.register(
             forTaskWithIdentifier: appRefreshIdentifier,
-            using: nil
+            using: .main
         ) { task in
-            handle(task, kind: .appRefresh)
+            MainActor.assumeIsolated { handle(task, kind: .appRefresh) }
         }
     }
 
@@ -389,6 +387,7 @@ enum BackgroundPriceRefresh {
         return max(soonest, nextDue)
     }
 
+    @MainActor
     private static func handle(_ task: BGTask, kind: Kind) {
         let runID = UUID()
         let startedAt = Date.now
@@ -410,10 +409,11 @@ enum BackgroundPriceRefresh {
         let work = Task { @MainActor in
             await run(kind, runID: runID, startedAt: startedAt, history: .shared)
         }
+        // Register synchronously before the main actor can start or preempt work.
+        activeRuns[runID] = work
         Task { @MainActor in
-            activeRun = (runID, work)
             let success = await work.value
-            if activeRun?.id == runID { activeRun = nil }
+            activeRuns[runID] = nil
             completion.finish(task, success: success)
         }
         task.expirationHandler = {
@@ -473,6 +473,7 @@ enum BackgroundPriceRefresh {
             return success
         }
 
+        guard !Task.isCancelled else { return finish(false, outcome: .preempted) }
         guard allowsForeground || UIApplication.shared.applicationState == .background else {
             return finish(true, outcome: .skippedForeground)
         }
