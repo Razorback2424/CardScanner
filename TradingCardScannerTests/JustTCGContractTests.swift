@@ -3855,6 +3855,28 @@ final class JustTCGContractTests: XCTestCase {
         XCTAssertGreaterThan(MagicDerivedProducts.nonfoilProductByPrinting.count, 2_000)
     }
 
+    func testMagicCertifiedTokenPairWithholdsDerivedPricingForBothFaces() throws {
+        let fixture = try directMagicFixture()
+        var source = fixture.source
+        source.removeValue(forKey: "tcgplayer_id")
+        source.removeValue(forKey: "tcgplayer_etched_id")
+        source["finishes"] = ["nonfoil"]
+        source["set"] = "tcmm"
+
+        for (id, name, number) in [
+            ("0d88db82-009a-4371-a91e-9083b561e80f", "Human Warrior", "63"),
+            ("ab6ce07c-d61c-4334-9ca8-bdf6ed9bee4f", "Zombie Army", "69")
+        ] {
+            source["id"] = id
+            source["name"] = name
+            source["collector_number"] = number
+            let face = try decodeMagicSource(source)
+            XCTAssertEqual(MagicDerivedProducts.doubleSidedTokenProductByPrinting[face.id], 506055)
+            XCTAssertNil(face.tcgplayerProductID(for: .nonfoil))
+            XCTAssertNil(CardPricing.tcgplayerProductID(for: .magic(face), variant: .nonfoil, printRun: nil))
+        }
+    }
+
     /// D9: the newest Magic ledger disagreed with ten of the reviewed direct-product proofs; nine are now released by
     /// reviewed vendor numbers. Until the last is dispositioned,
     /// the vendor fallback must not look its product up.
