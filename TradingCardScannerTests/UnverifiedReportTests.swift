@@ -818,6 +818,31 @@ final class UnverifiedReportTests: XCTestCase {
         XCTAssertNil(UnverifiedReportReconciler.scanIdentifier(registry: registry, setID: "no-such-set", number: "1"))
     }
 
+    func testExportFailedEntriesPreservesUnverifiedReportColumnOnlyWhenNeeded() throws {
+        let source = try ProductionRowFixtures.makeContainer()
+        let store = CollectionStore(context: source.mainContext)
+        let base = try ProductionRowFixtures.pokemonCard()
+        let report = knownReport(for: base, stamps: [])
+        _ = try store.addUnverified(report: report, baseCard: base, quantity: 1)
+        let storedReportRow = try XCTUnwrap(
+            source.mainContext.fetch(FetchDescriptor<CollectedCard>()).first
+        )
+        let reportDocument = CollectionCSV.export([storedReportRow])
+        let parsedWithReport = try CollectionCSV.parse(Data(reportDocument.text.utf8))
+        let reportEntry = try XCTUnwrap(parsedWithReport.entries.first)
+
+        let retriedReportCSV = CollectionCSV.exportFailedEntries([reportEntry]).text
+        XCTAssertTrue(retriedReportCSV.split(separator: "\n")[0].hasSuffix(",unverified_report"))
+        let reparsed = try CollectionCSV.parse(Data(retriedReportCSV.utf8))
+        XCTAssertEqual(reparsed.entries.first?.unverifiedReportJSON, reportEntry.unverifiedReportJSON)
+
+        var plainEntry = reportEntry
+        plainEntry.collectionKey = "pokemon|\(base.providerID)|normal"
+        plainEntry.unverifiedReportJSON = nil
+        let retriedPlainCSV = CollectionCSV.exportFailedEntries([plainEntry]).text
+        XCTAssertFalse(retriedPlainCSV.split(separator: "\n")[0].contains("unverified_report"))
+    }
+
     // MARK: - Helpers
 
     private func eeveeWithHolo() throws -> IdentifiedCard {

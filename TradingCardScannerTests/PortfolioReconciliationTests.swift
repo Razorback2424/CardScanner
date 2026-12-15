@@ -5413,4 +5413,91 @@ final class PortfolioReconciliationTests: XCTestCase {
         XCTAssertEqual(importedRows.first?.collectionKey, expectedKey)
         XCTAssertEqual(importedRows.first?.quantity, expectedQuantity)
     }
+
+    func testDeletingGradedCardAfterJustTCGKeyPromotionRemainsAuthoritative() throws {
+        let context = try makeContext()
+        let store = CollectionStore(context: context)
+
+        // Acquire a scanned graded slab before a JustTCG market variant is bound.
+        let now = Date.now
+        let acquireAt = now.addingTimeInterval(-3_600)
+        let promotedAt = now.addingTimeInterval(-1_800)
+        let row = try ProductionRowFixtures.scannedGradedRow(
+            in: context,
+            certificationNumber: "PROMO-DELETE-1"
+        )
+        row.dateAdded = acquireAt
+        let eventsAfterAcquire = try context.fetch(FetchDescriptor<InventoryEvent>())
+        let acquireEvent = try XCTUnwrap(eventsAfterAcquire.first)
+        acquireEvent.occurredAt = acquireAt
+        acquireEvent.recordedAt = acquireAt
+        let preBindPriceKey = acquireEvent.priceStorageKey
+
+        // Promote the slab onto a JustTCG v2 variant and record a $150 market quote.
+        row.justTCGCardID = "justtcg-card-promo-1"
+        row.justTCGVariantID = "justtcg-variant-promo-1"
+        row.justTCGAPIVersion = "v2"
+        let promotedKey = row.priceKey
+        XCTAssertNotEqual(preBindPriceKey, promotedKey)
+
+        let record = PriceRecord(
+            key: promotedKey,
+            game: row.cardGame,
+            printingID: row.priceStorageID,
+            variantID: row.variantID
+        )
+        _ = record.apply(
+            .init(
+                unitMarketPriceUSD: 150,
+                currencyCode: "USD",
+                source: .justTCG,
+                sourceVariantID: "justtcg-variant-promo-1",
+                sourceUpdatedAt: promotedAt,
+                fetchedAt: promotedAt
+            )
+        )
+        context.insert(record)
+        let observation = PriceObservation(
+            instrumentKey: promotedKey,
+            kind: .marketUpdate,
+            amount: money(150),
+            currencyCode: "USD",
+            source: .justTCG,
+            sourceVariantID: "justtcg-variant-promo-1",
+            marketVariantID: "justtcg-variant-promo-1",
+            effectiveAt: promotedAt,
+            receivedAt: promotedAt,
+            isSourceStamped: true
+        )
+        context.insert(observation)
+        try context.save()
+
+        // Delete the slab completely: InventoryEvent #2 disposes on `promotedKey`,
+        // while `CollectedCard` is removed from `projection.positions`.
+        _ = try store.remove(row)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<CollectedCard>()), 0)
+
+        let epochStart = acquireAt.addingTimeInterval(-86_400)
+        let through = Date.now.addingTimeInterval(60)
+        let computation = PortfolioReplaySnapshotBuilder.compute(
+            context: context,
+            epoch: epochStart,
+            through: through,
+            timeZone: TimeZone(identifier: "UTC")!
+        )
+
+        XCTAssertTrue(computation.isAuthoritative)
+        XCTAssertTrue(computation.defects.isEmpty, "Unexpected defects: \(computation.defects.map(\.detail))")
+        let live = try XCTUnwrap(computation.replay.live)
+        XCTAssertEqual(live.attribution.unexplained, .zero)
+        XCTAssertEqual(live.attribution.currentValue, .zero)
+        XCTAssertEqual(live.attribution.removed, money(150))
+        if let defect = PortfolioEngine.unattributedValueChangeDefect(
+            attribution: live.attribution,
+            periodStart: epochStart,
+            periodEnd: through
+        ) {
+            XCTFail("Expected zero unexplained change, got \(defect.detail)")
+        }
+    }
 }

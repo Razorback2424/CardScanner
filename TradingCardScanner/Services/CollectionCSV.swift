@@ -426,8 +426,11 @@ enum CollectionCSV {
     /// without re-importing rows that already committed.
     static func exportFailedEntries(_ entries: [CollectionCSVEntry]) -> CollectionCSVDocument {
         let formatter = ISO8601DateFormatter()
+        let includesReports = entries.contains {
+            UnverifiedReportKey.hasReport($0.collectionKey) || $0.unverifiedReportJSON != nil
+        }
         let rows = entries.map { entry in
-            [
+            let row = [
                 entry.game.rawValue,
                 entry.providerID,
                 entry.name,
@@ -460,8 +463,11 @@ enum CollectionCSV {
                 entry.sourceLanguage ?? "",
                 entry.conflictingSourceIdentity ? "true" : ""
             ]
+            return includesReports ? row + [entry.unverifiedReportJSON ?? ""] : row
         }
-        return CollectionCSVDocument(text: csvText(headers: exportHeaders + ["source_language", "source_identity_conflict"], rows: rows))
+        let headers = exportHeaders + ["source_language", "source_identity_conflict"]
+            + (includesReports ? ["unverified_report"] : [])
+        return CollectionCSVDocument(text: csvText(headers: headers, rows: rows))
     }
 
     /// Daily closes, one row per revision.

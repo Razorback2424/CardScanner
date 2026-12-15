@@ -793,4 +793,27 @@ final class PortfolioReplayEngineTests: XCTestCase {
         XCTAssertEqual(first?.displayDay, springDay)
         XCTAssertEqual(first?.boundary.timeIntervalSince(springDay), 23 * 3600)
     }
+
+    func testDisposingAcrossDifferentPriceInstrumentPreservesAccountingIdentity() {
+        let result = PortfolioReplayEngine.replay(
+            input(
+                events: [
+                    event(.acquire, delta: 1, at: at(1, hour: 9), position: "slab-1", instrument: "slab-local-key"),
+                    event(.dispose, delta: -1, at: at(2, hour: 12), position: "slab-1", instrument: "justtcg:v2:slab-1")
+                ],
+                observations: [
+                    observation(150, at: at(1, hour: 14), instrument: "justtcg:v2:slab-1")
+                ],
+                epoch: day(1),
+                through: at(2, hour: 18)
+            )
+        )
+
+        let live = result.live
+        XCTAssertNotNil(live)
+        XCTAssertEqual(live?.attribution.unexplained, .zero)
+        XCTAssertEqual(live?.attribution.currentValue, .zero)
+        XCTAssertEqual(live?.attribution.removed, usd(150))
+        XCTAssertEqual(live?.attribution.pricingAdjustment, usd(150))
+    }
 }

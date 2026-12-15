@@ -279,7 +279,11 @@ enum PortfolioReplaySnapshotBuilder {
             projection: projection,
             eventKeys: Set(reading.events.map(\.collectionKey))
         )
-        let priceIdentityAliases = priceIdentityAliases(for: projection)
+        let priceIdentityAliases = priceIdentityAliases(
+            for: projection,
+            events: reading.events,
+            collectionKeyAliases: collectionKeyAliases
+        )
         let catalogPriceKeys = Set(projection.positions.compactMap { $0.representative.resolvedCatalogPriceKey })
         let recordsByKey = Dictionary(grouping: records, by: \.key)
             .compactMapValues(PriceStore.authoritativeRecord(in:))
@@ -413,18 +417,51 @@ enum PortfolioReplaySnapshotBuilder {
     /// sharing one legacy key are genuinely ambiguous and must remain visible
     /// to the existing integrity diagnostics rather than being guessed.
     private static func priceIdentityAliases(
-        for projection: LogicalCollectionProjection
+        for projection: LogicalCollectionProjection,
+        events: [InventoryEvent],
+        collectionKeyAliases: [String: String]
     ) -> [String: String] {
         let conflictedPositions = Set(
             projection.defects
                 .filter { $0.reason == .duplicatePositionPricingConflict }
                 .map(\.collectionKey)
         )
+        let heldPositionKeys = Set(projection.positions.map(\.collectionKey))
         var targetsByKey: [String: Set<String>] = [:]
 
         for position in projection.positions where !conflictedPositions.contains(position.collectionKey) {
             let target = position.priceStorageKey
             for key in position.representative.priceLookupKeys {
+                targetsByKey[key, default: []].insert(target)
+            }
+        }
+
+        // Preserve key-promotion aliases for fully disposed positions too. Once a
+        // re-keyed holding (such as a graded slab promoted onto a JustTCG
+        // variant) is deleted from `CollectedCard`, it drops out of
+        // `projection.positions`, but its ledger history still carries both
+        // its pre-promotion and post-promotion `priceStorageKey`s.
+        let disposedEventsByPosition = Dictionary(
+            grouping: events.filter {
+                let canonicalKey = collectionKeyAliases[$0.collectionKey] ?? $0.collectionKey
+                return !heldPositionKeys.contains(canonicalKey)
+            },
+            by: { collectionKeyAliases[$0.collectionKey] ?? $0.collectionKey }
+        )
+        for positionEvents in disposedEventsByPosition.values {
+            let distinctKeys = Set(positionEvents.map(\.priceStorageKey))
+            guard distinctKeys.count > 1,
+                  let latestEvent = positionEvents.max(by: { lhs, rhs in
+                      if lhs.occurredAt != rhs.occurredAt {
+                          return lhs.occurredAt < rhs.occurredAt
+                      }
+                      if lhs.recordedAt != rhs.recordedAt {
+                          return lhs.recordedAt < rhs.recordedAt
+                      }
+                      return lhs.eventID.uuidString < rhs.eventID.uuidString
+                  }) else { continue }
+            let target = latestEvent.priceStorageKey
+            for key in distinctKeys {
                 targetsByKey[key, default: []].insert(target)
             }
         }

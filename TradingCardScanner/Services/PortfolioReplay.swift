@@ -642,6 +642,14 @@ enum PortfolioReplayEngine {
                 )
             }
 
+            if let previousInstrument = state.instruments[event.collectionKey],
+               previousInstrument != event.priceStorageKey,
+               let previousQuantity = state.quantities[event.collectionKey],
+               previousQuantity != 0 {
+                let previousPrice = state.prices[previousInstrument] ?? .zero
+                accumulator.pricingAdjustment += ((price ?? .zero) - previousPrice) * previousQuantity
+            }
+
             state.apply(
                 delta: event.deltaQuantity,
                 position: event.collectionKey,
