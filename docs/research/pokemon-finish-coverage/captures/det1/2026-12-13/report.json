@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-13",
+  "setID": "det1",
+  "setName": "Detective Pikachu",
+  "tcgplayerGroupID": 2409,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-13T22:43:28+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/fb3d60437197e88c.json": "dbf43d1531d70c0ddbbcafd8fccfeae931e7595aca235faa16323c2a267cc1b3"
+  },
+  "finishEvidenceSHA256": "b3f24bb886aed9f13ab390e20d56ebfd828a34832faf69d62e2d9017d903f7bb",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2409/products",
+      "sha256": "a3a17cddb79378f49e31f74846b513d483e70de2c9a6e4b2db6a6ddf869812f8"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2409/prices",
+      "sha256": "e1da7887e991580e970e77dc366120b1191258d686e5e8c78e701c43f1cc9939"
+    },
+    "consulted-1840-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1840/products",
+      "sha256": "60fabd17d4e387f4ac76d25ba3d2c9db28fcd2f525e002a29dc2fb37aa2d18a5"
+    },
+    "consulted-1840-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1840/prices",
+      "sha256": "d18ada5a7ce4a611eacdd405d7c60729247ed56a669569996fea22e1465d19e4"
+    }
+  },
+  "cards": {
+    "det1-1": {
+      "number": "1",
+      "name": "Bulbasaur",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186001,
+          "name": "Bulbasaur (Holo Common)",
+          "number": "1/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-2": {
+      "number": "2",
+      "name": "Ludicolo",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186003,
+          "name": "Ludicolo",
+          "number": "2/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-3": {
+      "number": "3",
+      "name": "Morelull",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186004,
+          "name": "Morelull (Holo Common)",
+          "number": "3/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-4": {
+      "number": "4",
+      "name": "Charmander",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186005,
+          "name": "Charmander (Holo Common)",
+          "number": "4/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-5": {
+      "number": "5",
+      "name": "Charizard",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186007,
+          "name": "Charizard",
+          "number": "5/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-6": {
+      "number": "6",
+      "name": "Arcanine",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186009,
+          "name": "Arcanine",
+          "number": "6/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-7": {
+      "number": "7",
+      "name": "Psyduck",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186010,
+          "name": "Psyduck (Holo Common)",
+          "number": "7/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-8": {
+      "number": "8",
+      "name": "Magikarp",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186012,
+          "name": "Magikarp (Holo Common)",
+          "number": "8/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-9": {
+      "number": "9",
+      "name": "Greninja",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186013,
+          "name": "Greninja",
+          "number": "9/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-10": {
+      "number": "10",
+      "name": "Detective Pikachu",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186015,
+          "name": "Detective Pikachu",
+          "number": "10/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-11": {
+      "number": "11",
+      "name": "Mr. Mime",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186019,
+          "name": "Mr. Mime",
+          "number": "11/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-12": {
+      "number": "12",
+      "name": "Mewtwo",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186020,
+          "name": "Mewtwo",
+          "number": "12/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-13": {
+      "number": "13",
+      "name": "Machamp",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186021,
+          "name": "Machamp",
+          "number": "13/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-14": {
+      "number": "14",
+      "name": "Jigglypuff",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186022,
+          "name": "Jigglypuff (Holo Common)",
+          "number": "14/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-15": {
+      "number": "15",
+      "name": "Snubbull",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186023,
+          "name": "Snubbull (Holo Common)",
+          "number": "15/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-16": {
+      "number": "16",
+      "name": "Lickitung",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186024,
+          "name": "Lickitung (Holo Common)",
+          "number": "16/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-17": {
+      "number": "17",
+      "name": "Ditto",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186025,
+          "name": "Ditto",
+          "number": "17/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "det1-18": {
+      "number": "18",
+      "name": "Slaking",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [
+        "holo"
+      ],
+      "normalNeedsReview": true,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 186026,
+          "name": "Slaking",
+          "number": "18/18",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2409": "Detective Pikachu",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "det1-1": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Bulbasaur 1 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-10": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Detective Pikachu 10 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-11": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Mr. Mime 11 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-12": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Mewtwo 12 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-13": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Machamp 13 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-14": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Jigglypuff 14 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-15": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Snubbull 15 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-16": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Lickitung 16 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-17": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Ditto 17 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-18": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Slaking 18 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-2": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Ludicolo 2 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-3": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Morelull 3 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-4": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Charmander 4 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-5": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Charizard 5 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-6": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Arcanine 6 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-7": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Psyduck 7 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-8": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Magikarp 8 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    },
+    "det1-9": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-holo-only"
+      ],
+      "reason": "Conventions ['reviewed-holo-only']. reviewed-holo-only: Greninja 9 has no non-holo print in the set's variant list, its deck and kit lists or ['Deck Exclusives']",
+      "normalReview": "exclude"
+    }
+  }
+}

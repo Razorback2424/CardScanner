@@ -46,6 +46,471 @@
       "https://www.psacard.com/priceguide/non-sports-tcg-card-values/2006-poke-mon-ex-dragon-frontiers/4069"
     ]
   },
+  "marketTitleLabels": {
+    "id": "market-title-labels",
+    "decision": "In these English sets TCGplayer adds an identity label to a card's title, or spells it differently: (Team Plasma) for the Team Plasma banner, (Supporter) for the trainer type, (Gold) for a gold secret rare, (Prime), (Shiny), (Special), (Alternate Art Secret), (Texture Full Art), LEGEND (Top) and (Bottom) halves, Deoxys and Shaymin formes, and Alpha or Omega Ancient Traits; Prism Star and Star for the printed ◇ and ☆; LV.X after the Pokémon's name; type initials for Blend, Unit and special Energy; and a few exact spellings. The label names the same printed card, not another printing. Drop only the listed label or replace only the listed title, and only when the product is the one product at the card's collector number in the pinned group. The base title, number and denominator must still agree, and every finish and stamp check still applies.",
+    "sets": {
+      "base4": {
+        "groupID": 605,
+        "groupName": "Base Set 2",
+        "aliases": {
+          "Imposter Professor Oak": "Impostor Professor Oak"
+        }
+      },
+      "bw10": {
+        "groupID": 1370,
+        "groupName": "Plasma Blast",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw11": {
+        "groupID": 1409,
+        "groupName": "Legendary Treasures",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw3": {
+        "groupID": 1385,
+        "groupName": "Noble Victories",
+        "labels": [
+          "Supporter"
+        ]
+      },
+      "bw5": {
+        "groupID": 1386,
+        "groupName": "Dark Explorers",
+        "labels": [
+          "Supporter",
+          "Gold"
+        ]
+      },
+      "bw6": {
+        "groupID": 1394,
+        "groupName": "Dragons Exalted",
+        "aliases": {
+          "Blend Energy GFPD": "Blend Energy Grass Fire Psychic Darkness",
+          "Blend Energy WLFM": "Blend Energy Water Lightning Fighting Metal"
+        }
+      },
+      "bw8": {
+        "groupID": 1413,
+        "groupName": "Plasma Storm",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "bw9": {
+        "groupID": 1382,
+        "groupName": "Plasma Freeze",
+        "labels": [
+          "Team Plasma"
+        ]
+      },
+      "col1": {
+        "groupID": 1415,
+        "groupName": "Call of Legends",
+        "labels": [
+          "Shiny",
+          "Special"
+        ]
+      },
+      "dp1": {
+        "groupID": 1430,
+        "groupName": "Diamond and Pearl",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp2": {
+        "groupID": 1368,
+        "groupName": "Mysterious Treasures",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp3": {
+        "groupID": 1380,
+        "groupName": "Secret Wonders",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp4": {
+        "groupID": 1405,
+        "groupName": "Great Encounters",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp5": {
+        "groupID": 1390,
+        "groupName": "Majestic Dawn",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp6": {
+        "groupID": 1417,
+        "groupName": "Legends Awakened",
+        "labels": [
+          "LV.X"
+        ]
+      },
+      "dp7": {
+        "groupID": 1369,
+        "groupName": "Stormfront",
+        "labels": [
+          "LV.X",
+          "Shiny"
+        ]
+      },
+      "ecard3": {
+        "groupID": 1372,
+        "groupName": "Skyridge",
+        "aliases": {
+          "Miracle Sphere Alpha": "Miracle Sphere α",
+          "Miracle Sphere Beta": "Miracle Sphere β",
+          "Miracle Sphere Gamma": "Miracle Sphere γ",
+          "Mystery Plate Alpha": "Mystery Plate α",
+          "Mystery Plate Beta": "Mystery Plate β",
+          "Mystery Plate Gamma": "Mystery Plate γ",
+          "Mystery Plate Delta": "Mystery Plate δ"
+        }
+      },
+      "ex1": {
+        "groupID": 1393,
+        "groupName": "EX Ruby and Sapphire",
+        "labels": [
+          "Special"
+        ]
+      },
+      "ex10": {
+        "groupID": 1398,
+        "groupName": "EX Unseen Forces",
+        "labels": [
+          "Star",
+          "Special"
+        ]
+      },
+      "ex11": {
+        "groupID": 1429,
+        "groupName": "EX Delta Species",
+        "labels": [
+          "Special"
+        ]
+      },
+      "ex12": {
+        "groupID": 1378,
+        "groupName": "EX Legend Maker",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex13": {
+        "groupID": 1379,
+        "groupName": "EX Holon Phantoms",
+        "labels": [
+          "Star",
+          "Special"
+        ],
+        "aliases": {
+          "Delta Rainbow Energy": "δ Rainbow Energy"
+        }
+      },
+      "ex14": {
+        "groupID": 1395,
+        "groupName": "EX Crystal Guardians",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex15": {
+        "groupID": 1411,
+        "groupName": "EX Dragon Frontiers",
+        "labels": [
+          "Star"
+        ],
+        "aliases": {
+          "Delta Rainbow Energy": "δ Rainbow Energy"
+        }
+      },
+      "ex16": {
+        "groupID": 1383,
+        "groupName": "EX Power Keepers",
+        "labels": [
+          "Star",
+          "Special"
+        ]
+      },
+      "ex6": {
+        "groupID": 1419,
+        "groupName": "EX FireRed & LeafGreen",
+        "aliases": {
+          "Drowsee": "Drowzee"
+        }
+      },
+      "ex7": {
+        "groupID": 1428,
+        "groupName": "EX Team Rocket Returns",
+        "labels": [
+          "Star"
+        ]
+      },
+      "ex8": {
+        "groupID": 1404,
+        "groupName": "EX Deoxys",
+        "labels": [
+          "Star",
+          "Normal Forme",
+          "Attack Forme",
+          "Defense Forme"
+        ]
+      },
+      "ex9": {
+        "groupID": 1410,
+        "groupName": "EX Emerald",
+        "labels": [
+          "Special",
+          "Speed Forme"
+        ]
+      },
+      "hgss1": {
+        "groupID": 1402,
+        "groupName": "HeartGold SoulSilver",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "hgss2": {
+        "groupID": 1399,
+        "groupName": "Unleashed",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "hgss3": {
+        "groupID": 1403,
+        "groupName": "Undaunted",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom",
+          "Special"
+        ]
+      },
+      "hgss4": {
+        "groupID": 1381,
+        "groupName": "Triumphant",
+        "labels": [
+          "Prime",
+          "Top",
+          "Bottom"
+        ]
+      },
+      "pl1": {
+        "groupID": 1406,
+        "groupName": "Platinum",
+        "labels": [
+          "LV.X",
+          "Land Forme",
+          "Sky Forme",
+          "Shiny"
+        ]
+      },
+      "pl2": {
+        "groupID": 1367,
+        "groupName": "Rising Rivals",
+        "labels": [
+          "Special"
+        ]
+      },
+      "pl3": {
+        "groupID": 1384,
+        "groupName": "Supreme Victors",
+        "labels": [
+          "Shiny"
+        ]
+      },
+      "pl4": {
+        "groupID": 1391,
+        "groupName": "Arceus",
+        "labels": [
+          "Shiny"
+        ]
+      },
+      "sm10": {
+        "groupID": 2420,
+        "groupName": "SM - Unbroken Bonds",
+        "aliases": {
+          "Fairy Charm L": "Fairy Charm Lightning"
+        }
+      },
+      "sm3.5": {
+        "groupID": 2054,
+        "groupName": "Shining Legends",
+        "labels": [
+          "Secret Shining"
+        ]
+      },
+      "sm5": {
+        "groupID": 2178,
+        "groupName": "SM - Ultra Prism",
+        "labels": [
+          "Prism Star"
+        ],
+        "aliases": {
+          "Unit Energy GRW": "Unit Energy GrassFireWater",
+          "Unit Energy LPM": "Unit Energy LightningPsychicMetal"
+        }
+      },
+      "sm6": {
+        "groupID": 2209,
+        "groupName": "SM - Forbidden Light",
+        "labels": [
+          "Prism Star"
+        ],
+        "aliases": {
+          "Unit Energy FDY": "Unit Energy FightingDarknessFairy"
+        }
+      },
+      "sm7": {
+        "groupID": 2278,
+        "groupName": "SM - Celestial Storm",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm7.5": {
+        "groupID": 2295,
+        "groupName": "Dragon Majesty",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "sm8": {
+        "groupID": 2328,
+        "groupName": "SM - Lost Thunder",
+        "labels": [
+          "Prism Star"
+        ],
+        "aliases": {
+          "Fairy Charm G": "Fairy Charm Grass",
+          "Fairy Charm P": "Fairy Charm Psychic",
+          "Fairy Charm F": "Fairy Charm Fighting",
+          "Fairy Charm O": "Fairy Charm Dragon"
+        }
+      },
+      "sm9": {
+        "groupID": 2377,
+        "groupName": "SM - Team Up",
+        "labels": [
+          "Prism Star"
+        ]
+      },
+      "swsh12.5": {
+        "groupID": 17688,
+        "groupName": "SWSH: Crown Zenith",
+        "labels": [
+          "Texture Full Art"
+        ]
+      },
+      "swsh2": {
+        "groupID": 2626,
+        "groupName": "SWSH02: Rebel Clash",
+        "aliases": {
+          "Boss's Orders": "Boss's Orders (Giovanni)",
+          "Horror P Energy": "Horror Psychic Energy",
+          "Speed L Energy": "Speed Lightning Energy"
+        }
+      },
+      "swsh3": {
+        "groupID": 2675,
+        "groupName": "SWSH03: Darkness Ablaze",
+        "aliases": {
+          "Hiding D Energy": "Hiding Darkness Energy",
+          "Powerful C Energy": "Powerful Colorless Energy"
+        }
+      },
+      "swsh5": {
+        "groupID": 2765,
+        "groupName": "SWSH05: Battle Styles",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh6": {
+        "groupID": 2807,
+        "groupName": "SWSH06: Chilling Reign",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh7": {
+        "groupID": 2848,
+        "groupName": "SWSH07: Evolving Skies",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "swsh8": {
+        "groupID": 2906,
+        "groupName": "SWSH08: Fusion Strike",
+        "labels": [
+          "Alternate Art Secret"
+        ]
+      },
+      "xy10": {
+        "groupID": 1780,
+        "groupName": "XY - Fates Collide",
+        "labels": [
+          "Supporter"
+        ]
+      },
+      "xy4": {
+        "groupID": 1494,
+        "groupName": "XY - Phantom Forces",
+        "aliases": {
+          "Battle Compressor": "Battle Compressor Team Flare Gear",
+          "Robo Substitute": "Robo Substitute Team Flare Gear",
+          "Target Whistle": "Target Whistle Team Flare Gear"
+        }
+      },
+      "xy5": {
+        "groupID": 1509,
+        "groupName": "XY - Primal Clash",
+        "labels": [
+          "Alpha",
+          "Omega"
+        ],
+        "aliases": {
+          "Nidoran (F)": "Nidoran♀"
+        }
+      }
+    },
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Team_Plasma_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Prism_Star_(TCG)",
+      "https://www.tcgplayer.com/product/90405",
+      "https://www.tcgplayer.com/product/87675",
+      "https://www.tcgplayer.com/product/88212",
+      "https://www.tcgplayer.com/product/183781",
+      "https://www.tcgplayer.com/product/157753",
+      "https://www.tcgplayer.com/product/189273",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Prime_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LV.X_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Star_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_LEGEND_(TCG)",
+      "https://www.tcgplayer.com/product/83916",
+      "https://www.tcgplayer.com/product/478104",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#market-title-labels-market-title-labels-2026-12-12"
+    ]
+  },
   "reverseLane": {
     "id": "reverse-holo-lane",
     "decision": "A card whose own set-group product has a Reverse Holofoil lane with a positive TCGplayer market price is certified with a reverse holo printing, even when the bundled TCGdex slots omit it. Collectors expect a reverse holo of every non-ultra card from Legendary Collection on, and TCGplayer sells it as a lane of the same product.",
@@ -115,6 +580,777 @@
       "TradingCardScanner/PokemonChecklistSnapshot/legacy-finish-evidence.json (retained historical evidence: normalNeedsReview on every card of these sets)",
       "https://bulbapedia.bulbagarden.net/wiki/Holofoil (Holofoil rares are printed with the holofoil artwork; their non-holo counterpart is the reverse, not a Normal print)",
       "https://api.tcgdex.net/v2/en/cards/sm12-1 (TCGdex lists Venusaur & Snivy GX, an Ultra Rare, as normal only: the placeholder this convention corrects)"
+    ]
+  },
+  "reviewedHoloOnly": {
+    "id": "reviewed-holo-only",
+    "decision": "A holo rare whose historical Normal is flagged for review is holo-only when three independent signals agree for its set: Bulbapedia's variant list names no non-holo print, every theme deck, Battle Arena Deck and prerelease kit list read card by card leaves it out, and TCGplayer's Deck Exclusives group (where the set's known non-holo deck prints all appear) lists no non-holo copy at the same number and name. Each card is matched by number and name (Beartic in Power Play is bw2-31, not 30). The card's own products must sell no Normal lane and nothing may assert a Normal. A Deck Exclusives product at the same number and name blocks the proof unless the card's entry names it in otherSetLookAlikes: a reviewed product whose captured number still matches the recorded one and whose printed total is another set's.",
+    "sources": ["Research batch 2 on the nine sets dropped from revision 2 (2026-12-12): Bulbapedia variant lists and deck/kit lists for bw7, xy8, xy11 and sm115", "TCGplayer Deck Exclusives (group 1840), capture 79dba24dddd03ea39918", "docs/research/pokemon-finish-coverage/collector-conventions.md#reviewed-holo-only-reviewed-holo-only-2026-12-12", "ACE SPECs bw7-137 to 140 and bw10-92 to 95: Bulbapedia's Boundaries Crossed set page (the foil is part of the ACE SPEC card design) and its ACE SPEC page (never received alternate printings with different rarities); no variant in either set's table or any deck list; TCGplayer rates each Rare Ace with only a Holofoil lane and lists no copy in Deck Exclusives; medium-high confidence, accepted by Sean 2026-12-12", "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows'); validated against capture 79dba24dddd03ea39918", "Radiant Collection (bw11 RC1-RC10 and RC12-RC20; g1 RC5, RC8, RC10, RC13, RC15, RC16, RC18-RC20, RC22, RC24 and RC27): Pokémon's Legendary Treasures announcement and Bulbapedia (special overcoat and foil patterns), pokewiki.de rarities, Elite Fourum on Generations (RC Commons non-foil, Uncommons foil); RC cards come only in boosters and Deck Exclusives lists none; Generations RC Commons keep Normal; Sean's answer 2026-12-13 23:39Z, research file uploaded by Sean 2026-12-13"],
+    "cards": {
+      "bw7-108": {"number": "108", "name": "Ditto"},
+      "bw7-122": {"number": "122", "name": "Stoutland"},
+      "bw7-13": {"number": "13", "name": "Serperior"},
+      "bw7-20": {"number": "20", "name": "Charizard"},
+      "bw7-26": {"number": "26", "name": "Emboar"},
+      "bw7-47": {"number": "47", "name": "Keldeo"},
+      "bw7-57": {"number": "57", "name": "Zebstrika"},
+      "bw7-6": {"number": "6", "name": "Tangrowth"},
+      "bw7-63": {"number": "63", "name": "Dusknoir"},
+      "bw7-74": {"number": "74", "name": "Scolipede"},
+      "bw7-81": {"number": "81", "name": "Gliscor"},
+      "bw7-85": {"number": "85", "name": "Crustle"},
+      "bw7-91": {"number": "91", "name": "Liepard"},
+      "bw7-94": {"number": "94", "name": "Scizor"},
+      "bw7-99": {"number": "99", "name": "Flygon"},
+      "sm115-18": {"number": "18", "name": "Vaporeon"},
+      "sm115-24": {"number": "24", "name": "Zapdos"},
+      "sm115-48": {"number": "48", "name": "Eevee"},
+      "sm115-55": {"number": "55", "name": "Brock's Training"},
+      "sm115-58": {"number": "58", "name": "Jessie & James"},
+      "sm115-63": {"number": "63", "name": "Misty's Water Command"},
+      "xy11-11": {"number": "11", "name": "Shiftry"},
+      "xy11-20": {"number": "20", "name": "Infernape"},
+      "xy11-50": {"number": "50", "name": "Chandelure"},
+      "xy11-64": {"number": "64", "name": "Bisharp"},
+      "xy11-65": {"number": "65", "name": "Yveltal"},
+      "xy11-81": {"number": "81", "name": "Xerneas"},
+      "xy11-86": {"number": "86", "name": "Hydreigon"},
+      "xy8-11": {"number": "11", "name": "Chesnaught"},
+      "xy8-111": {"number": "111", "name": "Haxorus"},
+      "xy8-15": {"number": "15", "name": "Vivillon"},
+      "xy8-20": {"number": "20", "name": "Typhlosion"},
+      "xy8-55": {"number": "55", "name": "Raikou"},
+      "xy8-66": {"number": "66", "name": "Mismagius"},
+      "xy8-82": {"number": "82", "name": "Mamoswine"},
+      "xy8-84": {"number": "84", "name": "Gallade"},
+      "xy8-85": {"number": "85", "name": "Meloetta"},
+      "xy8-94": {"number": "94", "name": "Yveltal"},
+      "bw7-137": {"number": "137", "name": "Computer Search"},
+      "bw7-138": {"number": "138", "name": "Crystal Edge"},
+      "bw7-139": {"number": "139", "name": "Crystal Wall"},
+      "bw7-140": {"number": "140", "name": "Gold Potion"},
+      "bw10-92": {"number": "92", "name": "G Booster"},
+      "bw10-93": {"number": "93", "name": "G Scope"},
+      "bw10-94": {"number": "94", "name": "Master Ball"},
+      "bw10-95": {"number": "95", "name": "Scoop Up Cyclone"},
+      "bw3-13": {"number": "13", "name": "Virizion", "source": "research final-p2-p6-20261212.json"},
+      "bw3-14": {"number": "14", "name": "Victini", "source": "research final-p2-p6-20261212.json"},
+      "bw3-34": {"number": "34", "name": "Kyurem", "source": "research final-p2-p6-20261212.json"},
+      "bw3-64": {"number": "64", "name": "Conkeldurr", "source": "research final-p2-p6-20261212.json"},
+      "bw3-73": {"number": "73", "name": "Terrakion", "source": "research final-p2-p6-20261212.json"},
+      "bw3-74": {"number": "74", "name": "Landorus", "source": "research final-p2-p6-20261212.json"},
+      "bw3-79": {"number": "79", "name": "Hydreigon", "source": "research final-p2-p6-20261212.json"},
+      "bw3-82": {"number": "82", "name": "Bisharp", "source": "research final-p2-p6-20261212.json"},
+      "bw3-88": {"number": "88", "name": "Haxorus", "source": "research final-p2-p6-20261212.json"},
+      "bw5-3": {"number": "3", "name": "Venusaur", "source": "research final-p2-p6-20261212.json"},
+      "bw5-17": {"number": "17", "name": "Blaziken", "source": "research final-p2-p6-20261212.json"},
+      "bw5-22": {"number": "22", "name": "Volcarona", "source": "research final-p2-p6-20261212.json"},
+      "bw5-47": {"number": "47", "name": "Eelektross", "source": "research final-p2-p6-20261212.json"},
+      "bw5-77": {"number": "77", "name": "Klinklang", "source": "research final-p2-p6-20261212.json"},
+      "bw5-89": {"number": "89", "name": "Haxorus", "source": "research final-p2-p6-20261212.json"},
+      "bw10-33": {"number": "33", "name": "Eelektross", "source": "research final-p2-p6-20261212.json"},
+      "bw10-37": {"number": "37", "name": "Mesprit", "source": "research final-p2-p6-20261212.json"},
+      "bw10-41": {"number": "41", "name": "Sigilyph", "source": "research final-p2-p6-20261212.json"},
+      "bw10-49": {"number": "49", "name": "Machamp", "source": "research final-p2-p6-20261212.json"},
+      "bw10-56": {"number": "56", "name": "Houndoom", "source": "research final-p2-p6-20261212.json"},
+      "bw10-64": {"number": "64", "name": "Salamence", "source": "research final-p2-p6-20261212.json"},
+      "bw10-69": {"number": "69", "name": "Haxorus", "source": "research final-p2-p6-20261212.json"},
+      "bw10-74": {"number": "74", "name": "Porygon-Z", "source": "research final-p2-p6-20261212.json"},
+      "sm9-19": {"number": "19", "name": "Moltres", "source": "research final-p2-p6-20261212.json"},
+      "sm9-30": {"number": "30", "name": "Gyarados", "source": "research final-p2-p6-20261212.json"},
+      "sm9-32": {"number": "32", "name": "Articuno", "source": "research final-p2-p6-20261212.json"},
+      "sm9-39": {"number": "39", "name": "Electrode", "source": "research final-p2-p6-20261212.json"},
+      "sm9-52": {"number": "52", "name": "Zeraora", "source": "research final-p2-p6-20261212.json"},
+      "sm9-76": {"number": "76", "name": "Omastar", "source": "research final-p2-p6-20261212.json"},
+      "sm9-85": {"number": "85", "name": "Tyranitar", "source": "research final-p2-p6-20261212.json"},
+      "sm9-88": {"number": "88", "name": "Absol", "source": "research final-p2-p6-20261212.json"},
+      "sm9-91": {"number": "91", "name": "Zoroark", "source": "research final-p2-p6-20261212.json", "printedTotal": "181", "otherSetLookAlikes": {"123475": "091/162"}},
+      "sm9-95": {"number": "95", "name": "Yveltal", "source": "research final-p2-p6-20261212.json"},
+      "sm9-109": {"number": "109", "name": "Aegislash", "source": "research final-p2-p6-20261212.json"},
+      "sm9-111": {"number": "111", "name": "Alolan Ninetales", "source": "research final-p2-p6-20261212.json"},
+      "sm9-119": {"number": "119", "name": "Dragonite", "source": "research final-p2-p6-20261212.json"},
+      "sm9-131": {"number": "131", "name": "Lugia", "source": "research final-p2-p6-20261212.json"},
+      "sm9-132": {"number": "132", "name": "Zangoose", "source": "research final-p2-p6-20261212.json"},
+      "sm9-133": {"number": "133", "name": "Bill’s Analysis", "source": "research final-p2-p6-20261212.json"},
+      "sm10-8": {"number": "8", "name": "Vileplume", "source": "research final-p2-p6-20261212.json"},
+      "sm10-19": {"number": "19", "name": "Kartana", "source": "research final-p2-p6-20261212.json"},
+      "sm10-22": {"number": "22", "name": "Arcanine", "source": "research final-p2-p6-20261212.json"},
+      "sm10-43": {"number": "43", "name": "Slowbro", "source": "research final-p2-p6-20261212.json"},
+      "sm10-50": {"number": "50", "name": "Kyurem", "source": "research final-p2-p6-20261212.json"},
+      "sm10-59": {"number": "59", "name": "Vikavolt", "source": "research final-p2-p6-20261212.json"},
+      "sm10-66": {"number": "66", "name": "Crobat", "source": "research final-p2-p6-20261212.json"},
+      "sm10-81": {"number": "81", "name": "Marshadow", "source": "research final-p2-p6-20261212.json"},
+      "sm10-89": {"number": "89", "name": "Golem", "source": "research final-p2-p6-20261212.json"},
+      "sm10-103": {"number": "103", "name": "Landorus", "source": "research final-p2-p6-20261212.json"},
+      "sm10-106": {"number": "106", "name": "Stakataka", "source": "research final-p2-p6-20261212.json"},
+      "sm10-112": {"number": "112", "name": "Spiritomb", "source": "research final-p2-p6-20261212.json"},
+      "sm10-117": {"number": "117", "name": "Greninja", "source": "research final-p2-p6-20261212.json"},
+      "sm10-119": {"number": "119", "name": "Malamar", "source": "research final-p2-p6-20261212.json"},
+      "sm10-129": {"number": "129", "name": "Melmetal", "source": "research final-p2-p6-20261212.json"},
+      "sm10-138": {"number": "138", "name": "Togekiss", "source": "research final-p2-p6-20261212.json"},
+      "sm10-157": {"number": "157", "name": "Porygon-Z", "source": "research final-p2-p6-20261212.json"},
+      "sm10-158": {"number": "158", "name": "Snorlax", "source": "research final-p2-p6-20261212.json"},
+      "sm11-4": {"number": "4", "name": "Celebi", "source": "research final-p2-p6-20261212.json"},
+      "sm11-19": {"number": "19", "name": "Tsareena", "source": "research final-p2-p6-20261212.json"},
+      "sm11-26": {"number": "26", "name": "Victini", "source": "research final-p2-p6-20261212.json"},
+      "sm11-30": {"number": "30", "name": "Chandelure", "source": "research final-p2-p6-20261212.json"},
+      "sm11-51": {"number": "51", "name": "Golisopod", "source": "research final-p2-p6-20261212.json"},
+      "sm11-57": {"number": "57", "name": "Alolan Raichu", "source": "research final-p2-p6-20261212.json"},
+      "sm11-60": {"number": "60", "name": "Magnezone", "source": "research final-p2-p6-20261212.json"},
+      "sm11-69": {"number": "69", "name": "Tapu Koko", "source": "research final-p2-p6-20261212.json"},
+      "sm11-83": {"number": "83", "name": "Uxie", "source": "research final-p2-p6-20261212.json"},
+      "sm11-86": {"number": "86", "name": "Giratina", "source": "research final-p2-p6-20261212.json"},
+      "sm11-95": {"number": "95", "name": "Aegislash", "source": "research final-p2-p6-20261212.json"},
+      "sm11-122": {"number": "122", "name": "Terrakion", "source": "research final-p2-p6-20261212.json"},
+      "sm11-139": {"number": "139", "name": "Yveltal", "source": "research final-p2-p6-20261212.json"},
+      "sm11-156": {"number": "156", "name": "Haxorus", "source": "research final-p2-p6-20261212.json"},
+      "sm11-163": {"number": "163", "name": "Kangaskhan", "source": "research final-p2-p6-20261212.json"},
+      "sm11-170": {"number": "170", "name": "Slaking", "source": "research final-p2-p6-20261212.json"},
+      "bw1-6": {"number": "6", "name": "Serperior", "source": "research p3-bw1-20261212.json", "printedTotal": "114", "otherSetLookAlikes": {"689165": "006/088"}},
+      "bw1-20": {"number": "20", "name": "Emboar", "source": "research p3-bw1-20261212.json"},
+      "bw1-26": {"number": "26", "name": "Reshiram", "source": "research p3-bw1-20261212.json"},
+      "bw1-32": {"number": "32", "name": "Samurott", "source": "research p3-bw1-20261212.json"},
+      "bw1-47": {"number": "47", "name": "Zekrom", "source": "research p3-bw1-20261212.json"},
+      "bw1-57": {"number": "57", "name": "Reuniclus", "source": "research p3-bw1-20261212.json"},
+      "bw1-65": {"number": "65", "name": "Krookodile", "source": "research p3-bw1-20261212.json"},
+      "bw1-76": {"number": "76", "name": "Klinklang", "source": "research p3-bw1-20261212.json"},
+      "bw2-17": {"number": "17", "name": "Virizion", "source": "research p3-bw2-20261212.json"},
+      "bw2-30": {"number": "30", "name": "Beartic", "source": "research p3-bw2-20261212.json"},
+      "bw2-35": {"number": "35", "name": "Thundurus", "source": "research p3-bw2-20261212.json"},
+      "bw2-47": {"number": "47", "name": "Gothitelle", "source": "research p3-bw2-20261212.json"},
+      "bw2-56": {"number": "56", "name": "Excadrill", "source": "research p3-bw2-20261212.json"},
+      "bw2-63": {"number": "63", "name": "Terrakion", "source": "research p3-bw2-20261212.json"},
+      "bw2-67": {"number": "67", "name": "Zoroark", "source": "research p3-bw2-20261212.json"},
+      "bw2-77": {"number": "77", "name": "Cobalion", "source": "research p3-bw2-20261212.json"},
+      "bw2-88": {"number": "88", "name": "Braviary", "source": "research p3-bw2-20261212.json"},
+      "bw2-89": {"number": "89", "name": "Tornadus", "source": "research p3-bw2-20261212.json"},
+      "bw4-14": {"number": "14", "name": "Moltres", "source": "research p3-bw4-20261212.json", "printedTotal": "99", "otherSetLookAlikes": {"664004": "014/094", "729915": "014/094"}},
+      "bw4-27": {"number": "27", "name": "Articuno", "source": "research p3-bw4-20261212.json"},
+      "bw4-33": {"number": "33", "name": "Vanilluxe", "source": "research p3-bw4-20261212.json"},
+      "bw4-41": {"number": "41", "name": "Zapdos", "source": "research p3-bw4-20261212.json"},
+      "bw4-57": {"number": "57", "name": "Gardevoir", "source": "research p3-bw4-20261212.json"},
+      "bw4-64": {"number": "64", "name": "Lucario", "source": "research p3-bw4-20261212.json"},
+      "bw4-85": {"number": "85", "name": "Cinccino", "source": "research p3-bw4-20261212.json"},
+      "sm12-20": {"number": "20", "name": "Decidueye", "source": "research p3-sm12-20261212.json"},
+      "sm12-21": {"number": "21", "name": "Buzzwole", "source": "research p3-sm12-20261212.json"},
+      "sm12-30": {"number": "30", "name": "Victini", "source": "research p3-sm12-20261212.json"},
+      "sm12-61": {"number": "61", "name": "Black Kyurem", "source": "research p3-sm12-20261212.json"},
+      "sm12-62": {"number": "62", "name": "Wishiwashi", "source": "research p3-sm12-20261212.json"},
+      "sm12-69": {"number": "69", "name": "Magneton", "source": "research p3-sm12-20261212.json"},
+      "sm12-82": {"number": "82", "name": "Gallade", "source": "research p3-sm12-20261212.json"},
+      "sm12-102": {"number": "102", "name": "Lunala", "source": "research p3-sm12-20261212.json"},
+      "sm12-104": {"number": "104", "name": "Blacephalon", "source": "research p3-sm12-20261212.json"},
+      "sm12-115": {"number": "115", "name": "Excadrill", "source": "research p3-sm12-20261212.json"},
+      "sm12-124": {"number": "124", "name": "Lycanroc", "source": "research p3-sm12-20261212.json"},
+      "sm12-136": {"number": "136", "name": "Guzzlord", "source": "research p3-sm12-20261212.json"},
+      "sm12-139": {"number": "139", "name": "Steelix", "source": "research p3-sm12-20261212.json", "printedTotal": "236", "otherSetLookAlikes": {"270098": "139/264"}},
+      "sm12-142": {"number": "142", "name": "Solgaleo", "source": "research p3-sm12-20261212.json"},
+      "sm12-145": {"number": "145", "name": "Alolan Ninetales", "source": "research p3-sm12-20261212.json"},
+      "sm12-152": {"number": "152", "name": "Florges", "source": "research p3-sm12-20261212.json"},
+      "sm12-163": {"number": "163", "name": "Kommo-o", "source": "research p3-sm12-20261212.json"},
+      "sm12-164": {"number": "164", "name": "Ultra Necrozma", "source": "research p3-sm12-20261212.json"},
+      "sm12-176": {"number": "176", "name": "Stoutland", "source": "research p3-sm12-20261212.json"},
+      "bw11-8": {"number": "8", "name": "Serperior", "source": "research p4-bw11-20261213.json"},
+      "bw11-12": {"number": "12", "name": "Leavanny", "source": "research p4-bw11-20261213.json"},
+      "bw11-16": {"number": "16", "name": "Genesect", "source": "research p4-bw11-20261213.json"},
+      "bw11-19": {"number": "19", "name": "Charizard", "source": "research p4-bw11-20261213.json"},
+      "bw11-22": {"number": "22", "name": "Moltres", "source": "research p4-bw11-20261213.json"},
+      "bw11-28": {"number": "28", "name": "Reshiram", "source": "research p4-bw11-20261213.json"},
+      "bw11-32": {"number": "32", "name": "Articuno", "source": "research p4-bw11-20261213.json"},
+      "bw11-39": {"number": "39", "name": "Samurott", "source": "research p4-bw11-20261213.json"},
+      "bw11-51": {"number": "51", "name": "Zekrom", "source": "research p4-bw11-20261213.json"},
+      "bw11-53": {"number": "53", "name": "Mewtwo", "source": "research p4-bw11-20261213.json"},
+      "bw11-66": {"number": "66", "name": "Sigilyph", "source": "research p4-bw11-20261213.json"},
+      "bw11-68": {"number": "68", "name": "Garbodor", "source": "research p4-bw11-20261213.json"},
+      "bw11-72": {"number": "72", "name": "Gothitelle", "source": "research p4-bw11-20261213.json"},
+      "bw11-78": {"number": "78", "name": "Meloetta", "source": "research p4-bw11-20261213.json"},
+      "bw11-80": {"number": "80", "name": "Lucario", "source": "research p4-bw11-20261213.json"},
+      "bw11-84": {"number": "84", "name": "Terrakion", "source": "research p4-bw11-20261213.json"},
+      "bw11-85": {"number": "85", "name": "Landorus", "source": "research p4-bw11-20261213.json"},
+      "bw11-91": {"number": "91", "name": "Cobalion", "source": "research p4-bw11-20261213.json"},
+      "bw11-93": {"number": "93", "name": "Rayquaza", "source": "research p4-bw11-20261213.json"},
+      "bw11-96": {"number": "96", "name": "Garchomp", "source": "research p4-bw11-20261213.json"},
+      "bw11-99": {"number": "99", "name": "Hydreigon", "source": "research p4-bw11-20261213.json"},
+      "bw11-105": {"number": "105", "name": "Cinccino", "source": "research p4-bw11-20261213.json"},
+      "bw11-108": {"number": "108", "name": "Tornadus", "source": "research p4-bw11-20261213.json"},
+      "bw6-19": {"number": "19", "name": "Ninetales", "source": "research p4-bw6-20261213.json"},
+      "bw6-26": {"number": "26", "name": "Wailord", "source": "research p4-bw6-20261213.json"},
+      "bw6-40": {"number": "40", "name": "Ampharos", "source": "research p4-bw6-20261213.json", "printedTotal": "124", "otherSetLookAlikes": {"123463": "040/114"}},
+      "bw6-54": {"number": "54", "name": "Garbodor", "source": "research p4-bw6-20261213.json"},
+      "bw6-67": {"number": "67", "name": "Gigalith", "source": "research p4-bw6-20261213.json"},
+      "bw6-80": {"number": "80", "name": "Aggron", "source": "research p4-bw6-20261213.json"},
+      "bw6-84": {"number": "84", "name": "Altaria", "source": "research p4-bw6-20261213.json"},
+      "bw6-90": {"number": "90", "name": "Garchomp", "source": "research p4-bw6-20261213.json"},
+      "bw6-97": {"number": "97", "name": "Hydreigon", "source": "research p4-bw6-20261213.json"},
+      "bw6-103": {"number": "103", "name": "Slaking", "source": "research p4-bw6-20261213.json"},
+      "bw8-34": {"number": "34", "name": "Manaphy", "source": "research p4-bw8-20261213.json"},
+      "bw8-55": {"number": "55", "name": "Crobat", "source": "research p4-bw8-20261213.json"},
+      "bw8-61": {"number": "61", "name": "Gallade", "source": "research p4-bw8-20261213.json"},
+      "bw8-66": {"number": "66", "name": "Garbodor", "source": "research p4-bw8-20261213.json"},
+      "bw8-78": {"number": "78", "name": "Lucario", "source": "research p4-bw8-20261213.json"},
+      "bw8-90": {"number": "90", "name": "Klinklang", "source": "research p4-bw8-20261213.json"},
+      "bw8-104": {"number": "104", "name": "Togekiss", "source": "research p4-bw8-20261213.json"},
+      "bw8-128": {"number": "128", "name": "Dowsing Machine", "source": "research p4-bw8-20261213.json"},
+      "bw8-129": {"number": "129", "name": "Scramble Switch", "source": "research p4-bw8-20261213.json"},
+      "bw8-130": {"number": "130", "name": "Victory Piece", "source": "research p4-bw8-20261213.json"},
+      "bw9-8": {"number": "8", "name": "Sceptile", "source": "research p4-bw9-20261213.json"},
+      "bw9-17": {"number": "17", "name": "Reshiram", "source": "research p4-bw9-20261213.json"},
+      "bw9-39": {"number": "39", "name": "Zekrom", "source": "research p4-bw9-20261213.json"},
+      "bw9-52": {"number": "52", "name": "Metagross", "source": "research p4-bw9-20261213.json"},
+      "bw9-56": {"number": "56", "name": "Cofagrigus", "source": "research p4-bw9-20261213.json"},
+      "bw9-78": {"number": "78", "name": "Hydreigon", "source": "research p4-bw9-20261213.json"},
+      "bw9-83": {"number": "83", "name": "Dragonite", "source": "research p4-bw9-20261213.json"},
+      "bw9-84": {"number": "84", "name": "Kingdra", "source": "research p4-bw9-20261213.json"},
+      "bw9-107": {"number": "107", "name": "Life Dew", "source": "research p4-bw9-20261213.json"},
+      "bw9-108": {"number": "108", "name": "Rock Guard", "source": "research p4-bw9-20261213.json"},
+      "dc1-2": {"number": "2", "name": "Team Magma's Camerupt", "source": "research p4-dc1-ru1-20261213.json"},
+      "dc1-5": {"number": "5", "name": "Team Aqua's Walrein", "source": "research p4-dc1-ru1-20261213.json"},
+      "dc1-8": {"number": "8", "name": "Team Aqua's Muk", "source": "research p4-dc1-ru1-20261213.json"},
+      "dc1-11": {"number": "11", "name": "Team Magma's Claydol", "source": "research p4-dc1-ru1-20261213.json"},
+      "dc1-14": {"number": "14", "name": "Team Magma's Aggron", "source": "research p4-dc1-ru1-20261213.json"},
+      "dc1-21": {"number": "21", "name": "Team Aqua's Sharpedo", "source": "research p4-dc1-ru1-20261213.json"},
+      "det1-1": {"number": "1", "name": "Bulbasaur", "source": "research p4-det1-20261213.json"},
+      "det1-2": {"number": "2", "name": "Ludicolo", "source": "research p4-det1-20261213.json"},
+      "det1-3": {"number": "3", "name": "Morelull", "source": "research p4-det1-20261213.json"},
+      "det1-4": {"number": "4", "name": "Charmander", "source": "research p4-det1-20261213.json"},
+      "det1-5": {"number": "5", "name": "Charizard", "source": "research p4-det1-20261213.json"},
+      "det1-6": {"number": "6", "name": "Arcanine", "source": "research p4-det1-20261213.json"},
+      "det1-7": {"number": "7", "name": "Psyduck", "source": "research p4-det1-20261213.json"},
+      "det1-8": {"number": "8", "name": "Magikarp", "source": "research p4-det1-20261213.json"},
+      "det1-9": {"number": "9", "name": "Greninja", "source": "research p4-det1-20261213.json"},
+      "det1-10": {"number": "10", "name": "Detective Pikachu", "source": "research p4-det1-20261213.json"},
+      "det1-11": {"number": "11", "name": "Mr. Mime", "source": "research p4-det1-20261213.json"},
+      "det1-12": {"number": "12", "name": "Mewtwo", "source": "research p4-det1-20261213.json"},
+      "det1-13": {"number": "13", "name": "Machamp", "source": "research p4-det1-20261213.json"},
+      "det1-14": {"number": "14", "name": "Jigglypuff", "source": "research p4-det1-20261213.json"},
+      "det1-15": {"number": "15", "name": "Snubbull", "source": "research p4-det1-20261213.json"},
+      "det1-16": {"number": "16", "name": "Lickitung", "source": "research p4-det1-20261213.json"},
+      "det1-17": {"number": "17", "name": "Ditto", "source": "research p4-det1-20261213.json"},
+      "det1-18": {"number": "18", "name": "Slaking", "source": "research p4-det1-20261213.json"},
+      "dv1-1": {"number": "1", "name": "Dratini", "source": "research p4-dv1-20261213.json"},
+      "dv1-2": {"number": "2", "name": "Dratini", "source": "research p4-dv1-20261213.json"},
+      "dv1-3": {"number": "3", "name": "Dragonair", "source": "research p4-dv1-20261213.json"},
+      "dv1-4": {"number": "4", "name": "Dragonair", "source": "research p4-dv1-20261213.json"},
+      "dv1-5": {"number": "5", "name": "Dragonite", "source": "research p4-dv1-20261213.json"},
+      "dv1-6": {"number": "6", "name": "Bagon", "source": "research p4-dv1-20261213.json"},
+      "dv1-7": {"number": "7", "name": "Shelgon", "source": "research p4-dv1-20261213.json"},
+      "dv1-8": {"number": "8", "name": "Salamence", "source": "research p4-dv1-20261213.json"},
+      "dv1-9": {"number": "9", "name": "Latias", "source": "research p4-dv1-20261213.json"},
+      "dv1-10": {"number": "10", "name": "Latios", "source": "research p4-dv1-20261213.json"},
+      "dv1-11": {"number": "11", "name": "Rayquaza", "source": "research p4-dv1-20261213.json"},
+      "dv1-12": {"number": "12", "name": "Axew", "source": "research p4-dv1-20261213.json"},
+      "dv1-13": {"number": "13", "name": "Axew", "source": "research p4-dv1-20261213.json"},
+      "dv1-14": {"number": "14", "name": "Fraxure", "source": "research p4-dv1-20261213.json"},
+      "dv1-15": {"number": "15", "name": "Fraxure", "source": "research p4-dv1-20261213.json"},
+      "dv1-16": {"number": "16", "name": "Haxorus", "source": "research p4-dv1-20261213.json"},
+      "dv1-17": {"number": "17", "name": "Druddigon", "source": "research p4-dv1-20261213.json"},
+      "dv1-18": {"number": "18", "name": "Exp. Share", "source": "research p4-dv1-20261213.json"},
+      "dv1-19": {"number": "19", "name": "First Ticket", "source": "research p4-dv1-20261213.json"},
+      "dv1-20": {"number": "20", "name": "Super Rod", "source": "research p4-dv1-20261213.json"},
+      "dv1-21": {"number": "21", "name": "Kyurem", "source": "research p4-dv1-20261213.json"},
+      "g1-5": {"number": "5", "name": "Butterfree", "source": "research p4-g1-20261213.json"},
+      "g1-25": {"number": "25", "name": "Articuno", "source": "research p4-g1-20261213.json"},
+      "g1-27": {"number": "27", "name": "Raichu", "source": "research p4-g1-20261213.json"},
+      "g1-29": {"number": "29", "name": "Zapdos", "source": "research p4-g1-20261213.json"},
+      "g1-35": {"number": "35", "name": "Gengar", "source": "research p4-g1-20261213.json"},
+      "g1-42": {"number": "42", "name": "Machamp", "source": "research p4-g1-20261213.json"},
+      "g1-45": {"number": "45", "name": "Golem", "source": "research p4-g1-20261213.json"},
+      "sm1-20": {"number": "20", "name": "Tsareena", "source": "research p4-sm1-20261213.json"},
+      "sm1-22": {"number": "22", "name": "Arcanine", "source": "research p4-sm1-20261213.json"},
+      "sm1-32": {"number": "32", "name": "Poliwrath", "source": "research p4-sm1-20261213.json"},
+      "sm1-52": {"number": "52", "name": "Vikavolt", "source": "research p4-sm1-20261213.json"},
+      "sm1-58": {"number": "58", "name": "Alolan Muk", "source": "research p4-sm1-20261213.json"},
+      "sm1-63": {"number": "63", "name": "Toxapex", "source": "research p4-sm1-20261213.json"},
+      "sm1-71": {"number": "71", "name": "Gigalith", "source": "research p4-sm1-20261213.json"},
+      "sm1-82": {"number": "82", "name": "Sharpedo", "source": "research p4-sm1-20261213.json"},
+      "sm1-85": {"number": "85", "name": "Krookodile", "source": "research p4-sm1-20261213.json"},
+      "sm1-87": {"number": "87", "name": "Alolan Dugtrio", "source": "research p4-sm1-20261213.json"},
+      "sm1-93": {"number": "93", "name": "Ribombee", "source": "research p4-sm1-20261213.json"},
+      "sm1-96": {"number": "96", "name": "Dragonite", "source": "research p4-sm1-20261213.json"},
+      "sm2-9": {"number": "9", "name": "Golisopod", "source": "research p4-sm2-20261213.json"},
+      "sm2-10": {"number": "10", "name": "Victini", "source": "research p4-sm2-20261213.json"},
+      "sm2-13": {"number": "13", "name": "Chandelure", "source": "research p4-sm2-20261213.json"},
+      "sm2-25": {"number": "25", "name": "Politoed", "source": "research p4-sm2-20261213.json"},
+      "sm2-42": {"number": "42", "name": "Alolan Golem", "source": "research p4-sm2-20261213.json"},
+      "sm2-65": {"number": "65", "name": "Machamp", "source": "research p4-sm2-20261213.json"},
+      "sm2-77": {"number": "77", "name": "Minior", "source": "research p4-sm2-20261213.json"},
+      "sm2-81": {"number": "81", "name": "Absol", "source": "research p4-sm2-20261213.json"},
+      "sm2-93": {"number": "93", "name": "Comfey", "source": "research p4-sm2-20261213.json"},
+      "sm2-96": {"number": "96", "name": "Goodra", "source": "research p4-sm2-20261213.json"},
+      "sm2-97": {"number": "97", "name": "Drampa", "source": "research p4-sm2-20261213.json"},
+      "sm2-102": {"number": "102", "name": "Blissey", "source": "research p4-sm2-20261213.json"},
+      "sm3.5-7": {"number": "7", "name": "Shaymin", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-8": {"number": "8", "name": "Virizion", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-14": {"number": "14", "name": "Reshiram", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-24": {"number": "24", "name": "Palkia", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-25": {"number": "25", "name": "Manaphy", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-26": {"number": "26", "name": "Keldeo", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-35": {"number": "35", "name": "Zekrom", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-41": {"number": "41", "name": "Latios", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-45": {"number": "45", "name": "Marshadow", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-54": {"number": "54", "name": "Yveltal", "source": "research p4-sm3.5-20261213.json"},
+      "sm3.5-55": {"number": "55", "name": "Hoopa", "source": "research p4-sm3.5-20261213.json"},
+      "sm4-11": {"number": "11", "name": "Gogoat", "source": "research p4-sm4-20261213.json"},
+      "sm4-12": {"number": "12", "name": "Alolan Marowak", "source": "research p4-sm4-20261213.json"},
+      "sm4-27": {"number": "27", "name": "Milotic", "source": "research p4-sm4-20261213.json"},
+      "sm4-28": {"number": "28", "name": "Regice", "source": "research p4-sm4-20261213.json"},
+      "sm4-67": {"number": "67", "name": "Aggron", "source": "research p4-sm4-20261213.json"},
+      "sm4-73": {"number": "73", "name": "Xerneas", "source": "research p4-sm4-20261213.json"},
+      "sm4-84": {"number": "84", "name": "Regigigas", "source": "research p4-sm4-20261213.json"},
+      "sm5-9": {"number": "9", "name": "Torterra", "source": "research p4-sm5-20261213.json"},
+      "sm5-15": {"number": "15", "name": "Shaymin", "source": "research p4-sm5-20261213.json"},
+      "sm5-19": {"number": "19", "name": "Magmortar", "source": "research p4-sm5-20261213.json"},
+      "sm5-23": {"number": "23", "name": "Infernape", "source": "research p4-sm5-20261213.json"},
+      "sm5-48": {"number": "48", "name": "Luxray", "source": "research p4-sm5-20261213.json"},
+      "sm5-59": {"number": "59", "name": "Cresselia", "source": "research p4-sm5-20261213.json"},
+      "sm5-65": {"number": "65", "name": "Rampardos", "source": "research p4-sm5-20261213.json"},
+      "sm5-74": {"number": "74", "name": "Weavile", "source": "research p4-sm5-20261213.json"},
+      "sm5-85": {"number": "85", "name": "Bastiodon", "source": "research p4-sm5-20261213.json"},
+      "sm5-117": {"number": "117", "name": "Drampa", "source": "research p4-sm5-20261213.json"},
+      "sm6-11": {"number": "11", "name": "Pheromosa", "source": "research p4-sm6-20261213.json"},
+      "sm6-17": {"number": "17", "name": "Delphox", "source": "research p4-sm6-20261213.json"},
+      "sm6-19": {"number": "19", "name": "Pyroar", "source": "research p4-sm6-20261213.json"},
+      "sm6-28": {"number": "28", "name": "Aurorus", "source": "research p4-sm6-20261213.json"},
+      "sm6-59": {"number": "59", "name": "Infernape", "source": "research p4-sm6-20261213.json"},
+      "sm6-62": {"number": "62", "name": "Garchomp", "source": "research p4-sm6-20261213.json"},
+      "sm6-69": {"number": "69", "name": "Tyrantrum", "source": "research p4-sm6-20261213.json"},
+      "sm6-80": {"number": "80", "name": "Guzzlord", "source": "research p4-sm6-20261213.json"},
+      "sm6-81": {"number": "81", "name": "Empoleon", "source": "research p4-sm6-20261213.json"},
+      "sm6-94": {"number": "94", "name": "Goodra", "source": "research p4-sm6-20261213.json"},
+      "sm6-105": {"number": "105", "name": "Diantha", "source": "research p4-sm6-20261213.json"},
+      "sm7-3": {"number": "3", "name": "Victreebel", "source": "research p4-sm7-20261213.json", "printedTotal": "168", "otherSetLookAlikes": {"131325": "003/111"}},
+      "sm7-6": {"number": "6", "name": "Ariados", "source": "research p4-sm7-20261213.json"},
+      "sm7-38": {"number": "38", "name": "Ludicolo", "source": "research p4-sm7-20261213.json"},
+      "sm7-46": {"number": "46", "name": "Kyogre", "source": "research p4-sm7-20261213.json"},
+      "sm7-61": {"number": "61", "name": "Lunatone", "source": "research p4-sm7-20261213.json"},
+      "sm7-67": {"number": "67", "name": "Deoxys", "source": "research p4-sm7-20261213.json"},
+      "sm7-70": {"number": "70", "name": "Lunala", "source": "research p4-sm7-20261213.json"},
+      "sm7-81": {"number": "81", "name": "Groudon", "source": "research p4-sm7-20261213.json"},
+      "sm7-87": {"number": "87", "name": "Tyranitar", "source": "research p4-sm7-20261213.json"},
+      "sm7-89": {"number": "89", "name": "Steelix", "source": "research p4-sm7-20261213.json"},
+      "sm7-98": {"number": "98", "name": "Heatran", "source": "research p4-sm7-20261213.json"},
+      "sm7-99": {"number": "99", "name": "Solgaleo", "source": "research p4-sm7-20261213.json"},
+      "sm7-100": {"number": "100", "name": "Celesteela", "source": "research p4-sm7-20261213.json"},
+      "sm7-106": {"number": "106", "name": "Salamence", "source": "research p4-sm7-20261213.json"},
+      "sm7-115": {"number": "115", "name": "Slaking", "source": "research p4-sm7-20261213.json"},
+      "sm7-145": {"number": "145", "name": "Steven’s Resolve", "source": "research p4-sm7-20261213.json"},
+      "sm7.5-20": {"number": "20", "name": "Gyarados", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-24": {"number": "24", "name": "Feraligatr", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-33": {"number": "33", "name": "Hydreigon", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-40": {"number": "40", "name": "Altaria", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-46": {"number": "46", "name": "Zekrom", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-47": {"number": "47", "name": "Kyurem", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-54": {"number": "54", "name": "Kommo-o", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-58": {"number": "58", "name": "Blaine’s Last Stand", "source": "research p4-sm7.5-20261213.json"},
+      "sm8-8": {"number": "8", "name": "Meganium", "source": "research p4-sm8-20261213.json"},
+      "sm8-14": {"number": "14", "name": "Jumpluff", "source": "research p4-sm8-20261213.json"},
+      "sm8-33": {"number": "33", "name": "Shaymin", "source": "research p4-sm8-20261213.json"},
+      "sm8-37": {"number": "37", "name": "Tapu Bulu", "source": "research p4-sm8-20261213.json"},
+      "sm8-42": {"number": "42", "name": "Typhlosion", "source": "research p4-sm8-20261213.json"},
+      "sm8-48": {"number": "48", "name": "Heatran", "source": "research p4-sm8-20261213.json"},
+      "sm8-59": {"number": "59", "name": "Suicune", "source": "research p4-sm8-20261213.json"},
+      "sm8-63": {"number": "63", "name": "White Kyurem", "source": "research p4-sm8-20261213.json"},
+      "sm8-85": {"number": "85", "name": "Tapu Koko", "source": "research p4-sm8-20261213.json"},
+      "sm8-103": {"number": "103", "name": "Chandelure", "source": "research p4-sm8-20261213.json"},
+      "sm8-106": {"number": "106", "name": "Nihilego", "source": "research p4-sm8-20261213.json"},
+      "sm8-126": {"number": "126", "name": "Scizor", "source": "research p4-sm8-20261213.json"},
+      "sm8-127": {"number": "127", "name": "Dialga", "source": "research p4-sm8-20261213.json"},
+      "sm8-129": {"number": "129", "name": "Cobalion", "source": "research p4-sm8-20261213.json"},
+      "sm8-141": {"number": "141", "name": "Gardevoir", "source": "research p4-sm8-20261213.json"},
+      "sm8-150": {"number": "150", "name": "Tapu Lele", "source": "research p4-sm8-20261213.json"},
+      "sm8-151": {"number": "151", "name": "Tapu Fini", "source": "research p4-sm8-20261213.json"},
+      "sm8-153": {"number": "153", "name": "Blissey", "source": "research p4-sm8-20261213.json"},
+      "xy1-14": {"number": "14", "name": "Chesnaught", "source": "research p4-xy1-20261213.json"},
+      "xy1-17": {"number": "17", "name": "Vivillon", "source": "research p4-xy1-20261213.json"},
+      "xy1-19": {"number": "19", "name": "Gogoat", "source": "research p4-xy1-20261213.json"},
+      "xy1-28": {"number": "28", "name": "Talonflame", "source": "research p4-xy1-20261213.json"},
+      "xy1-35": {"number": "35", "name": "Lapras", "source": "research p4-xy1-20261213.json"},
+      "xy1-41": {"number": "41", "name": "Greninja", "source": "research p4-xy1-20261213.json"},
+      "xy1-55": {"number": "55", "name": "Trevenant", "source": "research p4-xy1-20261213.json"},
+      "xy1-57": {"number": "57", "name": "Gourgeist", "source": "research p4-xy1-20261213.json"},
+      "xy1-62": {"number": "62", "name": "Rhyperior", "source": "research p4-xy1-20261213.json"},
+      "xy1-73": {"number": "73", "name": "Zoroark", "source": "research p4-xy1-20261213.json"},
+      "xy1-86": {"number": "86", "name": "Aegislash", "source": "research p4-xy1-20261213.json"},
+      "xy1-114": {"number": "114", "name": "Furfrou", "source": "research p4-xy1-20261213.json"},
+      "xy10-29": {"number": "29", "name": "Mew", "source": "research p4-xy10-20261213.json"},
+      "xy10-56": {"number": "56", "name": "Tyranitar", "source": "research p4-xy10-20261213.json"},
+      "xy10-63": {"number": "63", "name": "Lucario", "source": "research p4-xy10-20261213.json"},
+      "xy12-11": {"number": "11", "name": "Charizard", "source": "research p4-xy12-20261213.json"},
+      "xy12-34": {"number": "34", "name": "Gyarados", "source": "research p4-xy12-20261213.json"},
+      "xy12-42": {"number": "42", "name": "Zapdos", "source": "research p4-xy12-20261213.json"},
+      "xy12-59": {"number": "59", "name": "Machamp", "source": "research p4-xy12-20261213.json"},
+      "xy12-63": {"number": "63", "name": "Clefairy", "source": "research p4-xy12-20261213.json"},
+      "xy12-70": {"number": "70", "name": "Chansey", "source": "research p4-xy12-20261213.json"},
+      "xy2-7": {"number": "7", "name": "Shiftry", "source": "research p4-xy2-20261213.json"},
+      "xy2-13": {"number": "13", "name": "M Charizard EX", "source": "research p4-xy2-20261213.json"},
+      "xy2-20": {"number": "20", "name": "Pyroar", "source": "research p4-xy2-20261213.json"},
+      "xy2-40": {"number": "40", "name": "Dusknoir", "source": "research p4-xy2-20261213.json"},
+      "xy2-66": {"number": "66", "name": "Florges", "source": "research p4-xy2-20261213.json"},
+      "xy2-69": {"number": "69", "name": "M Charizard EX", "source": "research p4-xy2-20261213.json"},
+      "xy2-74": {"number": "74", "name": "Goodra", "source": "research p4-xy2-20261213.json"},
+      "xy2-107": {"number": "107", "name": "M Charizard EX", "source": "research p4-xy2-20261213.json"},
+      "xy2-108": {"number": "108", "name": "M Charizard EX", "source": "research p4-xy2-20261213.json"},
+      "xy3-14": {"number": "14", "name": "Blaziken", "source": "research p4-xy3-20261213.json"},
+      "xy3-17": {"number": "17", "name": "Poliwrath", "source": "research p4-xy3-20261213.json"},
+      "xy3-24": {"number": "24", "name": "Clawitzer", "source": "research p4-xy3-20261213.json"},
+      "xy3-63": {"number": "63", "name": "Hawlucha", "source": "research p4-xy3-20261213.json"},
+      "xy3-77": {"number": "77", "name": "Noivern", "source": "research p4-xy3-20261213.json"},
+      "xy4-43": {"number": "43", "name": "Chandelure", "source": "research p4-xy4-20261213.json"},
+      "xy4-45": {"number": "45", "name": "Gourgeist", "source": "research p4-xy4-20261213.json"},
+      "xy4-50": {"number": "50", "name": "Gigalith", "source": "research p4-xy4-20261213.json"},
+      "xy4-63": {"number": "63", "name": "Heatran", "source": "research p4-xy4-20261213.json"},
+      "xy4-69": {"number": "69", "name": "Slurpuff", "source": "research p4-xy4-20261213.json"},
+      "xy4-74": {"number": "74", "name": "Hydreigon", "source": "research p4-xy4-20261213.json"},
+      "xy4-86": {"number": "86", "name": "Regigigas", "source": "research p4-xy4-20261213.json"},
+      "xy4-97": {"number": "97", "name": "Head Ringer Team Flare Hyper Gear", "source": "research p4-xy4-20261213.json"},
+      "xy4-98": {"number": "98", "name": "Jamming Net Team Flare Hyper Gear", "source": "research p4-xy4-20261213.json"},
+      "xy5-9": {"number": "9", "name": "Sceptile", "source": "research p4-xy5-20261213.json"},
+      "xy5-12": {"number": "12", "name": "Ludicolo", "source": "research p4-xy5-20261213.json"},
+      "xy5-28": {"number": "28", "name": "Blaziken", "source": "research p4-xy5-20261213.json"},
+      "xy5-36": {"number": "36", "name": "Swampert", "source": "research p4-xy5-20261213.json"},
+      "xy5-50": {"number": "50", "name": "Huntail", "source": "research p4-xy5-20261213.json"},
+      "xy5-65": {"number": "65", "name": "Eelektross", "source": "research p4-xy5-20261213.json"},
+      "xy5-77": {"number": "77", "name": "Rhyperior", "source": "research p4-xy5-20261213.json"},
+      "xy5-80": {"number": "80", "name": "Medicham", "source": "research p4-xy5-20261213.json"},
+      "xy5-88": {"number": "88", "name": "Hippowdon", "source": "research p4-xy5-20261213.json"},
+      "xy5-92": {"number": "92", "name": "Crawdaunt", "source": "research p4-xy5-20261213.json"},
+      "xy5-97": {"number": "97", "name": "Excadrill", "source": "research p4-xy5-20261213.json"},
+      "xy5-100": {"number": "100", "name": "Aegislash", "source": "research p4-xy5-20261213.json"},
+      "xy5-104": {"number": "104", "name": "Azumarill", "source": "research p4-xy5-20261213.json"},
+      "xy5-108": {"number": "108", "name": "Kingdra", "source": "research p4-xy5-20261213.json"},
+      "xy5-110": {"number": "110", "name": "Flygon", "source": "research p4-xy5-20261213.json"},
+      "xy5-149": {"number": "149", "name": "Primal Kyogre EX", "source": "research p4-xy5-20261213.json"},
+      "xy5-151": {"number": "151", "name": "Primal Groudon EX", "source": "research p4-xy5-20261213.json"},
+      "xy6-5": {"number": "5", "name": "Beautifly", "source": "research p4-xy6-20261213.json"},
+      "xy6-33": {"number": "33", "name": "Deoxys", "source": "research p4-xy6-20261213.json"},
+      "xy6-40": {"number": "40", "name": "Absol", "source": "research p4-xy6-20261213.json"},
+      "xy6-42": {"number": "42", "name": "Jirachi", "source": "research p4-xy6-20261213.json"},
+      "xy6-46": {"number": "46", "name": "Togekiss", "source": "research p4-xy6-20261213.json"},
+      "xy6-63": {"number": "63", "name": "Reshiram", "source": "research p4-xy6-20261213.json"},
+      "xy6-64": {"number": "64", "name": "Zekrom", "source": "research p4-xy6-20261213.json"},
+      "xy7-15": {"number": "15", "name": "Entei", "source": "research p4-xy7-20261213.json"},
+      "xy7-17": {"number": "17", "name": "Volcarona", "source": "research p4-xy7-20261213.json"},
+      "xy7-26": {"number": "26", "name": "Jolteon", "source": "research p4-xy7-20261213.json"},
+      "xy7-54": {"number": "54", "name": "Gardevoir", "source": "research p4-xy7-20261213.json"},
+      "xy7-60": {"number": "60", "name": "Goodra", "source": "research p4-xy7-20261213.json"},
+      "xy7-67": {"number": "67", "name": "Porygon-Z", "source": "research p4-xy7-20261213.json"},
+      "xy9-3": {"number": "3", "name": "Meganium", "source": "research p4-xy9-20261213.json"},
+      "xy9-30": {"number": "30", "name": "Suicune", "source": "research p4-xy9-20261213.json"},
+      "xy9-57": {"number": "57", "name": "Garbodor", "source": "research p4-xy9-20261213.json"},
+      "xy9-62": {"number": "62", "name": "Aegislash", "source": "research p4-xy9-20261213.json"},
+      "xy9-70": {"number": "70", "name": "Garchomp", "source": "research p4-xy9-20261213.json"},
+      "xy9-86": {"number": "86", "name": "Dragalge", "source": "research p4-xy9-20261213.json"},
+      "sv08.5-082": {"number": "082", "name": "Lugia ex", "source": "research p1-batch2.json", "removesChecklistNormal": true, "evidence": "Bulbapedia, Lugia ex (Prismatic Evolutions 82): Double Rare in the Holographic cards category; the only other English prints are set-logo stamped holo collection cards"},
+      "swsh11-076": {"number": "076", "name": "Hisuian Zoroark", "source": "research p1-batch2.json", "removesChecklistNormal": true, "evidence": "Bulbapedia, Hisuian Zoroark (Lost Origin 76): Rare Holo; its three stamped variants are Holofoil; no Prize Pack, deck or Build & Battle print in any list of the period"},
+      "hgss1-106": {"number": "106", "name": "Blissey", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss1-107": {"number": "107", "name": "Donphan", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss1-110": {"number": "110", "name": "Typhlosion", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss2-85": {"number": "85", "name": "Kingdra", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss4-92": {"number": "92", "name": "Celebi", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss4-98": {"number": "98", "name": "Yanmega", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss2-95": {"number": "95", "name": "Suicune & Entei LEGEND", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss3-89": {"number": "89", "name": "Rayquaza & Deoxys LEGEND", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "hgss3-90": {"number": "90", "name": "Rayquaza & Deoxys LEGEND", "source": "research finish-f3-prime-xy6-unown.json", "removesChecklistNormal": true, "evidence": "Bulbapedia: Prime cards have holofoil borders and LEGEND cards are entirely holographic (English rarity Rare Holo Prime/LEGEND); only World Championship deck prints (group 2282) differ, and they have their own slots"},
+      "ex5-12": {"number": "12", "name": "Milotic", "source": "research finish-f5-cracked-ice.json", "removesChecklistNormal": true, "evidence": "Bulbapedia, Milotic (Hidden Legends 12): Rare Holo with no other English release"},
+      "bw11-RC1": {"number": "RC1", "name": "Snivy", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC2": {"number": "RC2", "name": "Servine", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC3": {"number": "RC3", "name": "Serperior", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC4": {"number": "RC4", "name": "Growlithe", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC5": {"number": "RC5", "name": "Torchic", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC6": {"number": "RC6", "name": "Piplup", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC7": {"number": "RC7", "name": "Pikachu", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC8": {"number": "RC8", "name": "Ralts", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC9": {"number": "RC9", "name": "Kirlia", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC10": {"number": "RC10", "name": "Gardevoir", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC12": {"number": "RC12", "name": "Stunfisk", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC13": {"number": "RC13", "name": "Purrloin", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC14": {"number": "RC14", "name": "Eevee", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC15": {"number": "RC15", "name": "Teddiursa", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC16": {"number": "RC16", "name": "Ursaring", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC17": {"number": "RC17", "name": "Audino", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC18": {"number": "RC18", "name": "Minccino", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC19": {"number": "RC19", "name": "Cinccino", "source": "research research-p4-radiant-collection-20261213.json"},
+      "bw11-RC20": {"number": "RC20", "name": "Elesa", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC5": {"number": "RC5", "name": "Charizard", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC8": {"number": "RC8", "name": "Froslass", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC10": {"number": "RC10", "name": "Dedenne", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC13": {"number": "RC13", "name": "Jirachi", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC15": {"number": "RC15", "name": "Meowstic", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC16": {"number": "RC16", "name": "Yveltal", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC18": {"number": "RC18", "name": "Floette", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC19": {"number": "RC19", "name": "Swirlix", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC20": {"number": "RC20", "name": "Slurpuff", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC22": {"number": "RC22", "name": "Diancie", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC24": {"number": "RC24", "name": "Altaria", "source": "research research-p4-radiant-collection-20261213.json"},
+      "g1-RC27": {"number": "RC27", "name": "Wally", "source": "research research-p4-radiant-collection-20261213.json"}
+    }
+  },
+  "reviewedNormalPrintings": {
+    "id": "deck-exclusive-normal",
+    "decision": "A Normal slot the checklist flags for review is kept when a reviewed TCGplayer product sells that card's non-holo printing, typically a theme deck, prerelease kit or Battle Arena Deck print listed in Deck Exclusives (1840). The product must be in the retained capture with the same exact title and a Normal lane, and its printed total must be the card's own set's (look-alikes from other sets are rejected at review, for example bw1-6, bw4-14 and sm12-139).",
+    "sources": ["https://www.tcgplayer.com/search/pokemon/deck-exclusives", "Research batch on the nine sets dropped from revision 2 (2026-12-12): 26 of 124 cards", "docs/research/pokemon-finish-coverage/collector-conventions.md#deck-exclusive-normal-deck-exclusive-normal-2026-12-12", "Research batch 3 on bw3, bw5, bw10, sm9, sm10 and sm11 (2026-12-12): 21 deck Normals with the deck named; Bulbapedia set tables and deck lists (research record dropped-sets/batch3-acespec-bw3-bw5-bw10-sm9-sm11.json); approved by Sean 2026-12-12", "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows'); validated against capture 79dba24dddd03ea39918"],
+    "cards": {
+      "bw1-5": {"groupID": 1840, "productId": 234975, "title": "Serperior - 5/114 (Green Tornado Theme Deck Exclusive)"},
+      "bw1-19": {"groupID": 1840, "productId": 155560, "title": "Emboar - 19/114"},
+      "bw1-31": {"groupID": 1840, "productId": 204232, "title": "Samurott - 31/114"},
+      "bw1-71": {"groupID": 1840, "productId": 235686, "title": "Zoroark - 71/114"},
+      "bw4-20": {"groupID": 1840, "productId": 84165, "title": "Chandelure - 20/99"},
+      "bw4-46": {"groupID": 1840, "productId": 86950, "title": "Luxray - 46/99 (Non-Holo)"},
+      "bw4-74": {"groupID": 1840, "productId": 91410, "title": "Scrafty - 74/99(Next Destinies)"},
+      "bw7-3": {"groupID": 1840, "productId": 188910, "title": "Vileplume - 3/149 (BW Boundaries Crossed)"},
+      "bw7-31": {"groupID": 1840, "productId": 123456, "title": "Blastoise - 31/149 (Non-Holo)"},
+      "bw7-41": {"groupID": 1840, "productId": 123458, "title": "Samurott - 41/149 (BW Boundaries Crossed)"},
+      "bw7-54": {"groupID": 1840, "productId": 123457, "title": "Electivire - 54/149 (BW Boundaries Crossed)"},
+      "bw7-77": {"groupID": 1840, "productId": 245729, "title": "Meloetta - 77/149 (Boundaries Crossed)"},
+      "sm12-16": {"groupID": 1840, "productId": 202325, "title": "Sawsbuck - 16/236 (Prerelease Kit Exclusive)"},
+      "sm12-85": {"groupID": 1840, "productId": 202324, "title": "Dusknoir - 85/236 (Prerelease Kit Exclusive)"},
+      "sm12-204": {"groupID": 1840, "productId": 201953, "title": "Rosa - 204/236"},
+      "sm2-58": {"groupID": 1840, "productId": 131298, "title": "Mimikyu - 58/145 (SM Guardians Rising)"},
+      "sm2-59": {"groupID": 1840, "productId": 131296, "title": "Dhelmise - 59/145 (SM Guardians Rising)"},
+      "sm2-76": {"groupID": 1840, "productId": 164115, "title": "Mudsdale - 76/145 (Prerelease Kit Exclusive)"},
+      "xy11-40": {"groupID": 1840, "productId": 123463, "title": "Ampharos - 40/114 (XY Steam Siege)"},
+      "xy11-73": {"groupID": 1840, "productId": 123461, "title": "Klinklang - 73/114 (XY Steam Siege)"},
+      "xy8-33": {"groupID": 1840, "productId": 123443, "title": "Octillery - 33/162 (XY Breakthrough)"},
+      "xy8-38": {"groupID": 1840, "productId": 177162, "title": "Empoleon - 38/162 (Battle Arena Deck Exclusive)"},
+      "xy8-54": {"groupID": 1840, "productId": 123472, "title": "Magnezone - 54/162 (XY BREAKthrough)"},
+      "xy8-60": {"groupID": 1840, "productId": 123474, "title": "Gengar - 60/162 (XY BREAKthrough)"},
+      "xy8-91": {"groupID": 1840, "productId": 123475, "title": "Zoroark - 91/162 (XY BREAKthrough)"},
+      "xy8-107": {"groupID": 1840, "productId": 204224, "title": "Xerneas - 107/162 (XY BREAKthrough)"},
+      "bw3-3": {"groupID": 1840, "productId": 191916, "title": "Leavanny - 3/101 (BW Noble Victories)", "deck": "Fast Daze theme deck"},
+      "bw3-15": {"groupID": 1840, "productId": 123623, "title": "Victini - 15/101 (BW Noble Victories)", "deck": "Battle Arena Decks: Rayquaza vs. Keldeo"},
+      "bw3-41": {"groupID": 1840, "productId": 216812, "title": "Eelektross - 41/101 (Noble Victories)", "deck": "Furious Knights theme deck"},
+      "bw3-84": {"groupID": 1840, "productId": 133797, "title": "Cobalion - 84/101 (Battle Arena Deck Exclusive)", "deck": "Ho-Oh Legendary Battle Deck"},
+      "bw5-29": {"groupID": 1840, "productId": 177163, "title": "Empoleon - 29/108 (Battle Arena Deck Exclusive)", "deck": "Shadows theme deck"},
+      "bw5-66": {"groupID": 1840, "productId": 217632, "title": "Krookodile - 66/108", "deck": "Raiders theme deck"},
+      "bw5-82": {"groupID": 1840, "productId": 133795, "title": "Blissey - 82/108 (Battle Arena Deck Exclusive)", "deck": "Lugia Legendary Battle Deck"},
+      "bw10-16": {"groupID": 1840, "productId": 131329, "title": "Blastoise - 16/101 (BW Plasma Blast)", "deck": "Solar Strike theme deck"},
+      "bw10-46": {"groupID": 1840, "productId": 131330, "title": "Golurk - 46/101 (BW Plasma Blast)", "deck": "Mind Wipe theme deck"},
+      "sm9-40": {"groupID": 1840, "productId": 200378, "title": "Zapdos - 40/181", "deck": "Battle Arena Rayquaza-GX; Pikachu & Zekrom-GX League Battle Deck"},
+      "sm9-99": {"groupID": 1840, "productId": 200377, "title": "Jirachi - 99/181", "deck": "Battle Arena Ultra Necrozma-GX; Pikachu & Zekrom-GX League Battle Deck"},
+      "sm9-140": {"groupID": 1840, "productId": 184469, "title": "Erika's Hospitality - 140/181 (SM Team Up)", "deck": "Team Up Build & Battle Box"},
+      "sm10-25": {"groupID": 1840, "productId": 215491, "title": "Volcanion - 25/214", "deck": "Reshiram & Charizard-GX League Battle Deck"},
+      "sm10-76": {"groupID": 1840, "productId": 220743, "title": "Mew - 76/214", "deck": "Towering Heights theme deck"},
+      "sm10-126": {"groupID": 1840, "productId": 189749, "title": "Lucario - 126/214 (SM Unbroken Bonds)", "deck": "Unbroken Bonds Build & Battle Box"},
+      "sm10-184": {"groupID": 1840, "productId": 189750, "title": "Red's Challenge - 184/214 (SM - Unbroken Bonds)", "deck": "Unbroken Bonds Build & Battle Box"},
+      "sm11-38": {"groupID": 1840, "productId": 196719, "title": "Froslass - 38/236 (SM Unified Minds)", "deck": "Unified Minds Build & Battle Box"},
+      "sm11-66": {"groupID": 1840, "productId": 216714, "title": "Eelektross - 66/236", "deck": "Pikachu & Zekrom-GX League Battle Deck"},
+      "sm11-114": {"groupID": 1840, "productId": 226264, "title": "Garchomp - 114/236 (SM Unified Minds)", "deck": "Towering Heights theme deck"},
+      "sm11-140": {"groupID": 1840, "productId": 228624, "title": "Hoopa - 140/236 (SM Unified Minds)", "deck": "Pikachu & Zekrom-GX League Battle Deck"},
+      "sm11-184": {"groupID": 1840, "productId": 196722, "title": "Silvally - 184/236 (SM Unified Minds)", "deck": "Laser Focus theme deck"},
+      "bw11-15": {"groupID": 1840, "productId": 177165, "title": "Virizion - 15/113", "deck": "Battle Arena Decks: Mega Charizard X vs. Mega Blastoise", "source": "research final-p2-p6-20261212.json"},
+      "sv09-055": {"groupID": 1840, "productId": 629834, "title": "Iono's Kilowattrel - 055/159", "deck": "Journey Together Build & Battle Box", "source": "research final-p2-p6-20261212.json"},
+      "sv09-128": {"groupID": 1840, "productId": 629760, "title": "Noivern", "deck": "Journey Together Build & Battle Box", "source": "research final-p2-p6-20261212.json"},
+      "swsh4-121": {"groupID": 1840, "productId": 270101, "title": "Dialga - 121/185", "deck": "V Battle Deck: Corviknight V", "source": "research final-p2-p6-20261212.json"},
+      "xy7-12": {"groupID": 1840, "productId": 131312, "title": "Virizion - 12/98", "deck": "Stone Heart theme deck", "source": "research final-p2-p6-20261212.json"},
+      "bw11-23": {"groupID": 1840, "productId": 123627, "title": "Victini - 23/113 (BW Legendary Treasures)", "deck": "non-holo print in Battle Arena Rayquaza vs. Keldeo (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw11-27": {"groupID": 1840, "productId": 179850, "title": "Emboar - 27/113 (Legendary Treasures)", "deck": "non-holo print in Battle Arena Mega Charizard X deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw11-43": {"groupID": 1840, "productId": 135039, "title": "Kyurem 43/113 (BW Legendary Treasures)", "deck": "non-holo print in Battle Arena Black Kyurem deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw11-46": {"groupID": 1840, "productId": 123624, "title": "Zapdos - 46/113 (BW Legendary Treasures)", "deck": "non-holo print in Battle Arena Rayquaza vs. Keldeo (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw11-50": {"groupID": 1840, "productId": 135040, "title": "Thundurus - 50/113 (BW Legendary Treasures)", "deck": "non-holo print in Battle Arena Black Kyurem deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw11-90": {"groupID": 1840, "productId": 213291, "title": "Zoroark - 90/113", "deck": "non-holo print in Battle Arena Darkrai deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw11-20261213.json"},
+      "bw6-28": {"groupID": 1840, "productId": 91393, "title": "Milotic - 28/124", "deck": "non-holo print in DragonSpeed theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw6-20261213.json"},
+      "bw6-52": {"groupID": 1840, "productId": 133796, "title": "Sigilyph - 52/124", "deck": "non-holo print in Lugia Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw6-20261213.json"},
+      "bw6-59": {"groupID": 1840, "productId": 175271, "title": "Golurk - 59/124 (EX Dragons Exalted)", "deck": "non-holo print in DragonSnarl theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw6-20261213.json"},
+      "bw8-17": {"groupID": 1840, "productId": 131333, "title": "Infernape - 17/135 (BW Plasma Storm)", "deck": "non-holo print in Plasma Claw theme deck and Moltres Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw8-20261213.json"},
+      "bw8-46": {"groupID": 1840, "productId": 168356, "title": "Magnezone (Team Plasma) - 46/135", "deck": "non-holo print in Zapdos Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw8-20261213.json"},
+      "bw8-58": {"groupID": 1840, "productId": 131332, "title": "Weezing - 58/135 (BW Plasma Storm)", "deck": "non-holo print in Plasma Shadow theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw8-20261213.json"},
+      "bw9-16": {"groupID": 1840, "productId": 135041, "title": "Chandelure - 16/116 (BW Plasma Freeze)", "deck": "non-holo print in Battle Arena Black Kyurem vs. White Kyurem (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "bw9-31": {"groupID": 1840, "productId": 224354, "title": "Kyurem - 31/116", "deck": "non-holo print in Articuno Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "bw9-33": {"groupID": 1840, "productId": 131331, "title": "Electrode - 33/116 (BW Plasma Freeze)", "deck": "non-holo print in Frost Ray theme deck and Battle Arena BK vs WK (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "bw9-64": {"groupID": 1840, "productId": 158738, "title": "Umbreon - 64/116", "deck": "non-holo print in Moltres Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "bw9-67": {"groupID": 1840, "productId": 158739, "title": "Absol - 67/116 (Moltres Legendary Battle Deck)", "deck": "non-holo print in Moltres Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "bw9-101": {"groupID": 1840, "productId": 145860, "title": "Ghetsis - 101/116 (BW Plasma Freeze)", "deck": "non-holo print in Articuno and Moltres Legendary Battle Decks (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-bw9-20261213.json"},
+      "ex7-1": {"groupID": 1840, "productId": 125066, "title": "Azumarill - 1/109 (EX Team Rocket Returns)", "deck": "ex7:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "ex7-7": {"groupID": 1840, "productId": 125065, "title": "Dark Marowak - 7/109 (EX Team Rocket Returns)", "deck": "ex7:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "ex8-4": {"groupID": 1840, "productId": 84089, "title": "Camerupt - 4/107 (EX Deoxys)", "deck": "ex8:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "ex9-1": {"groupID": 1840, "productId": 97710, "title": "Blaziken - 1/106 (Non-Holo)", "deck": "ex9:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "ex9-10": {"groupID": 1840, "productId": 88947, "title": "Sceptile - 10/106(EX Emerald)", "deck": "ex9:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "ex9-11": {"groupID": 1840, "productId": 89678, "title": "Swampert - 11/106 (EX Emerald)", "deck": "ex9:set", "source": "research p4-ex-deck-normals-20261213.json"},
+      "sm1-17": {"groupID": 1840, "productId": 131300, "title": "Shiinotic - 17/149 (SM Base Set)", "deck": "non-holo print in Forest Shadow theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm1-20261213.json"},
+      "sm1-56": {"groupID": 1840, "productId": 149300, "title": "Crobat - 56/149 (Prerelease Kit Exclusive)", "deck": "non-holo print in Sun & Moon Prerelease Kit Oranguru group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm1-20261213.json"},
+      "sm1-99": {"groupID": 1840, "productId": 131301, "title": "Kangaskhan - 99/149 (SM Base Set)", "deck": "non-holo print in Forest Shadow theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm1-20261213.json"},
+      "sm1-113": {"groupID": 1840, "productId": 131303, "title": "Oranguru - 113/149 (SM Base Set)", "deck": "non-holo print in Roaring Heat, Destruction Fang and Leaf Charge theme decks (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm1-20261213.json"},
+      "sm4-31": {"groupID": 1840, "productId": 158322, "title": "Alolan Raichu - 31/111 (SM Crimson Invasion)", "deck": "non-holo print in Crimson Invasion prerelease kit, Clanging Thunder, Let's Play Pikachu (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm4-20261213.json"},
+      "sm4-38": {"groupID": 1840, "productId": 164116, "title": "Gengar - 38/111 (Prerelease Kit Exclusive)", "deck": "non-holo print in Crimson Invasion prerelease kit (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm4-20261213.json"},
+      "sm4-47": {"groupID": 1840, "productId": 178761, "title": "Salazzle - 47/111 (SM Crimson Invasion)", "deck": "non-holo print in Destruction Fang and Twilight Rogue (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm4-20261213.json"},
+      "sm4-56": {"groupID": 1840, "productId": 161363, "title": "Bewear - 56/111 (Prerelease Kit Exclusive)", "deck": "non-holo print in Crimson Invasion prerelease kit (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm4-20261213.json"},
+      "sm4-89": {"groupID": 1840, "productId": 216798, "title": "Type: Null - 89/111 (SM Crimson Invasion)", "deck": "non-holo print in Clanging Thunder (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm4-20261213.json"},
+      "sm5-67": {"groupID": 1840, "productId": 181682, "title": "Lucario - 67/156 (SM Ultra Prism)", "deck": "non-holo print in Mach Strike theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm5-20261213.json"},
+      "sm5-83": {"groupID": 1840, "productId": 158201, "title": "Magnezone - 83/156 (Prerelease Kit Exclusive)", "deck": "non-holo print in Ultra Prism prerelease kit Heatran group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm5-20261213.json"},
+      "sm5-88": {"groupID": 1840, "productId": 158200, "title": "Heatran - 88/156 (Prerelease Kit Exclusive)", "deck": "non-holo print in Ultra Prism prerelease kit Heatran group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm5-20261213.json"},
+      "sm6-36": {"groupID": 1840, "productId": 166498, "title": "Magnezone - 36/131 (Prerelease Kit Exclusive)", "deck": "non-holo print in Forbidden Light Build & Battle Box, Lightning Loop theme deck, Battle Arena Rayquaza-GX deck (set page Non Holo row or card page quote; deck l", "source": "research p4-sm6-20261213.json"},
+      "sm7-95": {"groupID": 1840, "productId": 173255, "title": "Metagross - 95/168 (Prerelease Kit Exclusive)", "deck": "non-holo print in Celestial Storm Build & Battle Box Celesteela group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm7-20261213.json"},
+      "sm7-121": {"groupID": 1840, "productId": 173064, "title": "Delcatty - 121/168 (SM Celestial Storm)", "deck": "non-holo print in Hydro Fury theme deck and Build & Battle Delcatty group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm7-20261213.json"},
+      "sm7.5-3": {"groupID": 1840, "productId": 190938, "title": "Charizard - 3/70 (Let's Play, Eevee!)", "deck": "non-holo print in Let's Play, Eevee! theme deck (also Battle Academy 2020 stamped copy) (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm7.5-20261213.json"},
+      "sm7.5-6": {"groupID": 1840, "productId": 179437, "title": "Blaziken - 6/70 (Non-Holo)", "deck": "non-holo print in Blazing Volcano theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm7.5-20261213.json"},
+      "sm8-78": {"groupID": 1840, "productId": 179440, "title": "Ampharos - 78/214 (SM Lost Thunder)", "deck": "non-holo print in Storm Caller theme deck and Build & Battle Raikou group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm8-20261213.json"},
+      "sm8-97": {"groupID": 1840, "productId": 200553, "title": "Giratina - 97/214", "deck": "non-holo print in Battle Arena Ultra Necrozma-GX deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm8-20261213.json"},
+      "sm8-108": {"groupID": 1840, "productId": 179439, "title": "Naganadel - 108/214 (SM Lost Thunder)", "deck": "non-holo print in Storm Caller theme deck and Build & Battle Giratina group (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-sm8-20261213.json"},
+      "xy1-26": {"groupID": 1840, "productId": 135042, "title": "Delphox - 26/146 (XY Base Set)", "deck": "non-holo print in Battle Arena Black Kyurem vs. White Kyurem and Mega Charizard X vs. Mega Blastoise (set page Non Holo row or card page quote; deck list with n", "source": "research p4-xy1-20261213.json"},
+      "xy1-43": {"groupID": 1840, "productId": 123625, "title": "Raichu - 43/146 (Battle Arena Deck Exclusive)", "deck": "non-holo print in Battle Arena Rayquaza vs. Keldeo (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy1-20261213.json"},
+      "xy1-93": {"groupID": 1840, "productId": 131327, "title": "Aromatisse - 93/146 (XY Base Set)", "deck": "non-holo print in Resilient Life theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy1-20261213.json"},
+      "xy1-95": {"groupID": 1840, "productId": 131328, "title": "Slurpuff - 95/146 (XY Base Set)", "deck": "non-holo print in Resilient Life theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy1-20261213.json"},
+      "xy10-13": {"groupID": 1840, "productId": 123465, "title": "Delphox - 13/124 (XY Fates Collide)", "deck": "non-holo print in Fates Collide Prerelease Kit and Sky Guardian theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy10-20261213.json"},
+      "xy10-21": {"groupID": 1840, "productId": 135043, "title": "White Kyurem - 21/124 (XY Fates Collide)", "deck": "non-holo print in Battle Arena White Kyurem deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy10-20261213.json"},
+      "xy12-15": {"groupID": 1840, "productId": 141260, "title": "Ninetales - 15/108 (XY Evolutions) (Non-Holo)", "deck": "non-holo print in Evolutions Prerelease Kit (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-25": {"groupID": 1840, "productId": 141261, "title": "Poliwrath - 25/108 (XY Evolutions)", "deck": "non-holo print in Evolutions Prerelease Kit (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-36": {"groupID": 1840, "productId": 131309, "title": "Raichu - 36/108 (XY Evolutions)", "deck": "non-holo print in Pikachu Power theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-38": {"groupID": 1840, "productId": 131310, "title": "Magneton - 38/108 (XY Evolutions)", "deck": "non-holo print in Pikachu Power theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-45": {"groupID": 1840, "productId": 131306, "title": "Nidoking - 45/108 (XY Evolutions)", "deck": "non-holo print in Evolutions Prerelease Kit and Mewtwo Mayhem (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-53": {"groupID": 1840, "productId": 141259, "title": "Mew - 53/108 (XY Evolutions)", "deck": "non-holo print in Evolutions Prerelease Kit (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy12-62": {"groupID": 1840, "productId": 131307, "title": "Hitmonchan - 62/108 (XY Evolutions)", "deck": "non-holo print in Evolutions Prerelease Kit and Mewtwo Mayhem (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy12-20261213.json"},
+      "xy2-23": {"groupID": 1840, "productId": 131326, "title": "Milotic - 23/106 (XY Flashfire)", "deck": "non-holo print in Mystic Typhoon theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy2-20261213.json"},
+      "xy2-68": {"groupID": 1840, "productId": 236076, "title": "Carbink - 68/106", "deck": "non-holo print in Battle Arena Xerneas vs. Yveltal (one non-holo copy) (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy2-20261213.json"},
+      "xy2-70": {"groupID": 1840, "productId": 245734, "title": "Druddigon - 70/106 (Flashfire)", "deck": "non-holo print in Ho-Oh Legendary Battle Deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy2-20261213.json"},
+      "xy3-3": {"groupID": 1840, "productId": 131325, "title": "Victreebel - 3/111 (XY Furious Fists)", "deck": "non-holo print in Enchanted Echo theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy3-20261213.json"},
+      "xy3-46": {"groupID": 1840, "productId": 131324, "title": "Machamp - 46/111 (XY Furious Fists)", "deck": "non-holo print in Dark Hammer theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy3-20261213.json"},
+      "xy3-58": {"groupID": 1840, "productId": 233375, "title": "Landorus - 58/111", "deck": "non-holo print in Dark Hammer theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy3-20261213.json"},
+      "xy4-12": {"groupID": 1840, "productId": 94750, "title": "Pyroar - 12/119 (XY Phantom Forces)", "deck": "non-holo print in Burning Winds theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy4-20261213.json"},
+      "xy4-17": {"groupID": 1840, "productId": 94747, "title": "Feraligatr - 17/119 (XY Phantom Forces)", "deck": "non-holo print in Bolt Twister theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy4-20261213.json"},
+      "xy4-30": {"groupID": 1840, "productId": 94749, "title": "Heliolisk - 30/119 (XY Phantom Forces)", "deck": "non-holo print in Bolt Twister theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy4-20261213.json"},
+      "xy5-44": {"groupID": 1840, "productId": 123626, "title": "Milotic - 44/160 (XY Primal Clash)", "deck": "non-holo print in Ocean's Core theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy5-20261213.json"},
+      "xy5-56": {"groupID": 1840, "productId": 177164, "title": "Manaphy - 56/160 (Battle Arena Deck Exclusive)", "deck": "non-holo print in Battle Arena Mega Blastoise deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy5-20261213.json"},
+      "xy5-61": {"groupID": 1840, "productId": 131322, "title": "Manectric - 61/160 (XY Primal Clash)", "deck": "non-holo print in Earth's Pulse theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy5-20261213.json"},
+      "xy6-52": {"groupID": 1840, "productId": 131319, "title": "Dragonite - 52/108 (XY Roaring Skies)", "deck": "non-holo print in Storm Rider theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy6-20261213.json"},
+      "xy6-57": {"groupID": 1840, "productId": 131316, "title": "Salamence - 57/108", "deck": "non-holo print in Aurora Blast theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy6-20261213.json"},
+      "xy6-72": {"groupID": 1840, "productId": 131317, "title": "Swellow - 72/108 (XY Roaring Skies)", "deck": "non-holo print in Aurora Blast theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy6-20261213.json"},
+      "xy7-21": {"groupID": 1840, "productId": 131314, "title": "Gyarados 21/98", "deck": "non-holo print in Iron Tide theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy7-20261213.json"},
+      "xy9-21": {"groupID": 1840, "productId": 123470, "title": "Slowking - 21/122 (XY BREAKpoint)", "deck": "non-holo print in Wave Slasher theme deck (set page Non Holo row or card page quote; deck list with number)", "source": "research p4-xy9-20261213.json"},
+      "swsh7-16": {"groupID": 1840, "productId": 247422, "title": "Eldegoss - 016/203", "deck": "Bulbapedia, Evolving Skies Build & Battle Box: exclusive Non Holofoil versions of Holofoil cards; deck list 016/203 Eldegoss x2", "source": "research p1-batch1.json"},
+      "me02-014": {"groupID": 1840, "productId": 664004, "title": "Moltres - 014/094", "deck": "Bulbapedia, Phantasmal Flames Build & Battle Box: exclusive Non Holofoil versions of cards only Holofoil in boosters (names Moltres)", "source": "research p1-batch1.json"},
+      "me02-045": {"groupID": 1840, "productId": 664005, "title": "Zacian - 045/094", "deck": "Bulbapedia, Phantasmal Flames Build & Battle Box: exclusive Non Holofoil versions of cards only Holofoil in boosters (names Zacian)", "source": "research p1-batch1.json"},
+      "me02-053": {"groupID": 1840, "productId": 664006, "title": "Flygon - 053/094", "deck": "Bulbapedia, Phantasmal Flames Build & Battle Box: exclusive Non Holofoil versions of cards only Holofoil in boosters (names Flygon)", "source": "research p1-batch1.json"},
+      "me02-068": {"groupID": 1840, "productId": 663937, "title": "Toxtricity - 068/094", "deck": "Bulbapedia, Phantasmal Flames Build & Battle Box: exclusive Non Holofoil versions of cards only Holofoil in boosters (names Toxtricity)", "source": "research p1-batch1.json"},
+      "ex4-9": {"groupID": 1840, "productId": 125255, "title": "Team Magma's Groudon - 9/95 (EX Team Magma vs Team Aqua)", "deck": "Bulbapedia, EX Team Magma vs Team Aqua (TCG), Additional cards, 9/95: Non Holo Team Magma Theme Deck exclusive", "source": "research p1-batch1.json"},
+      "dp3-1": {"groupID": 1840, "productId": 168357, "title": "Ampharos - 1/132 (DP Secret Wonders)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "dp3-20": {"groupID": 1840, "productId": 123444, "title": "Venusaur (Secret Wonders)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "dp6-9": {"groupID": 1840, "productId": 92415, "title": "Mamoswine - 9/146 (DP Legends Awakened)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "dp6-10": {"groupID": 1840, "productId": 92416, "title": "Metagross - 10/146 (DP Legends Awakened)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "dp6-17": {"groupID": 1840, "productId": 93183, "title": "Yanmega - 17/146 (DP Legends Awakened)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex5-11": {"groupID": 1840, "productId": 125058, "title": "Metagross - 11/101 (EX Hidden Legends)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex10-9": {"groupID": 1840, "productId": 125051, "title": "Meganium - 9/115 (EX Unseen Forces)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex10-17": {"groupID": 1840, "productId": 97709, "title": "Typhlosion - 17/115 (EX Unseen Forces)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex14-5": {"groupID": 1840, "productId": 177126, "title": "Dugtrio - 5/100 (EX Crystal Guardians)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex16-8": {"groupID": 1840, "productId": 177121, "title": "Delcatty - 8/108 (EX Power Keepers)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "ex16-9": {"groupID": 1840, "productId": 177122, "title": "Gardevoir - 9/108 (EX Power Keepers)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-1": {"groupID": 1840, "productId": 125039, "title": "Arcanine - 1/123 (HeartGold & SoulSilver)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-8": {"groupID": 1840, "productId": 125037, "title": "Noctowl - 8/123 (HeartGold & SoulSilver)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-5": {"groupID": 1840, "productId": 125048, "title": "Mismagius - 5/95 (HGSS Unleashed)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss3-1": {"groupID": 1840, "productId": 125047, "title": "Bellossom - 1/90 (HGSS Undaunted)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss3-2": {"groupID": 1840, "productId": 125043, "title": "Espeon - 2/90 (HGSS Undaunted)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss3-9": {"groupID": 1840, "productId": 125046, "title": "Togekiss - 9/90 (HGSS Undaunted)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss4-11": {"groupID": 1840, "productId": 125070, "title": "Venomoth - 11/102 (HGSS Triumphant)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "lc-4": {"groupID": 1840, "productId": 125088, "title": "Dark Blastoise - 4/110 (WotC Legendary Collection)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "lc-7": {"groupID": 1840, "productId": 125089, "title": "Dark Raichu - 7/110 (WotC Legendary Collection)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "pl1-8": {"groupID": 1840, "productId": 125076, "title": "Gardevoir - 8/127 (DPPt Platinum)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "pl2-5": {"groupID": 1840, "productId": 125054, "title": "Flygon - 5/111 (DPPt Rising Rivals)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me03-006": {"groupID": 1840, "productId": 689165, "title": "Serperior - 006/088 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me03-041": {"groupID": 1840, "productId": 689164, "title": "Landorus - 041/088 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me03-045": {"groupID": 1840, "productId": 688902, "title": "Tyrantrum - 045/088 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me04-051": {"groupID": 1840, "productId": 694636, "title": "Crobat - 051/086 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me04-068": {"groupID": 1840, "productId": 694638, "title": "Goodra - 068/086 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me04-085": {"groupID": 1840, "productId": 707308, "title": "Magnetic Metal Energy - 085/086 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me05-035": {"groupID": 1840, "productId": 707028, "title": "Spiritomb - 035/084 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me05-062": {"groupID": 1840, "productId": 707025, "title": "Bastiodon - 062/084 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me05-070": {"groupID": 1840, "productId": 707027, "title": "Silvally - 070/084 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "me05-084": {"groupID": 1840, "productId": 707029, "title": "Voltaic Lightning Energy - 084/084 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"},
+      "sv08-065": {"groupID": 1840, "productId": 594471, "title": "Tapu Koko - 065/191 (Non-Holo)", "deck": "Deck non-holo of a holo rare; title names the set and number", "source": "research finish-f2-deck-stamps-german.json"}
+    }
+  },
+  "stampSidePrintBindings": {
+    "id": "stamp-side-print-binding",
+    "bindingsFile": "publisher/pokemon-stamp-bindings.json",
+    "decision": "A stamped or side-print finish (pokemonStamp, cosmos, league and similar) that the card's own TCGplayer group does not sell is proven by a reviewed binding from the stamp and side-print replay, and only when that binding's product, exact title and lane are in the retained capture. Standard finishes (normal, holo, reverse) are never proven this way, so deck-exclusive Normal bindings without a recorded deck source do not certify.",
+    "sources": [
+      "docs/research/pokemon-finish-coverage/pokemon-stamp-batch-d2-reconciliation.json (branch reconcile/pokemon-stamp-pass-20261212)",
+      "publisher/pokemon-stamp-side-print-rules.json (branch reconcile/pokemon-stamp-pass-20261212)",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#stamp-and-side-print-bindings-stamp-side-print-binding-2026-12-12"
+    ]
+  },
+  "holoOnlyEvidence": {
+    "id": "holo-only-evidence",
+    "rarities": [
+      "Prism Rare",
+      "Rainbow Rare",
+      "Rare BREAK",
+      "Secret Rare",
+      "Shiny Holo Rare",
+      "Ultra Rare"
+    ],
+    "secondaryGroups": [
+      {
+        "groupID": 1840,
+        "groupName": "Deck Exclusives"
+      }
+    ],
+    "decision": "A marketplace group that omits a Normal lane is never evidence that no non-holo printing exists. Holo rares were routinely printed non-holo in theme decks, Battle Arena decks, Build & Battle and prerelease kits, which TCGplayer sells in its Deck Exclusives group rather than the expansion group. So no Normal-placeholder convention may remove or replace a Normal slot unless every one of the card's matched products carries one of these captured TCGplayer rarities (classes printed only holo: EX, GX, V and full-art Ultra Rares, gold and rainbow secret rares, BREAK, Prism Star and Shiny Vault cards) and Deck Exclusives lists no non-holo printing at the same number, printed total and name. Holo Rare, Rare ACE, Promo, Common and Uncommon cards keep their Normal slot open for review.",
+    "sources": [
+      "https://www.tcgplayer.com/search/pokemon/deck-exclusives",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#holo-only-evidence-holo-only-evidence-2026-12-12"
+    ]
+  },
+  "auditedNormalPlaceholder": {
+    "id": "audited-normal-placeholder",
+    "decision": "In these sets TCGdex gives some holo cards a Normal slot that the audited finish minimums mark for review, with a minimum that lists no Normal. These are Dragon Vault's cards (an all-holo set) and the holo rares, EX, BREAK and GX cards of Double Crisis, Rumble, Evolutions, Shining Legends, Forbidden Light and Dragon Majesty. When no audited, historical or signed source asserts Normal and the card's own TCGplayer products sell no Normal lane, the certificate records a Normal review decision of exclude. Every other finish still needs its market lane, and a card with no matched product stays open.",
+    "setIDs": [
+      "dc1",
+      "dv1",
+      "ru1",
+      "sm3.5",
+      "sm6",
+      "sm7.5",
+      "xy12"
+    ],
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Dragon_Vault_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Double_Crisis_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Rumble_(TCG)",
+      "https://bulbapedia.bulbagarden.net/wiki/Evolutions_(TCG)",
+      "https://www.tcgplayer.com/product/83670",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md#audited-normal-placeholder-audited-normal-placeholder-2026-12-12"
+    ]
+  },
+  "holoRareParallel": {
+    "id": "holo-rare-parallel",
+    "decision": "In these sets TCGdex labels many Holo Rares Normal only. When the checklist's only slot is Normal and every one of the card's own set-group TCGplayer products carries the Holo Rare rarity and sells a Holofoil lane, holo is added. Normal is kept: a Holo Rare may also have a non-holo theme deck print, and removing Normal needs its own evidence (the deck and kit lists). Reverse is added only by the reverse-holo-lane convention's sold lane.",
+    "setIDs": [
+      "bw10",
+      "bw3",
+      "bw5",
+      "sm10",
+      "sm11",
+      "sm9"
+    ],
+    "rarities": [
+      "Holo Rare"
+    ],
+    "sources": [
+      "TCGplayer rarity and lanes, capture 79dba24dddd03ea39918",
+      "Bulbapedia set lists for Team Up, Unbroken Bonds and Unified Minds (sm9, sm10, sm11); TCG Collector for sm11 111-140",
+      "Research batch on finishConflict rows, 2026-12-12: 62 cards in sm9, sm10 and sm11 (19, 22, 21)"
+    ]
+  },
+  "holoNormalPlaceholder": {
+    "id": "holo-normal-placeholder",
+    "decision": "In these sets TCGdex gives nearly every card one Normal placeholder (in Shining Legends, Forbidden Light and Dragon Majesty, only the gold and rainbow secret rares), including Holo Rares, GX and Shiny Vault cards that are only printed holo. When the checklist's only slot is Normal, no audited, historical or signed finish asserts anything, and every one of the card's own set-group TCGplayer products sells a Holofoil lane and no Normal lane, the certificate reads the placeholder as the holo printing. It never implies a reverse: a Reverse Holofoil lane still needs the reverse-holo-lane convention's sold lane. Sets whose checklists list real finishes for most cards are not included, because a lone Normal there may be a real non-holo print.",
+    "setIDs": [
+      "bw10",
+      "bw3",
+      "bw5",
+      "sm10",
+      "sm11",
+      "sm3.5",
+      "sm6",
+      "sm7.5",
+      "sm9",
+      "sma"
+    ],
+    "sources": [
+      "https://api.tcgdex.net/v2/en/cards/sm11-1 (TCGdex lists Rowlet & Alolan Exeggutor GX, an Ultra Rare, with one variant: normal)",
+      "https://api.tcgdex.net/v2/en/cards/sma-SV1 (TCGdex lists the Hidden Fates Shiny Vault card SV1, a Shiny rare, with one variant: normal)",
+      "https://www.tcgplayer.com/product/194915 (TCGplayer sells Rowlet & Alolan Exeggutor GX 1/236 with a Holofoil lane only)",
+      "https://bulbapedia.bulbagarden.net/wiki/Holofoil (Holo Rare, Ultra Rare and Secret Rare cards are printed holofoil; their non-holo counterpart is the reverse, not a Normal print)",
+      "docs/research/pokemon-finish-coverage/collector-conventions.md (Holo Normal placeholder)"
     ]
   },
   "setLogoReverseHolo": {
@@ -457,5 +1693,188 @@
       "https://www.psacard.com/priceguide/non-sports-tcg-card-values/2003-poke-mon-aquapolis/3267",
       "https://www.pricecharting.com/pop/item/pokemon-skyridge/alakazam-h1"
     ]
+  },
+  "reviewedProductMatches": {
+    "id": "reviewed-product-match",
+    "decision": "A TCGplayer product the name matcher cannot read (a 'Basic X Energy - 001' title, a Star written as 'Star', a Ditto with its disguise, a printed number in the title) is bound to the card research identified, at the same printed number in the set's own group. It binds only while the captured title, number and exact lane set are the ones the reviewer saw; a product whose lanes include a parallel or another printing is never bound.",
+    "sources": ["Research batches U1, U2, U3/F4 and F3 (2026-12-12/13): pokemon-open-rows-research/p1/unmatched-u1-energies.json, unmatched-u2-small-sets.json, unmatched-u3-f4-products.json, finish-f3-prime-xy6-unown.json", "TCGplayer products in capture 79dba24dddd03ea39918", "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows')"],
+    "products": {
+      "85106": {"setID": "bog", "groupID": 1455, "cardID": "bog-1", "title": "Electabuzz - 1", "number": "001/009", "lanes": ["Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "86098": {"setID": "bog", "groupID": 1455, "cardID": "bog-2", "title": "Hitmonchan - 2", "number": "002/009", "lanes": ["Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "88387": {"setID": "bog", "groupID": 1455, "cardID": "bog-3", "title": "Professor Elm - 3", "number": "003/009", "lanes": ["Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "88786": {"setID": "bog", "groupID": 1455, "cardID": "bog-4", "title": "Rocket's Scizor - 4", "number": "004/009", "lanes": ["Normal"], "source": "research unmatched-u2-small-sets.json"},
+      "88793": {"setID": "bog", "groupID": 1455, "cardID": "bog-5", "title": "Rocket's Sneasel - 5", "number": "005/009", "lanes": ["Normal"], "source": "research unmatched-u2-small-sets.json"},
+      "84616": {"setID": "bog", "groupID": 1455, "cardID": "bog-6", "title": "Dark Ivysaur - 6", "number": "006/009", "lanes": ["Normal"], "source": "research unmatched-u2-small-sets.json"},
+      "84666": {"setID": "bog", "groupID": 1455, "cardID": "bog-7", "title": "Dark Venusaur - 7", "number": "007/009", "lanes": ["Normal"], "source": "research unmatched-u2-small-sets.json"},
+      "186001": {"setID": "det1", "groupID": 2409, "cardID": "det1-1", "title": "Bulbasaur (Holo Common)", "number": "1/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186022": {"setID": "det1", "groupID": 2409, "cardID": "det1-14", "title": "Jigglypuff (Holo Common)", "number": "14/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186023": {"setID": "det1", "groupID": 2409, "cardID": "det1-15", "title": "Snubbull (Holo Common)", "number": "15/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186024": {"setID": "det1", "groupID": 2409, "cardID": "det1-16", "title": "Lickitung (Holo Common)", "number": "16/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186004": {"setID": "det1", "groupID": 2409, "cardID": "det1-3", "title": "Morelull (Holo Common)", "number": "3/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186005": {"setID": "det1", "groupID": 2409, "cardID": "det1-4", "title": "Charmander (Holo Common)", "number": "4/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186010": {"setID": "det1", "groupID": 2409, "cardID": "det1-7", "title": "Psyduck (Holo Common)", "number": "7/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "186012": {"setID": "det1", "groupID": 2409, "cardID": "det1-8", "title": "Magikarp (Holo Common)", "number": "8/18", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "85868": {"setID": "ecard2", "groupID": 1397, "cardID": "ecard2-124", "title": "Grass Cube 01", "number": "124/127", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "87125": {"setID": "ex1", "groupID": 1393, "cardID": "ex1-56", "title": "Makuhita - 56109", "number": "56/109", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84833": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-36", "title": "Ditto (Bulbasaur)", "number": "36/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84834": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-37", "title": "Ditto - 037/113 (Charmander)", "number": "37/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84835": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-38", "title": "Ditto - 038/113 (Mr. Mime)", "number": "38/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84836": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-39", "title": "Ditto - 039/113 (Pikachu)", "number": "39/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84837": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-40", "title": "Ditto - 040/113 (Squirtle)", "number": "40/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84838": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-61", "title": "Ditto - 61/113 (Charmander)", "number": "061/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84839": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-62", "title": "Ditto (Geodude)", "number": "62/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84840": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-63", "title": "Ditto - 63/113 (Pikachu)", "number": "063/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84841": {"setID": "ex11", "groupID": 1429, "cardID": "ex11-64", "title": "Ditto - 64/113 (Squirtle)", "number": "064/113", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84760": {"setID": "ex13", "groupID": 1379, "cardID": "ex13-3", "title": "Deoxys (Delta Species - Attack Forme)", "number": "3/110", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84762": {"setID": "ex13", "groupID": 1379, "cardID": "ex13-4", "title": "Deoxys (Delta Species - Defense Forme)", "number": "4/110", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84764": {"setID": "ex13", "groupID": 1379, "cardID": "ex13-5", "title": "Deoxys (Delta Species - Normal Forme)", "number": "5/110", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "84767": {"setID": "ex13", "groupID": 1379, "cardID": "ex13-6", "title": "Deoxys (Delta Species - Speed Forme)", "number": "6/110", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "85995": {"setID": "hgss1", "groupID": 1402, "cardID": "hgss1-123", "title": "Gyarados (Red)", "number": "123/123", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research unmatched-u2-small-sets.json"},
+      "656263": {"setID": "mee", "groupID": 24461, "cardID": "mee-001", "title": "Basic Grass Energy - 001", "number": "1", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656264": {"setID": "mee", "groupID": 24461, "cardID": "mee-002", "title": "Basic Fire Energy - 002", "number": "2", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656265": {"setID": "mee", "groupID": 24461, "cardID": "mee-003", "title": "Basic Water Energy - 003", "number": "3", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656266": {"setID": "mee", "groupID": 24461, "cardID": "mee-004", "title": "Basic Lightning Energy - 004", "number": "4", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656267": {"setID": "mee", "groupID": 24461, "cardID": "mee-005", "title": "Basic Psychic Energy - 005", "number": "5", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656268": {"setID": "mee", "groupID": 24461, "cardID": "mee-006", "title": "Basic Fighting Energy - 006", "number": "6", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656269": {"setID": "mee", "groupID": 24461, "cardID": "mee-007", "title": "Basic Darkness Energy - 007", "number": "7", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "656270": {"setID": "mee", "groupID": 24461, "cardID": "mee-008", "title": "Basic Metal Energy - 008", "number": "8", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "509812": {"setID": "sv03", "groupID": 23228, "cardID": "sv03-060", "title": "Finizen 60/197", "number": "060/197", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "509816": {"setID": "sv03", "groupID": 23228, "cardID": "sv03-061", "title": "Finizen 061/197", "number": "061/197", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "509850": {"setID": "sv03", "groupID": 23228, "cardID": "sv03-074", "title": "Tadbulb 074/197", "number": "074/197", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "509851": {"setID": "sv03", "groupID": 23228, "cardID": "sv03-075", "title": "Tadbulb 075/197", "number": "075/197", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "509853": {"setID": "sv03", "groupID": 23228, "cardID": "sv03-076", "title": "Tadbulb 076/197", "number": "076/197", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "475425": {"setID": "sve", "groupID": 24382, "cardID": "sve-001", "title": "Basic Grass Energy - 001", "number": "001", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475426": {"setID": "sve", "groupID": 24382, "cardID": "sve-002", "title": "Basic Fire Energy - 002", "number": "002", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475427": {"setID": "sve", "groupID": 24382, "cardID": "sve-003", "title": "Basic Water Energy - 003", "number": "003", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475428": {"setID": "sve", "groupID": 24382, "cardID": "sve-004", "title": "Basic Lightning Energy - 004", "number": "004", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475429": {"setID": "sve", "groupID": 24382, "cardID": "sve-005", "title": "Basic Psychic Energy - 005", "number": "005", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475431": {"setID": "sve", "groupID": 24382, "cardID": "sve-007", "title": "Basic Darkness Energy - 007", "number": "007", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "475432": {"setID": "sve", "groupID": 24382, "cardID": "sve-008", "title": "Basic Metal Energy - 008", "number": "008", "lanes": ["Normal"], "source": "research unmatched-u1-energies.json"},
+      "645286": {"setID": "sve", "groupID": 24382, "cardID": "sve-017", "title": "Basic Grass Energy - 017", "number": "017", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645287": {"setID": "sve", "groupID": 24382, "cardID": "sve-018", "title": "Basic Fire Energy - 018", "number": "018", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645288": {"setID": "sve", "groupID": 24382, "cardID": "sve-019", "title": "Basic Water Energy - 019", "number": "019", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645289": {"setID": "sve", "groupID": 24382, "cardID": "sve-020", "title": "Basic Lightning Energy - 020", "number": "020", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645301": {"setID": "sve", "groupID": 24382, "cardID": "sve-021", "title": "Basic Psychic Energy - 021", "number": "021", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645302": {"setID": "sve", "groupID": 24382, "cardID": "sve-022", "title": "Basic Fighting Energy - 022", "number": "022", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645303": {"setID": "sve", "groupID": 24382, "cardID": "sve-023", "title": "Basic Darkness Energy - 023", "number": "023", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "645304": {"setID": "sve", "groupID": 24382, "cardID": "sve-024", "title": "Basic Metal Energy - 024", "number": "024", "lanes": ["Normal", "Reverse Holofoil"], "source": "research unmatched-u1-energies.json"},
+      "91245": {"setID": "xy2", "groupID": 1464, "cardID": "xy2-107", "title": "M Charizard EX (Y) (Secret)", "number": "107/106", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "91246": {"setID": "xy2", "groupID": 1464, "cardID": "xy2-108", "title": "M Charizard EX (X) (Secret)", "number": "108/106", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "91146": {"setID": "xy2", "groupID": 1464, "cardID": "xy2-13", "title": "M Charizard EX (Y)", "number": "13/106", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "91206": {"setID": "xy2", "groupID": 1464, "cardID": "xy2-69", "title": "M Charizard EX (X)", "number": "69/106", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "94665": {"setID": "xy4", "groupID": 1494, "cardID": "xy4-97", "title": "Head Ringer", "number": "97/119", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "94666": {"setID": "xy4", "groupID": 1494, "cardID": "xy4-98", "title": "Jamming Net", "number": "98/119", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "96047": {"setID": "xy5", "groupID": 1509, "cardID": "xy5-149", "title": "Primal Kyogre EX (Alpha - 149 Full Art)", "number": "149/160", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "96049": {"setID": "xy5", "groupID": 1509, "cardID": "xy5-151", "title": "Primal Groudon EX (Omega - 151 Full Art)", "number": "151/160", "lanes": ["Holofoil"], "source": "research unmatched-u3-f4-products.json"},
+      "98053": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-17", "title": "Articuno (17 Delta)", "number": "17/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98064": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-28", "title": "Natu (28 Delta)", "number": "28/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98068": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-32", "title": "Banette (32 Delta)", "number": "32/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98082": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-46", "title": "Togekiss (46 Delta)", "number": "46/108", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98088": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-52", "title": "Dragonite (52 Delta)", "number": "52/108", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98108": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-72", "title": "Swellow (72 Delta)", "number": "72/108", "lanes": ["Holofoil", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98110": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-74", "title": "Altaria (74 Delta)", "number": "74/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98044": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-8", "title": "Dustox (8 Delta)", "number": "8/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"},
+      "98117": {"setID": "xy6", "groupID": 1534, "cardID": "xy6-81", "title": "Unfezant (81 Delta)", "number": "81/108", "lanes": ["Normal", "Reverse Holofoil"], "source": "research finish-f3-prime-xy6-unown.json"}
+    }
+  },
+  "reviewedChecklistRemovals": {
+    "id": "reviewed-checklist-removal",
+    "decision": "A checklist finish is removed for one reviewed card when a cited source shows it was never printed in English: the HeartGold & SoulSilver and Unleashed snowflake stamps exist only on German Surprise Calendar cards, and the Rising Rivals RT and Hidden Legends ex cracked-ice parallels are the card's one standard foil listed twice. The finish is removed only while no market lane sells it and no audited, legacy or signed minimum names it.",
+    "sources": ["Research F2 and F5 (2026-12-13): pokemon-open-rows-research/p1/finish-f2-deck-stamps-german.json and finish-f5-cracked-ice.json; Bulbapedia card and set pages", "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows')"],
+    "cards": {
+      "hgss1-39": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-47": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-65": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-66": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-70": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-72": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-73": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-74": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-75": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-76": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-78": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-84": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss1-86": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-43": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-48": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-49": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-51": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-55": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-56": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "hgss2-60": {"finish": "pokemonStamp|normal|snowflake|", "evidence": "Snowflake-stamped prints came only in the German Surprise Calendar (October 2010, Germany-exclusive German-language cards), per Bulbapedia; the catalog is English-only", "source": "research finish-f2-deck-stamps-german.json"},
+      "pl2-RT2": {"finish": "cracked-ice", "evidence": "One English print (Bulbapedia Frost Rotom RT2: Rare Holo, no other version). RT cards use their own shard-like foil that reads as cracked glass, so the parallel is the standard finish twice. TCGplayer RT2-RT5 products sell one lane, Reverse Holofoil (pokemonwizard); RT6 85576 page showed no lane tab", "source": "research finish-f5-cracked-ice.json"},
+      "pl2-RT3": {"finish": "cracked-ice", "evidence": "One English print (Bulbapedia Frost Rotom RT2: Rare Holo, no other version). RT cards use their own shard-like foil that reads as cracked glass, so the parallel is the standard finish twice. TCGplayer RT2-RT5 products sell one lane, Reverse Holofoil (pokemonwizard); RT6 86043 page showed no lane tab", "source": "research finish-f5-cracked-ice.json"},
+      "pl2-RT4": {"finish": "cracked-ice", "evidence": "One English print (Bulbapedia Frost Rotom RT2: Rare Holo, no other version). RT cards use their own shard-like foil that reads as cracked glass, so the parallel is the standard finish twice. TCGplayer RT2-RT5 products sell one lane, Reverse Holofoil (pokemonwizard); RT6 87584 page showed no lane tab", "source": "research finish-f5-cracked-ice.json"},
+      "pl2-RT5": {"finish": "cracked-ice", "evidence": "One English print (Bulbapedia Frost Rotom RT2: Rare Holo, no other version). RT cards use their own shard-like foil that reads as cracked glass, so the parallel is the standard finish twice. TCGplayer RT2-RT5 products sell one lane, Reverse Holofoil (pokemonwizard); RT6 90494 page showed no lane tab", "source": "research finish-f5-cracked-ice.json"},
+      "pl2-RT6": {"finish": "cracked-ice", "evidence": "One English print (Bulbapedia Frost Rotom RT2: Rare Holo, no other version). RT cards use their own shard-like foil that reads as cracked glass, so the parallel is the standard finish twice. TCGplayer RT2-RT5 products sell one lane, Reverse Holofoil (pokemonwizard); RT6 84238 page showed no lane tab", "source": "research finish-f5-cracked-ice.json"},
+      "ex5-94": {"finish": "cracked-ice", "evidence": "Three signals: Bulbapedia lists one English print (Rare Holo ex), TCGplayer sells Holofoil only (checked on Kyogre 86556), Scrydex shows holofoil only. No cracked-ice product in the deck/alternate group 1840.", "source": "research finish-f5-cracked-ice.json"},
+      "ex5-95": {"finish": "cracked-ice", "evidence": "Three signals: Bulbapedia lists one English print (Rare Holo ex), TCGplayer sells Holofoil only (checked on Kyogre 86556), Scrydex shows holofoil only. No cracked-ice product in the deck/alternate group 1840.", "source": "research finish-f5-cracked-ice.json"},
+      "ex5-96": {"finish": "cracked-ice", "evidence": "Three signals: Bulbapedia lists one English print (Rare Holo ex), TCGplayer sells Holofoil only (checked on Kyogre 86556), Scrydex shows holofoil only. No cracked-ice product in the deck/alternate group 1840.", "source": "research finish-f5-cracked-ice.json"},
+      "ex5-97": {"finish": "cracked-ice", "evidence": "Three signals: Bulbapedia lists one English print (Rare Holo ex), TCGplayer sells Holofoil only (checked on Kyogre 86556), Scrydex shows holofoil only. No cracked-ice product in the deck/alternate group 1840.", "source": "research finish-f5-cracked-ice.json"},
+      "ex5-99": {"finish": "cracked-ice", "evidence": "Three signals: Bulbapedia lists one English print (Rare Holo ex), TCGplayer sells Holofoil only (checked on Kyogre 86556), Scrydex shows holofoil only. No cracked-ice product in the deck/alternate group 1840.", "source": "research finish-f5-cracked-ice.json"}
+    }
+  },
+  "reviewedMarketLaneMislabels": {
+    "id": "reviewed-market-lane-mislabel",
+    "decision": "Decision C8, per card: TCGplayer lists a Normal lane on EX-era holo-printed products (EX FireRed & LeafGreen to EX Emerald) at the same price as the Holofoil lane (Clefable ex 84350: Normal about $100, Holofoil about $96). For a reviewed card that Bulbapedia shows printed only holographic, whose set's theme decks were all read, and whose deck non-holo prints (if any) are separate Deck Exclusives products, that lane is a mislabel and adds no print. It is ignored only on the named products, while the checklist and every minimum leave Normal out.",
+    "sources": ["Research F6 and F7 (2026-12-13): pokemon-open-rows-research/p1/extralane-f6-ex-era.json and extralane-f7-ex-era-holos.json; Bulbapedia card pages and the eight theme decks (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire)", "Sean approved 2026-12-13 ('Read, review, validate and make the necessary updates to certify the validated rows')"],
+    "cards": {
+      "ex6-106": {"productIds": [84350], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-107": {"productIds": [85165], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-110": {"productIds": [87598], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-111": {"productIds": [87599], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-113": {"productIds": [84211], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-114": {"productIds": [83654], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex7-101": {"productIds": [88787], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex7-102": {"productIds": [88789], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex7-105": {"productIds": [88797], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex8-100": {"productIds": [86018], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex8-104": {"productIds": [89104], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex8-108": {"productIds": [88785], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex9-91": {"productIds": [84084], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex9-97": {"productIds": [88526], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex9-98": {"productIds": [88660], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex9-99": {"productIds": [88675], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex9-100": {"productIds": [88680], "evidence": "Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card.", "source": "research extralane-f6-ex-era.json"},
+      "ex6-1": {"productIds": [83769], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840. This card is in the LeafGreen theme deck, listed ", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-10": {"productIds": [88031], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840. This card is in the FireRed theme deck, listed Ra", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-11": {"productIds": [88276], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-12": {"productIds": [88507], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-13": {"productIds": [88581], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-15": {"productIds": [89388], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-16": {"productIds": [89761], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-2": {"productIds": [84065], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-4": {"productIds": [84831], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-5": {"productIds": [85359], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-6": {"productIds": [86421], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-7": {"productIds": [87226], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-8": {"productIds": [87696], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex6-9": {"productIds": [87707], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-10": {"productIds": [84658], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-11": {"productIds": [86365], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-12": {"productIds": [86445], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-13": {"productIds": [88117], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-3": {"productIds": [84577], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-4": {"productIds": [84591], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-6": {"productIds": [84615], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-8": {"productIds": [84633], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex7-9": {"productIds": [84657], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-10": {"productIds": [86897], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-11": {"productIds": [87337], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-12": {"productIds": [87445], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-13": {"productIds": [87785], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-15": {"productIds": [89289], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-2": {"productIds": [83757], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-3": {"productIds": [83955], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-5": {"productIds": [84334], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-6": {"productIds": [84463], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-7": {"productIds": [85025], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex8-8": {"productIds": [85991], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex9-2": {"productIds": [84766], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex9-4": {"productIds": [85633], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex9-5": {"productIds": [85922], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex9-6": {"productIds": [86547], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.", "source": "research extralane-f7-ex-era-holos.json"},
+      "ex9-8": {"productIds": [87453], "evidence": "Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840. This card is in the Hydrobloom theme deck, listed", "source": "research extralane-f7-ex-era-holos.json"}
+    }
   }
 }

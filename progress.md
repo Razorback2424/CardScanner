@@ -11,6 +11,62 @@
 - The Yuka Morii regression replaced a scrolled query and verified four Neo Discovery tiles for eight print-run results. The dark-mode iPhone 17 Pro simulator capture showed the first results immediately and both edition labels. All 67 focused tests passed.
 - The signed ReleaseLocal build was installed in place and launched on the owner's iPhone after verifying a fresh backup.
 
+# 2026-12-12 — Pokémon certification: Radiant Collection subset groups; Legendary Treasures certified
+
+- Cause: TCGdex keeps the Radiant Collection (`RC` numbers) inside Legendary Treasures and Generations, but TCGplayer sells it in separate groups, and a certificate compared one group.
+- Change: reviewed `subsetGroups` in `publisher/pokemon-finish-coverage-groups.json`. Each pins the group's exact name and the `RC` number prefix; only prefixed products are added, and a number sold in both groups stops the set. Reports keep the subset group's bytes, certification checks them against the reviewed file, and the certificate records `tcgplayerSubsetGroups`, which the app's decoder ignores. Two new tests.
+- Measured on the same 2026-12-11 capture: 2,623 → 2,566 open rows, 57 closed and 0 opened. Legendary Treasures is certified (140 cards); 44 sets. Generations keeps three real blockers.
+- Verification: Pokémon script tests 119 OK. Parity shows only `finish-coverage.json` changed (157 sets, 32,428 printings). The v2 check is lossless and the unsigned revision 3 candidate builds. The guard mirror passes all 140 cards.
+- Follow-up: market-mapping expansion still reads only the main group.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`.
+
+# 2026-12-12 — Pokémon certification: Shining Legends, Forbidden Light and Dragon Majesty certified
+
+- Cause: these three sets were left out of the holo placeholder rule as a precaution. Their 27 lone-Normal holo cards turned out to be all gold or rainbow secret rares, and their 87 Normal-review rows have the audited-placeholder shape (audit lists holo, flags Normal; market sells only holo).
+- Change: `sm3.5`, `sm6` and `sm7.5` join `holo-normal-placeholder` and `audited-normal-placeholder`, and Shining Legends gets a `(Secret Shining)` title label. Decisions and [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md) record why.
+- Measured on the same 2026-12-11 capture: 2,739 → 2,623 open rows, 116 closed and 0 opened. Shining Legends (78), Forbidden Light (146) and Dragon Majesty (78) are certified; 43 sets in all.
+- Verification: Pokémon script tests 117 OK. Parity shows only `finish-coverage.json` and `finish-minimums.json` changed (157 sets, 32,428 printings). The v2 check is lossless and the unsigned revision 3 candidate builds. The guard mirror passes all 302 new cards.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`.
+
+# 2026-12-12 — Pokémon certification: audited Normal placeholder; four sets certified
+
+- Cause: in Dragon Vault, Double Crisis, Rumble and Evolutions the audited finish minimums mark a holo card's Normal slot for review, but only the historical placeholder rule could exclude a flagged Normal, so 70 cards held the four sets.
+- Rule: `audited-normal-placeholder` in `publisher/pokemon-finish-conventions.json` ([collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#audited-normal-placeholder-audited-normal-placeholder-2026-12-12)). In the pinned sets it records Normal review `exclude` only when the audit flags Normal with a minimum that lists no Normal, nothing historical or signed asserts Normal, and the card's matched products sell no Normal lane. Two new tests cover both directions.
+- Measured on the same 2026-12-11 capture: 2,809 → 2,739 open rows, 70 closed and 0 opened. Double Crisis, Dragon Vault, Rumble and Evolutions are certified (184 cards); 40 sets in all. Certification retired their audited-minimum rows, so `finish-minimums.json` changes too.
+- Checked and left open: the Basic Energy target (`sve`, `mee`, `sm1`, `sv06.5`, `mfb`) needs product research, not a title rule; the runbook lists why.
+- Verification: Pokémon script tests 117 OK. `catalog_parity.py pokemon` shows only `finish-coverage.json` and `finish-minimums.json` changed (157 sets, 32,428 printings). `pokemon_catalog_v2.py check` is lossless, and the unsigned revision 3 candidate builds. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 184 new cards.
+- Not mergeable alone: merges only with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
+# 2026-12-12 — Pokémon certification: title labels, second pass; Dragons Exalted and Crown Zenith certified
+
+- Cause: the same kind of TCGplayer title label held 40 more sets. Examples are `(Prime)`, `(Shiny)`, `(Special)`, `Star` for `☆`, `LV.X`, LEGEND `(Top)`/`(Bottom)`, formes, Ancient Traits, `(Alternate Art Secret)`, `(Texture Full Art)` and Energy initials. A pairing of every unmatched card with the one renamed product at its number found them.
+- Rule: those sets are added to `market-title-labels`, each listing only the labels seen in its own pairs; the 11 certified sets' entries are unchanged. New label kinds: printed marks (`Star` → `☆`, only when the card prints it), `LV.X` (dropped only when the checklist name lacks it), and case-insensitive parenthetical labels. Also: Cyrus and Professor Willow join the bracketed trainer names, and number labels accept `AR`. The certifier has three new tests.
+- Measured on the same 2026-12-11 capture: 3,205 → 2,809 open rows, 430 closed and 34 opened; each opened row is an already-open card now matched and held on a real finish or stamp gap. Dragons Exalted (`bw6`, 128 cards) and Crown Zenith (`swsh12.5`, 160 cards) are certified; 36 sets in all.
+- Verification: Pokémon script tests 115 OK. `catalog_parity.py pokemon` shows only `finish-coverage.json` changed (157 sets, 32,428 printings). `pokemon_catalog_v2.py check` is lossless, and the unsigned revision 3 candidate builds. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 288 new cards.
+- Not mergeable alone: like #233 and #234, this merges only with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
+# 2026-12-12 — Pokémon certification: market title labels; 11 sets certified
+
+- Cause: TCGplayer adds identity labels the checklist lacks, so the card and its product matched nothing:
+  - `(Team Plasma)` in `bw8`–`bw11`;
+  - `(Supporter)` in `bw3`, `bw5` and `xy10`;
+  - `(Gold)` on Dark Explorers' gold Pokémon Catcher;
+  - `Prism Star` for `◇` in `sm5`–`sm9`;
+  - Unit Energy and Fairy Charm type initials in `sm5`, `sm8` and `sm10`;
+  - `(SV66)`-style number labels in the Shiny Vault.
+- Rule: `market-title-labels` in `publisher/pokemon-finish-conventions.json`, with its decision and sources in the [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#market-title-labels-market-title-labels-2026-12-12). It is pinned per set to the TCGplayer group ID and name, and lists the labels it may drop and the exact titles it may replace. It applies only to the one product at the card's number, and the title, number, denominator and finish checks still apply. The number-label check also accepts an `SV` prefix. The certifier has three new tests.
+- Measured on the same 2026-12-11 capture: 3,486 → 3,205 open rows, 281 closed and 0 opened. Eleven sets are certified (`bw3`, `bw5`, `bw8`, `bw9`, `bw10`, `sm5`, `sm7`, `sm8`, `sm9`, `sm10`, `sma`; 1,694 cards), so 34 sets are now certified.
+- Verification: Pokémon script tests 112 OK. `catalog_parity.py pokemon` shows 157 → 157 sets and 32,428 → 32,428 printings, with only `finish-coverage.json` changed. `pokemon_catalog_v2.py check` is lossless. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 1,694 new cards. An unsigned revision 3 candidate built from this branch is lossless (203 shards).
+- Not mergeable alone: like #233, this merges only together with the signed Pokémon revision 3 `hosted-manifest.json`. No signing, publication or device install.
+
+# 2026-12-11 — Pokémon certification: holo Normal placeholder; Unified Minds certified
+
+- Cause: in seven sets (`bw3`, `bw5`, `bw10`, `sm9`, `sm10`, `sm11`, `sma`) TCGdex gives nearly every card one Normal slot, holo cards included, so every Holo Rare, GX, Prism and Shiny Vault card was a `finishConflict` row.
+- Rule: `holo-normal-placeholder` in `publisher/pokemon-finish-conventions.json`, with its decision and sources in the [collector conventions](docs/research/pokemon-finish-coverage/collector-conventions.md#holo-normal-placeholder-holo-normal-placeholder-2026-12-11). It reads a lone Normal slot as the holo printing only in the pinned sets, and only when the card's own products sell Holofoil and no Normal lane and nothing audited, historical or signed asserts a finish. Reverse still needs the sold-lane rule. The certifier has three new tests, covering both directions.
+- Measured on a fresh TCGCSV capture of `main` `a67a1110`: 3,856 → 3,486 open rows, 370 closed and 0 opened, every one an intended placeholder row. Unified Minds (`sm11`) is certified, 258 cards; 23 sets are now certified.
+- Verification: Pokémon script tests 109 OK. `catalog_parity.py pokemon` shows 157 → 157 sets and 32,428 → 32,428 printings, with only `finish-coverage.json` changed. `pokemon_catalog_v2.py check` is lossless. A Python mirror of `testCertifiedFinishCoverageIsCompleteAndConsistent` passes all 258 `sm11` cards. An unsigned revision 3 candidate builds losslessly from this branch.
+- Not mergeable alone: the app build rebuilds the seed from these inputs and requires it to equal the bundled signed manifest, so CI's iOS jobs fail until revision 3 is signed and its `hosted-manifest.json` is bundled in the same merge. No signing, publication or device install.
+
 # 2026-12-11 — `55bfc3d3` installed on the owner's iPhone (profile renewal)
 
 - Why: the previous provisioning profile expired 2026-12-12 08:45. The new profile expires 2026-12-18 12:35 MST, so reinstall before then.

@@ -56,18 +56,20 @@ STANDARD = (
     "Market listings are evidence of membership. Physical or retail evidence resolves disagreements."
 )
 LANES = {"normal": "normal", "holofoil": "holo", "reverse holofoil": "reverse"}
+LANE_NAMES = {"Normal", "Holofoil", "Reverse Holofoil"}
 PATTERNS = {
     "poke ball": "pokeBall", "master ball": "masterBall", "dusk ball": "duskBall",
     "friend ball": "friendBall", "quick ball": "quickBall", "love ball": "loveBall",
     "energy symbol": "energy", "team rocket": "team-rocket",
 }
 TRAINER_CHARACTER_LABELS = {
-    "boss s orders": {"corbeau", "ghetsis"},
+    "boss s orders": {"corbeau", "cyrus", "ghetsis"},
     "professor s research": {
         "professor elm", "professor juniper", "professor oak", "professor rowan",
-        "professor sada", "professor sycamore", "professor turo",
+        "professor sada", "professor sycamore", "professor turo", "professor willow",
     },
 }
+PRINTED_SYMBOL_LABELS = {"Prism Star": "◇", "Star": "☆"}
 MARKET_ENERGY_INITIALS = {"grass": "g", "water": "w", "fire": "r"}
 
 
@@ -93,7 +95,7 @@ def without_number_suffix(name, number):
     ]:
         return title
     match = re.fullmatch(
-        r"(.+) \((\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
+        r"(.+) \(((?:SV|AR)?\d+[a-z]?)(?: Secret Rare| Full Art(?: Secret Rare)?| Secret Full Art)?\)",
         name, re.IGNORECASE,
     )
     if match and local_number(match[2]) == local_number(number):
@@ -183,6 +185,52 @@ def numbered_products(raw_products, raw_prices, group_id):
     return products
 
 
+def reviewed_subset_groups(root):
+    """Set ID → its reviewed subset groups. Certification and market mapping share this one reading."""
+    path = root / GROUP_LINKS
+    set_ids = {entry.get("setID") for entry in (read_json(path).get("subsetGroups", []) if path.is_file() else [])}
+    return {set_id: subset_groups(root, set_id) for set_id in sorted(set_ids)}
+
+
+def subset_groups(root, set_id):
+    """Reviewed subset groups: a second TCGCSV group that sells one numbered subset of the set.
+
+    Each entry pins the group's exact name and the collector-number prefix it may supply,
+    such as RC for a Radiant Collection. Products outside the prefix are ignored.
+    """
+    path = root / GROUP_LINKS
+    if not path.is_file():
+        return []
+    result = []
+    for entry in read_json(path).get("subsetGroups", []):
+        if entry.get("setID") != set_id:
+            continue
+        prefix = entry.get("numberPrefix")
+        if (type(entry.get("groupID")) is not int or not entry.get("groupName") or not isinstance(prefix, str)
+                or not re.fullmatch(r"[A-Z]+", prefix) or not str(entry.get("reason", "")).strip()):
+            raise ValueError(f"Invalid reviewed subset group for {set_id}")
+        result.append({"groupID": entry["groupID"], "groupName": entry["groupName"], "numberPrefix": prefix})
+    return result
+
+
+def require_subset_group_names(groups, subsets):
+    for subset in subsets:
+        names = [g["name"] for g in groups if g["groupId"] == subset["groupID"]]
+        if names != [subset["groupName"]]:
+            raise ValueError(f"Subset group {subset['groupID']} is no longer uniquely named {subset['groupName']!r}")
+
+
+def with_subset_products(products, subset_products, prefix, group_id):
+    merged = defaultdict(list, {number: list(items) for number, items in products.items()})
+    for number, items in subset_products.items():
+        if not re.fullmatch(prefix.lower() + r"[0-9]+", number):
+            continue
+        if number in products:
+            raise ValueError(f"Subset number {number} is also sold in the main group")
+        merged[number].extend({**item, "groupId": group_id} for item in items)
+    return merged
+
+
 def signed_finish_evidence(root, set_id, cards):
     # Match the app's signed catalog identity, which folds punctuation to
     # spaces. Market title matching has separate rules for product qualifiers.
@@ -224,6 +272,11 @@ class FinishEvidence:
     sha256: str
     delta_species_scope: dict | None = None
     ecard_holo_scope: dict | None = None
+    market_title_labels: dict | None = None
+    # The set's printed total. A product whose printed number states another total is a different card.
+    official_count: int | None = None
+    # Reviewed product ID → card binding for products whose title the name matcher cannot read.
+    product_matches: dict | None = None
 
     def require_signed_review_closed(self):
         open_reviews = sorted(
@@ -271,6 +324,69 @@ def require_ecard_holo_group(groups, scope):
         raise ValueError(f"e-Card holo group {scope['groupID']} is no longer uniquely named {scope['groupName']!r}")
 
 
+def market_title_label_scope(root, set_id, group_id):
+    path = root / CONVENTIONS
+    if group_id is None or not path.is_file():
+        return None
+    rule = read_json(path).get("marketTitleLabels")
+    if not rule or (scope := rule["sets"].get(set_id)) is None or scope["groupID"] != group_id:
+        return None
+    labels, aliases = scope.get("labels", []), scope.get("aliases", {})
+    if (not scope.get("groupName") or not (labels or aliases) or not rule.get("decision") or not rule.get("sources")
+            or not all(isinstance(label, str) and label for label in labels)
+            or not all(isinstance(key, str) and key and isinstance(value, str) and value
+                       for key, value in aliases.items())):
+        raise ValueError(f"Invalid market title label scope for {set_id}")
+    return {**scope, "id": rule["id"], "decision": rule["decision"], "sources": rule["sources"]}
+
+
+def reviewed_product_match_scope(root, set_id, group_id):
+    """This set's reviewed product matches: product ID → the card it is, with the exact captured title,
+    number and lanes the reviewer saw. A product binds only while all three are unchanged."""
+    path = root / CONVENTIONS
+    if group_id is None or not path.is_file():
+        return None
+    rule = read_json(path).get("reviewedProductMatches")
+    if not rule:
+        return None
+    if not rule.get("id") or not rule.get("decision") or not rule.get("sources"):
+        raise ValueError("Invalid reviewed product matches")
+    products = {}
+    for product_id, entry in rule["products"].items():
+        if entry.get("setID") != set_id:
+            continue
+        if (not product_id.isdigit() or entry.get("groupID") != group_id or not entry.get("cardID")
+                or not entry.get("title") or not entry.get("number") or not entry.get("lanes")
+                or any(lane not in ("Normal", "Holofoil", "Reverse Holofoil") for lane in entry["lanes"])
+                or entry["lanes"] != sorted(set(entry["lanes"]))):
+            raise ValueError(f"Invalid reviewed product match {product_id} for {set_id}")
+        products[int(product_id)] = entry
+    return {"id": rule["id"], "products": products} if products else None
+
+
+def require_market_title_label_group(groups, scope):
+    names = [g["name"] for g in groups if g["groupId"] == scope["groupID"]]
+    if names != [scope["groupName"]]:
+        raise ValueError(f"Market title label group {scope['groupID']} is no longer uniquely named {scope['groupName']!r}")
+
+
+def without_title_labels(card, name, scope):
+    # Reviewed per set: identity labels the marketplace adds to one product at the card's number.
+    for market_title, checklist_title in scope.get("aliases", {}).items():
+        name = re.sub(rf"^{re.escape(market_title)}(?= \(| - |$)", checklist_title, name)
+    for label in scope.get("labels", []):
+        if symbol := PRINTED_SYMBOL_LABELS.get(label):
+            # The marketplace spells out a mark the checklist prints as a symbol.
+            if f" {symbol}" in card["name"]:
+                name = re.sub(rf" {re.escape(label)}(?= \(| - |$)", f" {symbol}", name)
+        elif label == "LV.X":
+            if "lv x" not in name_key(card["name"]):
+                name = re.sub(r" LV\.X(?= \(| - |$)", "", name, flags=re.IGNORECASE)
+        else:
+            name = re.sub(rf" \({re.escape(label)}\)(?= \(| - |$)", "", name, flags=re.IGNORECASE)
+    return name
+
+
 def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=None):
     legacy_raw = (root / SNAPSHOT / "legacy-finish-evidence.json").read_bytes()
     legacy = json.loads(legacy_raw)
@@ -298,13 +414,23 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     }
     scope = delta_species_title_scope(root, set_id, name, group_id)
     ecard_scope = ecard_holo_title_scope(root, set_id, name, group_id)
+    label_scope = market_title_label_scope(root, set_id, group_id)
+    match_scope = reviewed_product_match_scope(root, set_id, group_id)
+    if match_scope:
+        inputs["reviewedProductMatches"] = {str(key): value for key, value in sorted(match_scope["products"].items())}
     if scope:
         inputs["deltaSpeciesTitles"] = scope
     if ecard_scope:
         inputs["ecardHoloTitles"] = ecard_scope
+    if label_scope:
+        inputs["marketTitleLabels"] = label_scope
     evidence_hash = digest(packed(inputs))
+    counts = {entry.get("officialCount") for entry in checklist_entries(snapshot or root / SNAPSHOT, set_id)}
+    main_group_total = group_id not in SIDE_GROUPS_WITHOUT_RELIABLE_TOTALS
     return cards, sources, name, FinishEvidence(
-        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope
+        minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope,
+        next(iter(counts)) if len(counts) == 1 and main_group_total else None,
+        product_matches=match_scope["products"] if match_scope else None,
     )
 
 
@@ -318,10 +444,36 @@ def require_audited_minimum_projection(root, cards, evidence, *, already_certifi
         raise ValueError("Bundled finish minimums differ from the audited source. Regenerate finish-minimums.json.")
 
 
-def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False):
+# Side groups whose TCGplayer printed totals are wrong or vary by product. A printed
+# total is required only inside a set's own main group.
+SIDE_GROUPS_WITHOUT_RELIABLE_TOTALS = frozenset({1539, 1840, 2175, 2282, 2374, 22880})
+
+
+def printed_total_matches(product, official_count):
+    """A plain stated printed total must be the set's own; a lettered number needs the same letters on its total.
+
+    A product from a reviewed subset group carries that group's own printed total; its
+    collector-number prefix was already checked when the group's products were added.
+    """
+    numerator, separator, denominator = product["number"].partition("/")
+    if not separator or not official_count or product.get("groupId") is not None:
+        return True
+    prefix = re.match(r"[A-Za-z]*", numerator.strip())[0].lower()
+    total = local_number(denominator)
+    if prefix:
+        # A lettered subset inside the set (H1/H32, SV1/SV94, TG01/TG30) prints its own prefixed total.
+        return bool(re.fullmatch(rf"{prefix}[0-9]+", total)) or total == str(official_count)
+    return total == str(official_count)
+
+
+def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=False, title_labels=None,
+                     official_count=None):
     if local_number(card["number"]) != local_number(product["number"]):
         return None
-    name = without_number_suffix(product["name"], product["number"])
+    if not printed_total_matches(product, official_count):
+        return None
+    name = without_title_labels(card, product["name"], title_labels) if title_labels else product["name"]
+    name = without_number_suffix(name, product["number"])
     title, separator, qualifier = name.removesuffix(")").rpartition(" (") if name.endswith(")") else (name, "", "")
     qualifier_key = name_key(qualifier)
     if ecard_holo and "holo" in card["checklist"] and product["subtypes"] == ["Holofoil"]:
@@ -370,8 +522,18 @@ def product_finishes(card, product, *, delta_species_scope=None, ecard_holo=Fals
     return finishes
 
 
+def reviewed_match(product_matches, product, card_ids):
+    """(card ID, finishes) for a reviewed product match whose captured title, number and lanes are unchanged."""
+    entry = (product_matches or {}).get(product["productId"])
+    if (entry is None or entry["cardID"] not in card_ids or product["name"] != entry["title"]
+            or product["number"] != entry["number"] or product["subtypes"] != entry["lanes"]):
+        return None
+    return entry["cardID"], {LANES[name_key(lane)] for lane in entry["lanes"]}
+
+
 def compare(cards, minimums, products, *, historical=None, signed=None,
-            delta_species_scope=None, ecard_holo=False):
+            delta_species_scope=None, ecard_holo=False, title_labels=None, official_count=None,
+            product_matches=None):
     historical = historical or {}
     signed = signed or {}
     by_number = defaultdict(list)
@@ -383,11 +545,16 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
         alias_scope = delta_species_scope if len(numbered) == 1 else None
         matched = defaultdict(list)
         for product in numbered:
+            if reviewed := reviewed_match(product_matches, product, card_ids):
+                matched[reviewed[0]].append((product, reviewed[1]))
+                continue
             candidates = [
                 (card_id, finishes) for card_id in card_ids
                 if (finishes := product_finishes(
                     cards[card_id], product, delta_species_scope=alias_scope,
                     ecard_holo=ecard_holo and len(numbered) == 1,
+                    title_labels=title_labels if len(numbered) == 1 else None,
+                    official_count=official_count,
                 )) is not None
             ]
             if len(candidates) == 1:
@@ -432,7 +599,9 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
 def compare_current(cards, products, evidence):
     return compare(cards, evidence.minimums, products, historical=evidence.historical, signed=evidence.signed,
                    delta_species_scope=evidence.delta_species_scope,
-                   ecard_holo=bool(evidence.ecard_holo_scope))
+                   ecard_holo=bool(evidence.ecard_holo_scope),
+                   title_labels=evidence.market_title_labels, official_count=evidence.official_count,
+                   product_matches=evidence.product_matches)
 
 
 def capture_directory(root, set_id, revision):
@@ -461,7 +630,20 @@ def retained_market(report, directory, *, versioned):
         expected = {"url": f"https://tcgcsv.com/tcgplayer/3/{group}/{resource}", "sha256": digest(raw[resource])}
         if report["marketSources"][resource] != expected:
             raise ValueError(f"Market {resource} bytes differ from capture for {report['setID']}")
-    return numbered_products(raw["products"], raw["prices"], group)
+    products = numbered_products(raw["products"], raw["prices"], group)
+    for subset in report.get("tcgplayerSubsetGroups", []) if versioned else []:
+        subset_raw = {}
+        for resource in ("products", "prices"):
+            key = f"subset-{subset['groupID']}-{resource}"
+            subset_raw[resource] = (directory / f"{key}.json").read_bytes()
+            expected = {"url": f"https://tcgcsv.com/tcgplayer/3/{subset['groupID']}/{resource}",
+                        "sha256": digest(subset_raw[resource])}
+            if report["marketSources"].get(key) != expected:
+                raise ValueError(f"Subset market {resource} bytes differ from capture for {report['setID']}")
+        products = with_subset_products(
+            products, numbered_products(subset_raw["products"], subset_raw["prices"], subset["groupID"]),
+            subset["numberPrefix"], subset["groupID"])
+    return products
 
 
 def replay(root, report_dir, market_dir=None, *, legacy_snapshot=None):
@@ -488,6 +670,10 @@ def replay(root, report_dir, market_dir=None, *, legacy_snapshot=None):
             snapshot=path.parent / "checklist" if versioned else legacy_snapshot, group_id=group)
         if original["checklistSources"] != sources:
             raise ValueError(f"Bundled checklist bytes differ from capture for {set_id}")
+        reviewed_subsets = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                            for subset in subset_groups(root, set_id)]
+        if original.get("tcgplayerSubsetGroups", []) != (reviewed_subsets if original.get("tcgplayerSubsetGroups") else []):
+            raise ValueError(f"Retained subset groups for {set_id} differ from the reviewed group links")
         products = retained_market(original, path.parent if versioned else market_dir, versioned=versioned)
         comparison = compare_current(cards, products, evidence)
         previous = original["cards"]
@@ -508,7 +694,42 @@ def replay(root, report_dir, market_dir=None, *, legacy_snapshot=None):
     return output
 
 
-def report(root, set_id, group_id, fetch=read_http, *, revision=None):
+def convention_group_ids(root):
+    """Every market group a reviewed convention may consult, by ID."""
+    path = root / CONVENTIONS
+    document = read_json(path) if path.is_file() else {}
+    ids = {group["groupID"] for rule in document.get("appearances", []) for group in rule["groups"]}
+    ids |= {remap["groupID"] for remap in document.get("numberRemaps", [])}
+    ids |= {group["groupID"] for group in (document.get("holoOnlyEvidence") or {}).get("secondaryGroups", [])}
+    return ids
+
+
+class RetainedMarket:
+    """Serve one capture's retained market bytes, so certify() can re-derive mechanical resolutions."""
+
+    def __init__(self, directory, report_value):
+        self.directory = Path(directory)
+        self.sources = {source["url"]: (key, source["sha256"]) for key, source in report_value["marketSources"].items()}
+        pinned = report_value.get("consultedGroupNames")
+        if not isinstance(pinned, dict):
+            raise ValueError("Mechanical resolutions need a capture with pinned consulted group names")
+        self.groups = [{"groupId": int(group_id), "name": name, "categoryId": CATEGORY} for group_id, name in pinned.items()]
+
+    def fetch(self, url, limit=None):
+        if url not in self.sources:
+            raise ValueError(f"Capture does not retain {url}; mechanical resolutions cannot be re-derived")
+        key, expected = self.sources[url]
+        raw = (self.directory / f"{key}.json").read_bytes()
+        if digest(raw) != expected:
+            raise ValueError(f"Retained market bytes changed: {key}")
+        return raw
+
+    def products(self, group_id):
+        return numbered_products(*(self.fetch(f"{BASE}/{group_id}/{resource}") for resource in ("products", "prices")),
+                                 group_id)
+
+
+def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=None):
     capture = capture_directory(root, set_id, revision if revision is not None else FIRST_REVISION)
     coverage = read_json(root / SNAPSHOT / "finish-coverage.json")
     legacy = root / EVIDENCE / f"{set_id}.json"
@@ -521,8 +742,25 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
     require_audited_minimum_projection(root, cards, evidence, already_certified=set_id in coverage["sets"])
     group_url = f"https://tcgcsv.com/tcgplayer/3/{group_id}"
     urls = {resource: f"{group_url}/{resource}" for resource in ("products", "prices")}
+    subsets = subset_groups(root, set_id)
+    for subset in subsets:
+        urls.update({f"subset-{subset['groupID']}-{resource}": f"https://tcgcsv.com/tcgplayer/3/{subset['groupID']}/{resource}"
+                     for resource in ("products", "prices")})
+    pinned_groups = None
+    if consulted is not None:
+        retained = {group_id, *(subset["groupID"] for subset in subsets)}
+        for consulted_id in sorted(set(consulted) - retained):
+            urls.update({f"consulted-{consulted_id}-{resource}": f"{BASE}/{consulted_id}/{resource}"
+                         for resource in ("products", "prices")})
     marker = fetch(MARKER, 1024).decode().strip()
-    if evidence.delta_species_scope or evidence.ecard_holo_scope:
+    if consulted is not None:
+        groups = json.loads(fetch(f"{BASE}/groups"))
+        if groups.get("success") is not True or groups.get("errors"):
+            raise ValueError("Could not verify the consulted marketplace groups")
+        names = {group["groupId"]: group["name"] for group in groups["results"]}
+        wanted = convention_group_ids(root) | set(consulted) | {group_id}
+        pinned_groups = {str(gid): names[gid] for gid in sorted(wanted) if gid in names}
+    if evidence.delta_species_scope or evidence.ecard_holo_scope or evidence.market_title_labels or subsets:
         groups = json.loads(fetch(f"{BASE}/groups"))
         if groups.get("success") is not True or groups.get("errors"):
             raise ValueError("Could not verify the reviewed marketplace group")
@@ -530,10 +768,18 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
             require_delta_species_group(groups["results"], evidence.delta_species_scope)
         if evidence.ecard_holo_scope:
             require_ecard_holo_group(groups["results"], evidence.ecard_holo_scope)
+        if evidence.market_title_labels:
+            require_market_title_label_group(groups["results"], evidence.market_title_labels)
+        require_subset_group_names(groups["results"], subsets)
     raw = {resource: fetch(url) for resource, url in urls.items()}
     if not marker or marker != fetch(MARKER, 1024).decode().strip():
         raise ValueError("TCGCSV changed builds during capture")
     products = numbered_products(raw["products"], raw["prices"], group_id)
+    for subset in subsets:
+        key = f"subset-{subset['groupID']}"
+        products = with_subset_products(
+            products, numbered_products(raw[f"{key}-products"], raw[f"{key}-prices"], subset["groupID"]),
+            subset["numberPrefix"], subset["groupID"])
     comparison = compare_current(cards, products, evidence)
     result = {"schemaVersion": REPORT_VERSION, "captureRevision": capture.name,
               "setID": set_id, "setName": name, "tcgplayerGroupID": group_id,
@@ -541,6 +787,11 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
               "finishEvidenceSHA256": evidence.sha256,
               "marketSources": {key: {"url": urls[key], "sha256": digest(value)} for key, value in raw.items()},
               "cards": comparison}
+    if subsets:
+        result["tcgplayerSubsetGroups"] = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                                           for subset in subsets]
+    if pinned_groups is not None:
+        result["consultedGroupNames"] = pinned_groups
     receipt = {"comparisonSHA256": digest(packed(result))}
     report_value = {**result, "resolutions": {}}
     capture.parent.mkdir(parents=True, exist_ok=True)
@@ -562,6 +813,29 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None):
         write_json(stage / "report.json", report_value)
         stage.rename(capture)
     return report_value
+
+
+def require_mechanical_resolutions(root, set_id, capture, report_value, group_id):
+    """Re-derive every convention-generated resolution from the retained capture alone.
+
+    A resolution that names conventions must equal what those conventions produce
+    today from the captured bytes. Manual resolutions (no conventions) keep their
+    cited review path.
+    """
+    mechanical = {card_id: resolution for card_id, resolution in report_value["resolutions"].items()
+                  if isinstance(resolution, dict) and "conventions" in resolution}
+    if not mechanical:
+        return
+    rules = Conventions(root, RetainedMarket(capture, report_value), read_json(root / SNAPSHOT / "manifest.json"))
+    official_count = checklist_entries(root / SNAPSHOT, set_id)[0].get("officialCount")
+    for card_id, resolution in sorted(mechanical.items()):
+        row = report_value["cards"][card_id]
+        if card_id.startswith("market:"):
+            expected = rules.remap_market_resolution(set_id, card_id, row)
+        else:
+            expected, _, _ = rules.reconcile(set_id, card_id, official_count, row, group_id)
+        if expected != resolution:
+            raise ValueError(f"{card_id} resolution does not re-derive from its conventions and retained capture")
 
 
 def cited(root, resolution):
@@ -645,6 +919,10 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
     _, archived_sources, _ = checklist(root, set_id, snapshot=capture / "checklist")
     if archived_sources != sources:
         raise ValueError("Retained checklist bytes differ from the capture")
+    reviewed_subsets = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
+                        for subset in subset_groups(root, set_id)]
+    if report_value.get("tcgplayerSubsetGroups", []) != reviewed_subsets:
+        raise ValueError("Evidence subset groups differ from the reviewed group links")
     products = retained_market(report_value, capture, versioned=True)
     reviewed = report_value["cards"]
     resolutions = report_value["resolutions"]
@@ -654,6 +932,7 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
         raise ValueError("A resolution references a card absent from the report")
     if reviewed != compare_current(cards, products, evidence):
         raise ValueError("Comparison rules changed. Capture a new --revision and review its comparison.")
+    require_mechanical_resolutions(root, set_id, capture, report_value, group_id)
     coverage_path = root / SNAPSHOT / "finish-coverage.json"
     coverage = read_json(coverage_path)
     if coverage["schemaVersion"] != 1:
@@ -694,6 +973,8 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
     if pending:
         raise ValueError(f"{len(pending)} unresolved cards: {', '.join(pending[:12])}")
     new_set = {"tcgplayerGroupID": group_id, "evidence": report_path.relative_to(root).as_posix(), "cards": certified}
+    if reviewed_subsets:
+        new_set["tcgplayerSubsetGroups"] = reviewed_subsets
     # Record how each certificate differs from the bundled checklist slots, so the
     # app's consistency test can check every difference against this evidence.
     if changes := slot_changes(root / SNAPSHOT, set_id, cards, certified):
@@ -834,6 +1115,7 @@ class Conventions:
                      "energy", "team-rocket", "tinsel"}
 
     def __init__(self, root, market, manifest):
+        self.root = root
         path = root / self.PATH
         document = read_json(path) if path.is_file() else {"schemaVersion": 1}
         if document.get("schemaVersion") != 1:
@@ -845,23 +1127,47 @@ class Conventions:
         self.energy_reverse = document.get("energyReverseHolo")
         self.aliases = document.get("treatmentAliases")
         self.normal_placeholder = document.get("historicalNormalPlaceholder")
+        self.audited_placeholder = document.get("auditedNormalPlaceholder")
+        self.holo_placeholder = document.get("holoNormalPlaceholder")
+        # Holo Rares whose checklist has only Normal: add the sold holo, keep Normal for review.
+        self.holo_rare_parallel = document.get("holoRareParallel")
+        # Positive evidence that a card is printed only holo, required before any Normal slot is removed.
+        self.holo_only = document.get("holoOnlyEvidence")
+        # Reviewed stamp and side-print bindings: a stamped finish sold in another TCGplayer group.
+        # Reviewed products proving a flagged Normal exists (for example a theme deck print in Deck Exclusives).
+        self.normal_printings = document.get("reviewedNormalPrintings")
+        # Reviewed holo rares with no non-holo print in the set's variant list or any deck or kit list.
+        self.reviewed_holo_only = document.get("reviewedHoloOnly")
+        self.checklist_removals = document.get("reviewedChecklistRemovals")
+        self.lane_mislabels = document.get("reviewedMarketLaneMislabels")
+        self.stamp_rule = document.get("stampSidePrintBindings")
+        self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
         for remap in document.get("numberRemaps", []):
             self.number_remaps[remap["setID"]] = remap
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
-                           self.normal_placeholder, *self.number_remaps.values()]:
+                           self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
+                           self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
+                           self.checklist_removals, self.lane_mislabels, *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
-        self.products, self.prices = {}, {}
+        self.products, self.prices, self.rarity_tables = {}, {}, {}
+        # Market groups read while reconciling one set; report() retains their bytes so
+        # certify() can re-derive every mechanical resolution from the capture alone.
+        self.consulted = set()
         for rule in self.appearances:
             if not rule.get("titleQualifiers") or not rule.get("finishes"):
                 raise ValueError(f"Appearance rule {rule.get('id')} needs qualifiers and finish lanes")
             for group in rule["groups"]:
                 if names.get(group["groupID"]) != group["groupName"]:
                     raise ValueError(f"Appearance group {group['groupID']} is no longer named {group['groupName']!r}")
-                if group["groupID"] not in self.products:
-                    self.products[group["groupID"]] = market.products(group["groupID"])
+        if self.holo_only is not None:
+            if not self.holo_only.get("rarities") or not isinstance(self.holo_only.get("secondaryGroups"), list):
+                raise ValueError("holo-only-evidence needs rarities and secondary groups")
+            for group in self.holo_only["secondaryGroups"]:
+                if names.get(group["groupID"]) != group["groupName"]:
+                    raise ValueError(f"Secondary group {group['groupID']} is no longer named {group['groupName']!r}")
         # (name, number, official count) → sets, so a shared denominator cannot claim the wrong set.
         self.identities = defaultdict(set)
         self.set_names = {}
@@ -871,11 +1177,134 @@ class Conventions:
             for slot in read_json(root / SNAPSHOT / entry["resource"]):
                 self.identities[name_key(slot["name"]), local_number(slot["collectorNumber"]), count].add(entry["providerID"])
 
-    def _remap_source(self, remap):
-        group_id = remap["groupID"]
+    def group_products(self, group_id):
+        self.consulted.add(group_id)
         if group_id not in self.products:
             self.products[group_id] = self.market.products(group_id)
         return self.products[group_id]
+
+    @staticmethod
+    def read_stamp_bindings(root, rule):
+        """(card ID, finish) → closed binding from the reviewed stamp bindings file, or {} without the rule."""
+        if rule is None:
+            return {}
+        document = read_json(root / rule["bindingsFile"])
+        if document.get("schemaVersion") != 1 or not isinstance(document.get("bindings"), list):
+            raise ValueError("Unsupported Pokémon stamp bindings")
+        bindings = {}
+        for row in document["bindings"]:
+            key = row["cardID"], row["variantID"]
+            if (key in bindings or type(row["groupId"]) is not int or type(row["productId"]) is not int
+                    or row["lane"] not in LANE_NAMES or not row["matchedTitle"]):
+                raise ValueError(f"Invalid or duplicate stamp binding: {key}")
+            bindings[key] = row
+        return bindings
+
+    def normal_printing(self, card_id):
+        """The reviewed product proving this card's Normal printing, if the retained capture still sells it:
+        a reviewed Normal printing, else a closed deck-source binding from the stamp pass."""
+        rule = self.normal_printings
+        entry = (rule or {}).get("cards", {}).get(card_id)
+        if entry is None:
+            binding = self.standard_binding(card_id, "normal")
+            return binding and {"convention": self.stamp_rule["id"], "productId": binding["productId"],
+                                "groupID": binding["groupId"], "title": binding["matchedTitle"],
+                                "ruleID": binding["ruleID"]}
+        for products in self.group_products(entry["groupID"]).values():
+            for product in products:
+                if (product["productId"] == entry["productId"] and product["name"] == entry["title"]
+                        and "Normal" in product["subtypes"]):
+                    return {**entry, "convention": rule["id"]}
+        return None
+
+    def standard_binding(self, card_id, finish):
+        """A closed stamp-pass binding proving a standard finish on another product (a theme-deck Normal in
+        Deck Exclusives, a Yellow A alternate in Alternate Art Promos), only when the binding's lane is that
+        finish's lane and the retained capture still sells it under the reviewed title."""
+        binding = self.stamp_bindings.get((card_id, finish))
+        if binding is None or finish not in STANDARD_FINISHES or LANES.get(binding["lane"].lower()) != finish:
+            return None
+        for products in self.group_products(binding["groupId"]).values():
+            for product in products:
+                if (product["productId"] == binding["productId"] and product["name"] == binding["matchedTitle"]
+                        and binding["lane"] in product["subtypes"]):
+                    return binding
+        return None
+
+    def stamp_binding(self, card_id, finish):
+        """(binding, product ID) when the reviewed binding's product sells its lane in the retained capture."""
+        binding = self.stamp_bindings.get((card_id, finish))
+        if binding is None or finish in STANDARD_FINISHES:
+            return None
+        for products in self.group_products(binding["groupId"]).values():
+            for product in products:
+                if (product["productId"] == binding["productId"] and product["name"] == binding["matchedTitle"]
+                        and binding["lane"] in product["subtypes"]):
+                    return binding
+        return None
+
+    def _remap_source(self, remap):
+        return self.group_products(remap["groupID"])
+
+    def rarities(self, group_id):
+        self.consulted.add(group_id)
+        if group_id not in self.rarity_tables:
+            rows = validate_response(self.market.fetch(f"{BASE}/{group_id}/products"), 3, group_id, "products")
+            self.rarity_tables[group_id] = {
+                row["productId"]: next((field["value"] for field in row["extendedData"] if field["name"] == "Rarity"), "")
+                for row in rows}
+        return self.rarity_tables[group_id]
+
+    def deck_exclusive_non_holo(self, row, look_alikes=None, printed_total=None):
+        """True when a reviewed secondary group (Deck Exclusives) lists a non-holo print at this number and name.
+
+        A reviewed other-set look-alike is skipped only while its captured number still matches the
+        recorded one and that number's printed total is not the card's own set total.
+        """
+        for secondary in self.holo_only["secondaryGroups"]:
+            for product in self.group_products(secondary["groupID"]).get(local_number(row["number"]), []):
+                recorded = (look_alikes or {}).get(str(product["productId"]))
+                if (recorded is not None and printed_total and product.get("number") == recorded
+                        and "/" in recorded and recorded.split("/")[1].lstrip("0") != str(printed_total).lstrip("0")):
+                    continue
+                stem = re.sub(r"\s*\([^)]*\)", "", product["name"].split(" - ")[0])
+                held = [label.lower() for label in re.findall(r"\(([^)]*)\)", product["name"])]
+                if (name_key(stem) == name_key(row["name"])
+                        and not any("holo" in label and "non-holo" not in label for label in held)):
+                    return True
+        return False
+
+    def reviewed_holo_only_proof(self, card_id, row):
+        """A note for a reviewed holo-only card whose number, name and captured products still agree, or None."""
+        rule = self.reviewed_holo_only
+        entry = (rule or {}).get("cards", {}).get(card_id)
+        if (entry is None or self.holo_only is None or local_number(row["number"]) != local_number(entry["number"])
+                or name_key(row["name"]) != name_key(entry["name"]) or not row["products"]
+                or any("Normal" in product["subtypes"] for product in row["products"])
+                or self.deck_exclusive_non_holo(row, entry.get("otherSetLookAlikes"), entry.get("printedTotal"))):
+            return None
+        return (f"{rule['id']}: {entry['name']} {entry['number']} has no non-holo print in the set's variant list, "
+                f"its deck and kit lists or {[g['groupName'] for g in self.holo_only['secondaryGroups']]}")
+
+    def holo_only_proof(self, set_id, official_count, row, group):
+        """A note proving the card is printed only holo, or None.
+
+        Every one of the card's matched products must carry a reviewed holo-only TCGplayer
+        rarity, and no reviewed secondary group (Deck Exclusives) may list a non-holo
+        printing at the same number and name. Side-group printed totals are unreliable, so
+        any such listing blocks the proof whatever its total. A market group that omits a
+        Normal lane is never evidence on its own.
+        """
+        rule = self.holo_only
+        if rule is None or not row["products"] or not official_count:
+            return None
+        rarity = dict(self.rarities(group))
+        for subset in subset_groups(self.root, set_id):
+            rarity.update(self.rarities(subset["groupID"]))
+        found = {rarity.get(product["productId"], "") for product in row["products"]}
+        if not found <= set(rule["rarities"]) or self.deck_exclusive_non_holo(row):
+            return None
+        return f"{rule['id']}: TCGplayer rarity {sorted(found)}; no {[g['groupName'] for g in rule['secondaryGroups']]} printing"
 
     def _remap_mapped_ids(self, remap):
         return {spec["productId"] for spec in remap["mapping"].values()}
@@ -887,11 +1316,12 @@ class Conventions:
             return None
         mapped_ids = self._remap_mapped_ids(remap)
         if row.get("products") and all(p["productId"] in mapped_ids for p in row["products"]):
-            return {"exclude": True, "citation": self.PATH.as_posix(),
+            return {"exclude": True, "citation": self.PATH.as_posix(), "conventions": [remap["id"]],
                     "reason": f"{remap['id']}: products mapped to checklist cards by reviewed number remap"}
         return None
 
     def lane_prices(self, group_id):
+        self.consulted.add(group_id)
         if group_id not in self.prices:
             rows = validate_response(self.market.fetch(f"{BASE}/{group_id}/prices"), 3, group_id, "prices")
             self.prices[group_id] = {(row["productId"], row["subTypeName"]): row.get("marketPrice") for row in rows}
@@ -908,7 +1338,7 @@ class Conventions:
             qualifiers = [value.replace("{setName}", self.set_names[set_id]) for value in rule["titleQualifiers"]]
             found = []
             for group in rule["groups"]:
-                matches = [product for product in self.products[group["groupID"]].get(local_number(card["number"]), [])
+                matches = [product for product in self.group_products(group["groupID"]).get(local_number(card["number"]), [])
                            if self.matches(qualifiers, lanes, card, official_count, product)]
                 if len(matches) > 1:
                     return None
@@ -962,6 +1392,7 @@ class Conventions:
                                     finishes.add(finish)
                             if finishes == required:
                                 return ({"finishes": sorted(finishes), "citation": self.PATH.as_posix(),
+                                         "conventions": [remap["id"]],
                                          "reason": f"{remap['id']}: {row['number']} maps to product "
                                                     f"{spec['productId']} ({spec['marketNumber']})"},
                                         finishes, required)
@@ -971,14 +1402,132 @@ class Conventions:
         # A whole-set Normal placeholder: the historical checklist marks Normal for review,
         # no audited minimum asserts it, and the card's own products sell no Normal lane.
         rule = self.normal_placeholder
-        if row["normalNeedsReview"]:
+        audited = self.audited_placeholder
+        if row["normalNeedsReview"] and (printing := self.normal_printing(card_id)):
+            # The flagged Normal is real: a reviewed product sells it.
+            finishes.add("normal")
+            market.add("normal")
+            normal_review = "include"
+            notes.append(f"{printing['convention']}: Normal is TCGplayer product {printing['productId']} "
+                         f"in group {printing['groupID']} ({printing['title']})")
+            used.add(printing["convention"])
+        elif (row["normalNeedsReview"] and "normal" not in row["minimum"]
+              and "normal" not in row.get("legacyMinimum", [])
+              and "normal" not in row.get("signedStandardFinishes", [])
+              and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes.discard("normal")
+            normal_review = "exclude"
+            notes.append(proof)
+            used.add(self.reviewed_holo_only["id"])
+        elif row["normalNeedsReview"] and audited and set_id in audited["setIDs"]:
+            # The audited minimum, not the historical file, marks this set's Normal placeholder for review.
+            # Normal is excluded only when nothing asserts it and the card's own products sell no Normal lane.
+            if (not row["minimum"] or "normal" in row["minimum"] or "legacyMinimum" in row
+                    or "normal" in row.get("signedStandardFinishes", []) or not row["products"]
+                    or any("Normal" in product["subtypes"] for product in row["products"])
+                    or not (proof := self.holo_only_proof(set_id, official_count, row, group))):
+                return None, market, required
+            finishes.discard("normal")
+            normal_review = "exclude"
+            notes.append(f"{audited['id']}: no Normal lane on TCGplayer products "
+                         f"{[product['productId'] for product in row['products']]}")
+            notes.append(proof)
+            used.update({audited["id"], self.holo_only["id"]})
+        elif row["normalNeedsReview"]:
             if (rule is None or set_id not in rule["setIDs"] or "normal" in required
-                    or any("Normal" in product["subtypes"] for product in row["products"])):
+                    or any("Normal" in product["subtypes"] for product in row["products"])
+                    or not (proof := self.holo_only_proof(set_id, official_count, row, group))):
                 return None, market, required
             normal_review = "exclude"
             notes.append(f"{rule['id']}: no Normal lane on TCGplayer products "
                          f"{[product['productId'] for product in row['products']]}")
-            used.add(rule["id"])
+            notes.append(proof)
+            used.update({rule["id"], self.holo_only["id"]})
+        # A checklist whose only slot is a Normal placeholder for a card its own products sell only as
+        # Holofoil: no audited, historical or signed finish asserts anything, and no Normal lane exists.
+        # Reverse is never inferred here; the reverse-lane convention below still needs a sold lane.
+        rule = self.holo_placeholder
+        if (rule and set_id in rule["setIDs"] and not row["normalNeedsReview"] and finishes == {"normal"}
+                and row["checklist"] == ["normal"] and not row["minimum"] and "legacyMinimum" not in row
+                and "signedStandardFinishes" not in row and "holo" in market and market <= {"holo", "reverse"}
+                and all("Holofoil" in product["subtypes"] and "Normal" not in product["subtypes"]
+                        for product in row["products"])
+                and (proof := self.holo_only_proof(set_id, official_count, row, group))):
+            finishes = {"holo"}
+            notes.append(f"{rule['id']}: Normal placeholder is the Holofoil lane of TCGplayer products "
+                         f"{[product['productId'] for product in row['products']]}")
+            notes.append(proof)
+            used.update({rule["id"], self.holo_only["id"]})
+        # A reviewed holo-only card whose only checklist slot is Normal (for example an ACE SPEC): the slot is the holo.
+        if (not row["normalNeedsReview"] and finishes == {"normal"} and row["checklist"] == ["normal"]
+                and not row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", []) and "holo" in market
+                and all("Holofoil" in product["subtypes"] for product in row["products"])
+                and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes = {"holo"}
+            notes.append(proof)
+            used.add(self.reviewed_holo_only["id"])
+        # A reviewed holo-only card whose checklist also lists an unflagged Normal: the entry must opt in with
+        # removesChecklistNormal and cite a source naming the card holo-only (for example a Prime's holo border).
+        entry = (self.reviewed_holo_only or {}).get("cards", {}).get(card_id) or {}
+        if (entry.get("removesChecklistNormal") is True and entry.get("evidence") and not row["normalNeedsReview"]
+                and "normal" in finishes and "normal" not in market and "holo" in market and "holo" in finishes
+                and "normal" not in row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", []) and row["products"]
+                and not any("Normal" in product["subtypes"] for product in row["products"])
+                and (proof := self.reviewed_holo_only_proof(card_id, row))):
+            finishes.discard("normal")
+            notes.append(f"{proof}; checklist Normal removed: {entry['evidence']}")
+            used.add(self.reviewed_holo_only["id"])
+        # A Holo Rare the checklist lists only as Normal: its own products sell Holofoil, so holo is added.
+        # Normal stays: nothing here shows the card was never printed non-holo (a theme deck print may exist).
+        rule = self.holo_rare_parallel
+        if (rule and set_id in rule["setIDs"] and not row["normalNeedsReview"] and finishes == {"normal"}
+                and row["checklist"] == ["normal"] and "holo" in market and row["products"]
+                and all("Holofoil" in product["subtypes"] for product in row["products"])):
+            rarity = dict(self.rarities(group))
+            for subset in subset_groups(self.root, set_id):
+                rarity.update(self.rarities(subset["groupID"]))
+            if {rarity.get(product["productId"], "") for product in row["products"]} == set(rule["rarities"]):
+                finishes.add("holo")
+                notes.append(f"{rule['id']}: TCGplayer rarity {rule['rarities']} with a Holofoil lane on products "
+                             f"{[product['productId'] for product in row['products']]}; Normal kept")
+                used.add(rule["id"])
+        # A kept Normal that the card's own group does not sell: a reviewed deck product is its market evidence.
+        if ("normal" in finishes and "normal" not in market and not row["normalNeedsReview"]
+                and (printing := self.normal_printing(card_id))):
+            market.add("normal")
+            notes.append(f"{printing['convention']}: Normal is TCGplayer product {printing['productId']} "
+                         f"in group {printing['groupID']} ({printing['title']})")
+            used.add(printing["convention"])
+        # A holo or reverse the card's own group does not sell: a closed stamp-pass binding is its evidence.
+        for finish in sorted(finishes & {"holo", "reverse"} - market):
+            if binding := self.standard_binding(card_id, finish):
+                market.add(finish)
+                notes.append(f"{self.stamp_rule['id']}: {finish} is {binding['lane']} of TCGplayer product "
+                             f"{binding['productId']} in group {binding['groupId']} ({binding['ruleID']})")
+                used.add(self.stamp_rule["id"])
+        # A reviewed checklist finish that was never printed in English (for example a German-only calendar
+        # stamp, or a parallel that is the standard finish listed twice): removed with its cited evidence.
+        removal = ((self.checklist_removals or {}).get("cards") or {}).get(card_id)
+        if (removal and removal.get("evidence") and (finish := removal.get("finish")) in finishes
+                and finish not in market and finish not in row["minimum"]
+                and finish not in row.get("legacyMinimum", []) and finish not in row.get("signedStandardFinishes", [])):
+            finishes.discard(finish)
+            notes.append(f"{self.checklist_removals['id']}: {finish} removed: {removal['evidence']}")
+            used.add(self.checklist_removals["id"])
+        # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
+        mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
+        if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
+                and not row["normalNeedsReview"] and "normal" not in row["checklist"]
+                and "normal" not in row["minimum"] and "normal" not in row.get("legacyMinimum", [])
+                and "normal" not in row.get("signedStandardFinishes", [])
+                and {product["productId"] for product in row["products"] if "Normal" in product["subtypes"]}
+                <= set(mislabel.get("productIds", []))):
+            market.discard("normal")
+            notes.append(f"{self.lane_mislabels['id']}: Normal lane on TCGplayer products {mislabel['productIds']} "
+                         f"is a mislabel: {mislabel['evidence']}")
+            used.add(self.lane_mislabels["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]
@@ -1012,11 +1561,18 @@ class Conventions:
                 market.add(finish)
                 notes.append(f"{found[0]['id']}: {finish} from TCGplayer products {found[1]}")
                 used.add(found[0]["id"])
+            elif binding := self.stamp_binding(card_id, finish):
+                market.add(finish)
+                notes.append(f"{self.stamp_rule['id']}: {finish} is {binding['lane']} of TCGplayer product "
+                             f"{binding['productId']} in group {binding['groupId']} ({binding['ruleID']})")
+                used.add(self.stamp_rule["id"])
         # A Reverse Holofoil lane with sales on the card's own product is a reverse holo printing.
         rule = self.reverse_lane
         if (rule and market - finishes == {"reverse"} and set_id not in rule["excludeSetIDs"]
                 and not finishes & self.PACK_PATTERNS and not any(self.set_logo_stamp(f) for f in finishes)):
-            prices = self.lane_prices(group)
+            prices = dict(self.lane_prices(group))
+            for subset in subset_groups(self.root, set_id):
+                prices.update(self.lane_prices(subset["groupID"]))
             sold = [product["productId"] for product in row["products"]
                     if "Reverse Holofoil" in product["subtypes"]
                     and type(price := prices.get((product["productId"], "Reverse Holofoil"))) in (int, float)
@@ -1027,14 +1583,15 @@ class Conventions:
                 used.add(rule["id"])
         if not notes or market != finishes:
             return None, market, finishes
-        resolution = {"finishes": sorted(finishes), "citation": self.PATH.as_posix(),
+        resolution = {"finishes": sorted(finishes), "citation": self.PATH.as_posix(), "conventions": sorted(used),
                       "reason": f"Conventions {sorted(used)}. " + "; ".join(notes)}
         if normal_review:
             resolution["normalReview"] = normal_review
         return resolution, market, finishes
 
 
-def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwork_sets, energy_sets, rules=None):
+def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwork_sets, energy_sets, rules=None,
+               revalidate=False, out=None):
     """Measure one set against the snapshot.
 
     Returns (status, group, ledger rows, resolutions). Only a set with no rows
@@ -1042,7 +1599,7 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
     """
     snapshot = root / SNAPSHOT
     entries = checklist_entries(snapshot, set_id)
-    if set_id in coverage["sets"]:
+    if set_id in coverage["sets"] and not revalidate:
         return "certified", coverage["sets"][set_id]["tcgplayerGroupID"], [], {}
     blockers = []
     groups = sorted(links.get(set_id, ()))
@@ -1061,12 +1618,24 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
         require_delta_species_group(market.groups, evidence.delta_species_scope)
     if evidence.ecard_holo_scope:
         require_ecard_holo_group(market.groups, evidence.ecard_holo_scope)
+    if evidence.market_title_labels:
+        require_market_title_label_group(market.groups, evidence.market_title_labels)
+    subsets = subset_groups(root, set_id) if rules is not None and group is not None else []
+    require_subset_group_names(market.groups, subsets)
     try:
-        require_audited_minimum_projection(root, cards, evidence, already_certified=False)
+        require_audited_minimum_projection(root, cards, evidence, already_certified=revalidate)
     except ValueError as error:
         blockers.append(("minimumsDrift", str(error)))
     structural = next((blocker for blocker in blockers if blocker[0] in STRUCTURAL_BLOCKERS), None)
-    comparison = None if structural else compare_current(cards, market.products(group), evidence)
+    products = None
+    if not structural:
+        products = market.products(group)
+        for subset in subsets:
+            products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"],
+                                                 subset["groupID"])
+    comparison = None if structural else compare_current(cards, products, evidence)
+    if out is not None:
+        out["comparison"] = comparison
     official_count = entries[0].get("officialCount")
     rows, resolutions = [], {}
     for card_id in sorted(comparison or cards):
@@ -1123,11 +1692,14 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
     audited_minimums = minimum_table(ledger(), set())
     for set_id in set_ids:
         coverage = read_json(snapshot / "finish-coverage.json")
+        if rules is not None:
+            rules.consulted = set()
         status, group, set_rows, resolutions = assess_set(
             root, set_id, market, links, coverage, audited_minimums,
             artwork_sets=artwork_sets, energy_sets=energy_sets, rules=rules)
         if status == "certifiable" and certify_revision is not None:
-            captured = report(root, set_id, group, market.fetch, revision=certify_revision)
+            captured = report(root, set_id, group, market.fetch, revision=certify_revision,
+                              consulted=sorted(rules.consulted) if rules is not None else None)
             if resolutions:
                 captured["resolutions"] = resolutions
                 write_json(capture_directory(root, set_id, certify_revision) / "report.json", captured)
@@ -1147,6 +1719,90 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
     document = catalog_exceptions.write_ledger(ledger_path, rows, source=source_pin)
     return {"sets": len(set_ids), "before": before, "after": after, "statuses": statuses,
             "newlyCertified": newly_certified, "reconciledCards": resolved, "summary": document["summary"]}
+
+
+def revalidate(root, source, ledger_path, *, fetch_market=None):
+    """Read-only: re-assess every certified set against newer evidence and current conventions.
+
+    Certificates, minimums and captures are never written. Each difference becomes a
+    `certificateDrift` ledger row: a card the current rules no longer resolve, finishes
+    that differ from the certificate, a new unmatched product or a changed group.
+    """
+    market = fetch_market or SnapshotMarket(source)
+    snapshot = root / SNAPSHOT
+    manifest = read_json(snapshot / "manifest.json")
+    coverage = read_json(snapshot / "finish-coverage.json")
+    reviewed_links = root / GROUP_LINKS
+    links = group_links(market.groups, manifest["entries"], read_json(reviewed_links) if reviewed_links.is_file() else None)
+    rules = Conventions(root, market, manifest)
+
+    def families(filename):
+        path = snapshot / filename
+        return {family["providerSetID"] for family in read_json(path)["families"]} if path.is_file() else set()
+
+    artwork_sets, energy_sets = families("reviewed-artwork-printings.json"), families("reviewed-unnumbered-energy.json")
+    audited_minimums = minimum_table(ledger(), set())
+    rows, drifted = [], {}
+    for set_id, certificate in sorted(coverage["sets"].items()):
+        rules.consulted = set()
+        out = {}
+        # A certificate is judged against its own recorded group, which may be a reviewed binding
+        # that automatic linking cannot reproduce. Only a vanished group is drift.
+        bound = certificate["tcgplayerGroupID"]
+        found = []
+        if bound not in {group["groupId"] for group in market.groups}:
+            found.append((f"set:{set_id}", f"certified group {bound} is no longer in the market capture", {}))
+            rows.extend(catalog_exceptions.row("pokemon", set_id, identity, "certificateDrift", detail, evidence)
+                        for identity, detail, evidence in found)
+            drifted[set_id] = len(found)
+            continue
+        _, group, set_rows, resolutions = assess_set(
+            root, set_id, market, {**links, set_id: {bound}}, coverage, audited_minimums, artwork_sets=artwork_sets,
+            energy_sets=energy_sets, rules=rules, revalidate=True, out=out)
+        # Manual cited decisions (not convention output) stand while the row the reviewer saw is unchanged.
+        evidence_report = read_json(root / certificate["evidence"])
+        manual = {card_id: resolution for card_id, resolution in evidence_report.get("resolutions", {}).items()
+                  if isinstance(resolution, dict) and "conventions" not in resolution
+                  and resolution.get("citation") != CONVENTIONS.as_posix()}
+        comparison = out.get("comparison") or {}
+        for card_id, resolution in manual.items():
+            if card_id in comparison and comparison[card_id] == evidence_report["cards"].get(card_id):
+                resolutions[card_id] = resolution
+        open_ids = set()
+        for row in set_rows:
+            card_id = row["identity"].split("/", 1)[1] if row["identity"].startswith(f"{set_id}/market:") else row["identity"]
+            if card_id in resolutions and resolutions[card_id] is manual.get(card_id):
+                continue
+            open_ids.add(row["identity"])
+            detail = f"{row['reason']}: {row['detail']}"
+            if card_id in manual:
+                detail += " (the manual decision's evidence changed)"
+            found.append((row["identity"], detail, row["evidence"]))
+        for card_id, certified in sorted(certificate["cards"].items()):
+            if card_id in open_ids or out.get("comparison") is None or card_id not in out["comparison"]:
+                if card_id not in open_ids and (out.get("comparison") is None or card_id not in out["comparison"]):
+                    found.append((card_id, "card is no longer in the checklist comparison", {}))
+                continue
+            fresh = resolutions.get(card_id, {}).get("finishes") or out["comparison"][card_id]["required"]
+            if sorted(fresh) != certified:
+                found.append((card_id, f"certified {certified}; current evidence {sorted(fresh)}",
+                              {"certified": certified, "current": sorted(fresh)}))
+        merged = {}
+        for identity, detail, evidence in found:
+            if identity in merged:
+                merged[identity] = (f"{merged[identity][0]}; {detail}", {**merged[identity][1], **evidence})
+            else:
+                merged[identity] = (detail, evidence)
+        found = [(identity, detail, evidence) for identity, (detail, evidence) in merged.items()]
+        for identity, detail, evidence in found:
+            rows.append(catalog_exceptions.row("pokemon", set_id, identity, "certificateDrift", detail, evidence))
+        if found:
+            drifted[set_id] = len(found)
+    source_pin = {"tcgcsvBuild": market.build, "tcgcsvCapture": market.directory.name, "mode": "revalidate",
+                  "checklistFingerprint": manifest.get("directoryFingerprint"),
+                  "certifiedSets": len(coverage["sets"]), "driftedSets": drifted}
+    catalog_exceptions.write_ledger(ledger_path, rows, source=source_pin)
+    return {"certified": len(coverage["sets"]), "drifted": drifted, "rows": len(rows)}
 
 
 def print_batch(result):
@@ -1174,7 +1830,7 @@ def main():
     certify_parser = commands.add_parser("certify")
     certify_parser.add_argument("set_id")
     certify_parser.add_argument("--revision", default=FIRST_REVISION)
-    for name in ("report-all", "certify-all"):
+    for name in ("report-all", "certify-all", "revalidate-all"):
         batch_parser = commands.add_parser(name)
         batch_parser.add_argument("--source", required=True, type=Path,
                                   help="Completed capture_pokemon_tcgcsv.py snapshot (or its --root with one capture)")
@@ -1191,6 +1847,12 @@ def main():
                       for status in ("agree", "conflict", "unmatched")}
             print(f"{args.set_id}: {counts}")
             print(capture_directory(ROOT, args.set_id, evidence["captureRevision"]) / "report.json")
+        elif args.command == "revalidate-all":
+            result = revalidate(ROOT, args.source, args.ledger)
+            print(f"{result['certified']} certified sets; {len(result['drifted'])} drifted; {result['rows']} drift rows")
+            for set_id, count in sorted(result["drifted"].items()):
+                print(f"  {count:5d}  {set_id}")
+            print(args.ledger)
         elif args.command in ("report-all", "certify-all"):
             print_batch(batch(ROOT, args.source, args.ledger, certify_revision=getattr(args, "revision", None),
                               reconcile=not args.no_reconcilers))

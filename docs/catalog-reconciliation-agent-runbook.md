@@ -90,7 +90,7 @@ catalog less accurate or less stable.
 | Game | Last measured | Open | Next target |
 | --- | --- | --- | --- |
 | [One Piece](#one-piece) | Revision 8 candidate after the stamped-finish upgrade, 2026-12-07 | 2 rows in the revision 8 ledger; OP-18 118 of 119 cards certified | Sign revision 8; Sleeptids convention |
-| [Pokémon](#pokémon) | Combined overlay, 2026-11-21 | 3,852 rows | Unified Minds (`sm11`) finish conflicts |
+| [Pokémon](#pokémon) | Fresh capture, 2026-12-11 | 2,566 rows; 44 certified sets | Basic Energy research; stamps; EX sets |
 | [Lorcana](#lorcana) | 2026-11-20 | 26 Browse-only rows, all waiting on outside data | Recapture and recheck LorcanaJSON for P2 and C3 |
 | [Yu-Gi-Oh!](#yu-gi-oh) | Separate pass replays, 2026-11-21 | About 3,600 rows (no combined ledger yet) | Combined replay on `main`, then Speed Duel coverage |
 | [Magic](#magic) | Never reconciled | No ledger yet | Build the first Magic ledger |
@@ -156,44 +156,89 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
 3. Apply: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`.
    It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
    and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.
+   Since the v2 checklist migration (#161) that file is a publisher input: the
+   app reads the copy carried by the bundled or installed v2 revision. The app
+   build rebuilds the seed from these repository inputs and refuses to build
+   unless the result equals `TradingCardScanner/PokemonCatalogV2/hosted-manifest.json`.
+   So a certificate change cannot merge alone. Build the next unsigned revision
+   with `python3 scripts/pokemon_catalog_v2.py candidate --repo . --with-market-mappings --review-id <id> --output-dir <SSD>`,
+   have the owner sign and publish it, and merge the certificate together with
+   the commit that bundles that signed `hosted-manifest.json`.
 4. Verify: `python3 -m unittest discover -s scripts/tests -p 'test_*pokemon*.py'`,
    then `xcodebuild -only-testing` for `VariantResolverTests` (it includes
    `testCertifiedFinishCoverageIsCompleteAndConsistent`, the guard that checks
    every certificate difference against cited evidence) and
-   `PokemonCatalogSliceC/D/FTests`.
+   `PokemonCatalogSliceC/D/FTests`. Until the signed manifest is bundled, the
+   app build fails its seed check, so before signing also run
+   `python3 scripts/catalog_parity.py pokemon --before <main checkout> --after .`
+   (only `finish-coverage.json` may differ), `python3 scripts/pokemon_catalog_v2.py check --repo .`
+   and the candidate build above.
 
-**State (2026-11-21):** 22 certified sets. The combined ledger of the Shiny
-Vault, Delta Species and e-Card passes
-(`PokemonNextBatchReview-20261121/ledger-pokemon-combined.json`) has 3,852
-open rows. All three passes are merged to `main`.
+**State (2026-12-12, branch `reconcile/pokemon-subset-groups-20261212`):**
+44 certified sets. A fresh capture of `main` `a67a1110` measured 3,856 open
+rows (`PokemonLateSMReconciliation-20261211/ledger-0-before.json`). Three
+conventions and one group link brought it to 2,566:
+- `holo-normal-placeholder` closed 370 rows and certified Unified Minds
+  (`sm11`), in [PR #233](https://github.com/Razorback2424/CardScanner/pull/233).
+- `market-title-labels` and the Shiny Vault number label closed 281 rows and
+  certified 11 sets (`ledger-4-certified.json`): `bw3`, `bw5`, `bw8`, `bw9`,
+  `bw10`, `sm5`, `sm7`, `sm8`, `sm9`, `sm10` and `sma`.
+- A second `market-title-labels` pass over 40 more sets closed 430 rows and
+  opened 34. Each opened row is an already-open card that now meets its real
+  finish gap. It certified Dragons Exalted (`bw6`) and Crown Zenith
+  (`swsh12.5`) (`ledger-6-certified.json`).
+- `audited-normal-placeholder` closed 70 rows and opened none. It certified
+  Double Crisis, Dragon Vault, Rumble and Evolutions (`ledger-8-certified.json`).
+- Adding `sm3.5`, `sm6` and `sm7.5` to both placeholder rules closed 116 more
+  rows and opened none. The holo cases there are all gold or rainbow secret
+  rares. It certified Shining Legends, Forbidden Light and Dragon Majesty
+  (`ledger-10-certified.json`).
+- Reviewed Radiant Collection subset groups for `bw11` and `g1` closed 57 rows
+  and opened none. It certified Legendary Treasures (`ledger-12-certified.json`).
+
+The certificates are in the repository. These PRs merge only with the
+signed Pokémon revision 3 bundle; see step 3.
 
 | Reason | Rows |
 | --- | ---: |
 | `multiplePrintRuns` | 848 |
-| `parallelFinishNotListed` | 767 |
-| `unmatchedMarketProduct` | 548 |
-| `unmatchedMarket` | 451 |
-| `finishConflict` | 409 |
-| `normalNeedsReview` | 304 |
-| `standardFinishNotListed` | 167 |
+| `parallelFinishNotListed` | 785 |
+| `unmatchedMarketProduct` | 182 |
+| `standardFinishNotListed` | 166 |
 | `artworkFamily` | 146 |
-| `ambiguousMarketGroup` | 103 |
+| `unmatchedMarket` | 140 |
+| `ambiguousMarketGroup` | 134 |
 | `marketExtraLane` | 67 |
+| `normalNeedsReview` | 44 |
 | `noMarketGroup` | 42 |
+| `finishConflict` | 12 |
 
 **Next targets:**
-1. **Unified Minds (`sm11`).** Review its 83 finish conflicts against the
-   publisher checklist and the set's exact market lanes. Check which cards have
-   real non-holo copies before proposing any rule for a Normal placeholder.
-   The publisher checklist and a candidate review are already on the SSD in
-   `PokemonNextBatchReview-20261121/`.
-2. **EX sets after the Delta Species pass.** Research the remaining standard
+1. **Market mappings for subset groups.** `pokemon_market_mapping_expansion.py`
+   binds each certified set to its `tcgplayerGroupID` only, so Legendary
+   Treasures `RC` cards get no market mapping from group 1465 yet. Teach it to
+   read `tcgplayerSubsetGroups` with the same prefix limit.
+2. **Basic Energy, checked 2026-12-12 and left open.**
+   - `sve` requires Poké Ball, cosmos, tinsel and stamped lanes that TCGplayer
+     does not sell.
+   - `mee` 2, 4, 5 and 7 also have a holo `(30th Celebration)` printing that
+     the checklist lacks.
+   - `sm1` 164–172 are listed by TCGplayer as `(2017 Unnumbered)`, so first
+     confirm whether the printed cards carry numbers.
+   - `sv06.5` has eight reverse-holo Energy products numbered 1–8 that the
+     checklist lacks.
+   - My First Battle (`mfb`) products have no numbers at all.
+3. **Event, store and player stamps.** Most rows in nearly complete Sword &
+   Shield and Scarlet & Violet sets (`swsh4`, `swsh9`–`swsh12`, `sv10.5w`) are
+   snowflake, GameStop/EB Games, Regional Championships, set-logo or World
+   Championship player stamps with no market lane. See the stamp blocker below.
+4. **EX sets after the Delta Species pass.** Research the remaining standard
    finish gaps and the exact championship and prerelease products. Keep rows
    open where that evidence is missing.
-3. **Aquapolis Scizor `H21`.** Check its reverse evidence against the
+5. **Aquapolis Scizor `H21`.** Check its reverse evidence against the
    separately numbered Aquapolis printings. Keep missing Holofoil lanes as
    exceptions until an exact lane is captured.
-4. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
+6. **Cosmos holos in SV and Mega Evolution sets, and Cracked Ice.** Confirm
    the TCGplayer group and exact title patterns that identify these finishes.
 
 **Blockers a convention cannot clear:**
@@ -432,6 +477,12 @@ The current state is in each game's section above.
 | 2026-11-21 | Pokémon | Combined overlay of the three passes | 4,485 → 3,852 |
 | 2026-12-02 | One Piece | Revision 8 OP-18 pricing candidate (#120) | 119 OP-18 mappings; 115-row exception ledger |
 | 2026-12-02 | One Piece | OP-18 certification pass | 38 printings verified; OP-18 92 → 118 of 119 certified; ledger 115 → 77 |
+| 2026-12-11 | Pokémon | Holo Normal placeholder in seven BW and late SM sets | 3,856 → 3,486 (fresh capture); `sm11` certified, 258 cards |
+| 2026-12-12 | Pokémon | Market title labels and Shiny Vault number labels | 3,486 → 3,205 (same capture); 11 sets certified, 1,694 cards |
+| 2026-12-12 | Pokémon | Market title labels, second pass (40 sets) | 3,205 → 2,809 (same capture); `bw6` and `swsh12.5` certified, 288 cards |
+| 2026-12-12 | Pokémon | Audited Normal placeholder | 2,809 → 2,739 (same capture); `dc1`, `dv1`, `ru1`, `xy12` certified, 184 cards |
+| 2026-12-12 | Pokémon | Placeholder rules for `sm3.5`, `sm6`, `sm7.5` | 2,739 → 2,623 (same capture); three sets certified, 302 cards |
+| 2026-12-12 | Pokémon | Radiant Collection subset groups | 2,623 → 2,566 (same capture); `bw11` certified, 140 cards |
 
 ## Evidence on the SSD
 
@@ -440,7 +491,7 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 | Game | Folders |
 | --- | --- |
 | One Piece | `OnePieceReprintCertify-20261118/` (captures, `remaining-exceptions.json`, signed revision 7), `OnePieceReconciliation-20261120/`, `OnePieceOP18Certify-20261202/` (complete TCGCSV and Bandai captures, coverage and certification reports) |
-| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist) |
+| Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–12, unsigned revision 3 candidates) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
 | Magic | None yet |

@@ -1,0 +1,14 @@
+{
+  "card": "ex2-93 Multi Energy (EX Sandstorm 93/100)",
+  "decision": "Remove the plain holo slot. Keep normal, reverse, cosmos and cosmos Winner (and the two World Championship deck prints).",
+  "verdict": "Never printed as a plain holo. In packs it is a non-holo Rare with a reverse holo; the only holo versions are the February 2004 e-League cosmos promo and its Winner version.",
+  "evidence": [
+    "Bulbapedia, EX Sandstorm set list: card 93 is Rare, while 1 to 14 are Rare Holo",
+    "Bulbapedia, Multi Energy (EX Sandstorm 93): the prize is 'a Cosmos Holographic version of the EX Sandstorm print'; no plain holo is mentioned",
+    "PSA population: a 'Non-Holo Rare' copy has been graded",
+    "TCGplayer group 1392 product 87629 sells Normal and Reverse Holofoil; the cosmos promo is League product 228157 (group 1539) and the Winner version 236462"
+  ],
+  "notAbsenceEvidence": "The sources name the finish directly (Rare, non-holo); the decision does not rest on a missing listing.",
+  "approved": "Owner, in chat, 2026-12-12 (research batch on EX Sandstorm)",
+  "checklistCorrection": "Also queued for the publisher checklist update"
+}
