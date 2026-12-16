@@ -338,6 +338,13 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     private var storageContinuation: StorageGenerationContinuation?
     private var pokemonFetchOverride: PriceRefreshPokemonFetchOverride?
     private var gradedLookupOverride: (@Sendable (GradedCardIdentity, CardGame) async throws -> GradedVariantLookupResult)?
+#if DEBUG
+    private var beforePriceValuesFingerprintForTesting: (@Sendable () async -> Void)?
+
+    func setBeforePriceValuesFingerprintForTesting(_ hook: (@Sendable () async -> Void)?) {
+        beforePriceValuesFingerprintForTesting = hook
+    }
+#endif
 
     func setGradedLookupOverrideForTesting(_ override: (@Sendable (GradedCardIdentity, CardGame) async throws -> GradedVariantLookupResult)?) {
         gradedLookupOverride = `override`
@@ -465,7 +472,12 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         return store
     }
 
-    fileprivate func priceValuesFingerprint() -> Int? {
+    fileprivate func priceValuesFingerprint() async -> Int? {
+#if DEBUG
+        if let beforePriceValuesFingerprintForTesting {
+            await beforePriceValuesFingerprintForTesting()
+        }
+#endif
         guard let records = try? modelContext.fetch(FetchDescriptor<PriceRecord>()) else {
             return nil
         }
@@ -1050,11 +1062,13 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                     backfilledFinishes: backfilledFinishes
                 )
             }
-            if PokemonFinishReconciliation.apply(
+            let applied = PokemonFinishReconciliation.apply(
                 deferred.repair,
                 card: deferred.card,
-                in: modelContext.container
-            ) {
+                in: modelContext.container,
+                shouldContinue: storageContinuation
+            )
+            if applied {
                 var destination = deferred.repair.target
                 destination.variantID = deferred.repair.resolved.variant?.id
                 repairedDestinationCards[destination.id] = deferred.card
@@ -1064,6 +1078,13 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 case .quietBackfill:
                     backfilledFinishes += 1
                 }
+            }
+            guard storageContinuation?() ?? true, !Task.isCancelled else {
+                refreshOutcome = "cancelled"
+                return .cancelled(
+                    repairedFinishes: repairedFinishes,
+                    backfilledFinishes: backfilledFinishes
+                )
             }
             completedRepairs += 1
             await progress(.reconciling(
@@ -2613,13 +2634,17 @@ extension PokemonFinishReconciliation {
     static func apply(
         _ repair: Repair,
         card: IdentifiedCard,
-        in container: ModelContainer
+        in container: ModelContainer,
+        shouldContinue: StorageGenerationContinuation? = nil
     ) -> Bool {
         do {
             return try CollectionWriteSerializer.perform(
                 container: container,
                 timeout: .wait
             ) { context in
+        guard shouldContinue?() ?? true, !Task.isCancelled else {
+            return false
+        }
         guard let row = CollectionStore(context: context).card(forKey: repair.collectionKey),
               row.collectionKey == repair.collectionKey,
               !row.isUnverified,
@@ -2690,7 +2715,8 @@ extension PokemonFinishReconciliation {
                 to: repair.resolved,
                 claims: claims,
                 source: source,
-                mode: mode
+                mode: mode,
+                shouldContinue: shouldContinue
             ) != nil
         } catch {
             PerformanceSignpost.emitEvent(
@@ -3021,6 +3047,7 @@ final class PriceRefreshController: ObservableObject {
     // ownership too so an observed refresh indicator clears when they finish.
     @Published private var activeRefresh: Task<PriceRefreshResult, Never>?
     private(set) var activeRefreshOwner: Owner?
+    private(set) var activeRefreshRunID: UUID?
     private var activeRefreshQueueID: UUID?
     private var preemptedRefreshQueueIDs: Set<UUID> = []
     private var activeRefreshContainer: ModelContainer?
@@ -3039,6 +3066,9 @@ final class PriceRefreshController: ObservableObject {
     private weak var registeredRevisionStore: StoreRevisionStore?
     private weak var registeredCompletionSignal: PriceRefreshCompletionSignal?
     private var pokemonFetchOverrideForTesting: PriceRefreshPokemonFetchOverride?
+#if DEBUG
+    private var beforePriceValuesFingerprintForTesting: (@Sendable () async -> Void)?
+#endif
     /// A caller that arrives during a pass must not lose its newer targets.
     /// Keep a trailing request; the actor rebuilds its targets from the live
     /// context when it reaches that request rather than retaining model rows.
@@ -3050,6 +3080,7 @@ final class PriceRefreshController: ObservableObject {
     private struct PendingRefreshRequest {
         var request: PriceRefreshRequest
         var owner: Owner
+        var ownerRunID: UUID? = nil
     }
 
     private var isRefreshing: Bool {
@@ -3330,6 +3361,7 @@ final class PriceRefreshController: ObservableObject {
         container: ModelContainer,
         shouldContinue: StorageGenerationContinuation? = nil,
         owner: Owner = .foreground,
+        ownerRunID: UUID? = nil,
         identityRewritePermit: PriceIdentityRewritePermit? = nil
     ) async -> PriceRefreshResult {
         let controllerState = PerformanceSignpost.beginInterval(
@@ -3352,7 +3384,7 @@ final class PriceRefreshController: ObservableObject {
         if isSuspendedForWrite {
             suspendedContainer = container
             suspendedContinuation = shouldContinue
-            enqueuePending(request, owner: owner)
+            enqueuePending(request, owner: owner, ownerRunID: ownerRunID)
             hasQueuedRefreshOutcomeToReport = true
             completedQueuedRefreshResult = nil
             // Do not wait here: an enclosing migration operation may own the
@@ -3367,9 +3399,12 @@ final class PriceRefreshController: ObservableObject {
             )
         }
         if let activeRefresh {
-            if owner == .foreground { activeRefreshOwner = .foreground }
+            if owner == .foreground {
+                activeRefreshOwner = .foreground
+                activeRefreshRunID = nil
+            }
             let suspensionRevision = writeSuspensionRevision
-            enqueuePending(request, owner: owner)
+            enqueuePending(request, owner: owner, ownerRunID: ownerRunID)
             var result = await activeRefresh.value
             if writeSuspensionRevision != suspensionRevision {
                 result.wasQueuedDuringSuspension = true
@@ -3383,6 +3418,7 @@ final class PriceRefreshController: ObservableObject {
         fallbackAvailabilityRevision &+= 1
         let queueID = UUID()
         activeRefreshOwner = owner
+        activeRefreshRunID = owner == .background ? ownerRunID : nil
         activeRefreshQueueID = queueID
         activeQueueRequest = request
         let task = Task { @MainActor [weak self] in
@@ -3470,7 +3506,8 @@ final class PriceRefreshController: ObservableObject {
         if let activeQueueRequest {
             enqueuePending(
                 activeQueueRequest,
-                owner: activeRefreshOwner ?? .foreground
+                owner: activeRefreshOwner ?? .foreground,
+                ownerRunID: activeRefreshRunID
             )
             suspensionNeedsReplay = true
         }
@@ -3495,6 +3532,7 @@ final class PriceRefreshController: ObservableObject {
             suspendedContinuation = nil
             activeRefresh = nil
             activeRefreshOwner = nil
+            activeRefreshRunID = nil
             activeRefreshQueueID = nil
             activeRefreshContainer = nil
             activeRefreshContinuation = nil
@@ -3518,6 +3556,7 @@ final class PriceRefreshController: ObservableObject {
             suspendedContinuation = nil
             activeRefresh = nil
             activeRefreshOwner = nil
+            activeRefreshRunID = nil
             activeRefreshQueueID = nil
             activeRefreshContainer = nil
             activeRefreshContinuation = nil
@@ -3540,6 +3579,7 @@ final class PriceRefreshController: ObservableObject {
         let continuation = suspendedContinuation
         let queueID = UUID()
         activeRefreshOwner = pending.owner
+        activeRefreshRunID = pending.owner == .background ? pending.ownerRunID : nil
         activeRefreshQueueID = queueID
         activeQueueRequest = pending.request
         let task = Task { @MainActor [weak self] in
@@ -3626,15 +3666,25 @@ final class PriceRefreshController: ObservableObject {
     }
 
     /// Cancels the active queue only when it is still owned by the requested
-    /// lifecycle. A foreground join promotes a background queue, so background
-    /// task expiration can no longer cancel work the app now owns.
+    /// lifecycle (and, when supplied, matches `runID`). A foreground join
+    /// promotes a background queue, so background task expiration can no longer
+    /// cancel work the app now owns, and an expired run cannot cancel another
+    /// background run's active queue.
     @discardableResult
-    func cancelRefresh(onlyIfOwnedBy owner: Owner) -> Bool {
+    func cancelRefresh(onlyIfOwnedBy owner: Owner, runID: UUID? = nil) -> Bool {
+        if let runID, owner == .background {
+            pendingRefreshRequests.removeAll {
+                $0.owner == .background && $0.ownerRunID == runID
+            }
+        }
         guard activeRefreshOwner == owner,
               let activeRefresh else { return false }
+        if let runID, activeRefreshRunID != runID { return false }
         if owner == .background, let activeRefreshQueueID {
             preemptedRefreshQueueIDs.insert(activeRefreshQueueID)
-            pendingRefreshRequests.removeAll()
+            if runID == nil {
+                pendingRefreshRequests.removeAll()
+            }
         }
         activeRefresh.cancel()
         return true
@@ -3655,8 +3705,10 @@ final class PriceRefreshController: ObservableObject {
 
     private func clearUnstartedResumedQueue(_ queueID: UUID) {
         guard activeRefreshQueueID == queueID else { return }
+        let shouldAdvanceSignal = suspendedContinuation?() ?? true
         activeRefresh = nil
         activeRefreshOwner = nil
+        activeRefreshRunID = nil
         activeRefreshQueueID = nil
         activeRefreshContainer = nil
         activeRefreshContinuation = nil
@@ -3665,13 +3717,15 @@ final class PriceRefreshController: ObservableObject {
         // request now. This resumed task only owns the active markers it set;
         // clearing the shared suspension here drops the request permanently.
         if isSuspendedForWrite { return }
-        if !(suspendedContinuation?() ?? true) {
+        if !shouldAdvanceSignal {
             pendingRefreshRequests.removeAll()
         }
         suspendedContainer = nil
         suspendedContinuation = nil
         if case .refreshing(completed: 0, total: 0) = status { status = .idle }
-        registeredCompletionSignal?.advance()
+        if shouldAdvanceSignal {
+            registeredCompletionSignal?.advance()
+        }
     }
 
     private func runRefreshQueue(
@@ -3695,30 +3749,36 @@ final class PriceRefreshController: ObservableObject {
                 failedCount: totalFailed
             )
         }
-        var didBeginPortfolioRefresh = false
+        var begunPortfolio: PortfolioEngine?
         var requiresPortfolioReplay = false
         defer {
-            if didBeginPortfolioRefresh {
+            let isCurrentGeneration = shouldContinue?() ?? true
+            if let begunPortfolio {
                 // The replay gate is settled for every terminal outcome,
                 // including cancellation and target-build failure. It is tied
-                // to the controller's queue, not the happy path.
-                if shouldContinue?() ?? true {
-                    registeredPortfolio?.endPriceRefresh(
+                // to the portfolio that began the pass, never a replacement session.
+                if isCurrentGeneration {
+                    begunPortfolio.endPriceRefresh(
                         context: container.mainContext,
                         requiresReplay: requiresPortfolioReplay
                     )
                 } else {
                     pendingRefreshRequests.removeAll()
-                    registeredPortfolio?.cancelPriceRefresh()
+                    begunPortfolio.cancelPriceRefresh()
                 }
+            } else if !isCurrentGeneration {
+                pendingRefreshRequests.removeAll()
             }
             activeRefresh = nil
             activeRefreshOwner = nil
+            activeRefreshRunID = nil
             activeRefreshQueueID = nil
             activeRefreshContainer = nil
             activeRefreshContinuation = nil
             activeQueueRequest = nil
-            registeredCompletionSignal?.advance()
+            if isCurrentGeneration {
+                registeredCompletionSignal?.advance()
+            }
             preemptedRefreshQueueIDs.remove(queueID)
             if !isSuspendedForWrite,
                case .refreshing(completed: 0, total: 0) = status {
@@ -3733,14 +3793,19 @@ final class PriceRefreshController: ObservableObject {
             pendingRefreshRequests.removeAll()
             return makeResult(didRun: false, targetBuildFailed: false)
         }
-        registeredPortfolio?.beginPriceRefresh()
-        didBeginPortfolioRefresh = true
+        begunPortfolio = registeredPortfolio
+        begunPortfolio?.beginPriceRefresh()
         activeQueueRequest = initialRequest
         let worker = await PriceRefreshModelActor.makeBackground(modelContainer: container)
         await worker.configureGamePricing(gamePricing)
         if let pokemonFetchOverrideForTesting {
             await worker.setPokemonFetchOverrideForTesting(pokemonFetchOverrideForTesting)
         }
+#if DEBUG
+        if let beforePriceValuesFingerprintForTesting {
+            await worker.setBeforePriceValuesFingerprintForTesting(beforePriceValuesFingerprintForTesting)
+        }
+#endif
         let relay = PriceRefreshProgressRelay { [weak self] value in
             guard shouldContinue?() ?? true else { return }
             self?.consume(value)
@@ -3761,10 +3826,16 @@ final class PriceRefreshController: ObservableObject {
             await relay.flushNow()
             switch outcome {
             case .noTargets:
+                guard shouldContinue?() ?? true else {
+                    return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
+                }
                 if request.markRecentlyCheckedIfEmpty {
                     markRecentlyChecked()
                 }
             case .targetBuildFailed:
+                guard shouldContinue?() ?? true else {
+                    return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
+                }
                 targetBuildFailed = true
                 status = .finished(
                     Summary(
@@ -3780,10 +3851,10 @@ final class PriceRefreshController: ObservableObject {
                 )
             case let .cancelled(repairedFinishes, backfilledFinishes):
                 requiresPortfolioReplay = true
-                if shouldContinue?() ?? true {
-                    if let fingerprint = await worker.priceValuesFingerprint() {
-                        registeredRevisionStore?.expectPriceValuesFingerprint(fingerprint)
-                    }
+                if shouldContinue?() ?? true,
+                   let fingerprint = await worker.priceValuesFingerprint(),
+                   shouldContinue?() ?? true {
+                    registeredRevisionStore?.expectPriceValuesFingerprint(fingerprint)
                 }
                 // Cancellation can happen after one or more durable
                 // checkpoints. The live delta channel may have been partial;
@@ -3823,21 +3894,32 @@ final class PriceRefreshController: ObservableObject {
                     status = cancelledFinishSummary(from: result).map(Status.finished) ?? .idle
                     return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
                 }
-                if let fingerprint = await worker.priceValuesFingerprint() {
+                let fingerprint = await worker.priceValuesFingerprint()
+                guard shouldContinue?() ?? true else {
+                    status = cancelledFinishSummary(from: result).map(Status.finished) ?? .idle
+                    return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
+                }
+                if let fingerprint {
                     registeredRevisionStore?.expectPriceValuesFingerprint(fingerprint)
                 }
                 if !result.priceDeltas.isEmpty {
                     consume(.prices(result.priceDeltas))
                 }
                 await registeredPriceSnapshotStore?.rebuild(container: container)
+                guard shouldContinue?() ?? true else {
+                    status = cancelledFinishSummary(from: result).map(Status.finished) ?? .idle
+                    return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
+                }
                 apply(result)
             }
 
             guard !Task.isCancelled else {
+                if shouldContinue?() ?? true,
+                   let fingerprint = await worker.priceValuesFingerprint(),
+                   shouldContinue?() ?? true {
+                    registeredRevisionStore?.expectPriceValuesFingerprint(fingerprint)
+                }
                 if shouldContinue?() ?? true {
-                    if let fingerprint = await worker.priceValuesFingerprint() {
-                        registeredRevisionStore?.expectPriceValuesFingerprint(fingerprint)
-                    }
                     await registeredPriceSnapshotStore?.rebuild(container: container)
                 }
                 if let result = lastCompletedResult,
@@ -3864,13 +3946,15 @@ final class PriceRefreshController: ObservableObject {
             request = pending.request
             if activeRefreshOwner != .foreground {
                 activeRefreshOwner = pending.owner
+                activeRefreshRunID = pending.owner == .background ? pending.ownerRunID : nil
             }
             activeQueueRequest = request
         }
         return makeResult(didRun: didRun, targetBuildFailed: targetBuildFailed)
     }
 
-    private func enqueuePending(_ request: PriceRefreshRequest, owner: Owner) {
+    private func enqueuePending(_ request: PriceRefreshRequest, owner: Owner, ownerRunID: UUID? = nil) {
+        let normalizedRunID = owner == .background ? ownerRunID : nil
         if let index = pendingRefreshRequests.indices.last {
             let existing = pendingRefreshRequests[index].request
             pendingRefreshRequests[index].request = PriceRefreshRequest(
@@ -3889,9 +3973,16 @@ final class PriceRefreshController: ObservableObject {
             )
             if owner == .foreground {
                 pendingRefreshRequests[index].owner = .foreground
+                pendingRefreshRequests[index].ownerRunID = nil
+            } else if pendingRefreshRequests[index].owner == .background {
+                if pendingRefreshRequests[index].ownerRunID != normalizedRunID {
+                    pendingRefreshRequests[index].ownerRunID = nil
+                }
             }
         } else {
-            pendingRefreshRequests.append(PendingRefreshRequest(request: request, owner: owner))
+            pendingRefreshRequests.append(
+                PendingRefreshRequest(request: request, owner: owner, ownerRunID: normalizedRunID)
+            )
         }
     }
 
@@ -4362,6 +4453,12 @@ final class PriceRefreshController: ObservableObject {
     func setPokemonFetchOverrideForTesting(_ override: PriceRefreshPokemonFetchOverride?) {
         pokemonFetchOverrideForTesting = `override`
     }
+
+#if DEBUG
+    func setBeforePriceValuesFingerprintForTesting(_ hook: (@Sendable () async -> Void)?) {
+        beforePriceValuesFingerprintForTesting = hook
+    }
+#endif
 
     func dismissSummary() {
         switch status {

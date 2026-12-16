@@ -851,6 +851,26 @@ struct PriceStore {
                          fallback: (game: CardGame, printingID: String, variantID: String?, treatmentIDs: [String])? = nil,
                          at date: Date = .now, marketVariantID: String? = nil,
                          refreshCheckedAt: Date? = nil) -> Bool {
+        storeOwnedPrice(
+            lookup,
+            collectionKey: collectionKey,
+            fallback: fallback,
+            at: date,
+            marketVariantID: marketVariantID,
+            refreshCheckedAt: refreshCheckedAt,
+            suppressIntentionalRejectionFailure: false
+        )
+    }
+
+    private func storeOwnedPrice(
+        _ lookup: PriceLookup,
+        collectionKey: String,
+        fallback: (game: CardGame, printingID: String, variantID: String?, treatmentIDs: [String])? = nil,
+        at date: Date = .now,
+        marketVariantID: String? = nil,
+        refreshCheckedAt: Date? = nil,
+        suppressIntentionalRejectionFailure: Bool
+    ) -> Bool {
         let card: CollectedCard?
         do {
             card = try context.fetch(FetchDescriptor<CollectedCard>(
@@ -860,14 +880,26 @@ struct PriceStore {
             // Refresh still checkpoints exact quote/history evidence when the
             // last owner was removed during the fetch; it never recreates ownership.
             guard let fallback else { return true }
-            return store(lookup, game: fallback.game, printingID: fallback.printingID,
+            let destKey = PriceRecord.key(
+                game: fallback.game,
+                printingID: fallback.printingID,
+                variantID: fallback.variantID,
+                treatmentIDs: fallback.treatmentIDs
+            )
+            let accepted = store(lookup, game: fallback.game, printingID: fallback.printingID,
                 variantID: fallback.variantID, marketVariantID: marketVariantID,
                 at: date, treatmentIDs: fallback.treatmentIDs, refreshCheckedAt: refreshCheckedAt)
+            if !accepted, suppressIntentionalRejectionFailure,
+               isIntentionalPriceRejection(lookup, game: fallback.game, key: destKey) {
+                return true
+            }
+            return accepted
         }
         let fallback = fallback ?? (card.cardGame, card.priceStorageID, card.variantID, card.priceTreatmentIDs)
         if enqueue(keys: card.priceLookupKeys, { fresh in
             guard fresh.storeOwnedPrice(lookup, collectionKey: collectionKey, fallback: fallback,
-                at: .now, marketVariantID: marketVariantID, refreshCheckedAt: refreshCheckedAt) else {
+                at: .now, marketVariantID: marketVariantID, refreshCheckedAt: refreshCheckedAt,
+                suppressIntentionalRejectionFailure: true) else {
                 throw CheckpointError.writeFailed
             }
         }) { return true }
@@ -880,13 +912,41 @@ struct PriceStore {
             // key that lacks the correction's invalidation watermark.
             if case let .price(price) = lookup, let invalidatedAt = selected.invalidatedAt,
                price.fetchedAt <= invalidatedAt { return true }
-            return store(lookup, game: card.cardGame, printingID: selected.printingID,
+            let accepted = store(lookup, game: card.cardGame, printingID: selected.printingID,
                          variantID: selected.variantID, marketVariantID: marketVariantID,
                          at: date, treatmentIDs: selected.magicTreatmentIDsRaw, refreshCheckedAt: refreshCheckedAt)
+            if !accepted, suppressIntentionalRejectionFailure,
+               isIntentionalPriceRejection(lookup, game: card.cardGame, key: selected.key) {
+                return true
+            }
+            return accepted
         }
-        return store(lookup, game: card.cardGame, printingID: card.priceStorageID,
+        let accepted = store(lookup, game: card.cardGame, printingID: card.priceStorageID,
                      variantID: card.variantID, marketVariantID: marketVariantID,
                      at: date, treatmentIDs: card.priceTreatmentIDs, refreshCheckedAt: refreshCheckedAt)
+        if !accepted, suppressIntentionalRejectionFailure,
+           isIntentionalPriceRejection(lookup, game: card.cardGame, key: card.priceKey) {
+            return true
+        }
+        return accepted
+    }
+
+    private func isIntentionalPriceRejection(_ lookup: PriceLookup, game: CardGame, key: String) -> Bool {
+        guard case let .price(price) = lookup else { return false }
+        if !CollectionStore.acceptsCatalogPrice(price, game: game, key: key, in: context.container) {
+            return true
+        }
+        if price.unitMarketPriceUSD < 0 || Money(rounding: price.unitMarketPriceUSD) == nil {
+            return true
+        }
+        if let invalidatedAt = record(forKey: key)?.invalidatedAt, invalidatedAt >= price.fetchedAt {
+            return true
+        }
+        if let latest = index?.newestObservation(forInstrumentKey: key),
+           latest.amount == nil, latest.receivedAt >= price.fetchedAt {
+            return true
+        }
+        return false
     }
 
     init(
@@ -1228,21 +1288,19 @@ struct PriceStore {
                 refreshCheckedAt: refreshCheckedAt
             )
             guard !accepted else { return }
-            if case let .price(price) = lookup {
-                // Rejected provider amounts retain their failure diagnosis;
-                // an intervening invalidation intentionally rejects old data.
-                if price.unitMarketPriceUSD < 0 || Money(rounding: price.unitMarketPriceUSD) == nil { return }
-                if let invalidatedAt = fresh.record(forKey: key)?.invalidatedAt,
-                   invalidatedAt >= price.fetchedAt { return }
-                if let latest = fresh.index?.newestObservation(forInstrumentKey: key),
-                   latest.amount == nil, latest.receivedAt >= price.fetchedAt { return }
-            }
+            if fresh.isIntentionalPriceRejection(lookup, game: game, key: key) { return }
             throw CheckpointError.writeFailed
         }) {
             if case let .price(price) = lookup {
                 return price.unitMarketPriceUSD >= 0 && Money(rounding: price.unitMarketPriceUSD) != nil
             }
             return true
+        }
+        // Catalog activation can replace the mapping before a direct or
+        // checkpointed write commits, even with no prior price to withdraw.
+        if case let .price(price) = lookup,
+           !CollectionStore.acceptsCatalogPrice(price, game: game, key: key, in: context.container) {
+            return false
         }
         guard let record = recordForWrite(
             key: key,

@@ -706,7 +706,7 @@ actor ScannerCollectionWriter: BackgroundModelActor {
                 context.rollback()
                 return false
             }
-            return prices.save()
+            return prices.save(shouldContinue: shouldContinue)
         }
     }
 
@@ -736,14 +736,23 @@ actor ScannerCollectionWriter: BackgroundModelActor {
             // window can replace this instrument's mapping, and an owner with no
             // prior price left activation nothing to withdraw. Check the quote
             // against the live authority for the key it would be written under.
+            let existingSelected = try prices.selectedRecord(for: card)
+            let reason = PriceStore.ownedPriceRetentionReason(existing: existingSelected, incoming: lookup)
+            let destinationKey = expectedSelectedKey
+                ?? (reason != nil ? existingSelected?.key : nil)
+                ?? card.priceKey
             if let price = lookup.usablePrice,
                !CollectionStore.acceptsCatalogPrice(price, game: card.cardGame,
-                   key: expectedSelectedKey ?? card.priceKey, in: context.container) {
+                   key: destinationKey, in: context.container) {
                 throw PriceQuoteError.identityMismatch
             }
-            let reason = PriceStore.ownedPriceRetentionReason(existing: try prices.selectedRecord(for: card), incoming: lookup)
-            guard prices.storeOwnedPrice(lookup, collectionKey: collectionKey), prices.save() else {
+            guard prices.storeOwnedPrice(lookup, collectionKey: collectionKey) else {
                 context.rollback()
+                throw PriceStore.CheckpointWriteError()
+            }
+            guard prices.save(shouldContinue: shouldContinue) else {
+                context.rollback()
+                guard shouldContinue() else { throw CancellationError() }
                 throw PriceStore.CheckpointWriteError()
             }
             let selected = try prices.selectedRecord(for: card)
@@ -788,7 +797,13 @@ actor ScannerCollectionWriter: BackgroundModelActor {
                 return selected.display
             }
             guard prices.storeOwnedPrice(.price(price), collectionKey: collectionKey,
-                marketVariantID: price.sourceVariantID), prices.save() else {
+                marketVariantID: price.sourceVariantID) else {
+                context.rollback()
+                throw PriceStore.CheckpointWriteError()
+            }
+            guard prices.save(shouldContinue: shouldContinue) else {
+                context.rollback()
+                guard shouldContinue() else { return nil }
                 throw PriceStore.CheckpointWriteError()
             }
             return try prices.selectedRecord(for: card)?.display
@@ -800,13 +815,15 @@ actor ScannerCollectionWriter: BackgroundModelActor {
         setReleaseOrder: Int?, pokemonPrintRun: PokemonPrintRun?,
         shouldContinue: StorageGenerationContinuation
     ) throws -> CollectionMutation {
-        try performOwnershipWrite { context in
-            try Task.checkCancellation()
-            guard shouldContinue() else { throw CancellationError() }
-            try validatePokemonAcquisition(card, finish: nil, printRun: pokemonPrintRun, in: context)
-            return try CollectionStore(context: context).addGraded(underlying: card, variant: variant,
-                certificationNumber: certificationNumber, setReleaseOrder: setReleaseOrder,
-                pokemonPrintRun: pokemonPrintRun)
+        try withoutActuallyEscaping(shouldContinue) { escapingShouldContinue in
+            try performOwnershipWrite { context in
+                try Task.checkCancellation()
+                guard escapingShouldContinue() else { throw CancellationError() }
+                try validatePokemonAcquisition(card, finish: nil, printRun: pokemonPrintRun, in: context)
+                return try CollectionStore(context: context).addGraded(underlying: card, variant: variant,
+                    certificationNumber: certificationNumber, setReleaseOrder: setReleaseOrder,
+                    pokemonPrintRun: pokemonPrintRun, shouldContinue: escapingShouldContinue)
+            }
         }
     }
 
@@ -2780,7 +2797,11 @@ struct CollectionStore {
             }
 
             guard shouldContinue() else { throw CancellationError() }
-            if didChange { try commit() }
+            if didChange {
+                try withoutActuallyEscaping(shouldContinue) { escapingShouldContinue in
+                    try commit(shouldContinue: escapingShouldContinue)
+                }
+            }
             defaults.set(
                 Self.existingCollectionBackfillVersion,
                 forKey: watermarkKey
@@ -6365,8 +6386,11 @@ struct CollectionStore {
                 context.rollback()
                 return false
             }
-            try commit()
+            try commit(shouldContinue: shouldContinue)
             return true
+        } catch is CancellationError where !(shouldContinue?() ?? true) {
+            context.rollback()
+            return false
         } catch {
             context.rollback()
             throw error
@@ -6962,7 +6986,8 @@ struct CollectionStore {
         to corrected: ResolvedVariant,
         claims: [CollectionVariantCorrectionClaim],
         source: CollectionActivitySource,
-        mode: CollectionVariantCorrectionMode
+        mode: CollectionVariantCorrectionMode,
+        shouldContinue: StorageGenerationContinuation? = nil
     ) throws -> CollectionMutation? {
         guard !claims.isEmpty, corrected.variant != card.variant else { return nil }
         guard !card.hasReport else { throw CollectionStoreError.reportRowProtected }
@@ -7068,7 +7093,7 @@ struct CollectionStore {
                         ledgerOperationIDs: correctionOperationIDs
                     )
                 }
-                try commit()
+                try commit(shouldContinue: shouldContinue)
                 return CollectionMutation(
                     collectionKey: previousKey,
                     activityID: selected.first?.activity.id,
@@ -7266,7 +7291,7 @@ struct CollectionStore {
                 returnedOperationIDs.append(correctionOperationID)
             }
 
-            try commit()
+            try commit(shouldContinue: shouldContinue)
             return CollectionMutation(
                 collectionKey: correctedRow.collectionKey,
                 activityID: selected.first?.activity.id,

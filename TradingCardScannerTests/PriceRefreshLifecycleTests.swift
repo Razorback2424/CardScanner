@@ -959,6 +959,346 @@ final class PriceRefreshLifecycleTests: XCTestCase {
         XCTAssertFalse(controller.isPassInFlight)
     }
 
+    func testBackgroundExpirationCancelsOnlyMatchingRunID() async throws {
+        let container = try makeContainer(withCard: true)
+        let controller = PriceRefreshController()
+        let runA = UUID()
+        let runB = UUID()
+
+        let gate1 = PriceRefreshTestGate()
+        controller.setPokemonFetchOverrideForTesting { printing in
+            try await gate1.pauseUntilCancelled()
+            return .pokemon(Self.card(id: printing.printingID), setCode: "LIF")
+        }
+        let pass1 = Task {
+            await controller.refresh(
+                Self.request,
+                container: container,
+                owner: .background,
+                ownerRunID: runA
+            )
+        }
+        await gate1.waitUntilStarted()
+        XCTAssertEqual(controller.activeRefreshRunID, runA)
+        XCTAssertFalse(controller.cancelRefresh(onlyIfOwnedBy: .background, runID: runB))
+        await gate1.release()
+        let result1 = await pass1.value
+        XCTAssertFalse(result1.wasPreempted)
+
+        let gate2 = PriceRefreshTestGate()
+        controller.setPokemonFetchOverrideForTesting { printing in
+            try await gate2.pauseUntilCancelled()
+            return .pokemon(Self.card(id: printing.printingID), setCode: "LIF")
+        }
+        let pass2 = Task {
+            await controller.refresh(
+                Self.request,
+                container: container,
+                owner: .background,
+                ownerRunID: runA
+            )
+        }
+        await gate2.waitUntilStarted()
+        XCTAssertTrue(controller.cancelRefresh(onlyIfOwnedBy: .background, runID: runA))
+        let result2 = await pass2.value
+        XCTAssertTrue(result2.wasPreempted)
+
+        let gate3 = PriceRefreshTestGate()
+        controller.setPokemonFetchOverrideForTesting { printing in
+            try await gate3.pauseUntilCancelled()
+            return .pokemon(Self.card(id: printing.printingID), setCode: "LIF")
+        }
+        let pass3 = Task {
+            await controller.refresh(
+                Self.request,
+                container: container,
+                owner: .background,
+                ownerRunID: runA
+            )
+        }
+        await gate3.waitUntilStarted()
+        let foregroundJoin = Task {
+            await controller.refresh(
+                Self.request,
+                container: container,
+                owner: .foreground
+            )
+        }
+        for _ in 0..<20 where controller.activeRefreshOwner != .foreground {
+            await Task.yield()
+        }
+        XCTAssertEqual(controller.activeRefreshOwner, .foreground)
+        XCTAssertNil(controller.activeRefreshRunID)
+        XCTAssertFalse(controller.cancelRefresh(onlyIfOwnedBy: .background, runID: runA))
+        await gate3.release()
+        _ = await foregroundJoin.value
+        let result3 = await pass3.value
+        XCTAssertFalse(result3.wasPreempted)
+    }
+
+    func testBackgroundPreemptionUnwindsRegisteredActiveRun() async throws {
+        let runID = UUID()
+        let gate = PriceRefreshTestGate()
+        let registeredTask = Task<Bool, Never> {
+            try? await gate.pauseUntilCancelled()
+            return Task.isCancelled
+        }
+        BackgroundPriceRefresh.registerActiveRunForTesting(id: runID, task: registeredTask)
+        defer { BackgroundPriceRefresh.clearActiveRunForTesting(id: runID) }
+
+        await gate.waitUntilStarted()
+        let preempted = await BackgroundPriceRefresh.preemptActiveRunForForeground()
+        XCTAssertTrue(preempted)
+        XCTAssertFalse(BackgroundPriceRefresh.hasActiveRunForTesting(id: runID))
+        let wasCancelled = await registeredTask.value
+        XCTAssertTrue(wasCancelled)
+    }
+
+    func testDirectCatalogAndOwnedWritesEnforcePriceAuthorityAndSaveContinuation() async throws {
+        let container = try makeContainer(withCard: true)
+        let cardKey = "lifecycle-card#normal"
+        let priceKey = PriceRecord.key(game: .pokemon, printingID: "lifecycle-card", variantID: "normal")
+        let authority = GameCatalogPriceAuthority(
+            game: .pokemon,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: [priceKey: "expected-identity"]
+        )
+        CollectionStore.configureCatalogAdapters(
+            try GameCatalogAdapterRegistry(adapters: []),
+            legacyCorrectionGames: [],
+            staticPriceAuthorities: [authority],
+            for: container
+        )
+
+        let mismatchedLookup = PriceLookup.price(NormalizedPrice(
+            unitMarketPriceUSD: 14.50,
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: "tcgcsv-1",
+            sourceUpdatedAt: .now,
+            fetchedAt: .now,
+            catalogIdentity: "stale-identity"
+        ))
+        let matchingLookup = PriceLookup.price(NormalizedPrice(
+            unitMarketPriceUSD: 19.75,
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: "tcgcsv-1",
+            sourceUpdatedAt: .now,
+            fetchedAt: .now,
+            catalogIdentity: "expected-identity"
+        ))
+
+        let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+        let rejectedCatalog = try await writer.storeCatalogPrice(
+            mismatchedLookup,
+            game: .pokemon,
+            printingID: "lifecycle-card",
+            variantID: "normal",
+            shouldContinue: { true }
+        )
+        XCTAssertFalse(rejectedCatalog)
+        let rejectedOwned = try await writer.storeCatalogPrice(
+            mismatchedLookup,
+            game: .pokemon,
+            printingID: "lifecycle-card",
+            variantID: "normal",
+            collectionKey: cardKey,
+            shouldContinue: { true }
+        )
+        XCTAssertFalse(rejectedOwned)
+
+        let verifyAfterReject = ModelContext(container)
+        XCTAssertNil(PriceStore(context: verifyAfterReject).record(forKey: priceKey))
+        XCTAssertEqual(try verifyAfterReject.fetchCount(FetchDescriptor<PriceObservation>()), 0)
+
+        // Checkpointed batch with one stale-authority card and one valid sibling card.
+        let validSibling = CollectedCard(
+            collectionKey: "lifecycle-sibling#normal",
+            game: .pokemon,
+            providerID: "lifecycle-sibling",
+            name: "Sibling Card",
+            setName: "Lifecycle Set",
+            setCode: "LIF",
+            cardNumber: "2",
+            rarity: "Common",
+            imageURL: nil,
+            thumbnailURL: nil,
+            variant: .normal,
+            variantResolution: .uniqueInCatalog
+        )
+        verifyAfterReject.insert(validSibling)
+        try verifyAfterReject.save()
+        let siblingPriceKey = validSibling.priceKey
+        let batchAuthority = GameCatalogPriceAuthority(
+            game: .pokemon,
+            managedSources: [.tcgCSV],
+            identityByPriceKey: [
+                priceKey: "expected-identity",
+                siblingPriceKey: "expected-sibling-identity"
+            ]
+        )
+        CollectionStore.configureCatalogAdapters(
+            try GameCatalogAdapterRegistry(adapters: []),
+            legacyCorrectionGames: [],
+            staticPriceAuthorities: [batchAuthority],
+            for: container
+        )
+        let siblingLookup = PriceLookup.price(NormalizedPrice(
+            unitMarketPriceUSD: 8.25,
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: "tcgcsv-2",
+            sourceUpdatedAt: .now,
+            fetchedAt: .now,
+            catalogIdentity: "expected-sibling-identity"
+        ))
+        let checkpoint = PriceStore(context: ModelContext(container), checkpointsInFreshContext: true)
+        XCTAssertTrue(checkpoint.storeOwnedPrice(mismatchedLookup, collectionKey: cardKey))
+        XCTAssertTrue(checkpoint.storeOwnedPrice(siblingLookup, collectionKey: validSibling.collectionKey))
+        XCTAssertTrue(checkpoint.save())
+
+        let verifyAfterBatch = ModelContext(container)
+        XCTAssertNil(PriceStore(context: verifyAfterBatch).record(forKey: priceKey))
+        XCTAssertEqual(PriceStore(context: verifyAfterBatch).record(forKey: siblingPriceKey)?.effectiveUnitMarketPriceUSD, 8.25)
+
+        // Final-save generation invalidation on storeCatalogPrice and reconcileOwnedPrice.
+        var saveFenceChecks = 0
+        let blockedSave = try await writer.storeCatalogPrice(
+            matchingLookup,
+            game: .pokemon,
+            printingID: "lifecycle-card",
+            variantID: "normal",
+            collectionKey: cardKey,
+            shouldContinue: {
+                saveFenceChecks += 1
+                return saveFenceChecks == 1
+            }
+        )
+        XCTAssertFalse(blockedSave)
+        XCTAssertGreaterThanOrEqual(saveFenceChecks, 2)
+        XCTAssertNil(PriceStore(context: ModelContext(container)).record(forKey: priceKey))
+
+        var reconcileChecks = 0
+        do {
+            _ = try await writer.reconcileOwnedPrice(
+                matchingLookup,
+                collectionKey: cardKey,
+                shouldContinue: {
+                    reconcileChecks += 1
+                    return reconcileChecks == 1
+                }
+            )
+            XCTFail("Expected CancellationError when invalidated before final save")
+        } catch is CancellationError {
+            XCTAssertGreaterThanOrEqual(reconcileChecks, 2)
+        }
+        XCTAssertNil(PriceStore(context: ModelContext(container)).record(forKey: priceKey))
+
+        // Positive control commits cleanly.
+        let accepted = try await writer.storeCatalogPrice(
+            matchingLookup,
+            game: .pokemon,
+            printingID: "lifecycle-card",
+            variantID: "normal",
+            collectionKey: cardKey,
+            shouldContinue: { true }
+        )
+        XCTAssertTrue(accepted)
+        XCTAssertEqual(PriceStore(context: ModelContext(container)).record(forKey: priceKey)?.effectiveUnitMarketPriceUSD, 19.75)
+    }
+
+    func testRetiredSessionDoesNotPublishIntoReplacementSessionDuringFingerprintAwait() async throws {
+        let containerA = try makeContainer(withCard: true)
+        let containerB = try makeContainer(withCard: false)
+        let controller = PriceRefreshController()
+
+        let portfolioA = PortfolioEngine()
+        let snapshotA = PriceSnapshotStore()
+        let revisionA = StoreRevisionStore()
+        let signalA = PriceRefreshCompletionSignal()
+        controller.registerPortfolio(portfolioA)
+        controller.registerPriceSnapshotStore(snapshotA)
+        controller.registerRevisionStore(revisionA)
+        controller.registerCompletionSignal(signalA)
+
+        controller.setPokemonFetchOverrideForTesting { printing in
+            let card = TCGdexCard(
+                id: printing.printingID,
+                localId: "1",
+                name: "Lifecycle Card",
+                image: nil,
+                rarity: "Common",
+                set: TCGdexSetBrief(
+                    id: "LIF",
+                    name: "Lifecycle Set",
+                    cardCount: TCGdexCardCount(total: 1, official: 1)
+                ),
+                variants: TCGdexVariants(
+                    firstEdition: false,
+                    holo: false,
+                    normal: true,
+                    reverse: false,
+                    wPromo: false
+                ),
+                pricing: TCGdexPricing(
+                    tcgplayer: TCGPlayerPricing(
+                        updated: "2026-12-15T12:00:00.000Z",
+                        normal: TCGPlayerPricePoint(marketPrice: 25.00),
+                        holo: nil,
+                        holofoil: nil,
+                        reverse: nil,
+                        reverseHolofoil: nil
+                    ),
+                    cardmarket: nil
+                ),
+                variantsDetailed: nil
+            )
+            return .pokemon(card, setCode: "LIF")
+        }
+
+        let fingerprintGate = PriceRefreshTestGate()
+        controller.setBeforePriceValuesFingerprintForTesting {
+            await fingerprintGate.pauseUntilReleased()
+        }
+
+        var sessionACurrent = true
+        let sessionATask = Task {
+            await controller.refresh(
+                Self.request,
+                container: containerA,
+                shouldContinue: { sessionACurrent },
+                owner: .foreground
+            )
+        }
+
+        await fingerprintGate.waitUntilStarted()
+        sessionACurrent = false
+
+        let portfolioB = PortfolioEngine()
+        let snapshotB = PriceSnapshotStore()
+        let revisionB = StoreRevisionStore()
+        let signalB = PriceRefreshCompletionSignal()
+        controller.registerPortfolio(portfolioB)
+        controller.registerPriceSnapshotStore(snapshotB)
+        controller.registerRevisionStore(revisionB)
+        controller.registerCompletionSignal(signalB)
+        portfolioB.beginPriceRefresh()
+        _ = containerB
+
+        await fingerprintGate.release()
+        _ = await sessionATask.value
+
+        let containerARecords = try ModelContext(containerA).fetch(FetchDescriptor<PriceRecord>())
+        let containerAFingerprint = StoreRevisionFingerprinting.priceValues(containerARecords)
+
+        XCTAssertTrue(snapshotB.prices.isEmpty)
+        XCTAssertEqual(signalB.generation, 0)
+        XCTAssertFalse(revisionB.consumeExpectedPriceValues(containerAFingerprint))
+        XCTAssertFalse(portfolioA.isPriceRefreshInFlightForTesting)
+        XCTAssertTrue(portfolioB.isPriceRefreshInFlightForTesting)
+    }
+
     func testRefreshArrivingDuringSuspensionQueuesWithoutWaitingForResume() async throws {
         let container = try makeContainer(withCard: true)
         let controller = PriceRefreshController()

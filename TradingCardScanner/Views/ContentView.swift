@@ -53,6 +53,7 @@ struct ContentView: View {
     /// collection before `PortfolioEpoch` has written its baseline.
     @State private var hasStartedPortfolio = false
     @State private var refreshStatusTask: Task<Void, Never>?
+    @State private var foregroundActivationTask: Task<Void, Never>?
     @State private var foregroundPriceCatchUpTask: Task<Void, Never>?
     /// Debug detail routes target the exact fixture they seed. Without this
     /// key, an existing fixture from a previous state can win the snapshot's
@@ -340,6 +341,7 @@ struct ContentView: View {
             PerformanceSignpost.emitEvent("App.scenePhase", "phase=\(String(describing: phase))")
             if phase == .background {
                 let hadActiveRefresh = refresh.isPassInFlight
+                foregroundActivationTask?.cancel()
                 foregroundPriceCatchUpTask?.cancel()
                 // Stop an active foreground pass before iOS suspends open
                 // sockets and turns normal backgrounding into a false
@@ -354,12 +356,16 @@ struct ContentView: View {
                 portfolio.recompute(context: modelContext)
             }
             if hasStartedPortfolio,
-               let storageToken = CollectionStorageGeneration.shared.currentToken() {
-                scheduleForegroundPriceCatchUp(storageToken: storageToken)
+               let storageToken = launchStorageToken {
+                foregroundActivationTask?.cancel()
+                foregroundActivationTask = Task { @MainActor in
+                    await handleWarmForegroundActivation(storageToken: storageToken)
+                }
             }
         }
         .onDisappear {
             refreshStatusTask?.cancel()
+            foregroundActivationTask?.cancel()
             foregroundPriceCatchUpTask?.cancel()
             // Real abandonment, which is the only thing that should stop a
             // pass. The `task(id:)` above deliberately does not: its identity
@@ -627,6 +633,19 @@ struct ContentView: View {
         hasStartedPortfolio = true
         await installDeferredPriceAuthorities(storageToken: storageToken)
         guard !Task.isCancelled, shouldContinue() else { return }
+        scheduleForegroundPriceCatchUp(storageToken: storageToken)
+    }
+
+    /// Preempts any in-flight background refresh before scheduling foreground
+    /// catch-up when returning to the active scene on a warm session.
+    @MainActor
+    private func handleWarmForegroundActivation(storageToken: StorageGenerationToken) async {
+        let shouldContinue = CollectionStorageGeneration.shared.continuation(for: storageToken)
+        guard !Task.isCancelled, scenePhase == .active, shouldContinue() else { return }
+        _ = await BackgroundPriceRefresh.preemptActiveRunForForeground()
+        guard !Task.isCancelled, scenePhase == .active, shouldContinue() else { return }
+        await refresh.preemptBackgroundPass()
+        guard !Task.isCancelled, scenePhase == .active, shouldContinue() else { return }
         scheduleForegroundPriceCatchUp(storageToken: storageToken)
     }
 

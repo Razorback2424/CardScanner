@@ -271,6 +271,23 @@ enum BackgroundPriceRefresh {
         return true
     }
 
+#if DEBUG
+    @MainActor
+    static func registerActiveRunForTesting(id: UUID, task: Task<Bool, Never>) {
+        activeRuns[id] = task
+    }
+
+    @MainActor
+    static func hasActiveRunForTesting(id: UUID) -> Bool {
+        activeRuns[id] != nil
+    }
+
+    @MainActor
+    static func clearActiveRunForTesting(id: UUID) {
+        activeRuns[id] = nil
+    }
+#endif
+
     @MainActor
     static func preemptBackgroundRunsForForeground(
         tasks: [Task<Bool, Never>],
@@ -429,7 +446,7 @@ enum BackgroundPriceRefresh {
             Task { @MainActor in
                 // The controller owns an unstructured refresh task, so
                 // cancelling only the enclosing background task is insufficient.
-                PriceRefreshController.shared.cancelRefresh(onlyIfOwnedBy: .background)
+                PriceRefreshController.shared.cancelRefresh(onlyIfOwnedBy: .background, runID: runID)
             }
         }
     }
@@ -554,6 +571,7 @@ enum BackgroundPriceRefresh {
                     container: context.container,
                     shouldContinue: shouldContinue,
                     owner: .background,
+                    ownerRunID: runID,
                     identityRewritePermit: permit
                 )
             }
