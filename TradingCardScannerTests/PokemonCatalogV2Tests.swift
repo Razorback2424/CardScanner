@@ -60,10 +60,8 @@ private enum PokemonV2Fixture {
         let contents: PokemonCatalogV2.Contents
     }
 
-    /// The unsigned seed the build generated before the signed revision 1 was
-    /// bundled. Its hash is the anchor the signed revision names, so the drills
-    /// run against the exact baseline production migrated from.
-    static let unsignedAnchorSHA256 = "b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b"
+    /// The original unsigned seed digest that production retains as a checkpoint.
+    static let originalUnsignedAnchorSHA256 = "b2009131397ae771508f7ebff5112c8c121a3441011fa806a4d734fc501f162b"
 
     static var productionPin: String {
         Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_PINNED_KEYS") as? String ?? ""
@@ -73,8 +71,8 @@ private enum PokemonV2Fixture {
         try PokemonCatalogV2Bootstrap.keys(productionPin, forbidden: [])
     }
 
-    /// The unsigned baseline the build generated before any revision was signed:
-    /// revision 1, no ancestry, and no market mappings, which later revisions add.
+    /// An unsigned revision 1 for the drills, using the current bundled finish evidence
+    /// and no market mappings or ancestry.
     static func unsignedSeedManifest(from signed: VerifiedCatalogManifest,
                                      shards: [CatalogShardEntry]) throws -> VerifiedCatalogManifest {
         let p = signed.payload
@@ -394,25 +392,27 @@ final class PokemonCatalogV2Tests: XCTestCase {
 
     // MARK: - Bootstrap
 
-    func testProductionIsV2AuthorityOnTheBundledSignedRevision2() throws {
+    func testProductionIsV2AuthorityOnTheBundledSignedRevision3() throws {
         XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_ROLLOUT_MODE") as? String,
                        "remoteAuthority")
         let delivery = try XCTUnwrap(try PokemonCatalogV2Bootstrap.delivery(bundle: .main, rootURL: root))
         XCTAssertEqual(delivery.mode, .remoteAuthority)
         XCTAssertEqual(Array(try PokemonV2Fixture.productionKeys().keys), ["pokemon-production-v2-2026-12-08-01"])
-        // The seed is exactly the signed revision 2 manifest that R2 serves,
-        // carrying the reviewed market mappings, with revision 1 as its parent.
         let (manifest, _) = try PokemonCatalogV2.bundledManifest(keys: PokemonV2Fixture.productionKeys())
         XCTAssertNotNil(manifest.envelope)
         XCTAssertEqual(manifest.manifestEnvelopeSHA256,
-                       "7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768")
-        XCTAssertEqual(manifest.payload.revision, 2)
-        XCTAssertEqual(manifest.payload.parentRevision, 1)
-        XCTAssertEqual(manifest.payload.parentManifestSHA256,
-                       "0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92")
-        XCTAssertEqual(manifest.payload.checkpointBaseSHA256, PokemonV2Fixture.unsignedAnchorSHA256)
-        XCTAssertEqual(try PokemonV2Fixture.seed.get().manifest.manifestEnvelopeSHA256,
-                       PokemonV2Fixture.unsignedAnchorSHA256, "The drills' baseline is the anchor production signed")
+                       "87be682d0887a4f364dad4c9ab14e45e48f584aa224351dbed28d6c2a3a88a95")
+        XCTAssertEqual(manifest.payload.revision, 3)
+        XCTAssertEqual(manifest.payload.parentRevision, 2)
+        let revision2 = "7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768"
+        XCTAssertEqual(manifest.payload.parentManifestSHA256, revision2)
+        XCTAssertEqual(manifest.payload.ancestors, [
+            "1": "0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92",
+            "2": revision2,
+        ])
+        XCTAssertEqual(manifest.payload.checkpointBaseSHA256, PokemonV2Fixture.originalUnsignedAnchorSHA256)
+        let mappings = try PokemonCatalogV2.bundledMarketMappings(bundle: .main, keys: PokemonV2Fixture.productionKeys())
+        XCTAssertEqual(mappings.count, 301)
         XCTAssertThrowsError(try PokemonCatalogV2.bundledManifest(), "The signed seed needs the pinned key")
     }
 
@@ -796,7 +796,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
         }
     }
 
-    func testANewerBundledSeedReplacesAnOlderAcknowledgedRevision() async throws {
+    func testANewerBundledSeedStaysActiveWhileTheHostStillServesTheOlderRevision() async throws {
         let (server, _, r2) = try await installHostedRevision2()
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, _) = try PokemonV2Fixture.keys()
@@ -804,9 +804,24 @@ final class PokemonCatalogV2Tests: XCTestCase {
             seed, revision: 3, privateKey: priv, replacing: ["meta": try PokemonV2Fixture.meta(seed, releaseRevision: 28)],
             releaseRevision: 28, parent: (2, r2.pointer.manifestSHA256))
 
-        // An app update bundles revision 3. Its files and catalog load together
-        // on the first launch, and later launches stay on them.
-        for _ in 0..<3 {
+        // The upgraded app launches on its bundled revision even while the host serves revision 2.
+        await server.publish(r2)
+        let upgraded = try coordinator(mode: .remoteAuthority, server: server, bundled: r3, appBundlesSeed: true)
+        await upgraded.loadPersistedOrBundled()
+        guard case let .rejected(error) = await upgraded.refresh() else {
+            return XCTFail("The host's older revision must be rejected")
+        }
+        XCTAssertEqual(error as? PokemonCatalogV2TransitionError, .rejected("rollback blocked: 2 < baseline 3"))
+        let active = await upgraded.activeCatalog
+        XCTAssertEqual(active.revision, 28)
+        XCTAssertNotNil(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: r3.pointer.manifestSHA256))
+
+        await server.publish(r3)
+        guard case .notModified = await upgraded.refresh() else {
+            return XCTFail("The host's matching revision must already be current")
+        }
+        await server.publish(nil)
+        for _ in 0..<2 {
             let revision = try await launch(server, bundled: r3)
             XCTAssertEqual(revision, 28)
             XCTAssertNotNil(PokemonCatalogAssets.existing(base: assetsBase, manifestSHA256: r3.pointer.manifestSHA256))
@@ -815,7 +830,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
 }
 
 
-/// Opt-in checks of an unsigned mapping candidate (simulator evidence only).
+/// Opt-in checks of the unsigned revision 3 mapping expansion (simulator evidence only).
 /// Point `TEST_RUNNER_POKEMON_V2_CANDIDATE_ROOT` at the unsigned tree that
 /// `pokemon_catalog_v2.py candidate` wrote. The candidate is re-signed here with
 /// the fixture key only; the production key never signs anything in tests.
@@ -851,8 +866,8 @@ final class PokemonCatalogV2CandidateTests: XCTestCase {
             finishEvidence: bytes)
     }
 
-    /// The live revision 2, as bundled and verified against the production pin.
-    private func revision2() throws -> (manifest: VerifiedCatalogManifest, shards: [String: Data]) {
+    /// The bundled corrective revision, which retains revision 2's reviewed mappings.
+    private func bundledShards() throws -> (manifest: VerifiedCatalogManifest, shards: [String: Data]) {
         let (manifest, directory) = try PokemonCatalogV2.bundledManifest(keys: PokemonV2Fixture.productionKeys())
         var shards: [String: Data] = [:]
         for entry in manifest.payload.shards {
@@ -864,22 +879,22 @@ final class PokemonCatalogV2CandidateTests: XCTestCase {
 
     func testUnsignedRevision3CandidateLoadsThroughTheReaderAndKeepsEveryRevision2Identity() throws {
         let candidate = try candidate()
-        let (r2Manifest, r2Shards) = try revision2()
+        let (bundled, shards) = try bundledShards()
         XCTAssertEqual(candidate.revision, 3)
         XCTAssertEqual(candidate.parentRevision, 2)
-        XCTAssertEqual(candidate.parentManifestSHA256, r2Manifest.manifestEnvelopeSHA256)
-        // Only the finish-evidence shard differs from the live revision.
-        let live = Dictionary(uniqueKeysWithValues: r2Manifest.payload.shards.map { ($0.id, $0.sha256) })
-        let changed = candidate.shardSHA256ByID.filter { live[$0.key] != $0.value }.map(\.key)
+        XCTAssertEqual(candidate.parentManifestSHA256, bundled.payload.ancestors?["2"])
+        // Only the finish-evidence shard differs from the bundled catalog.
+        let baseline = Dictionary(uniqueKeysWithValues: bundled.payload.shards.map { ($0.id, $0.sha256) })
+        let changed = candidate.shardSHA256ByID.filter { baseline[$0.key] != $0.value }.map(\.key)
         XCTAssertEqual(changed, ["finish-evidence"])
-        XCTAssertEqual(Set(live.keys), Set(candidate.shardSHA256ByID.keys))
+        XCTAssertEqual(Set(baseline.keys), Set(candidate.shardSHA256ByID.keys))
 
         // Re-signed with the test key, served and installed by the real coordinator.
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, pub) = try PokemonV2Fixture.keys()
         let r1 = try PokemonV2Fixture.release(seed, revision: 1, privateKey: priv)
         let r2 = try PokemonV2Fixture.release(seed, revision: 2, privateKey: priv,
-            replacing: ["finish-evidence": r2Shards["finish-evidence"]!], parent: (1, r1.pointer.manifestSHA256))
+            replacing: ["finish-evidence": shards["finish-evidence"]!], parent: (1, r1.pointer.manifestSHA256))
         let r3 = try PokemonV2Fixture.release(seed, revision: 3, privateKey: priv,
             replacing: ["finish-evidence": candidate.finishEvidence], parent: (2, r2.pointer.manifestSHA256))
         let verified = try PokemonV2Fixture.verified(r3, pub: pub)
@@ -915,8 +930,8 @@ final class PokemonCatalogV2CandidateTests: XCTestCase {
         }
         let seed = try PokemonV2Fixture.seed.get()
         let (priv, pub) = try PokemonV2Fixture.keys()
-        let (_, r2Shards) = try revision2()
-        let finish = selected == "3" ? try candidate().finishEvidence : r2Shards["finish-evidence"]!
+        let (_, shards) = try bundledShards()
+        let finish = selected == "3" ? try candidate().finishEvidence : shards["finish-evidence"]!
         let release = try PokemonV2Fixture.release(seed, revision: 3, privateKey: priv,
                                                    replacing: ["finish-evidence": finish])
         let manifest = try PokemonV2Fixture.verified(release, pub: pub)
