@@ -2,7 +2,7 @@
 """Write the Magic exception ledger from a retained Scryfall and TCGCSV capture."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
@@ -14,9 +14,11 @@ from audit_magic_set_products import numbers_agree
 from audit_set_pricing import capture, digest, validate_feed
 from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
 from catalog_exceptions import read_ledger, row, write_ledger
+from magic_double_sided_tokens import link_entry, match_pairs, vendor_numbers
 
 
 TCGCSV = "https://tcgcsv.com"
+NUMBER_RULE = "numbers_compatible: List prefix, printed set size, zero padding and a one-sided suffix agree"
 
 
 def vendor_catalog(directory):
@@ -127,11 +129,35 @@ DERIVED_CHANGED = ("derivedProductChanged",
                    "Derived product no longer matches the capture; the app link needs a fresh derivation.")
 
 
+def read_derived_table(path):
+    document = json.loads(path.read_text(encoding="utf-8"))
+    seen_printings = set()
+    claims = defaultdict(list)
+    for entry in document["entries"]:
+        if (entry["printing"] in seen_printings
+                or entry["finish"] != "nonfoil" or entry["rule"] not in {"artSeries", "doubleSidedToken"}
+                or type(entry["productID"]) is not int or entry["productID"] <= 0):
+            raise ValueError(f"Invalid derived Magic product {entry.get('printing')}")
+        seen_printings.add(entry["printing"])
+        claims[entry["productID"]].append(entry)
+    for product_id, shared in claims.items():
+        if len(shared) == 1 and shared[0]["rule"] == "artSeries" and "pairedPrinting" not in shared[0]:
+            continue
+        if len(shared) == 2:
+            a, b = shared
+            if (a["rule"] == b["rule"] == "doubleSidedToken"
+                    and a.get("pairedPrinting") == b["printing"] and b.get("pairedPrinting") == a["printing"]
+                    and all(a[field] == b[field] for field in ("set", "groupID", "title", "vendorNumbers"))):
+                continue
+        raise ValueError(f"Invalid derived Magic product claims for {product_id}")
+    return document
+
+
 def derived_products(path):
     """Printing ID → derived product entry (scripts/derive_magic_marketplace_products.py), or {}."""
     if path is None or not path.exists():
         return {}
-    return {entry["printing"]: entry for entry in json.loads(path.read_text(encoding="utf-8"))["entries"]}
+    return {entry["printing"]: entry for entry in read_derived_table(path)["entries"]}
 
 
 def reconcile(source, groups, products, derived=None):
@@ -140,6 +166,14 @@ def reconcile(source, groups, products, derived=None):
     pending = []
     excluded = Counter()
     sets_with_cards = set()
+    pairs, pair_review = match_pairs(bulk_rows(source), directory, groups, products)
+    proven_pairs = {identity: link_entry(link) for identity, link in pairs.items()}
+    derived = derived or {}
+    valid_pairs = {
+        identity for identity, entry in proven_pairs.items()
+        if derived.get(identity) == entry
+        and derived.get(entry["pairedPrinting"]) == proven_pairs[entry["pairedPrinting"]]
+    }
     for printing in bulk_rows(source):
         if reason := scope_exclusion(printing):
             excluded[reason] += 1
@@ -154,14 +188,20 @@ def reconcile(source, groups, products, derived=None):
         def record(reason, detail, **evidence):
             pending.append(row("magic", code, identity, reason, detail, evidence))
 
-        if ordinary is None and etched is None and (link := (derived or {}).get(identity)):
+        if (link := derived.get(identity)) and link.get("rule") == "doubleSidedToken":
+            if identity not in valid_pairs:
+                record(*DERIVED_CHANGED, productID=link["productID"], title=link["title"],
+                       **pair_review.get(identity, {}))
+        elif ordinary is None and etched is None and link:
             product = products.get(link["productID"])
             if (product is None or product["groupId"] != link["groupID"] or product["name"] != link["title"]
-                    or [field["value"].strip() for field in product.get("extendedData", [])
-                        if field["name"] == "Number" and field["value"].strip()] != link["vendorNumbers"]):
+                    or vendor_numbers(product) != link["vendorNumbers"]):
                 record(*DERIVED_CHANGED, productID=link["productID"], title=link["title"])
         elif ordinary is None and etched is None:
-            record("noMarketplaceID", "Deferred until Scryfall publishes an exact product ID.")
+            review = pair_review.get(identity, {})
+            detail = ("Double-sided listing found; the capture does not establish a unique pair."
+                      if review else "Deferred until Scryfall publishes an exact product ID.")
+            record("noMarketplaceID", detail, **review)
         if "etched" in printing["finishes"] and (etched is None or etched == ordinary):
             record("noEtchedMarketplaceID", "Deferred until an independent etched listing is verified.")
         held = []
@@ -224,11 +264,15 @@ def main(argv=None):
         receipt = capture_receipt(args.source)
         build, groups, products = vendor_catalog(args.tcgcsv_capture)
         pending, excluded = reconcile(args.source, groups, products, derived_products(args.derived_products))
-        document = write_ledger(args.output, pending, source={
+        source = {
             "scryfall": receipt, "tcgcsvBuild": build, "tcgcsvGroups": len(groups), "tcgcsvProducts": len(products),
             "tcgcsvCaptureSHA256": digest(args.tcgcsv_capture / "capture.json"),
-            "outOfScopeCounts": excluded,
-        })
+            "outOfScopeCounts": excluded, "numberRule": NUMBER_RULE,
+        }
+        if args.derived_products.is_file():
+            source["derivedProducts"] = {"path": args.derived_products.as_posix(),
+                                         "sha256": digest(args.derived_products)}
+        document = write_ledger(args.output, pending, source=source)
         print(json.dumps(document["summary"]["byReason"], sort_keys=True))
     except (OSError, KeyError, ValueError, TypeError) as error:
         print(f"Magic reconciliation: {error}", file=sys.stderr)

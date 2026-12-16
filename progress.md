@@ -1,3 +1,9 @@
+# 2026-12-15 — Magic double-sided token product evidence
+
+- Replayed the hash-pinned December 3 captures. Certified 105 disjoint physical pairs, closing 210 of 2,903 `noMarketplaceID` rows. Another 1,121 rows now record candidate products for pair review.
+- Both faces must independently identify the same listing by group, title and positional collector number. Both remain open when a competing listing, missing partner or unsupported listing prevents proof.
+- Shared product evidence is bundled separately from eligible Art Series prices. Adding both face IDs can represent one card or two copies, so shared derived quotes wait for an ownership decision.
+
 # 2026-12-13 — Pokémon Browse search scroll and print-run repair
 
 - Pokémon game search returns to the top when the query or filters change and shows a loading state while the first results are prepared.
