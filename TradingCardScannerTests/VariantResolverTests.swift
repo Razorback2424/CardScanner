@@ -1822,6 +1822,70 @@ final class VariantResolverTests: XCTestCase {
         XCTAssertFalse(options.contains(.pokeBall))
     }
 
+    func testBallFamilyLockResolvesEachExactMemberWithoutInventingIdentity() {
+        let lock = PokemonVariantPolicy.ballPatternLock
+        XCTAssertNil(lock.finish)
+        XCTAssertNil(lock.treatment)
+        XCTAssertEqual(lock.label, "Ball Pattern")
+        for finish in [PhysicalVariant.pokeBall, .masterBall, .duskBall,
+                       .friendBall, .quickBall, .loveBall] {
+            let evidence = pokemon(setID: "finish-fixture", variants: [.normal, finish])
+            XCTAssertEqual(VariantResolver.resolve(evidence, finishLock: lock),
+                           .resolved(.init(variant: finish, resolution: .finishLock)))
+            XCTAssertNotEqual(lock.id, finish.id)
+        }
+    }
+
+    func testBallFamilyLockNarrowsAmbiguousChoicesButNotCorrectionOptions() {
+        let evidence = pokemon(setID: "sv08.5", variants: [.normal, .reverse], number: "001")
+        let lock = PokemonVariantPolicy.ballPatternLock
+        XCTAssertEqual(VariantResolver.resolve(evidence, finishLock: lock),
+                       .needsChoice(options: [.pokeBall, .masterBall], lockDidNotApply: nil))
+        XCTAssertEqual(Set(VariantResolver.options(for: evidence)),
+                       Set([.normal, .reverse, .pokeBall, .masterBall]))
+        XCTAssertEqual(VariantResolver.resolve(evidence, finishLock: .masterBall),
+                       .resolved(.init(variant: .masterBall, resolution: .finishLock)))
+    }
+
+    func testBallFamilyLockSupportsFutureMultiPatternPrintings() {
+        let evidence = pokemon(setID: "finish-fixture",
+                               variants: [.normal, .loveBall, .masterBall, .pokeBall])
+        guard case let .needsChoice(options, rejected) = VariantResolver.resolve(
+            evidence, finishLock: PokemonVariantPolicy.ballPatternLock
+        ) else { return XCTFail("Expected a choice between all eligible Ball patterns") }
+        XCTAssertEqual(options, [.pokeBall, .masterBall, .loveBall])
+        XCTAssertNil(rejected)
+    }
+
+    func testBallFamilyLockPreservesMismatchAndSoleFinishPrecedence() {
+        let lock = PokemonVariantPolicy.ballPatternLock
+        XCTAssertEqual(VariantResolver.resolve(pokemon(setID: "sv03", variants: [.normal, .reverse]),
+                                               finishLock: lock),
+                       .needsChoice(options: [.reverse, .normal], lockDidNotApply: lock))
+        XCTAssertEqual(VariantResolver.resolve(pokemon(setID: "sv03", variants: [.holo]),
+                                               finishLock: lock),
+                       .resolved(.init(variant: .holo, resolution: .uniqueInCatalog)))
+    }
+
+    func testBallFamilyLockRejectsStampedDerivativesAndOtherGames() {
+        let lock = PokemonVariantPolicy.ballPatternLock
+        let stamped = PhysicalVariant(id: "pokemonStamp|pokeBall|professor-program|",
+                                      label: "Poké Ball Professor Program")
+        XCTAssertTrue(lock.matchingVariants(in: [stamped, .normal], game: .pokemon,
+                                             magicTreatments: []).isEmpty)
+        XCTAssertTrue(lock.matchingVariants(in: [.pokeBall, .normal], game: .magic,
+                                             magicTreatments: []).isEmpty)
+    }
+
+    func testBallFamilyLockDoesNotBypassUnverifiedMembershipGate() {
+        let evidence = VariantEvidence(game: .pokemon, setID: "finish-fixture",
+                                       cardNumber: "001", catalogVariants: [.normal, .pokeBall],
+                                       physicalCoverageVerified: false)
+        XCTAssertEqual(VariantResolver.resolveAcquisition(evidence, printedEdition: .absent,
+                                                          finishLock: PokemonVariantPolicy.ballPatternLock),
+                       .needsChoice(options: [], lockDidNotApply: nil))
+    }
+
     func testMasterBallLockOnABallPatternSetRemovesTheTap() {
         let outcome = VariantResolver.resolve(
             pokemon(setID: "sv08.5", variants: [.normal, .reverse]),
@@ -2007,7 +2071,7 @@ final class VariantResolverTests: XCTestCase {
         )
 
         XCTAssertEqual(
-            MagicFinishLock.selectable(for: .pokemon).map(\.finish),
+            MagicFinishLock.selectable(for: .pokemon).compactMap(\.finish),
             PhysicalVariant.selectable(for: .pokemon)
         )
         XCTAssertTrue(
