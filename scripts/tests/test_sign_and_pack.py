@@ -21,9 +21,9 @@ SCRIPT = ROOT / "scripts/sign-and-pack.sh"
 sys.path.insert(0, str(ROOT / "scripts"))
 from cloudflare_cache import SCOPED_CATALOG_NAMESPACES  # noqa: E402
 
-# Signing function → catalog game. A successor revision gets its own function.
+# Signing function → catalog game.
 GAMES = {"yugioh": "yugioh", "yugioh-revision-4": "yugioh", "lorcana": "lorcana", "one-piece": "one-piece", "pokemon": "pokemon",
-         "pokemon-revision-2": "pokemon"}
+         "pokemon_successor": "pokemon"}
 
 
 def steps(game: str) -> list[str]:
@@ -42,6 +42,16 @@ def index(commands: list[str], pattern: str) -> int:
 
 
 class SignAndPackSequenceTests(unittest.TestCase):
+    def test_pokemon_successor_targets_select_the_revision_and_require_the_owner_key(self):
+        for revision in (2, 3):
+            target = f"pokemon-revision-{revision}"
+            with self.subTest(target=target):
+                self.assertEqual(steps(target), [f"sign_pokemon_successor {revision}"])
+                result = subprocess.run(["/bin/bash", str(SCRIPT), target], env={"PATH": ""},
+                                        capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Set POKEMON_V2_PRODUCTION_KEY_RAW", result.stderr)
+
     def test_every_game_signs_verifies_scopes_writes_metadata_and_packs_in_order(self):
         for function, game in GAMES.items():
             with self.subTest(function=function):
