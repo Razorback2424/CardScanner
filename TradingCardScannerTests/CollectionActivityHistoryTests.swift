@@ -3150,6 +3150,87 @@ final class CollectionActivityHistoryTests: XCTestCase {
         XCTAssertNil(try XCTUnwrap(fresh.fetch(FetchDescriptor<CollectedCard>()).first).activityBackfillAnchor)
     }
 
+    func testLaunchBackfillRejectsInvalidationDuringCommit() throws {
+        let context = try makeContext()
+        context.insert(makeCollectedCard(quantity: 1))
+        try context.save()
+        var checks = 0
+        XCTAssertThrowsError(try CollectionStore(context: context)
+            .backfillExistingCollectionIfNeeded(shouldContinue: {
+                checks += 1
+                return checks == 1
+            })) {
+            XCTAssertTrue($0 is CancellationError)
+        }
+        XCTAssertGreaterThanOrEqual(checks, 2)
+        let fresh = ModelContext(context.container)
+        XCTAssertEqual(try fresh.fetchCount(FetchDescriptor<CollectionActivity>()), 0)
+        XCTAssertNil(try XCTUnwrap(fresh.fetch(FetchDescriptor<CollectedCard>()).first).activityBackfillAnchor)
+    }
+
+    func testDeleteAllRejectsInvalidationDuringCommit() throws {
+        let context = try makeContext()
+        let store = CollectionStore(context: context)
+        _ = try store.add(
+            celebrationCard(variant: .reverse, id: "delete-all-fence-1"),
+            resolved: ResolvedVariant(variant: .reverse, resolution: .userConfirmed),
+            source: .scan
+        )
+        var checks = 0
+        let deleted = try store.deleteAll(shouldContinue: {
+            checks += 1
+            return checks < 4
+        })
+        XCTAssertFalse(deleted)
+        XCTAssertGreaterThanOrEqual(checks, 4)
+        let fresh = ModelContext(context.container)
+        XCTAssertEqual(try fresh.fetchCount(FetchDescriptor<CollectedCard>()), 1)
+    }
+
+    func testPokemonFinishReconciliationRejectsStaleStorageGeneration() throws {
+        let context = try makeContext()
+        let store = CollectionStore(context: context)
+        let original = celebrationCard(variant: .normal, id: "reconcile-fence-1")
+        _ = try store.add(
+            original,
+            resolved: ResolvedVariant(variant: .normal, resolution: .uniqueInCatalog),
+            source: .scan
+        )
+        let row = try XCTUnwrap(store.card(forKey: original.collectionKey(variant: .normal)))
+        let originalKey = row.collectionKey
+        let freshCard = celebrationCard(variant: .holo, withPrice: true, id: "reconcile-fence-1", certified: true)
+        let repair = try catalogRepair(for: row, card: freshCard, in: context)
+        let modelContainer = try XCTUnwrap(container)
+
+        // 1. Invalidation right after acquiring lock aborts without mutating any table.
+        XCTAssertFalse(PokemonFinishReconciliation.apply(
+            repair,
+            card: freshCard,
+            in: modelContainer,
+            shouldContinue: { false }
+        ))
+        // 2. Invalidation during final commit validation also aborts cleanly.
+        var checks = 0
+        XCTAssertFalse(PokemonFinishReconciliation.apply(
+            repair,
+            card: freshCard,
+            in: modelContainer,
+            shouldContinue: {
+                checks += 1
+                return checks == 1
+            }
+        ))
+        XCTAssertGreaterThanOrEqual(checks, 2)
+
+        let verification = ModelContext(modelContainer)
+        let cards = try verification.fetch(FetchDescriptor<CollectedCard>())
+        XCTAssertEqual(cards.count, 1)
+        XCTAssertEqual(cards.first?.collectionKey, originalKey)
+        XCTAssertEqual(cards.first?.variantID, PhysicalVariant.normal.id)
+        XCTAssertEqual(try verification.fetchCount(FetchDescriptor<CollectionActivity>()), 1)
+        XCTAssertEqual(try verification.fetchCount(FetchDescriptor<InventoryEvent>()), 1)
+    }
+
     func testExistingActivityRowsBackfillToAddedWithTheirLegacyQuantity() throws {
         let context = try makeContext()
         let card = makeCollectedCard(quantity: 4)

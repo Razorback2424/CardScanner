@@ -5500,4 +5500,487 @@ final class PortfolioReconciliationTests: XCTestCase {
             XCTFail("Expected zero unexplained change, got \(defect.detail)")
         }
     }
+
+    func testReacquiringAndRepromotingDisposedGradedSlabPreservesPublishedHistoricalCloses() throws {
+        let context = try makeContext()
+        let utc = TimeZone(identifier: "UTC")!
+        let calendar = PortfolioCalendar.calendar(in: utc)
+        let epochStart = calendar.date(from: DateComponents(year: 2026, month: 10, day: 1, hour: 0))!
+        func day(_ n: Int, hour: Int = 12) -> Date {
+            calendar.date(byAdding: .hour, value: (n - 1) * 24 + hour, to: epochStart)!
+        }
+
+        // Base raw card worth $10 held throughout so Day 26 is $10 + $50 = $60.
+        let rawCard = IdentifiedCard.pokemon(
+            TCGdexCard(
+                id: "base-raw-1",
+                localId: "1",
+                name: "Base Raw",
+                image: nil,
+                rarity: "Common",
+                set: TCGdexSetBrief(
+                    id: "BASE",
+                    name: "Base Set",
+                    cardCount: TCGdexCardCount(total: 100, official: 100)
+                ),
+                variants: TCGdexVariants(
+                    firstEdition: false,
+                    holo: false,
+                    normal: true,
+                    reverse: false,
+                    wPromo: false
+                ),
+                pricing: nil,
+                variantsDetailed: nil
+            ),
+            setCode: "BASE"
+        )
+        let store = CollectionStore(context: context)
+        let rawMutation = try store.add(rawCard, resolved: ResolvedVariant(variant: .normal, resolution: .userConfirmed))
+        let rawRow = try XCTUnwrap(store.card(forKey: rawMutation.collectionKey))
+        rawRow.dateAdded = day(1, hour: 8)
+        let rawEvent = try XCTUnwrap(try context.fetch(FetchDescriptor<InventoryEvent>()).first { $0.collectionKey == rawRow.collectionKey })
+        rawEvent.occurredAt = day(1, hour: 8)
+        rawEvent.recordedAt = day(1, hour: 8)
+        let rawObs = PriceObservation(
+            instrumentKey: rawRow.priceKey,
+            kind: .marketUpdate,
+            amount: money(10),
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(1, hour: 9),
+            receivedAt: day(1, hour: 9),
+            isSourceStamped: true
+        )
+        context.insert(rawObs)
+
+        // Lifecycle 1: Acquire unbound slab ($50 on Day 1), promote to v1 ($150 on Day 15), dispose on Day 20.
+        let slab1 = try ProductionRowFixtures.scannedGradedRow(in: context, certificationNumber: "MULTI-LIFE-1")
+        slab1.dateAdded = day(1, hour: 10)
+        let localPriceKey = slab1.priceKey
+        let acquire1 = try XCTUnwrap(try context.fetch(FetchDescriptor<InventoryEvent>()).first { $0.collectionKey == slab1.collectionKey })
+        acquire1.occurredAt = day(1, hour: 10)
+        acquire1.recordedAt = day(1, hour: 10)
+        context.insert(PriceObservation(
+            instrumentKey: localPriceKey,
+            kind: .marketUpdate,
+            amount: money(50),
+            currencyCode: "USD",
+            source: .importedCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(1, hour: 10),
+            receivedAt: day(1, hour: 10),
+            isSourceStamped: false
+        ))
+
+        slab1.justTCGCardID = "justtcg-card-ml-1"
+        slab1.justTCGVariantID = "justtcg-variant-v1"
+        slab1.justTCGAPIVersion = "v2"
+        let v1PriceKey = slab1.priceKey
+        context.insert(PriceObservation(
+            instrumentKey: v1PriceKey,
+            kind: .marketUpdate,
+            amount: money(150),
+            currencyCode: "USD",
+            source: .justTCG,
+            sourceVariantID: "justtcg-variant-v1",
+            marketVariantID: "justtcg-variant-v1",
+            effectiveAt: day(15, hour: 10),
+            receivedAt: day(15, hour: 10),
+            isSourceStamped: true
+        ))
+        try context.save()
+        _ = try store.remove(slab1)
+        let dispose1 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .first { $0.collectionKey == acquire1.collectionKey && $0.kind == .dispose }
+        )
+        dispose1.occurredAt = day(20, hour: 10)
+        dispose1.recordedAt = day(20, hour: 10)
+
+        // Lifecycle 2: Re-acquire same cert unbound on Day 25 ($50). Publish closes on Day 27 -> Day 26 must be $60.
+        let slab2 = try ProductionRowFixtures.scannedGradedRow(in: context, certificationNumber: "MULTI-LIFE-1")
+        slab2.dateAdded = day(25, hour: 10)
+        let acquire2 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == slab2.collectionKey && $0.kind == .acquire }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        acquire2.occurredAt = day(25, hour: 10)
+        acquire2.recordedAt = day(25, hour: 10)
+        try context.save()
+
+        let phase1Computation = PortfolioReplaySnapshotBuilder.compute(
+            context: context,
+            epoch: epochStart,
+            through: day(27, hour: 12),
+            timeZone: utc
+        )
+        XCTAssertTrue(phase1Computation.isAuthoritative)
+        _ = PortfolioEngine.publish(phase1Computation.replay.days, timeZone: utc, context: context)
+        let day26 = PortfolioCalendar.day(containing: day(26), in: utc)
+        let day26ClosePhase1 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<PortfolioDailyClose>()).first { $0.date == day26 }
+        )
+        XCTAssertEqual(day26ClosePhase1.closeValue, money(60))
+        XCTAssertEqual(day26ClosePhase1.revision, 1)
+
+        // Promote Lifecycle 2 to v2 ($175 on Day 35) and dispose on Day 40.
+        slab2.justTCGCardID = "justtcg-card-ml-1"
+        slab2.justTCGVariantID = "justtcg-variant-v2"
+        slab2.justTCGAPIVersion = "v2"
+        let v2PriceKey = slab2.priceKey
+        context.insert(PriceObservation(
+            instrumentKey: v2PriceKey,
+            kind: .marketUpdate,
+            amount: money(175),
+            currencyCode: "USD",
+            source: .justTCG,
+            sourceVariantID: "justtcg-variant-v2",
+            marketVariantID: "justtcg-variant-v2",
+            effectiveAt: day(35, hour: 10),
+            receivedAt: day(35, hour: 10),
+            isSourceStamped: true
+        ))
+        try context.save()
+        _ = try store.remove(slab2)
+        let dispose2 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == acquire1.collectionKey && $0.kind == .dispose }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        dispose2.occurredAt = day(40, hour: 10)
+        dispose2.recordedAt = day(40, hour: 10)
+        try context.save()
+
+        let phase2Computation = PortfolioReplaySnapshotBuilder.compute(
+            context: context,
+            epoch: epochStart,
+            through: day(42, hour: 12),
+            timeZone: utc
+        )
+        XCTAssertTrue(phase2Computation.isAuthoritative)
+        XCTAssertTrue(phase2Computation.defects.isEmpty)
+        let replayDay26 = try XCTUnwrap(phase2Computation.replay.days.first { $0.displayDay == day26 })
+        XCTAssertEqual(replayDay26.closeValue, money(60))
+        let publishedClose = PortfolioEngine.publish(phase2Computation.replay.days, timeZone: utc, context: context)
+        XCTAssertNil(publishedClose?.revisionNote)
+        let day26ClosePhase2 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<PortfolioDailyClose>()).first { $0.date == day26 }
+        )
+        XCTAssertEqual(day26ClosePhase2.closeValue, money(60))
+        XCTAssertEqual(day26ClosePhase2.revision, 1)
+        let live = try XCTUnwrap(phase2Computation.replay.live)
+        XCTAssertEqual(live.attribution.unexplained, .zero)
+    }
+
+    func testProductionLineagePromotionAcrossTwoDisposedLifecyclesPreservesDay26Close() async throws {
+        let context = try makeContext()
+        let container = context.container
+        let utc = TimeZone(identifier: "UTC")!
+        let calendar = PortfolioCalendar.calendar(in: utc)
+        let epochStart = calendar.date(from: DateComponents(year: 2026, month: 10, day: 1, hour: 0))!
+        func day(_ n: Int, hour: Int = 12) -> Date {
+            calendar.date(byAdding: .hour, value: (n - 1) * 24 + hour, to: epochStart)!
+        }
+
+        let rawCard = IdentifiedCard.pokemon(
+            TCGdexCard(
+                id: "base-raw-prod-1",
+                localId: "2",
+                name: "Base Raw Prod",
+                image: nil,
+                rarity: "Common",
+                set: TCGdexSetBrief(
+                    id: "BASE",
+                    name: "Base Set",
+                    cardCount: TCGdexCardCount(total: 100, official: 100)
+                ),
+                variants: TCGdexVariants(
+                    firstEdition: false,
+                    holo: false,
+                    normal: true,
+                    reverse: false,
+                    wPromo: false
+                ),
+                pricing: nil,
+                variantsDetailed: nil
+            ),
+            setCode: "BASE"
+        )
+        let store = CollectionStore(context: context)
+        let rawMutation = try store.add(rawCard, resolved: ResolvedVariant(variant: .normal, resolution: .userConfirmed))
+        let rawRow = try XCTUnwrap(store.card(forKey: rawMutation.collectionKey))
+        rawRow.dateAdded = day(1, hour: 8)
+        let rawEvent = try XCTUnwrap(try context.fetch(FetchDescriptor<InventoryEvent>()).first { $0.collectionKey == rawRow.collectionKey })
+        rawEvent.occurredAt = day(1, hour: 8)
+        rawEvent.recordedAt = day(1, hour: 8)
+        context.insert(PriceObservation(
+            instrumentKey: rawRow.priceKey,
+            kind: .marketUpdate,
+            amount: money(10),
+            currencyCode: "USD",
+            source: .tcgCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(1, hour: 9),
+            receivedAt: day(1, hour: 9),
+            isSourceStamped: true
+        ))
+
+        let slab1 = try ProductionRowFixtures.scannedGradedRow(in: context, certificationNumber: "PROD-MULTI-1")
+        slab1.dateAdded = day(1, hour: 10)
+        let slabCollectionKey = slab1.collectionKey
+        let localKey = slab1.priceKey
+        let acquire1 = try XCTUnwrap(try context.fetch(FetchDescriptor<InventoryEvent>()).first { $0.collectionKey == slabCollectionKey })
+        acquire1.occurredAt = day(1, hour: 10)
+        acquire1.recordedAt = day(1, hour: 10)
+        context.insert(PriceObservation(
+            instrumentKey: localKey,
+            kind: .marketUpdate,
+            amount: money(50),
+            currencyCode: "USD",
+            source: .importedCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(1, hour: 10),
+            receivedAt: day(1, hour: 10),
+            isSourceStamped: false
+        ))
+        try context.save()
+
+        // Production promotion for Lifecycle 1 onto v1 ($150).
+        try await CollectionExclusiveWrites.withPriceIdentityExclusivity {
+            try CollectionWriteSerializer.perform(container: container, timeout: .wait) { writeContext in
+                let row = try XCTUnwrap(CollectionStore(context: writeContext).card(forKey: slabCollectionKey))
+                try PriceIdentityLineageMigration.promoteUnboundPriceIdentity(
+                    for: row,
+                    toMarketVariantID: "prod-v1",
+                    apiVersion: "v2",
+                    in: writeContext
+                )
+                row.justTCGCardID = "prod-card"
+                row.justTCGVariantID = "prod-v1"
+                row.justTCGAPIVersion = "v2"
+                _ = PriceStore(context: writeContext).store(
+                    .price(NormalizedPrice(
+                        unitMarketPriceUSD: 150,
+                        currencyCode: "USD",
+                        source: .justTCG,
+                        sourceVariantID: "prod-v1",
+                        sourceUpdatedAt: day(15, hour: 10),
+                        fetchedAt: day(15, hour: 10)
+                    )),
+                    game: row.cardGame,
+                    printingID: row.priceStorageID,
+                    variantID: row.variantID,
+                    marketVariantID: "prod-v1",
+                    at: day(15, hour: 10),
+                    treatmentIDs: row.priceTreatmentIDs
+                )
+                try writeContext.save()
+            }
+        }
+        let fresh1 = ModelContext(container)
+        let promotedRow1 = try XCTUnwrap(CollectionStore(context: fresh1).card(forKey: slabCollectionKey))
+        _ = try CollectionStore(context: fresh1).remove(promotedRow1)
+        let dispose1 = try XCTUnwrap(
+            try fresh1.fetch(FetchDescriptor<InventoryEvent>())
+                .first { $0.collectionKey == slabCollectionKey && $0.kind == .dispose }
+        )
+        dispose1.occurredAt = day(20, hour: 10)
+        dispose1.recordedAt = day(20, hour: 10)
+        try fresh1.save()
+
+        // Lifecycle 2: Re-acquire unbound on Day 25 ($50).
+        let fresh2 = ModelContext(container)
+        let slab2 = try ProductionRowFixtures.scannedGradedRow(in: fresh2, certificationNumber: "PROD-MULTI-1")
+        slab2.dateAdded = day(25, hour: 10)
+        let acquire2 = try XCTUnwrap(
+            try fresh2.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == slabCollectionKey && $0.kind == .acquire }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        acquire2.occurredAt = day(25, hour: 10)
+        acquire2.recordedAt = day(25, hour: 10)
+        fresh2.insert(PriceObservation(
+            instrumentKey: localKey,
+            kind: .marketUpdate,
+            amount: money(50),
+            currencyCode: "USD",
+            source: .importedCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(25, hour: 10),
+            receivedAt: day(25, hour: 10),
+            isSourceStamped: false
+        ))
+        try fresh2.save()
+
+        let phase1 = PortfolioReplaySnapshotBuilder.compute(
+            context: ModelContext(container),
+            epoch: epochStart,
+            through: day(27, hour: 12),
+            timeZone: utc
+        )
+        XCTAssertTrue(phase1.isAuthoritative)
+        _ = PortfolioEngine.publish(phase1.replay.days, timeZone: utc, context: ModelContext(container))
+        let day26 = PortfolioCalendar.day(containing: day(26), in: utc)
+        XCTAssertEqual(
+            try ModelContext(container).fetch(FetchDescriptor<PortfolioDailyClose>()).first { $0.date == day26 }?.closeValue,
+            money(60)
+        )
+
+        // Production promotion for Lifecycle 2 onto v2 ($175) then dispose on Day 40.
+        try await CollectionExclusiveWrites.withPriceIdentityExclusivity {
+            try CollectionWriteSerializer.perform(container: container, timeout: .wait) { writeContext in
+                let row = try XCTUnwrap(CollectionStore(context: writeContext).card(forKey: slabCollectionKey))
+                try PriceIdentityLineageMigration.promoteUnboundPriceIdentity(
+                    for: row,
+                    toMarketVariantID: "prod-v2",
+                    apiVersion: "v2",
+                    in: writeContext
+                )
+                row.justTCGCardID = "prod-card"
+                row.justTCGVariantID = "prod-v2"
+                row.justTCGAPIVersion = "v2"
+                _ = PriceStore(context: writeContext).store(
+                    .price(NormalizedPrice(
+                        unitMarketPriceUSD: 175,
+                        currencyCode: "USD",
+                        source: .justTCG,
+                        sourceVariantID: "prod-v2",
+                        sourceUpdatedAt: day(35, hour: 10),
+                        fetchedAt: day(35, hour: 10)
+                    )),
+                    game: row.cardGame,
+                    printingID: row.priceStorageID,
+                    variantID: row.variantID,
+                    marketVariantID: "prod-v2",
+                    at: day(35, hour: 10),
+                    treatmentIDs: row.priceTreatmentIDs
+                )
+                try writeContext.save()
+            }
+        }
+        let fresh3 = ModelContext(container)
+        let promotedRow2 = try XCTUnwrap(CollectionStore(context: fresh3).card(forKey: slabCollectionKey))
+        _ = try CollectionStore(context: fresh3).remove(promotedRow2)
+        let dispose2 = try XCTUnwrap(
+            try fresh3.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == slabCollectionKey && $0.kind == .dispose }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        dispose2.occurredAt = day(40, hour: 10)
+        dispose2.recordedAt = day(40, hour: 10)
+        try fresh3.save()
+
+        let phase2 = PortfolioReplaySnapshotBuilder.compute(
+            context: ModelContext(container),
+            epoch: epochStart,
+            through: day(42, hour: 12),
+            timeZone: utc
+        )
+        XCTAssertTrue(phase2.isAuthoritative)
+        XCTAssertTrue(phase2.defects.isEmpty)
+        XCTAssertEqual(phase2.replay.days.first { $0.displayDay == day26 }?.closeValue, money(60))
+        let publishedPhase2 = PortfolioEngine.publish(phase2.replay.days, timeZone: utc, context: ModelContext(container))
+        XCTAssertNil(publishedPhase2?.revisionNote)
+        let day26ClosePhase2 = try XCTUnwrap(
+            try ModelContext(container).fetch(FetchDescriptor<PortfolioDailyClose>()).first { $0.date == day26 }
+        )
+        XCTAssertEqual(day26ClosePhase2.closeValue, money(60))
+        XCTAssertEqual(day26ClosePhase2.revision, 1)
+        XCTAssertEqual(phase2.replay.live?.attribution.unexplained, .zero)
+    }
+
+    func testDisposedUnpromotedSecondLifecycleDoesNotInheritPriorLifecyclePromotion() throws {
+        let context = try makeContext()
+        let utc = TimeZone(identifier: "UTC")!
+        let calendar = PortfolioCalendar.calendar(in: utc)
+        let epochStart = calendar.date(from: DateComponents(year: 2026, month: 10, day: 1, hour: 0))!
+        func day(_ n: Int, hour: Int = 12) -> Date {
+            calendar.date(byAdding: .hour, value: (n - 1) * 24 + hour, to: epochStart)!
+        }
+
+        let store = CollectionStore(context: context)
+        // Lifecycle 1: Acquire unbound ($50), promote to v1 ($150), dispose on Day 5.
+        let slab1 = try ProductionRowFixtures.scannedGradedRow(in: context, certificationNumber: "MIXED-LIFE-1")
+        slab1.dateAdded = day(1, hour: 10)
+        let localKey = slab1.priceKey
+        let acquire1 = try XCTUnwrap(try context.fetch(FetchDescriptor<InventoryEvent>()).first { $0.collectionKey == slab1.collectionKey })
+        acquire1.occurredAt = day(1, hour: 10)
+        acquire1.recordedAt = day(1, hour: 10)
+        context.insert(PriceObservation(
+            instrumentKey: localKey,
+            kind: .marketUpdate,
+            amount: money(50),
+            currencyCode: "USD",
+            source: .importedCSV,
+            sourceVariantID: nil,
+            marketVariantID: nil,
+            effectiveAt: day(1, hour: 10),
+            receivedAt: day(1, hour: 10),
+            isSourceStamped: false
+        ))
+        slab1.justTCGCardID = "mixed-card"
+        slab1.justTCGVariantID = "mixed-v1"
+        slab1.justTCGAPIVersion = "v2"
+        context.insert(PriceObservation(
+            instrumentKey: slab1.priceKey,
+            kind: .marketUpdate,
+            amount: money(150),
+            currencyCode: "USD",
+            source: .justTCG,
+            sourceVariantID: "mixed-v1",
+            marketVariantID: "mixed-v1",
+            effectiveAt: day(3, hour: 10),
+            receivedAt: day(3, hour: 10),
+            isSourceStamped: true
+        ))
+        try context.save()
+        _ = try store.remove(slab1)
+        let dispose1 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .first { $0.collectionKey == acquire1.collectionKey && $0.kind == .dispose }
+        )
+        dispose1.occurredAt = day(5, hour: 10)
+        dispose1.recordedAt = day(5, hour: 10)
+
+        // Lifecycle 2: Re-acquire unbound ($50) on Day 8 and dispose unpromoted on Day 12.
+        let slab2 = try ProductionRowFixtures.scannedGradedRow(in: context, certificationNumber: "MIXED-LIFE-1")
+        slab2.dateAdded = day(8, hour: 10)
+        let acquire2 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == slab2.collectionKey && $0.kind == .acquire }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        acquire2.occurredAt = day(8, hour: 10)
+        acquire2.recordedAt = day(8, hour: 10)
+        try context.save()
+        _ = try store.remove(slab2)
+        let dispose2 = try XCTUnwrap(
+            try context.fetch(FetchDescriptor<InventoryEvent>())
+                .filter { $0.collectionKey == acquire1.collectionKey && $0.kind == .dispose }
+                .max { $0.recordedAt < $1.recordedAt }
+        )
+        dispose2.occurredAt = day(12, hour: 10)
+        dispose2.recordedAt = day(12, hour: 10)
+        try context.save()
+
+        let computation = PortfolioReplaySnapshotBuilder.compute(
+            context: context,
+            epoch: epochStart,
+            through: day(14, hour: 12),
+            timeZone: utc
+        )
+        XCTAssertTrue(computation.isAuthoritative)
+        XCTAssertTrue(computation.defects.isEmpty)
+        let day9 = PortfolioCalendar.day(containing: day(9), in: utc)
+        XCTAssertEqual(computation.replay.days.first { $0.displayDay == day9 }?.closeValue, money(50))
+        XCTAssertEqual(computation.replay.live?.attribution.unexplained, .zero)
+    }
 }

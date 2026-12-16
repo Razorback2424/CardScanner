@@ -279,10 +279,21 @@ enum PortfolioReplaySnapshotBuilder {
             projection: projection,
             eventKeys: Set(reading.events.map(\.collectionKey))
         )
+        let recordedAtByEventID = Dictionary(
+            reading.events.map { ($0.eventID, $0.recordedAt) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        var events = rebaseDelayedInitialBalances(reading.events.map { event -> LedgerEntry in
+            var entry = PortfolioEngine.entry(from: event)
+            entry.collectionKey = collectionKeyAliases[entry.collectionKey] ?? entry.collectionKey
+            return entry
+        })
         let priceIdentityAliases = priceIdentityAliases(
             for: projection,
-            events: reading.events,
-            collectionKeyAliases: collectionKeyAliases
+            rebasedEvents: events,
+            recordedAtByEventID: recordedAtByEventID,
+            through: through,
+            timeZone: timeZone
         )
         let catalogPriceKeys = Set(projection.positions.compactMap { $0.representative.resolvedCatalogPriceKey })
         let recordsByKey = Dictionary(grouping: records, by: \.key)
@@ -290,12 +301,10 @@ enum PortfolioReplaySnapshotBuilder {
         let firstObservedAt = rows.reduce(into: [String: Date]()) { first, row in
             first[row.instrumentKey] = min(first[row.instrumentKey] ?? row.receivedAt, row.receivedAt)
         }
-        let events = rebaseDelayedInitialBalances(reading.events.map { event -> LedgerEntry in
-            var entry = PortfolioEngine.entry(from: event)
-            entry.collectionKey = collectionKeyAliases[entry.collectionKey] ?? entry.collectionKey
-            entry.priceStorageKey = priceIdentityAliases[entry.priceStorageKey] ?? entry.priceStorageKey
-            return entry
-        })
+        for index in events.indices {
+            events[index].priceStorageKey = priceIdentityAliases[events[index].priceStorageKey]
+                ?? events[index].priceStorageKey
+        }
         let observations = rows.map { row -> ObservationEntry in
             var entry = PortfolioEngine.observationEntry(from: row)
             let selectedKey = priceIdentityAliases[entry.instrumentKey] ?? entry.instrumentKey
@@ -418,8 +427,10 @@ enum PortfolioReplaySnapshotBuilder {
     /// to the existing integrity diagnostics rather than being guessed.
     private static func priceIdentityAliases(
         for projection: LogicalCollectionProjection,
-        events: [InventoryEvent],
-        collectionKeyAliases: [String: String]
+        rebasedEvents: [LedgerEntry],
+        recordedAtByEventID: [UUID: Date],
+        through: Date,
+        timeZone: TimeZone
     ) -> [String: String] {
         let conflictedPositions = Set(
             projection.defects
@@ -436,33 +447,119 @@ enum PortfolioReplaySnapshotBuilder {
             }
         }
 
-        // Preserve key-promotion aliases for fully disposed positions too. Once a
-        // re-keyed holding (such as a graded slab promoted onto a JustTCG
-        // variant) is deleted from `CollectedCard`, it drops out of
-        // `projection.positions`, but its ledger history still carries both
-        // its pre-promotion and post-promotion `priceStorageKey`s.
-        let disposedEventsByPosition = Dictionary(
-            grouping: events.filter {
-                let canonicalKey = collectionKeyAliases[$0.collectionKey] ?? $0.collectionKey
-                return !heldPositionKeys.contains(canonicalKey)
-            },
-            by: { collectionKeyAliases[$0.collectionKey] ?? $0.collectionKey }
+        // Preserve key-promotion aliases for fully disposed positions within
+        // each contiguous ownership lifecycle. Grouping across separate acquire ->
+        // dispose cycles would merge distinct instruments onto the latest cycle's
+        // key and retroactively rewrite earlier published closes.
+        let disposedEntries = rebasedEvents.filter {
+            !heldPositionKeys.contains($0.collectionKey) && $0.occurredAt <= through
+        }
+        let entryByID = Dictionary(
+            disposedEntries.map { ($0.eventID, $0) },
+            uniquingKeysWith: { first, _ in first }
         )
-        for positionEvents in disposedEventsByPosition.values {
-            let distinctKeys = Set(positionEvents.map(\.priceStorageKey))
-            guard distinctKeys.count > 1,
-                  let latestEvent = positionEvents.max(by: { lhs, rhs in
-                      if lhs.occurredAt != rhs.occurredAt {
-                          return lhs.occurredAt < rhs.occurredAt
-                      }
-                      if lhs.recordedAt != rhs.recordedAt {
-                          return lhs.recordedAt < rhs.recordedAt
-                      }
-                      return lhs.eventID.uuidString < rhs.eventID.uuidString
-                  }) else { continue }
-            let target = latestEvent.priceStorageKey
-            for key in distinctKeys {
-                targetsByKey[key, default: []].insert(target)
+        var collapsed: Set<UUID> = []
+        for reversal in disposedEntries {
+            guard let originalID = reversal.reversesEventID,
+                  let original = entryByID[originalID],
+                  PortfolioCalendar.day(containing: original.occurredAt, in: timeZone)
+                    == PortfolioCalendar.day(containing: reversal.occurredAt, in: timeZone)
+            else { continue }
+            collapsed.insert(originalID)
+            collapsed.insert(reversal.eventID)
+        }
+
+        let disposedEntriesByPosition = Dictionary(
+            grouping: disposedEntries.filter { !collapsed.contains($0.eventID) },
+            by: \.collectionKey
+        )
+        let legRank: (InventoryCorrectionLeg?) -> Int = { leg in
+            switch leg {
+            case .none: return 0
+            case .from: return 1
+            case .to: return 2
+            }
+        }
+        let comesBefore: ((Date, Date, String), (Date, Date, String)) -> Bool = { lhs, rhs in
+            if lhs.0 != rhs.0 { return lhs.0 < rhs.0 }
+            if lhs.1 != rhs.1 { return lhs.1 < rhs.1 }
+            return lhs.2 < rhs.2
+        }
+
+        for positionEntries in disposedEntriesByPosition.values {
+            let operationGroups = Dictionary(grouping: positionEntries, by: \.operationID)
+            var operations: [(order: (Date, Date, String), legs: [LedgerEntry])] = []
+            operations.reserveCapacity(operationGroups.count)
+            for legs in operationGroups.values {
+                let orderedLegs = legs.sorted { lhs, rhs in
+                    if lhs.leg != rhs.leg {
+                        return legRank(lhs.leg) < legRank(rhs.leg)
+                    }
+                    return lhs.eventID.uuidString < rhs.eventID.uuidString
+                }
+                guard let firstLeg = orderedLegs.first else { continue }
+                let earliestRecordedAt = orderedLegs
+                    .map { recordedAtByEventID[$0.eventID] ?? $0.recordedAt }
+                    .min() ?? firstLeg.recordedAt
+                operations.append((
+                    order: (firstLeg.occurredAt, earliestRecordedAt, firstLeg.eventID.uuidString),
+                    legs: orderedLegs
+                ))
+            }
+            operations.sort { comesBefore($0.order, $1.order) }
+
+            var runningQuantity = 0
+            var currentKeys: Set<String> = []
+            var latestKey: String?
+            var latestOrder: (Date, Date, String)?
+            var completedLifecycles: [(keys: Set<String>, target: String)] = []
+            var isValid = true
+
+            for operation in operations {
+                var operationDelta = 0
+                for leg in operation.legs {
+                    let (sum, overflow) = operationDelta.addingReportingOverflow(leg.deltaQuantity)
+                    guard !overflow else {
+                        isValid = false
+                        break
+                    }
+                    operationDelta = sum
+                }
+                guard isValid else { break }
+                if operationDelta == 0 && runningQuantity == 0 {
+                    continue
+                }
+                let (nextQuantity, overflow) = runningQuantity.addingReportingOverflow(operationDelta)
+                guard !overflow, nextQuantity >= 0 else {
+                    isValid = false
+                    break
+                }
+                for leg in operation.legs {
+                    currentKeys.insert(leg.priceStorageKey)
+                    let legOrderKey = (
+                        leg.occurredAt,
+                        recordedAtByEventID[leg.eventID] ?? leg.recordedAt,
+                        leg.eventID.uuidString
+                    )
+                    if latestOrder.map({ comesBefore($0, legOrderKey) }) ?? true {
+                        latestOrder = legOrderKey
+                        latestKey = leg.priceStorageKey
+                    }
+                }
+                runningQuantity = nextQuantity
+                if runningQuantity == 0, !currentKeys.isEmpty, let targetKey = latestKey {
+                    completedLifecycles.append((keys: currentKeys, target: targetKey))
+                    currentKeys.removeAll(keepingCapacity: true)
+                    latestKey = nil
+                    latestOrder = nil
+                }
+            }
+
+            guard isValid, runningQuantity == 0 else { continue }
+            for lifecycle in completedLifecycles {
+                for key in lifecycle.keys {
+                    targetsByKey[key, default: []].insert(lifecycle.target)
+                }
             }
         }
 

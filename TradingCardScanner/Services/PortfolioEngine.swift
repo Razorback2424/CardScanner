@@ -253,6 +253,9 @@ final class PortfolioEngine: ObservableObject {
     /// state, then settle it exactly once.
     private var priceRefreshInFlight = false
     private var priceRefreshReplayOwed = false
+#if DEBUG
+    var isPriceRefreshInFlightForTesting: Bool { priceRefreshInFlight }
+#endif
 
     var summary: PortfolioSummary? {
         if case let .ready(summary) = status { return summary }
