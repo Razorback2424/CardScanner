@@ -15,13 +15,13 @@
 set -euo pipefail
 umask 077
 
-[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|yugioh-revision-4|lorcana|one-piece|pokemon|pokemon-revision-2 [...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|yugioh-revision-4|lorcana|one-piece|pokemon|pokemon-revision-2|pokemon-revision-3 [...]" >&2; exit 2; }
 for game in "$@"; do
   case "$game" in
     yugioh|yugioh-revision-4) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
     lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
     one-piece) : "${ONE_PIECE_V2_PRODUCTION_KEY_RAW:?Set ONE_PIECE_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
-    pokemon|pokemon-revision-2) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
+    pokemon|pokemon-revision-2|pokemon-revision-3) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the owner-held v2 key path}" ;;
     *) echo "Unsupported game: $game" >&2; exit 2 ;;
   esac
 done
@@ -174,29 +174,52 @@ assert len(keys) == 1, "pin exactly one Pokémon v2 key"; print(*keys)' "$work/p
 }
 
 
-# Pokémon v2 revision 2: the reviewed price bindings in `finish-evidence`
-# (docs/plans/pokemon-price-authority-v2-proposal.md). The unsigned candidate
-# is regenerated from this `main` checkout and must match the reviewed bytes.
-# Its parent is the published revision 1, which must still be live.
 sign_pokemon-revision-2() {
-  local review=$handoff/pokemon-v2-revision-2-price-authority
-  local parent=$handoff/pokemon-v2-revision-1-preflight/production.jPIvxAI3
+  sign_pokemon_successor 2
+}
+
+sign_pokemon-revision-3() {
+  sign_pokemon_successor 3
+}
+
+# Rebuild the reviewed candidate from the detached checkout and confirm that
+# the published parent still matches the bundled seed and both live pointers.
+sign_pokemon_successor() {
+  local revision=$1
+  local parent_revision=$((revision - 1))
+  local review parent review_id candidate_manifest pointer parent_manifest
+  case "$revision" in
+    2)
+      review=$handoff/pokemon-v2-revision-2-price-authority
+      parent=$handoff/pokemon-v2-revision-1-preflight/production.jPIvxAI3
+      review_id=pokemon-price-authority-v2-candidate
+      candidate_manifest=91aac1f4e2aada98f897596ebf10c008efb31ded6757f5cd833967ebf505e6f1
+      pointer=8e3f7cf7f2f2b4cf84297b4d236fdf5bd7ac0b7c0a765afd51211cbf7b7116eb
+      parent_manifest=0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92
+      ;;
+    3)
+      # Corrective finish certification with the same 301 reviewed mappings as revision 2.
+      review=$handoff/pokemon-v2-revision-3-corrective-review
+      parent=$handoff/pokemon-v2-revision-2-price-authority/production.zjM7sVth
+      review_id=pokemon-corrective-review-20261212
+      candidate_manifest=c53ae5e9a295cf8cbe94fb70dc101718c44c1b7dd0dcdd6a77997e619a816ad1
+      pointer=1abf5ca86dcd585ba5868455320883afa7de8e49f8a97f177eb96ffcfc7cdd32
+      parent_manifest=7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768
+      ;;
+  esac
   mkdir -p "$review"
   local work; work=$(mktemp -d "$review/production.XXXXXXXX")
-  local pointer=8e3f7cf7f2f2b4cf84297b4d236fdf5bd7ac0b7c0a765afd51211cbf7b7116eb
-  local parent_manifest=0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92
   python3 scripts/pokemon_catalog_v2.py candidate --output-dir "$work/unsigned" \
-    --review-id pokemon-price-authority-v2-candidate --with-market-mappings
+    --review-id "$review_id" --with-market-mappings
   printf '%s  %s\n' \
-    91aac1f4e2aada98f897596ebf10c008efb31ded6757f5cd833967ebf505e6f1 "$work/unsigned/manifest.json" \
+    "$candidate_manifest" "$work/unsigned/manifest.json" \
     "$pointer" "$parent/site/pokemon/v2/current.json" \
     "$parent_manifest" "$parent/site/pokemon/v2/manifests/$parent_manifest.json" | shasum -a 256 -c
   local anchor; anchor=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import publish_catalog as p
 print(p.pokemon_anchors(False)[0][1])')
-  # The app on main bundles the signed revision 1 seed, so it is the anchor.
   test "$anchor" = "$parent_manifest"
   python3 scripts/catalog_parity.py pokemon --before . --after "$work/unsigned"
-  # The live revision 1 must still be the predecessor on both hostnames.
+  python3 scripts/catalog_release_preflight.py --game pokemon-v2 --tree "$work/unsigned"
   for host in catalog.scan-stash.com catalog-staging.scan-stash.com; do
     curl -fsS "https://$host/pokemon/v2/current.json" -o "$work/$host-current.json"
     cmp "$work/$host-current.json" "$parent/site/pokemon/v2/current.json"
@@ -211,14 +234,14 @@ assert len(keys) == 1, "pin exactly one Pokémon v2 key"; print(*keys)' "$work/p
     --bundled-anchor "$anchor" --key-id "$key_id" \
     --private-key-file "$POKEMON_V2_PRODUCTION_KEY_RAW" --site-root "$work/site"
   cmp "$work/site/pokemon/v2/previous.json" "$parent/site/pokemon/v2/current.json"
-  python3 scripts/publish_catalog.py pokemon verify --site "$work/site" --expected-revision 2 \
+  python3 scripts/publish_catalog.py pokemon verify --site "$work/site" --expected-revision "$revision" \
     --publisher "$publisher"
   python3 scripts/r2_catalog_publish.py --site "$work/site" \
     --write-catalog-metadata "$work/catalog-publish-metadata.json" --namespace pokemon/v2 \
-    --revision 2 --previous-revision 1 --previous-pointer "$work/site/pokemon/v2/previous.json"
+    --revision "$revision" --previous-revision "$parent_revision" --previous-pointer "$work/site/pokemon/v2/previous.json"
   python3 scripts/publish_catalog.py pokemon pack "$work/site" "$work/catalog-publish-metadata.json" \
     "$work/pokemon-v2-candidate.zip"
-  summary+=("pokemon-revision-2 $work")
+  summary+=("pokemon-revision-$revision $work")
   shasum -a 256 "$work/site/pokemon/v2/current.json" "$work/pokemon-v2-candidate.zip"
 }
 
