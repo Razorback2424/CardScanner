@@ -563,10 +563,18 @@ final class PokemonFinishEvidenceTests: XCTestCase {
         let affected = Set(try ledger().compactMap { $0["provider_id"] })
         let setIDs = Set(try ledger().compactMap { $0["set_id"] })
         let entries = bundled.manifest.entries.filter { setIDs.contains($0.providerID) }
+        // Old downloads listed each affected card once, as a Normal placeholder. Build that
+        // from the card's current first row, since a certified card may have no Normal row now.
         let old = Dictionary(uniqueKeysWithValues: try entries.map { entry in
-            (entry.set.id, try XCTUnwrap(bundled.checklist(for: entry.set.catalogID)).filter {
-                !affected.contains($0.providerID) || $0.masterSetVariant == .normal
-            })
+            var seen = Set<String>()
+            let rows = try XCTUnwrap(bundled.checklist(for: entry.set.catalogID)).compactMap { row -> CatalogCardSummary? in
+                guard affected.contains(row.providerID) else { return row }
+                guard seen.insert(row.providerID).inserted else { return nil }
+                var placeholder = row
+                placeholder.masterSetVariant = .normal
+                return placeholder
+            }
+            return (entry.set.id, rows)
         })
         let other = try XCTUnwrap(bundled.entry(forProviderID: "sv10"))
         let unrelated = try XCTUnwrap(bundled.checklist(for: other.set.catalogID))
@@ -582,7 +590,10 @@ final class PokemonFinishEvidenceTests: XCTestCase {
             let loaded = await store.mergedSnapshot()
             let snapshot = try XCTUnwrap(loaded)
             try assertLedgerMinimums(in: snapshot)
-            XCTAssertEqual(Set(try card("xy12-11", in: snapshot).catalogVariants), [.normal, .holo, .reverse])
+            // Certified finishes come back from a Normal placeholder: Charizard holo and reverse,
+            // Venusaur-EX holo only.
+            XCTAssertEqual(Set(try card("xy12-11", in: snapshot).catalogVariants), [.holo, .reverse])
+            XCTAssertEqual(try card("xy12-1", in: snapshot).catalogVariants, [.holo])
             XCTAssertEqual(snapshot.checklist(for: other.set.catalogID), unrelated)
         }
         let reopened = PokemonChecklistStore(root: root, bundle: .main)
