@@ -65,21 +65,27 @@ final class PokemonFinishEvidenceTests: XCTestCase {
 
     func testExactIdentitiesControlsAndExcludedPrintings() async throws {
         let snapshot = try await snapshot()
-        for (id, expected) in [("xy12-80", ["normal", "reverse"]), ("xy12-108", ["normal", "holo"]),
-                               ("xy12-11", ["normal", "holo", "reverse"]), ("sm6-1", ["normal", "reverse"]),
-                               ("sm6-31", ["normal", "holo"]), ("dv1-21", ["normal", "holo"]),
-                               ("det1-10", ["normal", "holo"])] {
+        // Certified finishes, confirmed by collector research on 2026-12-17: none of the
+        // holo-only cards below was ever printed as an English non-holo.
+        for (id, expected) in [("xy12-80", ["normal", "reverse"]), ("xy12-108", ["holo"]),
+                               ("xy12-11", ["holo", "reverse"]), ("sm6-1", ["normal", "reverse"]),
+                               ("sm6-31", ["holo"]), ("dv1-21", ["holo"]),
+                               ("det1-10", ["holo"])] {
             let value = try card(id, in: snapshot)
             XCTAssertEqual(value.id, id)
             XCTAssertEqual(Set(value.catalogVariants.map(\.id)), Set(expected), id)
             XCTAssertTrue(value.catalogVariants.allSatisfy { ["normal", "holo", "reverse"].contains($0.id) })
             XCTAssertNil(value.pricing)
         }
-        for id in (109...113).map({ "xy12-\($0)" }) + (132...146).map({ "sm6-\($0)" })
-            + (74...78).map({ "sm3.5-\($0)" }) + (71...78).map({ "sm7.5-\($0)" }) {
+        for id in (109...113).map({ "xy12-\($0)" }) + (74...78).map({ "sm3.5-\($0)" }) {
             XCTAssertEqual(try card(id, in: snapshot).catalogVariants, [.normal], id)
         }
-        XCTAssertEqual(try card("dv1-20", in: snapshot).catalogVariants.count, 2, "No stamped/Cosmos/World Championship additions")
+        // Forbidden Light and Dragon Majesty secret rares: rainbow and gold prints, holo only.
+        for id in (132...146).map({ "sm6-\($0)" }) + (71...78).map({ "sm7.5-\($0)" }) {
+            XCTAssertEqual(try card(id, in: snapshot).catalogVariants, [.holo], id)
+        }
+        XCTAssertEqual(try card("dv1-20", in: snapshot).catalogVariants, [.holo],
+                       "Every Dragon Vault card is holo; no stamped/Cosmos/World Championship additions")
     }
 
     func testExpandedExactFinishAndControlMemberships() async throws {
@@ -147,6 +153,26 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testReviewedMinimumAutoResolvesSupportedHoloWithoutCertifyingRetainedNormal() async throws {
+        try await withSampleMinimums { try await assertReviewedMinimumAutoResolvesSupportedHolo() }
+    }
+
+    /// Runs `body` with certificates switched off and the test's own minimum table: the
+    /// fixture ledger's required finishes, with Dragon Vault Kyurem's Normal held for review.
+    /// The safety net is then tested on its own, whatever the bundle certifies later.
+    private func withSampleMinimums(_ body: () async throws -> Void) async throws {
+        var sample: [String: PokemonFinishMinimumCatalog.Entry] = [:]
+        for row in try ledger() {
+            let id = try XCTUnwrap(row["provider_id"]), set = try XCTUnwrap(row["set_id"])
+            sample[id] = .init(setID: set, number: String(id.dropFirst(set.count + 1)),
+                minimum: try XCTUnwrap(row["required_minimum_finishes"]).components(separatedBy: "; "),
+                normalNeedsReview: id == "dv1-21", isUnnumbered: nil)
+        }
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            try await PokemonFinishMinimumCatalog.$entriesForTesting.withValue(sample) { try await body() }
+        }
+    }
+
+    private func assertReviewedMinimumAutoResolvesSupportedHolo() async throws {
         let snapshot = try await snapshot()
         let value = try card("dv1-21", in: snapshot)
         let evidence = IdentifiedCard.pokemon(value, setCode: "DRV").variantEvidence
@@ -159,13 +185,16 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testLegacyPlaceholderProjectionReachesBrowseOfflineScanAndCertifiedOverride() async throws {
+        // With no certificates the legacy projection stays unverified, whatever the bundle certifies later.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let uncertified = try await snapshot()
+            let projected = try card("bw6-117", in: uncertified)
+            XCTAssertEqual(Set(projected.catalogVariants), [.normal, .reverse])
+            let projectedEvidence = IdentifiedCard.pokemon(projected, setCode: "DRX").variantEvidence
+            XCTAssertFalse(projectedEvidence.physicalCoverageVerified)
+            XCTAssertEqual(Set(VariantResolver.options(for: projectedEvidence)), [.normal, .reverse])
+        }
         let snapshot = try await snapshot()
-        // bw6 is not finish-certified, so its legacy projection stays unverified.
-        let projected = try card("bw6-117", in: snapshot)
-        XCTAssertEqual(Set(projected.catalogVariants), [.normal, .reverse])
-        let projectedEvidence = IdentifiedCard.pokemon(projected, setCode: "DRX").variantEvidence
-        XCTAssertFalse(projectedEvidence.physicalCoverageVerified)
-        XCTAssertEqual(Set(VariantResolver.options(for: projectedEvidence)), [.normal, .reverse])
         // bw1 was certified on 2026-11-18; the same lanes are now verified.
         let snivy = try card("bw1-1", in: snapshot)
         XCTAssertEqual(Set(snivy.catalogVariants), [.normal, .reverse])
@@ -212,15 +241,19 @@ final class PokemonFinishEvidenceTests: XCTestCase {
                 XCTAssertEqual(Set(rows.compactMap(\.masterSetVariant)), expected, id)
                 let evidence = IdentifiedCard.pokemon(card, setCode: entry.set.code).variantEvidence
                 XCTAssertEqual(Set(VariantResolver.options(for: evidence)), expected, id)
+                // A card is verified exactly when it has a certificate, and then the finishes match it.
+                if let certified = PokemonFinishCoverage.variants(cardID: id) {
+                    XCTAssertEqual(Set(certified), expected, id)
+                    XCTAssertTrue(evidence.physicalCoverageVerified, id)
+                } else {
+                    XCTAssertFalse(evidence.physicalCoverageVerified, id)
+                }
                 if id == "xy8-146a" {
                     // The 2026-11-20c certificate corroborates both finishes against
                     // Alternate Art Promos product 177166, outside BREAKthrough's group.
-                    XCTAssertEqual(Set(PokemonFinishCoverage.certified[id] ?? []), expected, id)
                     XCTAssertTrue(evidence.physicalCoverageVerified, id)
                     XCTAssertEqual(VariantResolver.resolve(evidence),
                                    .needsChoice(options: [.normal, .holo], lockDidNotApply: nil), id)
-                } else {
-                    XCTAssertFalse(evidence.physicalCoverageVerified, id)
                 }
             }
         }
@@ -560,6 +593,10 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testStaleResolvedCacheAndProviderPayloadCannotEraseMinimum() async throws {
+        try await withSampleMinimums { try await assertStaleResolvedCacheCannotEraseMinimum() }
+    }
+
+    private func assertStaleResolvedCacheCannotEraseMinimum() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
         // Current format with stale finish evidence: no coverage field,
@@ -631,6 +668,25 @@ final class PokemonFinishEvidenceTests: XCTestCase {
 
     @MainActor
     func testSyntheticHoldingsKeepExplicitAndInferredDecisionsAfterReopen() async throws {
+        // No certificates: the minimum safety net never rewrites a stored finish.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            try await assertSyntheticHoldingsKeepTheirNormal()
+        }
+    }
+
+    @MainActor
+    func testCertifiedHoloOnlyFinishLeavesEveryStoredNormalForTheOwner() async throws {
+        // A sample certificate saying these four cards are holo only. A stored Normal outside
+        // the certified list waits for the person holding the card, whoever chose it:
+        // a person's pick, an import, a lock and the app's own choice all stay Normal.
+        let certificate = Dictionary(uniqueKeysWithValues: (1...4).map { ("dv1-\($0)", [PhysicalVariant.holo]) })
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue(certificate) {
+            try await assertSyntheticHoldingsKeepTheirNormal()
+        }
+    }
+
+    @MainActor
+    private func assertSyntheticHoldingsKeepTheirNormal() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -650,7 +706,7 @@ final class PokemonFinishEvidenceTests: XCTestCase {
                 source: resolution == .imported ? .csvImport : .scan, quantity: index + 1)
         }
         let beforeRows = try container.mainContext.fetch(FetchDescriptor<CollectedCard>())
-        let before = Dictionary(uniqueKeysWithValues: beforeRows.map { ($0.collectionKey, ($0.quantity, $0.variantResolutionRaw)) })
+        let before = Dictionary(uniqueKeysWithValues: beforeRows.map { ($0.providerID, ($0.quantity, $0.variantResolutionRaw)) })
         let activities = try container.mainContext.fetchCount(FetchDescriptor<CollectionActivity>())
         let events = try container.mainContext.fetchCount(FetchDescriptor<InventoryEvent>())
         try container.mainContext.save()
@@ -660,23 +716,37 @@ final class PokemonFinishEvidenceTests: XCTestCase {
             guard let card = resolvedCards[printing.printingID] else { throw URLError(.resourceUnavailable) }
             return card
         }
+        var repaired = 0
         for _ in 0..<2 {
             let outcome = await worker.run(.init(usesPriceFallback: false, includeImported: true,
                 forceUnsupportedRetry: true, sortOldestFirst: false, maximumTargetCount: nil,
                 markRecentlyCheckedIfEmpty: false), progress: { _ in }, shouldContinue: nil)
             guard case let .completed(result) = outcome else { return XCTFail("Synthetic refresh must complete") }
-            XCTAssertEqual(result.repairedFinishes, 0)
+            repaired += result.repairedFinishes
         }
+        XCTAssertEqual(repaired, 0)
         let reopened = try ModelContainer(for: CollectionStorageModelSchema.full, configurations: [config])
         let rows = try reopened.mainContext.fetch(FetchDescriptor<CollectedCard>())
         XCTAssertEqual(rows.count, 4)
         for row in rows {
-            XCTAssertEqual(row.variantID, "normal")
-            XCTAssertEqual(row.quantity, before[row.collectionKey]?.0)
-            XCTAssertEqual(row.variantResolutionRaw, before[row.collectionKey]?.1)
+            XCTAssertEqual(row.variantID, "normal", row.providerID)
+            XCTAssertEqual(row.quantity, before[row.providerID]?.0, row.providerID)
+            XCTAssertEqual(row.variantResolutionRaw, before[row.providerID]?.1, row.providerID)
+            XCTAssertNil(row.pendingCatalogFinishID, row.providerID)
         }
         XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<CollectionActivity>()), activities)
         XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<InventoryEvent>()), events)
+
+        // Nor does a refresh a day later, which is when a pending finish change would apply.
+        let targets = try PriceRefreshTargets.make(context: reopened.mainContext,
+                                                   usesPriceFallback: false, includeImported: true)
+        for row in rows {
+            let card = try XCTUnwrap(cards[row.providerID])
+            let later = PokemonFinishReconciliation.assess(targets: targets, card: card, rows: [row],
+                refreshID: UUID(), at: Date.now.addingTimeInterval(25 * 60 * 60))
+            XCTAssertTrue(later.repairs.isEmpty, row.providerID)
+            XCTAssertTrue(later.pendingPatches.isEmpty, row.providerID)
+        }
     }
 }
 

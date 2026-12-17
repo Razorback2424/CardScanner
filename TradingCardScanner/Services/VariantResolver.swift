@@ -225,6 +225,18 @@ enum PokemonFinishMinimumCatalog {
 
     static let setIDs = Set(entries.values.map(\.setID)).union(legacyEntries.values.map(\.setID))
 
+    #if DEBUG
+    /// A test's own minimum rows, in place of the bundled table, for that task only.
+    @TaskLocal static var entriesForTesting: [String: Entry]?
+    #endif
+
+    private static func entry(cardID: String) -> Entry? {
+        #if DEBUG
+        if let entriesForTesting { return entriesForTesting[cardID] }
+        #endif
+        return entries[cardID]
+    }
+
     static func isUnnumbered(cardID: String) -> Bool {
         legacyEntries[cardID]?.isUnnumbered == true || PokemonReviewedEnergyCatalog.isUnnumbered(providerID: cardID)
     }
@@ -236,7 +248,7 @@ enum PokemonFinishMinimumCatalog {
 
     static func minimum(cardID: String) -> Entry? {
         guard PokemonFinishCoverage.variants(cardID: cardID) == nil else { return nil }
-        return entries[cardID]
+        return entry(cardID: cardID)
     }
 
     static func retainingMinimum(cardID: String, variants: [PhysicalVariant]) -> [PhysicalVariant] {
@@ -261,7 +273,7 @@ enum PokemonFinishMinimumCatalog {
 
     static func normalNeedsReview(cardID: String) -> Bool {
         if PokemonFinishCoverage.variants(cardID: cardID)?.contains(.normal) == true { return false }
-        return legacyEntries[cardID]?.normalNeedsReview == true || entries[cardID]?.normalNeedsReview == true
+        return legacyEntries[cardID]?.normalNeedsReview == true || entry(cardID: cardID)?.normalNeedsReview == true
     }
 
 }
