@@ -1,0 +1,6645 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-17-fossil-museum",
+  "setID": "sv10.5w",
+  "setName": "White Flare",
+  "tcgplayerGroupID": 24326,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-17T13:54:56+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/a0cf37d41e4b8c78.json": "b7bf885eb0557f7544a1b21f0f257881b355109339dd957e5dad11465717f2fc"
+  },
+  "finishEvidenceSHA256": "58c3c017bd1eedd42f1412eb345ecf0ec08489b691949ef1db61d49a2ee01022",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24326/products",
+      "sha256": "ef8dc9ee23deb3ad8845e050094b97e00c7052b9a249ca2c7a733f184b45b361"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24326/prices",
+      "sha256": "b8cf8c8a5f4a13a17b2a69cb77d79a480b90b8c10c28142dc1b8c3cea6143b25"
+    },
+    "consulted-1861-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1861/products",
+      "sha256": "b6d32e0beb81b95caa6857712706aaf69985c835eacddcf1ba9fa9d092842b87"
+    },
+    "consulted-1861-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1861/prices",
+      "sha256": "e1720b426b055f0aada2f8b6106577ab284e1f30c83c8984eadc9918e0f3e076"
+    },
+    "consulted-2374-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/products",
+      "sha256": "c04fafc46d26bf3c2cc2c1a5aac2947ce119937d3f34f5f4c1590dbe4dd5b549"
+    },
+    "consulted-2374-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/prices",
+      "sha256": "956370010a7669eaff019d1920d332a053ec0cc34ac6e6a3dae02e90756e5d1d"
+    },
+    "consulted-2545-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2545/products",
+      "sha256": "c8a840473a9d2b695b918f78986502a26b29ce72c199469e4d42c9d16201793b"
+    },
+    "consulted-2545-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2545/prices",
+      "sha256": "ade85bc72d0665d8792e610e8a6c63846ae26bda1ad7558dd6ff23d2e7f0b04b"
+    },
+    "consulted-22872-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/22872/products",
+      "sha256": "7ea8ed5268b1ee1f7f8f48cf08c495ab99e399c90c29e7941c3e965850514ccd"
+    },
+    "consulted-22872-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/22872/prices",
+      "sha256": "b52cfa72299743fd57ea8fb6161937d53c56ff2c5cccaec0c140a22877ff92cf"
+    }
+  },
+  "cards": {
+    "sv10.5w-001": {
+      "number": "001",
+      "name": "Sewaddle",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642116,
+          "name": "Sewaddle",
+          "number": "001/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642290,
+          "name": "Sewaddle (Master Ball Pattern)",
+          "number": "001/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642362,
+          "name": "Sewaddle (Poke Ball Pattern)",
+          "number": "001/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-002": {
+      "number": "002",
+      "name": "Swadloon",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642117,
+          "name": "Swadloon",
+          "number": "002/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642291,
+          "name": "Swadloon (Master Ball Pattern)",
+          "number": "002/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642363,
+          "name": "Swadloon (Poke Ball Pattern)",
+          "number": "002/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-003": {
+      "number": "003",
+      "name": "Leavanny",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642118,
+          "name": "Leavanny",
+          "number": "003/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642292,
+          "name": "Leavanny (Master Ball Pattern)",
+          "number": "003/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642364,
+          "name": "Leavanny (Poke Ball Pattern)",
+          "number": "003/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-004": {
+      "number": "004",
+      "name": "Cottonee",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642119,
+          "name": "Cottonee",
+          "number": "004/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642293,
+          "name": "Cottonee (Master Ball Pattern)",
+          "number": "004/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642365,
+          "name": "Cottonee (Poke Ball Pattern)",
+          "number": "004/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-005": {
+      "number": "005",
+      "name": "Whimsicott ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642120,
+          "name": "Whimsicott ex",
+          "number": "005/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-006": {
+      "number": "006",
+      "name": "Deerling",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642121,
+          "name": "Deerling",
+          "number": "006/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642294,
+          "name": "Deerling (Master Ball Pattern)",
+          "number": "006/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642366,
+          "name": "Deerling (Poke Ball Pattern)",
+          "number": "006/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-007": {
+      "number": "007",
+      "name": "Sawsbuck",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642122,
+          "name": "Sawsbuck",
+          "number": "007/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642295,
+          "name": "Sawsbuck (Master Ball Pattern)",
+          "number": "007/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642367,
+          "name": "Sawsbuck (Poke Ball Pattern)",
+          "number": "007/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-008": {
+      "number": "008",
+      "name": "Shelmet",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642123,
+          "name": "Shelmet",
+          "number": "008/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642296,
+          "name": "Shelmet (Master Ball Pattern)",
+          "number": "008/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642368,
+          "name": "Shelmet (Poke Ball Pattern)",
+          "number": "008/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-009": {
+      "number": "009",
+      "name": "Accelgor",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642124,
+          "name": "Accelgor",
+          "number": "009/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642297,
+          "name": "Accelgor (Master Ball Pattern)",
+          "number": "009/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642369,
+          "name": "Accelgor (Poke Ball Pattern)",
+          "number": "009/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-010": {
+      "number": "010",
+      "name": "Virizion",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642125,
+          "name": "Virizion",
+          "number": "010/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642298,
+          "name": "Virizion (Master Ball Pattern)",
+          "number": "010/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642370,
+          "name": "Virizion (Poke Ball Pattern)",
+          "number": "010/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-011": {
+      "number": "011",
+      "name": "Tepig",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642126,
+          "name": "Tepig",
+          "number": "011/086",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642299,
+          "name": "Tepig (Master Ball Pattern)",
+          "number": "011/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642371,
+          "name": "Tepig (Poke Ball Pattern)",
+          "number": "011/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sv10.5w-012": {
+      "number": "012",
+      "name": "Pignite",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642127,
+          "name": "Pignite",
+          "number": "012/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642300,
+          "name": "Pignite (Master Ball Pattern)",
+          "number": "012/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642372,
+          "name": "Pignite (Poke Ball Pattern)",
+          "number": "012/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-013": {
+      "number": "013",
+      "name": "Emboar",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642128,
+          "name": "Emboar",
+          "number": "013/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642301,
+          "name": "Emboar (Master Ball Pattern)",
+          "number": "013/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642373,
+          "name": "Emboar (Poke Ball Pattern)",
+          "number": "013/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-014": {
+      "number": "014",
+      "name": "Pansear",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642129,
+          "name": "Pansear",
+          "number": "014/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642302,
+          "name": "Pansear (Master Ball Pattern)",
+          "number": "014/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642374,
+          "name": "Pansear (Poke Ball Pattern)",
+          "number": "014/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-015": {
+      "number": "015",
+      "name": "Simisear",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642130,
+          "name": "Simisear",
+          "number": "015/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642303,
+          "name": "Simisear (Master Ball Pattern)",
+          "number": "015/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642375,
+          "name": "Simisear (Poke Ball Pattern)",
+          "number": "015/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-016": {
+      "number": "016",
+      "name": "Litwick",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642464,
+          "name": "Litwick",
+          "number": "016/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642637,
+          "name": "Litwick (Master Ball Pattern)",
+          "number": "016/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642709,
+          "name": "Litwick (Poke Ball Pattern)",
+          "number": "016/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-017": {
+      "number": "017",
+      "name": "Lampent",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642465,
+          "name": "Lampent",
+          "number": "017/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642638,
+          "name": "Lampent (Master Ball Pattern)",
+          "number": "017/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642710,
+          "name": "Lampent (Poke Ball Pattern)",
+          "number": "017/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-018": {
+      "number": "018",
+      "name": "Chandelure",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642466,
+          "name": "Chandelure",
+          "number": "018/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642639,
+          "name": "Chandelure (Master Ball Pattern)",
+          "number": "018/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642711,
+          "name": "Chandelure (Poke Ball Pattern)",
+          "number": "018/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-019": {
+      "number": "019",
+      "name": "Heatmor",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642131,
+          "name": "Heatmor",
+          "number": "019/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642304,
+          "name": "Heatmor (Master Ball Pattern)",
+          "number": "019/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642376,
+          "name": "Heatmor (Poke Ball Pattern)",
+          "number": "019/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-020": {
+      "number": "020",
+      "name": "Reshiram ex",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642132,
+          "name": "Reshiram ex",
+          "number": "020/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sv10.5w-021": {
+      "number": "021",
+      "name": "Oshawott",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642133,
+          "name": "Oshawott",
+          "number": "021/086",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642305,
+          "name": "Oshawott (Master Ball Pattern)",
+          "number": "021/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642377,
+          "name": "Oshawott (Poke Ball Pattern)",
+          "number": "021/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sv10.5w-022": {
+      "number": "022",
+      "name": "Dewott",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642134,
+          "name": "Dewott",
+          "number": "022/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642306,
+          "name": "Dewott (Master Ball Pattern)",
+          "number": "022/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642378,
+          "name": "Dewott (Poke Ball Pattern)",
+          "number": "022/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-023": {
+      "number": "023",
+      "name": "Samurott",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642135,
+          "name": "Samurott",
+          "number": "023/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642307,
+          "name": "Samurott (Master Ball Pattern)",
+          "number": "023/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642379,
+          "name": "Samurott (Poke Ball Pattern)",
+          "number": "023/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-024": {
+      "number": "024",
+      "name": "Basculin",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642136,
+          "name": "Basculin",
+          "number": "024/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642308,
+          "name": "Basculin (Master Ball Pattern)",
+          "number": "024/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642380,
+          "name": "Basculin (Poke Ball Pattern)",
+          "number": "024/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-025": {
+      "number": "025",
+      "name": "Ducklett",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642137,
+          "name": "Ducklett",
+          "number": "025/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642309,
+          "name": "Ducklett (Master Ball Pattern)",
+          "number": "025/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642381,
+          "name": "Ducklett (Poke Ball Pattern)",
+          "number": "025/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-026": {
+      "number": "026",
+      "name": "Swanna",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642138,
+          "name": "Swanna",
+          "number": "026/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642310,
+          "name": "Swanna (Master Ball Pattern)",
+          "number": "026/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642382,
+          "name": "Swanna (Poke Ball Pattern)",
+          "number": "026/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-027": {
+      "number": "027",
+      "name": "Vanillite",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642139,
+          "name": "Vanillite",
+          "number": "027/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642311,
+          "name": "Vanillite (Master Ball Pattern)",
+          "number": "027/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642383,
+          "name": "Vanillite (Poke Ball Pattern)",
+          "number": "027/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-028": {
+      "number": "028",
+      "name": "Vanillish",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642140,
+          "name": "Vanillish",
+          "number": "028/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642312,
+          "name": "Vanillish (Master Ball Pattern)",
+          "number": "028/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642384,
+          "name": "Vanillish (Poke Ball Pattern)",
+          "number": "028/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-029": {
+      "number": "029",
+      "name": "Vanilluxe",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642141,
+          "name": "Vanilluxe",
+          "number": "029/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642313,
+          "name": "Vanilluxe (Master Ball Pattern)",
+          "number": "029/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642385,
+          "name": "Vanilluxe (Poke Ball Pattern)",
+          "number": "029/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-030": {
+      "number": "030",
+      "name": "Keldeo ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642142,
+          "name": "Keldeo ex",
+          "number": "030/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-031": {
+      "number": "031",
+      "name": "Blitzle",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642143,
+          "name": "Blitzle",
+          "number": "031/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642314,
+          "name": "Blitzle (Master Ball Pattern)",
+          "number": "031/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642386,
+          "name": "Blitzle (Poke Ball Pattern)",
+          "number": "031/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-032": {
+      "number": "032",
+      "name": "Zebstrika",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642144,
+          "name": "Zebstrika",
+          "number": "032/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642315,
+          "name": "Zebstrika (Master Ball Pattern)",
+          "number": "032/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642387,
+          "name": "Zebstrika (Poke Ball Pattern)",
+          "number": "032/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-033": {
+      "number": "033",
+      "name": "Joltik",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642145,
+          "name": "Joltik",
+          "number": "033/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642316,
+          "name": "Joltik (Master Ball Pattern)",
+          "number": "033/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642388,
+          "name": "Joltik (Poke Ball Pattern)",
+          "number": "033/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-034": {
+      "number": "034",
+      "name": "Galvantula",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642146,
+          "name": "Galvantula",
+          "number": "034/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642317,
+          "name": "Galvantula (Master Ball Pattern)",
+          "number": "034/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642389,
+          "name": "Galvantula (Poke Ball Pattern)",
+          "number": "034/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-035": {
+      "number": "035",
+      "name": "Stunfisk",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642147,
+          "name": "Stunfisk",
+          "number": "035/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642318,
+          "name": "Stunfisk (Master Ball Pattern)",
+          "number": "035/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642390,
+          "name": "Stunfisk (Poke Ball Pattern)",
+          "number": "035/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-036": {
+      "number": "036",
+      "name": "Woobat",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642148,
+          "name": "Woobat",
+          "number": "036/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642319,
+          "name": "Woobat (Master Ball Pattern)",
+          "number": "036/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642391,
+          "name": "Woobat (Poke Ball Pattern)",
+          "number": "036/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-037": {
+      "number": "037",
+      "name": "Swoobat",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642149,
+          "name": "Swoobat",
+          "number": "037/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642320,
+          "name": "Swoobat (Master Ball Pattern)",
+          "number": "037/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642392,
+          "name": "Swoobat (Poke Ball Pattern)",
+          "number": "037/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-038": {
+      "number": "038",
+      "name": "Sigilyph",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642150,
+          "name": "Sigilyph",
+          "number": "038/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642321,
+          "name": "Sigilyph (Master Ball Pattern)",
+          "number": "038/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642393,
+          "name": "Sigilyph (Poke Ball Pattern)",
+          "number": "038/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-039": {
+      "number": "039",
+      "name": "Yamask",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642151,
+          "name": "Yamask",
+          "number": "039/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642322,
+          "name": "Yamask (Master Ball Pattern)",
+          "number": "039/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642394,
+          "name": "Yamask (Poke Ball Pattern)",
+          "number": "039/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-040": {
+      "number": "040",
+      "name": "Cofagrigus",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642152,
+          "name": "Cofagrigus",
+          "number": "040/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642323,
+          "name": "Cofagrigus (Master Ball Pattern)",
+          "number": "040/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642395,
+          "name": "Cofagrigus (Poke Ball Pattern)",
+          "number": "040/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-041": {
+      "number": "041",
+      "name": "Gothita",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642153,
+          "name": "Gothita",
+          "number": "041/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642324,
+          "name": "Gothita (Master Ball Pattern)",
+          "number": "041/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642396,
+          "name": "Gothita (Poke Ball Pattern)",
+          "number": "041/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-042": {
+      "number": "042",
+      "name": "Gothorita",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642154,
+          "name": "Gothorita",
+          "number": "042/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642325,
+          "name": "Gothorita (Master Ball Pattern)",
+          "number": "042/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642397,
+          "name": "Gothorita (Poke Ball Pattern)",
+          "number": "042/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-043": {
+      "number": "043",
+      "name": "Gothitelle",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642155,
+          "name": "Gothitelle",
+          "number": "043/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642326,
+          "name": "Gothitelle (Master Ball Pattern)",
+          "number": "043/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642398,
+          "name": "Gothitelle (Poke Ball Pattern)",
+          "number": "043/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-044": {
+      "number": "044",
+      "name": "Frillish",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642156,
+          "name": "Frillish",
+          "number": "044/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642327,
+          "name": "Frillish (Master Ball Pattern)",
+          "number": "044/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642399,
+          "name": "Frillish (Poke Ball Pattern)",
+          "number": "044/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-045": {
+      "number": "045",
+      "name": "Jellicent ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642157,
+          "name": "Jellicent ex",
+          "number": "045/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-046": {
+      "number": "046",
+      "name": "Roggenrola",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642158,
+          "name": "Roggenrola",
+          "number": "046/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642328,
+          "name": "Roggenrola (Master Ball Pattern)",
+          "number": "046/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642400,
+          "name": "Roggenrola (Poke Ball Pattern)",
+          "number": "046/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-047": {
+      "number": "047",
+      "name": "Boldore",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642159,
+          "name": "Boldore",
+          "number": "047/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642329,
+          "name": "Boldore (Master Ball Pattern)",
+          "number": "047/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642401,
+          "name": "Boldore (Poke Ball Pattern)",
+          "number": "047/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-048": {
+      "number": "048",
+      "name": "Gigalith",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642160,
+          "name": "Gigalith",
+          "number": "048/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642330,
+          "name": "Gigalith (Master Ball Pattern)",
+          "number": "048/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642402,
+          "name": "Gigalith (Poke Ball Pattern)",
+          "number": "048/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-049": {
+      "number": "049",
+      "name": "Sawk",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642161,
+          "name": "Sawk",
+          "number": "049/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642331,
+          "name": "Sawk (Master Ball Pattern)",
+          "number": "049/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642403,
+          "name": "Sawk (Poke Ball Pattern)",
+          "number": "049/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-050": {
+      "number": "050",
+      "name": "Archen",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642162,
+          "name": "Archen",
+          "number": "050/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642332,
+          "name": "Archen (Master Ball Pattern)",
+          "number": "050/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642404,
+          "name": "Archen (Poke Ball Pattern)",
+          "number": "050/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-051": {
+      "number": "051",
+      "name": "Archeops",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|holo|fossil-museum|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|holo|fossil-museum|",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642163,
+          "name": "Archeops",
+          "number": "051/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642333,
+          "name": "Archeops (Master Ball Pattern)",
+          "number": "051/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642405,
+          "name": "Archeops (Poke Ball Pattern)",
+          "number": "051/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sv10.5w-052": {
+      "number": "052",
+      "name": "Mienfoo",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642164,
+          "name": "Mienfoo",
+          "number": "052/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642334,
+          "name": "Mienfoo (Master Ball Pattern)",
+          "number": "052/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642406,
+          "name": "Mienfoo (Poke Ball Pattern)",
+          "number": "052/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-053": {
+      "number": "053",
+      "name": "Mienshao",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642165,
+          "name": "Mienshao",
+          "number": "053/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642335,
+          "name": "Mienshao (Master Ball Pattern)",
+          "number": "053/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642407,
+          "name": "Mienshao (Poke Ball Pattern)",
+          "number": "053/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-054": {
+      "number": "054",
+      "name": "Terrakion",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642166,
+          "name": "Terrakion",
+          "number": "054/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642336,
+          "name": "Terrakion (Master Ball Pattern)",
+          "number": "054/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642408,
+          "name": "Terrakion (Poke Ball Pattern)",
+          "number": "054/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-055": {
+      "number": "055",
+      "name": "Purrloin",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642167,
+          "name": "Purrloin",
+          "number": "055/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642337,
+          "name": "Purrloin (Master Ball Pattern)",
+          "number": "055/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642409,
+          "name": "Purrloin (Poke Ball Pattern)",
+          "number": "055/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-056": {
+      "number": "056",
+      "name": "Liepard",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642168,
+          "name": "Liepard",
+          "number": "056/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642338,
+          "name": "Liepard (Master Ball Pattern)",
+          "number": "056/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642410,
+          "name": "Liepard (Poke Ball Pattern)",
+          "number": "056/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-057": {
+      "number": "057",
+      "name": "Scraggy",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642169,
+          "name": "Scraggy",
+          "number": "057/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642339,
+          "name": "Scraggy (Master Ball Pattern)",
+          "number": "057/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642411,
+          "name": "Scraggy (Poke Ball Pattern)",
+          "number": "057/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-058": {
+      "number": "058",
+      "name": "Scrafty",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642170,
+          "name": "Scrafty",
+          "number": "058/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642340,
+          "name": "Scrafty (Master Ball Pattern)",
+          "number": "058/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642412,
+          "name": "Scrafty (Poke Ball Pattern)",
+          "number": "058/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-059": {
+      "number": "059",
+      "name": "Trubbish",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642171,
+          "name": "Trubbish",
+          "number": "059/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642341,
+          "name": "Trubbish (Master Ball Pattern)",
+          "number": "059/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642413,
+          "name": "Trubbish (Poke Ball Pattern)",
+          "number": "059/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-060": {
+      "number": "060",
+      "name": "Garbodor",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642172,
+          "name": "Garbodor",
+          "number": "060/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642342,
+          "name": "Garbodor (Master Ball Pattern)",
+          "number": "060/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642414,
+          "name": "Garbodor (Poke Ball Pattern)",
+          "number": "060/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-061": {
+      "number": "061",
+      "name": "Zorua",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642173,
+          "name": "Zorua",
+          "number": "061/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642343,
+          "name": "Zorua (Master Ball Pattern)",
+          "number": "061/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642415,
+          "name": "Zorua (Poke Ball Pattern)",
+          "number": "061/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-062": {
+      "number": "062",
+      "name": "Zoroark",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|holo|set-logo|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|holo|set-logo|",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642174,
+          "name": "Zoroark",
+          "number": "062/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642344,
+          "name": "Zoroark (Master Ball Pattern)",
+          "number": "062/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642416,
+          "name": "Zoroark (Poke Ball Pattern)",
+          "number": "062/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sv10.5w-063": {
+      "number": "063",
+      "name": "Vullaby",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642512,
+          "name": "Vullaby",
+          "number": "063/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642681,
+          "name": "Vullaby (Master Ball Pattern)",
+          "number": "063/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642754,
+          "name": "Vullaby (Poke Ball Pattern)",
+          "number": "063/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-064": {
+      "number": "064",
+      "name": "Mandibuzz",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642513,
+          "name": "Mandibuzz",
+          "number": "064/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642682,
+          "name": "Mandibuzz (Master Ball Pattern)",
+          "number": "064/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642755,
+          "name": "Mandibuzz (Poke Ball Pattern)",
+          "number": "064/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-065": {
+      "number": "065",
+      "name": "Deino",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642175,
+          "name": "Deino",
+          "number": "065/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642345,
+          "name": "Deino (Master Ball Pattern)",
+          "number": "065/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642417,
+          "name": "Deino (Poke Ball Pattern)",
+          "number": "065/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-066": {
+      "number": "066",
+      "name": "Zweilous",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642176,
+          "name": "Zweilous",
+          "number": "066/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642346,
+          "name": "Zweilous (Master Ball Pattern)",
+          "number": "066/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642418,
+          "name": "Zweilous (Poke Ball Pattern)",
+          "number": "066/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-067": {
+      "number": "067",
+      "name": "Hydreigon ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642177,
+          "name": "Hydreigon ex",
+          "number": "067/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-068": {
+      "number": "068",
+      "name": "Ferroseed",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642178,
+          "name": "Ferroseed",
+          "number": "068/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642347,
+          "name": "Ferroseed (Master Ball Pattern)",
+          "number": "068/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642419,
+          "name": "Ferroseed (Poke Ball Pattern)",
+          "number": "068/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-069": {
+      "number": "069",
+      "name": "Ferrothorn",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642179,
+          "name": "Ferrothorn",
+          "number": "069/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642348,
+          "name": "Ferrothorn (Master Ball Pattern)",
+          "number": "069/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642420,
+          "name": "Ferrothorn (Poke Ball Pattern)",
+          "number": "069/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-070": {
+      "number": "070",
+      "name": "Durant",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642183,
+          "name": "Durant",
+          "number": "070/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642352,
+          "name": "Durant (Master Ball Pattern)",
+          "number": "070/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642424,
+          "name": "Durant (Poke Ball Pattern)",
+          "number": "070/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-071": {
+      "number": "071",
+      "name": "Druddigon",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642184,
+          "name": "Druddigon",
+          "number": "071/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642353,
+          "name": "Druddigon (Master Ball Pattern)",
+          "number": "071/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642425,
+          "name": "Druddigon (Poke Ball Pattern)",
+          "number": "071/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-072": {
+      "number": "072",
+      "name": "Patrat",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642185,
+          "name": "Patrat",
+          "number": "072/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642354,
+          "name": "Patrat (Master Ball Pattern)",
+          "number": "072/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642426,
+          "name": "Patrat (Poke Ball Pattern)",
+          "number": "072/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-073": {
+      "number": "073",
+      "name": "Watchog",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642186,
+          "name": "Watchog",
+          "number": "073/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642355,
+          "name": "Watchog (Master Ball Pattern)",
+          "number": "073/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642427,
+          "name": "Watchog (Poke Ball Pattern)",
+          "number": "073/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-074": {
+      "number": "074",
+      "name": "Lillipup",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642187,
+          "name": "Lillipup",
+          "number": "074/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642356,
+          "name": "Lillipup (Master Ball Pattern)",
+          "number": "074/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642428,
+          "name": "Lillipup (Poke Ball Pattern)",
+          "number": "074/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-075": {
+      "number": "075",
+      "name": "Herdier",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642188,
+          "name": "Herdier",
+          "number": "075/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642357,
+          "name": "Herdier (Master Ball Pattern)",
+          "number": "075/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642429,
+          "name": "Herdier (Poke Ball Pattern)",
+          "number": "075/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-076": {
+      "number": "076",
+      "name": "Stoutland",
+      "checklist": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642189,
+          "name": "Stoutland",
+          "number": "076/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642358,
+          "name": "Stoutland (Master Ball Pattern)",
+          "number": "076/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642430,
+          "name": "Stoutland (Poke Ball Pattern)",
+          "number": "076/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-077": {
+      "number": "077",
+      "name": "Bouffalant ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642190,
+          "name": "Bouffalant ex",
+          "number": "077/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-078": {
+      "number": "078",
+      "name": "Tornadus",
+      "checklist": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642193,
+          "name": "Tornadus",
+          "number": "078/086",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642361,
+          "name": "Tornadus (Master Ball Pattern)",
+          "number": "078/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 642433,
+          "name": "Tornadus (Poke Ball Pattern)",
+          "number": "078/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-079": {
+      "number": "079",
+      "name": "Antique Plume Fossil",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642196,
+          "name": "Antique Plume Fossil",
+          "number": "079/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 645192,
+          "name": "Antique Plume Fossil (Poke Ball Pattern)",
+          "number": "079/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-080": {
+      "number": "080",
+      "name": "Brave Bangle",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642197,
+          "name": "Brave Bangle",
+          "number": "080/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 642434,
+          "name": "Brave Bangle (Poke Ball Pattern)",
+          "number": "080/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-081": {
+      "number": "081",
+      "name": "Cheren",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642199,
+          "name": "Cheren",
+          "number": "081/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 645196,
+          "name": "Cheren (Poke Ball Pattern)",
+          "number": "081/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-082": {
+      "number": "082",
+      "name": "Energy Retrieval",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642194,
+          "name": "Energy Retrieval",
+          "number": "082/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 644831,
+          "name": "Energy Retrieval (Poke Ball Pattern)",
+          "number": "082/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-083": {
+      "number": "083",
+      "name": "Harlequin",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642198,
+          "name": "Harlequin",
+          "number": "083/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 645195,
+          "name": "Harlequin (Poke Ball Pattern)",
+          "number": "083/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-084": {
+      "number": "084",
+      "name": "Hilda",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642200,
+          "name": "Hilda",
+          "number": "084/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 645189,
+          "name": "Hilda (Poke Ball Pattern)",
+          "number": "084/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-085": {
+      "number": "085",
+      "name": "Tool Scrapper",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642195,
+          "name": "Tool Scrapper",
+          "number": "085/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 645190,
+          "name": "Tool Scrapper (Poke Ball Pattern)",
+          "number": "085/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-086": {
+      "number": "086",
+      "name": "Ignition Energy",
+      "checklist": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokeBall",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 642201,
+          "name": "Ignition Energy",
+          "number": "086/086",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 644832,
+          "name": "Ignition Energy (Poke Ball Pattern)",
+          "number": "086/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-087": {
+      "number": "087",
+      "name": "Sewaddle",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642202,
+          "name": "Sewaddle - 087/086",
+          "number": "087/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-088": {
+      "number": "088",
+      "name": "Swadloon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642203,
+          "name": "Swadloon - 088/086",
+          "number": "088/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-089": {
+      "number": "089",
+      "name": "Leavanny",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642204,
+          "name": "Leavanny - 089/086",
+          "number": "089/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-090": {
+      "number": "090",
+      "name": "Cottonee",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642205,
+          "name": "Cottonee - 090/086",
+          "number": "090/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-091": {
+      "number": "091",
+      "name": "Deerling",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642206,
+          "name": "Deerling - 091/086",
+          "number": "091/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-092": {
+      "number": "092",
+      "name": "Sawsbuck",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642207,
+          "name": "Sawsbuck - 092/086",
+          "number": "092/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-093": {
+      "number": "093",
+      "name": "Shelmet",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642208,
+          "name": "Shelmet - 093/086",
+          "number": "093/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-094": {
+      "number": "094",
+      "name": "Accelgor",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642209,
+          "name": "Accelgor - 094/086",
+          "number": "094/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-095": {
+      "number": "095",
+      "name": "Virizion",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642210,
+          "name": "Virizion - 095/086",
+          "number": "095/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-096": {
+      "number": "096",
+      "name": "Tepig",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642211,
+          "name": "Tepig - 096/086",
+          "number": "096/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-097": {
+      "number": "097",
+      "name": "Pignite",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642212,
+          "name": "Pignite - 097/086",
+          "number": "097/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-098": {
+      "number": "098",
+      "name": "Emboar",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642213,
+          "name": "Emboar - 098/086",
+          "number": "098/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-099": {
+      "number": "099",
+      "name": "Pansear",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642214,
+          "name": "Pansear - 099/086",
+          "number": "099/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-100": {
+      "number": "100",
+      "name": "Simisear",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642215,
+          "name": "Simisear - 100/086",
+          "number": "100/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-101": {
+      "number": "101",
+      "name": "Litwick",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642549,
+          "name": "Litwick - 101/086",
+          "number": "101/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-102": {
+      "number": "102",
+      "name": "Lampent",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642550,
+          "name": "Lampent - 102/086",
+          "number": "102/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-103": {
+      "number": "103",
+      "name": "Chandelure",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642551,
+          "name": "Chandelure - 103/086",
+          "number": "103/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-104": {
+      "number": "104",
+      "name": "Heatmor",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642216,
+          "name": "Heatmor - 104/086",
+          "number": "104/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-105": {
+      "number": "105",
+      "name": "Oshawott",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642217,
+          "name": "Oshawott - 105/086",
+          "number": "105/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-106": {
+      "number": "106",
+      "name": "Dewott",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642218,
+          "name": "Dewott - 106/086",
+          "number": "106/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-107": {
+      "number": "107",
+      "name": "Samurott",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642219,
+          "name": "Samurott - 107/086",
+          "number": "107/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-108": {
+      "number": "108",
+      "name": "Basculin",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642220,
+          "name": "Basculin - 108/086",
+          "number": "108/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-109": {
+      "number": "109",
+      "name": "Ducklett",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642221,
+          "name": "Ducklett - 109/086",
+          "number": "109/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-110": {
+      "number": "110",
+      "name": "Swanna",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642222,
+          "name": "Swanna - 110/086",
+          "number": "110/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-111": {
+      "number": "111",
+      "name": "Vanillite",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642223,
+          "name": "Vanillite - 111/086",
+          "number": "111/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-112": {
+      "number": "112",
+      "name": "Vanillish",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642224,
+          "name": "Vanillish - 112/086",
+          "number": "112/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-113": {
+      "number": "113",
+      "name": "Vanilluxe",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642225,
+          "name": "Vanilluxe - 113/086",
+          "number": "113/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-114": {
+      "number": "114",
+      "name": "Blitzle",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642226,
+          "name": "Blitzle - 114/086",
+          "number": "114/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-115": {
+      "number": "115",
+      "name": "Zebstrika",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642227,
+          "name": "Zebstrika - 115/086",
+          "number": "115/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-116": {
+      "number": "116",
+      "name": "Joltik",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642228,
+          "name": "Joltik - 116/086",
+          "number": "116/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-117": {
+      "number": "117",
+      "name": "Galvantula",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642229,
+          "name": "Galvantula - 117/086",
+          "number": "117/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-118": {
+      "number": "118",
+      "name": "Stunfisk",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642230,
+          "name": "Stunfisk - 118/086",
+          "number": "118/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-119": {
+      "number": "119",
+      "name": "Woobat",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642231,
+          "name": "Woobat - 119/086",
+          "number": "119/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-120": {
+      "number": "120",
+      "name": "Swoobat",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642232,
+          "name": "Swoobat - 120/086",
+          "number": "120/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-121": {
+      "number": "121",
+      "name": "Sigilyph",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642233,
+          "name": "Sigilyph - 121/086",
+          "number": "121/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-122": {
+      "number": "122",
+      "name": "Yamask",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642234,
+          "name": "Yamask - 122/086",
+          "number": "122/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-123": {
+      "number": "123",
+      "name": "Cofagrigus",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642235,
+          "name": "Cofagrigus - 123/086",
+          "number": "123/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-124": {
+      "number": "124",
+      "name": "Gothita",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642236,
+          "name": "Gothita - 124/086",
+          "number": "124/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-125": {
+      "number": "125",
+      "name": "Gothorita",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642237,
+          "name": "Gothorita - 125/086",
+          "number": "125/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-126": {
+      "number": "126",
+      "name": "Frillish",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642239,
+          "name": "Frillish - 126/086",
+          "number": "126/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-127": {
+      "number": "127",
+      "name": "Roggenrola",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642240,
+          "name": "Roggenrola - 127/086",
+          "number": "127/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-128": {
+      "number": "128",
+      "name": "Boldore",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642241,
+          "name": "Boldore - 128/086",
+          "number": "128/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-129": {
+      "number": "129",
+      "name": "Gigalith",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642242,
+          "name": "Gigalith - 129/086",
+          "number": "129/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-130": {
+      "number": "130",
+      "name": "Sawk",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642243,
+          "name": "Sawk - 130/086",
+          "number": "130/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-131": {
+      "number": "131",
+      "name": "Archen",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642244,
+          "name": "Archen - 131/086",
+          "number": "131/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-132": {
+      "number": "132",
+      "name": "Archeops",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642245,
+          "name": "Archeops - 132/086",
+          "number": "132/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-133": {
+      "number": "133",
+      "name": "Mienfoo",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642246,
+          "name": "Mienfoo - 133/086",
+          "number": "133/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-134": {
+      "number": "134",
+      "name": "Mienshao",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642247,
+          "name": "Mienshao - 134/086",
+          "number": "134/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-135": {
+      "number": "135",
+      "name": "Terrakion",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642248,
+          "name": "Terrakion - 135/086",
+          "number": "135/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-136": {
+      "number": "136",
+      "name": "Purrloin",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642249,
+          "name": "Purrloin - 136/086",
+          "number": "136/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-137": {
+      "number": "137",
+      "name": "Liepard",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642250,
+          "name": "Liepard - 137/086",
+          "number": "137/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-138": {
+      "number": "138",
+      "name": "Scraggy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642251,
+          "name": "Scraggy - 138/086",
+          "number": "138/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-139": {
+      "number": "139",
+      "name": "Scrafty",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642252,
+          "name": "Scrafty - 139/086",
+          "number": "139/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-140": {
+      "number": "140",
+      "name": "Trubbish",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642253,
+          "name": "Trubbish - 140/086",
+          "number": "140/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-141": {
+      "number": "141",
+      "name": "Garbodor",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642254,
+          "name": "Garbodor - 141/086",
+          "number": "141/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-142": {
+      "number": "142",
+      "name": "Zorua",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642255,
+          "name": "Zorua - 142/086",
+          "number": "142/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-143": {
+      "number": "143",
+      "name": "Zoroark",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642256,
+          "name": "Zoroark - 143/086",
+          "number": "143/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-144": {
+      "number": "144",
+      "name": "Vullaby",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642593,
+          "name": "Vullaby - 144/086",
+          "number": "144/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-145": {
+      "number": "145",
+      "name": "Mandibuzz",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642594,
+          "name": "Mandibuzz - 145/086",
+          "number": "145/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-146": {
+      "number": "146",
+      "name": "Deino",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642257,
+          "name": "Deino - 146/086",
+          "number": "146/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-147": {
+      "number": "147",
+      "name": "Zweilous",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642258,
+          "name": "Zweilous - 147/086",
+          "number": "147/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-148": {
+      "number": "148",
+      "name": "Ferroseed",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642259,
+          "name": "Ferroseed - 148/086",
+          "number": "148/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-149": {
+      "number": "149",
+      "name": "Ferrothorn",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642260,
+          "name": "Ferrothorn - 149/086",
+          "number": "149/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-150": {
+      "number": "150",
+      "name": "Durant",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642264,
+          "name": "Durant - 150/086",
+          "number": "150/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-151": {
+      "number": "151",
+      "name": "Druddigon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642265,
+          "name": "Druddigon - 151/086",
+          "number": "151/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-152": {
+      "number": "152",
+      "name": "Patrat",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642266,
+          "name": "Patrat - 152/086",
+          "number": "152/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-153": {
+      "number": "153",
+      "name": "Watchog",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642267,
+          "name": "Watchog - 153/086",
+          "number": "153/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-154": {
+      "number": "154",
+      "name": "Lillipup",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642268,
+          "name": "Lillipup - 154/086",
+          "number": "154/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-155": {
+      "number": "155",
+      "name": "Herdier",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642269,
+          "name": "Herdier - 155/086",
+          "number": "155/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-156": {
+      "number": "156",
+      "name": "Stoutland",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642270,
+          "name": "Stoutland - 156/086",
+          "number": "156/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-157": {
+      "number": "157",
+      "name": "Whimsicott ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642274,
+          "name": "Whimsicott ex - 157/086",
+          "number": "157/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-158": {
+      "number": "158",
+      "name": "Reshiram ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642275,
+          "name": "Reshiram ex - 158/086",
+          "number": "158/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-159": {
+      "number": "159",
+      "name": "Keldeo ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642276,
+          "name": "Keldeo ex - 159/086",
+          "number": "159/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-160": {
+      "number": "160",
+      "name": "Jellicent ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642277,
+          "name": "Jellicent ex - 160/086",
+          "number": "160/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-161": {
+      "number": "161",
+      "name": "Hydreigon ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642278,
+          "name": "Hydreigon ex - 161/086",
+          "number": "161/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-162": {
+      "number": "162",
+      "name": "Bouffalant ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642279,
+          "name": "Bouffalant ex - 162/086",
+          "number": "162/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-163": {
+      "number": "163",
+      "name": "Harlequin",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642280,
+          "name": "Harlequin - 163/086",
+          "number": "163/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-164": {
+      "number": "164",
+      "name": "Hilda",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642281,
+          "name": "Hilda - 164/086",
+          "number": "164/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-165": {
+      "number": "165",
+      "name": "Whimsicott ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642282,
+          "name": "Whimsicott ex - 165/086",
+          "number": "165/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-166": {
+      "number": "166",
+      "name": "Reshiram ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642283,
+          "name": "Reshiram ex - 166/086",
+          "number": "166/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-167": {
+      "number": "167",
+      "name": "Keldeo ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642284,
+          "name": "Keldeo ex - 167/086",
+          "number": "167/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-168": {
+      "number": "168",
+      "name": "Jellicent ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642285,
+          "name": "Jellicent ex - 168/086",
+          "number": "168/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-169": {
+      "number": "169",
+      "name": "Hydreigon ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642286,
+          "name": "Hydreigon ex - 169/086",
+          "number": "169/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-170": {
+      "number": "170",
+      "name": "Bouffalant ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642287,
+          "name": "Bouffalant ex - 170/086",
+          "number": "170/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-171": {
+      "number": "171",
+      "name": "Hilda",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642288,
+          "name": "Hilda - 171/086",
+          "number": "171/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-172": {
+      "number": "172",
+      "name": "Victini",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 644350,
+          "name": "Victini - 172/086",
+          "number": "172/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "sv10.5w-173": {
+      "number": "173",
+      "name": "Reshiram ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 642289,
+          "name": "Reshiram ex - 173/086",
+          "number": "173/086",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards",
+    "24326": "SV: White Flare"
+  },
+  "resolutions": {
+    "sv10.5w-011": {
+      "finishes": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['stamp-side-print-binding']. stamp-side-print-binding: tinsel is Holofoil of TCGplayer product 645570 in group 2374 (single)"
+    },
+    "sv10.5w-020": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "set-name-stamp"
+      ],
+      "reason": "Conventions ['set-name-stamp']. set-name-stamp: pokemonStamp|holo|set-logo| from TCGplayer products [668958]"
+    },
+    "sv10.5w-021": {
+      "finishes": [
+        "holo",
+        "masterBall",
+        "normal",
+        "pokeBall",
+        "reverse",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['stamp-side-print-binding']. stamp-side-print-binding: tinsel is Holofoil of TCGplayer product 645572 in group 2374 (single)"
+    },
+    "sv10.5w-051": {
+      "finishes": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|normal|fossil-museum|",
+        "reverse"
+      ],
+      "citation": "docs/research/pokemon-finish-coverage/snowflake-reconciliation-20261217.json",
+      "reason": "The owner approved non-holo for the Fossil Museum stamp. Group 2374 records only the Normal lane for English Archeops 051/086, product 695136. The stamped CGC slab scan and independent finish references support non-holo. Preserve the four White Flare booster finishes."
+    },
+    "sv10.5w-062": {
+      "finishes": [
+        "holo",
+        "masterBall",
+        "pokeBall",
+        "pokemonStamp|holo|set-logo|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "set-name-stamp"
+      ],
+      "reason": "Conventions ['set-name-stamp']. set-name-stamp: pokemonStamp|holo|set-logo| from TCGplayer products [668959]"
+    }
+  }
+}

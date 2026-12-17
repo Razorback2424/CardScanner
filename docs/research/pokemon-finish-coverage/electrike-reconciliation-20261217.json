@@ -1,0 +1,20 @@
+{
+  "game": "pokemon",
+  "batch": "Chris Fulop's Electrike",
+  "capture": "TCGCSV capture 79dba24dddd03ea39918, group 2282",
+  "records": [
+    {
+      "type": "reviewedIdentityCorrection",
+      "identity": "ex4-53",
+      "removeBindingFrom": "ex4-27",
+      "name": "Team Aqua's Electrike",
+      "printed": "53/95",
+      "slot": "pokemonStamp|normal|chris-fulop|",
+      "product": {"group": 2282, "id": 477444, "title": "Team Aqua's Electrike - 2004 (Chris Fulop)", "lane": "Normal"},
+      "sources": ["https://tcgplayer-cdn.tcgplayer.com/product/477444_in_1000x1000.jpg", "https://pennysleeve.app/sets/english/2004-world-championships-deck-blaziken-tech"],
+      "confidence": "high",
+      "captureCheck": "The signed 53/95 card is visible in TCGplayer's own photo. Its listing metadata instead says 27/95."
+    }
+  ],
+  "expected": {"closed": 1, "opened": 0, "certifiedSets": ["ex4"]}
+}

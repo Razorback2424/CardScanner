@@ -25,11 +25,16 @@ enum PokemonBattleDeckFinishCatalog {
         let productID: Int
         let marketName: String
         let printing: Printing
+        let physicalPrinting: Printing?
 
         var localID: String { String(printedNumber.prefix { $0 != "/" }) }
         var setID: String { String(cardID.dropLast(localID.count + 1)) }
         var officialCount: Int? { printedNumber.split(separator: "/").dropFirst().first.flatMap { Int($0) } }
-        var variant: PhysicalVariant { printing.variant }
+        var variant: PhysicalVariant { (physicalPrinting ?? printing).variant }
+
+        func matchesStoredVariant(_ variantID: String?) -> Bool {
+            variant.id == variantID || (physicalPrinting != nil && printing.variant.id == variantID)
+        }
 
         func matches(name: String, number: String) -> Bool {
             CatalogIdentityNormalization.canonicalText(name) == CatalogIdentityNormalization.canonicalText(self.name)
@@ -61,9 +66,11 @@ enum PokemonBattleDeckFinishCatalog {
                         entry.productID > 0, printings.contains(entry.printing) else { return false }
                   switch entry.printing {
                   case .normal, .reverse:
-                      return entry.groupID == 1840 && entry.officialCount != nil && entry.setID != "mee"
+                      return entry.physicalPrinting == nil && entry.groupID == 1840
+                          && entry.officialCount != nil && entry.setID != "mee"
                   case .holo:
                       return entry.groupID == 24461 && entry.printedNumber == entry.localID && entry.setID == "mee"
+                          && (entry.physicalPrinting == nil || entry.physicalPrinting == .reverse)
                   }
               }) else { return [] }
         return resource.entries
@@ -74,12 +81,12 @@ enum PokemonBattleDeckFinishCatalog {
     static let setIDs = Set((entries + normalEntries).map(\.setID))
 
     static func entry(cardID: String, variantID: String?) -> Entry? {
-        byCardID[cardID]?.first { $0.variant.id == variantID }
+        byCardID[cardID]?.first { $0.matchesStoredVariant(variantID) }
     }
 
     static func entry(productID: Int, variantID: String?) -> Entry? {
         guard let matches = byProductID[productID], matches.count == 1,
-              let entry = matches.first, entry.variant.id == variantID else { return nil }
+              let entry = matches.first, entry.matchesStoredVariant(variantID) else { return nil }
         return entry
     }
 

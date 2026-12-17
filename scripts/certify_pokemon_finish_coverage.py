@@ -57,6 +57,7 @@ STANDARD = (
 )
 LANES = {"normal": "normal", "holofoil": "holo", "reverse holofoil": "reverse"}
 LANE_NAMES = {"Normal", "Holofoil", "Reverse Holofoil"}
+UNSEEN_FORCES_GROUP = 1398
 PATTERNS = {
     "poke ball": "pokeBall", "master ball": "masterBall", "dusk ball": "duskBall",
     "friend ball": "friendBall", "quick ball": "quickBall", "love ball": "loveBall",
@@ -277,6 +278,8 @@ class FinishEvidence:
     official_count: int | None = None
     # Reviewed product ID → card binding for products whose title the name matcher cannot read.
     product_matches: dict | None = None
+    reviewed_finishes: dict | None = None
+    unseen_forces_scope: str | None = None
 
     def require_signed_review_closed(self):
         open_reviews = sorted(
@@ -285,6 +288,28 @@ class FinishEvidence:
         )
         if open_reviews:
             raise ValueError(f"Publisher input still marks Normal for review: {', '.join(open_reviews[:12])}")
+
+
+def unseen_forces_unown_symbol(product):
+    """The English 28-card subset uses letter or punctuation numbers and matching titles."""
+    match = re.fullmatch(r"([A-Z!?])/28", product["number"])
+    return match[1] if match and product["name"] == f"Unown ({match[1]})" else None
+
+
+def approved_artwork_families(root, set_id, group_id):
+    path = root / SNAPSHOT / "reviewed-artwork-printings.json"
+    if not path.is_file() or group_id is None:
+        return []
+    return [family for family in read_json(path)["families"]
+            if family["providerSetID"] == set_id and family.get("certificationGroupID") == group_id]
+
+
+def unapproved_artwork(root, set_id, group_id):
+    path = root / SNAPSHOT / "reviewed-artwork-printings.json"
+    return path.is_file() and any(
+        family["providerSetID"] == set_id and (group_id is None or family.get("certificationGroupID") != group_id)
+        for family in read_json(path)["families"]
+    )
 
 
 def delta_species_title_scope(root, set_id, set_name, group_id):
@@ -393,6 +418,21 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     if legacy["schemaVersion"] != 1:
         raise ValueError("Unsupported historical finish evidence schema")
     cards, sources, name = checklist(root, set_id, aggregate_evidence=legacy, snapshot=snapshot)
+    artwork = approved_artwork_families(root, set_id, group_id)
+    reviewed_finishes = {}
+    for family in artwork:
+        primary_id = family["primaryProviderID"]
+        anchor = cards[primary_id]
+        if (family["name"], family["number"]) != (anchor["name"], anchor["number"]):
+            raise ValueError("Reviewed artwork no longer matches its checklist anchor")
+        for printing in family["printings"]:
+            identity = printing["providerID"]
+            if identity in reviewed_finishes or (identity != primary_id and
+                    (identity in cards or identity != f"tcgplayer:{printing['artworkProductID']}")):
+                raise ValueError(f"Conflicting reviewed artwork identity: {identity}")
+            if identity != primary_id:
+                cards[identity] = {"name": anchor["name"], "number": anchor["number"], "checklist": []}
+            reviewed_finishes[identity] = printing["finishes"]
 
     def applicable(rows):
         return {card_id: row for card_id, row in rows.items() if card_id in cards
@@ -416,8 +456,47 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     ecard_scope = ecard_holo_title_scope(root, set_id, name, group_id)
     label_scope = market_title_label_scope(root, set_id, group_id)
     match_scope = reviewed_product_match_scope(root, set_id, group_id)
-    if match_scope:
-        inputs["reviewedProductMatches"] = {str(key): value for key, value in sorted(match_scope["products"].items())}
+    matches = dict(match_scope["products"]) if match_scope else {}
+    if artwork:
+        inputs["reviewedArtwork"] = artwork
+        for family in artwork:
+            for printing in family["printings"]:
+                product_id = printing["artworkProductID"]
+                binding = matches.get(product_id)
+                if (not binding or binding["cardID"] != printing["providerID"]
+                        or {LANES[name_key(lane)] for lane in binding["lanes"]} != set(printing["marketFinishes"])):
+                    raise ValueError(f"Missing exact market lanes for reviewed artwork product {product_id}")
+    if set_id == "mee" and group_id == 24461:
+        deck_path = root / "publisher/pokemon-battle-deck-finishes.json"
+        for entry in read_json(deck_path)["entries"] if deck_path.is_file() else []:
+            if entry["groupID"] != group_id or "physicalPrinting" not in entry:
+                continue
+            card_id, product_id = entry["cardID"], entry["productID"]
+            card = cards[card_id]
+            if (entry["printing"] != "Holofoil" or entry["physicalPrinting"] != "Reverse Holofoil"
+                    or (entry["name"], entry["printedNumber"]) != (card["name"], card["number"])
+                    or product_id in matches or card_id in reviewed_finishes):
+                raise ValueError(f"Invalid stamped deck Energy binding: {product_id}")
+            finish = "pokemonStamp|reverse|30th-anniversary|"
+            reviewed_finishes[card_id] = [finish]
+            matches[product_id] = {"cardID": card_id, "title": entry["marketName"], "number": card["number"],
+                                   "lanes": [entry["printing"]], "physicalFinish": finish}
+    if matches:
+        inputs["reviewedProductMatches"] = {str(key): value for key, value in sorted(matches.items())}
+    if unexpected := {finish for finishes in reviewed_finishes.values() for finish in finishes} - set(vocabulary):
+        raise ValueError(f"Reviewed finishes outside the vocabulary: {sorted(unexpected)}")
+    unseen_scope = None
+    if group_id is not None and set_id in {"exu", "ex10"}:
+        path = root / GROUP_LINKS
+        links = read_json(path)["links"] if path.is_file() else []
+        approved = any(link["setID"] == "exu" and link["groupID"] == UNSEEN_FORCES_GROUP
+                       and link["groupName"] == "EX Unseen Forces" for link in links)
+        if approved and group_id == UNSEEN_FORCES_GROUP:
+            unseen_scope = set_id
+        elif set_id == "exu":
+            raise ValueError("The Unown Collection requires its reviewed EX Unseen Forces group")
+    if unseen_scope:
+        inputs["unseenForcesScope"] = unseen_scope
     if scope:
         inputs["deltaSpeciesTitles"] = scope
     if ecard_scope:
@@ -430,7 +509,7 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     return cards, sources, name, FinishEvidence(
         minimums, historical, signed, set(vocabulary), evidence_hash, scope, ecard_scope, label_scope,
         next(iter(counts)) if len(counts) == 1 and main_group_total else None,
-        product_matches=match_scope["products"] if match_scope else None,
+        product_matches=matches, reviewed_finishes=reviewed_finishes, unseen_forces_scope=unseen_scope,
     )
 
 
@@ -528,17 +607,23 @@ def reviewed_match(product_matches, product, card_ids):
     if (entry is None or entry["cardID"] not in card_ids or product["name"] != entry["title"]
             or product["number"] != entry["number"] or product["subtypes"] != entry["lanes"]):
         return None
-    return entry["cardID"], {LANES[name_key(lane)] for lane in entry["lanes"]}
+    return entry["cardID"], ({entry["physicalFinish"]} if "physicalFinish" in entry
+                             else {LANES[name_key(lane)] for lane in entry["lanes"]})
 
 
 def compare(cards, minimums, products, *, historical=None, signed=None,
             delta_species_scope=None, ecard_holo=False, title_labels=None, official_count=None,
-            product_matches=None):
+            product_matches=None, reviewed_finishes=None, unseen_forces_scope=None):
     historical = historical or {}
     signed = signed or {}
     by_number = defaultdict(list)
     for card_id, card in cards.items():
-        by_number[local_number(card["number"])].append(card_id)
+        number = local_number(card["number"])
+        by_number["?" if unseen_forces_scope == "exu" and number == "%3f" else number].append(card_id)
+    if unseen_forces_scope:
+        products = {number: selected for number, items in products.items() if (selected := [
+            product for product in items if bool(unseen_forces_unown_symbol(product)) == (unseen_forces_scope == "exu")
+        ])}
     results = {}
     for number, card_ids in by_number.items():
         numbered = products.get(number, [])
@@ -548,6 +633,11 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
             if reviewed := reviewed_match(product_matches, product, card_ids):
                 matched[reviewed[0]].append((product, reviewed[1]))
                 continue
+            if unseen_forces_scope == "exu" and len(card_ids) == 1 and product["subtypes"] == ["Holofoil"]:
+                card_id, = card_ids
+                if cards[card_id]["name"] == "Unown" and cards[card_id]["checklist"] == ["holo"]:
+                    matched[card_id].append((product, {"holo"}))
+                    continue
             candidates = [
                 (card_id, finishes) for card_id in card_ids
                 if (finishes := product_finishes(
@@ -575,7 +665,7 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
             checklist_finishes = set(card["checklist"])
             if legacy.get("normalNeedsReview"):
                 checklist_finishes.discard("normal")
-            required = sorted(checklist_finishes | set(minimum.get("minimum", []))
+            required = sorted(checklist_finishes | set((reviewed_finishes or {}).get(card_id, [])) | set(minimum.get("minimum", []))
                               | set(legacy.get("minimum", [])) | signed_finishes)
             matches = matched[card_id]
             market = sorted({finish for _, finishes in matches for finish in finishes})
@@ -601,7 +691,8 @@ def compare_current(cards, products, evidence):
                    delta_species_scope=evidence.delta_species_scope,
                    ecard_holo=bool(evidence.ecard_holo_scope),
                    title_labels=evidence.market_title_labels, official_count=evidence.official_count,
-                   product_matches=evidence.product_matches)
+                   product_matches=evidence.product_matches, reviewed_finishes=evidence.reviewed_finishes,
+                   unseen_forces_scope=evidence.unseen_forces_scope)
 
 
 def capture_directory(root, set_id, revision):
@@ -896,10 +987,7 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
                   for entry in checklist_entries(root / SNAPSHOT, set_id)}
     if len(print_runs) > 1:
         raise ValueError(f"{set_id} has multiple print runs. Schema 1 certificates are keyed by provider card ID.")
-    reviewed_artwork = root / SNAPSHOT / "reviewed-artwork-printings.json"
-    if reviewed_artwork.is_file() and any(
-        family["providerSetID"] == set_id for family in read_json(reviewed_artwork)["families"]
-    ):
+    if unapproved_artwork(root, set_id, group_id):
         raise ValueError(f"{set_id} has reviewed artwork printings outside the captured checklist.")
     # Reviewed unnumbered Energy (collector convention, see
     # docs/research/pokemon-finish-coverage/collector-conventions.md) is its own
@@ -1139,6 +1227,7 @@ class Conventions:
         # Reviewed holo rares with no non-holo print in the set's variant list or any deck or kit list.
         self.reviewed_holo_only = document.get("reviewedHoloOnly")
         self.checklist_removals = document.get("reviewedChecklistRemovals")
+        self.snowflake_finishes = document.get("reviewedSnowflakeFinishes")
         self.lane_mislabels = document.get("reviewedMarketLaneMislabels")
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
@@ -1148,7 +1237,8 @@ class Conventions:
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
-                           self.checklist_removals, self.lane_mislabels, *self.number_remaps.values()]:
+                           self.checklist_removals, self.snowflake_finishes, self.lane_mislabels,
+                           *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
         names = {group["groupId"]: group["name"] for group in market.groups}
@@ -1242,6 +1332,28 @@ class Conventions:
                         and binding["lane"] in product["subtypes"]):
                     return binding
         return None
+
+    def snowflake_replacement(self, card_id, row, official_count, market, finishes):
+        rule = self.snowflake_finishes
+        entry = (rule or {}).get("cards", {}).get(card_id)
+        if entry is None:
+            return None
+        old = entry["remove"]
+        finish = "pokemonStamp|cosmos|snowflake|"
+        if (old not in finishes or old not in row["checklist"] or old in market
+                or any(old in row.get(key, []) for key in ("minimum", "legacyMinimum", "signedStandardFinishes"))
+                or not official_count
+                or tuple(map(local_number, entry["number"].split("/"))) != (local_number(row["number"]), str(official_count))):
+            return None
+        binding = self.stamp_binding(card_id, finish)
+        if (not binding or binding["groupId"] != 2374 or binding["ruleID"] != "R9"
+                or binding["lane"] != "Holofoil" or binding["productId"] != entry["productId"]):
+            return None
+        if not any(product["productId"] == entry["productId"] and product["number"] == entry["number"]
+                   and product["subtypes"] == ["Holofoil"]
+                   for product in self.group_products(2374).get(local_number(row["number"]), [])):
+            return None
+        return old, finish, binding
 
     def _remap_source(self, remap):
         return self.group_products(remap["groupID"])
@@ -1516,6 +1628,15 @@ class Conventions:
             finishes.discard(finish)
             notes.append(f"{self.checklist_removals['id']}: {finish} removed: {removal['evidence']}")
             used.add(self.checklist_removals["id"])
+        if snowflake := self.snowflake_replacement(card_id, row, official_count, market, finishes):
+            old, finish, binding = snowflake
+            finishes.remove(old)
+            finishes.add(finish)
+            market.add(finish)
+            rule = self.snowflake_finishes
+            notes.append(f"{rule['id']}: {old} is {finish} on product {binding['productId']} "
+                         f"in group {binding['groupId']} ({binding['matchedTitle']})")
+            used.add(rule["id"])
         # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
         mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
         if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
@@ -1609,9 +1730,9 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
         blockers.append(("ambiguousMarketGroup", f"Several TCGCSV groups link to this set: {groups}"))
     if len({entry["set"].get("catalogID", {}).get("pokemonPrintRun") for entry in entries}) > 1:
         blockers.append(("multiplePrintRuns", "Schema 1 certificates are keyed by provider card ID"))
-    if set_id in artwork_sets:
-        blockers.append(("artworkFamily", "Reviewed artwork printings sit outside the captured checklist"))
     group = groups[0] if len(groups) == 1 else None
+    if set_id in artwork_sets and (rules is None or unapproved_artwork(root, set_id, group)):
+        blockers.append(("artworkFamily", "Reviewed artwork printings sit outside the captured checklist"))
     cards, _, _, evidence = current_inputs(root, set_id, audited_minimums,
                                            group_id=group if rules is not None else None)
     if evidence.delta_species_scope:

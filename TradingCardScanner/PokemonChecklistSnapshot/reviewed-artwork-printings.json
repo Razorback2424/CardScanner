@@ -9,6 +9,7 @@
       "name": "Vivillon",
       "number": "17",
       "officialCount": 146,
+      "certificationGroupID": 1387,
       "printings": [
         {
           "providerID": "xy1-17",
@@ -26,6 +27,8 @@
         }
       ],
       "evidence": [
+        "https://www.pokellector.com/XY-Expansion/Vivillon-Card-17",
+        "https://bulbapedia.bulbagarden.net/wiki/Vivillon_(XY_17)",
         "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy1_web_cardlist_en.pdf",
         "https://assets.tcgdex.net/en/xy/xy1/17/high.png",
         "https://www.tcgplayer.com/product/91249",

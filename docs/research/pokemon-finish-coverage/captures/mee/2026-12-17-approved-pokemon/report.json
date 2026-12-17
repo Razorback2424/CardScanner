@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-17-approved-pokemon",
+  "setID": "mee",
+  "setName": "Mega Evolution Energy",
+  "tcgplayerGroupID": 24461,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-17T14:09:31+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/47e60a59a078cb3.json": "4b3b87b9bc1882f40a2a1a2cda50d9d83792af05b64f608fe8bc5157141003bc"
+  },
+  "finishEvidenceSHA256": "1c02829ee4f478d76b4e214f0e00b7fdd1df1383a731980cf287f339acfda7f1",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24461/products",
+      "sha256": "63b1ca2219aa9b7f421a6ad4e462b355384cafdd802e3a2e2149d5c33b8ce4b1"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24461/prices",
+      "sha256": "a6148d32351fecf6b4ec3b69e14ccf0d9651ddc0fdf12e37c95e4921a207355a"
+    }
+  },
+  "cards": {
+    "mee-001": {
+      "number": "001",
+      "name": "Grass Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656263,
+          "name": "Basic Grass Energy - 001",
+          "number": "1",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-002": {
+      "number": "002",
+      "name": "Fire Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656264,
+          "name": "Basic Fire Energy - 002",
+          "number": "2",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 729817,
+          "name": "Basic Fire Energy - 002 (30th Celebration)",
+          "number": "002",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-003": {
+      "number": "003",
+      "name": "Water Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656265,
+          "name": "Basic Water Energy - 003",
+          "number": "3",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-004": {
+      "number": "004",
+      "name": "Lightning Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656266,
+          "name": "Basic Lightning Energy - 004",
+          "number": "4",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 729816,
+          "name": "Basic Lightning Energy - 004 (30th Celebration)",
+          "number": "004",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-005": {
+      "number": "005",
+      "name": "Psychic Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656267,
+          "name": "Basic Psychic Energy - 005",
+          "number": "5",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 729818,
+          "name": "Basic Psychic Energy - 005 (30th Celebration)",
+          "number": "005",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-006": {
+      "number": "006",
+      "name": "Fighting Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656268,
+          "name": "Basic Fighting Energy - 006",
+          "number": "6",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-007": {
+      "number": "007",
+      "name": "Darkness Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|30th-anniversary|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656269,
+          "name": "Basic Darkness Energy - 007",
+          "number": "7",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 729815,
+          "name": "Basic Darkness Energy - 007 (30th Celebration)",
+          "number": "007",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mee-008": {
+      "number": "008",
+      "name": "Metal Energy",
+      "checklist": [
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 656270,
+          "name": "Basic Metal Energy - 008",
+          "number": "8",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713248": {
+      "number": "009",
+      "name": "Basic Grass Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713248,
+          "name": "Basic Grass Energy - 009 (30th Celebration)",
+          "number": "009",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713249": {
+      "number": "010",
+      "name": "Basic Fire Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713249,
+          "name": "Basic Fire Energy - 010 (30th Celebration)",
+          "number": "010",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713250": {
+      "number": "011",
+      "name": "Basic Water Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713250,
+          "name": "Basic Water Energy - 011 (30th Celebration)",
+          "number": "011",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713251": {
+      "number": "012",
+      "name": "Basic Lightning Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713251,
+          "name": "Basic Lightning Energy - 012 (30th Celebration)",
+          "number": "012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713252": {
+      "number": "013",
+      "name": "Basic Psychic Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713252,
+          "name": "Basic Psychic Energy - 013 (30th Celebration)",
+          "number": "013",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713253": {
+      "number": "014",
+      "name": "Basic Fighting Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713253,
+          "name": "Basic Fighting Energy - 014 (30th Celebration)",
+          "number": "014",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713254": {
+      "number": "015",
+      "name": "Basic Darkness Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713254,
+          "name": "Basic Darkness Energy - 015 (30th Celebration)",
+          "number": "015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "tcgplayer:713255": {
+      "number": "016",
+      "name": "Basic Metal Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 713255,
+          "name": "Basic Metal Energy - 016 (30th Celebration)",
+          "number": "016",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards",
+    "24461": "MEE: Mega Evolution Energies"
+  },
+  "resolutions": {}
+}

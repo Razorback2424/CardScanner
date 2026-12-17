@@ -1,0 +1,130 @@
+{
+ "game": "pokemon",
+ "batch": "Exact Neo print-run product identities",
+ "records": [
+  {
+   "identity": "neo1-83",
+   "name": "Arcade Game",
+   "printed": "83/111",
+   "product": {
+    "group": 1396,
+    "id": 83573,
+    "title": "Arcade Game (Goldenrod Game Corner)",
+    "number": "083/111"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Arcade_Game_(Neo_Genesis_83)",
+    "https://www.tcgplayer.com/product/83573"
+   ]
+  },
+  {
+   "identity": "neo1-92",
+   "name": "Card-Flip Game",
+   "printed": "92/111",
+   "product": {
+    "group": 1396,
+    "id": 84098,
+    "title": "Card-Flip Game (Goldenrod Game Corner)",
+    "number": "092/111"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Card-Flip_Game_(Neo_Genesis_92)",
+    "https://www.tcgplayer.com/product/84098"
+   ]
+  },
+  {
+   "identity": "neo2-26",
+   "name": "Magnemite",
+   "printed": "26/75",
+   "product": {
+    "group": 1434,
+    "id": 87065,
+    "title": "Magnemite (26)",
+    "number": "26"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Neo_Discovery_26)",
+    "https://www.tcgplayer.com/product/87065"
+   ]
+  }
+ ],
+ "checklistRemovals": [
+  {
+   "set": "base3",
+   "finish": "galaxy",
+   "cards": [
+    "base3-1",
+    "base3-2",
+    "base3-3",
+    "base3-4",
+    "base3-5",
+    "base3-6",
+    "base3-7",
+    "base3-8",
+    "base3-9",
+    "base3-10",
+    "base3-11",
+    "base3-12",
+    "base3-13",
+    "base3-14",
+    "base3-15",
+    "base3-16",
+    "base3-17",
+    "base3-18",
+    "base3-19",
+    "base3-20",
+    "base3-21",
+    "base3-22",
+    "base3-23",
+    "base3-24",
+    "base3-25",
+    "base3-26",
+    "base3-27",
+    "base3-28",
+    "base3-29",
+    "base3-30",
+    "base3-31",
+    "base3-32",
+    "base3-33",
+    "base3-34",
+    "base3-35",
+    "base3-36",
+    "base3-37",
+    "base3-38",
+    "base3-39",
+    "base3-40",
+    "base3-41",
+    "base3-42",
+    "base3-43",
+    "base3-44",
+    "base3-45",
+    "base3-46",
+    "base3-47",
+    "base3-48",
+    "base3-49",
+    "base3-51",
+    "base3-52",
+    "base3-53",
+    "base3-54",
+    "base3-55",
+    "base3-56",
+    "base3-57",
+    "base3-58",
+    "base3-59",
+    "base3-60",
+    "base3-61",
+    "base3-62"
+   ],
+   "evidence": "Fossil was printed with Holo Rares 1-15 and non-holo 16-62, in 1st Edition and Unlimited. No set-wide galaxy or cosmos parallel was ever sold. The cosmos holos Bulbapedia lists for 1-15 are about 15 staff test prints, not collectible slots. The two real cosmos cards (Thunderstorm gift box Zapdos 15/62, 1st Edition prerelease Aerodactyl) keep their own cosmos slots for separate review.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Fossil_(TCG)",
+    "https://www.tcgplayer.com/search/pokemon/fossil"
+   ],
+   "approval": "Owner-relayed collector-expectation research, 2026-12-17: remove the Fossil galaxy entry from the whole set (high confidence)",
+   "confidence": "high"
+  }
+ ]
+}

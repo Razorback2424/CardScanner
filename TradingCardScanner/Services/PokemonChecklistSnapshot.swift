@@ -230,7 +230,7 @@ enum PokemonChecklistReviewedProjection {
             guard needsProjection(base) else { return [base] }
             let cardSlots = cardsByProviderID[base.providerID, default: []].filter { $0.setID == base.setID }
             let variants: [PhysicalVariant]
-            if let certified = PokemonFinishCoverage.variants(cardID: base.providerID) {
+            if let certified = PokemonFinishCoverage.variants(cardID: base.providerID, setID: base.setID) {
                 variants = certified
             } else if base.pokemonPrintRun != nil {
                 return [base]
@@ -273,7 +273,7 @@ enum PokemonChecklistReviewedProjection {
 
     private static func needsProjection(_ card: CatalogCardSummary) -> Bool {
         card.game == .pokemon && (setIDs.contains(card.setID.providerID)
-            || PokemonFinishCoverage.variants(cardID: card.providerID) != nil)
+            || PokemonFinishCoverage.variants(cardID: card.providerID, setID: card.setID) != nil)
     }
 
     static func entry(_ entry: PokemonChecklistSnapshotEntry, cards: [CatalogCardSummary]) -> PokemonChecklistSnapshotEntry {

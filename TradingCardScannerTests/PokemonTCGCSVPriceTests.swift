@@ -319,6 +319,12 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
                 let history = CardMarketHistoryRequest(card: saved)
                 XCTAssertEqual(history.lookups, [.tcgplayerID(String(entry.productID))])
                 XCTAssertEqual(history.providerPrinting, entry.printing.rawValue)
+                if entry.setID == "mee" {
+                    XCTAssertEqual(entry.variant, PokemonBattleDeckFinishCatalog.reverse, entry.cardID)
+                    XCTAssertEqual(entry.printing, .holo)
+                    XCTAssertEqual(PokemonBattleDeckFinishCatalog.entry(cardID: entry.cardID,
+                        variantID: PokemonBattleDeckFinishCatalog.holo.id)?.productID, entry.productID)
+                }
             }
         }
         for entry in entries where [546428, 685652, 729923, 729924].contains(entry.productID) {

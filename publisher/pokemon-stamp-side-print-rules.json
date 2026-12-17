@@ -83,6 +83,7 @@
     "hgss4-20": ["set-logo", "set-logo,staff"]
   },
   "singles": {
+    "ex3-32/pre-release": [1423, 239090, "Normal", "(Prerelease)"],
     "ex3-50/scrye": [1423, 281958, "Normal", "(Scrye Magazine)"],
     "ex3-50/inquest-gamer": [1423, 281960, "Normal", "(InQuest Gamer)"],
     "ex3-50/gen-con": [1423, 281964, "Normal", "(Gen Con 2004 Promo)"],

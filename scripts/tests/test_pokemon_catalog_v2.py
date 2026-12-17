@@ -109,6 +109,47 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "table and digest"):
             pk.build_pokemon_v2(dict(inputs, envelope=self.inputs["envelope"]))
 
+    def fossil_certificates(self, removed=("galaxy",)):
+        runs = {}
+        for entry in self.inputs["checklist"]["entries"]:
+            if entry["providerID"] != "base3":
+                continue
+            cards = {}
+            for slot in self.inputs["resources"][entry["resource"]]:
+                cards.setdefault(slot["providerID"], set()).add(slot["masterSetVariant"]["id"])
+            changes = {card_id: {"removed": sorted(variants & set(removed))}
+                       for card_id, variants in cards.items() if variants & set(removed)}
+            runs[entry["set"]["catalogID"]["pokemonPrintRun"]] = {
+                "tcgplayerGroupID": 1, "checklistSHA256": "0" * 64, "slotChanges": changes,
+                "cards": {card_id: sorted(variants - set(removed)) for card_id, variants in cards.items()}}
+        return {"base3": runs}
+
+    def test_print_run_certificates_accept_only_recorded_removals_of_listed_finishes(self):
+        certificates = self.fossil_certificates()
+        self.assertEqual(len(certificates["base3"]["unlimited"]["slotChanges"]), 61)
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   certificates)
+        unrecorded = copy.deepcopy(certificates)
+        unrecorded["base3"]["unlimited"]["slotChanges"].pop("base3-2")
+        not_listed = copy.deepcopy(certificates)
+        not_listed["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"removed": ["galaxy"]}
+        everything = copy.deepcopy(certificates)
+        everything["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy", "holo"]}
+        everything["base3"]["unlimited"]["cards"]["base3-2"] = []
+        for broken in (unrecorded, not_listed, everything):
+            with self.assertRaisesRegex(ValueError, "print-run"):
+                pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"],
+                                           self.inputs["finish"], broken)
+
+    def test_a_finish_removed_by_every_print_run_is_not_an_effective_slot(self):
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = self.fossil_certificates()
+        slots = pk.effective_slots(inputs)
+        self.assertNotIn(("base3", "base3-2", "galaxy"), slots)
+        self.assertIn(("base3", "base3-2", "holo"), slots)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"]["base3"]["firstEdition"]["slotChanges"] = {}
+        self.assertIn(("base3", "base3-2", "galaxy"), pk.effective_slots(inputs))
+
     def test_mismatched_or_missing_inputs_are_refused(self):
         broken = copy.deepcopy(self.inputs)
         broken["snapshot"]["checklists"].pop(next(iter(broken["snapshot"]["checklists"])))

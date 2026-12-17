@@ -24,6 +24,41 @@ class PokemonNameKeyTests(unittest.TestCase):
         self.assertEqual(coverage.name_key("Nidorino M"), "nidorino m")
         self.assertEqual(coverage.name_key("Mew M"), "mew m")
 
+    def test_unown_scope_keeps_question_mark_and_excludes_unreviewed_products(self):
+        question = {"productId": 1, "name": "Unown (?)", "number": "?/28", "subtypes": ["Holofoil"]}
+        unrelated = {"productId": 2, "name": "Unown (A)", "number": "A/115", "subtypes": ["Holofoil"]}
+        products = {"?": [question], "a": [unrelated]}
+        cards = {"exu-%3F": {"name": "Unown", "number": "%3F", "checklist": ["holo"]}}
+        subset = coverage.compare(cards, {}, products, unseen_forces_scope="exu")
+        self.assertEqual(set(subset), {"exu-%3F"})
+        self.assertEqual(subset["exu-%3F"]["market"], ["holo"])
+        self.assertEqual(subset["exu-%3F"]["products"], [question])
+        main = coverage.compare({}, {}, products, unseen_forces_scope="ex10")
+        self.assertEqual(set(main), {"market:a"})
+        self.assertEqual(main["market:a"]["products"], [unrelated])
+        wrong_lane = {"?": [{**question, "subtypes": ["Normal"]}]}
+        blocked = coverage.compare(cards, {}, wrong_lane, unseen_forces_scope="exu")
+        self.assertEqual(blocked["exu-%3F"]["status"], "conflict")
+        self.assertIn("market:product:1", blocked)
+
+    def test_stamped_energy_uses_physical_reverse_and_requires_vendor_holofoil(self):
+        card_id = "mee-002"
+        stamped = "pokemonStamp|reverse|30th-anniversary|"
+        name = "Basic Fire Energy - 002 (30th Celebration)"
+        cards = {card_id: {"name": "Fire Energy", "number": "002", "checklist": ["normal", "reverse"]}}
+        base = {"productId": 1, "name": "Fire Energy", "number": "002", "subtypes": ["Normal", "Reverse Holofoil"]}
+        deck = {"productId": 2, "name": name, "number": "002", "subtypes": ["Holofoil"]}
+        matches = {2: {"cardID": card_id, "title": name, "number": "002",
+                       "lanes": ["Holofoil"], "physicalFinish": stamped}}
+        reviews = {card_id: [stamped]}
+        agreed = coverage.compare(cards, {}, {"2": [base, deck]}, product_matches=matches, reviewed_finishes=reviews)
+        self.assertEqual(agreed[card_id]["status"], "agree")
+        self.assertCountEqual(agreed[card_id]["market"], ["normal", "reverse", stamped])
+        mismatch = coverage.compare(cards, {}, {"2": [base, {**deck, "subtypes": ["Reverse Holofoil"]}]},
+                                    product_matches=matches, reviewed_finishes=reviews)
+        self.assertEqual(mismatch[card_id]["status"], "conflict")
+        self.assertIn("market:product:2", mismatch)
+
 
 class PokemonFinishCoverageTests(unittest.TestCase):
     def setUp(self):
@@ -1395,6 +1430,31 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.stamp_setup(binding={"lane": "Foil"})
         with self.assertRaisesRegex(ValueError, "stamp binding"):
             coverage.Conventions.read_stamp_bindings(self.root, {"bindingsFile": "publisher/pokemon-stamp-bindings.json"})
+
+    def test_snowflake_replacement_requires_the_exact_bound_finish_and_printed_total(self):
+        old = "pokemonStamp|normal|snowflake|"
+        finish = "pokemonStamp|cosmos|snowflake|"
+        title = "Example One - 1/4 (Holiday Calendar)"
+        market = self.stamp_setup(binding={"variantID": finish, "ruleID": "R9", "matchedTitle": title}, title=title)
+        slots = coverage.read_json(self.slots)
+        slots[-1]["masterSetVariant"]["id"] = old
+        coverage.write_json(self.slots, slots)
+        manifest = coverage.read_json(self.snapshot / "manifest.json")
+        manifest["entries"][0]["officialCount"] = 4
+        coverage.write_json(self.snapshot / "manifest.json", manifest)
+        self.conventions(
+            stampSidePrintBindings=self.convention(id="stamp-side-print-binding",
+                                                  bindingsFile="publisher/pokemon-stamp-bindings.json"),
+            reviewedSnowflakeFinishes=self.convention(id="reviewed-snowflake-finish", cards={
+                "sample-001": {"remove": old, "number": "001/004", "productId": 70},
+            }),
+        )
+        rules = coverage.Conventions(self.root, market, manifest)
+        card = {"number": "1", "checklist": [old]}
+        self.assertEqual(rules.snowflake_replacement("sample-001", card, 4, set(), {old})[:2], (old, finish))
+        self.assertIsNone(rules.snowflake_replacement("sample-001", card, 5, set(), {old}))
+        self.assertIsNone(rules.snowflake_replacement("sample-001", card, 4, {old}, {old}))
+        self.assertIsNone(rules.snowflake_replacement("sample-001", {**card, "minimum": [old]}, 4, set(), {old}))
 
     def deck_binding_setup(self, binding=None, title="Example One - 1/4", lane="Normal"):
         """sample-001 lists normal and reverse; its own group sells only Reverse Holofoil, and a closed

@@ -1342,7 +1342,19 @@ final class VariantResolverTests: XCTestCase {
                     XCTAssertEqual(Set(try XCTUnwrap(PokemonFinishCoverage.certified[cardID]).map(\.id)), expected, cardID)
                 }
             }
-            XCTAssertEqual(seen, Set(certificate.cards.keys), setID)
+            for cardID in Set(certificate.cards.keys).subtracting(seen) {
+                let artwork = try XCTUnwrap(PokemonReviewedArtworkCatalog.card(providerID: cardID), cardID)
+                XCTAssertEqual(artwork.set.id, setID)
+                let expected = Set(try XCTUnwrap(certificate.cards[cardID], cardID))
+                XCTAssertEqual(Set(try XCTUnwrap(artwork.projectedCatalogVariants).map(\.id)), expected, cardID)
+                let slots = try XCTUnwrap(certificate.slotChanges?[cardID])
+                XCTAssertEqual(Set(slots.added ?? []), expected, cardID)
+                XCTAssertTrue((slots.removed ?? []).isEmpty && (slots.aggregate ?? []).isEmpty, cardID)
+                let row = try XCTUnwrap(rows[cardID], cardID)
+                let market = Set(row["market"] as? [String] ?? [])
+                let resolution = Set(resolutions[cardID]?["finishes"] as? [String] ?? [])
+                XCTAssertTrue(expected.isSubset(of: market.union(resolution)), cardID)
+            }
         }
     }
 

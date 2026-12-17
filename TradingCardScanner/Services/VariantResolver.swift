@@ -61,6 +61,15 @@ enum PokemonFinishCoverage {
         let sets: [String: CertifiedSet]
     }
 
+    private struct PrintRunTable: Decodable {
+        let printRunSets: [String: [String: PrintRunCertificate]]
+    }
+
+    struct PrintRunCertificate: Decodable {
+        let tcgplayerGroupID: Int
+        let cards: [String: [String]]
+    }
+
     static let standardVariantIDs: Set<String> = {
         guard let url = PokemonCatalogAssets.url("finish-coverage-variants.json"),
               let data = try? Data(contentsOf: url),
@@ -74,6 +83,30 @@ enum PokemonFinishCoverage {
               let data = try? Data(contentsOf: url) else { return [:] }
         return decodeSets(from: data)
     }()
+
+    private static let printRunSets: [String: [String: PrintRunCertificate]] = {
+        guard let url = PokemonCatalogAssets.url("finish-coverage.json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return decodePrintRunSets(from: data)
+    }()
+
+    static func decodePrintRunSets(from data: Data) -> [String: [String: PrintRunCertificate]] {
+        guard let table = try? JSONDecoder().decode(Table.self, from: data), table.schemaVersion == 1,
+              let scoped = try? JSONDecoder().decode(PrintRunTable.self, from: data) else { return [:] }
+        return scoped.printRunSets.filter { setID, runs in
+            var expected: Set<String> = [PokemonPrintRun.firstEdition.rawValue, PokemonPrintRun.unlimited.rawValue]
+            if setID == "base1" { expected.insert(PokemonPrintRun.shadowless.rawValue) }
+            return !setID.isEmpty && table.sets[setID] == nil && Set(runs.keys) == expected
+                && runs.values.allSatisfy { certificate in
+                    certificate.tcgplayerGroupID > 0 && !certificate.cards.isEmpty
+                        && certificate.cards.allSatisfy { cardID, variants in
+                            let ids = Set(variants)
+                            return cardID.hasPrefix(setID + "-") && !ids.isEmpty && ids.count == variants.count
+                                && ids.isSubset(of: standardVariantIDs)
+                        }
+                }
+        }
+    }
 
     static func decodeSets(from data: Data) -> [String: CertifiedSet] {
         guard let table = try? JSONDecoder().decode(Table.self, from: data), table.schemaVersion == 1 else { return [:] }
@@ -109,6 +142,12 @@ enum PokemonFinishCoverage {
         return certified[cardID]
     }
 
+    static func variants(cardID: String, setID: CatalogSetID) -> [PhysicalVariant]? {
+        guard let run = setID.pokemonPrintRun else { return variants(cardID: cardID) }
+        guard setID.game == .pokemon else { return nil }
+        return printRunSets[setID.providerID]?[run.rawValue]?.cards[cardID]?.map(PhysicalVariant.resolving)
+    }
+
     /// Whether a card's finish list is a reviewed certificate or a projection
     /// from the checklist and minimum evidence.
     enum Status: Equatable, Sendable {
@@ -124,8 +163,11 @@ enum PokemonFinishCoverage {
 
     /// A quiet card-detail note for a Pokémon card whose finishes are projected.
     /// Set-level badges deliberately stay off for Pokémon.
-    static func detailNotice(game: CardGame, providerID: String) -> String? {
-        game == .pokemon && status(cardID: providerID) == .projected ? projectedNotice : nil
+    static func detailNotice(game: CardGame, providerID: String, setID: CatalogSetID? = nil) -> String? {
+        guard game == .pokemon else { return nil }
+        let known = setID.map { variants(cardID: providerID, setID: $0) != nil }
+            ?? (status(cardID: providerID) == .certified)
+        return known ? nil : projectedNotice
     }
 }
 
