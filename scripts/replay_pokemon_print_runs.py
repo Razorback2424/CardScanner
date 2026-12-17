@@ -71,8 +71,11 @@ def checklist_removals(document):
 
 
 def side_prints(document):
-    """Reviewed products in another TCGplayer group, keyed by (set, card, print run or None)."""
-    found = {}
+    """Reviewed products in another TCGplayer group, keyed by (set, card, print run or None).
+
+    One product may witness several finishes of a card (one rule each), never one finish twice.
+    """
+    found = defaultdict(list)
     for rule in document.get("sidePrintProducts", []):
         runs = reviewed(rule, "Side-print product")
         product = rule.get("product", {})
@@ -81,10 +84,10 @@ def side_prints(document):
             raise ValueError(f"Invalid side-print product for {rule.get('identity')}")
         for run in runs:
             key = (rule["set"], rule["identity"], run)
-            if key in found:
-                raise ValueError(f"Duplicate side-print product for {key}")
-            found[key] = rule
-    return found
+            if any(other["finish"] == rule["finish"] for other in found[key]):
+                raise ValueError(f"Duplicate side-print product for {key} {rule['finish']}")
+            found[key].append(rule)
+    return dict(found)
 
 
 def side_print_lane(rule, products):
@@ -102,7 +105,7 @@ def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
     removals = removals or {}
     sides = sides or {}
     unused = {(*key, finish) for key, finishes in removals.items() for finish in finishes}
-    unused_sides = set(sides)
+    unused_sides = {(*key, rule["finish"]) for key, rules in sides.items() for rule in rules}
     by_set = defaultdict(list)
     for row in original:
         by_set[row["set"]].append(row)
@@ -155,15 +158,16 @@ def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
                 card["products"] = observed
                 # A reviewed never-printed finish is dropped only while the market sells no lane for it.
                 for scope in (run, None):
-                    side = sides.get((set_id, card_id, scope))
-                    if side and side["finish"] in card["required"]:
-                        unused_sides.discard((set_id, card_id, scope))
+                    for side in sides.get((set_id, card_id, scope), []):
+                        if side["finish"] not in card["required"]:
+                            continue
+                        unused_sides.discard((set_id, card_id, scope, side["finish"]))
                         if side["product"]["group"] not in available:
                             available[side["product"]["group"]] = market.products(side["product"]["group"])
                         if lane := side_print_lane(side, available[side["product"]["group"]]):
                             observed.append(lane)
-                            card["sidePrint"] = {"group": side["product"]["group"], **dict(zip(
-                                ("productId", "lane", "finish"), lane))}
+                            card.setdefault("sidePrints", []).append({"group": side["product"]["group"], **dict(zip(
+                                ("productId", "lane", "finish"), lane))})
                 listed = set()
                 for scope in (run, None):
                     scoped = removals.get((set_id, card_id, scope), set()) & card["required"]

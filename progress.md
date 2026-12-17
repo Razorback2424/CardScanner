@@ -1,3 +1,9 @@
+# 2026-12-17 — Pokémon Fossil and Brilliant Stars Trainer Gallery certified
+
+- Owner-approved. Zapdos 15 keeps one Unlimited cosmos slot (Thunderstorm theme deck, Miscellaneous product `254761`, Holofoil). Aerodactyl 1 keeps cosmos and starlight in 1st Edition only (prerelease, WoTC Promo product `154998`, 1st Edition Holofoil). Trainer Gallery TG24 and TG26 lose their reverse slots.
+- On the same capture, the replay closed 5 rows and opened none (606 → 601). Fossil now has print-run certificates for both editions, and the Trainer Gallery certifies all 30 cards. That makes 61 certified sets plus three print-run sets.
+- The replay now lets one approved product back several finishes of a card, never the same finish twice. Aerodactyl's two slots share one listing that cannot tell them apart, and the slots don't mention the prerelease stamp. Replay 8, v2 17 and certifier 92 tests passed.
+
 # 2026-12-17 — Pokémon Brilliant Stars Trainer Gallery group link
 
 - Owner-approved: `swsh9tg` now compares only TCGplayer group 3020 ("SWSH09: Brilliant Stars Trainer Gallery"), the same pattern as the certified Astral Radiance, Lost Origin and Silver Tempest galleries. Code matching had also linked the main Brilliant Stars group.

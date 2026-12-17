@@ -52750,6 +52750,115 @@
         }
       },
       "reviewedAt": "2026-12-17"
+    },
+    "swsh9tg": {
+      "tcgplayerGroupID": 3020,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/swsh9tg/2026-12-17-approved-trainer-gallery/report.json",
+      "cards": {
+        "swsh9tg-TG01": [
+          "holo"
+        ],
+        "swsh9tg-TG02": [
+          "holo"
+        ],
+        "swsh9tg-TG03": [
+          "holo"
+        ],
+        "swsh9tg-TG04": [
+          "holo"
+        ],
+        "swsh9tg-TG05": [
+          "holo"
+        ],
+        "swsh9tg-TG06": [
+          "holo"
+        ],
+        "swsh9tg-TG07": [
+          "holo"
+        ],
+        "swsh9tg-TG08": [
+          "holo"
+        ],
+        "swsh9tg-TG09": [
+          "holo"
+        ],
+        "swsh9tg-TG10": [
+          "holo"
+        ],
+        "swsh9tg-TG11": [
+          "holo"
+        ],
+        "swsh9tg-TG12": [
+          "holo"
+        ],
+        "swsh9tg-TG13": [
+          "holo"
+        ],
+        "swsh9tg-TG14": [
+          "holo"
+        ],
+        "swsh9tg-TG15": [
+          "holo"
+        ],
+        "swsh9tg-TG16": [
+          "holo"
+        ],
+        "swsh9tg-TG17": [
+          "holo"
+        ],
+        "swsh9tg-TG18": [
+          "holo"
+        ],
+        "swsh9tg-TG19": [
+          "holo"
+        ],
+        "swsh9tg-TG20": [
+          "holo"
+        ],
+        "swsh9tg-TG21": [
+          "holo"
+        ],
+        "swsh9tg-TG22": [
+          "holo"
+        ],
+        "swsh9tg-TG23": [
+          "holo"
+        ],
+        "swsh9tg-TG24": [
+          "holo"
+        ],
+        "swsh9tg-TG25": [
+          "holo"
+        ],
+        "swsh9tg-TG26": [
+          "holo"
+        ],
+        "swsh9tg-TG27": [
+          "holo"
+        ],
+        "swsh9tg-TG28": [
+          "holo"
+        ],
+        "swsh9tg-TG29": [
+          "holo"
+        ],
+        "swsh9tg-TG30": [
+          "holo"
+        ]
+      },
+      "slotChanges": {
+        "swsh9tg-TG24": {
+          "removed": [
+            "reverse"
+          ]
+        },
+        "swsh9tg-TG26": {
+          "removed": [
+            "reverse"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-17"
     }
   },
   "printRunSets": {
@@ -53894,6 +54003,1018 @@
           "neo2-75": [
             "normal"
           ]
+        }
+      }
+    },
+    "base3": {
+      "firstEdition": {
+        "tcgplayerGroupID": 630,
+        "checklistSHA256": "6a808b8932fd12a0cdc1e592c06068d928e46f76bc16398020598083f9a8c465",
+        "cards": {
+          "base3-1": [
+            "cosmos",
+            "holo",
+            "starlight"
+          ],
+          "base3-2": [
+            "holo"
+          ],
+          "base3-3": [
+            "holo"
+          ],
+          "base3-4": [
+            "holo"
+          ],
+          "base3-5": [
+            "holo"
+          ],
+          "base3-6": [
+            "holo"
+          ],
+          "base3-7": [
+            "holo"
+          ],
+          "base3-8": [
+            "holo"
+          ],
+          "base3-9": [
+            "holo"
+          ],
+          "base3-10": [
+            "holo"
+          ],
+          "base3-11": [
+            "holo"
+          ],
+          "base3-12": [
+            "holo"
+          ],
+          "base3-13": [
+            "holo"
+          ],
+          "base3-14": [
+            "holo"
+          ],
+          "base3-15": [
+            "holo"
+          ],
+          "base3-16": [
+            "normal"
+          ],
+          "base3-17": [
+            "normal"
+          ],
+          "base3-18": [
+            "normal"
+          ],
+          "base3-19": [
+            "normal"
+          ],
+          "base3-20": [
+            "normal"
+          ],
+          "base3-21": [
+            "normal"
+          ],
+          "base3-22": [
+            "normal"
+          ],
+          "base3-23": [
+            "normal"
+          ],
+          "base3-24": [
+            "normal"
+          ],
+          "base3-25": [
+            "normal"
+          ],
+          "base3-26": [
+            "normal"
+          ],
+          "base3-27": [
+            "normal"
+          ],
+          "base3-28": [
+            "normal"
+          ],
+          "base3-29": [
+            "normal"
+          ],
+          "base3-30": [
+            "normal"
+          ],
+          "base3-31": [
+            "normal"
+          ],
+          "base3-32": [
+            "normal"
+          ],
+          "base3-33": [
+            "normal"
+          ],
+          "base3-34": [
+            "normal"
+          ],
+          "base3-35": [
+            "normal"
+          ],
+          "base3-36": [
+            "normal"
+          ],
+          "base3-37": [
+            "normal"
+          ],
+          "base3-38": [
+            "normal"
+          ],
+          "base3-39": [
+            "normal"
+          ],
+          "base3-40": [
+            "normal"
+          ],
+          "base3-41": [
+            "normal"
+          ],
+          "base3-42": [
+            "normal"
+          ],
+          "base3-43": [
+            "normal"
+          ],
+          "base3-44": [
+            "normal"
+          ],
+          "base3-45": [
+            "normal"
+          ],
+          "base3-46": [
+            "normal"
+          ],
+          "base3-47": [
+            "normal"
+          ],
+          "base3-48": [
+            "normal"
+          ],
+          "base3-49": [
+            "normal"
+          ],
+          "base3-50": [
+            "normal"
+          ],
+          "base3-51": [
+            "normal"
+          ],
+          "base3-52": [
+            "normal"
+          ],
+          "base3-53": [
+            "normal"
+          ],
+          "base3-54": [
+            "normal"
+          ],
+          "base3-55": [
+            "normal"
+          ],
+          "base3-56": [
+            "normal"
+          ],
+          "base3-57": [
+            "normal"
+          ],
+          "base3-58": [
+            "normal"
+          ],
+          "base3-59": [
+            "normal"
+          ],
+          "base3-60": [
+            "normal"
+          ],
+          "base3-61": [
+            "normal"
+          ],
+          "base3-62": [
+            "normal"
+          ]
+        },
+        "slotChanges": {
+          "base3-1": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-2": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-3": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-4": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-5": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-6": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-7": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-8": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-9": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-10": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-11": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-12": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-13": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-14": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-15": {
+            "removed": [
+              "cosmos",
+              "galaxy"
+            ]
+          },
+          "base3-16": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-17": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-18": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-19": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-20": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-21": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-22": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-23": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-24": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-25": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-26": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-27": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-28": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-29": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-30": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-31": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-32": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-33": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-34": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-35": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-36": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-37": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-38": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-39": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-40": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-41": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-42": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-43": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-44": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-45": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-46": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-47": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-48": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-49": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-50": {
+            "removed": [
+              "pokemonStamp|normal|wotc|"
+            ]
+          },
+          "base3-51": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-52": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-53": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-54": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-55": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-56": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-57": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-58": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-59": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-60": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-61": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-62": {
+            "removed": [
+              "galaxy"
+            ]
+          }
+        }
+      },
+      "unlimited": {
+        "tcgplayerGroupID": 630,
+        "checklistSHA256": "0b5ad98c1e758cc29a6cffc63ab62df28464bc47a5c65a9ed7d5dfbcaea08a5d",
+        "cards": {
+          "base3-1": [
+            "holo"
+          ],
+          "base3-2": [
+            "holo"
+          ],
+          "base3-3": [
+            "holo"
+          ],
+          "base3-4": [
+            "holo"
+          ],
+          "base3-5": [
+            "holo"
+          ],
+          "base3-6": [
+            "holo"
+          ],
+          "base3-7": [
+            "holo"
+          ],
+          "base3-8": [
+            "holo"
+          ],
+          "base3-9": [
+            "holo"
+          ],
+          "base3-10": [
+            "holo"
+          ],
+          "base3-11": [
+            "holo"
+          ],
+          "base3-12": [
+            "holo"
+          ],
+          "base3-13": [
+            "holo"
+          ],
+          "base3-14": [
+            "holo"
+          ],
+          "base3-15": [
+            "cosmos",
+            "holo"
+          ],
+          "base3-16": [
+            "normal"
+          ],
+          "base3-17": [
+            "normal"
+          ],
+          "base3-18": [
+            "normal"
+          ],
+          "base3-19": [
+            "normal"
+          ],
+          "base3-20": [
+            "normal"
+          ],
+          "base3-21": [
+            "normal"
+          ],
+          "base3-22": [
+            "normal"
+          ],
+          "base3-23": [
+            "normal"
+          ],
+          "base3-24": [
+            "normal"
+          ],
+          "base3-25": [
+            "normal"
+          ],
+          "base3-26": [
+            "normal"
+          ],
+          "base3-27": [
+            "normal"
+          ],
+          "base3-28": [
+            "normal"
+          ],
+          "base3-29": [
+            "normal"
+          ],
+          "base3-30": [
+            "normal"
+          ],
+          "base3-31": [
+            "normal"
+          ],
+          "base3-32": [
+            "normal"
+          ],
+          "base3-33": [
+            "normal"
+          ],
+          "base3-34": [
+            "normal"
+          ],
+          "base3-35": [
+            "normal"
+          ],
+          "base3-36": [
+            "normal"
+          ],
+          "base3-37": [
+            "normal"
+          ],
+          "base3-38": [
+            "normal"
+          ],
+          "base3-39": [
+            "normal"
+          ],
+          "base3-40": [
+            "normal"
+          ],
+          "base3-41": [
+            "normal"
+          ],
+          "base3-42": [
+            "normal"
+          ],
+          "base3-43": [
+            "normal"
+          ],
+          "base3-44": [
+            "normal"
+          ],
+          "base3-45": [
+            "normal"
+          ],
+          "base3-46": [
+            "normal"
+          ],
+          "base3-47": [
+            "normal"
+          ],
+          "base3-48": [
+            "normal"
+          ],
+          "base3-49": [
+            "normal"
+          ],
+          "base3-50": [
+            "normal",
+            "pokemonStamp|normal|wotc|"
+          ],
+          "base3-51": [
+            "normal"
+          ],
+          "base3-52": [
+            "normal"
+          ],
+          "base3-53": [
+            "normal"
+          ],
+          "base3-54": [
+            "normal"
+          ],
+          "base3-55": [
+            "normal"
+          ],
+          "base3-56": [
+            "normal"
+          ],
+          "base3-57": [
+            "normal"
+          ],
+          "base3-58": [
+            "normal"
+          ],
+          "base3-59": [
+            "normal"
+          ],
+          "base3-60": [
+            "normal"
+          ],
+          "base3-61": [
+            "normal"
+          ],
+          "base3-62": [
+            "normal"
+          ]
+        },
+        "slotChanges": {
+          "base3-1": {
+            "removed": [
+              "cosmos",
+              "galaxy",
+              "starlight"
+            ]
+          },
+          "base3-2": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-3": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-4": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-5": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-6": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-7": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-8": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-9": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-10": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-11": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-12": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-13": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-14": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-15": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-16": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-17": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-18": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-19": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-20": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-21": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-22": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-23": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-24": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-25": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-26": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-27": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-28": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-29": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-30": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-31": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-32": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-33": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-34": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-35": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-36": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-37": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-38": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-39": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-40": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-41": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-42": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-43": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-44": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-45": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-46": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-47": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-48": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-49": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-51": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-52": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-53": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-54": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-55": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-56": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-57": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-58": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-59": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-60": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-61": {
+            "removed": [
+              "galaxy"
+            ]
+          },
+          "base3-62": {
+            "removed": [
+              "galaxy"
+            ]
+          }
         }
       }
     }

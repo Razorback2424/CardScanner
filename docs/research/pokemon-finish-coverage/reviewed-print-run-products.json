@@ -143,6 +143,60 @@
    ],
    "approval": "Sean approved 2026-12-17: Kabuto 50 W-stamp slot for Unlimited only, priced from TCGplayer product 123631, and removed from 1st Edition",
    "confidence": "high"
+  },
+  {
+   "set": "base3",
+   "finish": "cosmos",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base3-15"
+   ],
+   "evidence": "The cosmos-holo Zapdos 15/62 came in the Thunderstorm theme deck and is an Unlimited print. TCGplayer sells it as 'Zapdos - 15/62 (Cosmos Holo)' in Miscellaneous Cards & Products, Holofoil lane.",
+   "sources": [
+    "https://www.tcgplayer.com/product/254761",
+    "https://bulbapedia.bulbagarden.net/wiki/Zapdos_(Fossil_15)",
+    "capture 79dba24dddd03ea39918 3-2374-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "high"
+  },
+  {
+   "set": "base3",
+   "finish": "cosmos",
+   "printRuns": [
+    "unlimited"
+   ],
+   "cards": [
+    "base3-1"
+   ],
+   "evidence": "The Fossil prerelease Aerodactyl 1/62 is a 1st Edition print. Collectors split it by stamp colour: brown stamp with starlight holo, gold stamp with cosmos holo (Bulbapedia instead splits US and European prints). TCGplayer sells one listing, 'Aerodactyl (Prerelease)' 01/62 in WoTC Promo, 1st Edition Holofoil lane, which cannot tell the two apart; both slots rest on collector convention (medium-high confidence).",
+   "sources": [
+    "https://www.tcgplayer.com/product/154998",
+    "https://bulbapedia.bulbagarden.net/wiki/Aerodactyl_(Fossil_1)",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "medium-high"
+  },
+  {
+   "set": "base3",
+   "finish": "starlight",
+   "printRuns": [
+    "unlimited"
+   ],
+   "cards": [
+    "base3-1"
+   ],
+   "evidence": "The Fossil prerelease Aerodactyl 1/62 is a 1st Edition print. Collectors split it by stamp colour: brown stamp with starlight holo, gold stamp with cosmos holo (Bulbapedia instead splits US and European prints). TCGplayer sells one listing, 'Aerodactyl (Prerelease)' 01/62 in WoTC Promo, 1st Edition Holofoil lane, which cannot tell the two apart; both slots rest on collector convention (medium-high confidence).",
+   "sources": [
+    "https://www.tcgplayer.com/product/154998",
+    "https://bulbapedia.bulbagarden.net/wiki/Aerodactyl_(Fossil_1)",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "medium-high"
   }
  ],
  "sidePrintProducts": [
@@ -168,6 +222,75 @@
    ],
    "approval": "Sean approved 2026-12-17: Kabuto 50 W-stamp slot for Unlimited only, priced from TCGplayer product 123631, and removed from 1st Edition",
    "confidence": "high"
+  },
+  {
+   "set": "base3",
+   "identity": "base3-15",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "cosmos",
+   "lane": "Holofoil",
+   "product": {
+    "group": 2374,
+    "id": 254761,
+    "title": "Zapdos - 15/62 (Cosmos Holo)",
+    "number": "015/062"
+   },
+   "evidence": "The cosmos-holo Zapdos 15/62 came in the Thunderstorm theme deck and is an Unlimited print. TCGplayer sells it as 'Zapdos - 15/62 (Cosmos Holo)' in Miscellaneous Cards & Products, Holofoil lane.",
+   "sources": [
+    "https://www.tcgplayer.com/product/254761",
+    "https://bulbapedia.bulbagarden.net/wiki/Zapdos_(Fossil_15)",
+    "capture 79dba24dddd03ea39918 3-2374-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "high"
+  },
+  {
+   "set": "base3",
+   "identity": "base3-1",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "finish": "cosmos",
+   "lane": "1st Edition Holofoil",
+   "product": {
+    "group": 1418,
+    "id": 154998,
+    "title": "Aerodactyl (Prerelease)",
+    "number": "01/62"
+   },
+   "evidence": "The Fossil prerelease Aerodactyl 1/62 is a 1st Edition print. Collectors split it by stamp colour: brown stamp with starlight holo, gold stamp with cosmos holo (Bulbapedia instead splits US and European prints). TCGplayer sells one listing, 'Aerodactyl (Prerelease)' 01/62 in WoTC Promo, 1st Edition Holofoil lane, which cannot tell the two apart; both slots rest on collector convention (medium-high confidence).",
+   "sources": [
+    "https://www.tcgplayer.com/product/154998",
+    "https://bulbapedia.bulbagarden.net/wiki/Aerodactyl_(Fossil_1)",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "medium-high"
+  },
+  {
+   "set": "base3",
+   "identity": "base3-1",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "finish": "starlight",
+   "lane": "1st Edition Holofoil",
+   "product": {
+    "group": 1418,
+    "id": 154998,
+    "title": "Aerodactyl (Prerelease)",
+    "number": "01/62"
+   },
+   "evidence": "The Fossil prerelease Aerodactyl 1/62 is a 1st Edition print. Collectors split it by stamp colour: brown stamp with starlight holo, gold stamp with cosmos holo (Bulbapedia instead splits US and European prints). TCGplayer sells one listing, 'Aerodactyl (Prerelease)' 01/62 in WoTC Promo, 1st Edition Holofoil lane, which cannot tell the two apart; both slots rest on collector convention (medium-high confidence).",
+   "sources": [
+    "https://www.tcgplayer.com/product/154998",
+    "https://bulbapedia.bulbagarden.net/wiki/Aerodactyl_(Fossil_1)",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
+   "confidence": "medium-high"
   }
  ]
 }
