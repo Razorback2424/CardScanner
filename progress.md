@@ -1,3 +1,9 @@
+# 2026-12-17 — Pokémon Sun & Moon, Crimson Invasion, BREAKpoint and Fates Collide certified
+
+- Owner-approved. Eight lettered alternates bind to TCGplayer Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a. Guzzlord-GX 63a, Regirock-EX 43a, Zygarde-EX 54a, N 105a, Shauna 111a and Delinquent 98b exclude their flagged Normal; Delinquent 98a and Professor Sycamore 107a keep Normal and Holo.
+- Sun & Moon 164–172 basic Energy stay outside the certificate with their reviewed finishes and the "Finishes not yet confirmed" note. The certifier and the app's consistency test skip only a reviewed basic Energy whose name matches its checklist card; any other overlap is still refused.
+- On the same capture, the replay closed 17 rows and opened none (601 → 584). That makes 65 certified sets. Against what the app showed, no finish is removed; 12 cards gain a Normal from the existing deck-exclusive convention. Certifier 96, replay 8, v2 17 and 573 app tests passed.
+
 # 2026-12-17 — Pokémon Fossil and Brilliant Stars Trainer Gallery certified
 
 - Owner-approved. Zapdos 15 keeps one Unlimited cosmos slot (Thunderstorm theme deck, Miscellaneous product `254761`, Holofoil). Aerodactyl 1 keeps cosmos and starlight in 1st Edition only (prerelease, WoTC Promo product `154998`, 1st Edition Holofoil). Trainer Gallery TG24 and TG26 lose their reverse slots.

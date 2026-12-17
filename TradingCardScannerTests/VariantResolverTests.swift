@@ -1389,6 +1389,15 @@ final class VariantResolverTests: XCTestCase {
                     == SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
                 for (cardID, slots) in Dictionary(grouping: cards, by: \.providerID) {
                     seen.insert(cardID)
+                    // Reviewed unnumbered basic Energy that the provider numbers (Sun & Moon 164–172)
+                    // keeps its reviewed finishes outside the certificate, like the certifier.
+                    if certificate.cards[cardID] == nil,
+                       PokemonReviewedEnergyCatalog.unnumberedFamilies[setID]?.cards.contains(where: {
+                           $0.providerID == cardID && $0.name == slots.first?.name
+                       }) == true {
+                        XCTAssertEqual(PokemonFinishCoverage.status(cardID: cardID), .projected, cardID)
+                        continue
+                    }
                     let expected = Set(try XCTUnwrap(certificate.cards[cardID], cardID))
                     let slotIDs = Set(slots.compactMap { $0.masterSetVariant?.id })
                     let change = certificate.slotChanges?[cardID]

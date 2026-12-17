@@ -1,0 +1,130 @@
+{
+  "game": "pokemon",
+  "batch": "Alternate Art Promos lettered cards and Sun & Moon numbered basic Energy",
+  "capture": "79dba24dddd03ea39918",
+  "approval": "Sean approved 2026-12-17",
+  "replay": {
+    "openBefore": 601,
+    "openAfter": 584,
+    "closedRows": 17,
+    "openedRows": 0,
+    "certifiedSets": [
+      "sm1",
+      "sm4",
+      "xy9",
+      "xy10"
+    ],
+    "finalLedgerSHA256": "ccaf9e068b042f5b0331bdfe32d12061daa88b81532f0ed082c21e7ef3fb4255"
+  },
+  "records": {
+    "alternateArtPromos": {
+      "sm4-63a": {
+        "group": 1938,
+        "products": [
+          155599
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy10-43a": {
+        "group": 1938,
+        "products": [
+          148348
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy10-54a": {
+        "group": 1938,
+        "products": [
+          131698
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy10-105a": {
+        "group": 1938,
+        "products": [
+          148347
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy10-111a": {
+        "group": 1938,
+        "products": [
+          148349
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy9-98b": {
+        "group": 1938,
+        "products": [
+          148341
+        ],
+        "finishes": [
+          "holo"
+        ],
+        "normalReview": "exclude"
+      },
+      "xy9-98a": {
+        "group": 1938,
+        "products": [
+          177167
+        ],
+        "finishes": [
+          "holo",
+          "normal"
+        ]
+      },
+      "xy9-107a": {
+        "group": 1938,
+        "products": [
+          133814,
+          133813
+        ],
+        "finishes": [
+          "holo",
+          "normal"
+        ]
+      }
+    },
+    "reviewedBasicEnergyOutsideCertificate": {
+      "sm1-164": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-165": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-166": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-167": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-168": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-169": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-170": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-171": "reviewed-unnumbered-energy.json; stays projected",
+      "sm1-172": "reviewed-unnumbered-energy.json; stays projected"
+    },
+    "deckExclusiveNormalsAdded": {
+      "sm1-17": "deck-exclusive-normal convention",
+      "sm1-56": "deck-exclusive-normal convention",
+      "sm1-99": "deck-exclusive-normal convention",
+      "sm1-113": "deck-exclusive-normal convention",
+      "sm4-31": "deck-exclusive-normal convention",
+      "sm4-38": "deck-exclusive-normal convention",
+      "sm4-47": "deck-exclusive-normal convention",
+      "sm4-56": "deck-exclusive-normal convention",
+      "sm4-89": "deck-exclusive-normal convention",
+      "xy9-21": "deck-exclusive-normal convention",
+      "xy10-13": "deck-exclusive-normal convention",
+      "xy10-21": "deck-exclusive-normal convention"
+    }
+  },
+  "removedFinishesVsApp": []
+}

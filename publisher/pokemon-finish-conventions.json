@@ -1654,6 +1654,83 @@
         "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists Professor's Letter as 146a/162, product 177166)",
         "https://tcgcsv.com/tcgplayer/3/1938/prices (product 177166 has Normal at $10.12 and Holofoil at $20.15)"
       ]
+    },
+    {
+      "id": "sm4-alternate-art-promos",
+      "decision": "Guzzlord-GX 63a is an alternate print TCGplayer lists as product 155599 in Alternate Art Promos (group 1938), not in Crimson Invasion's own group (2071). Its one Holofoil lane matches the card's finish. The flagged historical Normal is excluded: EX and GX cards were printed only holo; the regular non-holo N, Shauna and Delinquent are separate cards (105, 111 and 98) with their own Normal products. Owner-approved 2026-12-17 (Sean): bind the lettered alternates to Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a.",
+      "setID": "sm4",
+      "groupID": 1938,
+      "mapping": {
+        "63a": {
+          "marketNumber": "063a/111",
+          "productId": 155599,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)"
+      ]
+    },
+    {
+      "id": "xy10-alternate-art-promos",
+      "decision": "Regirock-EX 43a, Zygarde-EX 54a, N 105a and Shauna 111a are alternate holo prints TCGplayer lists in Alternate Art Promos (group 1938), not in Fates Collide's own group (1780). Each has one Holofoil lane, matching the card's finish. The flagged historical Normal is excluded on all four: EX and GX cards were printed only holo; the regular non-holo N, Shauna and Delinquent are separate cards (105, 111 and 98) with their own Normal products. Owner-approved 2026-12-17 (Sean): bind the lettered alternates to Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a.",
+      "setID": "xy10",
+      "groupID": 1938,
+      "mapping": {
+        "43a": {
+          "marketNumber": "043a/124",
+          "productId": 148348,
+          "normalReview": "exclude"
+        },
+        "54a": {
+          "marketNumber": "054a/124",
+          "productId": 131698,
+          "normalReview": "exclude"
+        },
+        "105a": {
+          "marketNumber": "105a/124",
+          "productId": 148347,
+          "normalReview": "exclude"
+        },
+        "111a": {
+          "marketNumber": "111a/124",
+          "productId": 148349,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)"
+      ]
+    },
+    {
+      "id": "xy9-alternate-art-promos",
+      "decision": "Delinquent 98a and 98b (Full Art) and Professor Sycamore 107a are alternate prints TCGplayer lists in Alternate Art Promos (group 1938), not in BREAKpoint's own group (1701). Delinquent 98a is product 177167 with Normal and Holofoil lanes; Professor Sycamore 107a is two products, 133814 (Non-Holo) and 133813 (Holofoil); Delinquent 98b is product 148341 with one Holofoil lane. The flagged historical Normal on 98b is excluded: EX and GX cards were printed only holo; the regular non-holo N, Shauna and Delinquent are separate cards (105, 111 and 98) with their own Normal products. Owner-approved 2026-12-17 (Sean): bind the lettered alternates to Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a.",
+      "setID": "xy9",
+      "groupID": 1938,
+      "mapping": {
+        "98a": {
+          "marketNumber": "098a/122",
+          "productId": 177167
+        },
+        "98b": {
+          "marketNumber": "098b/122",
+          "productId": 148341,
+          "normalReview": "exclude"
+        },
+        "107a": {
+          "marketNumber": "107a/122",
+          "productIds": [
+            133814,
+            133813
+          ]
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)"
+      ]
     }
   ],
   "energyReverseHolo": {

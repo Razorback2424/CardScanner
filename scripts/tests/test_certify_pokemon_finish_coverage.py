@@ -298,6 +298,29 @@ class PokemonFinishCoverageTests(unittest.TestCase):
             coverage.certify(self.root, "sample")
         self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
 
+    def numbered_basic_energy(self, reviewed_name="Grass Energy"):
+        """A checklist card the provider numbers, which a reviewed unnumbered Energy family also lists."""
+        self.fixture["snapshot"].append({"providerID": "sample-005", "collectorNumber": "005", "name": "Grass Energy",
+                                         "setID": {"providerID": "sample"}, "masterSetVariant": {"id": "normal"}})
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        coverage.write_json(self.snapshot / "reviewed-unnumbered-energy.json", {"schemaVersion": 1, "families": [
+            {"providerSetID": "sample", "cards": [
+                {"providerID": "sample-005", "name": reviewed_name, "finishProducts": {"normal": 905}}]}]})
+
+    def test_numbered_basic_energy_in_the_reviewed_file_stays_outside_the_certificate(self):
+        self.numbered_basic_energy()
+        coverage.write_json(self.evidence, self.reviewed())
+        self.assertEqual(coverage.certify(self.root, "sample"), 4)
+        cards = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]["cards"]
+        self.assertNotIn("sample-005", cards)
+
+    def test_reviewed_energy_whose_name_differs_from_the_checklist_card_is_still_refused(self):
+        self.numbered_basic_energy(reviewed_name="Fire Energy")
+        coverage.write_json(self.evidence, self.reviewed())
+        with self.assertRaisesRegex(ValueError, "would include reviewed unnumbered Energy"):
+            coverage.certify(self.root, "sample")
+        self.assertEqual(coverage.read_json(self.snapshot / "finish-coverage.json")["sets"], {})
+
     def test_report_edits_cannot_remove_an_unmatched_product_or_clear_a_conflict(self):
         evidence = self.reviewed()
         removed = deepcopy(evidence)
@@ -1576,6 +1599,56 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.assertEqual([(row["identity"], row["reason"]) for row in rows],
                          [("sample-001", "unmatchedMarket")],
                          "A wrong product ID should leave the card unmatched")
+
+    def two_product_remap(self, spec, *, flagged=False, lanes=(("Holofoil", 70), ("Normal", 71))):
+        """A lettered card remapped to another group, optionally with a flagged historical Normal."""
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["snapshot"] = [{"providerID": "sample-1a", "collectorNumber": "1a", "name": "Example One",
+                                     "setID": {"providerID": "sample"}, "masterSetVariant": {"id": variant}}
+                                    for variant in (("normal",) if flagged else ("normal", "holo"))]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        self.fixture["products"]["results"] = []
+        self.fixture["prices"]["results"] = []
+        if flagged:
+            self.historical["cards"]["sample-1a"] = {"setID": "sample", "number": "1a", "minimum": ["holo"],
+                                                     "normalNeedsReview": True}
+            coverage.write_json(self.historical_path, self.historical)
+        products = [{"productId": product, "categoryId": 3, "groupId": 88, "name": "Example One",
+                     "extendedData": [{"name": "Number", "value": "001a/004"}]} for _, product in lanes]
+        prices = [{"productId": product, "subTypeName": lane, "marketPrice": 1.0} for lane, product in lanes]
+        self.conventions(numberRemaps=[{
+            "id": "test-remap", "setID": "sample", "groupID": 88, "mapping": {"1a": spec},
+            "decision": "Test remap.", "sources": ["https://example.com"],
+        }])
+        return self.market({88: {"name": "Alternate Group",
+                                 "products": {"success": True, "errors": [], "results": products},
+                                 "prices": {"success": True, "errors": [], "results": prices}}})
+
+    def test_number_remap_binds_one_card_to_a_product_per_finish(self):
+        market = self.two_product_remap({"marketNumber": "001a/004", "productIds": [71, 70]})
+        _, rows = self.batch(market)
+        self.assertEqual(rows, [])
+        market = self.two_product_remap({"marketNumber": "001a/004", "productIds": [71, 999]})
+        _, rows = self.batch(market)
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-1a", "unmatchedMarket")],
+                         "Every listed product must exist")
+
+    def test_number_remap_excludes_a_flagged_normal_only_on_its_own_reviewed_decision(self):
+        holo = (("Holofoil", 70),)
+        missing = self.two_product_remap({"marketNumber": "001a/004", "productId": 70}, flagged=True, lanes=holo)
+        _, rows = self.batch(missing)
+        self.assertEqual([row["identity"] for row in rows], ["sample-1a"], "No Normal lane is not a decision")
+        wrong = self.two_product_remap({"marketNumber": "001a/004", "productId": 70, "normalReview": "include"},
+                                       flagged=True, lanes=holo)
+        _, rows = self.batch(wrong)
+        self.assertEqual([row["identity"] for row in rows], ["sample-1a"], "The decision must agree with the lanes")
+        reviewed = self.two_product_remap({"marketNumber": "001a/004", "productId": 70, "normalReview": "exclude"},
+                                          flagged=True, lanes=holo)
+        result, rows = self.batch(reviewed, revision="remap")
+        self.assertEqual(rows, [])
+        self.assertEqual(result["statuses"], {"sample": "certified"})
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]["cards"]
+        self.assertEqual(certificate["sample-1a"], ["holo"])
 
     def test_delta_species_title_replays_and_certifies_with_existing_finish_gates(self):
         self.keep_only("sample-001", products=(11,))

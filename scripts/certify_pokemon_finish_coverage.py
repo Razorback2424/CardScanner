@@ -418,6 +418,8 @@ def current_inputs(root, set_id, audited_minimums, *, snapshot=None, group_id=No
     if legacy["schemaVersion"] != 1:
         raise ValueError("Unsupported historical finish evidence schema")
     cards, sources, name = checklist(root, set_id, aggregate_evidence=legacy, snapshot=snapshot)
+    for card_id in reviewed_basic_energy_ids(root, set_id, cards):
+        del cards[card_id]
     artwork = approved_artwork_families(root, set_id, group_id)
     reviewed_finishes = {}
     for family in artwork:
@@ -964,6 +966,25 @@ def require_ledger_supersession(root, card_id, finishes, resolution, evidence):
         raise ValueError(f"{card_id} omits reviewed ledger finishes without supersession: {details}")
 
 
+BASIC_ENERGY = re.compile(r"(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy")
+
+
+def reviewed_basic_energy_ids(root, set_id, cards):
+    """Checklist cards that a reviewed unnumbered Energy family lists as the same basic Energy.
+
+    The provider numbers some unnumbered basic Energy as set cards (Sun & Moon 164-172). The
+    collector convention keeps reviewed unnumbered Energy outside the numbered certificate, so
+    these leave the comparison. Any other overlap is a numbering mistake that certify() refuses.
+    """
+    path = root / SNAPSHOT / "reviewed-unnumbered-energy.json"
+    if not path.is_file():
+        return set()
+    return {card["providerID"] for family in read_json(path)["families"] if family["providerSetID"] == set_id
+            for card in family["cards"]
+            if card["providerID"] in cards and card.get("finishProducts")
+            and BASIC_ENERGY.fullmatch(card["name"]) and cards[card["providerID"]]["name"] == card["name"]}
+
+
 def unnumbered_energy_ids(root, set_id):
     path = root / SNAPSHOT / "reviewed-unnumbered-energy.json"
     if not path.is_file():
@@ -1418,8 +1439,13 @@ class Conventions:
             return None
         return f"{rule['id']}: TCGplayer rarity {sorted(found)}; no {[g['groupName'] for g in rule['secondaryGroups']]} printing"
 
+    @staticmethod
+    def _remap_product_ids(spec):
+        """A remapped card's products: one productId, or productIds when each finish is its own product."""
+        return spec.get("productIds") or [spec["productId"]]
+
     def _remap_mapped_ids(self, remap):
-        return {spec["productId"] for spec in remap["mapping"].values()}
+        return {product_id for spec in remap["mapping"].values() for product_id in self._remap_product_ids(spec)}
 
     def remap_market_resolution(self, set_id, card_id, row):
         """Exclude a market row whose products are all accounted for by a number remap."""
@@ -1493,22 +1519,25 @@ class Conventions:
             if remap:
                 spec = remap["mapping"].get(row["number"])
                 if spec:
-                    source = self._remap_source(remap)
-                    market_num = local_number(spec["marketNumber"])
-                    for product in source.get(market_num, []):
-                        if product["productId"] == spec["productId"]:
-                            finishes = set()
-                            for subtype in product["subtypes"]:
-                                finish = LANES.get(name_key(subtype))
-                                if finish:
-                                    finishes.add(finish)
-                            if finishes == required:
-                                return ({"finishes": sorted(finishes), "citation": self.PATH.as_posix(),
-                                         "conventions": [remap["id"]],
-                                         "reason": f"{remap['id']}: {row['number']} maps to product "
-                                                    f"{spec['productId']} ({spec['marketNumber']})"},
-                                        finishes, required)
-                            break
+                    wanted = self._remap_product_ids(spec)
+                    listed = {product["productId"]: product
+                              for product in self._remap_source(remap).get(local_number(spec["marketNumber"]), [])}
+                    if all(product_id in listed for product_id in wanted):
+                        finishes = {LANES[name_key(subtype)] for product_id in wanted
+                                    for subtype in listed[product_id]["subtypes"] if name_key(subtype) in LANES}
+                        # A flagged Normal needs the remap's own reviewed decision; a missing
+                        # Normal lane is never evidence on its own. The decision must agree with the lanes.
+                        review = spec.get("normalReview")
+                        reviewed = (review is None if not row.get("normalNeedsReview")
+                                    else review == ("include" if "normal" in finishes else "exclude"))
+                        if finishes == required and reviewed:
+                            resolution = {"finishes": sorted(finishes), "citation": self.PATH.as_posix(),
+                                          "conventions": [remap["id"]],
+                                          "reason": f"{remap['id']}: {row['number']} maps to product "
+                                                    f"{', '.join(map(str, wanted))} ({spec['marketNumber']})"}
+                            if review is not None:
+                                resolution["normalReview"] = review
+                            return resolution, finishes, required
             return None, market, required
         finishes, notes, used, normal_review = set(required), [], set(), None
         # A whole-set Normal placeholder: the historical checklist marks Normal for review,
