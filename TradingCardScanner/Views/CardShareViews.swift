@@ -113,15 +113,26 @@ enum CardShareArtworkLayout {
 // MARK: - Identity from app models
 
 extension CardShareIdentity {
+    /// Omit a lone standard finish unless a treatment distinguishes the printing.
+    static func finishBadge(for variant: PhysicalVariant?, evidence: MagicTreatmentEvidence,
+                            includeStandard: Bool = false) -> Badge? {
+        guard let variant else { return nil }
+        guard !evidence.applicableTreatments(for: variant).isEmpty else {
+            return includeStandard ? .finish(variant.label) : finishBadge(for: variant)
+        }
+        return evidence.displayLabel(with: variant).map(Badge.finish)
+    }
+
     /// `catalogCard` is the same printing from the catalog. A saved copy often
     /// lacks the rarity the card page shows; the catalog's fills it in.
     init(collectedCard card: CollectedCard, catalogCard: IdentifiedCard? = nil) {
+        let finish = Self.finishBadge(for: card.variant, evidence: card.displayedMagicTreatmentEvidence)
         let badge: Badge?
         switch card.itemKind {
         case .gradedCard:
             badge = Self.gradeText(for: card).map(Badge.grade)
         case .rawCard:
-            badge = Self.finishBadge(for: card.variant)
+            badge = finish
         case .sealedProduct:
             badge = nil
         }
@@ -137,7 +148,7 @@ extension CardShareIdentity {
                 pokemonSetID: card.catalogProviderID ?? card.providerID)
                 ?? CardShareRarity(raw: catalogCard?.rarity, game: card.cardGame, pokemonSetID: catalogCard?.setID),
             artworkTreatment: isSealed ? nil : labels?.artworkTreatment ?? catalogCard?.artworkTreatment,
-            finish: isSealed ? nil : Self.finishBadge(for: card.variant)?.text,
+            finish: isSealed ? nil : finish?.text,
             edition: !isSealed && card.cardGame == .pokemon ? card.pokemonPrintRun?.label : nil
         )
     }
@@ -154,11 +165,12 @@ extension CardShareIdentity {
     }
 
     init(priceCheck result: PriceCheckResult) {
+        let finish = Self.finishBadge(for: result.resolved.variant, evidence: result.card.magicTreatmentEvidence)
         let badge: Badge?
         if let slab = result.resolvedScan.request.subject.slab {
             badge = .grade(slab.grade.display(company: slab.company))
         } else {
-            badge = Self.finishBadge(for: result.resolved.variant)
+            badge = finish
         }
         self.init(
             name: result.card.name,
@@ -169,7 +181,7 @@ extension CardShareIdentity {
             rarity: CardShareRarity(raw: result.card.rarity, game: result.card.game,
                 pokemonSetID: result.card.setID),
             artworkTreatment: result.card.artworkTreatment,
-            finish: Self.finishBadge(for: result.resolved.variant)?.text,
+            finish: finish?.text,
             edition: result.card.game == .pokemon ? result.resolvedScan.pokemonPrintRun?.label : nil
         )
     }
@@ -254,7 +266,8 @@ struct CollectionShareOption: Identifiable {
               // Imported and catalog-silent finishes are not established
               // enough to tell someone else.
               card.variantResolution.map({ $0.certainty != .unresolved }) ?? false else { return nil }
-        return variant.label
+        return CardShareIdentity.finishBadge(for: variant, evidence: card.displayedMagicTreatmentEvidence,
+                                             includeStandard: true)?.text
     }
 }
 
