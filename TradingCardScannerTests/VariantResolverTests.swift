@@ -171,10 +171,13 @@ final class PokemonFinishEvidenceTests: XCTestCase {
         XCTAssertEqual(Set(snivy.catalogVariants), [.normal, .reverse])
         XCTAssertTrue(IdentifiedCard.pokemon(snivy, setCode: "BW").variantEvidence.physicalCoverageVerified)
 
+        // XY was certified on 2026-12-17: Venusaur-EX's one holo finish is verified, so it resolves itself.
         let venusaur = try card("xy1-1", in: snapshot)
         let evidence = IdentifiedCard.pokemon(venusaur, setCode: "XY").variantEvidence
         XCTAssertEqual(venusaur.catalogVariants, [.holo])
-        XCTAssertEqual(VariantResolver.resolve(evidence), .needsChoice(options: [.holo], lockDidNotApply: nil))
+        XCTAssertEqual(PokemonFinishCoverage.variants(cardID: venusaur.id), [.holo])
+        XCTAssertTrue(evidence.physicalCoverageVerified)
+        XCTAssertEqual(VariantResolver.resolve(evidence), .resolved(.init(variant: .holo, resolution: .uniqueInCatalog)))
         XCTAssertTrue(PokemonVariantRules.requiresPhysicalReview(cardID: venusaur.id, variant: .normal))
         let entry = try XCTUnwrap(snapshot.entry(forProviderID: "xy1"))
         let slots = try XCTUnwrap(snapshot.checklist(for: entry.set.catalogID))
@@ -1844,7 +1847,17 @@ final class VariantResolverTests: XCTestCase {
     }
 
     func testBallPatternsUseExactEligibilityRatherThanEveryReverseHolo() {
-        for (set, number) in [("sv08.5", "093"), ("sv10.5b", "079"), ("sv10.5w", "086")] {
+        // White Flare is finish-certified, so its ball patterns come from the certificate, not the rule.
+        let whiteFlare: [PhysicalVariant] = [.normal, .pokeBall, .reverse]
+        XCTAssertEqual(PokemonFinishCoverage.variants(cardID: "sv10.5w-086"), whiteFlare)
+        let certified = pokemon(setID: "sv10.5w", variants: whiteFlare, number: "086")
+        XCTAssertEqual(Set(VariantResolver.options(for: certified)), Set(whiteFlare))
+        guard case .needsChoice(_, let rejectedCertified) = VariantResolver.resolve(certified, finishLock: .masterBall) else {
+            return XCTFail("An ineligible Master Ball lock cannot select a certified finish")
+        }
+        XCTAssertEqual(rejectedCertified?.finish, .masterBall)
+
+        for (set, number) in [("sv08.5", "093"), ("sv10.5b", "079")] {
             let evidence = pokemon(setID: set, variants: [.normal, .reverse], number: number)
             let options = VariantResolver.options(for: evidence)
             XCTAssertTrue(options.contains(.pokeBall))
