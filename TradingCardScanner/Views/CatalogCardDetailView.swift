@@ -155,7 +155,7 @@ struct CatalogCardDetailView: View {
     /// quote exists; never passed to a collection write.
     @State private var offlinePrices: [String: PriceLookup] = [:]
     @State private var offlinePricesProviderID: String?
-    @State private var selectedPriceCheck: (request: QuoteRequest, status: CatalogDetailPriceCheck)?
+    @State private var selectedPriceCheck: (request: QuoteRequest, status: CatalogDetailPriceCheck, manual: Bool)?
     @State private var ownedPriceUpdateFailure: QuoteRequest?
     @State private var priceRetryID = 0
     @State private var handledPriceRetryID = 0
@@ -426,7 +426,9 @@ struct CatalogCardDetailView: View {
             titleVisibility: .visible
         ) {
             ForEach(finishOptions) { variant in
-                Button(variant.label) { commit(ResolvedVariant(variant: variant, resolution: .userConfirmed)) }
+                Button(details.card.finishAndTreatmentDisplayLabel(for: variant)) {
+                    commit(ResolvedVariant(variant: variant, resolution: .userConfirmed))
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -554,7 +556,8 @@ struct CatalogCardDetailView: View {
         let variant = selectedVariant(card)
         // With one finish there is nothing to tell apart; a standard finish
         // then goes unstated, as elsewhere.
-        let finish = variants.count > 1 ? variant?.label : CardShareIdentity.finishBadge(for: variant)?.text
+        let finish = CardShareIdentity.finishBadge(for: variant, evidence: card.magicTreatmentEvidence,
+                                                 includeStandard: variants.count > 1)?.text
         let display = variant.map { priceDisplay(for: $0, card: card, slot: ownedSlot(for: $0, card: card)) } ?? .unknown
         let pricing = catalog.gameRegistry.supports(summary.game, .pricing)
         let price = pricing ? CardSharePrice(display: display,
@@ -718,7 +721,7 @@ struct CatalogCardDetailView: View {
             variant: variant,
             treatments: MagicTreatmentKeyCodec.storedIDs(from: card.magicTreatments(for: variant)),
             qualifiers: card.magicTreatmentQualifiers(for: variant),
-            name: card.name,
+            name: card.name, variantLabel: card.finishAndTreatmentDisplayLabel(for: variant),
             projection: projectionStore.snapshot
         )
     }
@@ -837,6 +840,7 @@ struct CatalogCardDetailView: View {
 
     private func finishTile(_ variant: PhysicalVariant, card: IdentifiedCard) -> some View {
         let slot = ownedSlot(for: variant, card: card)
+        let finishLabel = card.finishAndTreatmentDisplayLabel(for: variant)
         let isOnlyFinish = finishVariants(card).count == 1
         let selected = !isOnlyFinish && selectedVariant(card)?.id == variant.id
         let showsPrice = !isOnlyFinish && catalog.gameRegistry.supports(summary.game, .pricing) && !needsCatalogResolution
@@ -855,7 +859,7 @@ struct CatalogCardDetailView: View {
         let quantity = Group {
             if showControls {
                 CatalogQuantityStepper(
-                    quantity: slot.quantity, variantLabel: variant.label,
+                    quantity: slot.quantity, variantLabel: finishLabel,
                     canIncrease: canAdd(variant, card: card) && !slot.hasConflict
                         && slot.quantity < CollectionQuantityLimits.maximum,
                     canDecrease: slot.copyKeys.count == 1 && slot.targets.count == 1 && !slot.hasConflict,
@@ -872,7 +876,7 @@ struct CatalogCardDetailView: View {
         }
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(variant.label)
+                Text(finishLabel)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
@@ -989,10 +993,11 @@ struct CatalogCardDetailView: View {
     @ViewBuilder
     private func copyLinks(for variant: PhysicalVariant, card: IdentifiedCard) -> some View {
         let slot = ownedSlot(for: variant, card: card)
+        let finishLabel = card.finishAndTreatmentDisplayLabel(for: variant)
         VStack(spacing: 0) {
             ForEach(slot.copyKeys, id: \.self) { key in
                 if let row = projectionStore.snapshot?.rowsByCollectionKey[key], !UnverifiedReportKey.hasReport(key) {
-                    copyLine(label: variant.label, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
+                    copyLine(label: finishLabel, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
                              isLinkedReport: false)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 4)
@@ -1002,7 +1007,7 @@ struct CatalogCardDetailView: View {
                     // A linked report still needs its own verify/undo controls.
                     NavigationLink { destination } label: {
                         HStack(spacing: 8) {
-                            copyLine(label: variant.label, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
+                            copyLine(label: finishLabel, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
                                      isLinkedReport: UnverifiedReportKey.hasReport(key))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Image(systemName: "chevron.right")
@@ -1284,7 +1289,7 @@ struct CatalogCardDetailView: View {
         let token = generation.currentToken()
         let variant = request.variant
         let isRetry = request.retry > completedPriceRetryID
-        selectedPriceCheck = (request, .checking)
+        selectedPriceCheck = (request, .checking, isRetry)
         ownedPriceUpdateFailure = nil
         let quote: PriceLookup
         do {
@@ -1311,7 +1316,7 @@ struct CatalogCardDetailView: View {
             guard !Task.isCancelled, selectedQuoteRequest == request,
                   token.map({ generation.isCurrent($0) }) ?? true else { return }
             completedPriceRetryID = request.retry
-            selectedPriceCheck = (request, CatalogDetailPriceCheck(error: error))
+            selectedPriceCheck = (request, CatalogDetailPriceCheck(error: error), isRetry)
             return
         }
         guard !Task.isCancelled, selectedQuoteRequest == request,
@@ -1327,7 +1332,7 @@ struct CatalogCardDetailView: View {
                 guard !Task.isCancelled, selectedQuoteRequest == request,
                       token.map({ generation.isCurrent($0) }) ?? true else { return }
                 mappedPrices[variant.id] = .price(current)
-                selectedPriceCheck = (request, .priced)
+                selectedPriceCheck = (request, .priced, isRetry)
                 if let token, generation.isCurrent(token), !isWritePending,
                    generation.activeSession()?.container === modelContext.container {
                     let slot = ownedSlot(for: variant, card: card)
@@ -1350,7 +1355,7 @@ struct CatalogCardDetailView: View {
                 return
             }
             guard !Task.isCancelled, selectedQuoteRequest == request else { return }
-            selectedPriceCheck = (request, CatalogDetailPriceCheck(lookup: quote))
+            selectedPriceCheck = (request, CatalogDetailPriceCheck(lookup: quote), isRetry)
             guard let token, generation.isCurrent(token), !isWritePending else { return }
             let slot = ownedSlot(for: variant, card: card)
             guard !slot.hasConflict, !slot.targets.isEmpty else { return }
@@ -1424,8 +1429,8 @@ struct CatalogCardDetailView: View {
                 .id(request)
                 // The panel insets its own rows; align them with the header.
                 .padding(.horizontal, -16)
-            if currentPrice.amount != nil, let status, status.canRetry {
-                catalogPriceStatus(status, releaseDate: nil)
+            if let notice = status?.retainedPriceNotice(for: currentPrice, manual: selectedPriceCheck?.manual == true) {
+                catalogPriceStatus(notice, releaseDate: nil)
             } else if let slot, !slot.hasConflict, !slot.price.entriesDisagree,
                       Set(slot.price.entries.map(\.selectedPriceKey)).count == 1,
                       currentPrice.state() == .stale, status != .checking {
@@ -1805,6 +1810,16 @@ struct CatalogCardDetailView: View {
 
 enum CatalogDetailPriceCheck: Equatable {
     case checking, priced, noQuote(PriceSource), unverified, mappingUnavailable, identityMismatch, offline, failed
+    case refreshFailed
+
+    /// A background check can fail after Browse has already supplied a current quote.
+    /// Keep verification problems visible and always acknowledge an explicit retry.
+    func retainedPriceNotice(for price: PriceDisplay, manual: Bool, now: Date = .now) -> Self? {
+        guard price.amount != nil, canRetry else { return nil }
+        if self == .identityMismatch { return self }
+        if !manual, price.state(now: now) == .current { return nil }
+        return self == .offline ? .offline : .refreshFailed
+    }
 
     init(lookup: PriceLookup) {
         switch lookup {
@@ -1817,7 +1832,7 @@ enum CatalogDetailPriceCheck: Equatable {
     init(error: Error) {
         switch error {
         case PriceQuoteError.mappingUnavailable: self = .mappingUnavailable
-        case PriceQuoteError.identityMismatch: self = .identityMismatch
+        case PriceQuoteError.identityMismatch, ScryfallError.identityMismatch: self = .identityMismatch
         case let error as URLError where error.code == .notConnectedToInternet: self = .offline
         default: self = .failed
         }
@@ -1832,11 +1847,12 @@ enum CatalogDetailPriceCheck: Equatable {
         case .mappingUnavailable: "We don’t have a price listing for this version of the card."
         case .identityMismatch: "We couldn’t tell if the listing was for this version of the card."
         case .offline: "You’re offline. Connect to the internet to check prices."
-        case .failed: "We couldn’t load prices from the website we use."
+        case .failed: "We couldn’t load a price for this card."
+        case .refreshFailed: "We couldn’t refresh the price. Showing the last available price."
         }
     }
 
-    var canRetry: Bool { self == .failed || self == .offline || self == .identityMismatch }
+    var canRetry: Bool { self == .failed || self == .refreshFailed || self == .offline || self == .identityMismatch }
 }
 
 struct CatalogFinishOwnership {
@@ -1848,7 +1864,7 @@ struct CatalogFinishOwnership {
     let hasUnverifiedQualifiers: Bool
 
     init(rows: [CatalogOwnershipCardSnapshot], variant: PhysicalVariant, treatments: [String],
-         qualifiers: [String: String], name: String, projection: CollectionProjectionSnapshot?) {
+         qualifiers: [String: String], name: String, variantLabel: String? = nil, projection: CollectionProjectionSnapshot?) {
         let treatmentSet = Set(MagicTreatmentKeyCodec.canonicalIDs(from: treatments))
         let candidates = rows.filter { row in
             row.itemKind == .rawCard && row.catalogFinishID == variant.id
@@ -1872,7 +1888,7 @@ struct CatalogFinishOwnership {
             guard !UnverifiedReportKey.hasReport(key),
                   let row = projection?.rowsByCollectionKey[key] else { return nil }
             return CatalogOwnedEntryTarget(collectionKey: key, treatments: treatments,
-                quantity: row.quantity, cardName: name, variantLabel: variant.label, dateAdded: row.dateAdded)
+                quantity: row.quantity, cardName: name, variantLabel: variantLabel ?? variant.label, dateAdded: row.dateAdded)
         }
     }
 }
