@@ -1,0 +1,70 @@
+{
+ "game": "pokemon",
+ "batch": "Fossil Kabuto 50 W-stamped Top Deck Magazine promo",
+ "capture": "79dba24dddd03ea39918",
+ "approval": "Sean approved 2026-12-17",
+ "decision": "reviewed-print-run-products.json: sidePrintProducts[base3-50, unlimited] and checklistRemovals[base3-50 wotc, firstEdition]",
+ "replay": {
+  "openBefore": 636,
+  "openAfter": 635,
+  "closedBySet": {
+   "base3": 1
+  },
+  "openedRows": 0,
+  "certifiedSets": [],
+  "certificatesChanged": false,
+  "afterLedgerSHA256": "979753dc04d02c70b3139696c4ddf76329db8955b73faea9d4b1e7fe74182941"
+ },
+ "records": {
+  "firstEdition": {
+   "number": "50",
+   "name": "Kabuto",
+   "required": [
+    "normal"
+   ],
+   "products": [
+    [
+     44452,
+     "1st Edition",
+     "normal"
+    ]
+   ],
+   "removed": [
+    "pokemonStamp|normal|wotc|"
+   ],
+   "confidence": "high"
+  },
+  "unlimited": {
+   "number": "50",
+   "name": "Kabuto",
+   "required": [
+    "normal",
+    "pokemonStamp|normal|wotc|"
+   ],
+   "products": [
+    [
+     44452,
+     "Unlimited",
+     "normal"
+    ],
+    [
+     123631,
+     "Normal",
+     "pokemonStamp|normal|wotc|"
+    ]
+   ],
+   "sidePrint": {
+    "group": 1418,
+    "productId": 123631,
+    "lane": "Normal",
+    "finish": "pokemonStamp|normal|wotc|"
+   },
+   "confidence": "high"
+  }
+ },
+ "remaining": [
+  "base3-1 cosmos and starlight",
+  "base3-15 cosmos",
+  "set:base3 products 44418 and 44424"
+ ]
+}

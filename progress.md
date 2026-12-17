@@ -1,3 +1,9 @@
+# 2026-12-17 — Pokémon Fossil W-stamped Kabuto
+
+- Owner-approved: Kabuto 50's W-stamp slot is the Unlimited Top Deck Magazine promo, proven by WoTC Promo product `123631` ("Kabuto [W Stamped]", 50/62, Normal lane). The 1st Edition W-stamp slot is removed because the card carries no 1st Edition symbol.
+- The print-run replay now accepts reviewed products from another TCGplayer group and removals limited to one print run. It still re-checks each product's title, number and lane against the capture. On the same capture, 1 row closed, 0 opened, and no certificate changed.
+- Fossil's three remaining rows are the Aerodactyl 1 and Zapdos 15 cosmos cards, deferred. All 116 focused replay, v2 and certifier tests passed.
+
 # 2026-12-17 — Pokémon Fossil galaxy removal
 
 - Removed the checklist's set-wide `galaxy` finish from 61 Fossil cards in both print runs (all but Kabuto 50, which has none), per collector research: Fossil printed holo 1–15 and non-holo 16–62 only, and Bulbapedia's 1–15 cosmos holos are staff test prints. The decision is recorded in `reviewed-print-run-products.json`, and the print-run replay drops a finish only while no market lane sells it.

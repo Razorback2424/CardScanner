@@ -150,6 +150,18 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         inputs["finish"]["finish-coverage.json"]["printRunSets"]["base3"]["firstEdition"]["slotChanges"] = {}
         self.assertIn(("base3", "base3-2", "galaxy"), pk.effective_slots(inputs))
 
+    def test_a_finish_removed_from_one_print_run_stays_an_effective_slot(self):
+        certificates = self.fossil_certificates()
+        wotc = "pokemonStamp|normal|wotc|"
+        first = certificates["base3"]["firstEdition"]
+        first["slotChanges"]["base3-50"] = {"removed": [wotc]}
+        first["cards"]["base3-50"] = ["normal"]
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   certificates)
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = certificates
+        self.assertIn(("base3", "base3-50", wotc), pk.effective_slots(inputs))
+
     def test_mismatched_or_missing_inputs_are_refused(self):
         broken = copy.deepcopy(self.inputs)
         broken["snapshot"]["checklists"].pop(next(iter(broken["snapshot"]["checklists"])))

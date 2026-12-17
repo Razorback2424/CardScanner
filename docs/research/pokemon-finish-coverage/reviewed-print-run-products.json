@@ -125,6 +125,49 @@
    ],
    "approval": "Owner-relayed collector-expectation research, 2026-12-17: remove the Fossil galaxy entry from the whole set (high confidence)",
    "confidence": "high"
+  },
+  {
+   "set": "base3",
+   "finish": "pokemonStamp|normal|wotc|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base3-50"
+   ],
+   "evidence": "The W-stamped Kabuto is the regular non-holo Kabuto 50/62 with a gold Wizards 'W' stamp and no 1st Edition symbol, given free with Top Deck Magazine in December 1999; one of seven W-stamped promos. TCGplayer sells it in the WoTC Promo group as 'Kabuto [W Stamped]' (50/62), Normal lane only, as it does the W-stamped Wartortle.",
+   "sources": [
+    "https://www.tcgplayer.com/product/123631",
+    "https://www.pricecharting.com/game/pokemon-fossil/kabuto-w-stamp",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Kabuto 50 W-stamp slot for Unlimited only, priced from TCGplayer product 123631, and removed from 1st Edition",
+   "confidence": "high"
+  }
+ ],
+ "sidePrintProducts": [
+  {
+   "set": "base3",
+   "identity": "base3-50",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|wotc|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 123631,
+    "title": "Kabuto [W Stamped]",
+    "number": "50/62"
+   },
+   "evidence": "The W-stamped Kabuto is the regular non-holo Kabuto 50/62 with a gold Wizards 'W' stamp and no 1st Edition symbol, given free with Top Deck Magazine in December 1999; one of seven W-stamped promos. TCGplayer sells it in the WoTC Promo group as 'Kabuto [W Stamped]' (50/62), Normal lane only, as it does the W-stamped Wartortle.",
+   "sources": [
+    "https://www.tcgplayer.com/product/123631",
+    "https://www.pricecharting.com/game/pokemon-fossil/kabuto-w-stamp",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-17: Kabuto 50 W-stamp slot for Unlimited only, priced from TCGplayer product 123631, and removed from 1st Edition",
+   "confidence": "high"
   }
  ]
 }

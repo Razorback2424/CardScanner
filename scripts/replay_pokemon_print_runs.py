@@ -46,23 +46,63 @@ def reviewed_product(card, product, total, group, review):
     return observed == review["product"]
 
 
+def reviewed(rule, label):
+    if not rule.get("evidence") or not rule.get("sources") or not rule.get("approval"):
+        raise ValueError(f"{label} for {rule.get('set')} needs evidence, sources and approval")
+    runs = rule.get("printRuns")
+    if runs is not None and (not runs or not set(runs) <= set(EDITION_LANES)):
+        raise ValueError(f"{label} for {rule.get('set')} names an unknown print run")
+    return runs or [None]
+
+
 def checklist_removals(document):
-    """Reviewed checklist finishes never printed in English, keyed by (set, card)."""
+    """Reviewed checklist finishes never printed, keyed by (set, card, print run or None for every run)."""
     removals = defaultdict(set)
     for rule in document.get("checklistRemovals", []):
-        if not rule.get("evidence") or not rule.get("sources") or not rule.get("approval") or not rule.get("cards"):
-            raise ValueError(f"Checklist removal for {rule.get('set')} needs evidence, sources and approval")
+        runs = reviewed(rule, "Checklist removal")
+        if not rule.get("cards"):
+            raise ValueError(f"Checklist removal for {rule.get('set')} lists no cards")
         for card_id in rule["cards"]:
             if not card_id.startswith(rule["set"] + "-"):
                 raise ValueError(f"Checklist removal card {card_id} is outside {rule['set']}")
-            removals[(rule["set"], card_id)].add(rule["finish"])
+            for run in runs:
+                removals[(rule["set"], card_id, run)].add(rule["finish"])
     return removals
 
 
-def replay(snapshot, market, original, reviews=None, removals=None):
+def side_prints(document):
+    """Reviewed products in another TCGplayer group, keyed by (set, card, print run or None)."""
+    found = {}
+    for rule in document.get("sidePrintProducts", []):
+        runs = reviewed(rule, "Side-print product")
+        product = rule.get("product", {})
+        if (not rule.get("identity", "").startswith(rule.get("set", "?") + "-") or not rule.get("finish")
+                or not rule.get("lane") or set(product) != {"group", "id", "title", "number"}):
+            raise ValueError(f"Invalid side-print product for {rule.get('identity')}")
+        for run in runs:
+            key = (rule["set"], rule["identity"], run)
+            if key in found:
+                raise ValueError(f"Duplicate side-print product for {key}")
+            found[key] = rule
+    return found
+
+
+def side_print_lane(rule, products):
+    """The reviewed lane, only when the capture still lists the exact product, title, number and lane."""
+    product = rule["product"]
+    listed = [p for batch in products.values() for p in batch if p["productId"] == product["id"]]
+    if (len(listed) == 1 and (listed[0]["name"], listed[0]["number"]) == (product["title"], product["number"])
+            and rule["lane"] in listed[0]["subtypes"]):
+        return product["id"], rule["lane"], rule["finish"]
+    return None
+
+
+def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
     reviews = reviews or {}
     removals = removals or {}
-    unused = {(set_id, card_id, finish) for (set_id, card_id), finishes in removals.items() for finish in finishes}
+    sides = sides or {}
+    unused = {(*key, finish) for key, finishes in removals.items() for finish in finishes}
+    unused_sides = set(sides)
     by_set = defaultdict(list)
     for row in original:
         by_set[row["set"]].append(row)
@@ -114,8 +154,21 @@ def replay(snapshot, market, original, reviews=None, removals=None):
                             for lane in product["subtypes"] if lane in lanes]
                 card["products"] = observed
                 # A reviewed never-printed finish is dropped only while the market sells no lane for it.
-                listed = removals.get((set_id, card_id), set()) & card["required"]
-                unused -= {(set_id, card_id, finish) for finish in listed}
+                for scope in (run, None):
+                    side = sides.get((set_id, card_id, scope))
+                    if side and side["finish"] in card["required"]:
+                        unused_sides.discard((set_id, card_id, scope))
+                        if side["product"]["group"] not in available:
+                            available[side["product"]["group"]] = market.products(side["product"]["group"])
+                        if lane := side_print_lane(side, available[side["product"]["group"]]):
+                            observed.append(lane)
+                            card["sidePrint"] = {"group": side["product"]["group"], **dict(zip(
+                                ("productId", "lane", "finish"), lane))}
+                listed = set()
+                for scope in (run, None):
+                    scoped = removals.get((set_id, card_id, scope), set()) & card["required"]
+                    unused -= {(set_id, card_id, scope, finish) for finish in scoped}
+                    listed |= scoped
                 removed = sorted(listed - {finish for _, _, finish in observed})
                 if removed:
                     card["removed"] = removed
@@ -146,7 +199,10 @@ def replay(snapshot, market, original, reviews=None, removals=None):
         report[set_id]["certifiable"] = not sets_pending and not any(row["reason"] not in STRUCTURAL for row in rows)
     unused = {item for item in unused if item[0] in report}
     if unused:
-        raise ValueError(f"Reviewed checklist removals no longer match a checklist slot: {sorted(unused)[:5]}")
+        raise ValueError(f"Reviewed checklist removals no longer match a checklist slot: {sorted(unused, key=str)[:5]}")
+    unused_sides = {item for item in unused_sides if item[0] in report}
+    if unused_sides:
+        raise ValueError(f"Reviewed side-print products no longer match a checklist slot: {sorted(unused_sides, key=str)}")
     return report, pending
 
 
@@ -162,7 +218,8 @@ def main():
     original = catalog_exceptions.read_ledger(args.baseline)
     product_evidence = json.loads(PRODUCT_EVIDENCE.read_bytes())
     reviews = {row["identity"]: row for row in product_evidence["records"]}
-    report, pending = replay(ROOT / SNAPSHOT, market, original, reviews, checklist_removals(product_evidence))
+    report, pending = replay(ROOT / SNAPSHOT, market, original, reviews, checklist_removals(product_evidence),
+                             side_prints(product_evidence))
     source = {"baselineSHA256": digest(args.baseline.read_bytes()), "tcgcsvBuild": market.build,
               "tcgcsvCapture": market.directory.name, "productEvidenceSHA256": digest(PRODUCT_EVIDENCE.read_bytes())}
     write_json(args.evidence, {"schemaVersion": 2, "source": source, "sets": report})
