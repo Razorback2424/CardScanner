@@ -1,0 +1,60 @@
+{
+ "game": "pokemon",
+ "batch": "Brilliant Stars Trainer Gallery group link",
+ "capture": "79dba24dddd03ea39918",
+ "approval": "Sean approved 2026-12-17",
+ "decision": "publisher/pokemon-finish-coverage-groups.json links[swsh9tg → 3020]",
+ "replay": {
+  "openBefore": 635,
+  "openAfter": 606,
+  "closedRows": 31,
+  "openedRows": 2,
+  "certifiedSets": [],
+  "certificatesChanged": false,
+  "afterLedgerSHA256": "78a2870e0b444355d97e5ccf0625b1e06240c5d380880f3600a5cae952948394"
+ },
+ "remaining": [
+  {
+   "detail": "Required ['holo', 'reverse']; market lanes ['holo']",
+   "evidence": {
+    "groupID": 3020,
+    "market": [
+     "holo"
+    ],
+    "productIDs": [
+     264228
+    ],
+    "required": [
+     "holo",
+     "reverse"
+    ],
+    "status": "conflict"
+   },
+   "game": "pokemon",
+   "identity": "swsh9tg-TG24",
+   "reason": "standardFinishNotListed",
+   "set": "swsh9tg"
+  },
+  {
+   "detail": "Required ['holo', 'reverse']; market lanes ['holo']",
+   "evidence": {
+    "groupID": 3020,
+    "market": [
+     "holo"
+    ],
+    "productIDs": [
+     264229
+    ],
+    "required": [
+     "holo",
+     "reverse"
+    ],
+    "status": "conflict"
+   },
+   "game": "pokemon",
+   "identity": "swsh9tg-TG26",
+   "reason": "standardFinishNotListed",
+   "set": "swsh9tg"
+  }
+ ]
+}

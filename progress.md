@@ -1,3 +1,8 @@
+# 2026-12-17 — Pokémon Brilliant Stars Trainer Gallery group link
+
+- Owner-approved: `swsh9tg` now compares only TCGplayer group 3020 ("SWSH09: Brilliant Stars Trainer Gallery"), the same pattern as the certified Astral Radiance, Lost Origin and Silver Tempest galleries. Code matching had also linked the main Brilliant Stars group.
+- On the same capture, the 31 ambiguous-group rows closed. Two rows opened in their place: the checklist lists reverse for Acerola's Premonition TG24 and Gloria TG26, but the market sells only holo. Net 635 → 606. The set certifies once research settles those two reverse slots. Certifier tests: 92 OK.
+
 # 2026-12-17 — Pokémon Fossil W-stamped Kabuto
 
 - Owner-approved: Kabuto 50's W-stamp slot is the Unlimited Top Deck Magazine promo, proven by WoTC Promo product `123631` ("Kabuto [W Stamped]", 50/62, Normal lane). The 1st Edition W-stamp slot is removed because the card carries no 1st Edition symbol.

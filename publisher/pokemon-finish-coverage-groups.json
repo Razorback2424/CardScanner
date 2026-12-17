@@ -27,6 +27,7 @@
       ]
     },
     {"setID": "swsh5", "groupID": 2765, "groupName": "SWSH05: Battle Styles", "reason": "Code BST also names EX Battle Stadium; the SWSH05 group carries the exact set name."},
+    {"setID": "swsh9tg", "groupID": 3020, "groupName": "SWSH09: Brilliant Stars Trainer Gallery", "reason": "Owner-approved 2026-12-17: TCGplayer sells the 30-card Trainer Gallery in its own group (BRS:TG), as for the certified Astral Radiance, Lost Origin and Silver Tempest galleries; code matching also links the main Brilliant Stars group (2948)."},
     {"setID": "xy9", "groupID": 1701, "groupName": "XY - BREAKpoint", "reason": "Code BKP is shared with Burger King Promos; TCGplayer prefixes XY sets with 'XY - '."},
     {"setID": "cel25cc", "groupID": 2931, "groupName": "Celebrations: Classic Collection", "reason": "TCGplayer names the subset 'Celebrations: Classic Collection' with code CCC."},
     {"setID": "sm1", "groupID": 1863, "groupName": "SM Base Set", "reason": "TCGplayer names Sun & Moon 'SM Base Set' with code SM01."},
