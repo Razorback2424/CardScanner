@@ -1473,6 +1473,18 @@ final class VariantResolverTests: XCTestCase {
                        PokemonFinishCoverage.SlotChange(aggregate: nil, added: ["holo"], removed: ["normal"]))
     }
 
+    func testReviewedPhysicalObjectsMatchTheCertifierFileAndCertificates() throws {
+        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: repo.appendingPathComponent("publisher/pokemon-reviewed-physical-objects.json"))
+        let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let cards = try XCTUnwrap(root["cards"] as? [String: [String]])
+        XCTAssertEqual(Set(cards.keys), ["swsh10.5-059", "sv03.5-004"])
+        for (cardID, finishes) in cards {
+            XCTAssertEqual(PokemonReviewedPhysicalObjects.variants(cardID: cardID)?.map(\.id), finishes, cardID)
+            XCTAssertEqual(PokemonFinishCoverage.variants(cardID: cardID)?.map(\.id), finishes, cardID)
+        }
+    }
+
     func testPrintRunDecoderAcceptsACardThePrintRunNeverPrinted() throws {
         func table(_ shadowless: [String: Any]) throws -> Data {
             let run: (Any) -> [String: Any] = { ["tcgplayerGroupID": 1, "cards": $0] }
@@ -1919,12 +1931,19 @@ final class VariantResolverTests: XCTestCase {
     // MARK: - The supplemental rules layer
 
     func testBallPatternSetOffersThePatternsTheCatalogDoesNotModel() {
-        let outcome = VariantResolver.resolve(pokemon(setID: "sv08.5", variants: [.normal, .reverse]))
+        // Prismatic Evolutions is finish-certified, so the rule is exercised on an uncertified printing.
+        PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let outcome = VariantResolver.resolve(pokemon(setID: "sv08.5", variants: [.normal, .reverse]))
 
-        XCTAssertEqual(
-            outcome,
-            .needsChoice(options: [.reverse, .normal, .pokeBall, .masterBall], lockDidNotApply: nil)
-        )
+            XCTAssertEqual(
+                outcome,
+                .needsChoice(options: [.reverse, .normal, .pokeBall, .masterBall], lockDidNotApply: nil)
+            )
+        }
+        // A certified printing carries the same patterns in its certificate.
+        let certified = PokemonFinishCoverage.variants(cardID: "sv08.5-074") ?? []
+        XCTAssertTrue(certified.contains(.pokeBall) && certified.contains(.masterBall))
+        XCTAssertEqual(Set(VariantResolver.options(for: pokemon(setID: "sv08.5", variants: certified))), Set(certified))
     }
 
     func testBallPatternRuleDoesNotFireWithoutAReverseHoloPrinting() {
@@ -1944,12 +1963,18 @@ final class VariantResolverTests: XCTestCase {
     }
 
     func testMasterBallLockOnABallPatternSetRemovesTheTap() {
-        let outcome = VariantResolver.resolve(
-            pokemon(setID: "sv08.5", variants: [.normal, .reverse]),
-            finishLock: .masterBall
-        )
+        PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let outcome = VariantResolver.resolve(
+                pokemon(setID: "sv08.5", variants: [.normal, .reverse]),
+                finishLock: .masterBall
+            )
 
-        XCTAssertEqual(outcome, .resolved(ResolvedVariant(variant: .masterBall, resolution: .finishLock)))
+            XCTAssertEqual(outcome, .resolved(ResolvedVariant(variant: .masterBall, resolution: .finishLock)))
+        }
+        // The certified printing's own finishes let the lock apply the same way.
+        let certified = PokemonFinishCoverage.variants(cardID: "sv08.5-074") ?? []
+        XCTAssertEqual(VariantResolver.resolve(pokemon(setID: "sv08.5", variants: certified), finishLock: .masterBall),
+                       .resolved(ResolvedVariant(variant: .masterBall, resolution: .finishLock)))
     }
 
     func testBallPatternsUseExactEligibilityRatherThanEveryReverseHolo() {
@@ -1963,6 +1988,8 @@ final class VariantResolverTests: XCTestCase {
         }
         XCTAssertEqual(rejectedCertified?.finish, .masterBall)
 
+        // Prismatic Evolutions and Black Bolt are certified too; the rule is exercised on uncertified printings.
+        PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
         for (set, number) in [("sv08.5", "093"), ("sv10.5b", "079")] {
             let evidence = pokemon(setID: set, variants: [.normal, .reverse], number: number)
             let options = VariantResolver.options(for: evidence)
@@ -1982,6 +2009,9 @@ final class VariantResolverTests: XCTestCase {
         // An additive fallback must not erase newer exact provider evidence.
         XCTAssertTrue(VariantResolver.options(for: pokemon(setID: "sv08.5",
             variants: [.reverse, .masterBall], number: "093")).contains(.masterBall))
+        }
+        XCTAssertEqual(PokemonFinishCoverage.variants(cardID: "sv08.5-093"), [.normal, .pokeBall, .reverse])
+        XCTAssertEqual(PokemonFinishCoverage.variants(cardID: "sv10.5b-079")?.contains(.masterBall), false)
     }
 
     func testExactBallPatternInventoriesHaveAll471Slots() {
@@ -1990,10 +2020,18 @@ final class VariantResolverTests: XCTestCase {
                         "sv10.5w": ["pokeBall": 80, "masterBall": 72]]
         for (set, counts) in expected {
             for (variant, count) in counts {
+                // The rule, on uncertified printings.
+                PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+                    XCTAssertEqual((1...180).filter { number in
+                        VariantResolver.options(for: pokemon(setID: set, variants: [.reverse], number: String(number)))
+                            .contains(where: { $0.id == variant })
+                    }.count, count, "\(set) \(variant)")
+                }
+                // The certificates hold the same inventory.
                 XCTAssertEqual((1...180).filter { number in
-                    VariantResolver.options(for: pokemon(setID: set, variants: [.reverse], number: String(number)))
-                        .contains(where: { $0.id == variant })
-                }.count, count, "\(set) \(variant)")
+                    PokemonFinishCoverage.variants(cardID: set + "-" + String(format: "%03d", number))?
+                        .contains(where: { $0.id == variant }) == true
+                }.count, count, "certified \(set) \(variant)")
             }
         }
     }

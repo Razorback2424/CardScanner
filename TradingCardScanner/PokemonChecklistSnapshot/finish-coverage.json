@@ -84612,7 +84612,7 @@
     },
     "sv03.5": {
       "tcgplayerGroupID": 23237,
-      "evidence": "docs/research/pokemon-finish-coverage/captures/sv03.5/2026-12-18-certification/report.json",
+      "evidence": "docs/research/pokemon-finish-coverage/captures/sv03.5/2026-12-18-reviewed-objects/report.json",
       "cards": {
         "sv03.5-001": [
           "cosmos",
@@ -84628,8 +84628,9 @@
           "holo"
         ],
         "sv03.5-004": [
-          "cosmos",
           "normal",
+          "pokemonObject|holo|cosmos|",
+          "pokemonObject|reverse|cosmos|",
           "pokemonStamp|reverse|eb-games|",
           "pokemonStamp|reverse|gamestop|",
           "reverse"
@@ -85421,9 +85422,12 @@
             "holo"
           ],
           "added": [
+            "pokemonObject|holo|cosmos|",
+            "pokemonObject|reverse|cosmos|",
             "pokemonStamp|reverse|gamestop|"
           ],
           "removed": [
+            "cosmos",
             "pokemonStamp|normal|gamestop|"
           ]
         },
@@ -96448,7 +96452,7 @@
     },
     "swsh10.5": {
       "tcgplayerGroupID": 3064,
-      "evidence": "docs/research/pokemon-finish-coverage/captures/swsh10.5/2026-12-18-certification/report.json",
+      "evidence": "docs/research/pokemon-finish-coverage/captures/swsh10.5/2026-12-18-reviewed-objects/report.json",
       "cards": {
         "swsh10.5-001": [
           "normal",
@@ -96676,7 +96680,8 @@
         ],
         "swsh10.5-059": [
           "normal",
-          "reverse"
+          "pokemonObject|reverse||",
+          "pokemonObject|reverse||peelable-ditto"
         ],
         "swsh10.5-060": [
           "normal",
@@ -96783,6 +96788,15 @@
         "swsh10.5-027": {
           "aggregate": [
             "holo"
+          ]
+        },
+        "swsh10.5-059": {
+          "added": [
+            "pokemonObject|reverse||",
+            "pokemonObject|reverse||peelable-ditto"
+          ],
+          "removed": [
+            "reverse"
           ]
         },
         "swsh10.5-079": {

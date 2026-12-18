@@ -48,6 +48,7 @@ CAPTURES = EVIDENCE / "captures"
 MARKER = "https://tcgcsv.com/last-updated.txt"
 GROUP_LINKS = Path("publisher/pokemon-finish-coverage-groups.json")
 CONVENTIONS = Path("publisher/pokemon-finish-conventions.json")
+REVIEWED_OBJECTS = Path("publisher/pokemon-reviewed-physical-objects.json")
 REPORT_VERSION = 2
 FIRST_REVISION = "initial"
 STANDARD = (
@@ -1045,6 +1046,32 @@ def unnumbered_energy_ids(root, set_id):
             if family["providerSetID"] == set_id for card in family["cards"]}
 
 
+def reviewed_object_mismatches(root, sets):
+    """Cards the app reviews by hand (PokemonReviewedPhysicalObjects) whose certificate lists other finishes.
+
+    The app shows a certificate before its own reviewed list, so a certificate that disagrees would hide a
+    real physical object (the Peelable Ditto Bidoof). Only certified sets are compared.
+    """
+    path = root / REVIEWED_OBJECTS
+    if not path.is_file():
+        return []
+    document = read_json(path)
+    cards = document.get("cards")
+    if (document.get("schemaVersion") != 1 or not isinstance(cards, dict)
+            or not all(isinstance(finishes, list) and finishes and len(set(finishes)) == len(finishes)
+                       for finishes in cards.values())):
+        raise ValueError("Unsupported reviewed physical objects")
+    return sorted(card_id for card_id, finishes in cards.items()
+                  for set_id, certificate in sets.items()
+                  if card_id.startswith(set_id + "-") and card_id in certificate["cards"]
+                  and certificate["cards"][card_id] != sorted(finishes))
+
+
+def require_reviewed_objects(root, sets):
+    if mismatches := reviewed_object_mismatches(root, sets):
+        raise ValueError(f"Certificates disagree with the app's reviewed physical objects: {', '.join(mismatches)}")
+
+
 def certify(root, set_id, *, revision=FIRST_REVISION):
     capture = capture_directory(root, set_id, revision)
     report_path = capture / "report.json"
@@ -1133,6 +1160,7 @@ def certify(root, set_id, *, revision=FIRST_REVISION):
         certified[card_id] = sorted(finishes)
     if pending:
         raise ValueError(f"{len(pending)} unresolved cards: {', '.join(pending[:12])}")
+    require_reviewed_objects(root, {set_id: {"cards": certified}})
     new_set = {"tcgplayerGroupID": group_id, "evidence": report_path.relative_to(root).as_posix(), "cards": certified}
     if reviewed_subsets:
         new_set["tcgplayerSubsetGroups"] = reviewed_subsets
@@ -2128,6 +2156,7 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
 
     artwork_sets, energy_sets = families("reviewed-artwork-printings.json"), families("reviewed-unnumbered-energy.json")
     before = sorted(read_json(snapshot / "finish-coverage.json")["sets"])
+    require_reviewed_objects(root, read_json(snapshot / "finish-coverage.json")["sets"])
     newly_certified, statuses, rows, resolved = [], {}, [], 0
     audited_minimums = minimum_table(ledger(), set())
     for set_id in set_ids:
@@ -2169,6 +2198,7 @@ def revalidate(root, source, ledger_path, *, fetch_market=None):
     `certificateDrift` ledger row: a card the current rules no longer resolve, finishes
     that differ from the certificate, a new unmatched product or a changed group.
     """
+    require_reviewed_objects(root, read_json(root / SNAPSHOT / "finish-coverage.json")["sets"])
     market = fetch_market or SnapshotMarket(source)
     snapshot = root / SNAPSHOT
     manifest = read_json(snapshot / "manifest.json")

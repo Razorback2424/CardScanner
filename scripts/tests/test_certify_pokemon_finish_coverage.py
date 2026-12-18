@@ -808,6 +808,25 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         _, rows = self.batch(unlinked)
         self.assertEqual({row["reason"] for row in rows}, {"noMarketGroup", "multiplePrintRuns"})
 
+    def test_certificates_must_match_the_apps_reviewed_physical_objects(self):
+        objects = self.root / coverage.REVIEWED_OBJECTS
+        sets = {"sample": {"cards": {"sample-001": ["normal", "pokemonObject|reverse||"]}}}
+        self.assertEqual(coverage.reviewed_object_mismatches(self.root, sets), [], "No file, nothing to compare")
+        coverage.write_json(objects, {"schemaVersion": 1, "cards": {
+            "sample-001": ["pokemonObject|reverse||", "normal"], "other-1": ["holo"]}})
+        self.assertEqual(coverage.reviewed_object_mismatches(self.root, sets), [], "Order does not matter")
+        sets["sample"]["cards"]["sample-001"] = ["normal", "reverse"]
+        self.assertEqual(coverage.reviewed_object_mismatches(self.root, sets), ["sample-001"])
+        with self.assertRaisesRegex(ValueError, "reviewed physical objects: sample-001"):
+            coverage.require_reviewed_objects(self.root, sets)
+        coverage.write_json(self.snapshot / "finish-coverage.json", {"schemaVersion": 1, "sets": {
+            "sample": {"tcgplayerGroupID": 55, "evidence": "e", "cards": {"sample-001": ["normal", "reverse"]}}}})
+        with self.assertRaisesRegex(ValueError, "reviewed physical objects"):
+            self.batch()
+        coverage.write_json(objects, {"schemaVersion": 1, "cards": {"sample-001": []}})
+        with self.assertRaisesRegex(ValueError, "Unsupported reviewed physical objects"):
+            coverage.reviewed_object_mismatches(self.root, sets)
+
     def test_a_reviewed_duplicate_set_is_skipped_only_while_every_card_has_its_twin(self):
         copy = self.snapshot / "sets/copy.json"
         coverage.write_json(copy, [{"providerID": "copy-1a", "collectorNumber": "1", "name": "EXAMPLE-one",

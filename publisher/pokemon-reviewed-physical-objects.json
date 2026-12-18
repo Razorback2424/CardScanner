@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pokémon cards whose physical objects the app reviews by hand (PokemonReviewedPhysicalObjects in VariantResolver.swift). A finish certificate for one of these cards must list exactly these finishes; the certifier refuses otherwise, and an app test keeps this file and the Swift list identical.",
+  "cards": {
+    "swsh10.5-059": [
+      "normal",
+      "pokemonObject|reverse||",
+      "pokemonObject|reverse||peelable-ditto"
+    ],
+    "sv03.5-004": [
+      "normal",
+      "pokemonObject|holo|cosmos|",
+      "pokemonObject|reverse|cosmos|",
+      "pokemonStamp|reverse|eb-games|",
+      "pokemonStamp|reverse|gamestop|",
+      "reverse"
+    ]
+  }
+}

@@ -609,10 +609,12 @@ enum PokemonReviewedPhysicalObjects {
     static func variants(cardID: String) -> [PhysicalVariant]? {
         switch cardID {
         case "swsh10.5-059": return [.normal, plainReverse, peelableDitto]
-        case "sv03.5-004": return [.normal, .reverse, cosmosHolo, cosmosReverse] + [
-            PokemonCatalogStampVariant.make(base: .normal, stamps: ["gamestop"]),
-            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["eb-games"])
-        ].compactMap { $0 }
+        // GameStop and EB Games stamped Charmander are both Reverse Holo (owner research 2026-12-18).
+        // Each list matches publisher/pokemon-reviewed-physical-objects.json, which the certifier enforces.
+        case "sv03.5-004": return [.normal, cosmosHolo, cosmosReverse] + [
+            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["eb-games"]),
+            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["gamestop"])
+        ].compactMap { $0 } + [.reverse]
         default: return nil
         }
     }
