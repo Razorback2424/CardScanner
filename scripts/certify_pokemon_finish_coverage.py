@@ -191,6 +191,36 @@ def numbered_products(raw_products, raw_prices, group_id, *, unnumbered=False):
     return products
 
 
+def product_scope(root, set_id):
+    """A reviewed product subset: a set sold inside a shared group (Miscellaneous Cards & Products), limited to
+    the exact product IDs a reviewer named. Every named product must stay listed, or the set stops."""
+    path = root / GROUP_LINKS
+    found = [entry for entry in (read_json(path).get("productSubsets", []) if path.is_file() else [])
+             if entry.get("setID") == set_id]
+    if not found:
+        return None
+    entry, = found
+    ids = entry.get("productIDs")
+    if (len(found) != 1 or type(entry.get("groupID")) is not int or not entry.get("groupName")
+            or not isinstance(ids, list) or not ids or any(type(i) is not int for i in ids)
+            or len(set(ids)) != len(ids) or not str(entry.get("reason", "")).strip()):
+        raise ValueError(f"Invalid reviewed product subset for {set_id}")
+    return {"groupID": entry["groupID"], "groupName": entry["groupName"], "productIDs": sorted(ids)}
+
+
+def scoped_products(products, product_ids, set_id):
+    """Only the named products, each still listed exactly once."""
+    kept, found = defaultdict(list), []
+    for number, items in products.items():
+        for item in items:
+            if item["productId"] in product_ids:
+                kept[number].append(item)
+                found.append(item["productId"])
+    if sorted(found) != sorted(product_ids):
+        raise ValueError(f"The reviewed product subset for {set_id} is no longer listed exactly")
+    return kept
+
+
 def reviewed_subset_groups(root):
     """Set ID → its reviewed subset groups. Certification and market mapping share this one reading."""
     path = root / GROUP_LINKS
@@ -737,6 +767,8 @@ def retained_market(report, directory, *, versioned):
         if report["marketSources"][resource] != expected:
             raise ValueError(f"Market {resource} bytes differ from capture for {report['setID']}")
     products = numbered_products(raw["products"], raw["prices"], group, unnumbered=True)
+    if versioned and "tcgplayerProductScope" in report:
+        products = scoped_products(products, report["tcgplayerProductScope"], report["setID"])
     for subset in report.get("tcgplayerSubsetGroups", []) if versioned else []:
         subset_raw = {}
         for resource in ("products", "prices"):
@@ -881,6 +913,11 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=
     if not marker or marker != fetch(MARKER, 1024).decode().strip():
         raise ValueError("TCGCSV changed builds during capture")
     products = numbered_products(raw["products"], raw["prices"], group_id, unnumbered=True)
+    scope = product_scope(root, set_id)
+    if scope:
+        if scope["groupID"] != group_id:
+            raise ValueError(f"{set_id} has a reviewed product subset in group {scope['groupID']}")
+        products = scoped_products(products, scope["productIDs"], set_id)
     for subset in subsets:
         key = f"subset-{subset['groupID']}"
         products = with_subset_products(
@@ -893,6 +930,8 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=
               "finishEvidenceSHA256": evidence.sha256,
               "marketSources": {key: {"url": urls[key], "sha256": digest(value)} for key, value in raw.items()},
               "cards": comparison}
+    if scope:
+        result["tcgplayerProductScope"] = scope["productIDs"]
     if subsets:
         result["tcgplayerSubsetGroups"] = [{"groupID": subset["groupID"], "numberPrefix": subset["numberPrefix"]}
                                            for subset in subsets]
@@ -1169,6 +1208,14 @@ def group_links(groups, entries, reviewed=None):
             raise ValueError(f"Reviewed group {group_id} for {set_id} is no longer named {link['groupName']!r}")
         seen_sets.add(set_id)
         seen_groups.add(group_id)
+        links[set_id] = {group_id}
+    for subset in (reviewed or {}).get("productSubsets", []):
+        set_id, group_id = subset["setID"], subset["groupID"]
+        if set_id in seen_sets or set_id not in set_ids or group_id in seen_groups:
+            raise ValueError(f"Invalid or duplicate reviewed product subset for {set_id}")
+        if names.get(group_id) != subset["groupName"]:
+            raise ValueError(f"Reviewed group {group_id} for {set_id} is no longer named {subset['groupName']!r}")
+        seen_sets.add(set_id)
         links[set_id] = {group_id}
     return links
 
@@ -1979,6 +2026,10 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
     products = None
     if not structural:
         products = market.products(group, unnumbered=True)
+        if scope := product_scope(root, set_id):
+            if scope["groupID"] != group:
+                raise ValueError(f"{set_id} has a reviewed product subset in group {scope['groupID']}")
+            products = scoped_products(products, scope["productIDs"], set_id)
         for subset in subsets:
             products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"],
                                                  subset["groupID"])

@@ -649,6 +649,38 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                  "numberPrefix": "RC", "reason": "The subset is sold in its own group.", **overrides}
         coverage.write_json(self.root / coverage.GROUP_LINKS, {"links": [], "subsetGroups": [entry]})
 
+    def test_product_subset_compares_only_the_named_products_of_a_shared_group(self):
+        self.keep_only("sample-001", "tcgplayer:14")
+        shared = [dict(row, groupId=77) for row in self.fixture["products"]["results"]]
+        shared.append({"productId": 80, "categoryId": 3, "groupId": 77, "name": "Unrelated Promo",
+                       "extendedData": [{"name": "Number", "value": "009/099"}]})
+        prices = self.fixture["prices"]["results"] + [{"productId": 80, "subTypeName": "Holofoil"}]
+        market = self.market({77: {"name": "Miscellaneous Cards & Products",
+                                   "products": {"success": True, "errors": [], "results": shared},
+                                   "prices": {"success": True, "errors": [], "results": prices}}})
+        self.fixture["products"]["results"], self.fixture["prices"]["results"] = [], []
+
+        def review(product_ids):
+            coverage.write_json(self.root / coverage.GROUP_LINKS, {"links": [], "productSubsets": [
+                {"setID": "sample", "groupID": 77, "groupName": "Miscellaneous Cards & Products",
+                 "productIDs": product_ids, "reason": "The set is sold inside a shared group."}]})
+        review([11, 14])
+        result, rows = self.batch(market, revision="products")
+        self.assertEqual((result["newlyCertified"], rows), (["sample"], []), "Product 80 is never compared")
+        archived = coverage.capture_directory(self.root, "sample", "products")
+        self.assertEqual(coverage.read_json(archived / "report.json")["tcgplayerProductScope"], [11, 14])
+        replayed = coverage.replay(self.root, archived)["sets"]["sample@products"]
+        self.assertEqual(replayed["cardRows"]["sample-001"]["replay"]["status"], "agree")
+        self.setUp()
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["products"]["results"], self.fixture["prices"]["results"] = [], []
+        review([11, 14, 99])
+        with self.assertRaisesRegex(ValueError, "no longer listed exactly"):
+            self.batch(market)
+        review([11, 14, 14])
+        with self.assertRaisesRegex(ValueError, "Invalid reviewed product subset"):
+            self.batch(market)
+
     def test_subset_group_adds_only_its_prefixed_numbers_and_certifies(self):
         market = self.subset_market()
         _, rows = self.batch(market)
