@@ -1260,6 +1260,9 @@ class Conventions:
         self.checklist_removals = document.get("reviewedChecklistRemovals")
         self.snowflake_finishes = document.get("reviewedSnowflakeFinishes")
         self.lane_mislabels = document.get("reviewedMarketLaneMislabels")
+        # Reviewed lanes on a card's own products whose printing has another finish, with the checklist slot
+        # that is that printing (Call of Legends Energy sold as Holofoil is Reverse Holofoil).
+        self.lane_finishes = document.get("reviewedLaneFinishes")
         # Owner-approved slot corrections (publisher/pokemon/reviewed-finish-corrections.json): a checklist slot
         # whose finish or stamp is wrong is replaced by the corrected slot that a closed binding proves.
         self.finish_correction_rule = document.get("reviewedFinishCorrections")
@@ -1274,7 +1277,7 @@ class Conventions:
         for convention in [*self.appearances, self.reverse_lane, self.stamped_reverse, self.energy_reverse, self.aliases,
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
-                           self.checklist_removals, self.snowflake_finishes, self.lane_mislabels,
+                           self.checklist_removals, self.snowflake_finishes, self.lane_mislabels, self.lane_finishes,
                            self.finish_correction_rule, self.documented_reverse,
                            *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
@@ -1751,6 +1754,22 @@ class Conventions:
             notes.append(f"{self.lane_mislabels['id']}: Normal lane on TCGplayer products {mislabel['productIds']} "
                          f"is a mislabel: {mislabel['evidence']}")
             used.add(self.lane_mislabels["id"])
+        # A reviewed lane whose printing has another physical finish: the lane is that finish, and the cited
+        # checklist slot is the same printing. Every product selling the lane must be one the reviewer named.
+        entry = ((self.lane_finishes or {}).get("cards") or {}).get(card_id)
+        if entry and entry.get("evidence") and (lane_finish := LANES.get(name_key(entry.get("lane", "")))):
+            slot, finish = entry.get("replacesSlot"), entry.get("finish")
+            sellers = {product["productId"] for product in row["products"] if entry["lane"] in product["subtypes"]}
+            if (finish and slot in finishes and sellers and sellers <= set(entry.get("productIds", []))
+                    and (slot not in market or slot == lane_finish)
+                    and not any(slot in row.get(key, []) for key in ("minimum", "legacyMinimum", "signedStandardFinishes"))):
+                market.discard(lane_finish)
+                market.add(finish)
+                finishes.discard(slot)
+                finishes.add(finish)
+                notes.append(f"{self.lane_finishes['id']}: {entry['lane']} lane on TCGplayer products {sorted(sellers)} "
+                             f"is {finish}; checklist {slot} is that printing: {entry['evidence']}")
+                used.add(self.lane_finishes["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]

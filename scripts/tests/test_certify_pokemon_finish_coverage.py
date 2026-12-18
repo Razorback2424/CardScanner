@@ -1081,6 +1081,37 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
         self.assertEqual(certificate["cards"]["sample-001"], ["normal", "reverse"], "A sold lane is never removed")
 
+    def test_reviewed_lane_finish_reads_a_named_products_lane_as_the_cited_slots_finish(self):
+        def setup():
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                        if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] == "normal"]
+            self.fixture["snapshot"][0]["masterSetVariant"] = {"id": "holo"}
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, {"Holofoil": 1.0})
+
+        entry = {"productIds": [11], "lane": "Holofoil", "finish": "reverse", "replacesSlot": "holo",
+                 "evidence": "Every basic Energy was printed only as Reverse Holofoil"}
+        setup()
+        self.conventions(reviewedLaneFinishes=self.convention(id="reviewed-lane-finish", cards={"sample-001": entry}))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["reverse"])
+        cases = {"an unnamed product sells the lane": dict(entry, productIds=[99]),
+                 "no evidence": {key: value for key, value in entry.items() if key != "evidence"},
+                 "the slot is not listed": dict(entry, replacesSlot="normal")}
+        for label, changed in cases.items():
+            with self.subTest(label):
+                self.setUp()
+                setup()
+                self.conventions(reviewedLaneFinishes=self.convention(id="reviewed-lane-finish",
+                                                                      cards={"sample-001": changed}))
+                _, rows = self.batch(revision="batch")
+                self.assertEqual(rows, [])
+                certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+                self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
+
     def add_holo_to_sample_one(self):
         self.keep_only("sample-001", "tcgplayer:14")
         slots = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"
