@@ -385,8 +385,11 @@ def reviewed_product_match_scope(root, set_id, group_id):
     for product_id, entry in rule["products"].items():
         if entry.get("setID") != set_id:
             continue
+        # An unpriced product (TCGplayer lists it with no price lane) binds only as a reviewed physical finish.
+        unpriced = entry.get("unpriced") is True
         if (not product_id.isdigit() or entry.get("groupID") != group_id or not entry.get("cardID")
-                or not entry.get("title") or not entry.get("lanes")
+                or not entry.get("title") or not isinstance(entry.get("lanes"), list)
+                or (bool(entry["lanes"]) == unpriced) or (unpriced and not entry.get("physicalFinish"))
                 or (entry.get("number") == "") != (entry.get("unnumbered") is True)
                 or not isinstance(entry.get("number"), str)
                 or any(lane not in ("Normal", "Holofoil", "Reverse Holofoil") for lane in entry["lanes"])
@@ -1263,6 +1266,15 @@ class Conventions:
         # Reviewed lanes on a card's own products whose printing has another finish, with the checklist slot
         # that is that printing (Call of Legends Energy sold as Holofoil is Reverse Holofoil).
         self.lane_finishes = document.get("reviewedLaneFinishes")
+        # Real stamped printings TCGplayer does not price (a World Championships deck card, a staff promo):
+        # certified from high-confidence cited research, optionally replacing the checklist slot they are.
+        self.unpriced_finishes = document.get("reviewedUnpricedFinishes")
+        for card_id, entries in ((self.unpriced_finishes or {}).get("cards") or {}).items():
+            for entry in entries:
+                if (entry.get("confidence") != "high" or not entry.get("evidence") or not entry.get("source")
+                        or not entry.get("finish") or entry["finish"] in STANDARD_FINISHES
+                        or entry.get("replacesSlot") == entry["finish"]):
+                    raise ValueError(f"Invalid reviewed unpriced finish: {card_id} {entry.get('finish')}")
         # Owner-approved slot corrections (publisher/pokemon/reviewed-finish-corrections.json): a checklist slot
         # whose finish or stamp is wrong is replaced by the corrected slot that a closed binding proves.
         self.finish_correction_rule = document.get("reviewedFinishCorrections")
@@ -1278,7 +1290,7 @@ class Conventions:
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
                            self.checklist_removals, self.snowflake_finishes, self.lane_mislabels, self.lane_finishes,
-                           self.finish_correction_rule, self.documented_reverse,
+                           self.unpriced_finishes, self.finish_correction_rule, self.documented_reverse,
                            *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
@@ -1770,6 +1782,17 @@ class Conventions:
                 notes.append(f"{self.lane_finishes['id']}: {entry['lane']} lane on TCGplayer products {sorted(sellers)} "
                              f"is {finish}; checklist {slot} is that printing: {entry['evidence']}")
                 used.add(self.lane_finishes["id"])
+        # A reviewed unpriced printing that is a listed checklist slot under the wrong finish or stamp (a plain
+        # Normal that is the World Championships deck print): the slot must be unsold and in no minimum.
+        unpriced = ((self.unpriced_finishes or {}).get("cards") or {}).get(card_id) or []
+        for entry in unpriced:
+            slot = entry.get("replacesSlot")
+            if (slot and slot in finishes and slot not in market and entry["finish"] not in finishes
+                    and not any(slot in row.get(key, []) for key in ("minimum", "legacyMinimum", "signedStandardFinishes"))):
+                finishes.discard(slot)
+                finishes.add(entry["finish"])
+                notes.append(f"{self.unpriced_finishes['id']}: checklist {slot} is {entry['finish']}: {entry['evidence']}")
+                used.add(self.unpriced_finishes["id"])
         # EX Team Rocket Returns to EX Power Keepers: the Reverse Holofoil lane is the set-logo stamped reverse.
         rule = self.stamped_reverse
         stamps = [finish for finish in finishes if self.set_logo_stamp(finish)]
@@ -1808,6 +1831,11 @@ class Conventions:
                 notes.append(f"{self.stamp_rule['id']}: {finish} is {binding['lane']} of TCGplayer product "
                              f"{binding['productId']} in group {binding['groupId']} ({binding['ruleID']})")
                 used.add(self.stamp_rule["id"])
+            elif entry := next((entry for entry in unpriced if entry["finish"] == finish), None):
+                market.add(finish)
+                notes.append(f"{self.unpriced_finishes['id']}: {finish} is a real printing TCGplayer does not price: "
+                             f"{entry['evidence']}")
+                used.add(self.unpriced_finishes["id"])
         # A Reverse Holofoil lane with sales on the card's own product is a reverse holo printing.
         rule = self.reverse_lane
         if (rule and market - finishes == {"reverse"} and set_id not in rule["excludeSetIDs"]

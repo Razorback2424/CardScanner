@@ -1492,6 +1492,7 @@
     {"cardID": "swsh2-154", "variantID": "pokemonStamp|reverse|regional-championships,staff|", "ruleID": "research-20261218-item5", "groupId": 1539, "productId": 499397, "lane": "Reverse Holofoil", "matchedTitle": "Boss's Orders - 154/192 (Regional Championships) [Staff]"},
     {"cardID": "swsh9-132", "variantID": "pokemonStamp|reverse|regional-championships|", "ruleID": "research-20261218-item5", "groupId": 1539, "productId": 279328, "lane": "Reverse Holofoil", "matchedTitle": "Boss's Orders [Cyrus] - 132/172 (Regional Championships)"},
     {"cardID": "sv08-029", "variantID": "pokemonStamp|reverse|horizons|", "ruleID": "research-20261218-item5", "groupId": 2374, "productId": 602873, "lane": "Reverse Holofoil", "matchedTitle": "Fuecoco - 029/191"},
-    {"cardID": "sv08-050", "variantID": "pokemonStamp|reverse|horizons|", "ruleID": "research-20261218-item5", "groupId": 2374, "productId": 602876, "lane": "Reverse Holofoil", "matchedTitle": "Quaxly - 050/191"}
+    {"cardID": "sv08-050", "variantID": "pokemonStamp|reverse|horizons|", "ruleID": "research-20261218-item5", "groupId": 2374, "productId": 602876, "lane": "Reverse Holofoil", "matchedTitle": "Quaxly - 050/191"},
+    {"cardID": "sv08-161", "variantID": "pokemonStamp|holo|horizons|", "ruleID": "research-20261218-pass2c", "groupId": 2374, "productId": 602872, "lane": "Reverse Holofoil", "matchedTitle": "Terapagos - 161/191"}
   ]
 }

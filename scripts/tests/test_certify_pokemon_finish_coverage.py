@@ -1112,6 +1112,84 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
                 self.assertEqual(certificate["cards"]["sample-001"], ["holo"])
 
+    def test_reviewed_unpriced_finish_certifies_only_high_confidence_cited_research(self):
+        stamp = "pokemonStamp|normal|jason-klaczynski|"
+
+        def setup(variants, lanes, entries):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14")
+            base = next(slot for slot in self.fixture["snapshot"] if slot["providerID"] == "sample-001")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"]
+            self.fixture["snapshot"] += [dict(base, masterSetVariant={"id": variant}) for variant in variants]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, lanes)
+            self.conventions(reviewedUnpricedFinishes=self.convention(
+                id="reviewed-unpriced-finish", cards={"sample-001": entries}))
+
+        entry = {"finish": stamp, "confidence": "high", "source": "https://example.com/decklist",
+                 "evidence": "2006 World Championships deck, Non-Holo silver border"}
+        setup(["normal", stamp], {"Normal": 0.5}, [entry])
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal", stamp])
+
+        setup(["normal", stamp], {"Normal": 0.5}, [])
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "parallelFinishNotListed")], "Without research the slot stays open")
+
+        replacing = dict(entry, replacesSlot="normal")
+        setup(["holo", "normal"], {"Holofoil": 1.0}, [replacing])
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo", stamp], "The plain Normal is the deck print")
+
+        setup(["holo", "normal"], {"Holofoil": 1.0, "Normal": 0.5}, [replacing])
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo", "normal"], "A sold Normal is never replaced")
+
+        for label, changed in {"medium confidence": dict(entry, confidence="medium"),
+                               "no source": {key: value for key, value in entry.items() if key != "source"},
+                               "no evidence": {key: value for key, value in entry.items() if key != "evidence"},
+                               "a standard finish": dict(entry, finish="holo")}.items():
+            with self.subTest(label):
+                setup(["normal", stamp], {"Normal": 0.5}, [changed])
+                with self.assertRaisesRegex(ValueError, "Invalid reviewed unpriced finish"):
+                    self.batch()
+
+    def test_reviewed_product_match_binds_an_unpriced_product_only_as_its_physical_finish(self):
+        cards = {"sample-1": {"name": "Alakazam", "number": "H01", "checklist": ["holo"]}}
+        product = {"productId": 31, "name": "Alakazam (H1)", "number": "H01/H32", "subtypes": []}
+        key = coverage.local_number(product["number"])
+        comparison = coverage.compare(cards, {}, {key: [product]})
+        self.assertIn("market:product:31", comparison, "A product with no price lane never matches by title")
+        match = {31: {"cardID": "sample-1", "title": "Alakazam (H1)", "number": "H01/H32", "lanes": [],
+                      "unpriced": True, "physicalFinish": "holo"}}
+        comparison = coverage.compare(cards, {}, {key: [product]}, product_matches=match)
+        self.assertEqual((comparison["sample-1"]["status"], comparison["sample-1"]["market"]), ("agree", ["holo"]))
+        priced = {key: [dict(product, subtypes=["Holofoil"])]}
+        comparison = coverage.compare(cards, {}, priced, product_matches=match)
+        self.assertNotIn("sample-1", [key for key, row in comparison.items() if row.get("status") == "agree"],
+                         "Once priced, the reviewed unpriced match no longer binds")
+
+        entry = {"setID": "ecard3", "groupID": 7, "cardID": "ecard3-H01", "title": "Alakazam (H1)",
+                 "number": "H01/H32"}
+
+        def scope(**fields):
+            self.conventions(reviewedProductMatches=self.convention(
+                id="reviewed-product-match", products={"31": dict(entry, **fields)}))
+            return coverage.reviewed_product_match_scope(self.root, "ecard3", 7)
+        self.assertIn(31, scope(lanes=[], unpriced=True, physicalFinish="holo")["products"])
+        for label, fields in {"no lanes unmarked": dict(lanes=[]),
+                              "unpriced with lanes": dict(lanes=["Holofoil"], unpriced=True, physicalFinish="holo"),
+                              "unpriced without a finish": dict(lanes=[], unpriced=True)}.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                scope(**fields)
+
     def add_holo_to_sample_one(self):
         self.keep_only("sample-001", "tcgplayer:14")
         slots = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"
