@@ -98,6 +98,8 @@ def side_prints(document):
         if (not rule.get("identity", "").startswith(rule.get("set", "?") + "-") or not rule.get("finish")
                 or not rule.get("lane") or set(product) != {"group", "id", "title", "number"}):
             raise ValueError(f"Invalid side-print product for {rule.get('identity')}")
+        if rule.get("addsSlot") is not None and (rule["addsSlot"] is not True or rule.get("confidence") != "high"):
+            raise ValueError(f"A side print that adds a slot needs high confidence: {rule.get('identity')}")
         for run in runs:
             key = (rule["set"], rule["identity"], run)
             if any(other["finish"] == rule["finish"] for other in found[key]):
@@ -177,12 +179,17 @@ def replay(snapshot, market, original, reviews=None, removals=None, sides=None, 
                 # A reviewed never-printed finish is dropped only while the market sells no lane for it.
                 for scope in (run, None):
                     for side in sides.get((set_id, card_id, scope), []):
-                        if side["finish"] not in card["required"]:
+                        # A reviewed variant the checklist leaves out (an error print) is added only while its
+                        # exact product still sells the lane; every other side print proves a listed slot.
+                        if side["finish"] not in card["required"] and not side.get("addsSlot"):
                             continue
                         unused_sides.discard((set_id, card_id, scope, side["finish"]))
                         if side["product"]["group"] not in available:
                             available[side["product"]["group"]] = market.products(side["product"]["group"])
                         if lane := side_print_lane(side, available[side["product"]["group"]]):
+                            if side["finish"] not in card["required"]:
+                                card["required"].add(side["finish"])
+                                card.setdefault("added", []).append(side["finish"])
                             observed.append(lane)
                             card.setdefault("sidePrints", []).append({"group": side["product"]["group"], **dict(zip(
                                 ("productId", "lane", "finish"), lane))})
@@ -270,8 +277,9 @@ def main():
             certificate = {run: {"tcgplayerGroupID": proof["groupID"], "checklistSHA256": proof["checklistSHA256"],
                                  "cards": {card_id: row["required"] for card_id, row in proof["cards"].items()},
                                  **({"slotChanges": changes} if (changes := {
-                                     card_id: {"removed": row["removed"]}
-                                     for card_id, row in proof["cards"].items() if row.get("removed")}) else {})}
+                                     card_id: {key: row[key] for key in ("added", "removed") if row.get(key)}
+                                     for card_id, row in proof["cards"].items()
+                                     if row.get("removed") or row.get("added")}) else {})}
                            for run, proof in entry["printRuns"].items()}
             if set_id in edition_sets and edition_sets[set_id] != certificate:
                 raise ValueError(f"Replay would replace a retained print-run certificate: {set_id}")

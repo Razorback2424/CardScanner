@@ -151,3 +151,27 @@ class PokemonPrintRunReplayTests(unittest.TestCase):
         report, pending = self.replay_one(slots, [], {"sides": sides, "removals": removals, "side products": [side]})
         self.assertEqual(pending, [])
         self.assertEqual(report["sample"]["printRuns"]["unlimited"]["cards"]["sample-1"]["required"], [])
+
+    def test_a_reviewed_error_variant_adds_its_slot_only_while_its_product_sells_the_lane(self):
+        own = {"productId": 1, "name": "Example", "number": "1/9", "subtypes": ["1st Edition", "Unlimited"]}
+        variant = {"productId": 3, "name": "Example (Red Cheeks)", "number": "1/9", "subtypes": ["1st Edition"]}
+        red = "pokemonStamp|normal|red-cheeks|"
+        rule = {"finish": red, "lane": "1st Edition", "addsSlot": True, "confidence": "high",
+                "product": {"group": 10, "id": 3, "title": "Example (Red Cheeks)", "number": "1/9"}}
+        slots = {"firstEdition": ["normal"], "unlimited": ["normal"]}
+        sides = {("sample", "sample-1", "firstEdition"): [rule]}
+        _, pending = self.replay_one(slots, [own, variant], {})
+        self.assertEqual([row["identity"] for row in pending], ["set:sample"], "Without review product 3 is unresolved")
+        report, pending = self.replay_one(slots, [own, variant], {"sides": sides})
+        self.assertEqual(pending, [])
+        card = report["sample"]["printRuns"]["firstEdition"]["cards"]["sample-1"]
+        self.assertEqual((card["required"], card["added"]), (["normal", red], [red]))
+        self.assertNotIn("added", report["sample"]["printRuns"]["unlimited"]["cards"]["sample-1"])
+        report, _ = self.replay_one(slots, [own, dict(variant, subtypes=["Unlimited"])], {"sides": sides})
+        self.assertEqual(report["sample"]["printRuns"]["firstEdition"]["cards"]["sample-1"]["required"], ["normal"],
+                         "A variant whose lane is gone adds nothing")
+        base = {"set": "base1", "identity": "base1-58", "printRuns": ["firstEdition"], "evidence": "e", "sources": ["s"],
+                "approval": "a", **rule}
+        self.assertEqual(len(side_prints({"sidePrintProducts": [base]})[("base1", "base1-58", "firstEdition")]), 1)
+        with self.assertRaises(ValueError):
+            side_prints({"sidePrintProducts": [dict(base, confidence="medium")]})

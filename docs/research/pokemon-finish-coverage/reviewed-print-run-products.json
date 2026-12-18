@@ -797,6 +797,80 @@
    ],
    "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
    "confidence": "high"
+  },
+  {
+   "set": "base1",
+   "identity": "base1-58",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "finish": "pokemonStamp|normal|red-cheeks|",
+   "lane": "1st Edition",
+   "addsSlot": true,
+   "product": {
+    "group": 1663,
+    "id": 147229,
+    "title": "Pikachu (Red Cheeks)",
+    "number": "058/102"
+   },
+   "evidence": "During the 1st Edition and Shadowless print runs Base Set Pikachu was printed with red cheeks before being corrected to yellow; TCGplayer sells it as 'Pikachu (Red Cheeks)' (058/102) in Base Set (Shadowless).",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Base_Set_58)",
+    "https://www.tcgplayer.com/product/657516/pokemon-base-set-charizard-black-dot-error",
+    "https://www.tcgplayer.com/product/147229",
+    "capture 79dba24dddd03ea39918 3-1663-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: list Red Cheeks Pikachu (1st Edition and Shadowless) and Black Dot Charizard (Unlimited) as error variants",
+   "confidence": "high"
+  },
+  {
+   "set": "base1",
+   "identity": "base1-58",
+   "printRuns": [
+    "shadowless"
+   ],
+   "finish": "pokemonStamp|normal|red-cheeks|",
+   "lane": "Unlimited",
+   "addsSlot": true,
+   "product": {
+    "group": 1663,
+    "id": 147229,
+    "title": "Pikachu (Red Cheeks)",
+    "number": "058/102"
+   },
+   "evidence": "During the 1st Edition and Shadowless print runs Base Set Pikachu was printed with red cheeks before being corrected to yellow; TCGplayer sells it as 'Pikachu (Red Cheeks)' (058/102) in Base Set (Shadowless).",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Base_Set_58)",
+    "https://www.tcgplayer.com/product/657516/pokemon-base-set-charizard-black-dot-error",
+    "https://www.tcgplayer.com/product/147229",
+    "capture 79dba24dddd03ea39918 3-1663-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: list Red Cheeks Pikachu (1st Edition and Shadowless) and Black Dot Charizard (Unlimited) as error variants",
+   "confidence": "high"
+  },
+  {
+   "set": "base1",
+   "identity": "base1-4",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|holo|black-dot-error|",
+   "lane": "Holofoil",
+   "addsSlot": true,
+   "product": {
+    "group": 604,
+    "id": 657516,
+    "title": "Charizard (Black Dot Error)",
+    "number": "004/102"
+   },
+   "evidence": "Base Set Unlimited Charizard 4/102 has a documented black dot printing error; TCGplayer sells it as 'Charizard (Black Dot Error)' (004/102) in Base Set.",
+   "sources": [
+    "capture 79dba24dddd03ea39918 3-604-products.json",
+    "https://www.tcgplayer.com/product/657516",
+    "https://www.tcgplayer.com/product/657516/pokemon-base-set-charizard-black-dot-error"
+   ],
+   "approval": "Sean approved 2026-12-18: list Red Cheeks Pikachu (1st Edition and Shadowless) and Black Dot Charizard (Unlimited) as error variants",
+   "confidence": "high"
   }
  ],
  "unpricedFinishes": [
