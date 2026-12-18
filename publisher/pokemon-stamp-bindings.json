@@ -1439,6 +1439,22 @@
     {"cardID": "sv03-141", "variantID": "cosmos", "ruleID": "research-20261217-pass2", "groupId": 2374, "productId": 599650, "lane": "Holofoil", "matchedTitle": "Scizor - 141/197 (Cosmos Holo)"},
     {"cardID": "sv03.5-094", "variantID": "cosmos", "ruleID": "research-20261217-pass2", "groupId": 2374, "productId": 662072, "lane": "Holofoil", "matchedTitle": "Gengar 094/165 (Cosmos Holo)"},
     {"cardID": "ex6-3", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 1419, "productId": 84789, "lane": "Reverse Holofoil", "matchedTitle": "Dewgong"},
-    {"cardID": "ex6-32", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 1419, "productId": 84973, "lane": "Reverse Holofoil", "matchedTitle": "Drowsee"}
+    {"cardID": "ex6-32", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 1419, "productId": 84973, "lane": "Reverse Holofoil", "matchedTitle": "Drowsee"},
+    {"cardID": "sve-001", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622935, "lane": "Holofoil", "matchedTitle": "Basic Grass Energy - 001 (Cosmos Holo)"},
+    {"cardID": "sve-001", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562155, "lane": "Reverse Holofoil", "matchedTitle": "Basic Grass Energy"},
+    {"cardID": "sve-002", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622936, "lane": "Holofoil", "matchedTitle": "Basic Fire Energy - 002 (Cosmos Holo)"},
+    {"cardID": "sve-002", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562160, "lane": "Reverse Holofoil", "matchedTitle": "Basic Fire Energy"},
+    {"cardID": "sve-003", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622937, "lane": "Holofoil", "matchedTitle": "Basic Water Energy - 003 (Cosmos Holo)"},
+    {"cardID": "sve-003", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 563014, "lane": "Reverse Holofoil", "matchedTitle": "Basic Water Energy"},
+    {"cardID": "sve-004", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622938, "lane": "Holofoil", "matchedTitle": "Basic Lightning Energy - 004 (Cosmos Holo)"},
+    {"cardID": "sve-004", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562152, "lane": "Reverse Holofoil", "matchedTitle": "Basic Lightning Energy"},
+    {"cardID": "sve-005", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622939, "lane": "Holofoil", "matchedTitle": "Basic Psychic Energy - 005 (Cosmos Holo)"},
+    {"cardID": "sve-005", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562157, "lane": "Reverse Holofoil", "matchedTitle": "Basic Psychic Energy"},
+    {"cardID": "sve-006", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622940, "lane": "Holofoil", "matchedTitle": "Basic Fighting Energy - 006 (Cosmos Holo)"},
+    {"cardID": "sve-006", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562158, "lane": "Reverse Holofoil", "matchedTitle": "Basic Fighting Energy"},
+    {"cardID": "sve-007", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622941, "lane": "Holofoil", "matchedTitle": "Basic Darkness Energy - 007 (Cosmos Holo)"},
+    {"cardID": "sve-007", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562154, "lane": "Reverse Holofoil", "matchedTitle": "Basic Darkness Energy (Reverse Holofoil)"},
+    {"cardID": "sve-008", "variantID": "pokemonStamp|cosmos|player-rewards-program|", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 622942, "lane": "Holofoil", "matchedTitle": "Basic Metal Energy - 008 (Cosmos Holo)"},
+    {"cardID": "sve-008", "variantID": "reverse", "ruleID": "research-20261217-pass2", "groupId": 23529, "productId": 562159, "lane": "Reverse Holofoil", "matchedTitle": "Basic Metal Energy (Reverse Holofoil)"}
   ]
 }
