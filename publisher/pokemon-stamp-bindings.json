@@ -1398,7 +1398,7 @@
     {"cardID": "me03-019", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 704411, "lane": "Normal", "matchedTitle": "Dewgong - 019/088"},
     {"cardID": "sv03-095", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 538720, "lane": "Normal", "matchedTitle": "Claydol - 095/197"},
     {"cardID": "sv05-021", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 565281, "lane": "Normal", "matchedTitle": "Brambleghast - 021/162"},
-    {"cardID": "sv05-162", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 2282, "productId": 696767, "lane": "Normal", "matchedTitle": "Neo Upper Energy - 2025 (Jose Cruz Galindo-Rosendiz)"},
+    {"cardID": "sv05-162", "variantID": "pokemonStamp|normal|jose-cruz-galindo-resendiz|", "ruleID": "research-20261218-pass3b", "groupId": 2282, "productId": 696767, "lane": "Normal", "matchedTitle": "Neo Upper Energy - 2025 (Jose Cruz Galindo-Rosendiz)"},
     {"cardID": "sv10.5b-049", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 22880, "productId": 671308, "lane": "Normal", "matchedTitle": "Conkeldurr - 049/086"},
     {"cardID": "swsh10.5-029", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 2282, "productId": 637603, "lane": "Normal", "matchedTitle": "Zapdos - 2024 (Jesse Parker)"},
     {"cardID": "swsh10.5-058", "variantID": "normal", "ruleID": "research-20261217-pass2", "groupId": 2282, "productId": 541774, "lane": "Normal", "matchedTitle": "Slaking V - 2023 (Gabriel Fernandez)"},
