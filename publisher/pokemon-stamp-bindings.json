@@ -935,7 +935,6 @@
     {"cardID": "pl2-71", "variantID": "pokemonStamp|normal|david-cohen|", "ruleID": "R1", "groupId": 2282, "productId": 479931, "lane": "Normal", "matchedTitle": "Nidoran F - 2009 (David Cohen)"},
     {"cardID": "pl2-71", "variantID": "pokemonStamp|normal|jason-martinez|", "ruleID": "R1", "groupId": 2282, "productId": 479930, "lane": "Normal", "matchedTitle": "Nidoran F - 2009 (Jason Martinez)"},
     {"cardID": "pl2-73", "variantID": "pokemonStamp|normal|jason-martinez|", "ruleID": "R1", "groupId": 2282, "productId": 479932, "lane": "Normal", "matchedTitle": "Nidorina - 2009 (Jason Martinez)"},
-    {"cardID": "pl2-8", "variantID": "pokemonStamp|holo|tsubasa-nakamura|", "ruleID": "R1", "groupId": 2282, "productId": 479910, "lane": "Normal", "matchedTitle": "Lucario GL - 2009 (Tsubasa Nakamura)"},
     {"cardID": "pl2-88", "variantID": "pokemonStamp|normal|tsubasa-nakamura|", "ruleID": "R1", "groupId": 2282, "productId": 479852, "lane": "Normal", "matchedTitle": "Aaron's Collection - 2009 (Tsubasa Nakamura)"},
     {"cardID": "pl2-88", "variantID": "pokemonStamp|normal|yuta-komatsuda|", "ruleID": "R1", "groupId": 2282, "productId": 479990, "lane": "Normal", "matchedTitle": "Aaron's Collection - 2010 (Yuta Komatsuda)"},
     {"cardID": "pl2-9", "variantID": "pokemonStamp|holo|mychael-bryan|", "ruleID": "R1", "groupId": 2282, "productId": 480075, "lane": "Normal", "matchedTitle": "Luxray GL - 2010 (Mychael Bryan)"},
@@ -1493,6 +1492,14 @@
     {"cardID": "swsh9-132", "variantID": "pokemonStamp|reverse|regional-championships|", "ruleID": "research-20261218-item5", "groupId": 1539, "productId": 279328, "lane": "Reverse Holofoil", "matchedTitle": "Boss's Orders [Cyrus] - 132/172 (Regional Championships)"},
     {"cardID": "sv08-029", "variantID": "pokemonStamp|reverse|horizons|", "ruleID": "research-20261218-item5", "groupId": 2374, "productId": 602873, "lane": "Reverse Holofoil", "matchedTitle": "Fuecoco - 029/191"},
     {"cardID": "sv08-050", "variantID": "pokemonStamp|reverse|horizons|", "ruleID": "research-20261218-item5", "groupId": 2374, "productId": 602876, "lane": "Reverse Holofoil", "matchedTitle": "Quaxly - 050/191"},
-    {"cardID": "sv08-161", "variantID": "pokemonStamp|holo|horizons|", "ruleID": "research-20261218-pass2c", "groupId": 2374, "productId": 602872, "lane": "Reverse Holofoil", "matchedTitle": "Terapagos - 161/191"}
+    {"cardID": "sv08-161", "variantID": "pokemonStamp|holo|horizons|", "ruleID": "research-20261218-pass2c", "groupId": 2374, "productId": 602872, "lane": "Reverse Holofoil", "matchedTitle": "Terapagos - 161/191"},
+    {"cardID": "bog-4", "variantID": "pokemonStamp|reverse|winner|", "ruleID": "research-20261218-pass2d", "groupId": 1455, "productId": 167081, "lane": "Normal", "matchedTitle": "Rocket's Scizor - 4 [Winner]"},
+    {"cardID": "bog-5", "variantID": "pokemonStamp|reverse|winner|", "ruleID": "research-20261218-pass2d", "groupId": 1455, "productId": 107877, "lane": "Normal", "matchedTitle": "Rocket's Sneasel - 5 [Winner]"},
+    {"cardID": "bog-6", "variantID": "pokemonStamp|reverse|winner|", "ruleID": "research-20261218-pass2d", "groupId": 1455, "productId": 107876, "lane": "Normal", "matchedTitle": "Dark Ivysaur - 6 [Winner]"},
+    {"cardID": "bog-7", "variantID": "pokemonStamp|reverse|winner|", "ruleID": "research-20261218-pass2d", "groupId": 1455, "productId": 167077, "lane": "Normal", "matchedTitle": "Dark Venusaur - 7 [Winner]"},
+    {"cardID": "sv07-111", "variantID": "pokemonStamp|cosmos|set-logo|", "ruleID": "research-20261218-pass2d", "groupId": 2374, "productId": 576900, "lane": "Holofoil", "matchedTitle": "Raging Bolt - 111/142 (Cosmo Holo) (Best Buy)"},
+    {"cardID": "sv09-117", "variantID": "pokemonStamp|cosmos|set-logo|", "ruleID": "research-20261218-pass2d", "groupId": 2374, "productId": 627793, "lane": "Holofoil", "matchedTitle": "Hop's Snorlax - 117/159 (Cosmos Holo)"},
+    {"cardID": "swsh2-22", "variantID": "pokemonStamp|cosmos|eb-games|", "ruleID": "research-20261218-pass2d", "groupId": 2374, "productId": 497048, "lane": "Holofoil", "matchedTitle": "Flapple - 022/192 (EB Games Exclusive)"},
+    {"cardID": "pl2-8", "variantID": "pokemonStamp|normal|tsubasa-nakamura|", "ruleID": "research-20261218-pass2d", "groupId": 2282, "productId": 479910, "lane": "Normal", "matchedTitle": "Lucario GL - 2009 (Tsubasa Nakamura)"}
   ]
 }
