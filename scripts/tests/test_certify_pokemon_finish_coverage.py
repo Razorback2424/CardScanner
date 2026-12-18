@@ -1519,6 +1519,46 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         self.assertIsNone(rules.snowflake_replacement("sample-001", card, 4, {old}, {old}))
         self.assertIsNone(rules.snowflake_replacement("sample-001", {**card, "minimum": [old]}, 4, set(), {old}))
 
+    def correction_setup(self, correction=None):
+        """sample-001 lists a Normal GameStop slot; the approved correction says it is the holo stamp."""
+        old, new = "pokemonStamp|normal|gamestop|", "pokemonStamp|holo|gamestop|"
+        market = self.stamp_setup()
+        slots = coverage.read_json(self.slots)
+        slots[-1]["masterSetVariant"]["id"] = old
+        coverage.write_json(self.slots, slots)
+        entry = {"cardID": "sample-001", "slot": old, "correctedVariantID": new, "groupId": 2374,
+                 "productId": 70, "sources": ["https://example.com"], **(correction or {})}
+        coverage.write_json(self.root / "publisher/pokemon/reviewed-finish-corrections.json",
+                            {"version": 1, "entries": [entry]})
+        self.conventions(
+            stampSidePrintBindings=self.convention(id="stamp-side-print-binding",
+                                                  bindingsFile="publisher/pokemon-stamp-bindings.json"),
+            reviewedFinishCorrections=self.convention(
+                id="reviewed-finish-correction", correctionsFile="publisher/pokemon/reviewed-finish-corrections.json"))
+        return market, old, new
+
+    def test_finish_correction_replaces_the_wrong_slot_with_the_bound_corrected_slot(self):
+        market, old, new = self.correction_setup()
+        _, rows = self.batch(market, revision="batch")
+        self.assertEqual(rows, [])
+        cards = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]["cards"]
+        self.assertIn(new, cards["sample-001"])
+        self.assertNotIn(old, cards["sample-001"])
+
+    def test_finish_correction_needs_a_binding_to_its_own_product(self):
+        for label, correction in {"other product": {"productId": 71}, "other group": {"groupId": 1539},
+                                  "other slot": {"slot": "pokemonStamp|normal|eb-games|"}}.items():
+            with self.subTest(label):
+                self.setUp()
+                market, _, _ = self.correction_setup(correction)
+                _, rows = self.batch(market)
+                self.assertEqual([row["identity"] for row in rows], ["sample-001"])
+        self.setUp()
+        self.correction_setup({"sources": []})
+        with self.assertRaisesRegex(ValueError, "finish correction"):
+            coverage.Conventions.read_finish_corrections(
+                self.root, {"correctionsFile": "publisher/pokemon/reviewed-finish-corrections.json"})
+
     def deck_binding_setup(self, binding=None, title="Example One - 1/4", lane="Normal"):
         """sample-001 lists normal and reverse; its own group sells only Reverse Holofoil, and a closed
         stamp-pass deck-source binding names a Deck Exclusives product for the Normal."""

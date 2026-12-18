@@ -1260,6 +1260,10 @@ class Conventions:
         self.checklist_removals = document.get("reviewedChecklistRemovals")
         self.snowflake_finishes = document.get("reviewedSnowflakeFinishes")
         self.lane_mislabels = document.get("reviewedMarketLaneMislabels")
+        # Owner-approved slot corrections (publisher/pokemon/reviewed-finish-corrections.json): a checklist slot
+        # whose finish or stamp is wrong is replaced by the corrected slot that a closed binding proves.
+        self.finish_correction_rule = document.get("reviewedFinishCorrections")
+        self.finish_corrections = self.read_finish_corrections(root, self.finish_correction_rule)
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
         self.number_remaps = {}
@@ -1269,6 +1273,7 @@ class Conventions:
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
                            self.checklist_removals, self.snowflake_finishes, self.lane_mislabels,
+                           self.finish_correction_rule,
                            *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
@@ -1320,6 +1325,42 @@ class Conventions:
                 raise ValueError(f"Invalid or duplicate stamp binding: {key}")
             bindings[key] = row
         return bindings
+
+    @staticmethod
+    def read_finish_corrections(root, rule):
+        """card ID → approved corrections, each naming the wrong slot, the corrected slot and its product."""
+        if rule is None:
+            return {}
+        document = read_json(root / rule["correctionsFile"])
+        if document.get("version") != 1 or not isinstance(document.get("entries"), list):
+            raise ValueError("Unsupported Pokémon finish corrections")
+        corrections = defaultdict(list)
+        for entry in document["entries"]:
+            if (not entry.get("slot") or not entry.get("correctedVariantID") or entry["slot"] == entry["correctedVariantID"]
+                    or type(entry.get("groupId")) is not int or type(entry.get("productId")) is not int
+                    or not entry.get("sources")
+                    or any(entry["slot"] == other["slot"] for other in corrections[entry["cardID"]])):
+                raise ValueError(f"Invalid or duplicate finish correction: {entry.get('cardID')} {entry.get('slot')}")
+            corrections[entry["cardID"]].append(entry)
+        return dict(corrections)
+
+    def finish_correction(self, card_id, row, market, finishes):
+        """(wrong slot, corrected slot, binding) pairs an approved correction proves on the retained capture.
+
+        The wrong slot must be listed, unsold and named by no audited, legacy or signed minimum; the corrected
+        slot needs a closed binding to the correction's own product (a standard finish through the standard
+        binding route, so its lane must be that finish's lane)."""
+        proven = []
+        for entry in self.finish_corrections.get(card_id, []):
+            old, new = entry["slot"], entry["correctedVariantID"]
+            if (old not in finishes or old in market
+                    or any(old in row.get(key, []) for key in ("minimum", "legacyMinimum", "signedStandardFinishes"))):
+                continue
+            binding = (self.standard_binding(card_id, new) if new in STANDARD_FINISHES
+                       else self.stamp_binding(card_id, new))
+            if binding and binding["productId"] == entry["productId"] and binding["groupId"] == entry["groupId"]:
+                proven.append((old, new, binding))
+        return proven
 
     def normal_printing(self, card_id):
         """The reviewed product proving this card's Normal printing, if the retained capture still sells it:
@@ -1676,6 +1717,13 @@ class Conventions:
             notes.append(f"{rule['id']}: {old} is {finish} on product {binding['productId']} "
                          f"in group {binding['groupId']} ({binding['matchedTitle']})")
             used.add(rule["id"])
+        for old, finish, binding in self.finish_correction(card_id, row, market, finishes):
+            finishes.discard(old)
+            finishes.add(finish)
+            market.add(finish)
+            notes.append(f"{self.finish_correction_rule['id']}: {old} is {finish} on product {binding['productId']} "
+                         f"in group {binding['groupId']} ({binding['matchedTitle']})")
+            used.add(self.finish_correction_rule["id"])
         # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
         mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
         if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
