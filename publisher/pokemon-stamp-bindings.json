@@ -1538,6 +1538,7 @@
     {"cardID": "sve-016", "variantID": "pokemonStamp|cosmos|professor-program|", "ruleID": "research-20261218-pass3", "groupId": 2332, "productId": 604495, "lane": "Holofoil", "matchedTitle": "Metal Energy (2024)"},
     {"cardID": "ex13-21", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 97087, "lane": "Holofoil", "matchedTitle": "Latias - 21/110"},
     {"cardID": "ex13-22", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 97088, "lane": "Holofoil", "matchedTitle": "Latios - 22/110 (Holo)"},
-    {"cardID": "pl3-35", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 125074, "lane": "Holofoil", "matchedTitle": "Milotic C - 35/147 (DPPt Supreme Victors)"}
+    {"cardID": "pl3-35", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 125074, "lane": "Holofoil", "matchedTitle": "Milotic C - 35/147 (DPPt Supreme Victors)"},
+    {"cardID": "sv06-100", "variantID": "cosmos", "ruleID": "research-20261218-policy", "groupId": 2289, "productId": 616142, "lane": "Holofoil", "matchedTitle": "Hisuian Arcanine - 100/167 (Cosmos Holo)"}
   ]
 }

@@ -1276,11 +1276,46 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         for label, changed in {"medium confidence": dict(entry, confidence="medium"),
                                "no source": {key: value for key, value in entry.items() if key != "source"},
                                "no evidence": {key: value for key, value in entry.items() if key != "evidence"},
-                               "a standard finish": dict(entry, finish="holo")}.items():
+                               "a standard finish replacing a slot": dict(entry, finish="holo", replacesSlot="normal"),
+                               "a stamped finish naming a product": dict(entry, productId=12, groupID=55),
+                               "a product without its group": dict(entry, finish="reverse", productId=12)}.items():
             with self.subTest(label):
                 setup(["normal", stamp], {"Normal": 0.5}, [changed])
                 with self.assertRaisesRegex(ValueError, "Invalid reviewed unpriced finish"):
                     self.batch()
+
+    def test_reviewed_unpriced_standard_finish_needs_research_and_its_named_product_unpriced(self):
+        def setup(entries, product_lanes=None):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"
+                                        or slot["masterSetVariant"]["id"] in ("normal", "reverse")]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, {"Normal": 0.5})
+            self.deck = [{"productId": 90, "categoryId": 3, "groupId": 1840, "name": "Example One - 1/4 (Non-Holo)",
+                          "extendedData": [{"name": "Number", "value": "001/004"}]}]
+            self.deck_prices = [{"productId": 90, "subTypeName": lane} for lane in product_lanes or []]
+            self.conventions(reviewedUnpricedFinishes=self.convention(
+                id="reviewed-unpriced-finish", cards={"sample-001": entries}))
+        reverse = {"finish": "reverse", "confidence": "high", "source": "https://example.com/set",
+                   "evidence": "The set's reverse holos include this card"}
+        setup([])
+        _, rows = self.batch()
+        self.assertEqual(len(rows), 1, "Without research the unsold Reverse stays open")
+        setup([reverse])
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal", "reverse"])
+        named = dict(reverse, productId=90, groupID=1840)
+        for lanes, certified in (([], True), (["Reverse Holofoil"], False)):
+            with self.subTest(lanes=lanes):
+                setup([named], lanes)
+                market = self.market({1840: {"name": "Deck Exclusives",
+                                             "products": {"success": True, "errors": [], "results": self.deck},
+                                             "prices": {"success": True, "errors": [], "results": self.deck_prices}}})
+                _, rows = self.batch(market)
+                self.assertEqual(rows == [], certified, "A named product must be listed with no price lane")
 
     def test_reviewed_product_match_binds_an_unpriced_product_only_as_its_physical_finish(self):
         cards = {"sample-1": {"name": "Alakazam", "number": "H01", "checklist": ["holo"]}}

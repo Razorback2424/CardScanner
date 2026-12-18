@@ -1266,13 +1266,19 @@ class Conventions:
         # Reviewed lanes on a card's own products whose printing has another finish, with the checklist slot
         # that is that printing (Call of Legends Energy sold as Holofoil is Reverse Holofoil).
         self.lane_finishes = document.get("reviewedLaneFinishes")
-        # Real stamped printings TCGplayer does not price (a World Championships deck card, a staff promo):
-        # certified from high-confidence cited research, optionally replacing the checklist slot they are.
+        # Real printings TCGplayer does not price (a World Championships deck card, a staff promo, a vintage
+        # reverse no product lists): certified from high-confidence cited research, a stamped one optionally
+        # replacing the checklist slot it is. A standard finish never replaces a slot; with productId and
+        # groupID it also needs that exact product listed with no price lane (a Battle Box Non-Holo).
         self.unpriced_finishes = document.get("reviewedUnpricedFinishes")
         for card_id, entries in ((self.unpriced_finishes or {}).get("cards") or {}).items():
             for entry in entries:
+                standard = entry.get("finish") in STANDARD_FINISHES
                 if (entry.get("confidence") != "high" or not entry.get("evidence") or not entry.get("source")
-                        or not entry.get("finish") or entry["finish"] in STANDARD_FINISHES
+                        or not entry.get("finish") or (standard and "replacesSlot" in entry)
+                        or ("productId" in entry) != ("groupID" in entry)
+                        or ("productId" in entry and (not standard or type(entry["productId"]) is not int
+                                                      or type(entry["groupID"]) is not int))
                         or entry.get("replacesSlot") == entry["finish"]):
                     raise ValueError(f"Invalid reviewed unpriced finish: {card_id} {entry.get('finish')}")
         # Printings the checklist leaves out (a World Championships deck card filed under the card it reprints,
@@ -1531,6 +1537,14 @@ class Conventions:
 
     def _remap_mapped_ids(self, remap):
         return {product_id for spec in remap["mapping"].values() for product_id in self._remap_product_ids(spec)}
+
+    def unpriced_product_listed(self, entry):
+        """True without a named product; with one, only while the capture lists it with no price lane."""
+        if "productId" not in entry:
+            return True
+        listed = [product for products in self.group_products(entry["groupID"]).values() for product in products
+                  if product["productId"] == entry["productId"]]
+        return len(listed) == 1 and not listed[0]["subtypes"]
 
     def remap_market_resolution(self, set_id, card_id, row, group=None):
         """Exclude a market row whose products are all accounted for by a number remap, or claimed by
@@ -1892,6 +1906,14 @@ class Conventions:
                 market.add(finish)
                 notes.append(f"{self.unpriced_finishes['id']}: {finish} is a real printing TCGplayer does not price: "
                              f"{entry['evidence']}")
+                used.add(self.unpriced_finishes["id"])
+        for finish in sorted((finishes - market) & STANDARD_FINISHES):
+            entry = next((entry for entry in unpriced if entry["finish"] == finish), None)
+            if entry and self.unpriced_product_listed(entry):
+                market.add(finish)
+                product = f" (TCGplayer product {entry['productId']}, listed with no price lane)" if "productId" in entry else ""
+                notes.append(f"{self.unpriced_finishes['id']}: {finish} is a real printing TCGplayer does not "
+                             f"price{product}: {entry['evidence']}")
                 used.add(self.unpriced_finishes["id"])
         # A Reverse Holofoil lane with sales on the card's own product is a reverse holo printing.
         rule = self.reverse_lane
