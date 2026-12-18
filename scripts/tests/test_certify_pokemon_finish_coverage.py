@@ -1055,6 +1055,100 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 self.assertEqual([(row["identity"], row["reason"]) for row in rows],
                                  [("sample-001", "marketExtraLane")])
 
+    def test_reviewed_market_lane_mislabel_ignores_another_lane_only_with_high_confidence_research(self):
+        def setup(entry):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                        if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] == "normal"]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, {"Normal": 0.5, "Reverse Holofoil": 1.0})
+            self.conventions(reviewedMarketLaneMislabels=self.convention(
+                id="reviewed-market-lane-mislabel", cards={"sample-001": entry}))
+        entry = {"productIds": [11], "lane": "Reverse Holofoil", "confidence": "high",
+                 "evidence": "This Energy was printed only non-holo in English", "source": "https://example.com/set"}
+        setup(entry)
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal"])
+        setup(dict(entry, productIds=[12]))
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows], [("sample-001", "marketExtraLane")],
+                         "A product the reviewer did not name still sells the lane")
+        for label, changed in {"medium confidence": dict(entry, confidence="medium"),
+                               "no source": {key: value for key, value in entry.items() if key != "source"},
+                               "unknown lane": dict(entry, lane="Foil")}.items():
+            with self.subTest(label):
+                setup(changed)
+                with self.assertRaisesRegex(ValueError, "Invalid reviewed market lane mislabel"):
+                    self.batch()
+
+    def test_reviewed_slot_addition_adds_a_printing_only_while_the_market_proves_it(self):
+        stamp = "pokemonStamp|holo|gamestop|"
+        entry = {"finish": stamp, "productId": 70, "confidence": "high", "source": "https://example.com/decklist",
+                 "evidence": "The deck print carries this card's number"}
+
+        def setup(addition, binding=None):
+            self.setUp()
+            market = self.stamp_setup(binding=binding)
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                        if slot["masterSetVariant"]["id"] != stamp]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.conventions(
+                stampSidePrintBindings=self.convention(id="stamp-side-print-binding",
+                                                       bindingsFile="publisher/pokemon-stamp-bindings.json"),
+                reviewedSlotAdditions=self.convention(id="reviewed-slot-addition", cards={"sample-001": addition}))
+            return market
+
+        market = setup([entry])
+        _, rows = self.batch(market, revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertIn(stamp, certificate["cards"]["sample-001"])
+        self.assertEqual(certificate["slotChanges"]["sample-001"], {"added": [stamp]})
+        market = setup([dict(entry, productId=71)])
+        _, rows = self.batch(market, revision="batch")
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertNotIn(stamp, certificate["cards"]["sample-001"], "Another product's binding adds nothing")
+        market = setup([entry], binding={"lane": "Normal"})
+        _, rows = self.batch(market, revision="batch")
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertNotIn(stamp, certificate["cards"]["sample-001"], "A binding the capture no longer sells adds nothing")
+
+        standard = {"finish": "holo", "confidence": "high", "source": "https://example.com/set",
+                    "evidence": "Rare Holo in boosters"}
+
+        def standard_setup(lanes, additions):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14")
+            self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"
+                                        or slot["masterSetVariant"]["id"] == "normal"]
+            coverage.write_json(self.slots, self.fixture["snapshot"])
+            self.lane_prices(11, lanes)
+            self.conventions(reviewedSlotAdditions=self.convention(id="reviewed-slot-addition",
+                                                                   cards={"sample-001": additions}))
+        standard_setup({"Normal": 0.5, "Holofoil": 1.0}, [])
+        _, rows = self.batch()
+        self.assertEqual(len(rows), 1, "Without research the sold Holofoil lane stays open")
+        standard_setup({"Normal": 0.5, "Holofoil": 1.0}, [standard])
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["holo", "normal"])
+        standard_setup({"Normal": 0.5}, [standard])
+        _, rows = self.batch(revision="batch")
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"]["sample-001"], ["normal"], "An unsold standard finish is never added")
+
+        for label, changed in {"medium confidence": dict(entry, confidence="medium"),
+                               "no source": {key: value for key, value in entry.items() if key != "source"},
+                               "stamped without a product": {k: v for k, v in entry.items() if k != "productId"}}.items():
+            with self.subTest(label):
+                setup([changed])
+                with self.assertRaisesRegex(ValueError, "Invalid reviewed slot addition"):
+                    self.batch()
+
     def test_reviewed_checklist_removal_drops_a_cited_finish_no_lane_sells(self):
         self.keep_only("sample-001", "tcgplayer:14")
         self.lane_prices(11, {"Normal": 0.5})

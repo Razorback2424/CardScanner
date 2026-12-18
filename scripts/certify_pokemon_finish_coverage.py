@@ -1275,6 +1275,22 @@ class Conventions:
                         or not entry.get("finish") or entry["finish"] in STANDARD_FINISHES
                         or entry.get("replacesSlot") == entry["finish"]):
                     raise ValueError(f"Invalid reviewed unpriced finish: {card_id} {entry.get('finish')}")
+        # Printings the checklist leaves out (a World Championships deck card filed under the card it reprints,
+        # a standard finish the card's own product sells): added only from high-confidence cited research, and
+        # only while the market proves the printing (the named product's closed binding, or a sold lane).
+        self.slot_additions = document.get("reviewedSlotAdditions")
+        for card_id, entries in ((self.slot_additions or {}).get("cards") or {}).items():
+            for entry in entries:
+                if (entry.get("confidence") != "high" or not entry.get("evidence") or not entry.get("source")
+                        or not entry.get("finish") or ("productId" in entry and type(entry["productId"]) is not int)
+                        or ("productId" not in entry and entry["finish"] not in STANDARD_FINISHES)):
+                    raise ValueError(f"Invalid reviewed slot addition: {card_id} {entry.get('finish')}")
+        # A mislabelled lane other than Normal needs high-confidence cited research that the printing never existed.
+        for card_id, entry in ((self.lane_mislabels or {}).get("cards") or {}).items():
+            lane = entry.get("lane", "Normal")
+            if lane not in LANE_NAMES or (lane != "Normal" and (entry.get("confidence") != "high"
+                                                                or not entry.get("source"))):
+                raise ValueError(f"Invalid reviewed market lane mislabel: {card_id} {lane}")
         # Owner-approved slot corrections (publisher/pokemon/reviewed-finish-corrections.json): a checklist slot
         # whose finish or stamp is wrong is replaced by the corrected slot that a closed binding proves.
         self.finish_correction_rule = document.get("reviewedFinishCorrections")
@@ -1290,7 +1306,8 @@ class Conventions:
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
                            self.checklist_removals, self.snowflake_finishes, self.lane_mislabels, self.lane_finishes,
-                           self.unpriced_finishes, self.finish_correction_rule, self.documented_reverse,
+                           self.unpriced_finishes, self.slot_additions, self.finish_correction_rule,
+                           self.documented_reverse,
                            *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
@@ -1754,16 +1771,19 @@ class Conventions:
             notes.append(f"{rule['id']}: reverse holo documented set-wide; card listed as TCGplayer products "
                          f"{[product['productId'] for product in row['products']]}")
             used.add(rule["id"])
-        # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
+        # A reviewed lane TCGplayer lists on a card's own products for a printing that never existed (a Normal lane
+        # on a holo-printed card, a Reverse lane on an Energy printed only non-holo): a mislabel, not a print.
         mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
-        if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
-                and not row["normalNeedsReview"] and "normal" not in row["checklist"]
-                and "normal" not in row["minimum"] and "normal" not in row.get("legacyMinimum", [])
-                and "normal" not in row.get("signedStandardFinishes", [])
-                and {product["productId"] for product in row["products"] if "Normal" in product["subtypes"]}
+        lane = (mislabel or {}).get("lane", "Normal")
+        phantom = LANES[name_key(lane)]
+        if (mislabel and mislabel.get("evidence") and phantom in market and phantom not in finishes
+                and not (phantom == "normal" and row["normalNeedsReview"]) and phantom not in row["checklist"]
+                and phantom not in row["minimum"] and phantom not in row.get("legacyMinimum", [])
+                and phantom not in row.get("signedStandardFinishes", [])
+                and {product["productId"] for product in row["products"] if lane in product["subtypes"]}
                 <= set(mislabel.get("productIds", []))):
-            market.discard("normal")
-            notes.append(f"{self.lane_mislabels['id']}: Normal lane on TCGplayer products {mislabel['productIds']} "
+            market.discard(phantom)
+            notes.append(f"{self.lane_mislabels['id']}: {lane} lane on TCGplayer products {mislabel['productIds']} "
                          f"is a mislabel: {mislabel['evidence']}")
             used.add(self.lane_mislabels["id"])
         # A reviewed lane whose printing has another physical finish: the lane is that finish, and the cited
@@ -1782,6 +1802,26 @@ class Conventions:
                 notes.append(f"{self.lane_finishes['id']}: {entry['lane']} lane on TCGplayer products {sorted(sellers)} "
                              f"is {finish}; checklist {slot} is that printing: {entry['evidence']}")
                 used.add(self.lane_finishes["id"])
+        # A reviewed printing the checklist leaves out: a stamped one needs a closed binding to the named product,
+        # a standard one a lane its own products sell.
+        for entry in ((self.slot_additions or {}).get("cards") or {}).get(card_id) or []:
+            finish = entry["finish"]
+            if finish in finishes:
+                continue
+            if "productId" in entry:
+                binding = (self.standard_binding(card_id, finish) if finish in STANDARD_FINISHES
+                           else self.stamp_binding(card_id, finish))
+                if not binding or binding["productId"] != entry["productId"]:
+                    continue
+                market.add(finish)
+                proof = f"TCGplayer product {binding['productId']} in group {binding['groupId']} ({binding['matchedTitle']})"
+            elif finish in market:
+                proof = f"its {finish} lane on TCGplayer products {[product['productId'] for product in row['products']]}"
+            else:
+                continue
+            finishes.add(finish)
+            notes.append(f"{self.slot_additions['id']}: {finish} added from {proof}: {entry['evidence']}")
+            used.add(self.slot_additions["id"])
         # A reviewed unpriced printing that is a listed checklist slot under the wrong finish or stamp (a plain
         # Normal that is the World Championships deck print): the slot must be unsold and in no minimum.
         unpriced = ((self.unpriced_finishes or {}).get("cards") or {}).get(card_id) or []
