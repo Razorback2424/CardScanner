@@ -1270,6 +1270,12 @@
     {"cardID": "xy8-54", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 123472, "lane": "Normal", "matchedTitle": "Magnezone - 54/162 (XY BREAKthrough)"},
     {"cardID": "xy8-60", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 123474, "lane": "Normal", "matchedTitle": "Gengar - 60/162 (XY BREAKthrough)"},
     {"cardID": "xy8-91", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 123475, "lane": "Normal", "matchedTitle": "Zoroark - 91/162 (XY BREAKthrough)"},
-    {"cardID": "xy9-21", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 123470, "lane": "Normal", "matchedTitle": "Slowking - 21/122 (XY BREAKpoint)"}
+    {"cardID": "xy9-21", "variantID": "normal", "ruleID": "R7", "groupId": 1840, "productId": 123470, "lane": "Normal", "matchedTitle": "Slowking - 21/122 (XY BREAKpoint)"},
+    {"cardID": "sv03-188", "variantID": "pokemonStamp|reverse|regional-championships|", "ruleID": "title-tag-20261217", "groupId": 1539, "productId": 528464, "lane": "Reverse Holofoil", "matchedTitle": "Geeta - 188/197 (Regional Championships)"},
+    {"cardID": "sv03.5-025", "variantID": "pokemonStamp|normal|pokemon-together|", "ruleID": "title-tag-20261217", "groupId": 2374, "productId": 559566, "lane": "Normal", "matchedTitle": "Pikachu - 025/165 (Pokemon Together)"},
+    {"cardID": "sv03.5-133", "variantID": "pokemonStamp|normal|pokemon-together|", "ruleID": "title-tag-20261217", "groupId": 2374, "productId": 559565, "lane": "Normal", "matchedTitle": "Eevee - 133/165 (Pokemon Together)"},
+    {"cardID": "sv10.5b-001", "variantID": "tinsel", "ruleID": "title-tag-20261217", "groupId": 2374, "productId": 645571, "lane": "Holofoil", "matchedTitle": "Snivy - 001/086 (Unova Poster Collection)"},
+    {"cardID": "sv08-076", "variantID": "pokemonStamp|holo|gym-challenge|", "ruleID": "title-tag-20261217", "groupId": 24864, "productId": 680955, "lane": "Holofoil", "matchedTitle": "Latias ex - 076/191 (GYM)"},
+    {"cardID": "sv10.5b-031", "variantID": "pokemonStamp|normal|gym-challenge|", "ruleID": "title-tag-20261217", "groupId": 24864, "productId": 714873, "lane": "Normal", "matchedTitle": "Eelektrik - 031/086 (GYM)"}
   ]
 }
