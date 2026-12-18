@@ -1559,6 +1559,35 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
             coverage.Conventions.read_finish_corrections(
                 self.root, {"correctionsFile": "publisher/pokemon/reviewed-finish-corrections.json"})
 
+    def documented_reverse_setup(self, scope, official_count=4):
+        """sample-001 lists normal and reverse; its own group lists it but prices only a Normal lane."""
+        self.keep_only("sample-001", "tcgplayer:14")
+        self.fixture["snapshot"] = [slot for slot in self.fixture["snapshot"]
+                                    if slot["providerID"] != "sample-001" or slot["masterSetVariant"]["id"] in ("normal", "reverse")]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+        self.lane_prices(11, {"Normal": 1.0})
+        manifest = coverage.read_json(self.snapshot / "manifest.json")
+        manifest["entries"][0]["officialCount"] = official_count
+        coverage.write_json(self.snapshot / "manifest.json", manifest)
+        self.conventions(documentedSetReverse=self.convention(id="documented-set-reverse", sets=scope))
+
+    def test_documented_set_reverse_certifies_an_unpriced_reverse_on_a_listed_regular_card(self):
+        self.documented_reverse_setup({"sample": {"secretRares": False}})
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        cards = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]["cards"]
+        self.assertEqual(cards["sample-001"], ["normal", "reverse"])
+
+    def test_documented_set_reverse_needs_the_set_in_scope_and_a_regular_number(self):
+        for label, (scope, count) in {"other set": ({"other": {"secretRares": True}}, 4),
+                                      "no printed total": ({"sample": {"secretRares": False}}, None)}.items():
+            with self.subTest(label):
+                self.setUp()
+                self.documented_reverse_setup(scope, count)
+                _, rows = self.batch()
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                                 [("sample-001", "standardFinishNotListed")])
+
     def deck_binding_setup(self, binding=None, title="Example One - 1/4", lane="Normal"):
         """sample-001 lists normal and reverse; its own group sells only Reverse Holofoil, and a closed
         stamp-pass deck-source binding names a Deck Exclusives product for the Normal."""

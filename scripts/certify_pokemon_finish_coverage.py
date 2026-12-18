@@ -1263,6 +1263,8 @@ class Conventions:
         # Owner-approved slot corrections (publisher/pokemon/reviewed-finish-corrections.json): a checklist slot
         # whose finish or stamp is wrong is replaced by the corrected slot that a closed binding proves.
         self.finish_correction_rule = document.get("reviewedFinishCorrections")
+        # Sets whose every regular card (Skyridge: secret rares too) was printed reverse holo, per a cited source.
+        self.documented_reverse = document.get("documentedSetReverse")
         self.finish_corrections = self.read_finish_corrections(root, self.finish_correction_rule)
         self.stamp_rule = document.get("stampSidePrintBindings")
         self.stamp_bindings = self.read_stamp_bindings(root, self.stamp_rule)
@@ -1273,7 +1275,7 @@ class Conventions:
                            self.normal_placeholder, self.audited_placeholder, self.holo_placeholder, self.holo_only,
                            self.holo_rare_parallel, self.reviewed_holo_only, self.stamp_rule, self.normal_printings,
                            self.checklist_removals, self.snowflake_finishes, self.lane_mislabels,
-                           self.finish_correction_rule,
+                           self.finish_correction_rule, self.documented_reverse,
                            *self.number_remaps.values()]:
             if convention is not None and (not convention.get("decision") or not convention.get("sources")):
                 raise ValueError(f"Convention {convention.get('id')} needs a decision and sources")
@@ -1724,6 +1726,17 @@ class Conventions:
             notes.append(f"{self.finish_correction_rule['id']}: {old} is {finish} on product {binding['productId']} "
                          f"in group {binding['groupId']} ({binding['matchedTitle']})")
             used.add(self.finish_correction_rule["id"])
+        # Skyridge and Aquapolis: every non-H card has a reverse holo that TCGplayer lists but does not price.
+        rule = self.documented_reverse
+        scope = ((rule or {}).get("sets") or {}).get(set_id)
+        number = str(row["number"])
+        if (scope and "reverse" in finishes and "reverse" not in market and row["products"]
+                and not number.upper().startswith("H") and number.isdigit() and official_count
+                and (scope.get("secretRares") is True or int(number) <= official_count)):
+            market.add("reverse")
+            notes.append(f"{rule['id']}: reverse holo documented set-wide; card listed as TCGplayer products "
+                         f"{[product['productId'] for product in row['products']]}")
+            used.add(rule["id"])
         # A reviewed Normal lane TCGplayer lists on a holo-printed card's own products: a mislabel, not a print.
         mislabel = ((self.lane_mislabels or {}).get("cards") or {}).get(card_id)
         if (mislabel and mislabel.get("evidence") and "normal" in market and "normal" not in finishes
