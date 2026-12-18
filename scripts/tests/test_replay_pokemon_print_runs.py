@@ -1,10 +1,24 @@
 import unittest
 
 from replay_pokemon_print_runs import (
-    BASE_SET, EDITION_LANES, PRODUCT_EVIDENCE, checklist_removals, match_product, reviewed_product, side_print_lane,
-    side_prints,
+    BASE_SET, EDITION_LANES, PRODUCT_EVIDENCE, checklist_removals, match_product, replay, reviewed_product,
+    side_print_lane, side_prints, unpriced_finishes,
 )
 import json
+from pathlib import Path
+import tempfile
+
+
+class FakeMarket:
+    def __init__(self, groups):
+        self.groups = [{"groupId": group, "name": name} for group, (name, _) in groups.items()]
+        self.by_group = {group: products for group, (_, products) in groups.items()}
+
+    def products(self, group):
+        found = {}
+        for product in self.by_group[group]:
+            found.setdefault(product["number"].split("/")[0].lstrip("0"), []).append(product)
+        return found
 
 
 class PokemonPrintRunReplayTests(unittest.TestCase):
@@ -72,3 +86,68 @@ class PokemonPrintRunReplayTests(unittest.TestCase):
         self.assertEqual([r["finish"] for r in both[("base3", "base3-1", "firstEdition")]], ["cosmos", "starlight"])
         with self.assertRaises(ValueError):
             side_prints({"sidePrintProducts": [rule, rule]})
+
+    def test_unpriced_finishes_need_high_confidence_evidence_and_a_known_run(self):
+        rule = {"set": "neo4", "finish": "holo", "printRuns": ["firstEdition"], "cards": ["neo4-109"],
+                "evidence": "e", "sources": ["s"], "approval": "a", "confidence": "high"}
+        self.assertEqual(unpriced_finishes({"unpricedFinishes": [rule]}), {("neo4", "neo4-109", "firstEdition"): {"holo"}})
+        for broken in ({**rule, "confidence": "medium"}, {**rule, "approval": ""}, {**rule, "cards": ["neo3-1"]},
+                       {**rule, "printRuns": ["shadowless"]}, {**rule, "finish": ""}):
+            with self.assertRaises(ValueError):
+                unpriced_finishes({"unpricedFinishes": [broken]})
+        self.assertEqual(checklist_removals({"checklistRemovals": [
+            {**rule, "set": "base1", "cards": ["base1-8"], "printRuns": ["shadowless"]}]}),
+            {("base1", "base1-8", "shadowless"): {"holo"}})
+
+    def replay_one(self, slots, products, reviewed):
+        """One two-edition set, sample-1 in its own group 10 and side products in group 20."""
+        with tempfile.TemporaryDirectory() as temp:
+            snapshot = Path(temp)
+            entries = []
+            for run in ("firstEdition", "unlimited"):
+                entries.append({"providerID": "sample", "resource": f"sets/{run}.json", "officialCount": 9,
+                                "set": {"catalogID": {"pokemonPrintRun": run}}})
+                (snapshot / "sets").mkdir(exist_ok=True)
+                (snapshot / f"sets/{run}.json").write_text(json.dumps([
+                    {"providerID": "sample-1", "collectorNumber": "1", "name": "Example", "masterSetVariant": {"id": finish},
+                     "setID": {"game": "pokemon", "providerID": "sample", "pokemonPrintRun": run}}
+                    for finish in slots[run]]))
+            (snapshot / "manifest.json").write_text(json.dumps({"entries": entries}))
+            market = FakeMarket({10: ("Sample", products), 20: ("WoTC Promo", reviewed.pop("side products", []))})
+            original = [{"set": "sample", "identity": "set:sample", "reason": "multiplePrintRuns", "evidence": {"groupID": 10}}]
+            return replay(snapshot, market, original, **reviewed)
+
+    def test_unpriced_and_side_print_finishes_complete_an_edition_only_with_reviewed_evidence(self):
+        own = {"productId": 1, "name": "Example", "number": "1/9", "subtypes": ["Unlimited Holofoil"]}
+        stamp = "pokemonStamp|holo|pre-release|"
+        side = {"productId": 2, "name": "Example (Prerelease)", "number": "1/9", "subtypes": ["Holofoil"]}
+        slots = {"firstEdition": ["holo", stamp], "unlimited": ["holo", stamp]}
+        sides = {("sample", "sample-1", None): [{"finish": stamp, "lane": "Holofoil", "product":
+                 {"group": 20, "id": 2, "title": "Example (Prerelease)", "number": "1/9"}}]}
+        unpriced = {("sample", "sample-1", "firstEdition"): {"holo"}}
+        _, pending = self.replay_one(slots, [own], {"sides": sides, "side products": [side]})
+        self.assertEqual([row["identity"] for row in pending], ["sample-1"], "1st Edition Holo is unpriced")
+        report, pending = self.replay_one(slots, [own], {"sides": sides, "unpriced": unpriced, "side products": [side]})
+        self.assertEqual(pending, [])
+        card = report["sample"]["printRuns"]["firstEdition"]["cards"]["sample-1"]
+        self.assertEqual((card["required"], card["unpriced"]), (["holo", stamp], ["holo"]))
+        sold = dict(own, subtypes=["1st Edition Holofoil", "Unlimited Holofoil"])
+        report, pending = self.replay_one(slots, [sold], {"sides": sides, "unpriced": unpriced, "side products": [side]})
+        self.assertEqual(pending, [])
+        self.assertNotIn("unpriced", report["sample"]["printRuns"]["firstEdition"]["cards"]["sample-1"],
+                         "A priced lane replaces the unpriced research")
+        with self.assertRaisesRegex(ValueError, "unpriced finishes no longer match"):
+            self.replay_one(slots, [own], {"sides": sides, "unpriced": {("sample", "sample-1", None): {"cosmos"}},
+                                           "side products": [side]})
+
+    def test_a_card_outside_its_own_group_needs_every_finish_reviewed_or_removed(self):
+        side = {"productId": 2, "name": "Example - 1/9 (Deck)", "number": "1/9", "subtypes": ["1st Edition Holofoil"]}
+        slots = {"firstEdition": ["holo"], "unlimited": ["holo"]}
+        sides = {("sample", "sample-1", "firstEdition"): [{"finish": "holo", "lane": "1st Edition Holofoil", "product":
+                 {"group": 20, "id": 2, "title": "Example - 1/9 (Deck)", "number": "1/9"}}]}
+        _, pending = self.replay_one(slots, [], {"sides": sides, "side products": [side]})
+        self.assertEqual(len(pending), 1, "The Unlimited holo still has no evidence")
+        removals = {("sample", "sample-1", "unlimited"): {"holo"}}
+        report, pending = self.replay_one(slots, [], {"sides": sides, "removals": removals, "side products": [side]})
+        self.assertEqual(pending, [])
+        self.assertEqual(report["sample"]["printRuns"]["unlimited"]["cards"]["sample-1"]["required"], [])

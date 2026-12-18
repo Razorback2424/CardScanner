@@ -49,6 +49,96 @@
     "https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Neo_Discovery_26)",
     "https://www.tcgplayer.com/product/87065"
    ]
+  },
+  {
+   "identity": "base1-73",
+   "name": "Impostor Professor Oak",
+   "printed": "73/102",
+   "product": {
+    "group": 604,
+    "id": 86271,
+    "title": "Imposter Professor Oak",
+    "number": "073/102"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://www.tcgplayer.com/product/86271/pokemon-base-set-imposter-professor-oak",
+    "https://www.tcgplayer.com/product/86271",
+    "capture 79dba24dddd03ea39918 3-604-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research"
+  },
+  {
+   "identity": "base5-75",
+   "name": "Digger",
+   "printed": "75/82",
+   "product": {
+    "group": 1373,
+    "id": 84815,
+    "title": "Digger (Rocket's Secret Machine)",
+    "number": "75/82"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Digger_(Team_Rocket_75)",
+    "https://www.tcgplayer.com/product/84815",
+    "capture 79dba24dddd03ea39918 3-1373-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research"
+  },
+  {
+   "identity": "base5-77",
+   "name": "Nightly Garbage Run",
+   "printed": "77/82",
+   "product": {
+    "group": 1373,
+    "id": 87755,
+    "title": "Nightly Garbage Run (Rocket's Secret Machine)",
+    "number": "77/82"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Nightly_Garbage_Run_(Team_Rocket_77)",
+    "https://www.tcgplayer.com/product/87755",
+    "capture 79dba24dddd03ea39918 3-1373-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research"
+  },
+  {
+   "identity": "base5-79",
+   "name": "Sleep!",
+   "printed": "79/82",
+   "product": {
+    "group": 1373,
+    "id": 89301,
+    "title": "Sleep! (Rocket's Secret Machine)",
+    "number": "79/82"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Sleep!_(Team_Rocket_79)",
+    "https://www.tcgplayer.com/product/89301",
+    "capture 79dba24dddd03ea39918 3-1373-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research"
+  },
+  {
+   "identity": "neo4-33",
+   "name": "Dark Exeggutor",
+   "printed": "33/105",
+   "product": {
+    "group": 1444,
+    "id": 84593,
+    "title": "Dark Exeggcutor",
+    "number": "033/105"
+   },
+   "confidence": "high",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-neo-destiny/dark-exeggutor-33",
+    "https://www.tcgplayer.com/product/84593",
+    "capture 79dba24dddd03ea39918 3-1444-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research"
   }
  ],
  "checklistRemovals": [
@@ -197,6 +287,214 @@
    ],
    "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
    "confidence": "medium-high"
+  },
+  {
+   "set": "base1",
+   "finish": "holo",
+   "printRuns": [
+    "shadowless"
+   ],
+   "cards": [
+    "base1-8"
+   ],
+   "evidence": "Machamp was printed only with the 1st Edition stamp in Base Set; no Unlimited (unstamped) Shadowless print exists.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Machamp_(Base_Set_8)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|normal|pikachu-tail|",
+   "cards": [
+    "base2-60"
+   ],
+   "evidence": "remove (Gold foil Pikachu tail stamp, Non-Holo exists ONLY as a Chinese-language print from the 2000 Pikachu World Collection; no English Jungle 60/64 Pikachu-tail stamped print exists)",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Jungle_60)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|holo|1st-edition-scratch-error|",
+   "printRuns": [
+    "unlimited"
+   ],
+   "cards": [
+    "base2-9"
+   ],
+   "evidence": "keep on firstEdition; remove on unlimited (Documented Jungle 9/64 Pinsir 1st Edition Starlight Holofoil white-layer obstruction error recognized by PSA and Elite Fourum\u2014exists ONLY on 1st Edition Holo, not Unlimited)",
+   "sources": [
+    "https://www.psacard.com/info/tcg/pokemon-error-guide",
+    "https://www.elitefourum.com/t/english-jungle-set-master-misprint-guide/44016"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|normal|d-edition-error|",
+   "printRuns": [
+    "unlimited"
+   ],
+   "cards": [
+    "base2-33"
+   ],
+   "evidence": "The 'Edition d' ink-bubble error is on early 1st Edition prints only, so it has no Unlimited printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Butterfree_(Jungle_33)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|holo|pre-release|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base2-1"
+   ],
+   "evidence": "The Clefable (Prerelease) promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Prerelease_cards_(TCG)",
+    "https://bulbapedia.bulbagarden.net/wiki/Clefable_(Pok%C3%A9mon)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|normal|wotc|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base2-60"
+   ],
+   "evidence": "The Pikachu [W Stamped] promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "finish": "pokemonStamp|normal|wotc|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base5-19"
+   ],
+   "evidence": "The Dark Arbok [W Stamped] promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "finish": "pokemonStamp|normal|w-promo|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base5-32"
+   ],
+   "evidence": "The Dark Charmeleon [W Stamped] promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "finish": "pokemonStamp|holo|pre-release|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base5-8"
+   ],
+   "evidence": "The Dark Gyarados (Prerelease) promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://www.tcgplayer.com/product/118775/pokemon-wotc-promo-dark-gyarados-prerelease"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "gym1",
+   "finish": "pokemonStamp|normal|wotc|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "gym1-54"
+   ],
+   "evidence": "The Misty's Psyduck [W Stamped] promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "gym1",
+   "finish": "pokemonStamp|holo|pre-release|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "gym1-9"
+   ],
+   "evidence": "The Misty's Seadra (Prerelease) promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Misty%27s_Seadra_(Gym_Heroes_9)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "gym2",
+   "finish": "pokemonStamp|normal|wotc|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "gym2-37"
+   ],
+   "evidence": "The Brock's Vulpix [W Stamped] promo has no 1st Edition stamp, so it is not a 1st Edition printing.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)"
+   ],
+   "approval": "Sean approved 2026-12-18: W-stamp and Prerelease promos carry no 1st Edition stamp, so they are Unlimited only (the Kabuto rule)",
+   "confidence": "high"
+  },
+  {
+   "set": "base1",
+   "finish": "pokemonStamp|normal|poketour-99|unlimited",
+   "printRuns": [
+    "firstEdition",
+    "shadowless"
+   ],
+   "cards": [
+    "base1-58"
+   ],
+   "evidence": "The Australian Pok\u00e9 Tour 1999 gold stamp is on shadowed Base Set Unlimited Pikachu only.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Base_Set_58)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
   }
  ],
  "sidePrintProducts": [
@@ -291,6 +589,322 @@
    ],
    "approval": "Sean approved 2026-12-17: Zapdos 15 cosmos Unlimited only (254761); Aerodactyl 1 cosmos and starlight 1st Edition only (154998); remove TG24 and TG26 reverse",
    "confidence": "medium-high"
+  },
+  {
+   "set": "base1",
+   "identity": "base1-8",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "finish": "holo",
+   "lane": "1st Edition Holofoil",
+   "product": {
+    "group": 1840,
+    "id": 107004,
+    "title": "Machamp - 8/102 (Base Set Shadowless)",
+    "number": "008/102"
+   },
+   "evidence": "keep 1st Ed Shadowless Holo, 1st Ed Shadowed Holo, and 1st Ed Cosmos Holo; remove Unlimited (unstamped) English Base Set",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Machamp_(Base_Set_8)",
+    "https://www.tcgplayer.com/product/107004",
+    "capture 79dba24dddd03ea39918 3-1840-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "identity": "base2-1",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|holo|pre-release|",
+   "lane": "Holofoil",
+   "product": {
+    "group": 1418,
+    "id": 154997,
+    "title": "Clefable (Prerelease)",
+    "number": "01/64"
+   },
+   "evidence": "keep (yes, it exists \u2014 officially the very first Prerelease card in the Pok\u00e9mon TCG, distributed at Pok\u00e9mon League in August 1999)",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Prerelease_cards_(TCG)",
+    "https://bulbapedia.bulbagarden.net/wiki/Clefable_(Pok%C3%A9mon)",
+    "https://www.tcgplayer.com/product/154997",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "identity": "base2-60",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|wotc|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 126209,
+    "title": "Pikachu [W Stamped]",
+    "number": "60/64"
+   },
+   "evidence": "Pass 2 research (approved): keep the W Stamp Pikachu from The Duelist Magazine, September 1999; TCGplayer sells it as 'Pikachu [W Stamped]' (60/64), Normal lane.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)",
+    "https://www.tcgplayer.com/product/126209",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "identity": "base5-19",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|wotc|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 126208,
+    "title": "Dark Arbok [W Stamped]",
+    "number": "19/82"
+   },
+   "evidence": "keep (exists \u2014 gold foil \"W\" stamp from Hong Kong Pok\u00e9mon League, Feb 2001)",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)",
+    "https://www.tcgplayer.com/product/126208",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "identity": "base5-32",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|w-promo|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 180834,
+    "title": "Dark Charmeleon [W Stamped]",
+    "number": "32/82"
+   },
+   "evidence": "keep (exists \u2014 gold foil \"W\" stamp from Kraft Giveaway, Australia)",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)",
+    "https://www.tcgplayer.com/product/180834",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base5",
+   "identity": "base5-8",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|holo|pre-release|",
+   "lane": "Holofoil",
+   "product": {
+    "group": 1418,
+    "id": 118775,
+    "title": "Dark Gyarados (Prerelease)",
+    "number": "08/82"
+   },
+   "evidence": "keep (Prerelease Holo exists alongside 1st Ed & Unlimited Holo)",
+   "sources": [
+    "https://www.tcgplayer.com/product/118775/pokemon-wotc-promo-dark-gyarados-prerelease",
+    "https://www.tcgplayer.com/product/118775",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "gym1",
+   "identity": "gym1-54",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|wotc|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 166296,
+    "title": "Misty's Psyduck [W Stamped]",
+    "number": "054/132"
+   },
+   "evidence": "keep",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)",
+    "https://www.tcgplayer.com/product/166296",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "gym1",
+   "identity": "gym1-9",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|holo|pre-release|",
+   "lane": "Holofoil",
+   "product": {
+    "group": 1418,
+    "id": 123445,
+    "title": "Misty's Seadra (Prerelease)",
+    "number": "009/132"
+   },
+   "evidence": "keep",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Misty%27s_Seadra_(Gym_Heroes_9)",
+    "https://www.tcgplayer.com/product/123445",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "gym2",
+   "identity": "gym2-37",
+   "printRuns": [
+    "unlimited"
+   ],
+   "finish": "pokemonStamp|normal|wotc|",
+   "lane": "Normal",
+   "product": {
+    "group": 1418,
+    "id": 123632,
+    "title": "Brock's Vulpix [W Stamped]",
+    "number": "037/132"
+   },
+   "evidence": "keep",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/W_Promotional_cards_(TCG)",
+    "https://www.tcgplayer.com/product/123632",
+    "capture 79dba24dddd03ea39918 3-1418-products.json"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  }
+ ],
+ "unpricedFinishes": [
+  {
+   "set": "base1",
+   "finish": "holo",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base1-10"
+   ],
+   "evidence": "1st Edition Mewtwo Holo exists; TCGplayer's Shadowless product carries no priced 1st Edition Holofoil lane.",
+   "sources": [
+    "https://www.tcgplayer.com/product/107005/pokemon-base-set-shadowless-mewtwo",
+    "https://www.tcgplayer.com/product/42347/pokemon-base-set-mewtwo"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "neo3",
+   "finish": "holo",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "neo3-66"
+   ],
+   "evidence": "Both 1st Edition and Unlimited Holo exist; the captured product prices only Unlimited Holofoil.",
+   "sources": [
+    "https://www.tcgplayer.com/product/89166/pokemon-neo-revelation-shining-magikarp"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "neo4",
+   "finish": "holo",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "neo4-11",
+    "neo4-109",
+    "neo4-111",
+    "neo4-112",
+    "neo4-113"
+   ],
+   "evidence": "Both 1st Edition and Unlimited Holo exist; the captured products price only Unlimited Holofoil.",
+   "sources": [
+    "https://www.tcgplayer.com/product/84660/pokemon-neo-destiny-dark-tyranitar",
+    "https://www.tcgplayer.com/product/89167/pokemon-neo-destiny-shining-mewtwo",
+    "https://www.tcgplayer.com/product/89169/pokemon-neo-destiny-shining-raichu",
+    "https://www.tcgplayer.com/product/89170/pokemon-neo-destiny-shining-steelix",
+    "https://www.tcgplayer.com/product/89171/pokemon-neo-destiny-shining-tyranitar"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|holo|1st-edition-scratch-error|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base2-9"
+   ],
+   "evidence": "keep on firstEdition; remove on unlimited (Documented Jungle 9/64 Pinsir 1st Edition Starlight Holofoil white-layer obstruction error recognized by PSA and Elite Fourum\u2014exists ONLY on 1st Edition Holo, not Unlimited)",
+   "sources": [
+    "https://www.elitefourum.com/t/english-jungle-set-master-misprint-guide/44016",
+    "https://www.psacard.com/info/tcg/pokemon-error-guide"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base2",
+   "finish": "pokemonStamp|normal|d-edition-error|",
+   "printRuns": [
+    "firstEdition"
+   ],
+   "cards": [
+    "base2-33"
+   ],
+   "evidence": "keep (all three exist, including the documented 1st Edition \"d\" ink-bubble error)",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Butterfree_(Jungle_33)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
+  },
+  {
+   "set": "base1",
+   "finish": "pokemonStamp|normal|poketour-99|unlimited",
+   "printRuns": [
+    "unlimited"
+   ],
+   "cards": [
+    "base1-58"
+   ],
+   "evidence": "The Australian Pok\u00e9 Tour 1999 gold-stamped Pikachu exists on Base Set Unlimited; TCGplayer has no listing for it.",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Base_Set_58)"
+   ],
+   "approval": "Sean approved 2026-12-18: WOTC print-run evidence batch from the Pass 3 research",
+   "confidence": "high"
   }
  ]
 }

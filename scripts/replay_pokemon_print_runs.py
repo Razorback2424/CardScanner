@@ -50,7 +50,8 @@ def reviewed(rule, label):
     if not rule.get("evidence") or not rule.get("sources") or not rule.get("approval"):
         raise ValueError(f"{label} for {rule.get('set')} needs evidence, sources and approval")
     runs = rule.get("printRuns")
-    if runs is not None and (not runs or not set(runs) <= set(EDITION_LANES)):
+    known = set(EDITION_LANES) | (set(BASE_SET) if rule.get("set") == "base1" else set())
+    if runs is not None and (not runs or not set(runs) <= known):
         raise ValueError(f"{label} for {rule.get('set')} names an unknown print run")
     return runs or [None]
 
@@ -68,6 +69,21 @@ def checklist_removals(document):
             for run in runs:
                 removals[(rule["set"], card_id, run)].add(rule["finish"])
     return removals
+
+
+def unpriced_finishes(document):
+    """Reviewed finishes printed in English that no captured lane prices, keyed like checklist removals."""
+    found = defaultdict(set)
+    for rule in document.get("unpricedFinishes", []):
+        runs = reviewed(rule, "Unpriced finish")
+        if rule.get("confidence") != "high" or not rule.get("finish") or not rule.get("cards"):
+            raise ValueError(f"Unpriced finish for {rule.get('set')} needs high confidence, a finish and cards")
+        for card_id in rule["cards"]:
+            if not card_id.startswith(rule["set"] + "-"):
+                raise ValueError(f"Unpriced finish card {card_id} is outside {rule['set']}")
+            for run in runs:
+                found[(rule["set"], card_id, run)].add(rule["finish"])
+    return found
 
 
 def side_prints(document):
@@ -100,10 +116,12 @@ def side_print_lane(rule, products):
     return None
 
 
-def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
+def replay(snapshot, market, original, reviews=None, removals=None, sides=None, unpriced=None):
     reviews = reviews or {}
     removals = removals or {}
     sides = sides or {}
+    unpriced = unpriced or {}
+    unused_unpriced = {(*key, finish) for key, finishes in unpriced.items() for finish in finishes}
     unused = {(*key, finish) for key, finishes in removals.items() for finish in finishes}
     unused_sides = {(*key, rule["finish"]) for key, rules in sides.items() for rule in rules}
     by_set = defaultdict(list)
@@ -177,7 +195,19 @@ def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
                 if removed:
                     card["removed"] = removed
                 required = card["required"] = sorted(card["required"] - set(removed))
-                exact = len(matches) == 1 and sorted(finish for _, _, finish in observed) == required
+                # A reviewed unpriced finish counts only while no captured lane already proves it.
+                sold = {finish for _, _, finish in observed}
+                kept = set()
+                for scope in (run, None):
+                    scoped = unpriced.get((set_id, card_id, scope), set()) & set(required)
+                    unused_unpriced -= {(set_id, card_id, scope, finish) for finish in scoped}
+                    kept |= scoped - sold
+                if kept:
+                    card["unpriced"] = sorted(kept)
+                # With no product in the edition's own group, every finish must come from reviewed side prints
+                # or unpriced research, or the card must have no finish left in this edition.
+                own = len(matches) == 1 or (not matches and len(observed) == len(card.get("sidePrints", [])))
+                exact = own and sorted([finish for _, _, finish in observed] + sorted(kept)) == required
                 if exact:
                     claimed.update(product_id for product_id, _, _ in observed)
                     card["confidence"] = "high"
@@ -205,6 +235,9 @@ def replay(snapshot, market, original, reviews=None, removals=None, sides=None):
     if unused:
         raise ValueError(f"Reviewed checklist removals no longer match a checklist slot: {sorted(unused, key=str)[:5]}")
     unused_sides = {item for item in unused_sides if item[0] in report}
+    unused_unpriced = {item for item in unused_unpriced if item[0] in report}
+    if unused_unpriced:
+        raise ValueError(f"Reviewed unpriced finishes no longer match a checklist slot: {sorted(unused_unpriced, key=str)}")
     if unused_sides:
         raise ValueError(f"Reviewed side-print products no longer match a checklist slot: {sorted(unused_sides, key=str)}")
     return report, pending
@@ -223,7 +256,7 @@ def main():
     product_evidence = json.loads(PRODUCT_EVIDENCE.read_bytes())
     reviews = {row["identity"]: row for row in product_evidence["records"]}
     report, pending = replay(ROOT / SNAPSHOT, market, original, reviews, checklist_removals(product_evidence),
-                             side_prints(product_evidence))
+                             side_prints(product_evidence), unpriced_finishes(product_evidence))
     source = {"baselineSHA256": digest(args.baseline.read_bytes()), "tcgcsvBuild": market.build,
               "tcgcsvCapture": market.directory.name, "productEvidenceSHA256": digest(PRODUCT_EVIDENCE.read_bytes())}
     write_json(args.evidence, {"schemaVersion": 2, "source": source, "sets": report})

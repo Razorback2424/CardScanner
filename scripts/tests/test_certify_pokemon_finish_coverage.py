@@ -1084,6 +1084,33 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Invalid reviewed market lane mislabel"):
                     self.batch()
 
+    def test_market_product_bound_to_another_card_is_excluded_only_while_every_lane_is_claimed(self):
+        def setup(bindings, lanes=("Holofoil",)):
+            self.setUp()
+            self.keep_only("sample-001", "tcgplayer:14", products=(11, 14, 15))
+            self.lane_prices(15, {lane: 1.0 for lane in lanes})
+            coverage.write_json(self.root / "publisher/pokemon-stamp-bindings.json", {"schemaVersion": 1, "bindings": [
+                {"cardID": "other-1", "variantID": variant, "ruleID": "R1", "groupId": 55, "productId": 15,
+                 "lane": lane, "matchedTitle": "An Unmatched Number", **extra} for variant, lane, extra in bindings]})
+            self.conventions(stampSidePrintBindings=self.convention(
+                id="stamp-side-print-binding", bindingsFile="publisher/pokemon-stamp-bindings.json"))
+        unmatched = [("sample/market:99", "unmatchedMarketProduct")]
+        setup([("pokemonStamp|holo|gamestop|", "Holofoil", {})])
+        result, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        report_value = coverage.read_json(coverage.capture_directory(self.root, "sample", "batch") / "report.json")
+        resolution = report_value["resolutions"]["market:99"]
+        self.assertEqual(resolution["conventions"], ["stamp-side-print-binding"])
+        self.assertIn("other-1 pokemonStamp|holo|gamestop|", resolution["reason"])
+        for label, bindings, lanes in (
+                ("another lane still unclaimed", [("pokemonStamp|holo|gamestop|", "Holofoil", {})], ("Holofoil", "Normal")),
+                ("title changed", [("pokemonStamp|holo|gamestop|", "Holofoil", {"matchedTitle": "Other Title"})], ("Holofoil",)),
+                ("other group", [("pokemonStamp|holo|gamestop|", "Holofoil", {"groupId": 56})], ("Holofoil",))):
+            with self.subTest(label):
+                setup(bindings, lanes)
+                _, rows = self.batch()
+                self.assertEqual([(row["identity"], row["reason"]) for row in rows], unmatched)
+
     def test_reviewed_slot_addition_adds_a_printing_only_while_the_market_proves_it(self):
         stamp = "pokemonStamp|holo|gamestop|"
         entry = {"finish": stamp, "productId": 70, "confidence": "high", "source": "https://example.com/decklist",

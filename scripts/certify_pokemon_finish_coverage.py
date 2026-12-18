@@ -937,7 +937,7 @@ def require_mechanical_resolutions(root, set_id, capture, report_value, group_id
     for card_id, resolution in sorted(mechanical.items()):
         row = report_value["cards"][card_id]
         if card_id.startswith("market:"):
-            expected = rules.remap_market_resolution(set_id, card_id, row)
+            expected = rules.remap_market_resolution(set_id, card_id, row, group_id)
         else:
             expected, _, _ = rules.reconcile(set_id, card_id, official_count, row, group_id)
         if expected != resolution:
@@ -1532,16 +1532,33 @@ class Conventions:
     def _remap_mapped_ids(self, remap):
         return {product_id for spec in remap["mapping"].values() for product_id in self._remap_product_ids(spec)}
 
-    def remap_market_resolution(self, set_id, card_id, row):
-        """Exclude a market row whose products are all accounted for by a number remap."""
+    def remap_market_resolution(self, set_id, card_id, row, group=None):
+        """Exclude a market row whose products are all accounted for by a number remap, or claimed by
+        another card's closed binding."""
         remap = self.number_remaps.get(set_id)
-        if not remap:
+        if remap:
+            mapped_ids = self._remap_mapped_ids(remap)
+            if row.get("products") and all(p["productId"] in mapped_ids for p in row["products"]):
+                return {"exclude": True, "citation": self.PATH.as_posix(), "conventions": [remap["id"]],
+                        "reason": f"{remap['id']}: products mapped to checklist cards by reviewed number remap"}
+        return self.claimed_market_resolution(row, group)
+
+    def claimed_market_resolution(self, row, group):
+        """Exclude a market row whose every product, under its listed title, has every lane it sells claimed
+        by reviewed stamp-pass bindings to other checklist cards (a parallel sold inside another set's group)."""
+        if group is None or not row.get("products"):
             return None
-        mapped_ids = self._remap_mapped_ids(remap)
-        if row.get("products") and all(p["productId"] in mapped_ids for p in row["products"]):
-            return {"exclude": True, "citation": self.PATH.as_posix(), "conventions": [remap["id"]],
-                    "reason": f"{remap['id']}: products mapped to checklist cards by reviewed number remap"}
-        return None
+        claims = []
+        for product in row["products"]:
+            bindings = [binding for binding in self.stamp_bindings.values()
+                        if binding["productId"] == product["productId"] and binding["groupId"] == group
+                        and binding["matchedTitle"] == product["name"]]
+            if not product["subtypes"] or not set(product["subtypes"]) <= {binding["lane"] for binding in bindings}:
+                return None
+            claims.extend(f"{binding['cardID']} {binding['variantID']}" for binding in bindings)
+        rule = self.stamp_rule["id"]
+        return {"exclude": True, "citation": self.PATH.as_posix(), "conventions": [rule],
+                "reason": f"{rule}: products already bound to {', '.join(sorted(claims))}"}
 
     def lane_prices(self, group_id):
         self.consulted.add(group_id)
@@ -1954,7 +1971,7 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
             reason, detail = structural
         else:
             if card_id.startswith("market:") and rules is not None:
-                resolution = rules.remap_market_resolution(set_id, card_id, row)
+                resolution = rules.remap_market_resolution(set_id, card_id, row, group)
                 effective, required = None, None
             elif card_id.startswith("market:") or rules is None:
                 resolution, effective, required = None, None, None
