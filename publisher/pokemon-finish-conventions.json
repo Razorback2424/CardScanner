@@ -1647,6 +1647,138 @@
       ]
     },
     {
+      "id": "g1-alternate-art-promos",
+      "decision": "Jolteon-EX 28a (Mega Powers Collection, May 19, 2017) and Team Flare Grunt 73a (Premium Trainer's XY Collection, October 20, 2017) are Yellow A alternates TCGplayer lists in Alternate Art Promos (group 1938), products 131697 and 148351, each with one Holofoil lane. The flagged historical Normal is excluded: the card was released only as a textured Full Art Holofoil Yellow A Alternate. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "g1",
+      "groupID": 1938,
+      "mapping": {
+        "28a": {
+          "marketNumber": "028a/083",
+          "productId": 131697,
+          "normalReview": "exclude"
+        },
+        "73a": {
+          "marketNumber": "073a/083",
+          "productId": 148351,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/Yellow_A_Alternate_cards_(TCG)",
+        "https://bulbapedia.bulbagarden.net/wiki/Jolteon-EX_(Generations_28)",
+        "https://bulbapedia.bulbagarden.net/wiki/Team_Flare_Grunt_(XY_129)"
+      ]
+    },
+    {
+      "id": "xy2-alternate-art-promos",
+      "decision": "Blacksmith 88a (Premium Trainer's XY Collection, October 20, 2017) is a Yellow A alternate TCGplayer lists in Alternate Art Promos (group 1938), product 148339, with one Holofoil lane. The flagged historical Normal is excluded: the card was released only as a textured Full Art Holofoil Yellow A Alternate. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "xy2",
+      "groupID": 1938,
+      "mapping": {
+        "88a": {
+          "marketNumber": "088a/106",
+          "productId": 148339,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/Yellow_A_Alternate_cards_(TCG)",
+        "https://www.tcgplayer.com/product/148339"
+      ]
+    },
+    {
+      "id": "xy3-alternate-art-promos",
+      "decision": "M Lucario-EX 55a (Mega Powers Collection, May 19, 2017) is a Yellow A alternate TCGplayer lists in Alternate Art Promos (group 1938), product 131695, with one Holofoil lane. The flagged historical Normal is excluded: the card was released only as a textured Full Art Holofoil Yellow A Alternate. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "xy3",
+      "groupID": 1938,
+      "mapping": {
+        "55a": {
+          "marketNumber": "055a/111",
+          "productId": 131695,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/M_Lucario-EX_(Furious_Fists_55)"
+      ]
+    },
+    {
+      "id": "xy4-alternate-art-promos",
+      "decision": "M Manectric-EX 24a (Mega Powers Collection, May 19, 2017) and Aegislash-EX 65a (Premium Trainer's XY Collection, October 20, 2017) are Yellow A alternates TCGplayer lists in Alternate Art Promos (group 1938), products 131696 and 148340, each with one Holofoil lane. The flagged historical Normal is excluded: the card was released only as a textured Full Art Holofoil Yellow A Alternate. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "xy4",
+      "groupID": 1938,
+      "mapping": {
+        "24a": {
+          "marketNumber": "024a/119",
+          "productId": 131696,
+          "normalReview": "exclude"
+        },
+        "65a": {
+          "marketNumber": "065a/119",
+          "productId": 148340,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/M_Manectric-EX_(Phantom_Forces_24)",
+        "https://bulbapedia.bulbagarden.net/wiki/Aegislash-EX_(Phantom_Forces_65)"
+      ]
+    },
+    {
+      "id": "xy6-alternate-art-promos",
+      "decision": "Shaymin-EX 77a (Premium Trainer's XY Collection, October 20, 2017) is a Yellow A alternate TCGplayer lists in Alternate Art Promos (group 1938), product 148350, with one Holofoil lane; its flagged historical Normal is excluded because it was released only as a textured Full Art Holofoil. Trainers' Mail 92a came as two copies in Battle Arena Decks: Black Kyurem vs. White Kyurem (June 16, 2017), one Sheen Holofoil and one Non-Holofoil, sold as products 133816 (Holo) and 133815 (Non-Holo); both finishes are kept. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "xy6",
+      "groupID": 1938,
+      "mapping": {
+        "77a": {
+          "marketNumber": "077a/108",
+          "productId": 148350,
+          "normalReview": "exclude"
+        },
+        "92a": {
+          "marketNumber": "092a/108",
+          "productIds": [
+            133815,
+            133816
+          ]
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/Yellow_A_Alternate_cards_(TCG)",
+        "https://bulbapedia.bulbagarden.net/wiki/Battle_Arena_Decks:_Black_Kyurem_vs._White_Kyurem_(TCG)",
+        "https://bulbapedia.bulbagarden.net/wiki/Roaring_Skies_(TCG)"
+      ]
+    },
+    {
+      "id": "xy7-alternate-art-promos",
+      "decision": "Hex Maniac 75a (Premium Trainer's XY Collection, October 20, 2017) is a Yellow A alternate TCGplayer lists in Alternate Art Promos (group 1938), product 148342, with one Holofoil lane. The flagged historical Normal is excluded: the card was released only as a textured Full Art Holofoil Yellow A Alternate. Owner-approved 2026-12-18 (Sean): Yellow A research, high confidence.",
+      "setID": "xy7",
+      "groupID": 1938,
+      "mapping": {
+        "75a": {
+          "marketNumber": "075a/098",
+          "productId": 148342,
+          "normalReview": "exclude"
+        }
+      },
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1938/products (Alternate Art Promos group lists each lettered alternate under its own a/b number)",
+        "https://tcgcsv.com/tcgplayer/3/1938/prices (lanes as captured in 79dba24dddd03ea39918)",
+        "https://bulbapedia.bulbagarden.net/wiki/Yellow_A_Alternate_cards_(TCG)",
+        "https://www.tcgplayer.com/product/148342"
+      ]
+    },
+    {
       "id": "xy8-146a-alternate-art-promos",
       "decision": "Professor's Letter 146a is an alternate-art print sold in the Premium Trainer's XY Collection. TCGplayer lists it as product 177166 in the Alternate Art Promos group (1938) rather than in BREAKthrough's own group (1661). The product has Normal and Holofoil lanes, matching the card's required finishes exactly.",
       "setID": "xy8",

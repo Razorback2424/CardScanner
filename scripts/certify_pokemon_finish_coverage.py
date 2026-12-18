@@ -1986,6 +1986,44 @@ class Conventions:
         return resolution, market, finishes
 
 
+def same_card_name(left, right):
+    fold = lambda name: " ".join(re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", name).casefold()).split())
+    return fold(left) == fold(right)
+
+
+def reviewed_duplicate(root, set_id):
+    """The twin of every card in a set that reviewers list as a copy of cards kept in other sets, or None.
+
+    TCGdex lists some cards twice, once in their own set and again in a provider-only set (the Yellow A
+    alternates). The copy is not certified; its twins carry the finish evidence. The declaration must
+    name every card of the copy exactly once, and each twin must be another set's card with the same
+    name and collector number, so a changed checklist stops the batch instead of hiding a card.
+    """
+    path = root / GROUP_LINKS
+    found = [item for item in (read_json(path).get("duplicateSets", []) if path.is_file() else [])
+             if item.get("setID") == set_id]
+    if not found:
+        return None
+    item = found[0]
+    cards, _, _ = checklist(root, set_id)
+    twins = item.get("cards")
+    if (len(found) > 1 or not isinstance(twins, dict) or set(twins) != set(cards)
+            or not all(isinstance(item.get(key), str) and item[key].strip() for key in ("reason", "approval"))):
+        raise ValueError(f"Reviewed duplicate set {set_id} must name every card once with a reason and approval")
+    others = {}
+    for card_id, twin in sorted(twins.items()):
+        twin_set = twin.rsplit("-", 1)[0] if isinstance(twin, str) else None
+        if twin_set == set_id or not twin_set:
+            raise ValueError(f"{card_id} needs a twin in another set")
+        if twin_set not in others:
+            others[twin_set] = checklist(root, twin_set)[0]
+        original = others[twin_set].get(twin)
+        if (original is None or not same_card_name(original["name"], cards[card_id]["name"])
+                or local_number(original["number"]) != local_number(cards[card_id]["number"])):
+            raise ValueError(f"{card_id} does not match its reviewed twin {twin}")
+    return twins
+
+
 def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwork_sets, energy_sets, rules=None,
                revalidate=False, out=None):
     """Measure one set against the snapshot.
@@ -1997,6 +2035,8 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
     entries = checklist_entries(snapshot, set_id)
     if set_id in coverage["sets"] and not revalidate:
         return "certified", coverage["sets"][set_id]["tcgplayerGroupID"], [], {}
+    if set_id not in coverage["sets"] and reviewed_duplicate(root, set_id):
+        return "duplicate", None, [], {}
     blockers = []
     groups = sorted(links.get(set_id, ()))
     if not groups:
@@ -2115,7 +2155,8 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
                   "checklistFingerprint": manifest.get("directoryFingerprint"), "reconcilers": reconcile,
                   "certifiedSetsBefore": len(before), "certifiedSetsAfter": len(after),
                   "certifiableSets": sorted(set_id for set_id, status in statuses.items() if status == "certifiable"),
-                  "newlyCertifiedSets": newly_certified}
+                  "newlyCertifiedSets": newly_certified,
+                  "duplicateSets": sorted(set_id for set_id, status in statuses.items() if status == "duplicate")}
     document = catalog_exceptions.write_ledger(ledger_path, rows, source=source_pin)
     return {"sets": len(set_ids), "before": before, "after": after, "statuses": statuses,
             "newlyCertified": newly_certified, "reconciledCards": resolved, "summary": document["summary"]}

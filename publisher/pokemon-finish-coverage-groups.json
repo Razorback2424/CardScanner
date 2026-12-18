@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "purpose": "Reviewed set-to-TCGCSV-group links for the batch finish certifier. Used only where the audit's PROMO_SETS and exact group name or code matches find no group or several. Each link pins the exact group name; a renamed or missing group stops the batch. A link only chooses which market inventory is compared: every certification gate still applies. A subset group adds one numbered subset sold in a second group, limited to its collector-number prefix. A product subset links a set sold inside a shared group to the exact product IDs a reviewer named.",
+  "purpose": "Reviewed set-to-TCGCSV-group links for the batch finish certifier. Used only where the audit's PROMO_SETS and exact group name or code matches find no group or several. Each link pins the exact group name; a renamed or missing group stops the batch. A link only chooses which market inventory is compared: every certification gate still applies. A subset group adds one numbered subset sold in a second group, limited to its collector-number prefix. A product subset links a set sold inside a shared group to the exact product IDs a reviewer named. A duplicate set is a provider-only copy whose every card is another set's card with the same name and number; it is not certified.",
   "links": [
     {"setID": "bw1", "groupID": 1400, "groupName": "Black and White", "reason": "Code BLW is shared with BW Trainer Kit: Excadrill & Zoroark; the main set group is the exact series name."},
     {"setID": "bw11", "groupID": 1409, "groupName": "Legendary Treasures", "reason": "Code LTR is shared with the Radiant Collection subset group; the main set group carries the exact set name."},
@@ -53,7 +53,8 @@
   "productSubsets": [
     {"setID": "fut2020", "groupID": 2374, "groupName": "Miscellaneous Cards & Products", "productIDs": [223760, 223761, 227413, 248015, 248016], "reason": "TCGplayer files the five Futsal promos inside 'Miscellaneous Cards & Products' (Pikachu, Eevee, Grookey, Scorbunny and Sobble on the Ball, numbered 001/005-005/005). Only these five products are compared; a missing or extra listing stops the set. Owner research Pass 3 (high confidence), approved by Sean 2026-12-18."}
   ],
-  "unlinked": [
-    {"setID": "xya", "reason": "The six Yellow A alternates are split across 'Alternate Art Promos' and their own set groups (for example Trainers' Mail 92a in XY - Roaring Skies), so no single group holds the set."}
+  "unlinked": [],
+  "duplicateSets": [
+    {"setID": "xya", "cards": {"xya-24a": "xy4-24a", "xya-28a": "g1-28a", "xya-54a": "xy10-54a", "xya-55a": "xy3-55a", "xya-92a": "xy6-92a", "xya-107a": "xy9-107a"}, "reason": "TCGdex lists the six English Yellow A alternates twice: as 'a' cards in their own sets (g1, xy3, xy4, xy6, xy9, xy10) and again in this provider-only set. The 'a' cards are certified with their sets; this copy is not certified.", "approval": "Sean approved 2026-12-18: drop xya as a duplicate of the base-set 'a' cards"}
   ]
 }

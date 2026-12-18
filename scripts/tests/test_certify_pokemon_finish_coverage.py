@@ -808,6 +808,33 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         _, rows = self.batch(unlinked)
         self.assertEqual({row["reason"] for row in rows}, {"noMarketGroup", "multiplePrintRuns"})
 
+    def test_a_reviewed_duplicate_set_is_skipped_only_while_every_card_has_its_twin(self):
+        copy = self.snapshot / "sets/copy.json"
+        coverage.write_json(copy, [{"providerID": "copy-1a", "collectorNumber": "1", "name": "EXAMPLE-one",
+                                    "setID": {"providerID": "copy"}, "masterSetVariant": {"id": "normal"}}])
+        manifest = coverage.read_json(self.snapshot / "manifest.json")
+        manifest["entries"].append({"providerID": "copy", "resource": "sets/copy.json", "set": {"name": "Copy Set"}})
+        coverage.write_json(self.snapshot / "manifest.json", manifest)
+        groups = self.root / coverage.GROUP_LINKS
+        declaration = {"setID": "copy", "cards": {"copy-1a": "sample-001"}, "reason": "r", "approval": "a"}
+        _, rows = self.batch()
+        self.assertIn("set:copy", {row["identity"] for row in rows}, "Without review the copy has no market group")
+
+        coverage.write_json(groups, {"duplicateSets": [declaration]})
+        result, rows = self.batch()
+        self.assertEqual(result["statuses"]["copy"], "duplicate")
+        self.assertFalse([row for row in rows if row["identity"] == "set:copy" or row["identity"].startswith("copy-")])
+        self.assertEqual(json.loads((self.root / "ledger.json").read_text())["source"]["duplicateSets"], ["copy"])
+
+        for broken in ({"copy-1a": "sample-002"}, {"copy-1a": "copy-1a"}, {"copy-1a": "sample-001", "copy-2": "sample-001"},
+                       {}):
+            coverage.write_json(groups, {"duplicateSets": [dict(declaration, cards=broken)]})
+            with self.assertRaises(ValueError, msg=broken):
+                self.batch()
+        coverage.write_json(groups, {"duplicateSets": [dict(declaration, approval=" ")]})
+        with self.assertRaises(ValueError):
+            self.batch()
+
     def test_reviewed_group_links_replace_automatic_links_and_pin_the_group_name(self):
         entries = [{"providerID": "sample", "set": {"name": "Sample Set", "code": "SMP"}}]
         groups = [{"groupId": 55, "name": "Sample Set"}, {"groupId": 56, "name": "SMP Trainer Kit", "abbreviation": "SMP"},
