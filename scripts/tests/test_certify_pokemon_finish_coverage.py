@@ -1081,6 +1081,36 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
         self.assertEqual(certificate["cards"]["sample-001"], ["normal", "reverse"], "A sold lane is never removed")
 
+    def add_holo_to_sample_one(self):
+        self.keep_only("sample-001", "tcgplayer:14")
+        slots = [slot for slot in self.fixture["snapshot"] if slot["providerID"] != "sample-001"
+                 or slot["masterSetVariant"]["id"] in ("normal", "reverse")]
+        reverse = next(slot for slot in slots
+                       if slot["providerID"] == "sample-001" and slot["masterSetVariant"]["id"] == "reverse")
+        self.fixture["snapshot"] = slots + [dict(reverse, masterSetVariant={"id": "holo"})]
+        coverage.write_json(self.slots, self.fixture["snapshot"])
+
+    def test_reviewed_checklist_removal_takes_a_list_of_cited_finishes(self):
+        self.add_holo_to_sample_one()
+        self.lane_prices(11, {"Normal": 0.5})
+        removals = [{"finish": "reverse", "evidence": "Never printed in English"},
+                    {"finish": "holo", "evidence": "German calendar only"}]
+        self.conventions(reviewedChecklistRemovals=self.convention(id="reviewed-checklist-removal",
+                                                                   cards={"sample-001": removals}))
+        _, rows = self.batch(revision="batch")
+        self.assertEqual(rows, [])
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual((certificate["cards"]["sample-001"], certificate["slotChanges"]["sample-001"]),
+                         (["normal"], {"removed": ["holo", "reverse"]}))
+        self.setUp()
+        self.add_holo_to_sample_one()
+        self.lane_prices(11, {"Normal": 0.5})
+        self.conventions(reviewedChecklistRemovals=self.convention(
+            id="reviewed-checklist-removal", cards={"sample-001": [removals[0], {"finish": "holo"}]}))
+        _, rows = self.batch()
+        self.assertEqual([(row["identity"], row["reason"]) for row in rows],
+                         [("sample-001", "standardFinishNotListed")], "An entry without evidence removes nothing")
+
     def test_reviewed_holo_only_skips_a_recorded_other_set_look_alike(self):
         look_alike = {"otherSetLookAlikes": {"900": "001/009"}, "printedTotal": "4"}
         self.reviewed_holo_only_setup(entry=look_alike, deck=[("Example One - 1/9", "001/009")])

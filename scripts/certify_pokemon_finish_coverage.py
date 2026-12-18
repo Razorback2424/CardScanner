@@ -1703,13 +1703,15 @@ class Conventions:
                 used.add(self.stamp_rule["id"])
         # A reviewed checklist finish that was never printed in English (for example a German-only calendar
         # stamp, or a parallel that is the standard finish listed twice): removed with its cited evidence.
-        removal = ((self.checklist_removals or {}).get("cards") or {}).get(card_id)
-        if (removal and removal.get("evidence") and (finish := removal.get("finish")) in finishes
-                and finish not in market and finish not in row["minimum"]
-                and finish not in row.get("legacyMinimum", []) and finish not in row.get("signedStandardFinishes", [])):
-            finishes.discard(finish)
-            notes.append(f"{self.checklist_removals['id']}: {finish} removed: {removal['evidence']}")
-            used.add(self.checklist_removals["id"])
+        removals = ((self.checklist_removals or {}).get("cards") or {}).get(card_id) or []
+        for removal in removals if isinstance(removals, list) else [removals]:
+            if (removal.get("evidence") and (finish := removal.get("finish")) in finishes
+                    and finish not in market and finish not in row["minimum"]
+                    and finish not in row.get("legacyMinimum", [])
+                    and finish not in row.get("signedStandardFinishes", [])):
+                finishes.discard(finish)
+                notes.append(f"{self.checklist_removals['id']}: {finish} removed: {removal['evidence']}")
+                used.add(self.checklist_removals["id"])
         if snowflake := self.snowflake_replacement(card_id, row, official_count, market, finishes):
             old, finish, binding = snowflake
             finishes.remove(old)
