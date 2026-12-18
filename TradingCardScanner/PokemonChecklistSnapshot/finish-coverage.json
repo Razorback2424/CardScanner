@@ -112502,6 +112502,975 @@
           ]
         }
       }
+    },
+    "base1": {
+      "firstEdition": {
+        "tcgplayerGroupID": 1663,
+        "checklistSHA256": "3fef8df91962463c3f6159872873abce7b210af077fbdce84dde907bfdf0186f",
+        "cards": {
+          "base1-1": [
+            "holo"
+          ],
+          "base1-2": [
+            "holo"
+          ],
+          "base1-3": [
+            "holo"
+          ],
+          "base1-4": [
+            "holo"
+          ],
+          "base1-5": [
+            "holo"
+          ],
+          "base1-6": [
+            "holo"
+          ],
+          "base1-7": [
+            "holo"
+          ],
+          "base1-8": [
+            "holo"
+          ],
+          "base1-9": [
+            "holo"
+          ],
+          "base1-10": [
+            "holo"
+          ],
+          "base1-11": [
+            "holo"
+          ],
+          "base1-12": [
+            "holo"
+          ],
+          "base1-13": [
+            "holo"
+          ],
+          "base1-14": [
+            "holo"
+          ],
+          "base1-15": [
+            "holo"
+          ],
+          "base1-16": [
+            "holo"
+          ],
+          "base1-17": [
+            "normal"
+          ],
+          "base1-18": [
+            "normal"
+          ],
+          "base1-19": [
+            "normal"
+          ],
+          "base1-20": [
+            "normal"
+          ],
+          "base1-21": [
+            "normal"
+          ],
+          "base1-22": [
+            "normal"
+          ],
+          "base1-23": [
+            "normal"
+          ],
+          "base1-24": [
+            "normal"
+          ],
+          "base1-25": [
+            "normal"
+          ],
+          "base1-26": [
+            "normal"
+          ],
+          "base1-27": [
+            "normal"
+          ],
+          "base1-28": [
+            "normal"
+          ],
+          "base1-29": [
+            "normal"
+          ],
+          "base1-30": [
+            "normal"
+          ],
+          "base1-31": [
+            "normal"
+          ],
+          "base1-32": [
+            "normal"
+          ],
+          "base1-33": [
+            "normal"
+          ],
+          "base1-34": [
+            "normal"
+          ],
+          "base1-35": [
+            "normal"
+          ],
+          "base1-36": [
+            "normal"
+          ],
+          "base1-37": [
+            "normal"
+          ],
+          "base1-38": [
+            "normal"
+          ],
+          "base1-39": [
+            "normal"
+          ],
+          "base1-40": [
+            "normal"
+          ],
+          "base1-41": [
+            "normal"
+          ],
+          "base1-42": [
+            "normal"
+          ],
+          "base1-43": [
+            "normal"
+          ],
+          "base1-44": [
+            "normal"
+          ],
+          "base1-45": [
+            "normal"
+          ],
+          "base1-46": [
+            "normal"
+          ],
+          "base1-47": [
+            "normal"
+          ],
+          "base1-48": [
+            "normal"
+          ],
+          "base1-49": [
+            "normal"
+          ],
+          "base1-50": [
+            "normal"
+          ],
+          "base1-51": [
+            "normal"
+          ],
+          "base1-52": [
+            "normal"
+          ],
+          "base1-53": [
+            "normal"
+          ],
+          "base1-54": [
+            "normal"
+          ],
+          "base1-55": [
+            "normal"
+          ],
+          "base1-56": [
+            "normal"
+          ],
+          "base1-57": [
+            "normal"
+          ],
+          "base1-58": [
+            "normal",
+            "pokemonStamp|normal|red-cheeks|"
+          ],
+          "base1-59": [
+            "normal"
+          ],
+          "base1-60": [
+            "normal"
+          ],
+          "base1-61": [
+            "normal"
+          ],
+          "base1-62": [
+            "normal"
+          ],
+          "base1-63": [
+            "normal"
+          ],
+          "base1-64": [
+            "normal"
+          ],
+          "base1-65": [
+            "normal"
+          ],
+          "base1-66": [
+            "normal"
+          ],
+          "base1-67": [
+            "normal"
+          ],
+          "base1-68": [
+            "normal"
+          ],
+          "base1-69": [
+            "normal"
+          ],
+          "base1-70": [
+            "normal"
+          ],
+          "base1-71": [
+            "normal"
+          ],
+          "base1-72": [
+            "normal"
+          ],
+          "base1-73": [
+            "normal"
+          ],
+          "base1-74": [
+            "normal"
+          ],
+          "base1-75": [
+            "normal"
+          ],
+          "base1-76": [
+            "normal"
+          ],
+          "base1-77": [
+            "normal"
+          ],
+          "base1-78": [
+            "normal"
+          ],
+          "base1-79": [
+            "normal"
+          ],
+          "base1-80": [
+            "normal"
+          ],
+          "base1-81": [
+            "normal"
+          ],
+          "base1-82": [
+            "normal"
+          ],
+          "base1-83": [
+            "normal"
+          ],
+          "base1-84": [
+            "normal"
+          ],
+          "base1-85": [
+            "normal"
+          ],
+          "base1-86": [
+            "normal"
+          ],
+          "base1-87": [
+            "normal"
+          ],
+          "base1-88": [
+            "normal"
+          ],
+          "base1-89": [
+            "normal"
+          ],
+          "base1-90": [
+            "normal"
+          ],
+          "base1-91": [
+            "normal"
+          ],
+          "base1-92": [
+            "normal"
+          ],
+          "base1-93": [
+            "normal"
+          ],
+          "base1-94": [
+            "normal"
+          ],
+          "base1-95": [
+            "normal"
+          ],
+          "base1-96": [
+            "normal"
+          ],
+          "base1-97": [
+            "normal"
+          ],
+          "base1-98": [
+            "normal"
+          ],
+          "base1-99": [
+            "normal"
+          ],
+          "base1-100": [
+            "normal"
+          ],
+          "base1-101": [
+            "normal"
+          ],
+          "base1-102": [
+            "normal"
+          ]
+        },
+        "slotChanges": {
+          "base1-58": {
+            "added": [
+              "pokemonStamp|normal|red-cheeks|"
+            ],
+            "removed": [
+              "pokemonStamp|normal|poketour-99|unlimited"
+            ]
+          }
+        }
+      },
+      "shadowless": {
+        "tcgplayerGroupID": 1663,
+        "checklistSHA256": "72cbbf4df76da28ff5264960122328b41fd8b7d3e70e7714f469bb7183967740",
+        "cards": {
+          "base1-1": [
+            "holo"
+          ],
+          "base1-2": [
+            "holo"
+          ],
+          "base1-3": [
+            "holo"
+          ],
+          "base1-4": [
+            "holo"
+          ],
+          "base1-5": [
+            "holo"
+          ],
+          "base1-6": [
+            "holo"
+          ],
+          "base1-7": [
+            "holo"
+          ],
+          "base1-8": [],
+          "base1-9": [
+            "holo"
+          ],
+          "base1-10": [
+            "holo"
+          ],
+          "base1-11": [
+            "holo"
+          ],
+          "base1-12": [
+            "holo"
+          ],
+          "base1-13": [
+            "holo"
+          ],
+          "base1-14": [
+            "holo"
+          ],
+          "base1-15": [
+            "holo"
+          ],
+          "base1-16": [
+            "holo"
+          ],
+          "base1-17": [
+            "normal"
+          ],
+          "base1-18": [
+            "normal"
+          ],
+          "base1-19": [
+            "normal"
+          ],
+          "base1-20": [
+            "normal"
+          ],
+          "base1-21": [
+            "normal"
+          ],
+          "base1-22": [
+            "normal"
+          ],
+          "base1-23": [
+            "normal"
+          ],
+          "base1-24": [
+            "normal"
+          ],
+          "base1-25": [
+            "normal"
+          ],
+          "base1-26": [
+            "normal"
+          ],
+          "base1-27": [
+            "normal"
+          ],
+          "base1-28": [
+            "normal"
+          ],
+          "base1-29": [
+            "normal"
+          ],
+          "base1-30": [
+            "normal"
+          ],
+          "base1-31": [
+            "normal"
+          ],
+          "base1-32": [
+            "normal"
+          ],
+          "base1-33": [
+            "normal"
+          ],
+          "base1-34": [
+            "normal"
+          ],
+          "base1-35": [
+            "normal"
+          ],
+          "base1-36": [
+            "normal"
+          ],
+          "base1-37": [
+            "normal"
+          ],
+          "base1-38": [
+            "normal"
+          ],
+          "base1-39": [
+            "normal"
+          ],
+          "base1-40": [
+            "normal"
+          ],
+          "base1-41": [
+            "normal"
+          ],
+          "base1-42": [
+            "normal"
+          ],
+          "base1-43": [
+            "normal"
+          ],
+          "base1-44": [
+            "normal"
+          ],
+          "base1-45": [
+            "normal"
+          ],
+          "base1-46": [
+            "normal"
+          ],
+          "base1-47": [
+            "normal"
+          ],
+          "base1-48": [
+            "normal"
+          ],
+          "base1-49": [
+            "normal"
+          ],
+          "base1-50": [
+            "normal"
+          ],
+          "base1-51": [
+            "normal"
+          ],
+          "base1-52": [
+            "normal"
+          ],
+          "base1-53": [
+            "normal"
+          ],
+          "base1-54": [
+            "normal"
+          ],
+          "base1-55": [
+            "normal"
+          ],
+          "base1-56": [
+            "normal"
+          ],
+          "base1-57": [
+            "normal"
+          ],
+          "base1-58": [
+            "normal",
+            "pokemonStamp|normal|red-cheeks|"
+          ],
+          "base1-59": [
+            "normal"
+          ],
+          "base1-60": [
+            "normal"
+          ],
+          "base1-61": [
+            "normal"
+          ],
+          "base1-62": [
+            "normal"
+          ],
+          "base1-63": [
+            "normal"
+          ],
+          "base1-64": [
+            "normal"
+          ],
+          "base1-65": [
+            "normal"
+          ],
+          "base1-66": [
+            "normal"
+          ],
+          "base1-67": [
+            "normal"
+          ],
+          "base1-68": [
+            "normal"
+          ],
+          "base1-69": [
+            "normal"
+          ],
+          "base1-70": [
+            "normal"
+          ],
+          "base1-71": [
+            "normal"
+          ],
+          "base1-72": [
+            "normal"
+          ],
+          "base1-73": [
+            "normal"
+          ],
+          "base1-74": [
+            "normal"
+          ],
+          "base1-75": [
+            "normal"
+          ],
+          "base1-76": [
+            "normal"
+          ],
+          "base1-77": [
+            "normal"
+          ],
+          "base1-78": [
+            "normal"
+          ],
+          "base1-79": [
+            "normal"
+          ],
+          "base1-80": [
+            "normal"
+          ],
+          "base1-81": [
+            "normal"
+          ],
+          "base1-82": [
+            "normal"
+          ],
+          "base1-83": [
+            "normal"
+          ],
+          "base1-84": [
+            "normal"
+          ],
+          "base1-85": [
+            "normal"
+          ],
+          "base1-86": [
+            "normal"
+          ],
+          "base1-87": [
+            "normal"
+          ],
+          "base1-88": [
+            "normal"
+          ],
+          "base1-89": [
+            "normal"
+          ],
+          "base1-90": [
+            "normal"
+          ],
+          "base1-91": [
+            "normal"
+          ],
+          "base1-92": [
+            "normal"
+          ],
+          "base1-93": [
+            "normal"
+          ],
+          "base1-94": [
+            "normal"
+          ],
+          "base1-95": [
+            "normal"
+          ],
+          "base1-96": [
+            "normal"
+          ],
+          "base1-97": [
+            "normal"
+          ],
+          "base1-98": [
+            "normal"
+          ],
+          "base1-99": [
+            "normal"
+          ],
+          "base1-100": [
+            "normal"
+          ],
+          "base1-101": [
+            "normal"
+          ],
+          "base1-102": [
+            "normal"
+          ]
+        },
+        "slotChanges": {
+          "base1-8": {
+            "removed": [
+              "holo"
+            ]
+          },
+          "base1-58": {
+            "added": [
+              "pokemonStamp|normal|red-cheeks|"
+            ],
+            "removed": [
+              "pokemonStamp|normal|poketour-99|unlimited"
+            ]
+          }
+        }
+      },
+      "unlimited": {
+        "tcgplayerGroupID": 604,
+        "checklistSHA256": "6787c1ff59c567dde97948526fd7f9e01d41d1db3f1acd908e3414ed64977f5e",
+        "cards": {
+          "base1-1": [
+            "holo"
+          ],
+          "base1-2": [
+            "holo"
+          ],
+          "base1-3": [
+            "holo"
+          ],
+          "base1-4": [
+            "holo",
+            "pokemonStamp|holo|black-dot-error|"
+          ],
+          "base1-5": [
+            "holo"
+          ],
+          "base1-6": [
+            "holo"
+          ],
+          "base1-7": [
+            "holo"
+          ],
+          "base1-9": [
+            "holo"
+          ],
+          "base1-10": [
+            "holo"
+          ],
+          "base1-11": [
+            "holo"
+          ],
+          "base1-12": [
+            "holo"
+          ],
+          "base1-13": [
+            "holo"
+          ],
+          "base1-14": [
+            "holo"
+          ],
+          "base1-15": [
+            "holo"
+          ],
+          "base1-16": [
+            "holo"
+          ],
+          "base1-17": [
+            "normal"
+          ],
+          "base1-18": [
+            "normal"
+          ],
+          "base1-19": [
+            "normal"
+          ],
+          "base1-20": [
+            "normal"
+          ],
+          "base1-21": [
+            "normal"
+          ],
+          "base1-22": [
+            "normal"
+          ],
+          "base1-23": [
+            "normal"
+          ],
+          "base1-24": [
+            "normal"
+          ],
+          "base1-25": [
+            "normal"
+          ],
+          "base1-26": [
+            "normal"
+          ],
+          "base1-27": [
+            "normal"
+          ],
+          "base1-28": [
+            "normal"
+          ],
+          "base1-29": [
+            "normal"
+          ],
+          "base1-30": [
+            "normal"
+          ],
+          "base1-31": [
+            "normal"
+          ],
+          "base1-32": [
+            "normal"
+          ],
+          "base1-33": [
+            "normal"
+          ],
+          "base1-34": [
+            "normal"
+          ],
+          "base1-35": [
+            "normal"
+          ],
+          "base1-36": [
+            "normal"
+          ],
+          "base1-37": [
+            "normal"
+          ],
+          "base1-38": [
+            "normal"
+          ],
+          "base1-39": [
+            "normal"
+          ],
+          "base1-40": [
+            "normal"
+          ],
+          "base1-41": [
+            "normal"
+          ],
+          "base1-42": [
+            "normal"
+          ],
+          "base1-43": [
+            "normal"
+          ],
+          "base1-44": [
+            "normal"
+          ],
+          "base1-45": [
+            "normal"
+          ],
+          "base1-46": [
+            "normal"
+          ],
+          "base1-47": [
+            "normal"
+          ],
+          "base1-48": [
+            "normal"
+          ],
+          "base1-49": [
+            "normal"
+          ],
+          "base1-50": [
+            "normal"
+          ],
+          "base1-51": [
+            "normal"
+          ],
+          "base1-52": [
+            "normal"
+          ],
+          "base1-53": [
+            "normal"
+          ],
+          "base1-54": [
+            "normal"
+          ],
+          "base1-55": [
+            "normal"
+          ],
+          "base1-56": [
+            "normal"
+          ],
+          "base1-57": [
+            "normal"
+          ],
+          "base1-58": [
+            "normal",
+            "pokemonStamp|normal|poketour-99|unlimited"
+          ],
+          "base1-59": [
+            "normal"
+          ],
+          "base1-60": [
+            "normal"
+          ],
+          "base1-61": [
+            "normal"
+          ],
+          "base1-62": [
+            "normal"
+          ],
+          "base1-63": [
+            "normal"
+          ],
+          "base1-64": [
+            "normal"
+          ],
+          "base1-65": [
+            "normal"
+          ],
+          "base1-66": [
+            "normal"
+          ],
+          "base1-67": [
+            "normal"
+          ],
+          "base1-68": [
+            "normal"
+          ],
+          "base1-69": [
+            "normal"
+          ],
+          "base1-70": [
+            "normal"
+          ],
+          "base1-71": [
+            "normal"
+          ],
+          "base1-72": [
+            "normal"
+          ],
+          "base1-73": [
+            "normal"
+          ],
+          "base1-74": [
+            "normal"
+          ],
+          "base1-75": [
+            "normal"
+          ],
+          "base1-76": [
+            "normal"
+          ],
+          "base1-77": [
+            "normal"
+          ],
+          "base1-78": [
+            "normal"
+          ],
+          "base1-79": [
+            "normal"
+          ],
+          "base1-80": [
+            "normal"
+          ],
+          "base1-81": [
+            "normal"
+          ],
+          "base1-82": [
+            "normal"
+          ],
+          "base1-83": [
+            "normal"
+          ],
+          "base1-84": [
+            "normal"
+          ],
+          "base1-85": [
+            "normal"
+          ],
+          "base1-86": [
+            "normal"
+          ],
+          "base1-87": [
+            "normal"
+          ],
+          "base1-88": [
+            "normal"
+          ],
+          "base1-89": [
+            "normal"
+          ],
+          "base1-90": [
+            "normal"
+          ],
+          "base1-91": [
+            "normal"
+          ],
+          "base1-92": [
+            "normal"
+          ],
+          "base1-93": [
+            "normal"
+          ],
+          "base1-94": [
+            "normal"
+          ],
+          "base1-95": [
+            "normal"
+          ],
+          "base1-96": [
+            "normal"
+          ],
+          "base1-97": [
+            "normal"
+          ],
+          "base1-98": [
+            "normal"
+          ],
+          "base1-99": [
+            "normal"
+          ],
+          "base1-100": [
+            "normal"
+          ],
+          "base1-101": [
+            "normal"
+          ],
+          "base1-102": [
+            "normal"
+          ]
+        },
+        "slotChanges": {
+          "base1-4": {
+            "added": [
+              "pokemonStamp|holo|black-dot-error|"
+            ]
+          }
+        }
+      }
     }
   }
 }

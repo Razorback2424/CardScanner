@@ -1473,6 +1473,22 @@ final class VariantResolverTests: XCTestCase {
                        PokemonFinishCoverage.SlotChange(aggregate: nil, added: ["holo"], removed: ["normal"]))
     }
 
+    func testPrintRunDecoderAcceptsACardThePrintRunNeverPrinted() throws {
+        func table(_ shadowless: [String: Any]) throws -> Data {
+            let run: (Any) -> [String: Any] = { ["tcgplayerGroupID": 1, "cards": $0] }
+            let runs: [String: Any] = ["firstEdition": run(["base1-8": ["holo"]]), "shadowless": run(shadowless),
+                                       "unlimited": run(["base1-1": ["holo"]])]
+            return try JSONSerialization.data(withJSONObject: ["schemaVersion": 1, "sets": [String: Any](),
+                                                               "printRunSets": ["base1": runs]])
+        }
+        let decoded = PokemonFinishCoverage.decodePrintRunSets(from: try table(["base1-8": [String](), "base1-1": ["holo"]]))
+        XCTAssertEqual(decoded["base1"]?["shadowless"]?.cards["base1-8"], [])
+        XCTAssertEqual(decoded["base1"]?["firstEdition"]?.cards["base1-8"], ["holo"])
+        XCTAssertNil(PokemonFinishCoverage.decodePrintRunSets(from: try table(["base1-8": ["holo", "holo"]]))["base1"])
+        XCTAssertNil(PokemonFinishCoverage.decodePrintRunSets(from: try table(["base1-8": ["holoo"]]))["base1"])
+        XCTAssertNil(PokemonFinishCoverage.decodePrintRunSets(from: try table([:]))["base1"])
+    }
+
     func testDecodedPokemonCardUsesOnlyCertifiedFinishesForCoverage() throws {
         let json = #"{"id":"sv08.5-074","localId":"074","name":"Eevee","set":{"id":"sv08.5","name":"Prismatic Evolutions","cardCount":{"total":180,"official":131}},"variants":{"normal":true,"holo":true,"reverse":false,"firstEdition":false}}"#
         let card = try JSONDecoder().decode(TCGdexCard.self, from: Data(json.utf8))

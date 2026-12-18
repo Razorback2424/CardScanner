@@ -192,12 +192,18 @@ def validate_print_run_sets(checklist, resources, finish, print_run_sets):
                         or variant not in allowed):
                     raise ValueError(f"Invalid Pokémon print-run checklist slot: {set_id}/{edition}")
                 cards.setdefault(slot["providerID"], set()).add(variant)
-            # A reviewed never-printed checklist finish is recorded as a removal, like a set certificate's.
+            # A reviewed never-printed checklist finish is recorded as a removal, and a reviewed variant the
+            # checklist leaves out (an error print) as an addition, like a set certificate's. Removing every
+            # finish records a card this print run never printed (Shadowless Machamp).
             changes = certificate.get("slotChanges", {})
-            if any(card_id not in cards or set(change) != {"removed"} or not change["removed"]
-                   or not set(change["removed"]) < cards[card_id] for card_id, change in changes.items()):
+            if any(card_id not in cards or not change or not set(change) <= {"added", "removed"}
+                   or any(not change[key] for key in change)
+                   or not set(change.get("removed", [])) <= cards[card_id]
+                   or not set(change.get("added", [])) <= allowed - cards[card_id]
+                   for card_id, change in changes.items()):
                 raise ValueError(f"Invalid Pokémon print-run slot changes: {set_id}/{edition}")
-            expected = {card_id: sorted(variants - set(changes.get(card_id, {}).get("removed", [])))
+            expected = {card_id: sorted(variants - set(changes.get(card_id, {}).get("removed", []))
+                                        | set(changes.get(card_id, {}).get("added", [])))
                         for card_id, variants in cards.items()}
             if certificate["cards"] != expected:
                 raise ValueError(f"Pokémon print-run certificate does not match checklist: {set_id}/{edition}")
@@ -310,6 +316,8 @@ def effective_slots(inputs: Mapping[str, Any]) -> set[tuple[str, str, str]]:
         removed = [{(card_id, finish) for card_id, change in certificate.get("slotChanges", {}).items()
                     for finish in change.get("removed", [])} for certificate in runs.values()]
         slots -= {(set_id, card_id, finish) for card_id, finish in set.intersection(*removed)} if removed else set()
+        slots |= {(set_id, card_id, finish) for certificate in runs.values()
+                  for card_id, change in certificate.get("slotChanges", {}).items() for finish in change.get("added", [])}
     return slots
 
 

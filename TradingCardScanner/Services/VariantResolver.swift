@@ -100,8 +100,9 @@ enum PokemonFinishCoverage {
                 && runs.values.allSatisfy { certificate in
                     certificate.tcgplayerGroupID > 0 && !certificate.cards.isEmpty
                         && certificate.cards.allSatisfy { cardID, variants in
+                            // An empty list is a reviewed card this print run never printed (Shadowless Machamp).
                             let ids = Set(variants)
-                            return cardID.hasPrefix(setID + "-") && !ids.isEmpty && ids.count == variants.count
+                            return cardID.hasPrefix(setID + "-") && ids.count == variants.count
                                 && ids.isSubset(of: standardVariantIDs)
                         }
                 }

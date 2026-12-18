@@ -68,7 +68,9 @@ class PokemonCatalogV2Tests(unittest.TestCase):
 
     def test_a_one_set_change_rewrites_only_that_set(self):
         inputs = copy.deepcopy(self.inputs)
-        entry = inputs["checklist"]["entries"][0]
+        # A print-run certificate pins its checklist bytes, so change a set without one.
+        certified = inputs["finish"]["finish-coverage.json"].get("printRunSets", {})
+        entry = next(row for row in inputs["checklist"]["entries"] if row["providerID"] not in certified)
         rows = inputs["resources"][entry["resource"]]
         rows[0] = {**rows[0], "name": rows[0]["name"] + " (changed)"}
         inputs["resourceText"][entry["resource"]] = json.dumps(rows)
@@ -133,10 +135,33 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         unrecorded["base3"]["unlimited"]["slotChanges"].pop("base3-2")
         not_listed = copy.deepcopy(certificates)
         not_listed["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"removed": ["galaxy"]}
-        everything = copy.deepcopy(certificates)
-        everything["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy", "holo"]}
-        everything["base3"]["unlimited"]["cards"]["base3-2"] = []
-        for broken in (unrecorded, not_listed, everything):
+        unlisted_card = copy.deepcopy(certificates)
+        unlisted_card["base3"]["unlimited"]["cards"]["base3-2"] = []
+        empty_change = copy.deepcopy(certificates)
+        empty_change["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy"], "added": []}
+        for broken in (unrecorded, not_listed, unlisted_card, empty_change):
+            with self.assertRaisesRegex(ValueError, "print-run"):
+                pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"],
+                                           self.inputs["finish"], broken)
+
+    def test_a_print_run_may_record_a_card_it_never_printed_and_a_reviewed_error_variant(self):
+        never_printed = self.fossil_certificates()
+        never_printed["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy", "holo"]}
+        never_printed["base3"]["unlimited"]["cards"]["base3-2"] = []
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   never_printed)
+        error = "pokemonStamp|normal|red-cheeks|"
+        added = self.fossil_certificates()
+        added["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"added": [error]}
+        added["base3"]["unlimited"]["cards"]["base3-50"] = sorted(added["base3"]["unlimited"]["cards"]["base3-50"] + [error])
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"], added)
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = added
+        self.assertIn(("base3", "base3-50", error), pk.effective_slots(inputs))
+        for finish in ("normal", "holoo"):
+            broken = copy.deepcopy(added)
+            broken["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"added": [finish]}
+            broken["base3"]["unlimited"]["cards"]["base3-50"] = ["normal", finish] if finish != "normal" else ["normal"]
             with self.assertRaisesRegex(ValueError, "print-run"):
                 pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"],
                                            self.inputs["finish"], broken)
