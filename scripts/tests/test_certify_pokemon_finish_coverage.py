@@ -579,9 +579,10 @@ class FakeMarket:
         group, resource = url.rsplit("/", 2)[-2:]
         return json.dumps(self.documents[int(group)][resource]).encode()
 
-    def products(self, group_id):
+    def products(self, group_id, *, unnumbered=False):
         return coverage.numbered_products(self.fetch(f"{coverage.BASE}/{group_id}/products"),
-                                          self.fetch(f"{coverage.BASE}/{group_id}/prices"), group_id)
+                                          self.fetch(f"{coverage.BASE}/{group_id}/prices"), group_id,
+                                          unnumbered=unnumbered)
 
 
 class PokemonFinishCoverageBatchTests(unittest.TestCase):
@@ -991,6 +992,45 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         other = {31: dict(match[31], cardID="sample-9")}
         comparison = coverage.compare(cards, {}, {"1": [product]}, product_matches=other)
         self.assertIn("market:product:31", comparison, "A card at another number is never bound")
+
+    def test_unnumbered_product_binds_only_through_a_reviewed_match(self):
+        def document(rows):
+            return json.dumps({"success": True, "errors": [], "results": rows}).encode()
+        products = document([{"productId": 41, "name": "Bulbasaur", "categoryId": 3, "groupId": 7, "extendedData": []},
+                             {"productId": 42, "name": "Bulbasaur (Blue Border)", "categoryId": 3, "groupId": 7,
+                              "extendedData": []}])
+        prices = document([{"productId": 41, "subTypeName": "Normal", "marketPrice": 1.0},
+                           {"productId": 42, "subTypeName": "Normal", "marketPrice": 2.0}])
+        self.assertEqual(coverage.numbered_products(products, prices, 7), {}, "Unnumbered products stay out by default")
+        market = coverage.numbered_products(products, prices, 7, unnumbered=True)
+        self.assertEqual(sorted(product["productId"] for product in market[""]), [41, 42])
+        plain, blue = "pokemonStamp|normal|bulbasaur|", "pokemonStamp|normal|bulbasaur,pokeball|blue-border"
+        cards = {"mfb-1": {"name": "Bulbasaur", "number": "1", "checklist": [blue, plain]}}
+        comparison = coverage.compare(cards, {}, market)
+        self.assertEqual(comparison["mfb-1"]["status"], "unmatched")
+        self.assertEqual(set(comparison), {"mfb-1"}, "An unreviewed unnumbered product is never reported")
+        match = {41: {"cardID": "mfb-1", "title": "Bulbasaur", "number": "", "unnumbered": True,
+                      "lanes": ["Normal"], "physicalFinish": plain},
+                 42: {"cardID": "mfb-1", "title": "Bulbasaur (Blue Border)", "number": "", "unnumbered": True,
+                      "lanes": ["Normal"], "physicalFinish": blue}}
+        comparison = coverage.compare(cards, {}, market, product_matches=match)
+        self.assertEqual((comparison["mfb-1"]["status"], comparison["mfb-1"]["market"]), ("agree", [blue, plain]))
+        renamed = {"": [dict(market[""][0], name="Bulbasaur (Holo)"), market[""][1]]}
+        comparison = coverage.compare(cards, {}, renamed, product_matches=match)
+        self.assertEqual(comparison["mfb-1"]["market"], [blue], "A changed title no longer binds")
+
+    def test_reviewed_product_match_allows_an_empty_number_only_when_marked_unnumbered(self):
+        entry = {"setID": "mfb", "groupID": 7, "cardID": "mfb-1", "title": "Bulbasaur", "lanes": ["Normal"]}
+        def scope(**fields):
+            self.conventions(reviewedProductMatches=self.convention(
+                id="reviewed-product-match", products={"41": dict(entry, **fields)}))
+            return coverage.reviewed_product_match_scope(self.root, "mfb", 7)
+        self.assertIn(41, scope(number="", unnumbered=True)["products"])
+        for label, fields in {"empty number unmarked": dict(number=""),
+                              "marked but numbered": dict(number="1/34", unnumbered=True),
+                              "no number": dict()}.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                scope(**fields)
 
     def test_reviewed_market_lane_mislabel_ignores_only_the_named_products_normal_lane(self):
         def setup(entry):

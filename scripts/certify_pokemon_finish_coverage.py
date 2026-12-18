@@ -167,7 +167,9 @@ def checklist(root, set_id, *, aggregate_evidence=None, snapshot=None):
     return cards, sources, entries[0]["set"]["name"]
 
 
-def numbered_products(raw_products, raw_prices, group_id):
+def numbered_products(raw_products, raw_prices, group_id, *, unnumbered=False):
+    """Market products keyed by local collector number. With unnumbered, products without a Number field
+    are kept under the "" key; only a reviewed product match can bind one to a card."""
     lanes = defaultdict(list)
     for row in validate_response(raw_prices, 3, group_id, "prices"):
         lanes[row["productId"]].append(row["subTypeName"])
@@ -175,6 +177,9 @@ def numbered_products(raw_products, raw_prices, group_id):
     for row in validate_response(raw_products, 3, group_id, "products"):
         numbers = {field["value"].strip() for field in row["extendedData"] if field["name"] == "Number"}
         if not numbers or numbers == {""}:
+            if unnumbered:
+                products[""].append({"productId": row["productId"], "name": row["name"], "number": "",
+                                     "subtypes": sorted(lanes[row["productId"]])})
             continue
         if len(numbers) != 1 or not local_number(next(iter(numbers))):
             raise ValueError(f"Conflicting numbers on market product {row['productId']}")
@@ -381,7 +386,9 @@ def reviewed_product_match_scope(root, set_id, group_id):
         if entry.get("setID") != set_id:
             continue
         if (not product_id.isdigit() or entry.get("groupID") != group_id or not entry.get("cardID")
-                or not entry.get("title") or not entry.get("number") or not entry.get("lanes")
+                or not entry.get("title") or not entry.get("lanes")
+                or (entry.get("number") == "") != (entry.get("unnumbered") is True)
+                or not isinstance(entry.get("number"), str)
                 or any(lane not in ("Normal", "Holofoil", "Reverse Holofoil") for lane in entry["lanes"])
                 or entry["lanes"] != sorted(set(entry["lanes"]))):
             raise ValueError(f"Invalid reviewed product match {product_id} for {set_id}")
@@ -626,12 +633,15 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
         products = {number: selected for number, items in products.items() if (selected := [
             product for product in items if bool(unseen_forces_unown_symbol(product)) == (unseen_forces_scope == "exu")
         ])}
+    unnumbered = products.get("", [])
     results = {}
     for number, card_ids in by_number.items():
         numbered = products.get(number, [])
+        reviewed_unnumbered = [product for product in unnumbered
+                               if (product_matches or {}).get(product["productId"], {}).get("cardID") in card_ids]
         alias_scope = delta_species_scope if len(numbered) == 1 else None
         matched = defaultdict(list)
-        for product in numbered:
+        for product in numbered + reviewed_unnumbered:
             if reviewed := reviewed_match(product_matches, product, card_ids):
                 matched[reviewed[0]].append((product, reviewed[1]))
                 continue
@@ -675,7 +685,7 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
             agrees = bool(matches) and required == market and not normal_review and not signed_review
             row = {**card, "minimum": minimum.get("minimum", []), "normalNeedsReview": normal_review,
                    "required": required, "market": market, "products": [product for product, _ in matches],
-                   "status": "agree" if agrees else "conflict" if numbered else "unmatched"}
+                   "status": "agree" if agrees else "conflict" if numbered or reviewed_unnumbered else "unmatched"}
             if legacy:
                 row["legacyMinimum"] = legacy["minimum"]
             if signed_finishes:
@@ -683,7 +693,7 @@ def compare(cards, minimums, products, *, historical=None, signed=None,
             if signed_review:
                 row["signedNormalNeedsReview"] = True
             results[card_id] = row
-    for number in sorted(products.keys() - by_number.keys()):
+    for number in sorted(products.keys() - by_number.keys() - {""}):
         results[f"market:{number}"] = {"status": "unmatched", "products": products[number]}
     return results
 
@@ -723,7 +733,7 @@ def retained_market(report, directory, *, versioned):
         expected = {"url": f"https://tcgcsv.com/tcgplayer/3/{group}/{resource}", "sha256": digest(raw[resource])}
         if report["marketSources"][resource] != expected:
             raise ValueError(f"Market {resource} bytes differ from capture for {report['setID']}")
-    products = numbered_products(raw["products"], raw["prices"], group)
+    products = numbered_products(raw["products"], raw["prices"], group, unnumbered=True)
     for subset in report.get("tcgplayerSubsetGroups", []) if versioned else []:
         subset_raw = {}
         for resource in ("products", "prices"):
@@ -817,9 +827,9 @@ class RetainedMarket:
             raise ValueError(f"Retained market bytes changed: {key}")
         return raw
 
-    def products(self, group_id):
+    def products(self, group_id, *, unnumbered=False):
         return numbered_products(*(self.fetch(f"{BASE}/{group_id}/{resource}") for resource in ("products", "prices")),
-                                 group_id)
+                                 group_id, unnumbered=unnumbered)
 
 
 def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=None):
@@ -867,7 +877,7 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=
     raw = {resource: fetch(url) for resource, url in urls.items()}
     if not marker or marker != fetch(MARKER, 1024).decode().strip():
         raise ValueError("TCGCSV changed builds during capture")
-    products = numbered_products(raw["products"], raw["prices"], group_id)
+    products = numbered_products(raw["products"], raw["prices"], group_id, unnumbered=True)
     for subset in subsets:
         key = f"subset-{subset['groupID']}"
         products = with_subset_products(
@@ -1126,9 +1136,9 @@ class SnapshotMarket:
             raise ValueError(f"Retained response bytes changed: {record['rawFile']}")
         return raw
 
-    def products(self, group_id):
+    def products(self, group_id, *, unnumbered=False):
         return numbered_products(*(self.fetch(f"{BASE}/{group_id}/{resource}") for resource in ("products", "prices")),
-                                 group_id)
+                                 group_id, unnumbered=unnumbered)
 
 
 def group_links(groups, entries, reviewed=None):
@@ -1779,7 +1789,7 @@ def assess_set(root, set_id, market, links, coverage, audited_minimums, *, artwo
     structural = next((blocker for blocker in blockers if blocker[0] in STRUCTURAL_BLOCKERS), None)
     products = None
     if not structural:
-        products = market.products(group)
+        products = market.products(group, unnumbered=True)
         for subset in subsets:
             products = with_subset_products(products, market.products(subset["groupID"]), subset["numberPrefix"],
                                                  subset["groupID"])
