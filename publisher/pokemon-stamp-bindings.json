@@ -1540,6 +1540,10 @@
     {"cardID": "ex13-22", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 97088, "lane": "Holofoil", "matchedTitle": "Latios - 22/110 (Holo)"},
     {"cardID": "pl3-35", "variantID": "holo", "ruleID": "research-20261218-pass3", "groupId": 1840, "productId": 125074, "lane": "Holofoil", "matchedTitle": "Milotic C - 35/147 (DPPt Supreme Victors)"},
     {"cardID": "sv06-100", "variantID": "cosmos", "ruleID": "research-20261218-policy", "groupId": 2289, "productId": 616142, "lane": "Holofoil", "matchedTitle": "Hisuian Arcanine - 100/167 (Cosmos Holo)"},
-    {"cardID": "g1-43", "variantID": "pokemonStamp|holo|toys-r-us|", "ruleID": "research-20261218-pass3", "groupId": 1728, "productId": 600060, "lane": "Holofoil", "matchedTitle": "Geodude (Stamped)"}
+    {"cardID": "g1-43", "variantID": "pokemonStamp|holo|toys-r-us|", "ruleID": "research-20261218-pass3", "groupId": 1728, "productId": 600060, "lane": "Holofoil", "matchedTitle": "Geodude (Stamped)"},
+    {"cardID": "bw4-92", "variantID": "pokemonStamp|normal|chase-moloney|", "ruleID": "research-20261218-pass3", "groupId": 2282, "productId": 480545, "lane": "Normal", "matchedTitle": "Double Colorless Energy - 2012 (Chase Moloney)"},
+    {"cardID": "bw4-92", "variantID": "pokemonStamp|normal|igor-costa|", "ruleID": "research-20261218-pass3", "groupId": 2282, "productId": 480546, "lane": "Normal", "matchedTitle": "Double Colorless Energy - 2012 (Igor Costa)"},
+    {"cardID": "bw4-92", "variantID": "pokemonStamp|normal|shuto-itagaki|", "ruleID": "research-20261218-pass3", "groupId": 2282, "productId": 480547, "lane": "Normal", "matchedTitle": "Double Colorless Energy - 2012 (Shuto Itagaki)"},
+    {"cardID": "bw4-92", "variantID": "pokemonStamp|normal|zachary-bokhari|", "ruleID": "research-20261218-pass3", "groupId": 2282, "productId": 480544, "lane": "Normal", "matchedTitle": "Double Colorless Energy - 2012 (Zachary Bokhari)"}
   ]
 }

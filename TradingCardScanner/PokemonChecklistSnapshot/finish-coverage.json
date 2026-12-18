@@ -15796,7 +15796,7 @@
     },
     "bw4": {
       "tcgplayerGroupID": 1412,
-      "evidence": "docs/research/pokemon-finish-coverage/captures/bw4/2026-12-13/report.json",
+      "evidence": "docs/research/pokemon-finish-coverage/captures/bw4/2026-12-18/report.json",
       "cards": {
         "bw4-1": [
           "normal",
@@ -16161,6 +16161,10 @@
         ],
         "bw4-92": [
           "normal",
+          "pokemonStamp|normal|chase-moloney|",
+          "pokemonStamp|normal|igor-costa|",
+          "pokemonStamp|normal|shuto-itagaki|",
+          "pokemonStamp|normal|zachary-bokhari|",
           "reverse"
         ],
         "bw4-93": [
@@ -16737,6 +16741,10 @@
         },
         "bw4-92": {
           "added": [
+            "pokemonStamp|normal|chase-moloney|",
+            "pokemonStamp|normal|igor-costa|",
+            "pokemonStamp|normal|shuto-itagaki|",
+            "pokemonStamp|normal|zachary-bokhari|",
             "reverse"
           ]
         },
@@ -16794,7 +16802,7 @@
           ]
         }
       },
-      "reviewedAt": "2026-12-13"
+      "reviewedAt": "2026-12-18"
     },
     "bw5": {
       "tcgplayerGroupID": 1386,
