@@ -480,9 +480,9 @@ struct CollectionActivityLogView: View {
         switch action {
         case .correct:
             if activity.kind != .added && activity.kind != .restored {
-                return "Only entries that claim owned copies can be corrected."
+                return "Only added or restored entries can be corrected."
             }
-            if activity.signedQuantity <= 0 { return "This entry does not claim added copies." }
+            if activity.signedQuantity <= 0 { return "This entry didn’t add copies to your collection." }
             if activity.remainingQuantity == 0 { return "This entry has already been acted on." }
             if activity.itemKind != .rawCard { return "Only raw card finishes can be corrected." }
             if activity.remainingQuantity < activity.claimedQuantity {
@@ -490,7 +490,7 @@ struct CollectionActivityLogView: View {
             }
             if activity.variantID == nil { return "This entry has no known finish." }
             if (index.quantitiesByCollectionKey[activity.collectionKey] ?? 0) < activity.remainingQuantity {
-                return "The current collection quantity is too small."
+                return "Fewer copies remain in your collection than this entry recorded."
             }
             if !CollectionStore.hasValidLineage(
                 activity.ledgerOperationIDs,
@@ -498,15 +498,15 @@ struct CollectionActivityLogView: View {
                 quantity: activity.claimedQuantity,
                 using: index.lineage
             ) {
-                return "The ledger lineage is missing, incomplete, or already reversed."
+                return "This change can no longer be modified because a later edit replaced it."
             }
-            return "The collection row is no longer available."
+            return "This card is no longer in your collection."
         case .remove:
-            if !activity.kind.hasQuantityClaim { return "This entry does not claim removable copies." }
-            if activity.signedQuantity <= 0 { return "This entry does not claim added copies." }
+            if !activity.kind.hasQuantityClaim { return "This entry didn’t add copies to your collection." }
+            if activity.signedQuantity <= 0 { return "This entry didn’t add copies to your collection." }
             if activity.remainingQuantity == 0 { return "This entry has already been acted on." }
             if (index.quantitiesByCollectionKey[activity.collectionKey] ?? 0) < activity.remainingQuantity {
-                return "The current collection quantity is too small."
+                return "Fewer copies remain in your collection than this entry recorded."
             }
             if !CollectionStore.hasValidLineage(
                 activity.ledgerOperationIDs,
@@ -514,16 +514,16 @@ struct CollectionActivityLogView: View {
                 quantity: activity.claimedQuantity,
                 using: index.lineage
             ) {
-                return "The ledger lineage is missing, incomplete, or already reversed."
+                return "This change can no longer be modified because a later edit replaced it."
             }
-            return "The current collection quantity is too small or unavailable."
+            return "Fewer copies remain in your collection than this entry recorded."
         case .restore:
-            if activity.removalSnapshotData == nil { return "This removal has no restore snapshot." }
+            if activity.removalSnapshotData == nil { return "This removal cannot be restored." }
             if activity.remainingQuantity == 0 { return "This removal has already been restored." }
             if !CollectionStore.hasValidRemovalLineage(activity, using: index.lineage) {
-                return "The removal ledger lineage is missing, incomplete, or already reversed."
+                return "This removal can no longer be restored because a later edit replaced it."
             }
-            if positionWasReacquired(activity, using: index) { return "The position was acquired again." }
+            if positionWasReacquired(activity, using: index) { return "This card was added again after it was removed." }
             if Date.now.timeIntervalSince(activity.occurredAt) > CollectionActivity.restoreWindow {
                 return "This removal is outside the restore window."
             }

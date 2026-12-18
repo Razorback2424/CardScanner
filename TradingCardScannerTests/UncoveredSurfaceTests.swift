@@ -1301,6 +1301,8 @@ final class ViewConstructionSmokeTests: XCTestCase {
         _ = ContentView(catalogCoordinator: PokemonCatalogCoordinator())
         _ = ScannerView()
         _ = SettingsView()
+        _ = SettingsView(initialCategory: .pricing)
+        _ = SettingsView(initialCategory: .scanning)
         _ = BrowseView(catalog: EmptyUncoveredBrowseCatalog())
         _ = CenteringCameraView(onCapture: { _ in })
         _ = CenteringCameraView(configuration: .listingPhotos, onCapture: { _ in })

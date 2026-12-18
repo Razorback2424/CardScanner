@@ -721,6 +721,16 @@ enum CameraLens: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Consistent segment ordering across the scanner options panel and Settings.
+    static func orderedForDisplay(_ lenses: [CameraLens]) -> [CameraLens] {
+        var ordered: [CameraLens] = []
+        if lenses.contains(.macro) { ordered.append(.macro) }
+        if lenses.contains(.standard) { ordered.append(.standard) }
+        for lens in lenses where !ordered.contains(lens) {
+            ordered.append(lens)
+        }
+        return ordered
+    }
 }
 
 #if DEBUG
@@ -959,6 +969,7 @@ final class CardScanner: NSObject, ObservableObject {
     private var trackingSequenceHandler: VNSequenceRequestHandler?
 
     private var isConfigured = false
+    private var supportedLenses: [CameraLens] = [.standard]
     private var isPaused = false
     /// All capture-session starts are tied to the latest lifecycle request.
     /// Permission callbacks can arrive after the scanner has disappeared; a
@@ -1208,6 +1219,7 @@ final class CardScanner: NSObject, ObservableObject {
         // cannot focus close enough to resolve the identifier strip at all, so
         // starting there would mean every session opens on a blurry frame.
         let preferred = lenses.contains(.macro) ? CameraLens.macro : .standard
+        supportedLenses = lenses
         uiState.setAvailableLenses(lenses)
         uiState.setLens(preferred)
         currentLens = preferred
@@ -2084,10 +2096,17 @@ final class CardScanner: NSObject, ObservableObject {
         }
     }
 
-    /// Switches lenses without tearing down the session. Safe to call while running.
+    /// Switches lenses without tearing down the session. Safe to call both
+    /// before the capture session starts and while it is running.
     func setLens(_ newLens: CameraLens) {
         sessionQueue.async { [weak self] in
-            guard let self, self.isConfigured, newLens != self.currentLens else { return }
+            guard let self, newLens != self.currentLens else { return }
+            if !self.isConfigured {
+                guard self.supportedLenses.contains(newLens) else { return }
+                self.currentLens = newLens
+                self.updateUI { $0.setLens(newLens) }
+                return
+            }
 #if DEBUG
             let simulatesAttachment = self.lensAttachmentOverrideForTesting != nil
 #else
@@ -3500,6 +3519,7 @@ final class CardScanner: NSObject, ObservableObject {
     ) {
         sessionQueue.sync {
             currentLens = lens
+            supportedLenses = [.standard, .macro]
             isConfigured = true
             lensAttachmentOverrideForTesting = attach
         }

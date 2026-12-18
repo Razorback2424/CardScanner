@@ -42,7 +42,7 @@ struct CollectorToolsOfferView: View {
             }
             .navigationTitle("Collector Tools")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { await store.loadProduct() }
         }
     }

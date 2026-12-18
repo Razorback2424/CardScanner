@@ -174,6 +174,7 @@ struct ContentView: View {
         .environment(\.cardGameRuntimes, runtimes)
         .environment(\.sharedBrowseCatalog, browseCatalog)
         .environment(\.catalogCopyHistory, history)
+        .environment(\.sharedPortfolioEngine, portfolio)
         .environmentObject(projectionStore)
         .environmentObject(setCompletionStore)
         .environmentObject(revisionStore)

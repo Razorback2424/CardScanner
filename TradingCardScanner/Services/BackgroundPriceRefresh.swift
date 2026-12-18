@@ -230,7 +230,7 @@ enum BackgroundPriceRefresh {
             case .available:
                 return nil
             case .denied:
-                return "Turn on Background App Refresh in Settings to allow overnight price updates."
+                return "Turn on Background App Refresh in iOS Settings to allow overnight price updates."
             case .restricted:
                 return "This device restricts Background App Refresh, so overnight price updates can’t run."
             }

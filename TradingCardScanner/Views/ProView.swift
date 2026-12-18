@@ -30,6 +30,7 @@ struct ProView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var path: [Module]
     @State private var isShowingCollectorTools = false
+    @State private var isShowingSettings = false
 
     init() {
 #if DEBUG
@@ -92,6 +93,16 @@ struct ProView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Pro")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Settings", systemImage: "gearshape") {
+                        isShowingSettings = true
+                    }
+                    .labelStyle(.iconOnly)
+                    .accessibilityLabel("Settings")
+                }
+            }
+            .sheet(isPresented: $isShowingSettings) { SettingsView() }
             .sheet(isPresented: $isShowingCollectorTools) { CollectorToolsOfferView() }
             .task {
                 if !collectorTools.isOwned, collectorTools.displayPrice == nil {

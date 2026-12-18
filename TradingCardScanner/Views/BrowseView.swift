@@ -603,8 +603,13 @@ struct BrowseView: View {
     let catalog: any BrowseCatalogProviding
     private let recoveryGame: CardGame?
     @StateObject private var model: BrowseViewModel
+    private struct SettingsPresentation: Identifiable {
+        let id = UUID()
+        let category: SettingsCategory?
+    }
+
     @State private var showsSetFilter = false
-    @State private var isShowingSettings = false
+    @State private var settingsPresentation: SettingsPresentation?
     @State private var selectedSearchSet: CatalogSet?
     @State private var rootSort = CatalogBrowseSort.recommended
     @State private var rootQuotes: [String: CatalogBrowseQuote] = [:]
@@ -834,7 +839,7 @@ struct BrowseView: View {
                         )
                     } else {
                         Button("Settings", systemImage: "gearshape") {
-                            isShowingSettings = true
+                            settingsPresentation = SettingsPresentation(category: nil)
                         }
                         .labelStyle(.iconOnly)
                         .accessibilityLabel("Settings")
@@ -842,8 +847,8 @@ struct BrowseView: View {
                 }
             }
         }
-        .sheet(isPresented: $isShowingSettings) {
-            SettingsView()
+        .sheet(item: $settingsPresentation) { presentation in
+            SettingsView(initialCategory: presentation.category)
         }
         .task {
             await model.loadSets()
@@ -918,7 +923,7 @@ struct BrowseView: View {
                 }
             } else {
                 Button {
-                    isShowingSettings = true
+                    settingsPresentation = SettingsPresentation(category: nil)
                 } label: {
                     Image(systemName: "gearshape")
                         .font(.system(size: gearIconSize, weight: .regular))
@@ -1469,7 +1474,7 @@ struct BrowseView: View {
                             sets: sets,
                             catalog: model.catalog,
                             sealedModel: model.sealedModel,
-                            onOpenSettings: { isShowingSettings = true },
+                            onOpenSettings: { settingsPresentation = SettingsPresentation(category: .pricing) },
                             query: Binding(
                                 get: { gameQueries[game] ?? .init() },
                                 set: { gameQueries[game] = $0 }
@@ -1645,7 +1650,7 @@ struct BrowseView: View {
                     .padding(.top, 40)
                     if needsSealedSetup {
                         Button("Set up sealed browsing", systemImage: "key") {
-                            isShowingSettings = true
+                            settingsPresentation = SettingsPresentation(category: .pricing)
                         }
                         .buttonStyle(.borderedProminent)
                     }

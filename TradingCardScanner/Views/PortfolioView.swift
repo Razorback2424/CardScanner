@@ -414,24 +414,7 @@ struct PortfolioView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings) {
-            // The badge marks the path to the problem, so it appears only
-            // when the Pricing page holds the Pricing & Data row that
-            // explains it.
-            let detailsRow = pricingDetailsSettingsRow
-            SettingsView(
-                pricingDetailsRow: detailsRow,
-                pricingIcon: detailsRow == nil ? nil : AnyView(
-                    Image(systemName: "dollarsign.circle")
-                        .modifier(
-                            PortfolioAttentionBadge(
-                                refresh: refresh,
-                                needsAttentionFromPortfolio: needsAttentionFromPortfolio,
-                                accessibilityLabel: nil
-                            )
-                        )
-                ),
-                collectionAdditionsRow: collectionAdditionsSettingsRow
-            )
+            SettingsView(onRemovedCard: presentUndo(for:))
         }
         .alert(
             "Reconciliation failed",
@@ -456,52 +439,14 @@ struct PortfolioView: View {
         }
     }
 
-    /// A last-known launch value has no data details of its own yet; they
-    /// arrive with this launch's replay, so the row appears only then.
-    private var pricingDetailsSettingsRow: AnyView? {
-        guard let summary = portfolio.summary, !summary.isProvisional else { return nil }
-        return AnyView(
-            NavigationLink {
-                PortfolioDetailsView(
-                    portfolio: portfolio,
-                    history: history,
-                    fallbackSummary: summary,
-                    refresh: refresh,
-                    snapshotHistoryResult: nil,
-                    onRemoved: presentUndo(for:)
-                )
-            } label: {
-                Label {
-                    Text("Pricing & Data")
-                } icon: {
-                    Image(systemName: "info.circle")
-                        .modifier(
-                            PortfolioAttentionBadge(
-                                refresh: refresh,
-                                needsAttentionFromPortfolio: needsAttentionFromPortfolio,
-                                accessibilityLabel: nil
-                            )
-                        )
-                }
-            }
-        )
-    }
-
-    /// The detailed additions breakdown belongs under Settings > Collection,
-    /// rather than between the portfolio's headline value and its chart.
-    private var collectionAdditionsSettingsRow: AnyView? {
-        guard let result = activeHistoryResult else { return nil }
-        return AnyView(
-            NavigationLink {
-                PortfolioAdditionsView(
-                    snapshotResult: result,
-                    holdings: portfolio.holdings,
-                    history: history,
-                    onRemoved: presentUndo(for:)
-                )
-            } label: {
-                Label("Cards Added", systemImage: "plus.circle")
-            }
+    /// The half of "needs attention" that does not read the refresh
+    /// controller. `PortfolioAttentionBadge` adds the other half, so this view
+    /// never has to observe a four-times-a-second publisher to draw a dot.
+    private var needsAttentionFromPortfolio: Bool {
+        PortfolioAttentionState.needsAttentionFromPortfolio(
+            summary: portfolio.summary,
+            integrityDefects: portfolio.integrityDefects,
+            historyResult: activeHistoryResult
         )
     }
 
@@ -512,18 +457,6 @@ struct PortfolioView: View {
             isRecomputing: portfolio.isRecomputing
                 || (portfolio.summary == nil && portfolio.integrityDefects.isEmpty)
         )
-    }
-
-    /// The half of "needs attention" that does not read the refresh
-    /// controller. `PortfolioAttentionBadge` adds the other half, so this view
-    /// never has to observe a four-times-a-second publisher to draw a dot.
-    private var needsAttentionFromPortfolio: Bool {
-        guard let summary = portfolio.summary else {
-            return !portfolio.integrityDefects.isEmpty
-        }
-        if summary.isProvisional { return false }
-        if !summary.isAuthoritative || !summary.defects.isEmpty { return true }
-        return !(activeHistoryResult?.accounting?.unexplained ?? .zero).isZero
     }
 
     private var canRepairQuantityDefects: Bool {
@@ -1817,13 +1750,14 @@ private struct PortfolioOwnedCardDestination: View {
     }
 }
 
-private struct PortfolioDetailsView: View {
+struct PortfolioDetailsView: View {
     @ObservedObject var portfolio: PortfolioEngine
     @ObservedObject var history: PortfolioHistoryStore
     let fallbackSummary: PortfolioSummary
     @ObservedObject var refresh: PriceRefreshController
     let snapshotHistoryResult: PortfolioHistoryResult?
     let onRemoved: (RemovedCardSnapshot) -> Void
+    @ScaledMetric(relativeTo: .body) private var breakdownIndent: CGFloat = 16
 #if DEBUG
     @State private var showsAdditionsDebugScreen = false
 #endif
@@ -1923,23 +1857,23 @@ private struct PortfolioDetailsView: View {
                         )
                     }
                     .accessibilityHint("Shows the cards and values that make up this amount")
-                    .padding(.leading, 16)
+                    .padding(.leading, breakdownIndent)
                     LabeledContent("Cards removed", value: signed(-accounting.removed))
-                        .padding(.leading, 16)
+                        .padding(.leading, breakdownIndent)
                     LabeledContent("Market movement", value: signed(accounting.market))
-                        .padding(.leading, 16)
+                        .padding(.leading, breakdownIndent)
                     if !accounting.corrections.isZero {
                         LabeledContent("Corrections", value: signed(accounting.corrections))
-                            .padding(.leading, 16)
+                            .padding(.leading, breakdownIndent)
                     }
                     if !accounting.pricingAdjustments.isZero {
                         LabeledContent("Pricing adjustments", value: signed(accounting.pricingAdjustments))
-                            .padding(.leading, 16)
+                            .padding(.leading, breakdownIndent)
                     }
                     if !accounting.unexplained.isZero {
                         LabeledContent("Unexplained", value: signed(accounting.unexplained))
                             .foregroundStyle(PortfolioPalette.attention)
-                            .padding(.leading, 16)
+                            .padding(.leading, breakdownIndent)
                     }
                 } else {
                     LabeledContent("Market movement", value: signed(accounting.market))
@@ -1995,7 +1929,7 @@ private struct PortfolioDetailsView: View {
         case let .budgetReached(pending, resetAt):
             Text(
                 portfolioFallbackMessage(
-                    "Vendor price checks reached their limit. \(pending) \(pending == 1 ? "check remains" : "checks remain"); resumes \(fallbackResumeTime(resetAt)).",
+                    "JustTCG price checks reached their limit. \(pending) \(pending == 1 ? "check remains" : "checks remain"); resumes \(fallbackResumeTime(resetAt)).",
                     status: refresh.status
                 )
             )
@@ -2004,7 +1938,7 @@ private struct PortfolioDetailsView: View {
         case let .rateLimited(pending, retryAt):
             Text(
                 portfolioFallbackMessage(
-                    "Vendor price checks are paused. \(pending) \(pending == 1 ? "check remains" : "checks remain"); retries \(fallbackResumeTime(retryAt)).",
+                    "JustTCG price checks are paused. \(pending) \(pending == 1 ? "check remains" : "checks remain"); retries \(fallbackResumeTime(retryAt)).",
                     status: refresh.status
                 )
             )
@@ -2052,7 +1986,7 @@ private struct PortfolioDetailsView: View {
 
 /// Uses replay values for the selected period, including prices learned while
 /// this screen is open. Current market prices cannot explain acquisition value.
-private struct PortfolioAdditionsView: View {
+struct PortfolioAdditionsView: View {
     let snapshotResult: PortfolioHistoryResult
     let holdings: [PortfolioHoldingSnapshot]
     @ObservedObject var history: PortfolioHistoryStore
@@ -2446,16 +2380,29 @@ private struct PortfolioRefreshButton: View {
     }
 }
 
-/// The attention dot, isolated for the same reason as the button. The half of
-/// the predicate that reads the portfolio arrives already decided, so this view
-/// observes the refresh controller and nothing else.
-private struct PortfolioAttentionBadge: ViewModifier {
-    @ObservedObject var refresh: PriceRefreshController
-    let needsAttentionFromPortfolio: Bool
-    /// The control's name; nil leaves the content's accessibility untouched.
-    let accessibilityLabel: String?
+extension EnvironmentValues {
+    @Entry var sharedPortfolioEngine: PortfolioEngine? = nil
+}
 
-    private var needsAttention: Bool {
+enum PortfolioAttentionState {
+    static func needsAttentionFromPortfolio(
+        summary: PortfolioSummary?,
+        integrityDefects: [LedgerIntegrityDefect],
+        historyResult: PortfolioHistoryResult?
+    ) -> Bool {
+        guard let summary else {
+            return !integrityDefects.isEmpty
+        }
+        if summary.isProvisional { return false }
+        if !summary.isAuthoritative || !summary.defects.isEmpty { return true }
+        return !(historyResult?.accounting?.unexplained ?? .zero).isZero
+    }
+
+    @MainActor
+    static func needsAttention(
+        refresh: PriceRefreshController,
+        needsAttentionFromPortfolio: Bool
+    ) -> Bool {
         switch refresh.fallbackStatus {
         case .budgetReached, .rateLimited:
             return true
@@ -2476,6 +2423,23 @@ private struct PortfolioAttentionBadge: ViewModifier {
                 || result.reconciledDuplicateRecords > 0
         }
         return false
+    }
+}
+
+/// The attention dot, isolated for the same reason as the button. The half of
+/// the predicate that reads the portfolio arrives already decided, so this view
+/// observes the refresh controller and nothing else.
+struct PortfolioAttentionBadge: ViewModifier {
+    @ObservedObject var refresh: PriceRefreshController
+    let needsAttentionFromPortfolio: Bool
+    /// The control's name; nil leaves the content's accessibility label untouched.
+    let accessibilityLabel: String?
+
+    private var needsAttention: Bool {
+        PortfolioAttentionState.needsAttention(
+            refresh: refresh,
+            needsAttentionFromPortfolio: needsAttentionFromPortfolio
+        )
     }
 
     func body(content: Content) -> some View {
@@ -2505,6 +2469,8 @@ private struct PortfolioAttentionBadge: ViewModifier {
                     ? "\(accessibilityLabel), pricing and data need attention"
                     : accessibilityLabel
             )
+        } else if needsAttention {
+            content.accessibilityValue("Needs attention")
         } else {
             content
         }
