@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "fut2020",
+  "setName": "Pokémon Futsal 2020",
+  "tcgplayerGroupID": 2374,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:11:44+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/a581d9a7cd7717f9.json": "9286f247f9b0634e81fa5fe17c2eff0113b1f03a1b841dfe5df8bdbb046cd739"
+  },
+  "finishEvidenceSHA256": "05d85ed3dca7b541eb0a8ffe03f053dff27d5ce103efd4cd1747580855ce0459",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/products",
+      "sha256": "c04fafc46d26bf3c2cc2c1a5aac2947ce119937d3f34f5f4c1590dbe4dd5b549"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/prices",
+      "sha256": "956370010a7669eaff019d1920d332a053ec0cc34ac6e6a3dae02e90756e5d1d"
+    }
+  },
+  "cards": {
+    "fut2020-1": {
+      "number": "1",
+      "name": "Pikachu on the Ball",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 223761,
+          "name": "Pikachu on the Ball - 001/005 (Pokemon Futsal)",
+          "number": "001/005",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "fut2020-2": {
+      "number": "2",
+      "name": "Eevee on the Ball",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 223760,
+          "name": "Eevee on the Ball - 002/005 (Pokemon Futsal)",
+          "number": "002/005",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "fut2020-3": {
+      "number": "3",
+      "name": "Grookey on the Ball",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 227413,
+          "name": "Grookey on the Ball - 003/005 (Pokemon Futsal)",
+          "number": "003/005",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "fut2020-4": {
+      "number": "4",
+      "name": "Scorbunny on the Ball",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 248016,
+          "name": "Scorbunny on the Ball - 004/005 (Pokemon Futsal)",
+          "number": "004/005",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "fut2020-5": {
+      "number": "5",
+      "name": "Sobble on the Ball",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 248015,
+          "name": "Sobble on the Ball - 005/005 (Pokemon Futsal)",
+          "number": "005/005",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "tcgplayerProductScope": [
+    223760,
+    223761,
+    227413,
+    248015,
+    248016
+  ],
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "fut2020-1": {
+      "finishes": [
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-slot-addition"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-slot-addition']. reviewed-checklist-removal: holo removed: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products).; reviewed-slot-addition: normal added from its normal lane on TCGplayer products [223761]: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products)."
+    },
+    "fut2020-2": {
+      "finishes": [
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-slot-addition"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-slot-addition']. reviewed-checklist-removal: holo removed: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products).; reviewed-slot-addition: normal added from its normal lane on TCGplayer products [223760]: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products)."
+    },
+    "fut2020-3": {
+      "finishes": [
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-slot-addition"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-slot-addition']. reviewed-checklist-removal: holo removed: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products).; reviewed-slot-addition: normal added from its normal lane on TCGplayer products [227413]: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products)."
+    },
+    "fut2020-4": {
+      "finishes": [
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-slot-addition"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-slot-addition']. reviewed-checklist-removal: holo removed: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products).; reviewed-slot-addition: normal added from its normal lane on TCGplayer products [248016]: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products)."
+    },
+    "fut2020-5": {
+      "finishes": [
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-slot-addition"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-slot-addition']. reviewed-checklist-removal: holo removed: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products).; reviewed-slot-addition: normal added from its normal lane on TCGplayer products [248015]: The 2020 Pokémon Futsal promos are Non-Holo; TCGplayer sells all five as Normal only (Miscellaneous Cards & Products)."
+    }
+  }
+}

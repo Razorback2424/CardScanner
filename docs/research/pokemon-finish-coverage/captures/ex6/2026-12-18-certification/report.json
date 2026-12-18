@@ -1,0 +1,5065 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "ex6",
+  "setName": "FireRed & LeafGreen",
+  "tcgplayerGroupID": 1419,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:11:41+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/2b54d4590b301dfa.json": "f3fff6b80d420a1ab15362650c5feadeefa3ea6fa081e20fcd75be46b54eef58"
+  },
+  "finishEvidenceSHA256": "001c97abb6baca00e056adc15a604dd982e5fb5550b8efff7702d65ade5ca3b0",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1419/products",
+      "sha256": "d3844d690391387eb556df104983a40df241f834734c26ce7cfeaeb4295807c3"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1419/prices",
+      "sha256": "531405fd122b6a37af27d12b3f694fd62272af2f43d0cbb2da17e26e625c51e0"
+    },
+    "consulted-2282-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2282/products",
+      "sha256": "79484516fbc41750cef1e9e2730a10a4ca0a4fe7b5e7b3b38735c19011c3b80d"
+    },
+    "consulted-2282-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2282/prices",
+      "sha256": "66b1970beba54a992db2ca946eb54d566501e801800e5c7b27d58f10def3d11e"
+    },
+    "consulted-2332-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2332/products",
+      "sha256": "16179e10880d1d072647017bc0e3f63f6672c851084a597a4f49f97a4d1481dd"
+    },
+    "consulted-2332-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2332/prices",
+      "sha256": "20dc4282d026296eb18313e6b38c42c821a14a67701e0dfe4abfec36c2968adc"
+    },
+    "consulted-2374-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/products",
+      "sha256": "c04fafc46d26bf3c2cc2c1a5aac2947ce119937d3f34f5f4c1590dbe4dd5b549"
+    },
+    "consulted-2374-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/prices",
+      "sha256": "956370010a7669eaff019d1920d332a053ec0cc34ac6e6a3dae02e90756e5d1d"
+    }
+  },
+  "cards": {
+    "ex6-1": {
+      "number": "1",
+      "name": "Beedrill",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83769,
+          "name": "Beedrill",
+          "number": "1/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-2": {
+      "number": "2",
+      "name": "Butterfree",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84065,
+          "name": "Butterfree",
+          "number": "2/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-3": {
+      "number": "3",
+      "name": "Dewgong",
+      "checklist": [
+        "energy",
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84789,
+          "name": "Dewgong",
+          "number": "3/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-4": {
+      "number": "4",
+      "name": "Ditto",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84831,
+          "name": "Ditto",
+          "number": "4/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-5": {
+      "number": "5",
+      "name": "Exeggutor",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85359,
+          "name": "Exeggutor",
+          "number": "5/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-6": {
+      "number": "6",
+      "name": "Kangaskhan",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86421,
+          "name": "Kangaskhan",
+          "number": "6/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-7": {
+      "number": "7",
+      "name": "Marowak",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87226,
+          "name": "Marowak",
+          "number": "7/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-8": {
+      "number": "8",
+      "name": "Nidoking",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87696,
+          "name": "Nidoking",
+          "number": "8/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-9": {
+      "number": "9",
+      "name": "Nidoqueen",
+      "checklist": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|jeremy-maron|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|jeremy-maron|",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87707,
+          "name": "Nidoqueen",
+          "number": "9/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-10": {
+      "number": "10",
+      "name": "Pidgeot",
+      "checklist": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|hiroki-yano|",
+        "pokemonStamp|holo|jeremy-maron|",
+        "pokemonStamp|holo|jimmy-ballard|",
+        "pokemonStamp|holo|takashi-yoneda|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|hiroki-yano|",
+        "pokemonStamp|holo|jeremy-maron|",
+        "pokemonStamp|holo|jimmy-ballard|",
+        "pokemonStamp|holo|takashi-yoneda|",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88031,
+          "name": "Pidgeot",
+          "number": "10/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-11": {
+      "number": "11",
+      "name": "Poliwrath",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88276,
+          "name": "Poliwrath",
+          "number": "11/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-12": {
+      "number": "12",
+      "name": "Raichu",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88507,
+          "name": "Raichu",
+          "number": "12/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-13": {
+      "number": "13",
+      "name": "Rapidash",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88581,
+          "name": "Rapidash",
+          "number": "13/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-14": {
+      "number": "14",
+      "name": "Slowbro",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89304,
+          "name": "Slowbro",
+          "number": "14/112",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-15": {
+      "number": "15",
+      "name": "Snorlax",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89388,
+          "name": "Snorlax",
+          "number": "15/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-16": {
+      "number": "16",
+      "name": "Tauros",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89761,
+          "name": "Tauros",
+          "number": "16/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-17": {
+      "number": "17",
+      "name": "Victreebel",
+      "checklist": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90362,
+          "name": "Victreebel",
+          "number": "17/112",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-18": {
+      "number": "18",
+      "name": "Arcanine",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83582,
+          "name": "Arcanine",
+          "number": "18/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-19": {
+      "number": "19",
+      "name": "Chansey",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84173,
+          "name": "Chansey",
+          "number": "19/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-20": {
+      "number": "20",
+      "name": "Cloyster",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84373,
+          "name": "Cloyster",
+          "number": "20/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-21": {
+      "number": "21",
+      "name": "Dodrio",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84850,
+          "name": "Dodrio",
+          "number": "21/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-22": {
+      "number": "22",
+      "name": "Dugtrio",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85000,
+          "name": "Dugtrio",
+          "number": "22/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-23": {
+      "number": "23",
+      "name": "Farfetch'd",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85384,
+          "name": "Farfetch'd",
+          "number": "23/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-24": {
+      "number": "24",
+      "name": "Fearow",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85397,
+          "name": "Fearow",
+          "number": "24/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-25": {
+      "number": "25",
+      "name": "Hypno",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86252,
+          "name": "Hypno",
+          "number": "25/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-26": {
+      "number": "26",
+      "name": "Kingler",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86456,
+          "name": "Kingler",
+          "number": "26/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-27": {
+      "number": "27",
+      "name": "Magneton",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87102,
+          "name": "Magneton",
+          "number": "27/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-28": {
+      "number": "28",
+      "name": "Primeape",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88362,
+          "name": "Primeape",
+          "number": "28/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-29": {
+      "number": "29",
+      "name": "Scyther",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88998,
+          "name": "Scyther",
+          "number": "29/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-30": {
+      "number": "30",
+      "name": "Tangela",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89742,
+          "name": "Tangela",
+          "number": "30/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-31": {
+      "number": "31",
+      "name": "Charmeleon",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84226,
+          "name": "Charmeleon",
+          "number": "31/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-32": {
+      "number": "32",
+      "name": "Drowzee",
+      "checklist": [
+        "energy",
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84973,
+          "name": "Drowsee",
+          "number": "32/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-33": {
+      "number": "33",
+      "name": "Exeggcute",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85346,
+          "name": "Exeggcute",
+          "number": "33/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-34": {
+      "number": "34",
+      "name": "Haunter",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86025,
+          "name": "Haunter",
+          "number": "34/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-35": {
+      "number": "35",
+      "name": "Ivysaur",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86297,
+          "name": "Ivysaur",
+          "number": "35/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-36": {
+      "number": "36",
+      "name": "Kakuna",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86411,
+          "name": "Kakuna",
+          "number": "36/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-37": {
+      "number": "37",
+      "name": "Lickitung",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86719,
+          "name": "Lickitung",
+          "number": "37/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-38": {
+      "number": "38",
+      "name": "Mankey",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87173,
+          "name": "Mankey",
+          "number": "38/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-39": {
+      "number": "39",
+      "name": "Metapod",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87389,
+          "name": "Metapod",
+          "number": "39/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-40": {
+      "number": "40",
+      "name": "Nidorina",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87735,
+          "name": "Nidorina",
+          "number": "40/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-41": {
+      "number": "41",
+      "name": "Nidorino",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87744,
+          "name": "Nidorino",
+          "number": "41/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-42": {
+      "number": "42",
+      "name": "Onix",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87879,
+          "name": "Onix",
+          "number": "42/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-43": {
+      "number": "43",
+      "name": "Parasect",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87957,
+          "name": "Parasect",
+          "number": "43/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-44": {
+      "number": "44",
+      "name": "Persian",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87984,
+          "name": "Persian",
+          "number": "44/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-45": {
+      "number": "45",
+      "name": "Pidgeotto",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88040,
+          "name": "Pidgeotto",
+          "number": "45/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-46": {
+      "number": "46",
+      "name": "Poliwhirl",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88265,
+          "name": "Poliwhirl",
+          "number": "46/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-47": {
+      "number": "47",
+      "name": "Porygon",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88308,
+          "name": "Porygon",
+          "number": "47/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-48": {
+      "number": "48",
+      "name": "Raticate",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88603,
+          "name": "Raticate",
+          "number": "48/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-49": {
+      "number": "49",
+      "name": "Venomoth",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90301,
+          "name": "Venomoth",
+          "number": "49/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-50": {
+      "number": "50",
+      "name": "Wartortle",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|pre-release|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|pre-release|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90486,
+          "name": "Wartortle",
+          "number": "50/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-51": {
+      "number": "51",
+      "name": "Weepinbell",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90552,
+          "name": "Weepinbell",
+          "number": "51/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-52": {
+      "number": "52",
+      "name": "Wigglytuff",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90596,
+          "name": "Wigglytuff",
+          "number": "52/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-53": {
+      "number": "53",
+      "name": "Bellsprout",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83807,
+          "name": "Bellsprout",
+          "number": "53/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-54": {
+      "number": "54",
+      "name": "Bulbasaur",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84029,
+          "name": "Bulbasaur - 054/112",
+          "number": "54/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-55": {
+      "number": "55",
+      "name": "Bulbasaur",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84030,
+          "name": "Bulbasaur - 055/112",
+          "number": "55/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-56": {
+      "number": "56",
+      "name": "Caterpie",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84136,
+          "name": "Caterpie",
+          "number": "56/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-57": {
+      "number": "57",
+      "name": "Charmander",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84209,
+          "name": "Charmander - 057/112",
+          "number": "57/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-58": {
+      "number": "58",
+      "name": "Charmander",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84210,
+          "name": "Charmander - 058/112",
+          "number": "58/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-59": {
+      "number": "59",
+      "name": "Clefairy",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84354,
+          "name": "Clefairy",
+          "number": "59/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-60": {
+      "number": "60",
+      "name": "Cubone",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84531,
+          "name": "Cubone",
+          "number": "60/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-61": {
+      "number": "61",
+      "name": "Diglett",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84821,
+          "name": "Diglett",
+          "number": "61/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-62": {
+      "number": "62",
+      "name": "Doduo",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84861,
+          "name": "Doduo",
+          "number": "62/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-63": {
+      "number": "63",
+      "name": "Gastly",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85650,
+          "name": "Gastly",
+          "number": "63/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-64": {
+      "number": "64",
+      "name": "Growlithe",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85954,
+          "name": "Growlithe",
+          "number": "64/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-65": {
+      "number": "65",
+      "name": "Jigglypuff",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86316,
+          "name": "Jigglypuff",
+          "number": "65/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-66": {
+      "number": "66",
+      "name": "Krabby",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86524,
+          "name": "Krabby",
+          "number": "66/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-67": {
+      "number": "67",
+      "name": "Magikarp",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87026,
+          "name": "Magikarp",
+          "number": "67/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-68": {
+      "number": "68",
+      "name": "Magnemite",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87075,
+          "name": "Magnemite",
+          "number": "68/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-69": {
+      "number": "69",
+      "name": "Meowth",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87317,
+          "name": "Meowth",
+          "number": "69/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-70": {
+      "number": "70",
+      "name": "Nidoran♀",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87717,
+          "name": "Nidoran F",
+          "number": "70/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-71": {
+      "number": "71",
+      "name": "Nidoran♂",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87726,
+          "name": "Nidoran M",
+          "number": "71/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-72": {
+      "number": "72",
+      "name": "Paras",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87950,
+          "name": "Paras",
+          "number": "72/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-73": {
+      "number": "73",
+      "name": "Pidgey",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88048,
+          "name": "Pidgey",
+          "number": "73/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-74": {
+      "number": "74",
+      "name": "Pikachu",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88078,
+          "name": "Pikachu",
+          "number": "74/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-75": {
+      "number": "75",
+      "name": "Poliwag",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88257,
+          "name": "Poliwag",
+          "number": "75/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-76": {
+      "number": "76",
+      "name": "Ponyta",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88285,
+          "name": "Ponyta",
+          "number": "76/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-77": {
+      "number": "77",
+      "name": "Rattata",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88615,
+          "name": "Rattata",
+          "number": "77/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-78": {
+      "number": "78",
+      "name": "Seel",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89052,
+          "name": "Seel",
+          "number": "78/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-79": {
+      "number": "79",
+      "name": "Shellder",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89137,
+          "name": "Shellder",
+          "number": "79/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-80": {
+      "number": "80",
+      "name": "Slowpoke",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89327,
+          "name": "Slowpoke",
+          "number": "80/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-81": {
+      "number": "81",
+      "name": "Spearow",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89439,
+          "name": "Spearow",
+          "number": "81/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-82": {
+      "number": "82",
+      "name": "Squirtle",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89489,
+          "name": "Squirtle - 082/112",
+          "number": "82/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-83": {
+      "number": "83",
+      "name": "Squirtle",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89490,
+          "name": "Squirtle - 083/112",
+          "number": "83/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-84": {
+      "number": "84",
+      "name": "Venonat",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90307,
+          "name": "Venonat",
+          "number": "84/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-85": {
+      "number": "85",
+      "name": "Voltorb",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90414,
+          "name": "Voltorb",
+          "number": "85/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-86": {
+      "number": "86",
+      "name": "Weedle",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90542,
+          "name": "Weedle",
+          "number": "86/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-87": {
+      "number": "87",
+      "name": "Bill's Maintenance",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83838,
+          "name": "Bill's Maintenance",
+          "number": "87/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-88": {
+      "number": "88",
+      "name": "Celio's Network",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|michael-gonzalez|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|michael-gonzalez|",
+        "pokemonStamp|normal|takashi-yoneda|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84154,
+          "name": "Celio's Network",
+          "number": "88/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-89": {
+      "number": "89",
+      "name": "Energy Removal 2",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85222,
+          "name": "Energy Removal 2",
+          "number": "89/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-90": {
+      "number": "90",
+      "name": "Energy Switch",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85254,
+          "name": "Energy Switch",
+          "number": "90/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-91": {
+      "number": "91",
+      "name": "EXP. ALL",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85368,
+          "name": "EXP.ALL",
+          "number": "91/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-92": {
+      "number": "92",
+      "name": "Great Ball",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85895,
+          "name": "Great Ball",
+          "number": "92/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-93": {
+      "number": "93",
+      "name": "Life Herb",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86731,
+          "name": "Life Herb",
+          "number": "93/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-94": {
+      "number": "94",
+      "name": "Mt. Moon",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87603,
+          "name": "Mt. Moon",
+          "number": "94/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-95": {
+      "number": "95",
+      "name": "Poké Ball",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88183,
+          "name": "Poke Ball",
+          "number": "95/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-96": {
+      "number": "96",
+      "name": "PokéDex (HANDY909)",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88201,
+          "name": "PokeDex (HANDY909)",
+          "number": "96/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-97": {
+      "number": "97",
+      "name": "Pokémon Reversal",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|",
+        "pokemonStamp|normal|michael-gonzalez|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|",
+        "pokemonStamp|normal|michael-gonzalez|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88239,
+          "name": "Pokemon Reversal",
+          "number": "97/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-98": {
+      "number": "98",
+      "name": "Prof. Oak's Research",
+      "checklist": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|professor-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|professor-program|",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88403,
+          "name": "Prof. Oak's Research",
+          "number": "98/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-99": {
+      "number": "99",
+      "name": "Super Scoop Up",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89636,
+          "name": "Super Scoop Up",
+          "number": "99/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-100": {
+      "number": "100",
+      "name": "VS Seeker",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90426,
+          "name": "VS Seeker",
+          "number": "100/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-101": {
+      "number": "101",
+      "name": "Potion",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88334,
+          "name": "Potion",
+          "number": "101/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-102": {
+      "number": "102",
+      "name": "Switch",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89712,
+          "name": "Switch",
+          "number": "102/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-103": {
+      "number": "103",
+      "name": "Multi Energy",
+      "checklist": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "energy",
+        "normal",
+        "reverse"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87630,
+          "name": "Multi Energy",
+          "number": "103/112",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-104": {
+      "number": "104",
+      "name": "Blastoise ex",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 83900,
+          "name": "Blastoise ex",
+          "number": "104/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-105": {
+      "number": "105",
+      "name": "Charizard ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84199,
+          "name": "Charizard ex",
+          "number": "105/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex6-106": {
+      "number": "106",
+      "name": "Clefable ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84350,
+          "name": "Clefable ex",
+          "number": "106/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-107": {
+      "number": "107",
+      "name": "Electrode ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 85165,
+          "name": "Electrode ex",
+          "number": "107/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-108": {
+      "number": "108",
+      "name": "Gengar ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85680,
+          "name": "Gengar ex",
+          "number": "108/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex6-109": {
+      "number": "109",
+      "name": "Gyarados ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86004,
+          "name": "Gyarados ex",
+          "number": "109/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex6-110": {
+      "number": "110",
+      "name": "Mr. Mime ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87598,
+          "name": "Mr. Mime ex - 110/112",
+          "number": "110/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-111": {
+      "number": "111",
+      "name": "Mr. Mime ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87599,
+          "name": "Mr. Mime ex - 111/112",
+          "number": "111/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-112": {
+      "number": "112",
+      "name": "Venusaur ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90323,
+          "name": "Venusaur ex",
+          "number": "112/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex6-113": {
+      "number": "113",
+      "name": "Charmander",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84211,
+          "name": "Charmander - 113/112",
+          "number": "113/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-114": {
+      "number": "114",
+      "name": "Articuno ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83654,
+          "name": "Articuno ex",
+          "number": "114/112",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex6-115": {
+      "number": "115",
+      "name": "Moltres ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 87566,
+          "name": "Moltres ex",
+          "number": "115/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex6-116": {
+      "number": "116",
+      "name": "Zapdos ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90723,
+          "name": "Zapdos ex",
+          "number": "116/112",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1419": "EX FireRed & LeafGreen",
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2282": "World Championship Decks",
+    "2289": "Blister Exclusives",
+    "2332": "Professor Program Promos",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "ex6-1": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [83769] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840. This card is in the LeafGreen theme deck, listed ; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-10": {
+      "finishes": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|hiroki-yano|",
+        "pokemonStamp|holo|jeremy-maron|",
+        "pokemonStamp|holo|jimmy-ballard|",
+        "pokemonStamp|holo|takashi-yoneda|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel', 'stamp-side-print-binding']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [88031] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840. This card is in the FireRed theme deck, listed Ra; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|holo|hiroki-yano| is Normal of TCGplayer product 477881 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|holo|jeremy-maron| is Normal of TCGplayer product 477561 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|holo|jimmy-ballard| is Normal of TCGplayer product 477882 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|holo|takashi-yoneda| is Normal of TCGplayer product 477560 in group 2282 (R1)"
+    },
+    "ex6-100": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-101": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-102": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-103": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-104": {
+      "finishes": [
+        "holo",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['stamp-side-print-binding']. stamp-side-print-binding: Normal is TCGplayer product 477601 in group 2282 (Blastoise ex - 2006 (Hiroki Yano))"
+    },
+    "ex6-106": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [84350] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-107": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [85165] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-11": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [88276] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-110": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [87598] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-111": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [87599] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-113": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [84211] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-114": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [83654] is a mislabel: Pokémon-ex or Secret Rare, printed holographic (Bulbapedia, checked on Clefable ex). Deck non-holo prints of this era are separate products in group 1840, and the capture has none for this card."
+    },
+    "ex6-12": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [88507] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-13": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [88581] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-14": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-15": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [89388] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-16": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [89761] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-17": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-18": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-19": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-2": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [84065] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-20": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-21": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-22": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-23": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-24": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-25": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-26": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-27": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-28": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-29": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-3": {
+      "finishes": [
+        "holo",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-market-lane-mislabel']. reviewed-finish-correction: energy is reverse on product 84789 in group 1419 (Dewgong); reviewed-market-lane-mislabel: Normal lane on TCGplayer products [84789] is a mislabel: extraMarketLane: normal → remove (EX FireRed & LeafGreen 3/112 Dewgong is Rare Holo in boosters and does not appear in Additional cards; only unstamped Cosmos Holofoil and Reverse Holofoil exist—no Theme Deck or WCD Non-Holo print exists)"
+    },
+    "ex6-30": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-31": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-32": {
+      "finishes": [
+        "normal",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-finish-correction']. reviewed-checklist-removal: holo removed: holo → remove (EX FireRed & LeafGreen 32/112 Drowzee is Uncommon Non-Holo in boosters and does not appear in Additional cards; only unstamped Non-Holo and Reverse Holofoil exist—no Holofoil print exists); reviewed-finish-correction: energy is reverse on product 84973 in group 1419 (Drowsee)"
+    },
+    "ex6-33": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-34": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-35": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-36": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-37": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-38": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-39": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-4": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [84831] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-40": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477559 in group 2282 (R1)"
+    },
+    "ex6-41": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-42": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-43": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-44": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-45": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|hiroki-yano| is Normal of TCGplayer product 477884 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477563 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jimmy-ballard| is Normal of TCGplayer product 477886 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|takashi-yoneda| is Normal of TCGplayer product 477562 in group 2282 (R1)"
+    },
+    "ex6-46": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-47": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-48": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-49": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-5": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [85359] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-50": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|pre-release|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|hiroki-yano| is Normal of TCGplayer product 477978 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|pre-release| is Normal of TCGplayer product 285695 in group 2374 (research-20261217)"
+    },
+    "ex6-51": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-52": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-53": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-54": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-55": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-56": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-57": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-58": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-59": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-6": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [86421] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-60": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-61": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-62": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-63": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-64": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-65": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-66": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-67": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-68": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-69": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-7": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [87226] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-70": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477558 in group 2282 (R1)"
+    },
+    "ex6-71": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-72": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-73": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|hiroki-yano| is Normal of TCGplayer product 477889 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477565 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jimmy-ballard| is Normal of TCGplayer product 477890 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|takashi-yoneda| is Normal of TCGplayer product 477564 in group 2282 (R1)"
+    },
+    "ex6-74": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-75": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-76": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-77": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-78": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-79": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-8": {
+      "finishes": [
+        "energy",
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [87696] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-80": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-81": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-82": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-83": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|hiroki-yano| is Normal of TCGplayer product 477964 in group 2282 (R1)"
+    },
+    "ex6-84": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-85": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-86": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-87": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|takashi-yoneda|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|jimmy-ballard| is Normal of TCGplayer product 477600 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|takashi-yoneda| is Normal of TCGplayer product 477499 in group 2282 (R1)"
+    },
+    "ex6-88": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|hiroki-yano|",
+        "pokemonStamp|normal|jeremy-maron|",
+        "pokemonStamp|normal|jimmy-ballard|",
+        "pokemonStamp|normal|michael-gonzalez|",
+        "pokemonStamp|normal|takashi-yoneda|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|hiroki-yano| is Normal of TCGplayer product 477602 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477502 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jimmy-ballard| is Normal of TCGplayer product 477603 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|michael-gonzalez| is Normal of TCGplayer product 477501 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|takashi-yoneda| is Normal of TCGplayer product 477500 in group 2282 (R1)"
+    },
+    "ex6-89": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|curran-hill| is Normal of TCGplayer product 477519 in group 2282 (R1)"
+    },
+    "ex6-9": {
+      "finishes": [
+        "energy",
+        "holo",
+        "pokemonStamp|holo|jeremy-maron|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "reviewed-market-lane-mislabel",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'reviewed-market-lane-mislabel', 'stamp-side-print-binding']. reviewed-market-lane-mislabel: Normal lane on TCGplayer products [87707] is a mislabel: Regular holo rare. Theme decks checked on Bulbapedia (FireRed, LeafGreen, Jessie, James, Starcharge, Jetstream, Hydrobloom, Wildfire): each holds one or two holo rares, and the only non-holo deck print (Wildfire Manectric) is its own product in 1840.; ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|holo|jeremy-maron| is Normal of TCGplayer product 477557 in group 2282 (R1)"
+    },
+    "ex6-90": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-91": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-92": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|jeremy-maron|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|jeremy-maron| is Normal of TCGplayer product 477528 in group 2282 (R1)"
+    },
+    "ex6-93": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-94": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-95": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-96": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    },
+    "ex6-97": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|curran-hill|",
+        "pokemonStamp|normal|michael-gonzalez|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|curran-hill| is Normal of TCGplayer product 477567 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|michael-gonzalez| is Normal of TCGplayer product 477568 in group 2282 (R1)"
+    },
+    "ex6-98": {
+      "finishes": [
+        "energy",
+        "normal",
+        "pokemonStamp|normal|professor-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-energy-reverse', 'stamp-side-print-binding']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing; stamp-side-print-binding: pokemonStamp|normal|professor-program| is Normal of TCGplayer product 176629 in group 2332 (research-20261217-pass2)"
+    },
+    "ex6-99": {
+      "finishes": [
+        "energy",
+        "normal"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-energy-reverse"
+      ],
+      "reason": "Conventions ['ex-energy-reverse']. ex-energy-reverse: Reverse Holofoil lane is the energy-pattern reverse; the plain reverse slot is the same printing"
+    }
+  }
+}

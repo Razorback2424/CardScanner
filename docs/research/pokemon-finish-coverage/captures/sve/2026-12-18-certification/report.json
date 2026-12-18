@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "sve",
+  "setName": "Scarlet & Violet Energy",
+  "tcgplayerGroupID": 24382,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:12:09+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/9b46e6b6e0feca5f.json": "5ae6ebfbefa75ca28d0873d29a539cfc984e6422462c0da9f67b83c7372f4493"
+  },
+  "finishEvidenceSHA256": "3958b32a02e2696956cb71a5a32e6bcbf83482a2d415555b08ae582ff162e321",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24382/products",
+      "sha256": "5100a3957ede1521f76678ab00585d06a5230d01c43daf22509b4de46528b9b3"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24382/prices",
+      "sha256": "114bab593028a8fa05109b5b9bdb1fff661704d4cad2254db9184492ad971ef8"
+    },
+    "consulted-2332-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2332/products",
+      "sha256": "16179e10880d1d072647017bc0e3f63f6672c851084a597a4f49f97a4d1481dd"
+    },
+    "consulted-2332-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2332/prices",
+      "sha256": "20dc4282d026296eb18313e6b38c42c821a14a67701e0dfe4abfec36c2968adc"
+    },
+    "consulted-22880-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/22880/products",
+      "sha256": "a976d808f4d28266250005c6cd6a240f6298bf617256f1f6152ddb9d29fd2758"
+    },
+    "consulted-22880-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/22880/prices",
+      "sha256": "406f5f894d3a77caab49fdd8f33b39e2da1fa0c2517c2e70eb992b2f07244e1f"
+    },
+    "consulted-23529-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/23529/products",
+      "sha256": "c2e5cb5a24c4f5a558c59bd82f7f75e1954500de52ecc143493d55e9276cf07a"
+    },
+    "consulted-23529-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/23529/prices",
+      "sha256": "cd34280f8bc6252d8217eac00037cb2d7945ca980293664a4fa2cd1c8f6d516a"
+    }
+  },
+  "cards": {
+    "sve-001": {
+      "number": "001",
+      "name": "Grass Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475425,
+          "name": "Basic Grass Energy - 001",
+          "number": "001",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517177,
+          "name": "Basic Grass Energy (Cosmos Holo)",
+          "number": "001",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-002": {
+      "number": "002",
+      "name": "Fire Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475426,
+          "name": "Basic Fire Energy - 002",
+          "number": "002",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517178,
+          "name": "Basic Fire Energy (Cosmos Holo)",
+          "number": "002",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-003": {
+      "number": "003",
+      "name": "Water Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475427,
+          "name": "Basic Water Energy - 003",
+          "number": "003",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517179,
+          "name": "Basic Water Energy (Cosmos Holo)",
+          "number": "003",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-004": {
+      "number": "004",
+      "name": "Lightning Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475428,
+          "name": "Basic Lightning Energy - 004",
+          "number": "004",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517180,
+          "name": "Basic Lightning Energy (Cosmos Holo)",
+          "number": "004",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-005": {
+      "number": "005",
+      "name": "Psychic Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475429,
+          "name": "Basic Psychic Energy - 005",
+          "number": "005",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517181,
+          "name": "Basic Psychic Energy (Cosmos Holo)",
+          "number": "005",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-006": {
+      "number": "006",
+      "name": "Fighting Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475430,
+          "name": "Basic Fighting Energy - 006",
+          "number": "006",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517182,
+          "name": "Basic Fighting Energy (Cosmos Holo)",
+          "number": "006",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-007": {
+      "number": "007",
+      "name": "Darkness Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475431,
+          "name": "Basic Darkness Energy - 007",
+          "number": "007",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517183,
+          "name": "Basic Darkness Energy (Cosmos Holo)",
+          "number": "007",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-008": {
+      "number": "008",
+      "name": "Metal Energy",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokeBall",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cosmos",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 475432,
+          "name": "Basic Metal Energy - 008",
+          "number": "008",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 517184,
+          "name": "Basic Metal Energy (Cosmos Holo)",
+          "number": "008",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-009": {
+      "number": "009",
+      "name": "Grass Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578864,
+          "name": "Basic Grass Energy - 009",
+          "number": "009",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599740,
+          "name": "Basic Grass Energy (Cracked Ice Holo)",
+          "number": "009",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-010": {
+      "number": "010",
+      "name": "Fire Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578863,
+          "name": "Basic Fire Energy - 010",
+          "number": "010",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599738,
+          "name": "Basic Fire Energy (Cracked Ice Holo)",
+          "number": "010",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-011": {
+      "number": "011",
+      "name": "Water Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578862,
+          "name": "Basic Water Energy - 011",
+          "number": "011",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599745,
+          "name": "Basic Water Energy (Cracked Ice Holo)",
+          "number": "011",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-012": {
+      "number": "012",
+      "name": "Lightning Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578866,
+          "name": "Basic Lightning Energy - 012",
+          "number": "012",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599741,
+          "name": "Basic Lightning Energy (Cracked Ice Holo)",
+          "number": "012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-013": {
+      "number": "013",
+      "name": "Psychic Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578865,
+          "name": "Basic Psychic Energy - 013",
+          "number": "013",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599743,
+          "name": "Basic Psychic Energy (Cracked Ice Holo)",
+          "number": "013",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-014": {
+      "number": "014",
+      "name": "Fighting Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578867,
+          "name": "Basic Fighting Energy - 014",
+          "number": "014",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599746,
+          "name": "Basic Fighting Energy (Cracked Ice Holo)",
+          "number": "014",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-015": {
+      "number": "015",
+      "name": "Darkness Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578868,
+          "name": "Basic Darkness Energy - 015",
+          "number": "015",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599747,
+          "name": "Basic Darkness Energy (Cracked Ice Holo)",
+          "number": "015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-016": {
+      "number": "016",
+      "name": "Metal Energy",
+      "checklist": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cracked-ice",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "market": [
+        "cracked-ice",
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 578869,
+          "name": "Basic Metal Energy - 016",
+          "number": "016",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        },
+        {
+          "productId": 599742,
+          "name": "Basic Metal Energy (Cracked Ice Holo)",
+          "number": "016",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-017": {
+      "number": "017",
+      "name": "Grass Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645286,
+          "name": "Basic Grass Energy - 017",
+          "number": "017",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-018": {
+      "number": "018",
+      "name": "Fire Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645287,
+          "name": "Basic Fire Energy - 018",
+          "number": "018",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-019": {
+      "number": "019",
+      "name": "Water Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645288,
+          "name": "Basic Water Energy - 019",
+          "number": "019",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-020": {
+      "number": "020",
+      "name": "Lightning Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645289,
+          "name": "Basic Lightning Energy - 020",
+          "number": "020",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-021": {
+      "number": "021",
+      "name": "Psychic Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645301,
+          "name": "Basic Psychic Energy - 021",
+          "number": "021",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-022": {
+      "number": "022",
+      "name": "Fighting Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645302,
+          "name": "Basic Fighting Energy - 022",
+          "number": "022",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-023": {
+      "number": "023",
+      "name": "Darkness Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645303,
+          "name": "Basic Darkness Energy - 023",
+          "number": "023",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "sve-024": {
+      "number": "024",
+      "name": "Metal Energy",
+      "checklist": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "reverse",
+        "tinsel"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 645304,
+          "name": "Basic Metal Energy - 024",
+          "number": "024",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2332": "Professor Program Promos",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards",
+    "22880": "Prize Pack Series Cards",
+    "23529": "SV: Shrouded Fable",
+    "24382": "SVE: Scarlet & Violet Energies"
+  },
+  "resolutions": {
+    "sve-001": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562155 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622935 in group 22880 (research-20261217-pass2); stamp-side-print-binding: pokemonStamp|cosmos|professor-program| is Holofoil of TCGplayer product 599455 in group 2332 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515640 in group 22880 (batch3)"
+    },
+    "sve-002": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562160 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622936 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Fire Energy #002 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515639 in group 22880 (batch3)"
+    },
+    "sve-003": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 563014 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622937 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Water Energy #003 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515644 in group 22880 (batch3)"
+    },
+    "sve-004": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562152 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622938 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Lightning Energy #004 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515641 in group 22880 (batch3)"
+    },
+    "sve-005": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562157 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622939 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Psychic Energy #005 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515643 in group 22880 (batch3)"
+    },
+    "sve-006": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562158 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622940 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Fighting Energy #006 exists and has a Cosmos Holofoil finish with white SVE set code; note base Normal product 475430 remains held per policy); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515638 in group 22880 (batch3)"
+    },
+    "sve-007": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562154 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622941 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Darkness Energy #007 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515635 in group 22880 (batch3)"
+    },
+    "sve-008": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. stamp-side-print-binding: reverse is Reverse Holofoil of TCGplayer product 562159 in group 23529 (research-20261217-pass2); reviewed-checklist-removal: pokeBall removed: SVE basic Energy 001-008 come in two foils only, Cosmos (151) and Parallel (Shrouded Fable); there is no Poké Ball version.; stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 622942 in group 22880 (research-20261217-pass2); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2023 Professor Program stamped Basic Metal Energy #008 exists and has a Cosmos Holofoil finish with white SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 515642 in group 22880 (batch3)"
+    },
+    "sve-009": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578864 in group 24382 (Basic Grass Energy - 009); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651098 in group 22880 (batch3); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2024 Professor Program stamped Basic Grass Energy #009 exists and has a Cosmos Holofoil finish over the 2024 shattered-background energy design with black SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623649 in group 22880 (batch3)"
+    },
+    "sve-010": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578863 in group 24382 (Basic Fire Energy - 010); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651037 in group 22880 (batch3); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2024 Professor Program stamped Basic Fire Energy #010 exists and has a Cosmos Holofoil finish over the 2024 shattered-background energy design with black SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623650 in group 22880 (batch3)"
+    },
+    "sve-011": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578862 in group 24382 (Basic Water Energy - 011); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651115 in group 22880 (batch3); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2024 Professor Program stamped Basic Water Energy #011 exists and has a Cosmos Holofoil finish over the 2024 shattered-background energy design with black SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623651 in group 22880 (batch3)"
+    },
+    "sve-012": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578866 in group 24382 (Basic Lightning Energy - 012); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651100 in group 22880 (batch3); stamp-side-print-binding: pokemonStamp|cosmos|professor-program| is Normal of TCGplayer product 604498 in group 2332 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623652 in group 22880 (batch3)"
+    },
+    "sve-013": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578865 in group 24382 (Basic Psychic Energy - 013); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651109 in group 22880 (batch3); stamp-side-print-binding: pokemonStamp|cosmos|professor-program| is Holofoil of TCGplayer product 604497 in group 2332 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623653 in group 22880 (batch3)"
+    },
+    "sve-014": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578867 in group 24382 (Basic Fighting Energy - 014); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651096 in group 22880 (batch3); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2024 Professor Program stamped Basic Fighting Energy #014 exists and has a Cosmos Holofoil finish over the 2024 shattered-background energy design with black SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623654 in group 22880 (batch3)"
+    },
+    "sve-015": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578868 in group 24382 (Basic Darkness Energy - 015); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651036 in group 22880 (batch3); reviewed-unpriced-finish: pokemonStamp|cosmos|professor-program| is a real printing TCGplayer does not price: pokemonStamp|cosmos|professor-program| → keep (English 2024 Professor Program stamped Basic Darkness Energy #015 exists and has a Cosmos Holofoil finish over the 2024 shattered-background energy design with black SVE set code); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 623655 in group 22880 (batch3)"
+    },
+    "sve-016": {
+      "finishes": [
+        "cracked-ice",
+        "holo",
+        "normal",
+        "pokemonStamp|cosmos|player-rewards-program|",
+        "pokemonStamp|cosmos|professor-program|",
+        "pokemonStamp|normal|player-rewards-program|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction', 'stamp-side-print-binding']. reviewed-finish-correction: reverse is holo on product 578869 in group 24382 (Basic Metal Energy - 016); stamp-side-print-binding: pokemonStamp|cosmos|player-rewards-program| is Holofoil of TCGplayer product 651102 in group 22880 (batch3); stamp-side-print-binding: pokemonStamp|cosmos|professor-program| is Holofoil of TCGplayer product 604495 in group 2332 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|player-rewards-program| is Normal of TCGplayer product 627701 in group 22880 (batch3)"
+    },
+    "sve-017": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645286] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-018": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645287] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-019": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645288] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-020": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645289] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-021": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645301] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-022": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645302] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-023": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645303] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    },
+    "sve-024": {
+      "finishes": [
+        "normal",
+        "tinsel"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-lane-finish']. reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [645304] is tinsel; checklist reverse is that printing: SVE 017-024 have one foil, the Black Bolt and White Flare Tinsel Holofoil, which TCGplayer sells as Reverse Holofoil."
+    }
+  }
+}
