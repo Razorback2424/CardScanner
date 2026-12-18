@@ -105,6 +105,39 @@ final class CardLatchTests: XCTestCase {
         XCTAssertTrue(scanner.isRecognitionPausedForTesting)
     }
 
+    func testSetLensBeforeConfigurationUpdatesSelectedLens() async {
+        let defaults = UserDefaults.standard
+        let priorHasMacro = defaults.object(forKey: "camera.hasMacroLens.v2")
+        let priorModel = defaults.object(forKey: "camera.probedModelIdentifier.v2")
+        defer {
+            if let priorHasMacro { defaults.set(priorHasMacro, forKey: "camera.hasMacroLens.v2") }
+            else { defaults.removeObject(forKey: "camera.hasMacroLens.v2") }
+            if let priorModel { defaults.set(priorModel, forKey: "camera.probedModelIdentifier.v2") }
+            else { defaults.removeObject(forKey: "camera.probedModelIdentifier.v2") }
+        }
+
+        defaults.set(CameraCapabilities.modelIdentifier, forKey: "camera.probedModelIdentifier.v2")
+        defaults.set(true, forKey: "camera.hasMacroLens.v2")
+        let macroCapable = CardScanner()
+        XCTAssertEqual(macroCapable.uiState.lens, .macro)
+        macroCapable.setLens(.standard)
+        await settleScanLight(macroCapable)
+        XCTAssertEqual(macroCapable.uiState.lens, .standard)
+
+        defaults.set(false, forKey: "camera.hasMacroLens.v2")
+        let standardOnly = CardScanner()
+        XCTAssertEqual(standardOnly.uiState.lens, .standard)
+        standardOnly.setLens(.macro)
+        await settleScanLight(standardOnly)
+        XCTAssertEqual(standardOnly.uiState.lens, .standard)
+    }
+
+    func testCameraLensOrderedForDisplayPutsMacroFirst() {
+        XCTAssertEqual(CameraLens.orderedForDisplay([.standard, .macro]), [.macro, .standard])
+        XCTAssertEqual(CameraLens.orderedForDisplay([.macro, .standard]), [.macro, .standard])
+        XCTAssertEqual(CameraLens.orderedForDisplay([.standard]), [.standard])
+    }
+
 
     // MARK: - Scan light
 

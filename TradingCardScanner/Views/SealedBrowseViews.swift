@@ -691,7 +691,7 @@ struct SealedSetDirectoryContent: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
-                .accessibilityHint("Opens Settings to add the pricing vendor key")
+                .accessibilityHint("Opens Pricing Settings to add a JustTCG API key")
 
                 Text("Add a pricing API key in Settings to browse sealed products.")
                     .font(.footnote)

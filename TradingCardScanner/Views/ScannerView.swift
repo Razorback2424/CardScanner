@@ -1205,8 +1205,8 @@ private struct ScanOptionsPanel: View {
                 if availableLenses.count > 1 {
                     section("Camera") {
                         Picker("Camera", selection: Binding(get: { lens }, set: setLens)) {
-                            ForEach(availableLenses.reversed()) { option in
-                                Text(option == .macro ? "Macro" : "Standard").tag(option)
+                            ForEach(CameraLens.orderedForDisplay(availableLenses)) { option in
+                                Text(option.label).tag(option)
                             }
                         }
                         .pickerStyle(.segmented)

@@ -3,52 +3,54 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// Shared settings sheet for the app. The root stays deliberately short: one
-/// row per area (Scanning, Pricing, Collection), then help, advanced tools and
-/// version. Each area is a single page, so nothing has two homes.
+/// Top-level sections in `SettingsView`, used both for navigation and for
+/// deep-linking contextual "Open Settings" actions directly to the relevant page.
+enum SettingsCategory: Hashable {
+    case scanning
+    case pricing
+    case collection
+    case privacyAndSupport
+    case diagnostics
+}
+
+/// Shared settings sheet for the app. The root stays deliberately short:
+/// Preferences (Scanning, Pricing, Collection), Purchases & Support, Advanced
+/// diagnostics, and version info.
 struct SettingsView: View {
     @Environment(\.cardGameRuntimes) private var runtimes
-    /// A row only the presenting screen can build, shown at the top of the
-    /// Pricing page. Portfolio supplies its Pricing & Data link here.
-    private let pricingDetailsRow: AnyView?
-    /// Replaces the Pricing row's icon, so Portfolio can carry its attention
-    /// badge down to the row that leads to the problem.
-    private let pricingIcon: AnyView?
-    /// Provided by Portfolio when its current history result is available.
-    private let collectionAdditionsRow: AnyView?
+    private let initialCategory: SettingsCategory?
+    private let onRemovedCard: ((RemovedCardSnapshot) -> Void)?
 
     init(
-        pricingDetailsRow: AnyView? = nil,
-        pricingIcon: AnyView? = nil,
-        collectionAdditionsRow: AnyView? = nil
+        initialCategory: SettingsCategory? = nil,
+        onRemovedCard: ((RemovedCardSnapshot) -> Void)? = nil
     ) {
-        self.pricingDetailsRow = pricingDetailsRow
-        self.pricingIcon = pricingIcon
-        self.collectionAdditionsRow = collectionAdditionsRow
+        self.initialCategory = initialCategory
+        self.onRemovedCard = onRemovedCard
     }
 
     var body: some View {
         SettingsContentView(
             runtimes: runtimes,
-            pricingDetailsRow: pricingDetailsRow,
-            pricingIcon: pricingIcon,
-            collectionAdditionsRow: collectionAdditionsRow
+            initialCategory: initialCategory,
+            onRemovedCard: onRemovedCard
         )
     }
 }
 
 private struct SettingsContentView: View {
     private let runtimes: CardGameRuntimeContainer?
-    private let pricingDetailsRow: AnyView?
-    private let pricingIcon: AnyView?
-    private let collectionAdditionsRow: AnyView?
+    private let onRemovedCard: ((RemovedCardSnapshot) -> Void)?
     @EnvironmentObject private var scannerModel: ScannerViewModel
     @EnvironmentObject private var writeCoordinator: DerivedStateWriteCoordinator
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.catalogRecoveryContext) private var catalogRecovery
     @Environment(\.sharedBrowseCatalog) private var sharedBrowseCatalog
+    @Environment(\.sharedPortfolioEngine) private var sharedPortfolioEngine
+    @Environment(\.catalogCopyHistory) private var catalogCopyHistory
     @ObservedObject private var storageGeneration = CollectionStorageGeneration.shared
+    @State private var navigationPath: [SettingsCategory]
     @State private var isConfirmingCollectionDeletion = false
     @State private var deletionError: String?
     @State private var isShowingCSVImporter = false
@@ -60,7 +62,7 @@ private struct SettingsContentView: View {
     /// Off by default: pricing every finish in all five games is the
     /// expensive path. Targeted price audits cover mapped finishes instead.
     @State private var checkLiveCatalogPrices = false
-    @State private var priceAuditGame: CardGame = .onePiece
+    @State private var priceAuditGame: CardGame = .pokemon
     @State private var priceAuditSet: CatalogSet?
     @State private var isChoosingPriceAuditSet = false
     @State private var catalogHealthExportTask: Task<Void, Never>?
@@ -76,7 +78,6 @@ private struct SettingsContentView: View {
     @State private var pendingCSVAlreadyImportedEntryCount = 0
     @State private var portfolioCloseCount = 0
     @State private var collectionCardCount = 0
-    @State private var priceRecordCount = 0
     @State private var missingArtworkCount = 0
     @State private var priceCoverageGaps: [PriceCoverageGapLog.Gap] = []
     @AppStorage("pokemonMasterSetTier") private var pokemonMasterSetTier: PokemonMasterSetTier = .standard
@@ -84,63 +85,37 @@ private struct SettingsContentView: View {
 
     init(
         runtimes: CardGameRuntimeContainer?,
-        pricingDetailsRow: AnyView?,
-        pricingIcon: AnyView?,
-        collectionAdditionsRow: AnyView?
+        initialCategory: SettingsCategory?,
+        onRemovedCard: ((RemovedCardSnapshot) -> Void)?
     ) {
         self.runtimes = runtimes
-        self.pricingDetailsRow = pricingDetailsRow
-        self.pricingIcon = pricingIcon
-        self.collectionAdditionsRow = collectionAdditionsRow
+        self.onRemovedCard = onRemovedCard
+        _navigationPath = State(initialValue: initialCategory.map { [$0] } ?? [])
         _catalogNormalizer = StateObject(wrappedValue: runtimes?.makeCollectionNormalizer() ?? CollectionCatalogNormalizer())
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navigationPath) {
             Form {
-                Section {
-                    NavigationLink {
-                        SettingsCategoryView("Scanning") {
-                            ScannerCameraSettingsSection(scanner: scannerModel.scanner)
-                            ScannerStudyMetricsSection()
-                        }
-                    } label: {
-                        Label("Scanning", systemImage: "viewfinder")
+                Section("Preferences") {
+                    NavigationLink(value: SettingsCategory.scanning) {
+                        SettingsScanningRow(scanner: scannerModel.scanner)
                     }
 
-                    NavigationLink {
-                        SettingsCategoryView("Pricing") {
-                            if let pricingDetailsRow {
-                                Section {
-                                    pricingDetailsRow
-                                } footer: {
-                                    Text("Price coverage, data issues, and what changed your portfolio’s value.")
-                                }
-                            }
-                            PriceFallbackSettingsSection(onKeySaved: retrySealedNormalization)
-                        }
-                    } label: {
-                        Label {
-                            Text("Pricing")
-                        } icon: {
-                            if let pricingIcon {
-                                pricingIcon
-                            } else {
-                                Image(systemName: "dollarsign.circle")
-                            }
-                        }
+                    NavigationLink(value: SettingsCategory.pricing) {
+                        SettingsPricingRow(
+                            portfolio: sharedPortfolioEngine,
+                            history: catalogCopyHistory,
+                            isRootVisible: navigationPath.isEmpty
+                        )
                     }
 
-                    NavigationLink {
-                        SettingsCategoryView("Collection") {
-                            collectionSection
-                            pokemonMasterSetSection
-                            portfolioSection
-                            CollectionStorageStatusSection()
-                            deleteCollectionSection
+                    NavigationLink(value: SettingsCategory.collection) {
+                        LabeledContent {
+                            Text(collectionCardCount > 0 ? collectionCardCount.formatted() : "Empty")
+                        } label: {
+                            Label("Collection", systemImage: "rectangle.stack")
                         }
-                    } label: {
-                        Label("Collection", systemImage: "rectangle.stack")
                     }
                 }
 
@@ -186,25 +161,21 @@ private struct SettingsContentView: View {
                 }
 
                 Section {
-                    NavigationLink {
-                        PrivacyAndSupportSettingsView()
-                    } label: {
+                    SettingsCollectorToolsRow()
+
+                    NavigationLink(value: SettingsCategory.privacyAndSupport) {
                         Label("Privacy & Support", systemImage: "hand.raised")
                     }
                 }
 
                 Section {
-                    NavigationLink {
-                        SettingsCategoryView("Diagnostics") {
-                            diagnosticsSection
-                        }
-                    } label: {
+                    NavigationLink(value: SettingsCategory.diagnostics) {
                         Label("Diagnostics", systemImage: "waveform.path.ecg")
                     }
                 } header: {
                     Text("Advanced")
                 } footer: {
-                    Text("Catalog health, price audits, and support exports.")
+                    Text("Storage usage, collection reports, catalog health, and support exports.")
                 }
 
                 Section {
@@ -219,6 +190,40 @@ private struct SettingsContentView: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: SettingsCategory.self) { category in
+                switch category {
+                case .scanning:
+                    SettingsCategoryView("Scanning") {
+                        ScannerCameraSettingsSection(scanner: scannerModel.scanner)
+                        ScannerLightSettingsSection()
+                    }
+                case .pricing:
+                    SettingsCategoryView("Pricing") {
+                        if let portfolio = sharedPortfolioEngine, let history = catalogCopyHistory {
+                            SettingsPricingDetailsSection(
+                                portfolio: portfolio,
+                                history: history,
+                                onRemovedCard: onRemovedCard ?? { _ in }
+                            )
+                        }
+                        PriceFallbackSettingsSection(onKeySaved: retrySealedNormalization)
+                    }
+                case .collection:
+                    SettingsCategoryView("Collection") {
+                        collectionSection
+                        pokemonMasterSetSection
+                        portfolioSection
+                        CollectionStorageStatusSection()
+                        deleteCollectionSection
+                    }
+                case .privacyAndSupport:
+                    PrivacyAndSupportSettingsView()
+                case .diagnostics:
+                    SettingsCategoryView("Diagnostics") {
+                        diagnosticsSection
+                    }
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -368,14 +373,18 @@ private struct SettingsContentView: View {
             }
             .disabled(collectionCardCount == 0 || isPreparingCSVExport || writeCoordinator.activeExclusiveOperation != nil)
 
-            if let collectionAdditionsRow {
-                collectionAdditionsRow
+            if let portfolio = sharedPortfolioEngine, let history = catalogCopyHistory {
+                SettingsCollectionAdditionsRow(
+                    portfolio: portfolio,
+                    history: history,
+                    onRemovedCard: onRemovedCard ?? { _ in }
+                )
             }
 
             NavigationLink {
                 CollectionActivityLogView()
             } label: {
-                Label("Review Activity", systemImage: "clock.arrow.circlepath")
+                Label("Collection Activity", systemImage: "clock.arrow.circlepath")
             }
         }
     }
@@ -394,7 +403,7 @@ private struct SettingsContentView: View {
             Button("Delete Entire Collection", systemImage: "trash", role: .destructive) {
                 isConfirmingCollectionDeletion = true
             }
-            .disabled(writeCoordinator.activeExclusiveOperation != nil)
+            .disabled(collectionCardCount == 0 || writeCoordinator.activeExclusiveOperation != nil)
         } footer: {
             Text("Removes every card record and current ownership. Activity, price records and Value History stay on this device.")
         }
@@ -467,9 +476,6 @@ private struct SettingsContentView: View {
         collectionCardCount = (try? modelContext.fetchCount(
             FetchDescriptor<CollectedCard>()
         )) ?? 0
-        priceRecordCount = (try? modelContext.fetchCount(
-            FetchDescriptor<PriceRecord>()
-        )) ?? 0
         missingArtworkCount = (try? modelContext.fetchCount(
             FetchDescriptor<CollectedCard>(
                 predicate: #Predicate { $0.imageURL == nil }
@@ -487,59 +493,6 @@ private struct SettingsContentView: View {
             }
         } footer: {
             Text("What this device can show without a connection, measured from data already on it.")
-        }
-
-        Section {
-            Button("Export Catalog Health Report", systemImage: "square.and.arrow.up") {
-                prepareCatalogHealthExport(scope: .fullCatalog(checkPrices: checkLiveCatalogPrices))
-            }
-            .disabled(runtimes == nil || isPreparingCatalogHealthExport || isPreparingCSVExport ||
-                      writeCoordinator.activeExclusiveOperation != nil)
-            if isPreparingCatalogHealthExport {
-                HStack(spacing: 8) {
-                    ProgressView().controlSize(.small)
-                    Text(catalogHealthExportProgress).font(.footnote)
-                    Spacer(minLength: 0)
-                    Button("Cancel") { catalogHealthExportTask?.cancel() }
-                }
-            }
-            Toggle("Check catalog prices", isOn: $checkLiveCatalogPrices)
-                .disabled(isPreparingCatalogHealthExport)
-        } header: {
-            Text("Catalog Health")
-        } footer: {
-            Text("Exports catalog issues across all five games, including cards you don’t own. Magic reads Scryfall’s daily card file (about 80 MB). Checking every price sends many requests; use a price audit to check mapped prices for one game or set.")
-        }
-
-        Section {
-            Picker("Game", selection: $priceAuditGame) {
-                ForEach(ActiveCatalogHealthCSV.games, id: \.self) { game in
-                    Text(game.label).tag(game)
-                }
-            }
-            .disabled(isPreparingCatalogHealthExport)
-            .onChange(of: priceAuditGame) { _, _ in priceAuditSet = nil }
-            Button {
-                isChoosingPriceAuditSet = true
-            } label: {
-                LabeledContent("Set", value: priceAuditSet?.name ?? "All sets")
-            }
-            .disabled(runtimes == nil || isPreparingCatalogHealthExport)
-            .sheet(isPresented: $isChoosingPriceAuditSet) {
-                if let browse = catalogHealthBrowse() {
-                    PriceAuditSetPicker(game: priceAuditGame, browse: browse, selection: $priceAuditSet)
-                }
-            }
-            Button("Export Price Audit", systemImage: "dollarsign.arrow.circlepath") {
-                prepareCatalogHealthExport(scope: .priceAudit(game: priceAuditGame, setID: priceAuditSet?.catalogID),
-                                           auditSet: priceAuditSet)
-            }
-            .disabled(runtimes == nil || isPreparingCatalogHealthExport || isPreparingCSVExport ||
-                      writeCoordinator.activeExclusiveOperation != nil)
-        } header: {
-            Text("Price Audit")
-        } footer: {
-            Text("Prices only verified printings with approved marketplace mappings, reusing cached prices and grouped price feeds. Stops early if a provider limits requests. The file lists pricing failures only.")
         }
 
         Section("Collection Reports") {
@@ -572,6 +525,83 @@ private struct SettingsContentView: View {
 #endif
         }
 
+#if !NO_CLOUDKIT
+        Section {
+            Button("Export Sync Diagnostics", systemImage: "waveform.path.ecg") {
+                exportSyncDiagnostics()
+            }
+            .disabled(!TradingCardScannerApp.storageIsReady || isPreparingDiagnosticsExport)
+        } header: {
+            Text("Support")
+        } footer: {
+            Text("Redacted diagnostic data for support. It does not include card names, collection contents, credentials, or images.")
+        }
+#endif
+
+        Section {
+            Button("Export Catalog Health Report", systemImage: "square.and.arrow.up") {
+                prepareCatalogHealthExport(scope: .fullCatalog(checkPrices: checkLiveCatalogPrices))
+            }
+            .disabled(runtimes == nil || isPreparingCatalogHealthExport || isPreparingCSVExport ||
+                      writeCoordinator.activeExclusiveOperation != nil)
+            if isPreparingCatalogHealthExport {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text(catalogHealthExportProgress).font(.footnote)
+                    Spacer(minLength: 0)
+                    Button("Cancel") { catalogHealthExportTask?.cancel() }
+                        .buttonStyle(.borderless)
+                }
+            }
+            Toggle("Check catalog prices", isOn: $checkLiveCatalogPrices)
+                .disabled(isPreparingCatalogHealthExport)
+        } header: {
+            Text("Catalog Health")
+        } footer: {
+            Text("Exports catalog issues across all five games, including cards you don’t own. Magic reads Scryfall’s daily card file (about 80 MB). Checking every price sends many requests; use a price audit to check mapped prices for one game or set.")
+        }
+
+        Section {
+            Picker("Game", selection: $priceAuditGame) {
+                ForEach(ActiveCatalogHealthCSV.games, id: \.self) { game in
+                    Text(game.label).tag(game)
+                }
+            }
+            .disabled(isPreparingCatalogHealthExport)
+            .onChange(of: priceAuditGame) { _, _ in priceAuditSet = nil }
+            Button {
+                isChoosingPriceAuditSet = true
+            } label: {
+                HStack {
+                    Text("Set")
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Text(priceAuditSet?.name ?? "All sets")
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .disabled(runtimes == nil || isPreparingCatalogHealthExport)
+            .sheet(isPresented: $isChoosingPriceAuditSet) {
+                if let browse = catalogHealthBrowse() {
+                    PriceAuditSetPicker(game: priceAuditGame, browse: browse, selection: $priceAuditSet)
+                }
+            }
+            Button("Export Price Audit", systemImage: "dollarsign.arrow.circlepath") {
+                prepareCatalogHealthExport(scope: .priceAudit(game: priceAuditGame, setID: priceAuditSet?.catalogID),
+                                           auditSet: priceAuditSet)
+            }
+            .disabled(runtimes == nil || isPreparingCatalogHealthExport || isPreparingCSVExport ||
+                      writeCoordinator.activeExclusiveOperation != nil)
+        } header: {
+            Text("Price Audit")
+        } footer: {
+            Text("Prices only verified printings with approved marketplace mappings, reusing cached prices and grouped price feeds. Stops early if a provider limits requests. The file lists pricing failures only.")
+        }
+
         Section {
             if priceCoverageGaps.isEmpty {
                 Text("No unpriced Browse finishes have been recorded in this session.")
@@ -597,18 +627,7 @@ private struct SettingsContentView: View {
             Text("Browse Price Coverage (\(priceCoverageGaps.count))")
         }
 
-#if !NO_CLOUDKIT
-        Section {
-            Button("Export Sync Diagnostics", systemImage: "waveform.path.ecg") {
-                exportSyncDiagnostics()
-            }
-            .disabled(!TradingCardScannerApp.storageIsReady || isPreparingDiagnosticsExport)
-        } header: {
-            Text("Support")
-        } footer: {
-            Text("Redacted diagnostic data for support. It does not include card names, collection contents, credentials, or images.")
-        }
-#endif
+        ScannerStudyMetricsSection()
     }
 
     private func refreshPriceCoverageGaps() {
@@ -968,9 +987,277 @@ private struct ScannerStudyMetricsSection: View {
                 Label("Export session log", systemImage: "square.and.arrow.up")
             }
         } header: {
-            Text("Study metrics")
+            Text("Study Metrics")
         } footer: {
             Text("Applies to your next scan session. Logs stay on this device and include times, outcomes, interruptions and correction counts. No card details are recorded. Export shares a JSON file.")
+        }
+    }
+}
+
+private struct SettingsScanningRow: View {
+    @ObservedObject private var state: CardScannerUIState
+
+    init(scanner: CardScanner) {
+        _state = ObservedObject(wrappedValue: scanner.uiState)
+    }
+
+    var body: some View {
+        LabeledContent {
+            Text(state.lens.label)
+        } label: {
+            Label("Scanning", systemImage: "viewfinder")
+        }
+    }
+}
+
+private struct SettingsPricingRow: View {
+    let portfolio: PortfolioEngine?
+    let history: PortfolioHistoryStore?
+    let isRootVisible: Bool
+
+    var body: some View {
+        if let portfolio {
+            if let history {
+                SettingsObservedPricingRow(
+                    portfolio: portfolio,
+                    history: history,
+                    isRootVisible: isRootVisible
+                )
+            } else {
+                SettingsPortfolioOnlyPricingRow(
+                    portfolio: portfolio,
+                    isRootVisible: isRootVisible
+                )
+            }
+        } else {
+            SettingsPlainPricingRow(
+                needsAttentionFromPortfolio: false,
+                isRootVisible: isRootVisible
+            )
+        }
+    }
+}
+
+private struct SettingsObservedPricingRow: View {
+    @ObservedObject var portfolio: PortfolioEngine
+    @ObservedObject var history: PortfolioHistoryStore
+    let isRootVisible: Bool
+
+    var body: some View {
+        SettingsPlainPricingRow(
+            needsAttentionFromPortfolio: PortfolioAttentionState.needsAttentionFromPortfolio(
+                summary: portfolio.summary,
+                integrityDefects: portfolio.integrityDefects,
+                historyResult: history.result
+            ),
+            isRootVisible: isRootVisible
+        )
+    }
+}
+
+private struct SettingsPortfolioOnlyPricingRow: View {
+    @ObservedObject var portfolio: PortfolioEngine
+    let isRootVisible: Bool
+
+    var body: some View {
+        SettingsPlainPricingRow(
+            needsAttentionFromPortfolio: PortfolioAttentionState.needsAttentionFromPortfolio(
+                summary: portfolio.summary,
+                integrityDefects: portfolio.integrityDefects,
+                historyResult: nil
+            ),
+            isRootVisible: isRootVisible
+        )
+    }
+}
+
+private struct SettingsPlainPricingRow: View {
+    let needsAttentionFromPortfolio: Bool
+    let isRootVisible: Bool
+    @ObservedObject private var refresh = PriceRefreshController.shared
+    @AppStorage("usesPriceFallback") private var usesPriceFallback = false
+    @State private var hasVendorKey = PriceVendorCredentials.hasKey
+
+    private var needsAttention: Bool {
+        PortfolioAttentionState.needsAttention(
+            refresh: refresh,
+            needsAttentionFromPortfolio: needsAttentionFromPortfolio
+        )
+    }
+
+    private var statusText: String {
+        if needsAttention { return "Needs attention" }
+        if !PricingProxy.isEnabled && !hasVendorKey { return "Key needed" }
+        return usesPriceFallback ? "On" : "Off"
+    }
+
+    var body: some View {
+        LabeledContent {
+            Text(statusText)
+                .foregroundStyle(needsAttention ? PortfolioPalette.attention : .secondary)
+        } label: {
+            Label {
+                Text("Pricing")
+            } icon: {
+                Image(systemName: "dollarsign.circle")
+                    .modifier(
+                        PortfolioAttentionBadge(
+                            refresh: refresh,
+                            needsAttentionFromPortfolio: needsAttentionFromPortfolio,
+                            accessibilityLabel: nil
+                        )
+                    )
+            }
+        }
+        .accessibilityValue(statusText)
+        .onAppear { hasVendorKey = PriceVendorCredentials.hasKey }
+        .onChange(of: isRootVisible) { _, visible in
+            if visible { hasVendorKey = PriceVendorCredentials.hasKey }
+        }
+    }
+}
+
+private struct SettingsPricingDetailsSection: View {
+    @ObservedObject var portfolio: PortfolioEngine
+    @ObservedObject var history: PortfolioHistoryStore
+    let onRemovedCard: (RemovedCardSnapshot) -> Void
+    @ObservedObject private var refresh = PriceRefreshController.shared
+
+    private var needsAttentionFromPortfolio: Bool {
+        PortfolioAttentionState.needsAttentionFromPortfolio(
+            summary: portfolio.summary,
+            integrityDefects: portfolio.integrityDefects,
+            historyResult: history.result
+        )
+    }
+
+    private var needsAttention: Bool {
+        PortfolioAttentionState.needsAttention(
+            refresh: refresh,
+            needsAttentionFromPortfolio: needsAttentionFromPortfolio
+        )
+    }
+
+    var body: some View {
+        if let summary = portfolio.summary, !summary.isProvisional {
+            Section {
+                NavigationLink {
+                    PortfolioDetailsView(
+                        portfolio: portfolio,
+                        history: history,
+                        fallbackSummary: summary,
+                        refresh: refresh,
+                        snapshotHistoryResult: nil,
+                        onRemoved: onRemovedCard
+                    )
+                } label: {
+                    LabeledContent {
+                        if needsAttention {
+                            Text("Needs attention")
+                                .foregroundStyle(PortfolioPalette.attention)
+                        }
+                    } label: {
+                        Label {
+                            Text("Pricing & Data")
+                        } icon: {
+                            Image(systemName: "info.circle")
+                                .modifier(
+                                    PortfolioAttentionBadge(
+                                        refresh: refresh,
+                                        needsAttentionFromPortfolio: needsAttentionFromPortfolio,
+                                        accessibilityLabel: nil
+                                    )
+                                )
+                        }
+                    }
+                }
+                .accessibilityValue(needsAttention ? "Needs attention" : "")
+            } footer: {
+                Text("Price coverage, data issues, and what changed your portfolio’s value.")
+            }
+        }
+    }
+}
+
+private struct SettingsCollectionAdditionsRow: View {
+    @ObservedObject var portfolio: PortfolioEngine
+    @ObservedObject var history: PortfolioHistoryStore
+    let onRemovedCard: (RemovedCardSnapshot) -> Void
+
+    var body: some View {
+        if let result = history.result {
+            NavigationLink {
+                PortfolioAdditionsView(
+                    snapshotResult: result,
+                    holdings: portfolio.holdings,
+                    history: history,
+                    onRemoved: onRemovedCard
+                )
+            } label: {
+                Label("Cards Added", systemImage: "plus.circle")
+            }
+        }
+    }
+}
+
+private struct SettingsCollectorToolsRow: View {
+    @ObservedObject private var collectorTools = CollectorToolsStore.shared
+    @State private var isShowingOffer = false
+
+    private var statusText: String? {
+        if collectorTools.isOwned { return "Unlocked" }
+        if collectorTools.ownership == .loading { return nil }
+        return collectorTools.displayPrice ?? "Upgrade"
+    }
+
+    var body: some View {
+        Button {
+            isShowingOffer = true
+        } label: {
+            LabeledContent {
+                if let statusText {
+                    Text(statusText)
+                        .foregroundStyle(.secondary)
+                }
+            } label: {
+                Label("Collector Tools", systemImage: "wand.and.stars")
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $isShowingOffer) {
+            CollectorToolsOfferView()
+        }
+    }
+}
+
+private struct ScannerLightSettingsSection: View {
+    @AppStorage(ScanLightLevel.storageKey) private var level = Double(ScanLightLevel.defaultLevel)
+
+    var body: some View {
+        Section {
+            LabeledContent(
+                "Default brightness",
+                value: level.formatted(.percent.precision(.fractionLength(0)))
+            )
+            HStack(spacing: 10) {
+                Image(systemName: "sun.min.fill")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                Slider(
+                    value: $level,
+                    in: Double(ScanLightLevel.range.lowerBound)...Double(ScanLightLevel.range.upperBound)
+                )
+                .accessibilityLabel("Default scan light brightness")
+                .accessibilityValue(level.formatted(.percent.precision(.fractionLength(0))))
+                Image(systemName: "sun.max.fill")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+        } header: {
+            Text("Scan Light")
+        } footer: {
+            Text("Sets the starting brightness when you turn on the scan light in the camera.")
         }
     }
 }
@@ -988,7 +1275,7 @@ private struct ScannerCameraSettingsSection: View {
         Section {
             if state.availableLenses.count > 1 {
                 Picker("Lens", selection: lensBinding) {
-                    ForEach(state.availableLenses) { lens in
+                    ForEach(CameraLens.orderedForDisplay(state.availableLenses)) { lens in
                         Text(lens.label).tag(lens)
                     }
                 }
@@ -1041,65 +1328,84 @@ private struct SettingsCategoryView<Content: View>: View {
 struct PriceFallbackSettingsSection: View {
     var onKeySaved: () -> Void = {}
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     @AppStorage("usesPriceFallback") private var usesPriceFallback = false
     @State private var vendorKeyEntry = ""
     @State private var hasVendorKey = PriceVendorCredentials.hasKey
     @State private var vendorKeyMessage: String?
     @State private var vendorKeyMessageIsError = false
+    @State private var isConfirmingKeyRemoval = false
+    @State private var backgroundRefreshAvailability = BackgroundPriceRefresh.availability
+    @State private var latestBackgroundRun = BackgroundPriceRefresh.HistoryStore.shared.latestRecord()
 
     var body: some View {
         Section {
-            Toggle("Fill gaps in catalog prices", isOn: $usesPriceFallback)
-                .disabled(!hasVendorKey)
+            if PricingProxy.isEnabled {
+                Toggle("Backup prices for catalog gaps", isOn: $usesPriceFallback)
+            } else {
+                LabeledContent("API Key", value: hasVendorKey ? "Saved in Keychain" : "Not set")
 
-            if !PricingProxy.isEnabled {
-            SecureField("JustTCG API key", text: $vendorKeyEntry)
-                .textContentType(.password)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
+                SecureField("JustTCG API key", text: $vendorKeyEntry)
+                    .textContentType(.password)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
 
-            HStack {
                 Button("Save Key") { saveVendorKey() }
                     .disabled(vendorKeyEntry.trimmingCharacters(in: .whitespaces).isEmpty)
-                Spacer()
-                if hasVendorKey {
-                    Button("Remove", role: .destructive) { removeVendorKey() }
-                }
-            }
 
-            if let vendorKeyMessage {
-                Text(vendorKeyMessage)
-                    .font(.footnote)
-                    .foregroundStyle(vendorKeyMessageIsError ? .red : .secondary)
-            }
+                if hasVendorKey {
+                    Button("Remove Key", role: .destructive) {
+                        isConfirmingKeyRemoval = true
+                    }
+                    .confirmationDialog(
+                        "Remove JustTCG API key?",
+                        isPresented: $isConfirmingKeyRemoval,
+                        titleVisibility: .visible
+                    ) {
+                        Button("Remove Key", role: .destructive) { removeVendorKey() }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("Market price history, graded listings, sealed product browsing, and backup prices will stop until you save another key.")
+                    }
+                }
+
+                if let vendorKeyMessage {
+                    Text(vendorKeyMessage)
+                        .font(.footnote)
+                        .foregroundStyle(vendorKeyMessageIsError ? .red : .secondary)
+                }
+
+                Toggle("Backup prices for catalog gaps", isOn: $usesPriceFallback)
+                    .disabled(!hasVendorKey)
+
+                Link(destination: URL(string: "https://justtcg.com")!) {
+                    Label("JustTCG Account & API Access", systemImage: "arrow.up.right.square")
+                }
             }
         } header: {
             Text("JustTCG Pricing")
         } footer: {
             if PricingProxy.isEnabled {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Market price history, graded listings and provider-backed sealed prices come from JustTCG through Card Scanner's pricing service. No account or key is needed. Listing coverage varies.")
-                    Text("Fill gaps adds JustTCG prices when the catalog has no supported price. Turning it off does not disable history, graded or sealed lookups.")
+                    Text("Market price history, graded listings, and provider-backed sealed prices come from JustTCG through ScanStash’s pricing service. No account or key is needed; coverage varies.")
+                    Text("Backup prices fill gaps when the catalog has no supported price. Turning this off does not disable history, graded, or sealed lookups.")
                 }
             } else {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("A JustTCG key is required to load market price history, graded listings and provider-backed sealed prices. Listing coverage varies. Saved prices and cached history remain available without a key.")
-                Text("Fill gaps adds JustTCG prices when the catalog has no supported price. Turning it off does not disable history, graded or sealed lookups.")
-                Text(hasVendorKey
-                     ? "Your key is saved in Keychain. Requests share a daily allowance: at most 95 per UTC day, with automatic work stopping at 75 to reserve 20 for direct actions. Remove and save a replacement key here if access changes."
-                     : "Save your own key here to enable these features. Your key stays in Keychain; it is not included in collection exports.")
-                Link("JustTCG account and API access", destination: URL(string: "https://justtcg.com")!)
-            }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("A JustTCG API key enables market price history, graded listings, and provider-backed sealed prices. Saved prices and cached history remain available without a key.")
+                    Text("Backup prices fill gaps when the catalog has no supported price. Your key stays in Keychain (never in exports) and shares a 95-request UTC daily limit.")
+                }
             }
         }
 
         Section {
             LabeledContent(
                 "Background App Refresh",
-                value: BackgroundPriceRefresh.availability.label
+                value: backgroundRefreshAvailability.label
             )
 
-            if let latest = BackgroundPriceRefresh.HistoryStore.shared.latestRecord() {
+            if let latest = latestBackgroundRun {
                 VStack(alignment: .leading, spacing: 3) {
                     LabeledContent(
                         "Last Background Check",
@@ -1113,16 +1419,33 @@ struct PriceFallbackSettingsSection: View {
                 LabeledContent("Last Background Check", value: "None recorded yet")
             }
 
-            if let detail = BackgroundPriceRefresh.availability.detail {
+            if let detail = backgroundRefreshAvailability.detail {
                 Text(detail)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+            }
+
+            if backgroundRefreshAvailability == .denied,
+               let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                Button("Open iOS Settings", systemImage: "gear") {
+                    openURL(settingsURL)
+                }
             }
         } header: {
             Text("Automatic Price Refresh")
         } footer: {
             Text("Prices are checked automatically when you open the app and they’re due. iOS may also run checks while locked and charging.")
         }
+        .onAppear { refreshSectionState() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshSectionState() }
+        }
+    }
+
+    private func refreshSectionState() {
+        hasVendorKey = PriceVendorCredentials.hasKey
+        backgroundRefreshAvailability = BackgroundPriceRefresh.availability
+        latestBackgroundRun = BackgroundPriceRefresh.HistoryStore.shared.latestRecord()
     }
 
     private func saveVendorKey() {
@@ -1247,28 +1570,37 @@ struct OfflineAvailabilityView: View {
                 } footer: {
                     Text("Catalogs, prices and caches the app can download again. Your collection is not included and is never removed to save space.")
                 }
-                Section {
-                    ForEach(OfflinePrefetchSource.allCases, id: \.self) { source in
-                        LabeledContent(source.label, value: source.isEnabled() ? "On" : "Off")
+                let prefetchRun = OfflinePrefetchRunSummary.load()
+                let magicBulkRun = OfflinePrefetchRunSummary.load(key: OfflinePrefetchRunSummary.magicBulkDefaultsKey)
+                let hasEnabledPrefetch = OfflinePrefetchSource.allCases.contains { $0.isEnabled() }
+                if showsDownloadAheadSection(
+                    hasEnabledPrefetch: hasEnabledPrefetch,
+                    prefetchRun: prefetchRun,
+                    magicBulkRun: magicBulkRun
+                ) {
+                    Section {
+                        ForEach(OfflinePrefetchSource.allCases, id: \.self) { source in
+                            LabeledContent(source.label, value: source.isEnabled() ? "On" : "Off")
+                        }
+                        if let run = prefetchRun {
+                            LabeledContent("Last price prefetch",
+                                           value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
+                            Text("\(run.label) · \(run.downloadedGroups) downloaded · \(run.currentGroups) already current")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        if let run = magicBulkRun {
+                            LabeledContent("Last Magic table run",
+                                           value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
+                            Text(Self.magicTableText(run))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    } header: {
+                        Text("Download Ahead")
+                    } footer: {
+                        Text("Each kind of data has its own switch. They stay off until the data's use is cleared for release.")
                     }
-                    if let run = OfflinePrefetchRunSummary.load() {
-                        LabeledContent("Last price prefetch",
-                                       value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
-                        Text("\(run.label) · \(run.downloadedGroups) downloaded · \(run.currentGroups) already current")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                    if let run = OfflinePrefetchRunSummary.load(key: OfflinePrefetchRunSummary.magicBulkDefaultsKey) {
-                        LabeledContent("Last Magic table run",
-                                       value: run.finishedAt.formatted(date: .abbreviated, time: .shortened))
-                        Text(Self.magicTableText(run))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text("Download Ahead")
-                } footer: {
-                    Text("Each kind of data has its own switch. They stay off until the data's use is cleared for release.")
                 }
                 Section("Background Refresh") {
                     if let run = report.lastBackgroundRun {
@@ -1288,6 +1620,7 @@ struct OfflineAvailabilityView: View {
             }
         }
         .navigationTitle("Offline Availability")
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }
         .task(id: storageGeneration.currentToken()) { await load() }
     }
@@ -1328,6 +1661,18 @@ struct OfflineAvailabilityView: View {
             parts.append("No table yet")
         }
         return parts.joined(separator: " · ")
+    }
+
+    private func showsDownloadAheadSection(
+        hasEnabledPrefetch: Bool,
+        prefetchRun: OfflinePrefetchRunSummary?,
+        magicBulkRun: OfflinePrefetchRunSummary?
+    ) -> Bool {
+#if DEBUG
+        return true
+#else
+        return hasEnabledPrefetch || prefetchRun != nil || magicBulkRun != nil
+#endif
     }
 }
 

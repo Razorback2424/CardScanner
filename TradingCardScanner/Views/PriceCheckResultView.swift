@@ -77,7 +77,7 @@ struct PriceCheckResultView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings, onDismiss: model.settingsDismissed) {
-            SettingsView()
+            SettingsView(initialCategory: .pricing)
                 .environmentObject(model)
         }
     }
@@ -363,9 +363,9 @@ struct PriceCheckResultView: View {
         case .providerUnavailable:
             NoPriceState("Couldn’t reach prices", systemImage: "wifi.exclamationmark", detail: "Try again shortly.")
         case .fallbackDisabled:
-            NoPriceState("Backup prices are off", systemImage: "gearshape") { openSettingsButton }
+            NoPriceState("JustTCG backup prices are off", systemImage: "gearshape") { openSettingsButton }
         case .fallbackUnconfigured:
-            NoPriceState("Backup prices need a key", systemImage: "key.horizontal") { openSettingsButton }
+            NoPriceState("JustTCG backup prices need a key", systemImage: "key.horizontal") { openSettingsButton }
         case let .rateLimited(retryAt):
             NoPriceState(
                 "Too many price checks",
@@ -374,7 +374,7 @@ struct PriceCheckResultView: View {
             )
         case let .budgetLimited(resetAt):
             NoPriceState(
-                "Backup price checks used up",
+                "JustTCG backup price checks used up",
                 systemImage: "calendar.badge.clock",
                 detail: "Resets \(resetAt.formatted(date: .abbreviated, time: .shortened))."
             )
@@ -406,13 +406,13 @@ struct PriceCheckResultView: View {
         case .providerUnavailable:
             return "Couldn’t update — showing last known"
         case .fallbackDisabled:
-            return "Backup prices are off — showing last known"
+            return "JustTCG backup prices are off — showing last known"
         case .fallbackUnconfigured:
-            return "Backup prices need a key — showing last known"
+            return "JustTCG backup prices need a key — showing last known"
         case .rateLimited:
             return "Too many checks — showing last known"
         case .budgetLimited:
-            return "Backup checks used up — showing last known"
+            return "JustTCG backup checks used up — showing last known"
         case .mappingUnavailable, .noExactPrice, .notMatched, .unsupportedFinish,
              .unsupportedGame, .unsupportedTreatment, .gradedGradeNotPriced,
              .gradedProductNotMatched, .gradedCardNotTracked, .gradedCardHasNoPrices,
