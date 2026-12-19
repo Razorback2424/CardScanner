@@ -13,10 +13,21 @@ struct CatalogBrowseFilterSheet: View {
     let catalog: any BrowseCatalogProviding
     var allowsSetSelection = true
     var knownIllustrators: Set<String> = []
+    /// Off for Browse's "More" sheet, whose filter bar already offers sets and finishes.
+    var showsSetAndFinishPickers = true
+    /// Cards or sealed, for the Browse root's "More" sheet.
+    var resultKind: Binding<CatalogResultKind?>? = nil
+
+    private var hasMoreFilters: Bool {
+        filters.ownership != .all || filters.price != nil || !filters.pokemonPrintRuns.isEmpty || filters.illustrator != nil
+    }
 
     var body: some View {
         NavigationStack {
             Form {
+                if let resultKind {
+                    Section("Results") { BrowseResultKindPicker(selection: resultKind) }
+                }
                 Section("Show") {
                     Picker("Ownership", selection: $filters.ownership) {
                         ForEach(CatalogOwnershipFilter.allCases) { option in
@@ -32,7 +43,7 @@ struct CatalogBrowseFilterSheet: View {
                     } label: {
                         detailRow("Market Price", value: filters.price?.label ?? "Any")
                     }
-                    if allowsSetSelection {
+                    if allowsSetSelection, showsSetAndFinishPickers {
                         NavigationLink {
                             MultiSelectFilterView(
                                 title: "Sets", options: setOptions, selection: setSelection, showsCounts: false
@@ -49,7 +60,7 @@ struct CatalogBrowseFilterSheet: View {
                             detailRow("Print Run", value: selectionLabel(filters.pokemonPrintRuns.count, singular: "print run"))
                         }
                     }
-                    if !finishOptions.isEmpty {
+                    if showsSetAndFinishPickers, !finishOptions.isEmpty {
                         let title = game == .yuGiOh ? "Edition" : "Finish"
                         NavigationLink {
                             MultiSelectFilterView(
@@ -65,7 +76,7 @@ struct CatalogBrowseFilterSheet: View {
                             detailRow(title, value: selectionLabel(filters.variantIDs.count, singular: title.lowercased()))
                         }
                     }
-                    if !treatmentOptions.isEmpty {
+                    if showsSetAndFinishPickers, !treatmentOptions.isEmpty {
                         NavigationLink {
                             MultiSelectFilterView(
                                 title: "Treatment",
@@ -92,13 +103,22 @@ struct CatalogBrowseFilterSheet: View {
                     }
                 }
 
-                if filters.isActive {
+                if showsSetAndFinishPickers, filters.isActive {
                     Section {
                         Button("Clear All Filters", role: .destructive) { filters = .none }
                     }
+                } else if !showsSetAndFinishPickers, hasMoreFilters {
+                    Section {
+                        Button("Clear These Filters", role: .destructive) {
+                            filters.ownership = .all
+                            filters.price = nil
+                            filters.pokemonPrintRuns = []
+                            filters.illustrator = nil
+                        }
+                    }
                 }
             }
-            .navigationTitle("Filter \(game.label)")
+            .navigationTitle(showsSetAndFinishPickers ? "Filter \(game.label)" : "More Filters")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -329,5 +349,290 @@ struct CatalogBrowseFilterButton: View {
                 }
         }
         .accessibilityLabel(activeCount > 0 ? "Filters, \(activeCount) active" : "Filters")
+    }
+}
+
+// MARK: - Browse filter bar
+
+/// One pill in Browse's filter bar. An inactive pill names a filter you can
+/// add; an active pill names one chosen value and can be removed on its own.
+struct BrowseFilterPill: Identifiable {
+    let id: String
+    let label: String
+    var isActive = false
+    var systemImage: String?
+    let open: () -> Void
+    var remove: (() -> Void)?
+}
+
+/// The few filters a collector reaches for, one tap each, with every chosen
+/// value surfaced as its own removable pill.
+struct BrowseFilterBar: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let pills: [BrowseFilterPill]
+    var onClearAll: (() -> Void)?
+
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            CatalogVariantChipWrap(horizontalSpacing: 8, verticalSpacing: 4) { content }
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) { content }
+            }
+            .scrollClipDisabled()
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        ForEach(pills) { BrowseFilterPillView(pill: $0) }
+        if let onClearAll {
+            Button("Clear", action: onClearAll)
+                .font(.subheadline.weight(.medium))
+                .frame(minHeight: 44)
+                .accessibilityLabel("Clear all filters")
+        }
+    }
+}
+
+private struct BrowseFilterPillView: View {
+    let pill: BrowseFilterPill
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Button(action: pill.open) {
+                HStack(spacing: 5) {
+                    if let systemImage = pill.systemImage {
+                        Image(systemName: systemImage).font(.caption.weight(.semibold))
+                    }
+                    Text(pill.label).lineLimit(1)
+                    if !pill.isActive {
+                        Image(systemName: "chevron.down")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.leading, 12)
+                .padding(.trailing, pill.remove == nil ? 12 : 4)
+                .frame(minHeight: 34)
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(pill.isActive ? "Changes this filter" : "Adds a filter")
+            if let remove = pill.remove {
+                Button(action: remove) {
+                    Image(systemName: "xmark")
+                        .font(.caption2.weight(.bold))
+                        .padding(.leading, 4)
+                        .padding(.trailing, 12)
+                        .frame(minHeight: 34)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Remove filter \(pill.label)")
+            }
+        }
+        .font(.subheadline.weight(.medium))
+        .background(pill.isActive ? Color("RefreshAccent").opacity(0.18) : Color.clear, in: Capsule())
+        .overlay {
+            if !pill.isActive { Capsule().strokeBorder(Color.secondary.opacity(0.35), lineWidth: 1) }
+        }
+        .frame(minHeight: 44)
+    }
+}
+
+struct BrowseResultKindPicker: View {
+    @Binding var selection: CatalogResultKind?
+
+    var body: some View {
+        Picker("Show", selection: $selection) {
+            Text("All").tag(nil as CatalogResultKind?)
+            Text("Cards").tag(CatalogResultKind.card as CatalogResultKind?)
+            Text("Sealed").tag(CatalogResultKind.sealed as CatalogResultKind?)
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
+/// One game, chosen with one tap.
+struct BrowseGamePicker: View {
+    @Environment(\.dismiss) private var dismiss
+    let games: [CardGame]
+    @Binding var game: CardGame?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                row("All Games", value: nil)
+                ForEach(games) { row($0.label, value: $0) }
+            }
+            .navigationTitle("Game")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func row(_ label: String, value: CardGame?) -> some View {
+        Button {
+            game = value
+            dismiss()
+        } label: {
+            HStack {
+                Text(label)
+                Spacer()
+                if game == value { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(game == value ? .isSelected : [])
+    }
+}
+
+/// Finishes and treatments in one searchable list. Each game has its own, so
+/// without a game it asks for one first rather than sending you elsewhere.
+struct BrowseFinishPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    let games: [CardGame]
+    @Binding var game: CardGame?
+    let finishes: [PhysicalVariant]
+    let treatments: [MagicTreatment]
+    @Binding var variantIDs: Set<String>
+    @Binding var treatmentIDs: Set<String>
+    @State private var search = ""
+
+    private var hasSelection: Bool { !variantIDs.isEmpty || !treatmentIDs.isEmpty }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let game { finishList(for: game) } else { gameList }
+            }
+            .navigationTitle(game.map { $0 == .yuGiOh ? "Edition" : "\($0.label) Finish" } ?? "Finish for Which Game?")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if game != nil {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Clear") {
+                            variantIDs.removeAll()
+                            treatmentIDs.removeAll()
+                        }
+                        .disabled(!hasSelection)
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private var gameList: some View {
+        List(games) { option in
+            Button { game = option } label: {
+                HStack {
+                    Text(option.label)
+                    Spacer()
+                    Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func finishList(for game: CardGame) -> some View {
+        let query = CardNameSearch.normalize(search)
+        // Without a search, picks show once, under Selected.
+        let shownFinishes = finishes.filter {
+            query.isEmpty ? !variantIDs.contains($0.id) : CardNameSearch.normalize($0.label).contains(query)
+        }
+        let shownTreatments = treatments.filter {
+            query.isEmpty ? !treatmentIDs.contains($0.id) : CardNameSearch.normalize($0.label).contains(query)
+        }
+        let chosen = finishes.filter { variantIDs.contains($0.id) }.map { ($0.id, $0.label, false) }
+            + treatments.filter { treatmentIDs.contains($0.id) }.map { ($0.id, $0.label, true) }
+        return List {
+            // Picks stay in view while the search narrows the rest.
+            if !chosen.isEmpty, query.isEmpty {
+                Section("Selected") {
+                    ForEach(chosen, id: \.0) { id, label, isTreatment in
+                        row(label, selected: true) {
+                            if isTreatment { treatmentIDs.remove(id) } else { variantIDs.remove(id) }
+                        }
+                    }
+                }
+            }
+            if !shownFinishes.isEmpty {
+                Section {
+                    ForEach(shownFinishes, id: \.id) { finish in
+                        row(finish.label, selected: variantIDs.contains(finish.id)) {
+                            if variantIDs.contains(finish.id) { variantIDs.remove(finish.id) } else { variantIDs.insert(finish.id) }
+                        }
+                    }
+                } header: {
+                    if !shownTreatments.isEmpty { Text("Finish") }
+                }
+            }
+            if !shownTreatments.isEmpty {
+                Section("Treatment") {
+                    ForEach(shownTreatments, id: \.id) { treatment in
+                        row(treatment.label, selected: treatmentIDs.contains(treatment.id)) {
+                            if treatmentIDs.contains(treatment.id) {
+                                treatmentIDs.remove(treatment.id)
+                            } else {
+                                treatmentIDs.insert(treatment.id)
+                            }
+                        }
+                    }
+                }
+            }
+            if shownFinishes.isEmpty, shownTreatments.isEmpty, !query.isEmpty {
+                ContentUnavailableView.search(text: search)
+            }
+        }
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a finish")
+    }
+
+    private func row(_ label: String, selected: Bool, toggle: @escaping () -> Void) -> some View {
+        Button(action: toggle) {
+            HStack {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                Text(label)
+                Spacer()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// Cards or sealed, before a game is chosen; the rest of "More" needs a game.
+struct BrowseResultKindSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Binding var resultKind: CatalogResultKind?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    BrowseResultKindPicker(selection: $resultKind)
+                } header: {
+                    Text("Results")
+                } footer: {
+                    Text("Choose a game to filter by owned, price, print run, or illustrator.")
+                }
+            }
+            .navigationTitle("More Filters")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium])
     }
 }
