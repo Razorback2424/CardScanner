@@ -1495,6 +1495,27 @@ final class VariantResolverTests: XCTestCase {
         }
     }
 
+    func testBaseSetPrintRunChecklistsLeaveOutTheCardARunNeverPrinted() throws {
+        let root = try XCTUnwrap(PokemonCatalogAssets.current?.root)
+        let manifest = try XCTUnwrap(PokemonChecklistSnapshotManifest.load(from: root))
+        var tiles: [PokemonPrintRun: [CatalogCardSummary]] = [:]
+        for entry in manifest.entries where entry.providerID == "base1" {
+            let run = try XCTUnwrap(entry.set.catalogID.pokemonPrintRun)
+            let data = try Data(contentsOf: root.appendingPathComponent(entry.resource))
+            tiles[run] = PokemonChecklistReviewedProjection.cards(try JSONDecoder().decode([CatalogCardSummary].self, from: data))
+        }
+        let machamp = { (run: PokemonPrintRun) in tiles[run, default: []].filter { $0.providerID == "base1-8" } }
+        // Machamp was printed only with the 1st Edition stamp: no Shadowless tile, nothing nobody can complete.
+        XCTAssertEqual(PokemonFinishCoverage.variants(cardID: "base1-8",
+            setID: try XCTUnwrap(tiles[.shadowless]?.first?.setID)), [])
+        XCTAssertEqual(tiles[.shadowless]?.count, 102)
+        XCTAssertTrue(machamp(.shadowless).isEmpty)
+        XCTAssertTrue(tiles[.shadowless]?.allSatisfy { $0.masterSetVariant != nil } == true)
+        XCTAssertEqual(machamp(.firstEdition).map(\.masterSetVariant), [.holo])
+        XCTAssertEqual(Set(tiles[.unlimited, default: []].map(\.providerID)).count, 101)
+        XCTAssertTrue(machamp(.unlimited).isEmpty)
+    }
+
     func testPrintRunDecoderAcceptsACardThePrintRunNeverPrinted() throws {
         func table(_ shadowless: [String: Any]) throws -> Data {
             let run: (Any) -> [String: Any] = { ["tcgplayerGroupID": 1, "cards": $0] }

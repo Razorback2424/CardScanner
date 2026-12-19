@@ -247,6 +247,9 @@ enum PokemonChecklistReviewedProjection {
                     variants: cardSlots.compactMap(\.masterSetVariant))
             } else { return [base] }
             guard emitted.insert(base.providerID).inserted else { return [] }
+            // An empty print-run certificate is a card that run never printed (Shadowless Machamp),
+            // so the run's checklist leaves it out rather than showing a tile nobody can fill.
+            if variants.isEmpty, base.pokemonPrintRun != nil { return [] }
             if variants.isEmpty {
                 var identity = base
                 identity.masterSetVariant = nil
