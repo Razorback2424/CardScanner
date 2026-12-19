@@ -61,6 +61,15 @@ enum PokemonFinishCoverage {
         let sets: [String: CertifiedSet]
     }
 
+    private struct PrintRunTable: Decodable {
+        let printRunSets: [String: [String: PrintRunCertificate]]
+    }
+
+    struct PrintRunCertificate: Decodable {
+        let tcgplayerGroupID: Int
+        let cards: [String: [String]]
+    }
+
     static let standardVariantIDs: Set<String> = {
         guard let url = PokemonCatalogAssets.url("finish-coverage-variants.json"),
               let data = try? Data(contentsOf: url),
@@ -74,6 +83,31 @@ enum PokemonFinishCoverage {
               let data = try? Data(contentsOf: url) else { return [:] }
         return decodeSets(from: data)
     }()
+
+    private static let printRunSets: [String: [String: PrintRunCertificate]] = {
+        guard let url = PokemonCatalogAssets.url("finish-coverage.json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return decodePrintRunSets(from: data)
+    }()
+
+    static func decodePrintRunSets(from data: Data) -> [String: [String: PrintRunCertificate]] {
+        guard let table = try? JSONDecoder().decode(Table.self, from: data), table.schemaVersion == 1,
+              let scoped = try? JSONDecoder().decode(PrintRunTable.self, from: data) else { return [:] }
+        return scoped.printRunSets.filter { setID, runs in
+            var expected: Set<String> = [PokemonPrintRun.firstEdition.rawValue, PokemonPrintRun.unlimited.rawValue]
+            if setID == "base1" { expected.insert(PokemonPrintRun.shadowless.rawValue) }
+            return !setID.isEmpty && table.sets[setID] == nil && Set(runs.keys) == expected
+                && runs.values.allSatisfy { certificate in
+                    certificate.tcgplayerGroupID > 0 && !certificate.cards.isEmpty
+                        && certificate.cards.allSatisfy { cardID, variants in
+                            // An empty list is a reviewed card this print run never printed (Shadowless Machamp).
+                            let ids = Set(variants)
+                            return cardID.hasPrefix(setID + "-") && ids.count == variants.count
+                                && ids.isSubset(of: standardVariantIDs)
+                        }
+                }
+        }
+    }
 
     static func decodeSets(from data: Data) -> [String: CertifiedSet] {
         guard let table = try? JSONDecoder().decode(Table.self, from: data), table.schemaVersion == 1 else { return [:] }
@@ -109,6 +143,12 @@ enum PokemonFinishCoverage {
         return certified[cardID]
     }
 
+    static func variants(cardID: String, setID: CatalogSetID) -> [PhysicalVariant]? {
+        guard let run = setID.pokemonPrintRun else { return variants(cardID: cardID) }
+        guard setID.game == .pokemon else { return nil }
+        return printRunSets[setID.providerID]?[run.rawValue]?.cards[cardID]?.map(PhysicalVariant.resolving)
+    }
+
     /// Whether a card's finish list is a reviewed certificate or a projection
     /// from the checklist and minimum evidence.
     enum Status: Equatable, Sendable {
@@ -124,8 +164,11 @@ enum PokemonFinishCoverage {
 
     /// A quiet card-detail note for a Pokémon card whose finishes are projected.
     /// Set-level badges deliberately stay off for Pokémon.
-    static func detailNotice(game: CardGame, providerID: String) -> String? {
-        game == .pokemon && status(cardID: providerID) == .projected ? projectedNotice : nil
+    static func detailNotice(game: CardGame, providerID: String, setID: CatalogSetID? = nil) -> String? {
+        guard game == .pokemon else { return nil }
+        let known = setID.map { variants(cardID: providerID, setID: $0) != nil }
+            ?? (status(cardID: providerID) == .certified)
+        return known ? nil : projectedNotice
     }
 }
 
@@ -183,6 +226,18 @@ enum PokemonFinishMinimumCatalog {
 
     static let setIDs = Set(entries.values.map(\.setID)).union(legacyEntries.values.map(\.setID))
 
+    #if DEBUG
+    /// A test's own minimum rows, in place of the bundled table, for that task only.
+    @TaskLocal static var entriesForTesting: [String: Entry]?
+    #endif
+
+    private static func entry(cardID: String) -> Entry? {
+        #if DEBUG
+        if let entriesForTesting { return entriesForTesting[cardID] }
+        #endif
+        return entries[cardID]
+    }
+
     static func isUnnumbered(cardID: String) -> Bool {
         legacyEntries[cardID]?.isUnnumbered == true || PokemonReviewedEnergyCatalog.isUnnumbered(providerID: cardID)
     }
@@ -194,7 +249,7 @@ enum PokemonFinishMinimumCatalog {
 
     static func minimum(cardID: String) -> Entry? {
         guard PokemonFinishCoverage.variants(cardID: cardID) == nil else { return nil }
-        return entries[cardID]
+        return entry(cardID: cardID)
     }
 
     static func retainingMinimum(cardID: String, variants: [PhysicalVariant]) -> [PhysicalVariant] {
@@ -219,7 +274,7 @@ enum PokemonFinishMinimumCatalog {
 
     static func normalNeedsReview(cardID: String) -> Bool {
         if PokemonFinishCoverage.variants(cardID: cardID)?.contains(.normal) == true { return false }
-        return legacyEntries[cardID]?.normalNeedsReview == true || entries[cardID]?.normalNeedsReview == true
+        return legacyEntries[cardID]?.normalNeedsReview == true || entry(cardID: cardID)?.normalNeedsReview == true
     }
 
 }
@@ -554,10 +609,12 @@ enum PokemonReviewedPhysicalObjects {
     static func variants(cardID: String) -> [PhysicalVariant]? {
         switch cardID {
         case "swsh10.5-059": return [.normal, plainReverse, peelableDitto]
-        case "sv03.5-004": return [.normal, .reverse, cosmosHolo, cosmosReverse] + [
-            PokemonCatalogStampVariant.make(base: .normal, stamps: ["gamestop"]),
-            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["eb-games"])
-        ].compactMap { $0 }
+        // GameStop and EB Games stamped Charmander are both Reverse Holo (owner research 2026-12-18).
+        // Each list matches publisher/pokemon-reviewed-physical-objects.json, which the certifier enforces.
+        case "sv03.5-004": return [.normal, cosmosHolo, cosmosReverse] + [
+            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["eb-games"]),
+            PokemonCatalogStampVariant.make(base: .reverse, stamps: ["gamestop"])
+        ].compactMap { $0 } + [.reverse]
         default: return nil
         }
     }

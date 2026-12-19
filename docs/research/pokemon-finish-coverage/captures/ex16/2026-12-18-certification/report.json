@@ -1,0 +1,4347 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "ex16",
+  "setName": "Power Keepers",
+  "tcgplayerGroupID": 1383,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:11:39+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/e8aa2d0790e0fdbe.json": "191a7114bff455da234d247d364c2ab0ef1c9b7634d79b55b9f7e8d6da4bc7b3"
+  },
+  "finishEvidenceSHA256": "60191b5b86178590f094a66e0ed5dd8810f22858121817d98979007659d6a3b2",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1383/products",
+      "sha256": "974d569f9e1ec760f6c2fc65ff1de4377fa3d13a5b8578bc6d44ce446c08d6c4"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1383/prices",
+      "sha256": "48dbdade4e9ac083c27d7faf0bd56e038465a8ef5314489a59384f140381b2b6"
+    },
+    "consulted-1840-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1840/products",
+      "sha256": "60fabd17d4e387f4ac76d25ba3d2c9db28fcd2f525e002a29dc2fb37aa2d18a5"
+    },
+    "consulted-1840-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1840/prices",
+      "sha256": "d18ada5a7ce4a611eacdd405d7c60729247ed56a669569996fea22e1465d19e4"
+    },
+    "consulted-2282-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2282/products",
+      "sha256": "79484516fbc41750cef1e9e2730a10a4ca0a4fe7b5e7b3b38735c19011c3b80d"
+    },
+    "consulted-2282-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2282/prices",
+      "sha256": "66b1970beba54a992db2ca946eb54d566501e801800e5c7b27d58f10def3d11e"
+    },
+    "consulted-2289-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2289/products",
+      "sha256": "fe123c4a10ef0212e90d5b0fb2b0c9bacff9649e9ad3e3c50d27ab0a62fd8679"
+    },
+    "consulted-2289-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2289/prices",
+      "sha256": "cfa621c49c3e278de3526fef699d8ed13548798decca87404bdd4e81d7ef4aa5"
+    },
+    "consulted-2374-products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/products",
+      "sha256": "c04fafc46d26bf3c2cc2c1a5aac2947ce119937d3f34f5f4c1590dbe4dd5b549"
+    },
+    "consulted-2374-prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2374/prices",
+      "sha256": "956370010a7669eaff019d1920d332a053ec0cc34ac6e6a3dae02e90756e5d1d"
+    }
+  },
+  "cards": {
+    "ex16-1": {
+      "number": "1",
+      "name": "Aggron",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83477,
+          "name": "Aggron",
+          "number": "1/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-2": {
+      "number": "2",
+      "name": "Altaria",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83515,
+          "name": "Altaria",
+          "number": "2/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-3": {
+      "number": "3",
+      "name": "Armaldo",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83620,
+          "name": "Armaldo",
+          "number": "3/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-4": {
+      "number": "4",
+      "name": "Banette",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83721,
+          "name": "Banette",
+          "number": "4/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-5": {
+      "number": "5",
+      "name": "Blaziken",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83908,
+          "name": "Blaziken",
+          "number": "5/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-6": {
+      "number": "6",
+      "name": "Charizard",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84188,
+          "name": "Charizard",
+          "number": "6/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-7": {
+      "number": "7",
+      "name": "Cradily",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84453,
+          "name": "Cradily",
+          "number": "7/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-8": {
+      "number": "8",
+      "name": "Delcatty",
+      "checklist": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84739,
+          "name": "Delcatty",
+          "number": "8/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-9": {
+      "number": "9",
+      "name": "Gardevoir",
+      "checklist": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85634,
+          "name": "Gardevoir",
+          "number": "9/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-10": {
+      "number": "10",
+      "name": "Kabutops",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86398,
+          "name": "Kabutops",
+          "number": "10/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-11": {
+      "number": "11",
+      "name": "Machamp",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86964,
+          "name": "Machamp",
+          "number": "11/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-12": {
+      "number": "12",
+      "name": "Raichu",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88509,
+          "name": "Raichu",
+          "number": "12/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-13": {
+      "number": "13",
+      "name": "Slaking",
+      "checklist": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "market": [
+        "holo",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89290,
+          "name": "Slaking",
+          "number": "13/108",
+          "subtypes": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-14": {
+      "number": "14",
+      "name": "Dusclops",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85027,
+          "name": "Dusclops",
+          "number": "14/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-15": {
+      "number": "15",
+      "name": "Lanturn",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86607,
+          "name": "Lanturn",
+          "number": "15/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-16": {
+      "number": "16",
+      "name": "Magneton",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87106,
+          "name": "Magneton",
+          "number": "16/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-17": {
+      "number": "17",
+      "name": "Mawile",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87260,
+          "name": "Mawile",
+          "number": "17/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-18": {
+      "number": "18",
+      "name": "Mightyena",
+      "checklist": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87446,
+          "name": "Mightyena",
+          "number": "18/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-19": {
+      "number": "19",
+      "name": "Ninetales",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87771,
+          "name": "Ninetales",
+          "number": "19/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-20": {
+      "number": "20",
+      "name": "Omastar",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87869,
+          "name": "Omastar",
+          "number": "20/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-21": {
+      "number": "21",
+      "name": "Pichu",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88017,
+          "name": "Pichu",
+          "number": "21/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-22": {
+      "number": "22",
+      "name": "Sableye",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88851,
+          "name": "Sableye",
+          "number": "22/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-23": {
+      "number": "23",
+      "name": "Seviper",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89085,
+          "name": "Seviper",
+          "number": "23/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-24": {
+      "number": "24",
+      "name": "Wobbuffet",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90619,
+          "name": "Wobbuffet",
+          "number": "24/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-25": {
+      "number": "25",
+      "name": "Zangoose",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90705,
+          "name": "Zangoose",
+          "number": "25/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-26": {
+      "number": "26",
+      "name": "Anorith",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83560,
+          "name": "Anorith",
+          "number": "26/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-27": {
+      "number": "27",
+      "name": "Cacturne",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|pre-release|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|pre-release|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84079,
+          "name": "Cacturne",
+          "number": "27/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-28": {
+      "number": "28",
+      "name": "Charmeleon",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84230,
+          "name": "Charmeleon",
+          "number": "28/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-29": {
+      "number": "29",
+      "name": "Combusken",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84410,
+          "name": "Combusken",
+          "number": "29/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-30": {
+      "number": "30",
+      "name": "Glalie",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85754,
+          "name": "Glalie",
+          "number": "30/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-31": {
+      "number": "31",
+      "name": "Kirlia",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86465,
+          "name": "Kirlia",
+          "number": "31/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-32": {
+      "number": "32",
+      "name": "Lairon",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86579,
+          "name": "Lairon",
+          "number": "32/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-33": {
+      "number": "33",
+      "name": "Machoke",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86980,
+          "name": "Machoke",
+          "number": "33/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-34": {
+      "number": "34",
+      "name": "Medicham",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87274,
+          "name": "Medicham",
+          "number": "34/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-35": {
+      "number": "35",
+      "name": "Metang",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87377,
+          "name": "Metang",
+          "number": "35/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-36": {
+      "number": "36",
+      "name": "Nuzleaf",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87824,
+          "name": "Nuzleaf",
+          "number": "36/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-37": {
+      "number": "37",
+      "name": "Sealeo",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89031,
+          "name": "Sealeo",
+          "number": "37/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-38": {
+      "number": "38",
+      "name": "Sharpedo",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89098,
+          "name": "Sharpedo",
+          "number": "38/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-39": {
+      "number": "39",
+      "name": "Shelgon",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89126,
+          "name": "Shelgon",
+          "number": "39/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-40": {
+      "number": "40",
+      "name": "Vibrava",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90336,
+          "name": "Vibrava",
+          "number": "40/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-41": {
+      "number": "41",
+      "name": "Vigoroth",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90369,
+          "name": "Vigoroth",
+          "number": "41/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-42": {
+      "number": "42",
+      "name": "Aron",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83635,
+          "name": "Aron",
+          "number": "42/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-43": {
+      "number": "43",
+      "name": "Bagon",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83696,
+          "name": "Bagon",
+          "number": "43/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-44": {
+      "number": "44",
+      "name": "Baltoy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83715,
+          "name": "Baltoy",
+          "number": "44/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-45": {
+      "number": "45",
+      "name": "Beldum",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83787,
+          "name": "Beldum",
+          "number": "45/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-46": {
+      "number": "46",
+      "name": "Cacnea",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84074,
+          "name": "Cacnea",
+          "number": "46/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-47": {
+      "number": "47",
+      "name": "Carvanha",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84113,
+          "name": "Carvanha",
+          "number": "47/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-48": {
+      "number": "48",
+      "name": "Charmander",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84214,
+          "name": "Charmander",
+          "number": "48/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-49": {
+      "number": "49",
+      "name": "Chinchou",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84307,
+          "name": "Chinchou",
+          "number": "49/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-50": {
+      "number": "50",
+      "name": "Duskull",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85049,
+          "name": "Duskull",
+          "number": "50/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-51": {
+      "number": "51",
+      "name": "Kabuto",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86385,
+          "name": "Kabuto",
+          "number": "51/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-52": {
+      "number": "52",
+      "name": "Lileep",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86788,
+          "name": "Lileep",
+          "number": "52/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-53": {
+      "number": "53",
+      "name": "Machop",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86994,
+          "name": "Machop",
+          "number": "53/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-54": {
+      "number": "54",
+      "name": "Magnemite",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87080,
+          "name": "Magnemite",
+          "number": "54/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-55": {
+      "number": "55",
+      "name": "Meditite",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87283,
+          "name": "Meditite",
+          "number": "55/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-56": {
+      "number": "56",
+      "name": "Omanyte",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87859,
+          "name": "Omanyte",
+          "number": "56/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-57": {
+      "number": "57",
+      "name": "Pikachu",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88084,
+          "name": "Pikachu",
+          "number": "57/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-58": {
+      "number": "58",
+      "name": "Poochyena",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88299,
+          "name": "Poochyena",
+          "number": "58/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-59": {
+      "number": "59",
+      "name": "Ralts",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88560,
+          "name": "Ralts",
+          "number": "59/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-60": {
+      "number": "60",
+      "name": "Seedot",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89042,
+          "name": "Seedot",
+          "number": "60/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-61": {
+      "number": "61",
+      "name": "Shuppet",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89199,
+          "name": "Shuppet",
+          "number": "61/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-62": {
+      "number": "62",
+      "name": "Skitty",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89266,
+          "name": "Skitty",
+          "number": "62/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-63": {
+      "number": "63",
+      "name": "Slakoth",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89297,
+          "name": "Slakoth",
+          "number": "63/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-64": {
+      "number": "64",
+      "name": "Snorunt",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89401,
+          "name": "Snorunt",
+          "number": "64/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-65": {
+      "number": "65",
+      "name": "Spheal",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89447,
+          "name": "Spheal",
+          "number": "65/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-66": {
+      "number": "66",
+      "name": "Swablu",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89656,
+          "name": "Swablu",
+          "number": "66/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-67": {
+      "number": "67",
+      "name": "Torchic",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89959,
+          "name": "Torchic",
+          "number": "67/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-68": {
+      "number": "68",
+      "name": "Trapinch",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90022,
+          "name": "Trapinch",
+          "number": "68/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-69": {
+      "number": "69",
+      "name": "Vulpix",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90440,
+          "name": "Vulpix",
+          "number": "69/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-70": {
+      "number": "70",
+      "name": "Wynaut",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90656,
+          "name": "Wynaut",
+          "number": "70/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-71": {
+      "number": "71",
+      "name": "Battle Frontier",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 83741,
+          "name": "Battle Frontier",
+          "number": "71/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-72": {
+      "number": "72",
+      "name": "Drake's Stadium",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84921,
+          "name": "Drake's Stadium",
+          "number": "72/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-73": {
+      "number": "73",
+      "name": "Energy Recycle System",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85218,
+          "name": "Energy Recycle System",
+          "number": "73/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-74": {
+      "number": "74",
+      "name": "Energy Removal 2",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85224,
+          "name": "Energy Removal 2",
+          "number": "74/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-75": {
+      "number": "75",
+      "name": "Energy Switch",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85256,
+          "name": "Energy Switch",
+          "number": "75/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-76": {
+      "number": "76",
+      "name": "Glacia's Stadium",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85751,
+          "name": "Glacia's Stadium",
+          "number": "76/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-77": {
+      "number": "77",
+      "name": "Great Ball",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85897,
+          "name": "Great Ball",
+          "number": "77/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-78": {
+      "number": "78",
+      "name": "Master Ball",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87255,
+          "name": "Master Ball",
+          "number": "78/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-79": {
+      "number": "79",
+      "name": "Phoebe's Stadium",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88010,
+          "name": "Phoebe's Stadium",
+          "number": "79/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-80": {
+      "number": "80",
+      "name": "Professor Birch",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88383,
+          "name": "Professor Birch",
+          "number": "80/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-81": {
+      "number": "81",
+      "name": "Scott",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88976,
+          "name": "Scott",
+          "number": "81/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-82": {
+      "number": "82",
+      "name": "Sidney's Stadium",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89203,
+          "name": "Sidney's Stadium",
+          "number": "82/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-83": {
+      "number": "83",
+      "name": "Steven's Advice",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|akira-miyazaki|",
+        "pokemonStamp|normal|dylan-lefavour|",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|akira-miyazaki|",
+        "pokemonStamp|normal|dylan-lefavour|",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 89568,
+          "name": "Steven's Advice",
+          "number": "83/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-84": {
+      "number": "84",
+      "name": "Claw Fossil",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84331,
+          "name": "Claw Fossil",
+          "number": "84/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-85": {
+      "number": "85",
+      "name": "Mysterious Fossil",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87665,
+          "name": "Mysterious Fossil",
+          "number": "85/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-86": {
+      "number": "86",
+      "name": "Root Fossil",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88813,
+          "name": "Root Fossil",
+          "number": "86/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-87": {
+      "number": "87",
+      "name": "Darkness Energy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84688,
+          "name": "Darkness Energy (Special)",
+          "number": "87/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-88": {
+      "number": "88",
+      "name": "Metal Energy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87361,
+          "name": "Metal Energy (Special)",
+          "number": "88/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-89": {
+      "number": "89",
+      "name": "Multi Energy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 87633,
+          "name": "Multi Energy",
+          "number": "89/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-90": {
+      "number": "90",
+      "name": "Cyclone Energy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 84541,
+          "name": "Cyclone Energy",
+          "number": "90/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-91": {
+      "number": "91",
+      "name": "Warp Energy",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "market": [
+        "normal",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 90474,
+          "name": "Warp Energy",
+          "number": "91/108",
+          "subtypes": [
+            "Normal",
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-92": {
+      "number": "92",
+      "name": "Absol ex",
+      "checklist": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|jun-hasebe|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|jun-hasebe|"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 83456,
+          "name": "Absol ex",
+          "number": "92/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-93": {
+      "number": "93",
+      "name": "Claydol ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 84340,
+          "name": "Claydol ex",
+          "number": "93/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-94": {
+      "number": "94",
+      "name": "Flygon ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85531,
+          "name": "Flygon ex",
+          "number": "94/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-95": {
+      "number": "95",
+      "name": "Metagross ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 87347,
+          "name": "Metagross ex",
+          "number": "95/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-96": {
+      "number": "96",
+      "name": "Salamence ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 88904,
+          "name": "Salamence ex",
+          "number": "96/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-97": {
+      "number": "97",
+      "name": "Shiftry ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 89161,
+          "name": "Shiftry ex",
+          "number": "97/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-98": {
+      "number": "98",
+      "name": "Skarmory ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 89247,
+          "name": "Skarmory ex",
+          "number": "98/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-99": {
+      "number": "99",
+      "name": "Walrein ex",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90471,
+          "name": "Walrein ex",
+          "number": "99/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-100": {
+      "number": "100",
+      "name": "Flareon ☆",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85503,
+          "name": "Flareon Star",
+          "number": "100/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-101": {
+      "number": "101",
+      "name": "Jolteon ☆",
+      "checklist": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|jason-klaczynski|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|jason-klaczynski|"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86351,
+          "name": "Jolteon Star",
+          "number": "101/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "ex16-102": {
+      "number": "102",
+      "name": "Vaporeon ☆",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90292,
+          "name": "Vaporeon Star",
+          "number": "102/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-103": {
+      "number": "103",
+      "name": "Grass Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85877,
+          "name": "Grass Energy",
+          "number": "103/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-104": {
+      "number": "104",
+      "name": "Fire Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85462,
+          "name": "Fire Energy",
+          "number": "104/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-105": {
+      "number": "105",
+      "name": "Water Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 90509,
+          "name": "Water Energy",
+          "number": "105/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-106": {
+      "number": "106",
+      "name": "Lightning Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 86766,
+          "name": "Lightning Energy",
+          "number": "106/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-107": {
+      "number": "107",
+      "name": "Psychic Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 88422,
+          "name": "Psychic Energy",
+          "number": "107/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "ex16-108": {
+      "number": "108",
+      "name": "Fighting Energy",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 85441,
+          "name": "Fighting Energy",
+          "number": "108/108",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1383": "EX Power Keepers",
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2282": "World Championship Decks",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "ex16-1": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-10": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-101": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|tom-roos|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-unpriced-finish: checklist pokemonStamp|holo|jason-klaczynski| is pokemonStamp|normal|jason-klaczynski|: normal → correct to World Championships Deck Non-Holo (2007 Tom Roos / 2008 Jason Klaczynski) (EX Power Keepers 101/108 Jolteon ☆ is Rare Holo Star only in boosters; no plain Non-Holo exists outside the silver-bordered, signed 2007 Tom Roos and 2008 Jason Klaczynski WCD Non-Holo prints—remove if those WCD slots already exist); reviewed-unpriced-finish: checklist normal is pokemonStamp|normal|tom-roos|: normal → correct to World Championships Deck Non-Holo (2007 Tom Roos / 2008 Jason Klaczynski) (EX Power Keepers 101/108 Jolteon ☆ is Rare Holo Star only in boosters; no plain Non-Holo exists outside the silver-bordered, signed 2007 Tom Roos and 2008 Jason Klaczynski WCD Non-Holo prints—remove if those WCD slots already exist); stamp-side-print-binding: pokemonStamp|normal|jason-klaczynski| is Normal of TCGplayer product 479792 in group 2282 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|tom-roos| is Normal of TCGplayer product 479699 in group 2282 (research-20261218-pass3)"
+    },
+    "ex16-11": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-12": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-13": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-14": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: cosmos is Holofoil of TCGplayer product 177120 in group 1840 (single)"
+    },
+    "ex16-15": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-16": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-17": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-18": {
+      "finishes": [
+        "cosmos",
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "cosmos-holo-exclusives",
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['cosmos-holo-exclusives', 'ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; cosmos-holo-exclusives: cosmos from TCGplayer products [177123]"
+    },
+    "ex16-19": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-2": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-20": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-21": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-22": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-23": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-24": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-25": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-26": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-27": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|pre-release|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|pre-release| is Normal of TCGplayer product 270475 in group 2374 (research-20261217)"
+    },
+    "ex16-28": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-29": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-3": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-30": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-31": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-32": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-33": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-34": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-35": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-36": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-37": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-38": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-39": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-4": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-40": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-41": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-42": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-43": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-44": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-45": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-46": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-47": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-48": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-49": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-5": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-50": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-51": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-52": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-53": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-54": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-55": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-56": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-57": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-58": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-59": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-6": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-60": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-61": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-62": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-63": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-64": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-65": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-66": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-67": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-68": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-69": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-7": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-70": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-71": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-72": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-73": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-74": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|paul-atanassov| is Normal of TCGplayer product 479784 in group 2282 (R1)"
+    },
+    "ex16-75": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-76": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-77": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-78": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-79": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|jeremy-scharff-kim| is Normal of TCGplayer product 479710 in group 2282 (R1)"
+    },
+    "ex16-8": {
+      "finishes": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "deck-exclusive-normal",
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['deck-exclusive-normal', 'ex-set-logo-reverse']. deck-exclusive-normal: Normal is TCGplayer product 177121 in group 1840 (Delcatty - 8/108 (EX Power Keepers)); ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-80": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-81": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|jeremy-scharff-kim| is Normal of TCGplayer product 479728 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|paul-atanassov| is Normal of TCGplayer product 479820 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|tom-roos| is Normal of TCGplayer product 479727 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|tristan-robinson| is Normal of TCGplayer product 479821 in group 2282 (R1)"
+    },
+    "ex16-82": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-83": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|akira-miyazaki|",
+        "pokemonStamp|normal|dylan-lefavour|",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|paul-atanassov|",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tristan-robinson|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|akira-miyazaki| is Normal of TCGplayer product 479734 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|dylan-lefavour| is Normal of TCGplayer product 479826 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jason-klaczynski| is Normal of TCGplayer product 479828 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|paul-atanassov| is Normal of TCGplayer product 479825 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|tristan-robinson| is Normal of TCGplayer product 479827 in group 2282 (R1)"
+    },
+    "ex16-84": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-85": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-86": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-87": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|",
+        "pokemonStamp|normal|tom-roos|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|tom-roos| is Normal of TCGplayer product 479539 in group 2282 (R1)"
+    },
+    "ex16-88": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-89": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-9": {
+      "finishes": [
+        "holo",
+        "normal",
+        "pokemonStamp|holo|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "deck-exclusive-normal",
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['deck-exclusive-normal', 'ex-set-logo-reverse']. deck-exclusive-normal: Normal is TCGplayer product 177122 in group 1840 (Gardevoir - 9/108 (EX Power Keepers)); ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|holo|set-logo|"
+    },
+    "ex16-90": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|jason-klaczynski|",
+        "pokemonStamp|normal|jeremy-scharff-kim|",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse', 'stamp-side-print-binding']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|; stamp-side-print-binding: pokemonStamp|normal|jason-klaczynski| is Normal of TCGplayer product 479775 in group 2282 (R1); stamp-side-print-binding: pokemonStamp|normal|jeremy-scharff-kim| is Normal of TCGplayer product 479538 in group 2282 (R1)"
+    },
+    "ex16-91": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|normal|set-logo|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "ex-set-logo-reverse"
+      ],
+      "reason": "Conventions ['ex-set-logo-reverse']. ex-set-logo-reverse: Reverse Holofoil lane is pokemonStamp|normal|set-logo|"
+    },
+    "ex16-92": {
+      "finishes": [
+        "holo",
+        "pokemonStamp|normal|jun-hasebe|",
+        "pokemonStamp|normal|tom-roos|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-unpriced-finish",
+        "stamp-side-print-binding"
+      ],
+      "reason": "Conventions ['reviewed-unpriced-finish', 'stamp-side-print-binding']. reviewed-unpriced-finish: checklist pokemonStamp|holo|jun-hasebe| is pokemonStamp|normal|jun-hasebe|: normal → correct to World Championships Deck Non-Holo (2007 Jun Hasebe / 2007 Tom Roos) (EX Power Keepers 92/108 Absol ex is Rare Holo ex only in boosters; no plain Non-Holo exists outside the silver-bordered, signed 2007 Jun Hasebe and 2007 Tom Roos WCD Non-Holo prints—remove if those WCD slots already exist); reviewed-unpriced-finish: checklist normal is pokemonStamp|normal|tom-roos|: normal → correct to World Championships Deck Non-Holo (2007 Jun Hasebe / 2007 Tom Roos) (EX Power Keepers 92/108 Absol ex is Rare Holo ex only in boosters; no plain Non-Holo exists outside the silver-bordered, signed 2007 Jun Hasebe and 2007 Tom Roos WCD Non-Holo prints—remove if those WCD slots already exist); stamp-side-print-binding: pokemonStamp|normal|jun-hasebe| is Normal of TCGplayer product 479512 in group 2282 (research-20261218-pass3); stamp-side-print-binding: pokemonStamp|normal|tom-roos| is Normal of TCGplayer product 479513 in group 2282 (research-20261218-pass3)"
+    }
+  }
+}

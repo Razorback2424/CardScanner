@@ -1,3 +1,44 @@
+# 2026-12-17 — Pokémon Sun & Moon, Crimson Invasion, BREAKpoint and Fates Collide certified
+
+- Owner-approved. Eight lettered alternates bind to TCGplayer Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a. Guzzlord-GX 63a, Regirock-EX 43a, Zygarde-EX 54a, N 105a, Shauna 111a and Delinquent 98b exclude their flagged Normal; Delinquent 98a and Professor Sycamore 107a keep Normal and Holo.
+- Sun & Moon 164–172 basic Energy stay outside the certificate with their reviewed finishes and the "Finishes not yet confirmed" note. The certifier and the app's consistency test skip only a reviewed basic Energy whose name matches its checklist card; any other overlap is still refused.
+- On the same capture, the replay closed 17 rows and opened none (601 → 584). That makes 65 certified sets. Against what the app showed, no finish is removed; 12 cards gain a Normal from the existing deck-exclusive convention. Certifier 96, replay 8, v2 17 and 573 app tests passed.
+
+# 2026-12-17 — Pokémon Fossil and Brilliant Stars Trainer Gallery certified
+
+- Owner-approved. Zapdos 15 keeps one Unlimited cosmos slot (Thunderstorm theme deck, Miscellaneous product `254761`, Holofoil). Aerodactyl 1 keeps cosmos and starlight in 1st Edition only (prerelease, WoTC Promo product `154998`, 1st Edition Holofoil). Trainer Gallery TG24 and TG26 lose their reverse slots.
+- On the same capture, the replay closed 5 rows and opened none (606 → 601). Fossil now has print-run certificates for both editions, and the Trainer Gallery certifies all 30 cards. That makes 61 certified sets plus three print-run sets.
+- The replay now lets one approved product back several finishes of a card, never the same finish twice. Aerodactyl's two slots share one listing that cannot tell them apart, and the slots don't mention the prerelease stamp. Replay 8, v2 17 and certifier 92 tests passed.
+
+# 2026-12-17 — Pokémon Brilliant Stars Trainer Gallery group link
+
+- Owner-approved: `swsh9tg` now compares only TCGplayer group 3020 ("SWSH09: Brilliant Stars Trainer Gallery"), the same pattern as the certified Astral Radiance, Lost Origin and Silver Tempest galleries. Code matching had also linked the main Brilliant Stars group.
+- On the same capture, the 31 ambiguous-group rows closed. Two rows opened in their place: the checklist lists reverse for Acerola's Premonition TG24 and Gloria TG26, but the market sells only holo. Net 635 → 606. The set certifies once research settles those two reverse slots. Certifier tests: 92 OK.
+
+# 2026-12-17 — Pokémon Fossil W-stamped Kabuto
+
+- Owner-approved: Kabuto 50's W-stamp slot is the Unlimited Top Deck Magazine promo, proven by WoTC Promo product `123631` ("Kabuto [W Stamped]", 50/62, Normal lane). The 1st Edition W-stamp slot is removed because the card carries no 1st Edition symbol.
+- The print-run replay now accepts reviewed products from another TCGplayer group and removals limited to one print run. It still re-checks each product's title, number and lane against the capture. On the same capture, 1 row closed, 0 opened, and no certificate changed.
+- Fossil's three remaining rows are the Aerodactyl 1 and Zapdos 15 cosmos cards, deferred. All 116 focused replay, v2 and certifier tests passed.
+
+# 2026-12-17 — Pokémon Fossil galaxy removal
+
+- Removed the checklist's set-wide `galaxy` finish from 61 Fossil cards in both print runs (all but Kabuto 50, which has none), per collector research: Fossil printed holo 1–15 and non-holo 16–62 only, and Bulbapedia's 1–15 cosmos holos are staff test prints. The decision is recorded in `reviewed-print-run-products.json`, and the print-run replay drops a finish only while no market lane sells it.
+- On the same capture, the replay closed 59 rows, opened zero, and changed no certificate. Fossil still has four open rows: Aerodactyl 1 (cosmos, starlight), Zapdos 15 (cosmos), Kabuto 50 (WotC stamp), and the set's three unclaimed products.
+- Print-run certificates now record removals as `slotChanges`, which the v2 validator checks against the checklist. All 113 focused replay, v2 and certifier tests passed.
+
+# 2026-12-17 — Pokémon XY, Unseen Forces Unown and MEE Energy certification
+
+- The owner-approved replay on `reconcile/catalog-certification-20261217` changed Pokémon from 904 to 694 open rows. XY closed 149, the Unown subset closed 29, its parent set closed 28 duplicate marketplace exceptions, and MEE closed 4. XY, the 28-card Unown Collection, and MEE Basic Energies certified. Every other ledger row and all prior certificates matched the baseline.
+- Vivillon now certifies both `17/146` artwork IDs with holo and reverse finishes. Meadow retains its separately documented Cosmos Holo. The Unown subset requires exact `/28` letters or punctuation and matching titles inside the shared EX Unseen Forces group.
+- The four stamped deck Energies certify as Reverse Holo while their exact products keep the vendor's `Holofoil` price lane. The unsigned Pokémon v2 candidate with reviewed market mappings built successfully.
+
+# 2026-12-17 — Pokémon White Flare and 30th Celebration Energy
+
+- On `reconcile/catalog-certification-20261217` at base `9b5637d8`, the owner-approved non-holo Fossil Museum Archeops certified all 173 numbered White Flare cards. TCGCSV product `695136` keeps its `Normal` lane.
+- Eight exact 30th Celebration Basic Energy matches closed eight checklist rows and eight unmatched product rows. The combined replay moved Pokémon from 921 to 904 open rows with zero opened. Four stamped Energy products still need distinct slots and exact vendor lane bindings.
+- The 90 focused certification tests and lossless Pokémon v2 check passed. The app test build stopped during signed seed generation because the branch evidence differs from the published hosted manifest.
+
 # 2026-12-15 — Magic double-sided token product evidence
 
 - Replayed the hash-pinned December 3 captures. Certified 105 disjoint physical pairs, closing 210 of 2,903 `noMarketplaceID` rows. Another 1,121 rows now record candidate products for pair review.

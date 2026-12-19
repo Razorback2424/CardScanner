@@ -1,0 +1,157 @@
+{
+  "game": "pokemon",
+  "batch": "30th Celebration Basic Energy exact product matches",
+  "capture": "79dba24dddd03ea39918, TCGCSV group 24461",
+  "replay": {
+    "openBefore": 920,
+    "openAfter": 904,
+    "closedChecklistRows": 8,
+    "closedMarketplaceRows": 8,
+    "openedRows": 0,
+    "certifiedSets": []
+  },
+  "records": [
+    {
+      "identity": "tcgplayer:713248",
+      "name": "Basic Grass Energy",
+      "product": {
+        "group": 24461,
+        "id": 713248,
+        "title": "Basic Grass Energy - 009 (30th Celebration)",
+        "number": "009",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713248",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713249",
+      "name": "Basic Fire Energy",
+      "product": {
+        "group": 24461,
+        "id": 713249,
+        "title": "Basic Fire Energy - 010 (30th Celebration)",
+        "number": "010",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713249",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713250",
+      "name": "Basic Water Energy",
+      "product": {
+        "group": 24461,
+        "id": 713250,
+        "title": "Basic Water Energy - 011 (30th Celebration)",
+        "number": "011",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713250",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713251",
+      "name": "Basic Lightning Energy",
+      "product": {
+        "group": 24461,
+        "id": 713251,
+        "title": "Basic Lightning Energy - 012 (30th Celebration)",
+        "number": "012",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713251",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713252",
+      "name": "Basic Psychic Energy",
+      "product": {
+        "group": 24461,
+        "id": 713252,
+        "title": "Basic Psychic Energy - 013 (30th Celebration)",
+        "number": "013",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713252",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713253",
+      "name": "Basic Fighting Energy",
+      "product": {
+        "group": 24461,
+        "id": 713253,
+        "title": "Basic Fighting Energy - 014 (30th Celebration)",
+        "number": "014",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713253",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713254",
+      "name": "Basic Darkness Energy",
+      "product": {
+        "group": 24461,
+        "id": 713254,
+        "title": "Basic Darkness Energy - 015 (30th Celebration)",
+        "number": "015",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713254",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    },
+    {
+      "identity": "tcgplayer:713255",
+      "name": "Basic Metal Energy",
+      "product": {
+        "group": 24461,
+        "id": 713255,
+        "title": "Basic Metal Energy - 016 (30th Celebration)",
+        "number": "016",
+        "lane": "Holofoil"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/713255",
+        "https://bulbapedia.bulbagarden.net/wiki/30th_Celebration_(TCG)",
+        "https://chasesociety.com/news/whats-inside-a-30th-celebration-pack"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "held": [
+    {"identity": "mee-002", "productID": 729817, "vendorLane": "Holofoil", "physicalFinish": "30th Anniversary stamped Reverse Holo", "reason": "Requires a distinct stamped slot and an exact vendor-lane binding.", "confidence": "high", "sources": ["https://www.tcgplayer.com/product/729817", "https://bulbapedia.bulbagarden.net/wiki/MEE_Basic_Energies_(TCG)", "https://www.pokejoelcollectables.com/product-page/all-4-mee-holo-30th-celebration-stamped-energy-from-30th-celebration-ex-decks"]},
+    {"identity": "mee-004", "productID": 729816, "vendorLane": "Holofoil", "physicalFinish": "30th Anniversary stamped Reverse Holo", "reason": "Requires a distinct stamped slot and an exact vendor-lane binding.", "confidence": "high", "sources": ["https://www.tcgplayer.com/product/729816", "https://bulbapedia.bulbagarden.net/wiki/MEE_Basic_Energies_(TCG)", "https://www.pokejoelcollectables.com/product-page/all-4-mee-holo-30th-celebration-stamped-energy-from-30th-celebration-ex-decks"]},
+    {"identity": "mee-005", "productID": 729818, "vendorLane": "Holofoil", "physicalFinish": "30th Anniversary stamped Reverse Holo", "reason": "Requires a distinct stamped slot and an exact vendor-lane binding.", "confidence": "high", "sources": ["https://www.tcgplayer.com/product/729818", "https://bulbapedia.bulbagarden.net/wiki/MEE_Basic_Energies_(TCG)", "https://www.pokejoelcollectables.com/product-page/all-4-mee-holo-30th-celebration-stamped-energy-from-30th-celebration-ex-decks"]},
+    {"identity": "mee-007", "productID": 729815, "vendorLane": "Holofoil", "physicalFinish": "30th Anniversary stamped Reverse Holo", "reason": "Requires a distinct stamped slot and an exact vendor-lane binding.", "confidence": "high", "sources": ["https://www.tcgplayer.com/product/729815", "https://bulbapedia.bulbagarden.net/wiki/MEE_Basic_Energies_(TCG)", "https://www.pokejoelcollectables.com/product-page/all-4-mee-holo-30th-celebration-stamped-energy-from-30th-celebration-ex-decks"]}
+  ]
+}

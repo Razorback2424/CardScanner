@@ -4168,7 +4168,7 @@ enum PokemonMasterSetDefinition {
         return cards.compactMap { original in
             guard original.game == .pokemon, let variant = original.masterSetVariant else { return original }
             let siblings = groups[original.providerID] ?? []
-            let certified = PokemonFinishCoverage.variants(cardID: original.providerID) != nil
+            let certified = PokemonFinishCoverage.variants(cardID: original.providerID, setID: original.setID) != nil
             if !certified, variant == .reverse, siblings.contains(where: {
                 $0.masterSetVariant.map { isPackReversePattern($0, setProviderID: original.setID.providerID) } == true
             }) { return nil }

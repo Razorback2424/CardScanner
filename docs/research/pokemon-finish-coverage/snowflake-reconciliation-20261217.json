@@ -1,0 +1,34 @@
+{
+  "game": "pokemon",
+  "batch": "Holiday Calendar snowflake finishes and Fossil Museum review",
+  "capture": "Retained TCGCSV capture 79dba24dddd03ea39918, group 2374, checked against the December 16 group refresh",
+  "appliedEvidence": "../../../publisher/pokemon-finish-conventions.json",
+  "convention": "reviewed-snowflake-finish",
+  "closed": ["sv02-046", "sv02-053", "sv02-058", "sv04-037", "sv04-045", "sv06-062", "sv08-047", "sv09-032", "swsh10-125", "swsh12-049", "swsh6-10", "swsh6-32", "swsh7-43", "swsh8-84"],
+  "certifiedSets": ["swsh6", "swsh7", "swsh8"],
+  "fossilMuseumReplay": {"openBefore": 921, "openAfter": 920, "closed": ["sv10.5w-051"], "opened": [], "certifiedSets": ["sv10.5w"]},
+  "records": [
+    {
+      "identity": "sv03.5-025",
+      "name": "Pikachu",
+      "disposition": "Snowflake finish verified. The separate Pokémon Together slot remains unresolved.",
+      "sources": ["https://www.tcgplayer.com/product/650942", "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Collection_151_25)"],
+      "confidence": "high"
+    },
+    {
+      "identity": "sv03.5-133",
+      "name": "Eevee",
+      "disposition": "Snowflake finish verified. The separate Pokémon Together slot remains unresolved.",
+      "sources": ["https://www.tcgplayer.com/product/650951", "https://bulbapedia.bulbagarden.net/wiki/Eevee_(Collection_151_133)"],
+      "confidence": "high"
+    },
+    {
+      "identity": "sv10.5w-051",
+      "name": "Archeops",
+      "product": {"group": 2374, "id": 695136, "title": "Archeops - 051 (Fossil Museum Exclusive)", "number": "051/086", "lane": "Normal"},
+      "disposition": "Owner-approved non-holo Fossil Museum stamp. The stamped slab scan for CGC 6199429029 shows no foil bands. The unstamped White Flare comparison scan shows bands and its CGC label specifies Holo. Fanatics uses Holo in the stamped auction title. Retain TCGplayer's Normal lane for 695136.",
+      "sources": ["https://www.fieldmuseum.org/about/press/pokemon-reveals-new-merchandise-for-upcoming-pokemon-fossil-museum-exhibition", "https://cdn-vault.fanaticscollect.com/2026/7/31/wr/06/large/v5388818_2021073010383754R_43.jpg", "https://cdn-vault.fanaticscollect.com/2026/11/27/kb/1/small/v7448909_20261127050547104M_139.jpg", "https://www.gemrate.com/player?category=tcg-cards&grader=cgc&player=Archeops", "https://pennysleeve.app/distributions/fossil-museum", "https://tcgcsv.com/tcgplayer/3/2374/prices"],
+      "confidence": "high"
+    }
+  ]
+}

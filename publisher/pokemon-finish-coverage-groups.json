@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "purpose": "Reviewed set-to-TCGCSV-group links for the batch finish certifier. Used only where the audit's PROMO_SETS and exact group name or code matches find no group or several. Each link pins the exact group name; a renamed or missing group stops the batch. A link only chooses which market inventory is compared: every certification gate still applies. A subset group adds one numbered subset sold in a second group, limited to its collector-number prefix.",
+  "purpose": "Reviewed set-to-TCGCSV-group links for the batch finish certifier. Used only where the audit's PROMO_SETS and exact group name or code matches find no group or several. Each link pins the exact group name; a renamed or missing group stops the batch. A link only chooses which market inventory is compared: every certification gate still applies. A subset group adds one numbered subset sold in a second group, limited to its collector-number prefix. A product subset links a set sold inside a shared group to the exact product IDs a reviewer named. A duplicate set is a provider-only copy whose every card is another set's card with the same name and number; it is not certified.",
   "links": [
     {"setID": "bw1", "groupID": 1400, "groupName": "Black and White", "reason": "Code BLW is shared with BW Trainer Kit: Excadrill & Zoroark; the main set group is the exact series name."},
     {"setID": "bw11", "groupID": 1409, "groupName": "Legendary Treasures", "reason": "Code LTR is shared with the Radiant Collection subset group; the main set group carries the exact set name."},
     {"setID": "col1", "groupID": 1415, "groupName": "Call of Legends", "reason": "Code CL is shared with Trading Card Game Classic; the group name is exact."},
     {"setID": "ex7", "groupID": 1428, "groupName": "EX Team Rocket Returns", "reason": "Code RR is shared with Rising Rivals; TCGplayer prefixes EX-era sets with EX."},
+    {"setID": "exu", "groupID": 1398, "groupName": "EX Unseen Forces", "reason": "Owner-approved subset of 28 exact Unown A–Z, ! and ? products numbered /28. The certifier routes only these numbers and matching titles from the shared group."},
     {"setID": "pl2", "groupID": 1367, "groupName": "Rising Rivals", "reason": "Code RR is shared with EX Team Rocket Returns; the group name is exact."},
     {"setID": "g1", "groupID": 1728, "groupName": "Generations", "reason": "Code GEN is shared with the Radiant Collection subset group; the main set group carries the exact set name."},
     {"setID": "swsh12.5gg", "groupID": 17689, "groupName": "SWSH: Crown Zenith: Galarian Gallery", "reason": "The Galarian Gallery subset has its own group; code CRZ is shared with the main Crown Zenith group."},
@@ -26,6 +27,7 @@
       ]
     },
     {"setID": "swsh5", "groupID": 2765, "groupName": "SWSH05: Battle Styles", "reason": "Code BST also names EX Battle Stadium; the SWSH05 group carries the exact set name."},
+    {"setID": "swsh9tg", "groupID": 3020, "groupName": "SWSH09: Brilliant Stars Trainer Gallery", "reason": "Owner-approved 2026-12-17: TCGplayer sells the 30-card Trainer Gallery in its own group (BRS:TG), as for the certified Astral Radiance, Lost Origin and Silver Tempest galleries; code matching also links the main Brilliant Stars group (2948)."},
     {"setID": "xy9", "groupID": 1701, "groupName": "XY - BREAKpoint", "reason": "Code BKP is shared with Burger King Promos; TCGplayer prefixes XY sets with 'XY - '."},
     {"setID": "cel25cc", "groupID": 2931, "groupName": "Celebrations: Classic Collection", "reason": "TCGplayer names the subset 'Celebrations: Classic Collection' with code CCC."},
     {"setID": "sm1", "groupID": 1863, "groupName": "SM Base Set", "reason": "TCGplayer names Sun & Moon 'SM Base Set' with code SM01."},
@@ -48,9 +50,11 @@
     {"setID": "bw11", "groupID": 1465, "groupName": "Legendary Treasures: Radiant Collection", "numberPrefix": "RC", "reason": "TCGdex keeps the 25-card Radiant Collection (RC1-RC25) inside Legendary Treasures; TCGplayer sells it in its own group. Only RC-numbered products are added, and a number sold in both groups stops the set."},
     {"setID": "g1", "groupID": 1729, "groupName": "Generations: Radiant Collection", "numberPrefix": "RC", "reason": "TCGdex keeps the 32-card Radiant Collection (RC1-RC32) inside Generations; TCGplayer sells it in its own group. Only RC-numbered products are added, and a number sold in both groups stops the set."}
   ],
-  "unlinked": [
-    {"setID": "exu", "reason": "TCGplayer lists the Unown Collection inside 'EX Unseen Forces' (group 1398, shared with ex10) as 'Unown (A)' with number A/28. Linking needs a per-set product filter and a letter-number name rule, so it stays open."},
-    {"setID": "fut2020", "reason": "TCGplayer files the five Futsal promos inside 'Miscellaneous Cards & Products'. A whole-group comparison would ledger thousands of foreign products; it needs a group-subset capture format."},
-    {"setID": "xya", "reason": "The six Yellow A alternates are split across 'Alternate Art Promos' and their own set groups (for example Trainers' Mail 92a in XY - Roaring Skies), so no single group holds the set."}
+  "productSubsets": [
+    {"setID": "fut2020", "groupID": 2374, "groupName": "Miscellaneous Cards & Products", "productIDs": [223760, 223761, 227413, 248015, 248016], "reason": "TCGplayer files the five Futsal promos inside 'Miscellaneous Cards & Products' (Pikachu, Eevee, Grookey, Scorbunny and Sobble on the Ball, numbered 001/005-005/005). Only these five products are compared; a missing or extra listing stops the set. Owner research Pass 3 (high confidence), approved by Sean 2026-12-18."}
+  ],
+  "unlinked": [],
+  "duplicateSets": [
+    {"setID": "xya", "cards": {"xya-24a": "xy4-24a", "xya-28a": "g1-28a", "xya-54a": "xy10-54a", "xya-55a": "xy3-55a", "xya-92a": "xy6-92a", "xya-107a": "xy9-107a"}, "reason": "TCGdex lists the six English Yellow A alternates twice: as 'a' cards in their own sets (g1, xy3, xy4, xy6, xy9, xy10) and again in this provider-only set. The 'a' cards are certified with their sets; this copy is not certified.", "approval": "Sean approved 2026-12-18: drop xya as a duplicate of the base-set 'a' cards"}
   ]
 }

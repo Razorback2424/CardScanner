@@ -1,0 +1,56 @@
+{
+  "game": "pokemon",
+  "batch": "EX Dragon prerelease binding and market refresh",
+  "capture": "Retained TCGCSV capture 79dba24dddd03ea39918, with a separate group 1376 replay against build 2026-12-16T20:06:25+0000 using captures/tcgcsv/2026-12-16/",
+  "records": [
+    {
+      "type": "single",
+      "identity": "ex3-32",
+      "name": "Gyarados",
+      "printed": "32/97",
+      "slot": "pokemonStamp|normal|pre-release|",
+      "product": {"group": 1423, "id": 239090, "title": "Gyarados - 32/97 (Prerelease)", "lane": "Normal"},
+      "captureCheck": "Retained products and prices confirm the stamp, full collector number, and single Normal lane.",
+      "change": "Bind the existing prerelease slot to product 239090.",
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1423/products",
+        "https://tcgcsv.com/tcgplayer/3/1423/prices",
+        "https://bulbapedia.bulbagarden.net/wiki/Gyarados_(EX_Dragon_32)",
+        "https://pokumon.com/card/gyarados-32-97-ex-dragon-prerelease-special-print/"
+      ],
+      "confidence": "high",
+      "recommend": "apply"
+    },
+    {
+      "type": "captureRefresh",
+      "identity": "ex3-88",
+      "name": "TV Reporter",
+      "printed": "88/97",
+      "slot": "reverse",
+      "product": {"group": 1376, "id": 90083, "title": "TV Reporter", "lane": "Reverse Holofoil"},
+      "captureCheck": "The refreshed group contains both Normal and Reverse Holofoil for product 90083. The start and end build markers match.",
+      "change": "Replay the restored Reverse Holofoil lane against the existing checklist slot.",
+      "sources": [
+        "https://tcgcsv.com/tcgplayer/3/1376/products",
+        "https://tcgcsv.com/tcgplayer/3/1376/prices",
+        "https://bulbapedia.bulbagarden.net/wiki/TV_Reporter_(EX_Dragon_88)",
+        "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/dragon_checklist.pdf"
+      ],
+      "confidence": "high",
+      "recommend": "apply"
+    }
+  ],
+  "expected": {
+    "closed": 2,
+    "opened": 0,
+    "otherRowsChanged": 0,
+    "certifiedSets": 0,
+    "remainingEXDragonRows": 2
+  },
+  "refreshSHA256": {
+    "3-1376-products.json": "219333c5fef2921488a52120b867cf99ccf716746e50e4430d910e11778b0128",
+    "3-1376-prices.json": "be95ba56092b65341a910893f71ff6e9a432a9c8348576bca8e5c86e441f543d",
+    "last-updated-start.txt": "38903a2bfc8939a990d0df055254f05abcca8aee12ca68b5377995cbe32f3073",
+    "last-updated-end.txt": "38903a2bfc8939a990d0df055254f05abcca8aee12ca68b5377995cbe32f3073"
+  }
+}

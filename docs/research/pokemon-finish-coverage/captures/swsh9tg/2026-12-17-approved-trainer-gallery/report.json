@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-17-approved-trainer-gallery",
+  "setID": "swsh9tg",
+  "setName": "Brilliant Stars Trainer Gallery",
+  "tcgplayerGroupID": 3020,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-17T14:47:16+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/804424ac7f267475.json": "1e3b8bc7827522595021810357d554c07a36a777a70df084c43302ebbbec779b"
+  },
+  "finishEvidenceSHA256": "628240e19c9053895c4f0c5dba13733ac8332ac2b5f7505f33fc7450f3e94cc0",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/3020/products",
+      "sha256": "ef6f11ceb40f424a0aa89452c97bec339e0d8f6d53346acd8d134d33de8ea137"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/3020/prices",
+      "sha256": "718e7784de846afb317f7692f11277206f4301c53902fef90d1dacd792cea2b3"
+    }
+  },
+  "cards": {
+    "swsh9tg-TG01": {
+      "number": "TG01",
+      "name": "Flareon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264210,
+          "name": "Flareon",
+          "number": "TG01/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG02": {
+      "number": "TG02",
+      "name": "Vaporeon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264211,
+          "name": "Vaporeon",
+          "number": "TG02/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG03": {
+      "number": "TG03",
+      "name": "Octillery",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264212,
+          "name": "Octillery",
+          "number": "TG03/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG04": {
+      "number": "TG04",
+      "name": "Jolteon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264213,
+          "name": "Jolteon",
+          "number": "TG04/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG05": {
+      "number": "TG05",
+      "name": "Zekrom",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264205,
+          "name": "Zekrom",
+          "number": "TG05/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG06": {
+      "number": "TG06",
+      "name": "Dusknoir",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264214,
+          "name": "Dusknoir",
+          "number": "TG06/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG07": {
+      "number": "TG07",
+      "name": "Dedenne",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264215,
+          "name": "Dedenne",
+          "number": "TG07/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG08": {
+      "number": "TG08",
+      "name": "Alcremie",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264216,
+          "name": "Alcremie",
+          "number": "TG08/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG09": {
+      "number": "TG09",
+      "name": "Ariados",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264204,
+          "name": "Ariados",
+          "number": "TG09/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG10": {
+      "number": "TG10",
+      "name": "Houndoom",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264217,
+          "name": "Houndoom",
+          "number": "TG10/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG11": {
+      "number": "TG11",
+      "name": "Eevee",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264218,
+          "name": "Eevee",
+          "number": "TG11/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG12": {
+      "number": "TG12",
+      "name": "Oranguru",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264219,
+          "name": "Oranguru",
+          "number": "TG12/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG13": {
+      "number": "TG13",
+      "name": "Boltund V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264202,
+          "name": "Boltund V",
+          "number": "TG13/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG14": {
+      "number": "TG14",
+      "name": "Sylveon V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264209,
+          "name": "Sylveon V",
+          "number": "TG14/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG15": {
+      "number": "TG15",
+      "name": "Sylveon VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264208,
+          "name": "Sylveon VMAX",
+          "number": "TG15/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG16": {
+      "number": "TG16",
+      "name": "Mimikyu V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264221,
+          "name": "Mimikyu V",
+          "number": "TG16/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG17": {
+      "number": "TG17",
+      "name": "Mimikyu VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264222,
+          "name": "Mimikyu VMAX",
+          "number": "TG17/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG18": {
+      "number": "TG18",
+      "name": "Single Strike Urshifu V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264224,
+          "name": "Single Strike Urshifu V",
+          "number": "TG18/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG19": {
+      "number": "TG19",
+      "name": "Single Strike Urshifu VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264225,
+          "name": "Single Strike Urshifu VMAX",
+          "number": "TG19/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG20": {
+      "number": "TG20",
+      "name": "Rapid Strike Urshifu V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264226,
+          "name": "Rapid Strike Urshifu V",
+          "number": "TG20/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG21": {
+      "number": "TG21",
+      "name": "Rapid Strike Urshifu VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264227,
+          "name": "Rapid Strike Urshifu VMAX",
+          "number": "TG21/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG22": {
+      "number": "TG22",
+      "name": "Umbreon V",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264207,
+          "name": "Umbreon V",
+          "number": "TG22/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG23": {
+      "number": "TG23",
+      "name": "Umbreon VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264206,
+          "name": "Umbreon VMAX",
+          "number": "TG23/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG24": {
+      "number": "TG24",
+      "name": "Acerola's Premonition",
+      "checklist": [
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264228,
+          "name": "Acerola's Premonition",
+          "number": "TG24/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "swsh9tg-TG25": {
+      "number": "TG25",
+      "name": "Café Master",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264203,
+          "name": "Cafe Master",
+          "number": "TG25/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG26": {
+      "number": "TG26",
+      "name": "Gloria",
+      "checklist": [
+        "holo",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "reverse"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264229,
+          "name": "Gloria",
+          "number": "TG26/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "swsh9tg-TG27": {
+      "number": "TG27",
+      "name": "Rapid Strike Style Mustard",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264230,
+          "name": "Rapid Strike Style Mustard",
+          "number": "TG27/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG28": {
+      "number": "TG28",
+      "name": "Single Strike Style Mustard",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264231,
+          "name": "Single Strike Style Mustard",
+          "number": "TG28/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG29": {
+      "number": "TG29",
+      "name": "Single Strike Urshifu VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264232,
+          "name": "Single Strike Urshifu VMAX (Secret)",
+          "number": "TG29/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "swsh9tg-TG30": {
+      "number": "TG30",
+      "name": "Rapid Strike Urshifu VMAX",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 264234,
+          "name": "Rapid Strike Urshifu VMAX (Secret)",
+          "number": "TG30/TG30",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "3020": "SWSH09: Brilliant Stars Trainer Gallery",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "swsh9tg-TG24": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal']. reviewed-checklist-removal: reverse removed: Bulbapedia and Pokellector list only the holo Trainer Gallery print of Acerola's Premonition; the reverse holos belong to the main-set card. TCGplayer group 3020 sells it in the Holofoil lane only."
+    },
+    "swsh9tg-TG26": {
+      "finishes": [
+        "holo"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal']. reviewed-checklist-removal: reverse removed: Bulbapedia and Pokellector list only the holo Trainer Gallery print of Gloria; the reverse holos belong to the main-set card. TCGplayer group 3020 sells it in the Holofoil lane only."
+    }
+  }
+}

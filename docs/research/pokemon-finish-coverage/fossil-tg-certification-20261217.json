@@ -1,0 +1,155 @@
+{
+ "game": "pokemon",
+ "batch": "Fossil cosmos promos and Brilliant Stars Trainer Gallery reverse slots",
+ "capture": "79dba24dddd03ea39918",
+ "approval": "Sean approved 2026-12-17",
+ "replay": {
+  "openBefore": 606,
+  "openAfter": 601,
+  "closedRows": 5,
+  "openedRows": 0,
+  "certifiedSets": [
+   "base3",
+   "swsh9tg"
+  ],
+  "finalLedgerSHA256": "3b13c26bea2c47c60d53e6a452c2b88c2d42ce4815ec51cdccfdd2ea6905d905"
+ },
+ "records": {
+  "base3": {
+   "firstEdition": {
+    "base3-1": {
+     "number": "1",
+     "name": "Aerodactyl",
+     "required": [
+      "cosmos",
+      "holo",
+      "starlight"
+     ],
+     "products": [
+      [
+       44418,
+       "1st Edition Holofoil",
+       "holo"
+      ],
+      [
+       154998,
+       "1st Edition Holofoil",
+       "cosmos"
+      ],
+      [
+       154998,
+       "1st Edition Holofoil",
+       "starlight"
+      ]
+     ],
+     "sidePrints": [
+      {
+       "group": 1418,
+       "productId": 154998,
+       "lane": "1st Edition Holofoil",
+       "finish": "cosmos"
+      },
+      {
+       "group": 1418,
+       "productId": 154998,
+       "lane": "1st Edition Holofoil",
+       "finish": "starlight"
+      }
+     ],
+     "removed": [
+      "galaxy"
+     ],
+     "confidence": "high"
+    },
+    "base3-15": {
+     "number": "15",
+     "name": "Zapdos",
+     "required": [
+      "holo"
+     ],
+     "products": [
+      [
+       44424,
+       "1st Edition Holofoil",
+       "holo"
+      ]
+     ],
+     "removed": [
+      "cosmos",
+      "galaxy"
+     ],
+     "confidence": "high"
+    }
+   },
+   "unlimited": {
+    "base3-1": {
+     "number": "1",
+     "name": "Aerodactyl",
+     "required": [
+      "holo"
+     ],
+     "products": [
+      [
+       44418,
+       "Unlimited Holofoil",
+       "holo"
+      ]
+     ],
+     "removed": [
+      "cosmos",
+      "galaxy",
+      "starlight"
+     ],
+     "confidence": "high"
+    },
+    "base3-15": {
+     "number": "15",
+     "name": "Zapdos",
+     "required": [
+      "cosmos",
+      "holo"
+     ],
+     "products": [
+      [
+       44424,
+       "Unlimited Holofoil",
+       "holo"
+      ],
+      [
+       254761,
+       "Holofoil",
+       "cosmos"
+      ]
+     ],
+     "sidePrints": [
+      {
+       "group": 2374,
+       "productId": 254761,
+       "lane": "Holofoil",
+       "finish": "cosmos"
+      }
+     ],
+     "removed": [
+      "galaxy"
+     ],
+     "confidence": "high"
+    }
+   }
+  },
+  "swsh9tg": {
+   "removed": {
+    "swsh9tg-TG24": [
+     "reverse"
+    ],
+    "swsh9tg-TG26": [
+     "reverse"
+    ]
+   },
+   "evidence": "captures/swsh9tg/2026-12-17-approved-trainer-gallery/report.json"
+  }
+ },
+ "caveats": [
+  "Aerodactyl's cosmos and starlight slots share one TCGplayer listing that cannot tell them apart",
+  "Aerodactyl's slots carry no prerelease stamp label; relabeling needs a checklist change"
+ ]
+}

@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "mfb",
+  "setName": "My First Battle",
+  "tcgplayerGroupID": 23330,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:11:52+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/633487da9a137faa.json": "e96b6fc02da6dee945dc33f5d08e0716a54b6060294b3349e43cbf6f51165c2e"
+  },
+  "finishEvidenceSHA256": "9613d9c82ed6f8bce65cd4b62a30c951d8325ff44e5cb28af8a3038de8fe61de",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/23330/products",
+      "sha256": "52fe960507d73ce882c25194aa6dc8d05988336b9c15d5c97b1e79c6b65131a6"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/23330/prices",
+      "sha256": "284aa6e25d200caa127bef6939df8204ee5cc610477fdd3c2f3399e6f092eeed"
+    }
+  },
+  "cards": {
+    "mfb-1": {
+      "number": "1",
+      "name": "Bulbasaur",
+      "checklist": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "market": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "products": [
+        {
+          "productId": 523984,
+          "name": "Bulbasaur (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 523985,
+          "name": "Bulbasaur",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-2": {
+      "number": "2",
+      "name": "Ivysaur",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524007,
+          "name": "Ivysaur",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-3": {
+      "number": "3",
+      "name": "Oddish",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524008,
+          "name": "Oddish",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-4": {
+      "number": "4",
+      "name": "Gloom",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524010,
+          "name": "Gloom",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-5": {
+      "number": "5",
+      "name": "Exeggcute",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524013,
+          "name": "Exeggcute",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-6": {
+      "number": "6",
+      "name": "Exeggutor",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524015,
+          "name": "Exeggutor",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-7": {
+      "number": "7",
+      "name": "Scyther",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524016,
+          "name": "Scyther",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-8": {
+      "number": "8",
+      "name": "Grass Energy",
+      "checklist": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "market": [
+        "pokemonStamp|normal|bulbasaur,pokeball|blue-border",
+        "pokemonStamp|normal|bulbasaur|"
+      ],
+      "products": [
+        {
+          "productId": 524038,
+          "name": "Basic Grass Energy",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 532088,
+          "name": "Basic Grass Energy (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-9": {
+      "number": "9",
+      "name": "Charmander",
+      "checklist": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "market": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "products": [
+        {
+          "productId": 524082,
+          "name": "Charmander",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524084,
+          "name": "Charmander (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-10": {
+      "number": "10",
+      "name": "Charmeleon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524085,
+          "name": "Charmeleon",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-11": {
+      "number": "11",
+      "name": "Vulpix",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524087,
+          "name": "Vulpix",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-12": {
+      "number": "12",
+      "name": "Ninetales",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524091,
+          "name": "Ninetales",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-13": {
+      "number": "13",
+      "name": "Growlithe",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524092,
+          "name": "Growlithe",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-14": {
+      "number": "14",
+      "name": "Arcanine",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524094,
+          "name": "Arcanine",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-15": {
+      "number": "15",
+      "name": "Magmar",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524097,
+          "name": "Magmar",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-16": {
+      "number": "16",
+      "name": "Fire Energy",
+      "checklist": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "market": [
+        "pokemonStamp|normal|charmander,pokeball|blue-border",
+        "pokemonStamp|normal|charmander|"
+      ],
+      "products": [
+        {
+          "productId": 524039,
+          "name": "Basic Fire Energy",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 532087,
+          "name": "Basic Fire Energy (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-17": {
+      "number": "17",
+      "name": "Pikachu",
+      "checklist": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "market": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "products": [
+        {
+          "productId": 524060,
+          "name": "Pikachu",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524061,
+          "name": "Pikachu (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-18": {
+      "number": "18",
+      "name": "Raichu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524062,
+          "name": "Raichu",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-19": {
+      "number": "19",
+      "name": "Magnemite",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524063,
+          "name": "Magnemite",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-20": {
+      "number": "20",
+      "name": "Magneton",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524064,
+          "name": "Magneton",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-21": {
+      "number": "21",
+      "name": "Voltorb",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524065,
+          "name": "Voltorb",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-22": {
+      "number": "22",
+      "name": "Electrode",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524066,
+          "name": "Electrode",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-23": {
+      "number": "23",
+      "name": "Electabuzz",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524068,
+          "name": "Electabuzz",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-24": {
+      "number": "24",
+      "name": "Lightning Energy",
+      "checklist": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "market": [
+        "pokemonStamp|normal|pikachu,pokeball|blue-border",
+        "pokemonStamp|normal|pikachu|"
+      ],
+      "products": [
+        {
+          "productId": 524040,
+          "name": "Basic Lightning Energy",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 532090,
+          "name": "Basic Lightning Energy (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-25": {
+      "number": "25",
+      "name": "Squirtle",
+      "checklist": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "market": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "products": [
+        {
+          "productId": 524046,
+          "name": "Squirtle (Blue Border)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524047,
+          "name": "Squirtle",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-26": {
+      "number": "26",
+      "name": "Wartortle",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524048,
+          "name": "Wartortle",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-27": {
+      "number": "27",
+      "name": "Poliwag",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524052,
+          "name": "Poliwag",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-28": {
+      "number": "28",
+      "name": "Poliwhirl",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524053,
+          "name": "Poliwhirl",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-29": {
+      "number": "29",
+      "name": "Magikarp",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524054,
+          "name": "Magikarp",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-30": {
+      "number": "30",
+      "name": "Gyarados",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524055,
+          "name": "Gyarados",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-31": {
+      "number": "31",
+      "name": "Lapras",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 524056,
+          "name": "Lapras",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-32": {
+      "number": "32",
+      "name": "Water Energy",
+      "checklist": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "market": [
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "products": [
+        {
+          "productId": 524041,
+          "name": "Basic Water Energy",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "mfb-33": {
+      "number": "33",
+      "name": "Potion",
+      "checklist": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "market": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "products": [
+        {
+          "productId": 524026,
+          "name": "Potion (Bulbasaur)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524027,
+          "name": "Potion (Charmander)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524028,
+          "name": "Potion (Pikachu)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524029,
+          "name": "Potion (Squirtle)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "mfb-34": {
+      "number": "34",
+      "name": "Switch",
+      "checklist": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "market": [
+        "pokemonStamp|normal|bulbasaur|",
+        "pokemonStamp|normal|charmander|",
+        "pokemonStamp|normal|pikachu|",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "products": [
+        {
+          "productId": 524034,
+          "name": "Switch (Squirtle)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524035,
+          "name": "Switch (Pikachu)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524036,
+          "name": "Switch (Charmander)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 524037,
+          "name": "Switch (Bulbasaur)",
+          "number": "",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "consultedGroupNames": {
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards",
+    "23330": "My First Battle"
+  },
+  "resolutions": {
+    "mfb-32": {
+      "finishes": [
+        "pokemonStamp|normal|pokeball,squirtle|blue-border",
+        "pokemonStamp|normal|squirtle|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-unpriced-finish"
+      ],
+      "reason": "Conventions ['reviewed-unpriced-finish']. reviewed-unpriced-finish: pokemonStamp|normal|pokeball,squirtle|blue-border is a real printing TCGplayer does not price: pokemonStamp|normal|pokeball,squirtle|blue-border → keep"
+    }
+  }
+}

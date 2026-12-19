@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2026-12-18-certification",
+  "setID": "bog",
+  "setName": "Best of game",
+  "tcgplayerGroupID": 1455,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2026-12-18T18:11:24+00:00",
+  "sourceBuild": "2026-12-11T20:06:12+0000",
+  "checklistSources": {
+    "sets/fe302db636f37907.json": "e0b6a7b1af78edeb5787a295350e5d86a946a64619a8ece60222e89850e69722"
+  },
+  "finishEvidenceSHA256": "f354f75eec51750a67acd56c8859236c2cf0a6a0930cf1f6884c7c6276d7063e",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1455/products",
+      "sha256": "4db4f1d81506358cc44e29b555463776b25ceaeafeffd5ad013e85e424a94eea"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1455/prices",
+      "sha256": "9a380e4a64a33fa637284283ea2f2f8492e0d942361858a3def4579ff0c1cb50"
+    }
+  },
+  "cards": {
+    "bog-1": {
+      "number": "1",
+      "name": "Electabuzz",
+      "checklist": [
+        "cosmos",
+        "pokemonStamp|cosmos|winner|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "pokemonStamp|cosmos|winner|",
+        "reverse"
+      ],
+      "market": [
+        "pokemonStamp|reverse|winner|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 85106,
+          "name": "Electabuzz - 1",
+          "number": "001/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 167078,
+          "name": "Electabuzz - 1 [Winner]",
+          "number": "001/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-2": {
+      "number": "2",
+      "name": "Hitmonchan",
+      "checklist": [
+        "cosmos",
+        "pokemonStamp|cosmos|winner|",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "pokemonStamp|cosmos|winner|",
+        "reverse"
+      ],
+      "market": [
+        "pokemonStamp|reverse|winner|",
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 86098,
+          "name": "Hitmonchan - 2",
+          "number": "002/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        },
+        {
+          "productId": 117599,
+          "name": "Hitmonchan - 2 [Winner]",
+          "number": "002/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-3": {
+      "number": "3",
+      "name": "Professor Elm",
+      "checklist": [
+        "cosmos",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "reverse"
+      ],
+      "market": [
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 88387,
+          "name": "Professor Elm - 3",
+          "number": "003/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-4": {
+      "number": "4",
+      "name": "Rocket’s Scizor",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "products": [
+        {
+          "productId": 88786,
+          "name": "Rocket's Scizor - 4",
+          "number": "004/009",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 167081,
+          "name": "Rocket's Scizor - 4 [Winner]",
+          "number": "004/009",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-5": {
+      "number": "5",
+      "name": "Rocket’s Sneasel",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "products": [
+        {
+          "productId": 88793,
+          "name": "Rocket's Sneasel - 5",
+          "number": "005/009",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 107877,
+          "name": "Rocket's Sneasel - 5 [Winner]",
+          "number": "005/009",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-6": {
+      "number": "6",
+      "name": "Dark Ivysaur",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "products": [
+        {
+          "productId": 84616,
+          "name": "Dark Ivysaur - 6",
+          "number": "006/009",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 107876,
+          "name": "Dark Ivysaur - 6 [Winner]",
+          "number": "006/009",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-7": {
+      "number": "7",
+      "name": "Dark Venusaur",
+      "checklist": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal",
+        "pokemonStamp|normal|winner|"
+      ],
+      "market": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "products": [
+        {
+          "productId": 84666,
+          "name": "Dark Venusaur - 7",
+          "number": "007/009",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 167077,
+          "name": "Dark Venusaur - 7 [Winner]",
+          "number": "007/009",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-8": {
+      "number": "8",
+      "name": "Rocket’s Mewtwo",
+      "checklist": [
+        "cosmos",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "reverse"
+      ],
+      "market": [
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 167080,
+          "name": "Rocket's Mewtwo - 8 [Winner]",
+          "number": "008/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    },
+    "bog-9": {
+      "number": "9",
+      "name": "Rocket’s Hitmonchan",
+      "checklist": [
+        "cosmos",
+        "reverse"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "cosmos",
+        "reverse"
+      ],
+      "market": [
+        "reverse"
+      ],
+      "products": [
+        {
+          "productId": 167079,
+          "name": "Rocket's Hitmonchan - 9 [Winner]",
+          "number": "009/009",
+          "subtypes": [
+            "Reverse Holofoil"
+          ]
+        }
+      ],
+      "status": "conflict"
+    }
+  },
+  "consultedGroupNames": {
+    "1455": "Best of Promos",
+    "1840": "Deck Exclusives",
+    "1861": "SM Promos",
+    "1938": "Alternate Art Promos",
+    "2289": "Blister Exclusives",
+    "2374": "Miscellaneous Cards & Products",
+    "2545": "SWSH: Sword & Shield Promo Cards",
+    "2931": "Celebrations: Classic Collection",
+    "22872": "SV: Scarlet & Violet Promo Cards"
+  },
+  "resolutions": {
+    "bog-1": {
+      "finishes": [
+        "pokemonStamp|reverse|winner|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-finish-correction']. reviewed-checklist-removal: cosmos removed: Best of Game prints are Reverse Holofoil, not Cosmos.; reviewed-finish-correction: pokemonStamp|cosmos|winner| is pokemonStamp|reverse|winner| on product 167078 in group 1455 (Electabuzz - 1 [Winner])"
+    },
+    "bog-2": {
+      "finishes": [
+        "pokemonStamp|reverse|winner|",
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-finish-correction']. reviewed-checklist-removal: cosmos removed: Best of Game prints are Reverse Holofoil, not Cosmos.; reviewed-finish-correction: pokemonStamp|cosmos|winner| is pokemonStamp|reverse|winner| on product 117599 in group 1455 (Hitmonchan - 2 [Winner])"
+    },
+    "bog-3": {
+      "finishes": [
+        "reverse"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal']. reviewed-checklist-removal: cosmos removed: Best of Game prints are Reverse Holofoil, not Cosmos."
+    },
+    "bog-4": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction']. reviewed-finish-correction: pokemonStamp|normal|winner| is pokemonStamp|reverse|winner| on product 167081 in group 1455 (Rocket's Scizor - 4 [Winner])"
+    },
+    "bog-5": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction']. reviewed-finish-correction: pokemonStamp|normal|winner| is pokemonStamp|reverse|winner| on product 107877 in group 1455 (Rocket's Sneasel - 5 [Winner])"
+    },
+    "bog-6": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction']. reviewed-finish-correction: pokemonStamp|normal|winner| is pokemonStamp|reverse|winner| on product 107876 in group 1455 (Dark Ivysaur - 6 [Winner])"
+    },
+    "bog-7": {
+      "finishes": [
+        "normal",
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-finish-correction"
+      ],
+      "reason": "Conventions ['reviewed-finish-correction']. reviewed-finish-correction: pokemonStamp|normal|winner| is pokemonStamp|reverse|winner| on product 167077 in group 1455 (Dark Venusaur - 7 [Winner])"
+    },
+    "bog-8": {
+      "finishes": [
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-lane-finish']. reviewed-checklist-removal: cosmos removed: cosmos | reverse → correct to Reverse Holofoil [Winner] only (no non-winner print; Reverse Holofoil, NOT Cosmos); reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [167080] is pokemonStamp|reverse|winner|; checklist reverse is that printing: cosmos | reverse → correct to Reverse Holofoil [Winner] only (no non-winner print; Reverse Holofoil, NOT Cosmos)"
+    },
+    "bog-9": {
+      "finishes": [
+        "pokemonStamp|reverse|winner|"
+      ],
+      "citation": "publisher/pokemon-finish-conventions.json",
+      "conventions": [
+        "reviewed-checklist-removal",
+        "reviewed-lane-finish"
+      ],
+      "reason": "Conventions ['reviewed-checklist-removal', 'reviewed-lane-finish']. reviewed-checklist-removal: cosmos removed: cosmos | reverse → correct to Reverse Holofoil [Winner] only (no non-winner print; Reverse Holofoil, NOT Cosmos); reviewed-lane-finish: Reverse Holofoil lane on TCGplayer products [167079] is pokemonStamp|reverse|winner|; checklist reverse is that printing: cosmos | reverse → correct to Reverse Holofoil [Winner] only (no non-winner print; Reverse Holofoil, NOT Cosmos)"
+    }
+  }
+}

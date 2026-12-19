@@ -15,13 +15,13 @@
 set -euo pipefail
 umask 077
 
-[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|yugioh-revision-4|lorcana|one-piece|pokemon|pokemon-revision-2|pokemon-revision-3 [...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 yugioh|yugioh-revision-4|lorcana|one-piece|pokemon|pokemon-revision-2|pokemon-revision-3|pokemon-revision-4 [...]" >&2; exit 2; }
 for game in "$@"; do
   case "$game" in
     yugioh|yugioh-revision-4) : "${YGO_PRODUCTION_KEY_RAW:?Set YGO_PRODUCTION_KEY_RAW to the existing raw private-key path}" ;;
     lorcana) : "${LORCANA_PRODUCTION_KEY_RAW:?Set LORCANA_PRODUCTION_KEY_RAW to the owner-held raw key path}" ;;
     one-piece) : "${ONE_PIECE_V2_PRODUCTION_KEY_RAW:?Set ONE_PIECE_V2_PRODUCTION_KEY_RAW to the new owner-held v2 key path}" ;;
-    pokemon|pokemon-revision-2|pokemon-revision-3) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the owner-held v2 key path}" ;;
+    pokemon|pokemon-revision-2|pokemon-revision-3|pokemon-revision-4) : "${POKEMON_V2_PRODUCTION_KEY_RAW:?Set POKEMON_V2_PRODUCTION_KEY_RAW to the owner-held v2 key path}" ;;
     *) echo "Unsupported game: $game" >&2; exit 2 ;;
   esac
 done
@@ -182,6 +182,10 @@ sign_pokemon-revision-3() {
   sign_pokemon_successor 3
 }
 
+sign_pokemon-revision-4() {
+  sign_pokemon_successor 4
+}
+
 # Rebuild the reviewed candidate from the detached checkout and confirm that
 # the published parent still matches the bundled seed and both live pointers.
 sign_pokemon_successor() {
@@ -205,6 +209,15 @@ sign_pokemon_successor() {
       candidate_manifest=c53ae5e9a295cf8cbe94fb70dc101718c44c1b7dd0dcdd6a77997e619a816ad1
       pointer=1abf5ca86dcd585ba5868455320883afa7de8e49f8a97f177eb96ffcfc7cdd32
       parent_manifest=7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768
+      ;;
+    4)
+      # Finish certification of 135 sets and 10 print-run sets (#247), with the same reviewed mappings.
+      review=$handoff/pokemon-v2-revision-4-finish-certification
+      parent=$handoff/pokemon-v2-revision-3-corrective-review/production.ldHB2vwR
+      review_id=pokemon-finish-certification-20261218
+      candidate_manifest=0b5fda4a2f027047ddf0ed90a627e63a803f4d4fd3e2e527e7d5b78dcb7e6a25
+      pointer=fc5b8563b46a767acea241e43d9d28aa987f6d0fb195f9c3fe5b06cfcdd03c68
+      parent_manifest=87be682d0887a4f364dad4c9ab14e45e48f584aa224351dbed28d6c2a3a88a95
       ;;
   esac
   mkdir -p "$review"

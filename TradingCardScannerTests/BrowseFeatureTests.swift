@@ -7197,7 +7197,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let bundled = await PokemonChecklistStore(root: root).bundledSnapshot()
         let snapshot = try XCTUnwrap(bundled)
         let cases = [
-            (printed: "SV49/SV94", title: "Charizard-GX", providerID: "sma-SV49", certified: false),
+            (printed: "SV49/SV94", title: "Charizard-GX", providerID: "sma-SV49", certified: true),
             (printed: "SV107/SV122", title: "Charizard VMAX", providerID: "swsh4.5sv-SV107", certified: true)
         ]
         for (printed, title, providerID, certified) in cases {

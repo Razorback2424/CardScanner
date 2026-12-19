@@ -790,7 +790,7 @@ struct CatalogCardDetailView: View {
                     }
                 }
                 if !variants.isEmpty,
-                   let notice = PokemonFinishCoverage.detailNotice(game: card.game, providerID: card.providerID) {
+                   let notice = PokemonFinishCoverage.detailNotice(game: card.game, providerID: card.providerID, setID: summary.setID) {
                     Text(notice)
                         .font(.footnote)
                         .foregroundStyle(.secondary)

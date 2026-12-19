@@ -166,6 +166,47 @@ def validate_documents(release: Mapping[str, Any], snapshot: Mapping[str, Any], 
         raise ValueError("Pokémon checklist resources must be unique and present")
     if set(finish) != set(FINISH_FILES):
         raise ValueError("Missing Pokémon finish evidence")
+    print_run_sets = finish["finish-coverage.json"].get("printRunSets", {})
+    if print_run_sets:
+        validate_print_run_sets(checklist, resources, finish, print_run_sets)
+
+
+def validate_print_run_sets(checklist, resources, finish, print_run_sets):
+    entries = {(row["providerID"], row["set"]["catalogID"].get("pokemonPrintRun")): row
+               for row in checklist["entries"]}
+    allowed = set(finish["finish-coverage-variants.json"])
+    for set_id, runs in print_run_sets.items():
+        required = {"firstEdition", "unlimited"} | ({"shadowless"} if set_id == "base1" else set())
+        if set(runs) != required or set_id in finish["finish-coverage.json"]["sets"]:
+            raise ValueError(f"Invalid Pokémon print-run certificate scope: {set_id}")
+        for edition, certificate in runs.items():
+            listed = entries.get((set_id, edition))
+            if (not listed or type(certificate["tcgplayerGroupID"]) is not int or certificate["tcgplayerGroupID"] <= 0
+                    or not re.fullmatch("[a-f0-9]{64}", certificate["checklistSHA256"])):
+                raise ValueError(f"Pokémon certificate has no checklist for {set_id}/{edition}")
+            cards = {}
+            for slot in resources[listed["resource"]]:
+                identity = slot["setID"]
+                variant = (slot.get("masterSetVariant") or {}).get("id")
+                if (identity != {"game": "pokemon", "providerID": set_id, "pokemonPrintRun": edition}
+                        or variant not in allowed):
+                    raise ValueError(f"Invalid Pokémon print-run checklist slot: {set_id}/{edition}")
+                cards.setdefault(slot["providerID"], set()).add(variant)
+            # A reviewed never-printed checklist finish is recorded as a removal, and a reviewed variant the
+            # checklist leaves out (an error print) as an addition, like a set certificate's. Removing every
+            # finish records a card this print run never printed (Shadowless Machamp).
+            changes = certificate.get("slotChanges", {})
+            if any(card_id not in cards or not change or not set(change) <= {"added", "removed"}
+                   or any(not change[key] for key in change)
+                   or not set(change.get("removed", [])) <= cards[card_id]
+                   or not set(change.get("added", [])) <= allowed - cards[card_id]
+                   for card_id, change in changes.items()):
+                raise ValueError(f"Invalid Pokémon print-run slot changes: {set_id}/{edition}")
+            expected = {card_id: sorted(variants - set(changes.get(card_id, {}).get("removed", []))
+                                        | set(changes.get(card_id, {}).get("added", [])))
+                        for card_id, variants in cards.items()}
+            if certificate["cards"] != expected:
+                raise ValueError(f"Pokémon print-run certificate does not match checklist: {set_id}/{edition}")
 
 
 def validate_assembled(documents: Mapping[str, Any]) -> None:
@@ -219,7 +260,7 @@ def reviewed_market_mappings(repo: Path, finish: Mapping[str, Any]) -> list[dict
     lanes = {"Normal": "normal", "Holofoil": "holo", "Reverse Holofoil": "reverse"}
     for filename in ("pokemon-battle-deck-finishes.json", "pokemon-deck-exclusive-normals.json"):
         for row in finish[filename]["entries"]:
-            variant = lanes[row["printing"]]
+            variant = lanes[row.get("physicalPrinting", row["printing"])]
             if variant != "normal":
                 variant = f"pokemonStamp|{variant}|30th-anniversary|"
             add(row["cardID"], row["cardID"].rsplit("-", 1)[0], variant, row["groupID"], row["productID"],
@@ -270,6 +311,13 @@ def effective_slots(inputs: Mapping[str, Any]) -> set[tuple[str, str, str]]:
         for card_id, change in certificate.get("slotChanges", {}).items():
             slots -= {(set_id, card_id, finish) for finish in change.get("removed", [])}
             slots |= {(set_id, card_id, finish) for finish in change.get("added", [])}
+    for set_id, runs in inputs["finish"]["finish-coverage.json"].get("printRunSets", {}).items():
+        # Checklist slots carry no print run, so a finish is gone only when every run removes it.
+        removed = [{(card_id, finish) for card_id, change in certificate.get("slotChanges", {}).items()
+                    for finish in change.get("removed", [])} for certificate in runs.values()]
+        slots -= {(set_id, card_id, finish) for card_id, finish in set.intersection(*removed)} if removed else set()
+        slots |= {(set_id, card_id, finish) for certificate in runs.values()
+                  for card_id, change in certificate.get("slotChanges", {}).items() for finish in change.get("added", [])}
     return slots
 
 
@@ -303,6 +351,12 @@ def _validate(inputs: Mapping[str, Any]) -> dict[str, Any]:
     if set(inputs["resourceText"]) != set(inputs["resources"]) or set(inputs["finishText"]) != set(inputs["finish"]):
         raise ValueError("Pokémon checklist and finish text must match their decoded files")
     validate_documents(release, inputs["snapshot"], inputs["checklist"], inputs["resources"], inputs["finish"])
+    certificates = inputs["finish"]["finish-coverage.json"].get("printRunSets", {})
+    for entry in inputs["checklist"]["entries"]:
+        edition = entry["set"]["catalogID"].get("pokemonPrintRun")
+        if proof := certificates.get(entry["providerID"], {}).get(edition):
+            if sha256_hex(inputs["resourceText"][entry["resource"]].encode("utf-8")) != proof["checklistSHA256"]:
+                raise ValueError(f"Pokémon print-run checklist bytes changed: {entry['providerID']}/{edition}")
     return release
 
 

@@ -68,7 +68,9 @@ class PokemonCatalogV2Tests(unittest.TestCase):
 
     def test_a_one_set_change_rewrites_only_that_set(self):
         inputs = copy.deepcopy(self.inputs)
-        entry = inputs["checklist"]["entries"][0]
+        # A print-run certificate pins its checklist bytes, so change a set without one.
+        certified = inputs["finish"]["finish-coverage.json"].get("printRunSets", {})
+        entry = next(row for row in inputs["checklist"]["entries"] if row["providerID"] not in certified)
         rows = inputs["resources"][entry["resource"]]
         rows[0] = {**rows[0], "name": rows[0]["name"] + " (changed)"}
         inputs["resourceText"][entry["resource"]] = json.dumps(rows)
@@ -108,6 +110,82 @@ class PokemonCatalogV2Tests(unittest.TestCase):
         self.assertEqual([row["id"] for row in manifest["shards"] if before[row["id"]] != row["sha256"]], ["meta"])
         with self.assertRaisesRegex(ValueError, "table and digest"):
             pk.build_pokemon_v2(dict(inputs, envelope=self.inputs["envelope"]))
+
+    def fossil_certificates(self, removed=("galaxy",)):
+        runs = {}
+        for entry in self.inputs["checklist"]["entries"]:
+            if entry["providerID"] != "base3":
+                continue
+            cards = {}
+            for slot in self.inputs["resources"][entry["resource"]]:
+                cards.setdefault(slot["providerID"], set()).add(slot["masterSetVariant"]["id"])
+            changes = {card_id: {"removed": sorted(variants & set(removed))}
+                       for card_id, variants in cards.items() if variants & set(removed)}
+            runs[entry["set"]["catalogID"]["pokemonPrintRun"]] = {
+                "tcgplayerGroupID": 1, "checklistSHA256": "0" * 64, "slotChanges": changes,
+                "cards": {card_id: sorted(variants - set(removed)) for card_id, variants in cards.items()}}
+        return {"base3": runs}
+
+    def test_print_run_certificates_accept_only_recorded_removals_of_listed_finishes(self):
+        certificates = self.fossil_certificates()
+        self.assertEqual(len(certificates["base3"]["unlimited"]["slotChanges"]), 61)
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   certificates)
+        unrecorded = copy.deepcopy(certificates)
+        unrecorded["base3"]["unlimited"]["slotChanges"].pop("base3-2")
+        not_listed = copy.deepcopy(certificates)
+        not_listed["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"removed": ["galaxy"]}
+        unlisted_card = copy.deepcopy(certificates)
+        unlisted_card["base3"]["unlimited"]["cards"]["base3-2"] = []
+        empty_change = copy.deepcopy(certificates)
+        empty_change["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy"], "added": []}
+        for broken in (unrecorded, not_listed, unlisted_card, empty_change):
+            with self.assertRaisesRegex(ValueError, "print-run"):
+                pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"],
+                                           self.inputs["finish"], broken)
+
+    def test_a_print_run_may_record_a_card_it_never_printed_and_a_reviewed_error_variant(self):
+        never_printed = self.fossil_certificates()
+        never_printed["base3"]["unlimited"]["slotChanges"]["base3-2"] = {"removed": ["galaxy", "holo"]}
+        never_printed["base3"]["unlimited"]["cards"]["base3-2"] = []
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   never_printed)
+        error = "pokemonStamp|normal|red-cheeks|"
+        added = self.fossil_certificates()
+        added["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"added": [error]}
+        added["base3"]["unlimited"]["cards"]["base3-50"] = sorted(added["base3"]["unlimited"]["cards"]["base3-50"] + [error])
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"], added)
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = added
+        self.assertIn(("base3", "base3-50", error), pk.effective_slots(inputs))
+        for finish in ("normal", "holoo"):
+            broken = copy.deepcopy(added)
+            broken["base3"]["unlimited"]["slotChanges"]["base3-50"] = {"added": [finish]}
+            broken["base3"]["unlimited"]["cards"]["base3-50"] = ["normal", finish] if finish != "normal" else ["normal"]
+            with self.assertRaisesRegex(ValueError, "print-run"):
+                pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"],
+                                           self.inputs["finish"], broken)
+
+    def test_a_finish_removed_by_every_print_run_is_not_an_effective_slot(self):
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = self.fossil_certificates()
+        slots = pk.effective_slots(inputs)
+        self.assertNotIn(("base3", "base3-2", "galaxy"), slots)
+        self.assertIn(("base3", "base3-2", "holo"), slots)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"]["base3"]["firstEdition"]["slotChanges"] = {}
+        self.assertIn(("base3", "base3-2", "galaxy"), pk.effective_slots(inputs))
+
+    def test_a_finish_removed_from_one_print_run_stays_an_effective_slot(self):
+        certificates = self.fossil_certificates()
+        wotc = "pokemonStamp|normal|wotc|"
+        first = certificates["base3"]["firstEdition"]
+        first["slotChanges"]["base3-50"] = {"removed": [wotc]}
+        first["cards"]["base3-50"] = ["normal"]
+        pk.validate_print_run_sets(self.inputs["checklist"], self.inputs["resources"], self.inputs["finish"],
+                                   certificates)
+        inputs = copy.deepcopy(self.inputs)
+        inputs["finish"]["finish-coverage.json"]["printRunSets"] = certificates
+        self.assertIn(("base3", "base3-50", wotc), pk.effective_slots(inputs))
 
     def test_mismatched_or_missing_inputs_are_refused(self):
         broken = copy.deepcopy(self.inputs)

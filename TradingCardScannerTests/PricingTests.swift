@@ -1489,8 +1489,12 @@ final class PricingTests: XCTestCase {
             let repaired = try XCTUnwrap(loaded)
             for id in ids {
                 let rows = repaired.filter { $0.providerID == id }
-                let expected = PokemonMasterSetDefinition.requiredSlots(
-                    for: try XCTUnwrap(PokemonVariantRules.reviewedVariants(cardID: id)), setProviderID: entry.providerID)
+                // Ascended Heroes is finish-certified: the certificate supplies the slots, and it holds exactly
+                // the reviewed finishes (in certificate order).
+                let reviewed = try XCTUnwrap(PokemonVariantRules.reviewedVariants(cardID: id))
+                let certified = try XCTUnwrap(PokemonFinishCoverage.variants(cardID: id))
+                XCTAssertEqual(Set(certified), Set(reviewed))
+                let expected = PokemonMasterSetDefinition.requiredSlots(for: certified, setProviderID: entry.providerID)
                 XCTAssertEqual(rows.compactMap(\.masterSetVariant), expected.map(\.variant))
                 XCTAssertEqual(rows.map(\.isExpandedMasterSetVariant), expected.map(\.isExpanded))
                 XCTAssertTrue(rows.allSatisfy { !$0.isSoleSlotForCard })
@@ -2506,7 +2510,9 @@ final class PricingTests: XCTestCase {
 
     func testPublishedPricesOnlyCoverVariantsTheCatalogSaysExist() throws {
         // The catalog publishes a holofoil price but says this printing has no
-        // holo version, so the holo price is not advertised.
+        // holo version, so the holo price is not advertised. The sample's ID is a
+        // finish-certified card, so the catalog's own flags are read as uncertified.
+        try PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
         let card = try pokemonCard(
             variantsJSON: #"{ "firstEdition": false, "holo": false, "normal": true, "reverse": true }"#,
             pricingJSON: #"""
@@ -2522,6 +2528,7 @@ final class PricingTests: XCTestCase {
         // The holo listing exists at the marketplace but not in this printing,
         // so it produces no row at all — priced or otherwise.
         XCTAssertEqual(card.marketPrices.count, 2)
+        }
     }
 
     // MARK: - Magic
