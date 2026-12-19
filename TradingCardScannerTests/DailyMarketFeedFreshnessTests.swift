@@ -88,6 +88,30 @@ final class DailyMarketFeedFreshnessTests: XCTestCase {
                        "Updated \(captured.formatted(date: .abbreviated, time: .omitted))")
     }
 
+    /// A few old prices on cheap cards must not qualify the whole total; a
+    /// stale share that moves the number must.
+    func testPortfolioBannerWeighsStalenessByValue() {
+        let now = Date(timeIntervalSinceReferenceDate: 820_000_000)
+        func summary(_ holdings: [(hoursOld: Double, dollars: Double)]) -> PortfolioSummary {
+            var summary = PortfolioSummary()
+            summary.priceAges = holdings.map {
+                let asOf = now.addingTimeInterval(-$0.hoursOld * hour)
+                return PortfolioPriceAge(asOf: asOf, staleDeadline: asOf.addingTimeInterval(PriceDisplay.staleAfter),
+                                         value: Money(rounding: $0.dollars)!)
+            }
+            summary.oldestPriceAsOf = summary.priceAges.map(\.asOf).min()
+            summary.priceStaleDeadline = summary.priceAges.map(\.staleDeadline).min()
+            return summary
+        }
+        // $3 of a $5,000 total is two days old: the total is current.
+        XCTAssertEqual(summary([(2, 4_997), (48, 3)]).priceFreshness(now: now), .current)
+        // $1,000 of it is: one fifth of the total rests on old prices.
+        XCTAssertEqual(summary([(2, 4_000), (48, 1_000)]).priceFreshness(now: now), .stale(days: 2))
+        // A 40-day-old cheap card alone is not a historical total either.
+        XCTAssertEqual(summary([(2, 4_997), (40 * 24, 3)]).priceFreshness(now: now), .current)
+        XCTAssertEqual(summary([(40 * 24, 5_000)]).priceFreshness(now: now), .historical)
+    }
+
     func testPortfolioBannerJudgesEachHoldingByItsOwnSource() {
         let now = Date(timeIntervalSinceReferenceDate: 820_000_000)
         func summary(_ quotes: [(Date, PriceSource)]) -> PortfolioSummary {

@@ -291,7 +291,7 @@ struct PortfolioView: View {
                                 .padding(.horizontal, 16)
                         }
                         if let summary = portfolio.summary {
-                            if !summary.defects.isEmpty {
+                            if showsIntegrityWarning(summary.defects) {
                                 integrityWarning(summary.defects)
                                     .padding(.horizontal, 16)
                             }
@@ -323,7 +323,7 @@ struct PortfolioView: View {
                                 .id("phase3-movers")
                             }
 
-                        } else if !portfolio.integrityDefects.isEmpty {
+                        } else if showsIntegrityWarning(portfolio.integrityDefects) {
                             integrityWarning(portfolio.integrityDefects)
                                 .padding(.horizontal, 16)
                         } else {
@@ -465,6 +465,14 @@ struct PortfolioView: View {
         return defects.allSatisfy {
             $0.reason == .quantityMismatch && $0.canRepairQuantity
         }
+    }
+
+    /// An unexplained value change found while the portfolio is still
+    /// recalculating is usually the half-applied state that recalculation is
+    /// about to settle. Raise it only if it survives the recalculation.
+    private func showsIntegrityWarning(_ defects: [LedgerIntegrityDefect]) -> Bool {
+        guard !defects.isEmpty else { return false }
+        return !(portfolio.isRecomputing && defects.allSatisfy { $0.reason == .unattributedValueChange })
     }
 
     private var hasAttributionDefect: Bool {

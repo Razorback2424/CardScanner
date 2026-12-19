@@ -15,6 +15,15 @@ struct PortfolioCoverage: Equatable, Sendable {
     var total: Int { refreshed + carriedForward }
 }
 
+/// One priced holding's contribution to the total and when its price turns
+/// stale, so the headline can weigh staleness by value instead of by the
+/// single oldest card.
+struct PortfolioPriceAge: Equatable, Sendable {
+    var asOf: Date
+    var staleDeadline: Date
+    var value: Money
+}
+
 /// Everything the Today card needs, derived once.
 struct PortfolioSummary: Equatable, Sendable {
     var currentValue: Money = .zero
@@ -22,6 +31,9 @@ struct PortfolioSummary: Equatable, Sendable {
     /// The earliest moment any priced holding turns stale under its own
     /// source's window (`PriceDisplay.staleAfter(for:)`).
     var priceStaleDeadline: Date?
+    /// Every priced holding's age and value. Empty when unknown, in which case
+    /// freshness falls back to the oldest price alone.
+    var priceAges: [PortfolioPriceAge] = []
     var copyCount: Int?
     /// Absent on the first day of tracking, which genuinely has no yesterday.
     var attribution: PortfolioClose.Attribution?
@@ -55,8 +67,29 @@ struct PortfolioSummary: Equatable, Sendable {
 
     /// The live total's freshness: historical once the oldest price is 30+
     /// days old, stale once any holding passes its own source's window.
+    ///
+    /// Judged by value: a few old prices on cheap cards do not make the total
+    /// stale. The headline qualifies the total only once at least
+    /// `materialShare` of it rests on stale (or 30+ day) prices; each card
+    /// still shows its own age where it is listed.
     func priceFreshness(now: Date = .now) -> PriceDisplay.Freshness? {
         guard let oldestPriceAsOf else { return nil }
+        if !priceAges.isEmpty {
+            let total = priceAges.reduce(0.0) { $0 + Double($1.value.tenThousandths) }
+            guard total > 0 else { return .current }
+            func share(_ isIncluded: (PortfolioPriceAge) -> Bool) -> Double {
+                priceAges.filter(isIncluded).reduce(0.0) { $0 + Double($1.value.tenThousandths) } / total
+            }
+            let historical = { (age: PortfolioPriceAge) in
+                if case .historical = PriceDisplay.freshness(asOf: age.asOf, now: now) { return true }
+                return false
+            }
+            if share(historical) >= Self.materialShare { return .historical }
+            let stale = priceAges.filter { now > $0.staleDeadline }
+            guard share({ now > $0.staleDeadline }) >= Self.materialShare,
+                  let oldest = stale.map(\.asOf).min() else { return .current }
+            return PriceDisplay.freshness(asOf: oldest, now: now)
+        }
         if case .historical = PriceDisplay.freshness(asOf: oldestPriceAsOf, now: now) { return .historical }
         let deadline = priceStaleDeadline ?? oldestPriceAsOf.addingTimeInterval(PriceDisplay.staleAfter)
         guard now > deadline else { return .current }
@@ -64,6 +97,10 @@ struct PortfolioSummary: Equatable, Sendable {
         // is too: its plain freshness reports the stale age in whole days.
         return PriceDisplay.freshness(asOf: oldestPriceAsOf, now: now)
     }
+
+    /// The share of the total that must rest on old prices before the
+    /// headline says so.
+    static let materialShare = 0.10
 }
 
 /// Current, authoritative presentation metadata for a logical owned position.
@@ -619,6 +656,7 @@ final class PortfolioEngine: ObservableObject {
             currentValue: valuation.value,
             oldestPriceAsOf: valuation.oldestPriceAsOf,
             priceStaleDeadline: valuation.priceStaleDeadline,
+            priceAges: valuation.priceAges,
             copyCount: valuation.copiesHeld,
             unpricedCount: valuation.unpricedCount,
             otherCurrencyCount: valuation.otherCurrencyCount
@@ -797,6 +835,7 @@ final class PortfolioEngine: ObservableObject {
         var oldestPriceAsOf: Date?
         /// Earliest `asOf + staleAfter(for: source)` across priced holdings.
         var priceStaleDeadline: Date?
+        var priceAges: [PortfolioPriceAge] = []
         /// Nil when the count overflows; a display count never affects value.
         var copiesHeld: Int? = 0
         var unpricedCount: Int = 0
@@ -859,6 +898,7 @@ final class PortfolioEngine: ObservableObject {
                 if valuation.priceStaleDeadline.map({ deadline < $0 }) ?? true {
                     valuation.priceStaleDeadline = deadline
                 }
+                valuation.priceAges.append(.init(asOf: date, staleDeadline: deadline, value: positionValue))
             }
         }
 

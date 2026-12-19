@@ -2764,9 +2764,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
     }
 
     private func sortPrice(for summary: CatalogCardSummary) async -> SortPriceSlot {
-        guard summary.pokemonPrintRun == nil else {
-            return SortPriceSlot(id: summary.id, resolution: .noUSDQuote)
-        }
+        // WotC print runs are priced like any other card: `CardPricing` reads
+        // only the requested run's own listing, so a run can no longer borrow
+        // another run's number.
         do {
             let details = try await details(for: summary)
             return await sortPrice(for: summary, details: details)

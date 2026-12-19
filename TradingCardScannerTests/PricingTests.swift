@@ -98,6 +98,33 @@ final class PricingTests: XCTestCase {
             "A valid snapshot from a newly selected container must still load")
     }
 
+    /// Jungle, Fossil, Team Rocket, Gym and Neo publish one product per card
+    /// and qualify each listing by run. Each run must read its own listing.
+    func testWotCSplitSetRunsReadTheirOwnEditionListings() throws {
+        func card(_ id: String, type: String, finish: String) throws -> IdentifiedCard {
+            let both = #""1st-edition\#(finish)":{"productId":44424,"marketPrice":246.79},"unlimited\#(finish)":{"productId":44424,"marketPrice":42.7}"#
+            let json = """
+            {"id":"\(id)","localId":"15","name":"Zapdos","set":{"id":"base3","name":"Fossil","cardCount":{"total":62,"official":62}},
+             "variants":{"firstEdition":true,"holo":\(type == "holo"),"normal":\(type == "normal"),"reverse":false},
+             "pricing":{"tcgplayer":{"unit":"USD",\(both)}},
+             "variants_detailed":[
+              {"type":"\(type)","size":"standard","thirdParty":{"tcgplayer":44424},"pricing":{"tcgplayer":{"unit":"USD",\(both)}}},
+              {"type":"\(type)","subtype":"evolution-box-error","size":"standard"},
+              {"type":"\(type)","size":"standard","stamp":["1st-edition"],"thirdParty":{"tcgplayer":44424},"pricing":{"tcgplayer":{"unit":"USD",\(both)}}}]}
+            """
+            return IdentifiedCard.pokemon(try JSONDecoder().decode(TCGdexCard.self, from: Data(json.utf8)), setCode: "FO")
+        }
+        for (type, finish, variant) in [("holo", "-holofoil", PhysicalVariant.holo), ("normal", "", .normal)] {
+            let zapdos = try card("base3-15", type: type, finish: finish)
+            XCTAssertEqual(CardPricing.price(for: zapdos, variant: variant, magicTreatments: [],
+                pokemonPrintRun: .unlimited).value, 42.7, "\(type) Unlimited")
+            XCTAssertEqual(CardPricing.price(for: zapdos, variant: variant, magicTreatments: [],
+                pokemonPrintRun: .firstEdition).value, 246.79, "\(type) 1st Edition")
+            XCTAssertNil(CardPricing.price(for: zapdos, variant: variant, magicTreatments: [],
+                pokemonPrintRun: .shadowless).value, "No split set has a Shadowless run to borrow from")
+        }
+    }
+
     @MainActor
     func testCatalogDetailFirstEditionHoloUsesItsOwnFinishAndRun() throws {
         let json = #"{"id":"base1-004","localId":"004","name":"Charizard","set":{"id":"base1","name":"Base Set","cardCount":{"total":102,"official":102}},"variants":{"firstEdition":true,"holo":true,"normal":false,"reverse":false},"variants_detailed":[{"type":"holo","stamp":["1st-edition"],"pricing":{"tcgplayer":{"holofoil":{"marketPrice":816}}}}]}"#
