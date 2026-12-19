@@ -155,7 +155,8 @@ enum PortfolioReplaySnapshotBuilder {
                 artworkGame: card.cardGame,
                 artworkSetCode: card.setCode,
                 artworkCollectorNumber: card.cardNumber,
-                artworkProviderID: card.underlyingPrintingID
+                artworkProviderID: card.underlyingPrintingID,
+                isSealed: card.itemKind == .sealedProduct
             )
         }
 

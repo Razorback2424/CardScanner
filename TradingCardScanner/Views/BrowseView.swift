@@ -979,8 +979,9 @@ struct BrowseView: View {
                 .foregroundStyle(style.displaySerif)
                 .lineLimit(1)
             Spacer(minLength: 8)
-            if model.isSearching {
-                HStack(spacing: 4) {
+            // One glass capsule, like the toolbar group on a set's page.
+            HStack(spacing: 0) {
+                if model.isSearching {
                     Menu {
                         Picker("Sort results", selection: $rootSort) {
                             ForEach(CatalogBrowseSort.allCases) { option in
@@ -989,28 +990,29 @@ struct BrowseView: View {
                         }
                     } label: {
                         Image(systemName: "arrow.up.arrow.down")
-                            .font(.system(size: gearIconSize, weight: .regular))
-                            .foregroundStyle(rootSort == .recommended ? style.gearTint : Color("RefreshAccent"))
-                            .frame(width: 44, height: 44)
+                            .font(.system(size: gearIconSize, weight: .medium))
+                            .foregroundStyle(rootSort == .recommended ? Color.primary : Color("RefreshAccent"))
+                            .frame(width: 48, height: 44)
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel("Sort results")
                     .accessibilityValue(rootSort.label)
                     .accessibilityIdentifier("catalog-browse-sort")
                 }
-            } else {
                 Button {
                     settingsPresentation = SettingsPresentation(category: nil)
                 } label: {
                     Image(systemName: "gearshape")
-                        .font(.system(size: gearIconSize, weight: .regular))
-                        .foregroundStyle(style.gearTint)
-                        .frame(width: 44, height: 44, alignment: .trailing)
+                        .font(.system(size: gearIconSize, weight: .medium))
+                        .foregroundStyle(Color.primary)
+                        .frame(width: 48, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Settings")
             }
+            .padding(.horizontal, 4)
+            .appPillGlass(interactive: true)
         }
         .frame(minHeight: 44)
     }

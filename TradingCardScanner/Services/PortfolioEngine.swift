@@ -135,8 +135,14 @@ struct PortfolioHoldingSnapshot: Identifiable, Equatable, Sendable {
     var artworkSetCode: String? = nil
     var artworkCollectorNumber: String? = nil
     var artworkProviderID: String? = nil
+    /// A sealed product rather than a card. Its movement is per item, not
+    /// per card, and the Showcase can be set to leave it out.
+    var isSealed: Bool = false
 
     var id: String { collectionKey }
+
+    /// How one copy's price movement is described.
+    var unitMovementSuffix: String { isSealed ? "each" : "per card" }
 
     /// Stable dashboard ordering: the most expensive individual card first,
     /// then unpriced positions, with a deterministic key tie-breaker.

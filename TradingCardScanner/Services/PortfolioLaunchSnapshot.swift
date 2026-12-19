@@ -106,9 +106,11 @@ struct PortfolioLaunchPresentation: Codable, Equatable, Sendable {
         history: PortfolioHistoryResult?
     ) {
         let movers = history.map(Self.moverKeys(in:)) ?? []
-        let showcase = holdings
-            .prefix(while: { $0.holdingValue != nil })
-            .prefix(Self.showcaseLimit)
+        let priced = holdings.prefix(while: { $0.holdingValue != nil })
+        // Either Showcase preference must open on a full rail, so keep the
+        // leading cards as well as the leading holdings of any kind.
+        let showcase = priced.prefix(Self.showcaseLimit)
+            + priced.filter { !$0.isSealed }.prefix(Self.showcaseLimit)
         let showcaseKeys = Set(showcase.map(\.collectionKey))
         let retainedKeys = showcaseKeys.union(movers)
         self.storeID = storeID
@@ -149,6 +151,8 @@ struct PortfolioLaunchPresentation: Codable, Equatable, Sendable {
         var artworkSetCode: String?
         var artworkCollectorNumber: String?
         var artworkProviderID: String?
+        /// Absent in snapshots saved before it existed; read as a card.
+        var isSealed: Bool?
 
         init(_ holding: PortfolioHoldingSnapshot) {
             collectionKey = holding.collectionKey
@@ -165,6 +169,7 @@ struct PortfolioLaunchPresentation: Codable, Equatable, Sendable {
             artworkSetCode = holding.artworkSetCode
             artworkCollectorNumber = holding.artworkCollectorNumber
             artworkProviderID = holding.artworkProviderID
+            isSealed = holding.isSealed
         }
 
         var snapshot: PortfolioHoldingSnapshot {
@@ -182,7 +187,8 @@ struct PortfolioLaunchPresentation: Codable, Equatable, Sendable {
                 artworkGame: artworkGame,
                 artworkSetCode: artworkSetCode,
                 artworkCollectorNumber: artworkCollectorNumber,
-                artworkProviderID: artworkProviderID
+                artworkProviderID: artworkProviderID,
+                isSealed: isSealed ?? false
             )
         }
     }

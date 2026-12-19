@@ -81,6 +81,7 @@ private struct SettingsContentView: View {
     @State private var missingArtworkCount = 0
     @State private var priceCoverageGaps: [PriceCoverageGapLog.Gap] = []
     @AppStorage("pokemonMasterSetTier") private var pokemonMasterSetTier: PokemonMasterSetTier = .standard
+    @AppStorage(PortfolioShowcasePreference.cardsOnlyKey) private var showcaseCardsOnly = false
     @StateObject private var catalogNormalizer: CollectionCatalogNormalizer
 
     init(
@@ -212,6 +213,7 @@ private struct SettingsContentView: View {
                     SettingsCategoryView("Collection") {
                         collectionSection
                         pokemonMasterSetSection
+                        showcaseSection
                         portfolioSection
                         CollectionStorageStatusSection()
                         deleteCollectionSection
@@ -417,6 +419,16 @@ private struct SettingsContentView: View {
     /// feature exists to prevent. A permanent relocation is handled later by
     /// timezone *epochs* ("Mountain through Dec 31 · Eastern from Jan 1"),
     /// never by reinterpreting days that have already been published.
+    private var showcaseSection: some View {
+        Section {
+            Toggle("Show only cards", isOn: $showcaseCardsOnly)
+        } header: {
+            Text("Showcase")
+        } footer: {
+            Text("Leave sealed products out of the Showcase on Portfolio. They still count toward your total.")
+        }
+    }
+
     private var portfolioSection: some View {
         Section {
             LabeledContent("Day boundary", value: portfolioTimeZoneLabel)

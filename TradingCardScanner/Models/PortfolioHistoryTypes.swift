@@ -27,7 +27,7 @@ struct PortfolioAdditionDisplay {
         guard unitAmount != nil else {
             return "\(quantity == 0 ? "First priced this period" : "Added quantity unavailable"), \(total.formatted()) total value added"
         }
-        return "\(unitPriceLabel) per card, \(quantity) copies added, \(total.formatted()) total value added"
+        return "\(unitPriceLabel) each, \(quantity) copies added, \(total.formatted()) total value added"
     }
 }
 

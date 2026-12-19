@@ -599,6 +599,29 @@ final class PortfolioLaunchPresentationTests: XCTestCase {
         XCTAssertTrue(store.isShowingLaunchResult)
     }
 
+    /// Sealed products at the top must not crowd cards out of a cards-only
+    /// Showcase on launch, and snapshots saved before the flag read as cards.
+    func testLaunchSnapshotKeepsLeadingCardsBehindSealedProducts() throws {
+        var holdings = (0..<6).map { index -> PortfolioHoldingSnapshot in
+            var sealed = holding("sealed-\(index)", unit: Int64(100_000_000 - index))
+            sealed.isSealed = true
+            return sealed
+        }
+        holdings += (0..<6).map { holding("card-\($0)", unit: Int64(1_000_000 - $0)) }
+        let snapshot = PortfolioLaunchPresentation(storeID: UUID(), savedAt: .now, holdings: holdings, history: nil)
+        let restored = snapshot.holdings.map(\.snapshot)
+        XCTAssertEqual(restored.filter(\.isSealed).map(\.collectionKey), (0..<5).map { "sealed-\($0)" })
+        XCTAssertEqual(restored.filter { !$0.isSealed }.map(\.collectionKey), (0..<5).map { "card-\($0)" })
+        XCTAssertEqual(restored.first?.unitMovementSuffix, "each")
+        XCTAssertEqual(restored.last?.unitMovementSuffix, "per card")
+
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(snapshot.holdings[0])) as? [String: Any])
+        json.removeValue(forKey: "isSealed")
+        let legacy = try JSONDecoder().decode(PortfolioLaunchPresentation.Holding.self,
+                                              from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertFalse(legacy.snapshot.isSealed)
+    }
+
     private func holding(_ key: String, unit: Int64?) -> PortfolioHoldingSnapshot {
         PortfolioHoldingSnapshot(
             collectionKey: key, name: key, detail: "Set · Holo",

@@ -389,6 +389,11 @@ struct BrowseFilterBar: View {
         if let onClearAll {
             Button("Clear", action: onClearAll)
                 .font(.subheadline.weight(.medium))
+                .buttonStyle(.plain)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 40)
+                .contentShape(Capsule())
+                .appPillGlass(interactive: true)
                 .frame(minHeight: 44)
                 .accessibilityLabel("Clear all filters")
         }
@@ -412,9 +417,9 @@ private struct BrowseFilterPillView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .padding(.leading, 12)
-                .padding(.trailing, pill.remove == nil ? 12 : 4)
-                .frame(minHeight: 34)
+                .padding(.leading, 14)
+                .padding(.trailing, pill.remove == nil ? 14 : 4)
+                .frame(minHeight: 40)
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
@@ -424,8 +429,8 @@ private struct BrowseFilterPillView: View {
                     Image(systemName: "xmark")
                         .font(.caption2.weight(.bold))
                         .padding(.leading, 4)
-                        .padding(.trailing, 12)
-                        .frame(minHeight: 34)
+                        .padding(.trailing, 14)
+                        .frame(minHeight: 40)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -433,10 +438,10 @@ private struct BrowseFilterPillView: View {
             }
         }
         .font(.subheadline.weight(.medium))
-        .background(pill.isActive ? Color("RefreshAccent").opacity(0.18) : Color.clear, in: Capsule())
-        .overlay {
-            if !pill.isActive { Capsule().strokeBorder(Color.secondary.opacity(0.35), lineWidth: 1) }
-        }
+        // The same glass capsule as the toolbar's sort and filter buttons; a
+        // chosen filter is marked the way they mark one, in the accent colour.
+        .foregroundStyle(pill.isActive ? Color("RefreshAccent") : Color.primary)
+        .appPillGlass(interactive: true)
         .frame(minHeight: 44)
     }
 }
