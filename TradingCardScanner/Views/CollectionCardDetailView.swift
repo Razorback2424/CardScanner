@@ -2345,7 +2345,7 @@ struct CardDetailPortfolioImpactView: View {
     private func accessibilityText(for detail: PortfolioContributionDetail) -> String {
         var text = "\(title(for: detail)), \(subtitle(for: detail)): \(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))"
         if let quantity = quantity(of: detail), quantity == 1 {
-            text += ", \(PortfolioHistoryDisplay.signedCurrency(detail.cumulativeUnitMovement)) per card"
+            text += ", \(PortfolioHistoryDisplay.signedCurrency(detail.cumulativeUnitMovement)) each"
         }
         return text
     }
@@ -4092,7 +4092,7 @@ struct MovementDetailsView: View {
                    let quantity = detail.affectedQuantities.first {
                     LabeledContent("Cumulative unit movement", value: signed(detail.cumulativeUnitMovement))
                     LabeledContent("Affected quantity", value: "\(quantity)")
-                    Text("\(signed(detail.cumulativeUnitMovement)) per card × \(quantity) = \(signed(detail.totalImpact))")
+                    Text("\(signed(detail.cumulativeUnitMovement)) each × \(quantity) = \(signed(detail.totalImpact))")
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                         .foregroundStyle(PortfolioPalette.direction(detail.totalImpact))
                 } else if detail.affectedQuantities.count > 1 {

@@ -190,6 +190,7 @@ struct PortfolioView: View {
     var opensCollectionOnLaunch = false
     @State private var path = NavigationPath()
     @State private var isShowingSettings = false
+    @AppStorage(PortfolioShowcasePreference.cardsOnlyKey) private var showcaseCardsOnly = false
     @State private var contributorContext: PortfolioContributorContext?
     @State private var detailsDestination: PortfolioPush<PortfolioDetailsSnapshot>?
     @State private var pendingRemoval: RemovedCardSnapshot?
@@ -347,6 +348,8 @@ struct PortfolioView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    PortfolioRefreshButton(refresh: refresh, onRefresh: onRefresh)
+
                     Button("Collection", systemImage: "rectangle.stack", action: openCollection)
                         .labelStyle(.iconOnly)
                         .accessibilityHint("Opens your full collection")
@@ -579,8 +582,6 @@ struct PortfolioView: View {
                 .animation(.snappy, value: portfolioHeadlineValue)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(portfolioValueAccessibilityLabel)
-
-                PortfolioRefreshButton(refresh: refresh, onRefresh: onRefresh)
             }
 
             if selectedHistoryPoint?.isLive != false, let freshness = portfolio.summary?.priceFreshness() {
@@ -845,7 +846,8 @@ struct PortfolioView: View {
         // The publisher orders priced holdings before unpriced holdings, so
         // stop at the first missing value instead of allocating a filtered
         // copy of the entire holdings array on every body evaluation.
-        let ranked = portfolio.holdings.prefix(while: { $0.holdingValue != nil })
+        let priced = portfolio.holdings.prefix(while: { $0.holdingValue != nil })
+        let ranked = showcaseCardsOnly ? Array(priced.filter { !$0.isSealed }) : Array(priced)
         // Resolve each tile's period movement here, in the dashboard body, and
         // make it part of the ForEach data. A lazy stack only re-renders a
         // cell when its element changes; reading the history result inside
@@ -1227,11 +1229,12 @@ private enum PortfolioContributionPresentation {
             return nil
         }
 
+        let unit = row.holding?.unitMovementSuffix ?? "per card"
         if quantity == 1 {
-            return "\(signed(detail.cumulativeUnitMovement)) per card"
+            return "\(signed(detail.cumulativeUnitMovement)) \(unit)"
         }
         let copyLabel = "copies"
-        return "\(quantity) \(copyLabel) × \(signed(detail.cumulativeUnitMovement)) per card"
+        return "\(quantity) \(copyLabel) × \(signed(detail.cumulativeUnitMovement)) \(unit)"
     }
 
     static func shareOfCurrentHolding(_ row: PortfolioContributionRowModel) -> Double? {
@@ -1506,6 +1509,12 @@ private struct PortfolioContributionRow: View {
 
 /// One Showcase tile's inputs. Equatable so a changed period movement is a
 /// changed element, which is what makes the lazy rail redraw that tile.
+/// Whether the Showcase rail leaves sealed products out. A personal
+/// preference, set in Settings.
+enum PortfolioShowcasePreference {
+    static let cardsOnlyKey = "portfolio.showcaseCardsOnly"
+}
+
 private struct PortfolioShowcaseTileModel: Identifiable, Equatable {
     let holding: PortfolioHoldingSnapshot
     let unitMovement: Money?
@@ -1542,7 +1551,7 @@ private struct PortfolioBestCardTile: View {
                     }
                 }
                 if let unitMovement, !unitMovement.isZero {
-                    Text("\(PortfolioContributionPresentation.signed(unitMovement)) per card")
+                    Text("\(PortfolioContributionPresentation.signed(unitMovement)) \(holding.unitMovementSuffix)")
                         .font(.caption.weight(.semibold).monospacedDigit())
                         .foregroundStyle(PortfolioPalette.direction(unitMovement))
                 }
@@ -1558,7 +1567,7 @@ private struct PortfolioBestCardTile: View {
                 },
                 holding.quantity > 1 ? "quantity \(holding.quantity)" : nil,
                 unitMovement.flatMap {
-                    $0.isZero ? nil : "\(PortfolioContributionPresentation.signed($0)) per card"
+                    $0.isZero ? nil : "\(PortfolioContributionPresentation.signed($0)) \(holding.unitMovementSuffix)"
                 }
             ]
             .compactMap { $0 }
@@ -2359,8 +2368,10 @@ struct PortfolioAdditionsView: View {
 }
 
 
-/// The refresh button, isolated so the four-times-a-second progress publisher
-/// invalidates a 44-point control rather than the whole Portfolio tree.
+/// The toolbar's refresh button, isolated so the four-times-a-second progress
+/// publisher invalidates one control rather than the whole Portfolio tree.
+/// Styled by the toolbar like its neighbours; a spinner stands in while a
+/// refresh runs.
 private struct PortfolioRefreshButton: View {
     @ObservedObject var refresh: PriceRefreshController
     let onRefresh: @MainActor () async -> Void
@@ -2372,19 +2383,19 @@ private struct PortfolioRefreshButton: View {
     }
 
     var body: some View {
-        Button("Refresh Prices", systemImage: "arrow.triangle.2.circlepath") {
+        Button {
             Task { await onRefresh() }
+        } label: {
+            if isRefreshing {
+                ProgressView()
+            } else {
+                Label("Refresh Prices", systemImage: "arrow.clockwise")
+                    .labelStyle(.iconOnly)
+            }
         }
-        .labelStyle(.iconOnly)
-        .font(.system(size: 21, weight: .semibold))
-        .foregroundStyle(PortfolioPalette.money)
-        // 44×44 stays the tap target; the nudge sits the glyph against the
-        // numerals' optical centre rather than the line box's.
-        .frame(width: 44, height: 44)
-        .offset(y: 6)
-        .contentShape(Rectangle())
         .disabled(isRefreshing)
-        .accessibilityLabel("Refresh prices")
+        .accessibilityLabel(isRefreshing ? "Refreshing prices" : "Refresh prices")
+        .accessibilityHint("Checks the latest market prices for your collection")
     }
 }
 
