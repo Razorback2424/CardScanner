@@ -609,6 +609,16 @@ struct BrowseView: View {
     }
 
     @State private var showsSetFilter = false
+    /// Finish, treatment, print run, illustrator, ownership and price filters
+    /// for one chosen game. Sets stay in the model's `selectedSets`.
+    @State private var rootCardFilters = CatalogBrowseFilters.none
+    @State private var showsRootCardFilters = false
+    @State private var showsGamePicker = false
+    @State private var showsFinishPicker = false
+    @State private var filteredSetDestination: CatalogSet?
+    @State private var showsResultKindSheet = false
+    @State private var rootFacets = CatalogBrowseFacets()
+    @State private var rootChecklistFinishes: [PhysicalVariant] = []
     @State private var settingsPresentation: SettingsPresentation?
     @State private var selectedSearchSet: CatalogSet?
     @State private var rootSort = CatalogBrowseSort.recommended
@@ -715,13 +725,43 @@ struct BrowseView: View {
         )
         let style = landingStyle
         ZStack {
-            if model.isSearching {
+            if model.isSearching, usesRootGameCardSearch, let game = rootFilterGame {
+                // Finish and treatment questions need each card's finish rows,
+                // which the single-game search already expands and pages.
+                CatalogGameCardsView(
+                    game: game,
+                    sets: rootGameSets,
+                    catalog: model.catalog,
+                    search: $model.searchText,
+                    filters: rootGameFilters.wrappedValue,
+                    sort: rootSort,
+                    onCancelSort: { rootSort = .recommended },
+                    onClearFilters: clearRootCardFilters,
+                    onCardsLoaded: { rootFacets.record($0) }
+                ) {
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: model.selectedResultKind == .card ? [] : sortedSealedMatches
+                    )
+                }
+                .safeAreaPadding(.bottom, 24)
+            } else if model.isSearching {
                 ScrollView {
                     LazyVStack {
                         searchBody
                     }
                 }
                 .safeAreaPadding(.bottom, 24)
+            } else if showsFilteredSetList {
+                BrowseFilteredSetList(
+                    sets: filteredSetListSets,
+                    summary: rootFilterSummary,
+                    choosesGame: rootFilterGame == nil && model.selectedResultKind != .sealed,
+                    onOpen: { filteredSetDestination = $0 }
+                )
+                .padding(.horizontal, recoveryGame == nil ? horizontalInset : 16)
+                .contentWidthLimit(.standard)
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
@@ -780,9 +820,10 @@ struct BrowseView: View {
                     Spacer().frame(height: 12)
                 }
                 editorialSearchField(style: style)
-                if model.isSearching, hasActiveRootFilters {
-                    rootFilterChips(style: style)
+                if showsRootFilterBar {
+                    BrowseFilterBar(pills: rootFilterPills, onClearAll: hasActiveRootFilters ? clearRootFilters : nil)
                         .padding(.top, 8)
+                        .background(style.canvas)
                 }
             }
             .padding(.horizontal, recoveryGame == nil ? horizontalInset : 16)
@@ -803,11 +844,56 @@ struct BrowseView: View {
             if !searching { rootSort = .recommended }
         }
         .onChange(of: model.searchText) { _, _ in resetRootSortWork() }
-        .onChange(of: model.selectedGame) { _, _ in resetRootSortWork() }
-        .onChange(of: model.selectedSets) { _, _ in resetRootSortWork() }
-        .onChange(of: model.selectedResultKind) { _, _ in
-            rootSort = .recommended
+        .onChange(of: model.selectedGame) { _, _ in
+            // Finish and treatment ids belong to one game.
+            rootCardFilters = .none
+            rootFacets = CatalogBrowseFacets()
             resetRootSortWork()
+        }
+        .onChange(of: model.selectedSets) { _, _ in resetRootSortWork() }
+        .onChange(of: model.selectedResultKind) { _, kind in
+            rootSort = .recommended
+            if kind == .sealed { rootCardFilters = .none }
+            resetRootSortWork()
+        }
+        .task(id: rootFilterGame) {
+            guard rootFilterGame == .pokemon else { return }
+            let options = await PokemonBrowseFinishCatalog.bundled.value
+            guard !Task.isCancelled else { return }
+            rootChecklistFinishes = options
+        }
+        .modifier(CollectionFilterPresentation(
+            isPresented: $showsRootCardFilters,
+            filters: CatalogBrowseFilterSheet(
+                isPresented: $showsRootCardFilters,
+                filters: rootGameFilters,
+                game: rootFilterGame ?? .pokemon,
+                sets: rootGameSets,
+                finishOptions: rootFinishOptions,
+                treatmentOptions: rootFacets.treatmentOptions(for: rootFilterGame ?? .pokemon),
+                catalog: model.catalog,
+                showsSetAndFinishPickers: false,
+                resultKind: recoveryGame == nil ? $model.selectedResultKind : nil
+            )
+        ))
+        .sheet(isPresented: $showsResultKindSheet) {
+            BrowseResultKindSheet(resultKind: $model.selectedResultKind)
+        }
+        .sheet(isPresented: $showsGamePicker) {
+            BrowseGamePicker(games: model.gameRegistry.games(supporting: .browse), game: $model.selectedGame)
+        }
+        .sheet(isPresented: $showsFinishPicker) {
+            BrowseFinishPicker(
+                games: model.gameRegistry.games(supporting: .browse),
+                game: recoveryGame == nil ? $model.selectedGame : .constant(recoveryGame),
+                finishes: rootFinishOptions,
+                treatments: rootFacets.treatmentOptions(for: rootFilterGame ?? .pokemon),
+                variantIDs: $rootCardFilters.variantIDs,
+                treatmentIDs: $rootCardFilters.magicTreatmentIDs
+            )
+        }
+        .navigationDestination(item: $filteredSetDestination) { set in
+            CatalogSetCardsView(set: set, catalog: model.catalog, initialFilters: filtersCarriedIntoSet)
         }
         .onChange(of: model.catalogRevision) { _, _ in resetRootSortWork() }
         .task(id: presentationRequest) {
@@ -832,10 +918,6 @@ struct BrowseView: View {
                             options: CatalogBrowseSort.allCases,
                             label: \.label,
                             isDefault: rootSort == .recommended
-                        )
-                        rootFilterMenu(
-                            iconOnly: false,
-                            tint: hasActiveRootFilters ? Color("RefreshAccent") : Color.primary
                         )
                     } else {
                         Button("Settings", systemImage: "gearshape") {
@@ -915,11 +997,6 @@ struct BrowseView: View {
                     .accessibilityLabel("Sort results")
                     .accessibilityValue(rootSort.label)
                     .accessibilityIdentifier("catalog-browse-sort")
-
-                    rootFilterMenu(
-                        iconOnly: true,
-                        tint: hasActiveRootFilters ? Color("RefreshAccent") : style.gearTint
-                    )
                 }
             } else {
                 Button {
@@ -1028,123 +1105,161 @@ struct BrowseView: View {
         (recoveryGame == nil && model.selectedGame != nil)
             || (model.selectedResultKind != .sealed && activeSetCount > 0)
             || (recoveryGame == nil && model.selectedResultKind != nil)
+            || (rootFilterGame != nil && rootCardFilters.isActive)
     }
 
-    private func rootFilterMenu(iconOnly: Bool, tint: Color) -> some View {
-        Menu {
-            if recoveryGame == nil {
-                Picker("Game", selection: $model.selectedGame) {
-                    Text("All Games").tag(nil as CardGame?)
-                    ForEach(model.gameRegistry.games(supporting: .browse)) { game in
-                        Text(game.label).tag(game as CardGame?)
-                    }
-                }
-                Picker("Show", selection: $model.selectedResultKind) {
-                    Text("All").tag(nil as CatalogResultKind?)
-                    Text("Cards").tag(CatalogResultKind.card as CatalogResultKind?)
-                    Text("Sealed").tag(CatalogResultKind.sealed as CatalogResultKind?)
-                }
-            }
-            if model.selectedResultKind != .sealed {
-                Button("Filter by Sets…", systemImage: "square.stack.3d.up") {
-                    showsSetFilter = true
-                }
-            }
-            if hasActiveRootFilters {
-                Button("Clear Filters", role: .destructive) {
-                    clearRootFilters()
-                }
-            }
-        } label: {
-            if iconOnly {
-                Image(systemName: "line.3.horizontal.decrease")
-                    .font(.system(size: gearIconSize, weight: .regular))
-                    .foregroundStyle(tint)
-                    .frame(width: 44, height: 44, alignment: .trailing)
-                    .contentShape(Rectangle())
+    /// The game whose cards the full filter sheet can narrow.
+    private var rootFilterGame: CardGame? {
+        model.selectedResultKind == .sealed ? nil : model.selectedGame
+    }
+
+    private var usesRootGameCardSearch: Bool { rootFilterGame != nil && rootCardFilters.isActive }
+
+    private var showsRootFilterBar: Bool { true }
+
+    /// With filters but no card name, there is nothing to search yet: offer
+    /// the sets the filters point at, each opening with the filters applied.
+    private var showsFilteredSetList: Bool {
+        guard model.selectedResultKind != .sealed else { return false }
+        let chosenGame = recoveryGame == nil && model.selectedGame != nil
+        return chosenGame || activeSetCount > 0 || (rootFilterGame != nil && rootCardFilters.isActive)
+    }
+
+    private var filteredSetListSets: [CatalogSet] {
+        let scoped = model.selectedSets.filter { model.selectedGame == nil || $0.game == model.selectedGame }
+        if !scoped.isEmpty {
+            let chosen = model.gameRegistry.games(supporting: .browse).flatMap { model.sets[$0] ?? [] }
+                .filter { scoped.contains($0.catalogID) }
+            return CatalogSetOrdering.newestFirst(chosen)
+        }
+        return rootGameSets
+    }
+
+    /// Finish, treatment, and the "More" choices; a set page is already one set.
+    private var filtersCarriedIntoSet: CatalogBrowseFilters {
+        var filters = rootCardFilters
+        filters.setIDs = []
+        return filters
+    }
+
+    private var rootFilterSummary: String? {
+        let labels = rootFinishPills.map(\.label)
+        return labels.isEmpty ? nil : ListFormatter.localizedString(byJoining: labels)
+    }
+
+    private var rootFinishPills: [BrowseFilterPill] {
+        guard rootFilterGame != nil else { return [] }
+        let finishes = rootCardFilters.variantIDs.sorted().map { id in
+            BrowseFilterPill(id: "finish-\(id)",
+                label: rootFinishOptions.first { $0.id == id }?.label ?? PhysicalVariant.resolving(id).label,
+                isActive: true, open: { showsFinishPicker = true },
+                remove: { rootCardFilters.variantIDs.remove(id) })
+        }
+        let treatments = rootCardFilters.magicTreatmentIDs.sorted().map { id in
+            BrowseFilterPill(id: "treatment-\(id)", label: MagicTreatment(id: id)?.label ?? id,
+                isActive: true, open: { showsFinishPicker = true },
+                remove: { rootCardFilters.magicTreatmentIDs.remove(id) })
+        }
+        return finishes + treatments
+    }
+
+    /// Game, Set, Finish, More: the order a collector narrows in. Each chosen
+    /// value takes its filter's place as its own removable pill, so the bar
+    /// never reorders under your thumb.
+    private var rootFilterPills: [BrowseFilterPill] {
+        var pills: [BrowseFilterPill] = []
+        let sealedOnly = model.selectedResultKind == .sealed
+        if recoveryGame == nil {
+            if let game = model.selectedGame {
+                pills.append(BrowseFilterPill(id: "game", label: game.label, isActive: true,
+                    open: { showsGamePicker = true }, remove: { model.selectedGame = nil }))
             } else {
-                Label("Filters", systemImage: "line.3.horizontal.decrease")
-                    .foregroundStyle(tint)
+                pills.append(BrowseFilterPill(id: "game", label: "Game", open: { showsGamePicker = true }))
             }
         }
-        .accessibilityLabel("Filters")
-        .accessibilityIdentifier("catalog-root-filter")
-    }
-
-    private struct RootFilterChip: Identifiable {
-        let id: String
-        let label: String
-        let remove: () -> Void
-    }
-
-    private var activeRootChips: [RootFilterChip] {
-        var chips: [RootFilterChip] = []
-        if recoveryGame == nil, let game = model.selectedGame {
-            chips.append(RootFilterChip(id: "game", label: game.label) {
-                model.selectedGame = nil
-            })
+        if !sealedOnly {
+            let chosenSets = filteredSetListSets.filter { model.selectedSets.contains($0.catalogID) }
+            if chosenSets.isEmpty {
+                pills.append(BrowseFilterPill(id: "sets", label: "Set", open: { showsSetFilter = true }))
+            } else if chosenSets.count > 2 {
+                pills.append(BrowseFilterPill(id: "sets", label: "\(chosenSets.count) sets", isActive: true,
+                    open: { showsSetFilter = true }, remove: { clearSelectedSetsForScope() }))
+            } else {
+                for set in chosenSets {
+                    pills.append(BrowseFilterPill(id: "set-\(set.catalogID.id)", label: set.name, isActive: true,
+                        open: { showsSetFilter = true }, remove: { model.selectedSets.remove(set.catalogID) }))
+                }
+            }
+            let finishes = rootFinishPills
+            if finishes.isEmpty {
+                pills.append(BrowseFilterPill(id: "finish", label: "Finish", open: { showsFinishPicker = true }))
+            } else {
+                pills += finishes
+            }
         }
         if recoveryGame == nil, let kind = model.selectedResultKind {
-            chips.append(RootFilterChip(id: "kind", label: kind == .card ? "Cards" : "Sealed") {
-                model.selectedResultKind = nil
-            })
+            pills.append(BrowseFilterPill(id: "kind", label: kind == .card ? "Cards" : "Sealed", isActive: true,
+                open: openMoreFilters, remove: { model.selectedResultKind = nil }))
         }
-        if model.selectedResultKind != .sealed, activeSetCount > 0 {
-            let label: String
-            if activeSetCount == 1, let setName = singleActiveSetName {
-                label = setName
-            } else {
-                label = "\(activeSetCount) sets"
+        if rootFilterGame != nil {
+            if rootCardFilters.ownership != .all {
+                pills.append(BrowseFilterPill(id: "ownership", label: rootCardFilters.ownership.label, isActive: true,
+                    open: openMoreFilters, remove: { rootCardFilters.ownership = .all }))
             }
-            chips.append(RootFilterChip(id: "sets", label: label) {
-                clearSelectedSetsForScope()
-            })
-        }
-        return chips
-    }
-
-    private var singleActiveSetName: String? {
-        let scoped = model.selectedSets.filter { model.selectedGame == nil || $0.game == model.selectedGame }
-        guard let onlyID = scoped.first, scoped.count == 1 else { return nil }
-        return model.sets[onlyID.game]?.first { $0.catalogID == onlyID }?.name
-    }
-
-    private func rootFilterChips(style: BrowseLandingStyle) -> some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                CatalogVariantChipWrap(horizontalSpacing: 8, verticalSpacing: 0) { rootChipButtons }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) { rootChipButtons }
-                }
+            if let price = rootCardFilters.price {
+                pills.append(BrowseFilterPill(id: "price", label: price.label, isActive: true,
+                    open: openMoreFilters, remove: { rootCardFilters.price = nil }))
+            }
+            for run in rootCardFilters.pokemonPrintRuns.sorted(by: { $0.rawValue < $1.rawValue }) {
+                pills.append(BrowseFilterPill(id: "run-\(run.rawValue)", label: run.label, isActive: true,
+                    open: openMoreFilters, remove: { rootCardFilters.pokemonPrintRuns.remove(run) }))
+            }
+            if let illustrator = rootCardFilters.illustrator {
+                pills.append(BrowseFilterPill(id: "illustrator", label: illustrator, isActive: true,
+                    open: openMoreFilters, remove: { rootCardFilters.illustrator = nil }))
             }
         }
-        .background(style.canvas)
+        pills.append(BrowseFilterPill(id: "more", label: "More", systemImage: "slider.horizontal.3",
+            open: openMoreFilters))
+        return pills
     }
 
-    @ViewBuilder private var rootChipButtons: some View {
-        ForEach(activeRootChips) { chip in
-            Button {
-                chip.remove()
-            } label: {
-                HStack(spacing: 4) {
-                    Text(chip.label).lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-                    Image(systemName: "xmark").font(.caption2.weight(.bold))
-                }
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 12)
-                .frame(minHeight: 32)
-                .background(Color("RefreshAccent").opacity(0.18), in: Capsule())
+    private func openMoreFilters() {
+        if rootFilterGame != nil { showsRootCardFilters = true } else { showsResultKindSheet = true }
+    }
+
+    private var rootGameSets: [CatalogSet] {
+        rootFilterGame.map { CatalogSetOrdering.newestFirst(model.sets[$0] ?? []) } ?? []
+    }
+
+    private var rootFinishOptions: [PhysicalVariant] {
+        guard let game = rootFilterGame else { return [] }
+        return rootFacets.finishOptions(base: PhysicalVariant.selectable(for: game, registry: model.gameRegistry),
+                                        catalog: rootChecklistFinishes, for: game)
+    }
+
+    /// The sheet's set choices read and write the model's set filter, so the
+    /// root keeps one set selection for every game.
+    private var rootGameFilters: Binding<CatalogBrowseFilters> {
+        Binding {
+            var filters = rootCardFilters
+            if let game = rootFilterGame { filters.setIDs = model.selectedSets.filter { $0.game == game } }
+            return filters
+        } set: { updated in
+            var rest = updated
+            rest.setIDs = []
+            rootCardFilters = rest
+            guard let game = rootFilterGame else { return }
+            let current = model.selectedSets.filter { $0.game == game }
+            if updated.setIDs != current {
+                model.selectedSets = model.selectedSets.filter { $0.game != game }.union(updated.setIDs)
             }
-            .buttonStyle(.plain)
-            .frame(minHeight: 44)
-            .accessibilityLabel("Remove filter \(chip.label)")
         }
-        Button("Clear") { clearRootFilters() }
-            .font(.subheadline.weight(.medium))
-            .frame(minHeight: 44)
-            .accessibilityLabel("Clear filters")
+    }
+
+    private func clearRootCardFilters() {
+        rootCardFilters = .none
+        clearSelectedSetsForScope()
     }
 
     private func clearSelectedSetsForScope() {
@@ -1156,6 +1271,7 @@ struct BrowseView: View {
     }
 
     private func clearRootFilters() {
+        rootCardFilters = .none
         if recoveryGame == nil {
             model.selectedGame = nil
             model.selectedResultKind = nil
@@ -3209,9 +3325,10 @@ struct CatalogSetCardsView: View {
             ownershipRevision: setFilters.ownership == .all ? nil : projectionStore.cardOwnershipRevision)
     }
 
-    init(set: CatalogSet, catalog: any BrowseCatalogProviding) {
+    init(set: CatalogSet, catalog: any BrowseCatalogProviding, initialFilters: CatalogBrowseFilters = .none) {
         self.initialSet = set
         self.catalog = catalog
+        _setFilters = State(initialValue: initialFilters)
     }
 
     private func refreshVisibleGroups() {
@@ -5613,35 +5730,90 @@ private struct CatalogSetFilterSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                // Picks stay in view while the search narrows the rest.
+                let chosen = CatalogSetOrdering.newestFirst(sets.filter { selection.contains($0.catalogID) })
+                if !chosen.isEmpty, search.isEmpty {
+                    Section("Selected") { ForEach(chosen) { row($0) } }
+                }
                 ForEach(Set(sets.map(\.game)).sorted(by: { $0.rawValue < $1.rawValue })) { game in
-                    let gameSets = visible.filter { $0.game == game }
+                    let gameSets = visible.filter { $0.game == game && (!search.isEmpty || !selection.contains($0.catalogID)) }
                     if !gameSets.isEmpty {
                         Section(game.label) {
-                            ForEach(gameSets) { set in
-                                Button {
-                                    if selection.contains(set.catalogID) { selection.remove(set.catalogID) }
-                                    else { selection.insert(set.catalogID) }
-                                } label: {
-                                    HStack {
-                                        Text(set.name)
-                                        Spacer()
-                                        Text(set.code).foregroundStyle(.secondary)
-                                        if selection.contains(set.catalogID) { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
-                                    }
-                                }
-                                .buttonStyle(.plain)
-                            }
+                            ForEach(gameSets) { row($0) }
                         }
                     }
                 }
             }
-            .navigationTitle("Filter Sets")
+            .navigationTitle(selectedGame.map { "\($0.label) Sets" } ?? "Sets")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $search, prompt: "Search sets")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Clear") { selection.removeAll() }.disabled(selection.isEmpty) }
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+        }
+    }
+
+    private func row(_ set: CatalogSet) -> some View {
+        let selected = selection.contains(set.catalogID)
+        return Button {
+            if selected { selection.remove(set.catalogID) } else { selection.insert(set.catalogID) }
+        } label: {
+            HStack {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                Text(set.name)
+                Spacer()
+                Text(set.code).foregroundStyle(.secondary)
+            }
+            // A plain button only hits its drawn content; the whole row should toggle.
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(set.name), \(set.code)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// Filters chosen without a card name: the sets they apply to, each opening
+/// with those filters already on.
+private struct BrowseFilteredSetList: View {
+    let sets: [CatalogSet]
+    let summary: String?
+    let choosesGame: Bool
+    let onOpen: (CatalogSet) -> Void
+
+    var body: some View {
+        if choosesGame {
+            ContentUnavailableView("Type a card name",
+                systemImage: "magnifyingglass",
+                description: Text("Or choose a game to browse its sets with these filters."))
+        } else {
+            List {
+                Section {
+                    ForEach(sets) { set in
+                        Button { onOpen(set) } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(set.name).foregroundStyle(.primary)
+                                    Text(set.code).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .listRowBackground(Color.clear)
+                    }
+                } header: {
+                    Text(summary.map { "Open a set to see its \($0) cards" } ?? "Open a set, or type a card name")
+                        .textCase(nil)
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
         }
     }
 }

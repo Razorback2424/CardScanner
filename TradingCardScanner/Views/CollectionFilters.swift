@@ -414,6 +414,8 @@ struct MultiSelectFilterView: View {
                         .monospacedDigit()
                 }
             }
+            // A plain button only hits its drawn content; the whole row should toggle.
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
