@@ -1,6 +1,14 @@
 {
   "schemaVersion": 1,
   "purpose": "Pokémon cards whose physical objects the app reviews by hand (PokemonReviewedPhysicalObjects in VariantResolver.swift). A finish certificate for one of these cards must list exactly these finishes; the certifier refuses otherwise, and an app test keeps this file and the Swift list identical.",
+  "parallelsPurpose": "Reviewed parallel prints the app offers (PokemonReviewedParallelCatalog in VariantResolver.swift): each card's certificate must include the finish, and an app test keeps this list and the Swift entries identical.",
+  "parallels": {
+    "me02.5-097": {"finish": "cosmos", "productId": 714066},
+    "me03-050": {"finish": "cosmos", "productId": 709697},
+    "me05-040": {"finish": "cosmos", "productId": 714065},
+    "sv04.5-007": {"finish": "cosmos", "productId": 641613},
+    "sv04.5-008": {"finish": "cosmos", "productId": 641614}
+  },
   "cards": {
     "swsh10.5-059": [
       "normal",

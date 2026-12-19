@@ -827,6 +827,19 @@ class PokemonFinishCoverageBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsupported reviewed physical objects"):
             coverage.reviewed_object_mismatches(self.root, sets)
 
+    def test_certificates_must_offer_the_apps_reviewed_parallels(self):
+        objects = self.root / coverage.REVIEWED_OBJECTS
+        sets = {"sample": {"cards": {"sample-001": ["normal", "reverse"], "sample-002": ["cosmos", "normal"]}}}
+        coverage.write_json(objects, {"schemaVersion": 1, "cards": {}, "parallels": {
+            "sample-001": {"finish": "cosmos", "productId": 1}, "sample-002": {"finish": "cosmos", "productId": 2},
+            "other-1": {"finish": "cosmos", "productId": 3}}})
+        self.assertEqual(coverage.reviewed_object_mismatches(self.root, sets), ["sample-001"])
+        sets["sample"]["cards"]["sample-001"].insert(0, "cosmos")
+        self.assertEqual(coverage.reviewed_object_mismatches(self.root, sets), [])
+        coverage.write_json(objects, {"schemaVersion": 1, "cards": {}, "parallels": {"sample-001": {"finish": "cosmos"}}})
+        with self.assertRaisesRegex(ValueError, "Unsupported reviewed physical objects"):
+            coverage.reviewed_object_mismatches(self.root, sets)
+
     def test_a_reviewed_duplicate_set_is_skipped_only_while_every_card_has_its_twin(self):
         copy = self.snapshot / "sets/copy.json"
         coverage.write_json(copy, [{"providerID": "copy-1a", "collectorNumber": "1", "name": "EXAMPLE-one",

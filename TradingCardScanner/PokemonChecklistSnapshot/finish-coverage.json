@@ -44466,7 +44466,7 @@
     },
     "me05": {
       "tcgplayerGroupID": 24688,
-      "evidence": "docs/research/pokemon-finish-coverage/captures/me05/2026-12-13/report.json",
+      "evidence": "docs/research/pokemon-finish-coverage/captures/me05/2026-12-18-reviewed-cosmos/report.json",
       "cards": {
         "me05-001": [
           "normal",
@@ -44621,6 +44621,7 @@
           "reverse"
         ],
         "me05-040": [
+          "cosmos",
           "normal",
           "reverse"
         ],
@@ -44909,7 +44910,14 @@
           "holo"
         ]
       },
-      "reviewedAt": "2026-12-13"
+      "slotChanges": {
+        "me05-040": {
+          "added": [
+            "cosmos"
+          ]
+        }
+      },
+      "reviewedAt": "2026-12-18"
     },
     "pl4": {
       "tcgplayerGroupID": 1391,
@@ -76803,7 +76811,7 @@
     },
     "me02.5": {
       "tcgplayerGroupID": 24541,
-      "evidence": "docs/research/pokemon-finish-coverage/captures/me02.5/2026-12-18-certification/report.json",
+      "evidence": "docs/research/pokemon-finish-coverage/captures/me02.5/2026-12-18-reviewed-cosmos/report.json",
       "cards": {
         "me02.5-001": [
           "energy",
@@ -77256,6 +77264,7 @@
           "pokeBall"
         ],
         "me02.5-097": [
+          "cosmos",
           "energy",
           "normal",
           "team-rocket"
@@ -78426,6 +78435,9 @@
         "me02.5-097": {
           "aggregate": [
             "reverse"
+          ],
+          "added": [
+            "cosmos"
           ]
         },
         "me02.5-098": {

@@ -1047,9 +1047,11 @@ def unnumbered_energy_ids(root, set_id):
 
 
 def reviewed_object_mismatches(root, sets):
-    """Cards the app reviews by hand (PokemonReviewedPhysicalObjects) whose certificate lists other finishes.
+    """Cards the app reviews by hand whose certificate disagrees: a PokemonReviewedPhysicalObjects card whose
+    certificate lists other finishes, or a PokemonReviewedParallelCatalog card whose certificate omits the
+    reviewed parallel (a blister-exclusive Cosmos Holo).
 
-    The app shows a certificate before its own reviewed list, so a certificate that disagrees would hide a
+    The app shows a certificate before its own reviewed lists, so a certificate that disagrees would hide a
     real physical object (the Peelable Ditto Bidoof). Only certified sets are compared.
     """
     path = root / REVIEWED_OBJECTS
@@ -1061,10 +1063,20 @@ def reviewed_object_mismatches(root, sets):
             or not all(isinstance(finishes, list) and finishes and len(set(finishes)) == len(finishes)
                        for finishes in cards.values())):
         raise ValueError("Unsupported reviewed physical objects")
-    return sorted(card_id for card_id, finishes in cards.items()
-                  for set_id, certificate in sets.items()
-                  if card_id.startswith(set_id + "-") and card_id in certificate["cards"]
-                  and certificate["cards"][card_id] != sorted(finishes))
+    parallels = document.get("parallels", {})
+    if (not isinstance(parallels, dict)
+            or not all(isinstance(entry, dict) and isinstance(entry.get("finish"), str) and entry["finish"]
+                       and type(entry.get("productId")) is int for entry in parallels.values())):
+        raise ValueError("Unsupported reviewed physical objects")
+
+    def certified(card_id):
+        return next((certificate["cards"][card_id] for set_id, certificate in sets.items()
+                     if card_id.startswith(set_id + "-") and card_id in certificate["cards"]), None)
+
+    return sorted({card_id for card_id, finishes in cards.items()
+                   if (found := certified(card_id)) is not None and found != sorted(finishes)}
+                  | {card_id for card_id, entry in parallels.items()
+                     if (found := certified(card_id)) is not None and entry["finish"] not in found})
 
 
 def require_reviewed_objects(root, sets):

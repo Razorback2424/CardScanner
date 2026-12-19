@@ -1473,7 +1473,7 @@ final class VariantResolverTests: XCTestCase {
                        PokemonFinishCoverage.SlotChange(aggregate: nil, added: ["holo"], removed: ["normal"]))
     }
 
-    func testReviewedPhysicalObjectsMatchTheCertifierFileAndCertificates() throws {
+    func testReviewedPhysicalObjectsAndParallelsMatchTheCertifierFileAndCertificates() throws {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let data = try Data(contentsOf: repo.appendingPathComponent("publisher/pokemon-reviewed-physical-objects.json"))
         let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -1482,6 +1482,16 @@ final class VariantResolverTests: XCTestCase {
         for (cardID, finishes) in cards {
             XCTAssertEqual(PokemonReviewedPhysicalObjects.variants(cardID: cardID)?.map(\.id), finishes, cardID)
             XCTAssertEqual(PokemonFinishCoverage.variants(cardID: cardID)?.map(\.id), finishes, cardID)
+        }
+        // The reviewed parallel prints (blister Cosmos Holo) are the same list, and every certificate offers them.
+        let parallels = try XCTUnwrap(root["parallels"] as? [String: [String: Any]])
+        XCTAssertEqual(Set(parallels.keys), Set(PokemonReviewedParallelCatalog.entries.map(\.catalogID)))
+        for entry in PokemonReviewedParallelCatalog.entries {
+            let reviewed = try XCTUnwrap(parallels[entry.catalogID], entry.catalogID)
+            XCTAssertEqual(reviewed["finish"] as? String, PokemonReviewedParallelCatalog.variant.id, entry.catalogID)
+            XCTAssertEqual(reviewed["productId"] as? Int, entry.productID, entry.catalogID)
+            XCTAssertEqual(PokemonFinishCoverage.variants(cardID: entry.catalogID)?
+                .contains(PokemonReviewedParallelCatalog.variant), true, entry.catalogID)
         }
     }
 
