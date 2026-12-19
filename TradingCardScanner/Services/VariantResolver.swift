@@ -779,9 +779,10 @@ enum PokemonVariantRules {
         let wasNarrowedByRule: Bool
     }
 
-    static func apply(to evidence: VariantEvidence, rules: [PokemonVariantRule] = all) -> Result {
-        guard evidence.game == .pokemon,
-              PokemonFinishCoverage.variants(cardID: evidence.setID + "-" + evidence.cardNumber) == nil else {
+    static func apply(to evidence: VariantEvidence, rules: [PokemonVariantRule] = all,
+                      ignoringCertificate: Bool = false) -> Result {
+        guard evidence.game == .pokemon, ignoringCertificate
+                || PokemonFinishCoverage.variants(cardID: evidence.setID + "-" + evidence.cardNumber) == nil else {
             return Result(variants: evidence.catalogVariants, wasNarrowedByRule: false)
         }
 
