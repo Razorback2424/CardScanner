@@ -43,7 +43,7 @@ def index(commands: list[str], pattern: str) -> int:
 
 class SignAndPackSequenceTests(unittest.TestCase):
     def test_pokemon_successor_targets_select_the_revision_and_require_the_owner_key(self):
-        for revision in (2, 3):
+        for revision in (2, 3, 4):
             target = f"pokemon-revision-{revision}"
             with self.subTest(target=target):
                 self.assertEqual(steps(target), [f"sign_pokemon_successor {revision}"])
