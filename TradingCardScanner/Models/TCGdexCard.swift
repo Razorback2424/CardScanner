@@ -682,6 +682,12 @@ struct TCGPlayerPricing: Decodable, Sendable {
     let reverse: TCGPlayerPricePoint?
     let reverseHolofoil: TCGPlayerPricePoint?
     var unit: String? = nil
+    /// WotC split sets (Jungle, Fossil, Team Rocket, Gym, Neo) keep both runs
+    /// under one product and qualify each listing by run instead.
+    var unlimited: TCGPlayerPricePoint? = nil
+    var unlimitedHolofoil: TCGPlayerPricePoint? = nil
+    var firstEdition: TCGPlayerPricePoint? = nil
+    var firstEditionHolofoil: TCGPlayerPricePoint? = nil
 
     enum CodingKeys: String, CodingKey {
         case updated, unit
@@ -690,6 +696,10 @@ struct TCGPlayerPricing: Decodable, Sendable {
         case holofoil
         case reverse
         case reverseHolofoil = "reverse-holofoil"
+        case unlimited
+        case unlimitedHolofoil = "unlimited-holofoil"
+        case firstEdition = "1st-edition"
+        case firstEditionHolofoil = "1st-edition-holofoil"
     }
 
     var updatedAt: Date? {

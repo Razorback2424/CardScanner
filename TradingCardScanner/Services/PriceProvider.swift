@@ -138,6 +138,27 @@ enum CardPricing {
         }
     }
 
+    /// The listings that price `base` for one print run, most specific first.
+    ///
+    /// WotC split sets publish `unlimited`/`1st-edition` (non-foil) and
+    /// `unlimited-holofoil`/`1st-edition-holofoil` instead of the plain keys.
+    /// A run only ever reads its own qualifier: an Unlimited copy never borrows
+    /// the 1st Edition number, nor the reverse. A row with no run keeps the
+    /// plain key alone, as before.
+    static func tcgplayerListings(base: String, printRun: PokemonPrintRun?) -> [String] {
+        let qualifier: String
+        switch printRun {
+        case .unlimited: qualifier = "unlimited"
+        case .firstEdition: qualifier = "1st-edition"
+        case .shadowless, nil: return [base]
+        }
+        switch base {
+        case "normal": return [qualifier, base]
+        case "holofoil": return ["\(qualifier)-holofoil", base]
+        default: return [base]
+        }
+    }
+
     /// Scryfall's price keys map one-to-one onto its finish vocabulary, which is
     /// the same vocabulary `PhysicalVariant` uses for Magic.
     static func scryfallListing(for variant: PhysicalVariant?) -> String? {
@@ -268,11 +289,11 @@ enum CardPricing {
     }
 
     private static func unambiguousPrice(
-        from details: [TCGdexDetailedVariant], at date: Date
+        from details: [TCGdexDetailedVariant], printRun: PokemonPrintRun?, at date: Date
     ) -> NormalizedPrice? {
         let products = details.reduce(into: Set<Int>()) { $0.formUnion(productIDs(in: $1)) }
         guard products.count <= 1 else { return nil }
-        let quotes = details.compactMap { price(from: $0, at: date) }
+        let quotes = details.compactMap { price(from: $0, printRun: printRun, at: date) }
         guard quotes.count == details.count, let quote = quotes.first,
               quotes.allSatisfy({ $0.unitMarketPriceUSD == quote.unitMarketPriceUSD
                   && $0.currencyCode == quote.currencyCode }) else { return nil }
@@ -285,7 +306,9 @@ enum CardPricing {
         let pricing = detail.pricing?.tcgplayer
         return Set([detail.thirdParty?.tcgplayer, pricing?.normal?.productID,
             pricing?.holofoil?.productID, pricing?.holo?.productID,
-            pricing?.reverseHolofoil?.productID, pricing?.reverse?.productID]
+            pricing?.reverseHolofoil?.productID, pricing?.reverse?.productID,
+            pricing?.unlimited?.productID, pricing?.unlimitedHolofoil?.productID,
+            pricing?.firstEdition?.productID, pricing?.firstEditionHolofoil?.productID]
             .compactMap { $0 }.filter { $0 > 0 })
     }
 
@@ -333,19 +356,15 @@ enum CardPricing {
     /// A missing detailed quote may use the flat listing only when both its
     /// product and its finish agree. Product equality alone does not prove foil.
     private static func verifiedFlatPrice(
-        for details: [TCGdexDetailedVariant], on card: TCGdexCard, at date: Date
+        for details: [TCGdexDetailedVariant], on card: TCGdexCard, printRun: PokemonPrintRun?, at date: Date
     ) -> NormalizedPrice? {
         guard details.count == 1, let detail = details.first,
               productIDs(in: detail).count == 1, let product = productIDs(in: detail).first,
-              let listing = detail.preferredListing, let pricing = card.pricing?.tcgplayer else { return nil }
-        let point: TCGPlayerPricePoint?
-        switch listing {
-        case "normal": point = pricing.normal
-        case "holofoil": point = pricing.holofoil ?? pricing.holo
-        case "reverse-holofoil": point = pricing.reverseHolofoil ?? pricing.reverse
-        default: point = nil
-        }
-        guard point?.productID == product, let amount = marketPrice(from: pricing, listing: listing) else { return nil }
+              let base = detail.preferredListing, let pricing = card.pricing?.tcgplayer,
+              let listing = tcgplayerListings(base: base, printRun: printRun)
+                .first(where: { point(in: pricing, listing: $0) != nil }) else { return nil }
+        guard point(in: pricing, listing: listing)?.productID == product,
+              let amount = marketPrice(from: pricing, listing: listing) else { return nil }
         return .init(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgplayer,
             sourceVariantID: listing, sourceUpdatedAt: pricing.updatedAt, fetchedAt: date)
     }
@@ -414,7 +433,7 @@ enum CardPricing {
                 guard pokemonPrintRun == nil || pokemonPrintRun == .unlimited,
                       reviewedAdditionalProductID(on: pokemon, variant: variant) != nil,
                       let quote = unambiguousPrice(from: exactDetailedVariants(on: pokemon,
-                        variant: variant, printRun: pokemonPrintRun), at: fetchedAt) else {
+                        variant: variant, printRun: pokemonPrintRun), printRun: pokemonPrintRun, at: fetchedAt) else {
                     return .unavailable(.tcgplayer)
                 }
                 return .price(quote)
@@ -425,7 +444,8 @@ enum CardPricing {
             if pokemonPrintRun == .firstEdition {
                 guard let variant,
                       let resolved = unambiguousPrice(from: exactDetailedVariants(
-                        on: pokemon, variant: variant, printRun: pokemonPrintRun), at: fetchedAt) else {
+                        on: pokemon, variant: variant, printRun: pokemonPrintRun), printRun: pokemonPrintRun,
+                        at: fetchedAt) else {
                     return .unavailable(hasProviderPricingEvidence(on: pokemon) ? .tcgplayer : nil)
                 }
                 return .price(resolved)
@@ -443,8 +463,8 @@ enum CardPricing {
                 exactDetailedVariants(on: pokemon, variant: $0, printRun: pokemonPrintRun)
             } ?? [] : []
             if !detailed.isEmpty {
-                guard let resolved = unambiguousPrice(from: detailed, at: fetchedAt)
-                    ?? verifiedFlatPrice(for: detailed, on: pokemon, at: fetchedAt) else {
+                guard let resolved = unambiguousPrice(from: detailed, printRun: pokemonPrintRun, at: fetchedAt)
+                    ?? verifiedFlatPrice(for: detailed, on: pokemon, printRun: pokemonPrintRun, at: fetchedAt) else {
                     return .unavailable(.tcgplayer)
                 }
                 return .price(resolved)
@@ -453,8 +473,11 @@ enum CardPricing {
             guard let tcg = pokemon.pricing?.tcgplayer else {
                 return .unavailable(pokemon.pricing == nil ? nil : .tcgplayer)
             }
-            guard let listing = tcgplayerListing(for: variant),
-                  let amount = marketPrice(from: tcg, listing: listing, requiredProductID: exactProductID) else {
+            guard let base = tcgplayerListing(for: variant),
+                  let (listing, amount) = tcgplayerListings(base: base, printRun: pokemonPrintRun).lazy
+                    .compactMap({ listing in
+                        marketPrice(from: tcg, listing: listing, requiredProductID: exactProductID).map { (listing, $0) }
+                    }).first else {
                 return .unavailable(.tcgplayer)
             }
             return .price(
@@ -588,17 +611,24 @@ enum CardPricing {
             guard let point, requiredProductID == nil || requiredProductID == point.productID else { return nil }
             return point.marketPrice
         }
-        let amount: Double?
+        guard let amount = eligibleAmount(for: point(in: pricing, listing: listing)),
+              amount >= 0, Money(rounding: amount) != nil else { return nil }
+        return amount
+    }
+
+    private static func point(in pricing: TCGPlayerPricing, listing: String) -> TCGPlayerPricePoint? {
         switch listing {
-        case "normal": amount = eligibleAmount(for: pricing.normal)
+        case "normal": return pricing.normal
         // TCGdex has published both spellings over time; either is the same
         // listing, so accept whichever is present rather than losing the price.
-        case "holofoil": amount = eligibleAmount(for: pricing.holofoil) ?? eligibleAmount(for: pricing.holo)
-        case "reverse-holofoil": amount = eligibleAmount(for: pricing.reverseHolofoil) ?? eligibleAmount(for: pricing.reverse)
-        default: amount = nil
+        case "holofoil": return pricing.holofoil ?? pricing.holo
+        case "reverse-holofoil": return pricing.reverseHolofoil ?? pricing.reverse
+        case "unlimited": return pricing.unlimited
+        case "unlimited-holofoil": return pricing.unlimitedHolofoil
+        case "1st-edition": return pricing.firstEdition
+        case "1st-edition-holofoil": return pricing.firstEditionHolofoil
+        default: return nil
         }
-        guard let amount, amount >= 0, Money(rounding: amount) != nil else { return nil }
-        return amount
     }
 
     // MARK: - Per-object pricing
@@ -615,14 +645,17 @@ enum CardPricing {
     /// several, the one matching `type` still wins.
     private static func price(
         from detailed: TCGdexDetailedVariant,
+        printRun: PokemonPrintRun?,
         at fetchedAt: Date
     ) -> NormalizedPrice? {
         if let tcg = detailed.pricing?.tcgplayer {
             let candidates = pricedListings(in: tcg)
             var chosen: (listing: String, amount: Double)?
-            if let preferred = detailed.preferredListing,
-               let amount = marketPrice(from: tcg, listing: preferred) {
-                chosen = (preferred, amount)
+            let preferred = detailed.preferredListing.map { tcgplayerListings(base: $0, printRun: printRun) } ?? []
+            if let match = preferred.lazy.compactMap({ listing in
+                marketPrice(from: tcg, listing: listing).map { (listing: listing, amount: $0) }
+            }).first {
+                chosen = match
             } else if candidates.count == 1 {
                 chosen = candidates[0]
             }
