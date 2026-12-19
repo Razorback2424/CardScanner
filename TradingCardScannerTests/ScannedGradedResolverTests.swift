@@ -56,19 +56,22 @@ final class ScannedGradedResolverTests: XCTestCase {
     }
 
     func testUnknownCatalogFinishCannotBindTheOnlyPublishedFinish() async {
-        XCTAssertTrue(card.variantEvidence.catalogVariants.isEmpty)
-        let candidate = variant(id: "sole-normal", company: .psa, grade: .init(value: "10"))
-        let evidence = GradedSlabEvidence(company: .psa, grade: .init(value: "10"),
-            certificationNumber: nil, labelCardText: [])
-        XCTAssertNil(ScannedGradedResolver.matchingVariant(in: [candidate], for: evidence))
-        let recorder = GradedIdentityRecorder()
-        let result = await ScannedGradedResolver(
-            client: StubLookupClient(result: .matched([candidate]), identityRecorder: recorder),
-            credentialsAvailable: true
-        ).resolve(card: card, slab: evidence, pokemonPrintRun: nil)
-        XCTAssertEqual(result, .blocked(.unresolvedFinish))
-        let identity = await recorder.lastIdentity
-        XCTAssertNil(identity, "No vendor request can establish a missing physical finish")
+        // sv10-085 is finish-certified; this covers a catalog that is silent on finish.
+        await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            XCTAssertTrue(card.variantEvidence.catalogVariants.isEmpty)
+            let candidate = variant(id: "sole-normal", company: .psa, grade: .init(value: "10"))
+            let evidence = GradedSlabEvidence(company: .psa, grade: .init(value: "10"),
+                certificationNumber: nil, labelCardText: [])
+            XCTAssertNil(ScannedGradedResolver.matchingVariant(in: [candidate], for: evidence))
+            let recorder = GradedIdentityRecorder()
+            let result = await ScannedGradedResolver(
+                client: StubLookupClient(result: .matched([candidate]), identityRecorder: recorder),
+                credentialsAvailable: true
+            ).resolve(card: card, slab: evidence, pokemonPrintRun: nil)
+            XCTAssertEqual(result, .blocked(.unresolvedFinish))
+            let identity = await recorder.lastIdentity
+            XCTAssertNil(identity, "No vendor request can establish a missing physical finish")
+        }
     }
 
     func testCatalogSingletonConstrainsThePublishedFinish() async throws {

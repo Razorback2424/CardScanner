@@ -6956,67 +6956,70 @@ final class PokemonChecklistBrowseTests: XCTestCase {
     }
 
     func testOfflineModernPokemonCardResolvesWithoutProviderRequests() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let set = CatalogSet(
-            catalogID: CatalogSetID(game: .pokemon, providerID: "sv10"),
-            name: "Destined Rivals",
-            code: "DRI",
-            logoURL: nil,
-            symbolURL: nil,
-            cardCount: 182,
-            releaseDate: nil,
-            sortRank: 1
-        )
-        let summary = CatalogCardSummary(
-            game: .pokemon,
-            providerID: "sv10-085",
-            setID: set.catalogID,
-            setName: set.name,
-            setCode: set.code,
-            name: "Example Pokémon",
-            collectorNumber: "085",
-            thumbnailURL: URL(string: "https://example.com/card-small.png"),
-            imageURL: URL(string: "https://example.com/card-large.png")
-        )
-        let snapshot = PokemonChecklistSnapshot(
-            manifest: PokemonChecklistSnapshotManifest(
-                schemaVersion: PokemonChecklistSnapshotVersion.schema,
-                rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules,
-                generatedAt: .now,
-                directoryFingerprint: "fixture",
-                entries: [PokemonChecklistSnapshotEntry(
-                    set: set,
-                    providerID: "sv10",
-                    providerFingerprint: "fixture",
-                    resource: "sets/sv10.json"
-                )]
-            ),
-            checklists: [set.id: [summary]]
-        )
-        let store = PokemonChecklistStore(root: root, bundle: nil)
-        try await store.publish(snapshot)
-        let offline = PokemonOfflineCatalog(
-            store: PokemonChecklistStore(root: root, bundle: nil)
-        )
+        // The fixture reuses a finish-certified card ID; this covers the uncertified path.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let root = try temporaryDirectory()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let set = CatalogSet(
+                catalogID: CatalogSetID(game: .pokemon, providerID: "sv10"),
+                name: "Destined Rivals",
+                code: "DRI",
+                logoURL: nil,
+                symbolURL: nil,
+                cardCount: 182,
+                releaseDate: nil,
+                sortRank: 1
+            )
+            let summary = CatalogCardSummary(
+                game: .pokemon,
+                providerID: "sv10-085",
+                setID: set.catalogID,
+                setName: set.name,
+                setCode: set.code,
+                name: "Example Pokémon",
+                collectorNumber: "085",
+                thumbnailURL: URL(string: "https://example.com/card-small.png"),
+                imageURL: URL(string: "https://example.com/card-large.png")
+            )
+            let snapshot = PokemonChecklistSnapshot(
+                manifest: PokemonChecklistSnapshotManifest(
+                    schemaVersion: PokemonChecklistSnapshotVersion.schema,
+                    rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules,
+                    generatedAt: .now,
+                    directoryFingerprint: "fixture",
+                    entries: [PokemonChecklistSnapshotEntry(
+                        set: set,
+                        providerID: "sv10",
+                        providerFingerprint: "fixture",
+                        resource: "sets/sv10.json"
+                    )]
+                ),
+                checklists: [set.id: [summary]]
+            )
+            let store = PokemonChecklistStore(root: root, bundle: nil)
+            try await store.publish(snapshot)
+            let offline = PokemonOfflineCatalog(
+                store: PokemonChecklistStore(root: root, bundle: nil)
+            )
 
-        let offlineCard = await offline.card(
-            providerSetID: "SV10",
-            localID: "085",
-            expectedOfficialCount: 182
-        )
-        let card = try XCTUnwrap(offlineCard)
-        XCTAssertEqual(card.id, "sv10-085")
-        XCTAssertEqual(card.name, "Example Pokémon")
-        XCTAssertNil(card.pricing)
-        XCTAssertNil(card.variants)
-        XCTAssertEqual(card.highImageURL, URL(string: "https://example.com/card-large.png"))
+            let offlineCard = await offline.card(
+                providerSetID: "SV10",
+                localID: "085",
+                expectedOfficialCount: 182
+            )
+            let card = try XCTUnwrap(offlineCard)
+            XCTAssertEqual(card.id, "sv10-085")
+            XCTAssertEqual(card.name, "Example Pokémon")
+            XCTAssertNil(card.pricing)
+            XCTAssertNil(card.variants)
+            XCTAssertEqual(card.highImageURL, URL(string: "https://example.com/card-large.png"))
 
-        let identified = IdentifiedCard.pokemon(card, setCode: "DRI")
-        XCTAssertEqual(
-            VariantResolver.resolve(identified.variantEvidence),
-            .needsChoice(options: [], lockDidNotApply: nil)
-        )
+            let identified = IdentifiedCard.pokemon(card, setCode: "DRI")
+            XCTAssertEqual(
+                VariantResolver.resolve(identified.variantEvidence),
+                .needsChoice(options: [], lockDidNotApply: nil)
+            )
+        }
     }
 
     func testProvisionalBundledScanRechecksSameCatalogAfterExactChecklistInstalls() async throws {
@@ -7394,61 +7397,64 @@ final class PokemonChecklistBrowseTests: XCTestCase {
     }
 
     func testOfflinePokemonCardPreservesAllPublishedVariantRows() throws {
-        let set = sampleSet(id: "sv04", name: "Paradox Rift")
-        let variants: [PhysicalVariant] = [.normal, .holo, .reverse, PhysicalVariant(id: "energy", label: "Energy")]
-        let summaries = variants.map { variant in
-            CatalogCardSummary(
-                game: .pokemon,
-                providerID: "sv04-085",
-                setID: set.catalogID,
-                setName: set.name,
-                setCode: set.code,
-                name: "Example Pokémon",
-                collectorNumber: "085",
-                thumbnailURL: nil,
-                imageURL: nil,
-                masterSetVariant: variant,
-                isExpandedMasterSetVariant: variant.id == "energy",
-                isSoleSlotForCard: false
+        // The fixture reuses a finish-certified card ID; this covers the uncertified path.
+        try PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let set = sampleSet(id: "sv04", name: "Paradox Rift")
+            let variants: [PhysicalVariant] = [.normal, .holo, .reverse, PhysicalVariant(id: "energy", label: "Energy")]
+            let summaries = variants.map { variant in
+                CatalogCardSummary(
+                    game: .pokemon,
+                    providerID: "sv04-085",
+                    setID: set.catalogID,
+                    setName: set.name,
+                    setCode: set.code,
+                    name: "Example Pokémon",
+                    collectorNumber: "085",
+                    thumbnailURL: nil,
+                    imageURL: nil,
+                    masterSetVariant: variant,
+                    isExpandedMasterSetVariant: variant.id == "energy",
+                    isSoleSlotForCard: false
+                )
+            }
+            let snapshot = PokemonChecklistSnapshot(
+                manifest: PokemonChecklistSnapshotManifest(
+                    schemaVersion: PokemonChecklistSnapshotVersion.schema,
+                    rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules,
+                    generatedAt: .now,
+                    directoryFingerprint: "fixture",
+                    entries: [PokemonChecklistSnapshotEntry(
+                        set: set,
+                        providerID: "sv04",
+                        providerFingerprint: "fixture",
+                        resource: "sets/sv04.json"
+                    )]
+                ),
+                checklists: [set.id: summaries]
             )
-        }
-        let snapshot = PokemonChecklistSnapshot(
-            manifest: PokemonChecklistSnapshotManifest(
-                schemaVersion: PokemonChecklistSnapshotVersion.schema,
-                rulesVersion: PokemonChecklistSnapshotVersion.masterSetRules,
-                generatedAt: .now,
-                directoryFingerprint: "fixture",
-                entries: [PokemonChecklistSnapshotEntry(
-                    set: set,
-                    providerID: "sv04",
-                    providerFingerprint: "fixture",
-                    resource: "sets/sv04.json"
-                )]
-            ),
-            checklists: [set.id: summaries]
-        )
 
-        let card = try XCTUnwrap(
-            PokemonOfflineCardFactory.card(
-                in: snapshot,
-                providerSetID: "sv04",
-                localID: "085",
-                expectedOfficialCount: 182
+            let card = try XCTUnwrap(
+                PokemonOfflineCardFactory.card(
+                    in: snapshot,
+                    providerSetID: "sv04",
+                    localID: "085",
+                    expectedOfficialCount: 182
+                )
             )
-        )
-        XCTAssertNil(card.pricing)
-        XCTAssertEqual(
-            Set(card.catalogVariants),
-            Set(variants)
-        )
-        switch VariantResolver.resolve(
-            IdentifiedCard.pokemon(card, setCode: "PAR").variantEvidence
-        ) {
-        case let .needsChoice(options, lockDidNotApply):
-            XCTAssertNil(lockDidNotApply)
-            XCTAssertEqual(Set(options), Set(variants))
-        case .resolved:
-            XCTFail("Multiple offline variant rows must remain a user choice.")
+            XCTAssertNil(card.pricing)
+            XCTAssertEqual(
+                Set(card.catalogVariants),
+                Set(variants)
+            )
+            switch VariantResolver.resolve(
+                IdentifiedCard.pokemon(card, setCode: "PAR").variantEvidence
+            ) {
+            case let .needsChoice(options, lockDidNotApply):
+                XCTAssertNil(lockDidNotApply)
+                XCTAssertEqual(Set(options), Set(variants))
+            case .resolved:
+                XCTFail("Multiple offline variant rows must remain a user choice.")
+            }
         }
     }
 
@@ -8689,9 +8695,11 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let examples: [(String, Int, Int)] = [
             // GO removes Pikachu 027's aggregate Holo, in addition to the
             // existing gold/rainbow aliases and distinct Ditto adjustment.
-            ("sv03.5", 360, 382), ("sv08.5", 447, 472), ("swsh10.5", 148, 153),
+            // Certified 2026-12-18: Lugia ex sv08.5-082 has no Normal print and
+            // Rellor sv10-024 has no Cosmos Holo print.
+            ("sv03.5", 360, 382), ("sv08.5", 447, 471), ("swsh10.5", 148, 153),
             ("cel25", 25, 25), ("cel25cc", 25, 25),
-            ("sv10", 414, 437), ("swsh9", 310, 315)
+            ("sv10", 414, 436), ("swsh9", 310, 315)
         ]
         for (id, masterCount, grandCount) in examples {
             let entry = try XCTUnwrap(entries.first { $0.providerID == id })
@@ -8709,8 +8717,8 @@ final class PokemonChecklistBrowseTests: XCTestCase {
                 XCTAssertEqual(master.filter { $0.masterSetVariant == .masterBall }.count, 67)
                 XCTAssertFalse(master.contains { $0.providerID == "sv08.5-093" && $0.masterSetVariant == .masterBall },
                                "Trainer cards do not get an invented Master Ball parallel")
-                XCTAssertTrue(cards.contains { $0.providerID == "sv08.5-082" && $0.masterSetVariant == .normal && $0.isExpandedMasterSetVariant })
-                XCTAssertFalse(master.contains { $0.providerID == "sv08.5-082" && $0.masterSetVariant == .normal })
+                XCTAssertFalse(cards.contains { $0.providerID == "sv08.5-082" && $0.masterSetVariant == .normal },
+                               "Lugia ex has no English non-holo print")
                 XCTAssertEqual(master.filter { $0.providerID == "sv08.5-180" }.count, 1, "A gold rare is one numbered pack card")
             }
             if id == "sv03.5" {
@@ -8720,7 +8728,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
                     XCTAssertTrue(cards.contains { $0.providerID == "sv03.5-004" && $0.masterSetVariant == finish && $0.isExpandedMasterSetVariant })
                 }
                 XCTAssertFalse(cards.contains { $0.providerID == "sv03.5-004" && $0.masterSetVariant?.id == "cosmos" })
-                XCTAssertTrue(cards.contains { $0.providerID == "sv03.5-205" && $0.masterSetVariant?.id == "gold" && $0.isExpandedMasterSetVariant },
+                XCTAssertTrue(cards.contains { $0.providerID == "sv03.5-205" && $0.masterSetVariant?.id == "metal-card" && $0.isExpandedMasterSetVariant },
                               "The UPC metal Mew is distinct from the pack Mew")
             }
             if id == "swsh10.5" {
@@ -8738,7 +8746,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
             if id == "sv10" {
                 let rellor = cards.filter { $0.providerID == "sv10-024" }
                 XCTAssertFalse(rellor.contains { $0.masterSetVariant == .holo })
-                XCTAssertTrue(rellor.contains { $0.masterSetVariant?.id == "cosmos" && $0.isExpandedMasterSetVariant })
+                XCTAssertFalse(rellor.contains { $0.masterSetVariant?.id == "cosmos" })
             }
         }
         let again = await store.mergedEntries()
@@ -9475,39 +9483,42 @@ final class PokemonChecklistBrowseTests: XCTestCase {
     }
 
     func testFailedRefreshLeavesLastCompleteChecklistVisible() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let bundledRoot = root.appendingPathComponent("bundled", isDirectory: true)
-        let set = sampleSet(id: "sv08.5", name: "Prismatic Evolutions")
-        let card = sampleSummary(set: set, name: "Eevee")
-        try await writeSnapshot([set: [card]], to: bundledRoot)
+        // The fixture reuses a finish-certified card ID; this covers the uncertified path.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let root = try temporaryDirectory()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let bundledRoot = root.appendingPathComponent("bundled", isDirectory: true)
+            let set = sampleSet(id: "sv08.5", name: "Prismatic Evolutions")
+            let card = sampleSummary(set: set, name: "Eevee")
+            try await writeSnapshot([set: [card]], to: bundledRoot)
 
-        let row = try decode(TCGdexBrowseSet.self, from: """
-        {"id":"sv08.5","name":"Prismatic Evolutions","cardCount":{"total":1,"official":1}}
-        """)
-        let transport = FakePokemonBrowseTransport(rows: [row], setError: TestError.failed)
-        let store = PokemonChecklistStore(
-            root: root.appendingPathComponent("downloaded"),
-            bundle: nil,
-            bundledRoot: bundledRoot
-        )
-        let catalog = BrowseCatalog(
-            cache: CatalogCacheStore(root: root.appendingPathComponent("pages")),
-            pokemonTransport: transport,
-            checklistStore: store
-        )
+            let row = try decode(TCGdexBrowseSet.self, from: """
+            {"id":"sv08.5","name":"Prismatic Evolutions","cardCount":{"total":1,"official":1}}
+            """)
+            let transport = FakePokemonBrowseTransport(rows: [row], setError: TestError.failed)
+            let store = PokemonChecklistStore(
+                root: root.appendingPathComponent("downloaded"),
+                bundle: nil,
+                bundledRoot: bundledRoot
+            )
+            let catalog = BrowseCatalog(
+                cache: CatalogCacheStore(root: root.appendingPathComponent("pages")),
+                pokemonTransport: transport,
+                checklistStore: store
+            )
 
-        await catalog.refreshCatalogNow()
-        let page = try await catalog.cards(in: set, cursor: nil)
-        XCTAssertEqual(page.items, [card])
-        let sets = try await catalog.sets(for: .pokemon)
-        XCTAssertEqual(sets.first?.name, "Prismatic Evolutions")
-        let shouldRefreshImmediately = await store.shouldRefresh(now: .now)
-        let shouldRefreshAfterBackoff = await store.shouldRefresh(
-            now: .now.addingTimeInterval(PokemonChecklistStore.failedRefreshBackoff + 1)
-        )
-        XCTAssertFalse(shouldRefreshImmediately)
-        XCTAssertTrue(shouldRefreshAfterBackoff)
+            await catalog.refreshCatalogNow()
+            let page = try await catalog.cards(in: set, cursor: nil)
+            XCTAssertEqual(page.items, [card])
+            let sets = try await catalog.sets(for: .pokemon)
+            XCTAssertEqual(sets.first?.name, "Prismatic Evolutions")
+            let shouldRefreshImmediately = await store.shouldRefresh(now: .now)
+            let shouldRefreshAfterBackoff = await store.shouldRefresh(
+                now: .now.addingTimeInterval(PokemonChecklistStore.failedRefreshBackoff + 1)
+            )
+            XCTAssertFalse(shouldRefreshImmediately)
+            XCTAssertTrue(shouldRefreshAfterBackoff)
+        }
     }
 
     func testRefreshPublishesSuccessfulSetsWhenALaterSetFails() async throws {

@@ -3,6 +3,12 @@ import XCTest
 
 /// Covers the join between what a catalog publishes and the row a scan mutates.
 final class CollectionKeyTests: XCTestCase {
+    /// The Eevee fixture is a finish-certified card. These tests cover how a
+    /// provider record becomes finishes and keys, so certificates stay off.
+    override func invokeTest() {
+        PokemonFinishCoverage.$certifiedForTesting.withValue([:]) { super.invokeTest() }
+    }
+
     private func decodePokemon(variantsJSON: String?) throws -> TCGdexCard {
         let variants = variantsJSON.map { "\"variants\": \($0)," } ?? ""
         let json = """

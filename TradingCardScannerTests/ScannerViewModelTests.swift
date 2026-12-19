@@ -696,7 +696,8 @@ final class ScannerViewModelTests: XCTestCase {
             XCTAssertFalse(model.scanner.isRecognitionPausedForTesting)
             XCTAssertTrue(model.unresolvedScans.isEmpty)
             XCTAssertEqual(model.recent.first?.card.providerID, "\(fixture.setID)-\(fixture.number)")
-            XCTAssertEqual(model.recent.first?.card.variantEvidence.physicalCoverageVerified, false)
+            // Both fixtures are finish-certified (2026-12-18), so their sole finish is verified.
+            XCTAssertEqual(model.recent.first?.card.variantEvidence.physicalCoverageVerified, true)
             let rows = try context().fetch(FetchDescriptor<CollectedCard>())
             XCTAssertEqual(rows.count, 1)
             XCTAssertEqual(rows.first?.variant, fixture.variant)
