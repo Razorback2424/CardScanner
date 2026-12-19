@@ -77,8 +77,12 @@ final class PokemonFinishEvidenceTests: XCTestCase {
             XCTAssertTrue(value.catalogVariants.allSatisfy { ["normal", "holo", "reverse"].contains($0.id) })
             XCTAssertNil(value.pricing)
         }
-        for id in (109...113).map({ "xy12-\($0)" }) + (74...78).map({ "sm3.5-\($0)" }) {
+        for id in (109...113).map({ "xy12-\($0)" }) {
             XCTAssertEqual(try card(id, in: snapshot).catalogVariants, [.normal], id)
+        }
+        // Shining Legends 74-78 are Secret Rares: their Normal placeholder is the Holofoil lane (certified 2026-12-18).
+        for id in (74...78).map({ "sm3.5-\($0)" }) {
+            XCTAssertEqual(try card(id, in: snapshot).catalogVariants, [.holo], id)
         }
         // Forbidden Light and Dragon Majesty secret rares: rainbow and gold prints, holo only.
         for id in (132...146).map({ "sm6-\($0)" }) + (71...78).map({ "sm7.5-\($0)" }) {
@@ -104,7 +108,8 @@ final class PokemonFinishEvidenceTests: XCTestCase {
         }
         for number in 1...16 {
             let value = try card("ru1-\(number)", in: snapshot)
-            XCTAssertEqual(Set(value.catalogVariants.map(\.id)), [1, 7, 9].contains(number) ? ["normal", "holo"] : ["normal"], value.id)
+            // Reviewed holo-only research: Rumble 1, 7 and 9 have no non-holo print (certified 2026-12-18).
+            XCTAssertEqual(Set(value.catalogVariants.map(\.id)), [1, 7, 9].contains(number) ? ["holo"] : ["normal"], value.id)
         }
         var celebrationIDs = Set<String>()
         for set in ["cel25", "cel25cc"] {
@@ -117,7 +122,7 @@ final class PokemonFinishEvidenceTests: XCTestCase {
         }
         XCTAssertEqual(celebrationIDs.count, 50)
         let normalControl = IdentifiedCard.pokemon(try card("ru1-2", in: snapshot), setCode: "RUM").variantEvidence
-        XCTAssertFalse(normalControl.physicalCoverageVerified)
+        XCTAssertTrue(normalControl.physicalCoverageVerified, "Pokémon Rumble is finish-certified")
         XCTAssertEqual(VariantResolver.resolve(normalControl), .resolved(.init(variant: .normal, resolution: .uniqueInCatalog)))
         XCTAssertEqual(VariantResolver.resolve(normalControl, finishLock: PhysicalVariant.normal),
             .resolved(.init(variant: .normal, resolution: .uniqueInCatalog)))
@@ -341,7 +346,10 @@ final class PokemonFinishEvidenceTests: XCTestCase {
         let ralts = try card("me01-058", in: bundled)
         XCTAssertTrue(ralts.catalogVariants.contains(cosmos))
         XCTAssertFalse(ralts.catalogVariants.contains(.holo))
-        XCTAssertTrue(try card("sv06-060", in: bundled).catalogVariants.contains(.holo))
+        // Approved correction: Palafin's checklist Holo is the Cosmos Holo print (TCGplayer 560091).
+        let palafin = try card("sv06-060", in: bundled)
+        XCTAssertTrue(palafin.catalogVariants.contains(cosmos))
+        XCTAssertFalse(palafin.catalogVariants.contains(.holo))
     }
 
     func testAscendedHeroesAggregateReverseRetainsNamedPatternsAndTruePlainControls() async throws {
@@ -363,133 +371,145 @@ final class PokemonFinishEvidenceTests: XCTestCase {
     }
 
     func testLegacyAggregateRepairRequiresBundledOriginPathAndExactBytes() async throws {
-        let bundle = try XCTUnwrap(PokemonCatalogAssets.current?.root)
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        let manifest = try decoder.decode(PokemonChecklistSnapshotManifest.self,
-            from: Data(contentsOf: bundle.appendingPathComponent("manifest.json")))
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        for (setID, cardID, plain) in [("me01", "me01-058", PhysicalVariant.holo),
-                                      ("me02.5", "me02.5-001", PhysicalVariant.reverse)] {
-            let entry = try XCTUnwrap(manifest.entries.first { $0.providerID == setID })
-            let raw = try Data(contentsOf: bundle.appendingPathComponent(entry.resource))
-            for (label, resource, bytes, bundled, expectedPlain) in [
-                ("pinned", entry.resource, raw, true, false),
-                ("wrong-path", "sets/copied.json", raw, true, true),
-                ("changed-bytes", entry.resource, raw + Data("\n".utf8), true, true),
-                ("downloaded-copy", entry.resource, raw, false, true),
-            ] {
-                let directory = root.appendingPathComponent(setID).appendingPathComponent(label)
-                let resourceURL = directory.appendingPathComponent(resource)
-                try FileManager.default.createDirectory(at: resourceURL.deletingLastPathComponent(),
-                    withIntermediateDirectories: true)
-                try bytes.write(to: resourceURL)
-                let copy = PokemonChecklistSnapshotEntry(set: entry.set, providerID: entry.providerID,
-                    providerFingerprint: entry.providerFingerprint, providerProbeFingerprint: entry.providerProbeFingerprint,
-                    officialCount: entry.officialCount, standardSlotCount: entry.standardSlotCount,
-                    expandedSlotCount: entry.expandedSlotCount, resource: resource)
-                let encoder = JSONEncoder()
-                encoder.dateEncodingStrategy = .iso8601
-                try encoder.encode(PokemonChecklistSnapshotManifest(schemaVersion: manifest.schemaVersion,
-                    rulesVersion: manifest.rulesVersion, generatedAt: manifest.generatedAt,
-                    directoryFingerprint: manifest.directoryFingerprint, entries: [copy]))
-                    .write(to: directory.appendingPathComponent("manifest.json"))
-                let store = PokemonChecklistStore(root: bundled ? directory.appendingPathComponent("overlay") : directory,
-                    bundle: nil, bundledRoot: bundled ? directory : nil)
-                let loaded = await store.mergedChecklist(for: entry.set.catalogID)
-                let slots = try XCTUnwrap(loaded).filter { $0.providerID == cardID }.compactMap(\.masterSetVariant)
-                XCTAssertEqual(slots.contains(plain), expectedPlain, "\(cardID) \(label)")
-                let offline = await PokemonOfflineCatalog(store: store).card(providerSetID: setID,
-                    localID: String(cardID.dropFirst(setID.count + 1)), expectedOfficialCount: entry.officialCount)
-                XCTAssertEqual(try XCTUnwrap(offline).catalogVariants.contains(plain), expectedPlain, "\(cardID) \(label)")
+        // me01 and me02.5 are finish-certified, so this exercises the uncertified provider and cache path.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let bundle = try XCTUnwrap(PokemonCatalogAssets.current?.root)
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            let manifest = try decoder.decode(PokemonChecklistSnapshotManifest.self,
+                from: Data(contentsOf: bundle.appendingPathComponent("manifest.json")))
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: root) }
+            for (setID, cardID, plain) in [("me01", "me01-058", PhysicalVariant.holo),
+                                          ("me02.5", "me02.5-001", PhysicalVariant.reverse)] {
+                let entry = try XCTUnwrap(manifest.entries.first { $0.providerID == setID })
+                let raw = try Data(contentsOf: bundle.appendingPathComponent(entry.resource))
+                for (label, resource, bytes, bundled, expectedPlain) in [
+                    ("pinned", entry.resource, raw, true, false),
+                    ("wrong-path", "sets/copied.json", raw, true, true),
+                    ("changed-bytes", entry.resource, raw + Data("\n".utf8), true, true),
+                    ("downloaded-copy", entry.resource, raw, false, true),
+                ] {
+                    let directory = root.appendingPathComponent(setID).appendingPathComponent(label)
+                    let resourceURL = directory.appendingPathComponent(resource)
+                    try FileManager.default.createDirectory(at: resourceURL.deletingLastPathComponent(),
+                        withIntermediateDirectories: true)
+                    try bytes.write(to: resourceURL)
+                    let copy = PokemonChecklistSnapshotEntry(set: entry.set, providerID: entry.providerID,
+                        providerFingerprint: entry.providerFingerprint, providerProbeFingerprint: entry.providerProbeFingerprint,
+                        officialCount: entry.officialCount, standardSlotCount: entry.standardSlotCount,
+                        expandedSlotCount: entry.expandedSlotCount, resource: resource)
+                    let encoder = JSONEncoder()
+                    encoder.dateEncodingStrategy = .iso8601
+                    try encoder.encode(PokemonChecklistSnapshotManifest(schemaVersion: manifest.schemaVersion,
+                        rulesVersion: manifest.rulesVersion, generatedAt: manifest.generatedAt,
+                        directoryFingerprint: manifest.directoryFingerprint, entries: [copy]))
+                        .write(to: directory.appendingPathComponent("manifest.json"))
+                    let store = PokemonChecklistStore(root: bundled ? directory.appendingPathComponent("overlay") : directory,
+                        bundle: nil, bundledRoot: bundled ? directory : nil)
+                    let loaded = await store.mergedChecklist(for: entry.set.catalogID)
+                    let slots = try XCTUnwrap(loaded).filter { $0.providerID == cardID }.compactMap(\.masterSetVariant)
+                    XCTAssertEqual(slots.contains(plain), expectedPlain, "\(cardID) \(label)")
+                    let offline = await PokemonOfflineCatalog(store: store).card(providerSetID: setID,
+                        localID: String(cardID.dropFirst(setID.count + 1)), expectedOfficialCount: entry.officialCount)
+                    XCTAssertEqual(try XCTUnwrap(offline).catalogVariants.contains(plain), expectedPlain, "\(cardID) \(label)")
+                }
             }
         }
     }
 
     func testLiveFoilPayloadWithoutQualifyingDetailsKeepsPlainFlagsForReviewedIDs() throws {
-        let holo = try foilCard(setID: "me01", number: "058", plain: .holo,
-            details: #"{"type":"reverse","foil":"cosmos"}"#)
-        let reverse = try foilCard(setID: "me02.5", number: "001", plain: .reverse,
-            details: #"{"type":"holo","foil":"energy"},{"type":"holo","foil":"pokeball"}"#)
-        XCTAssertEqual(Set(holo.catalogVariants.map(\.id)), ["holo", "cosmos"])
-        XCTAssertEqual(Set(reverse.catalogVariants.map(\.id)), ["reverse", "energy", "pokeBall"])
-        XCTAssertEqual(try foilCard(setID: "me01", number: "058", plain: .holo, details: "").catalogVariants, [.holo])
-        XCTAssertEqual(try foilCard(setID: "me02.5", number: "001", plain: .reverse, details: "").catalogVariants, [.reverse])
+        // me01 and me02.5 are finish-certified, so this exercises the uncertified provider and cache path.
+        try PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let holo = try foilCard(setID: "me01", number: "058", plain: .holo,
+                details: #"{"type":"reverse","foil":"cosmos"}"#)
+            let reverse = try foilCard(setID: "me02.5", number: "001", plain: .reverse,
+                details: #"{"type":"holo","foil":"energy"},{"type":"holo","foil":"pokeball"}"#)
+            XCTAssertEqual(Set(holo.catalogVariants.map(\.id)), ["holo", "cosmos"])
+            XCTAssertEqual(Set(reverse.catalogVariants.map(\.id)), ["reverse", "energy", "pokeBall"])
+            XCTAssertEqual(try foilCard(setID: "me01", number: "058", plain: .holo, details: "").catalogVariants, [.holo])
+            XCTAssertEqual(try foilCard(setID: "me02.5", number: "001", plain: .reverse, details: "").catalogVariants, [.reverse])
+        }
     }
 
     func testFreshPlainFoilsSurviveChecklistPublicationArtworkAndResolvedCache() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let cards: [(TCGdexCard, Set<String>)] = [
-            (try foilCard(setID: "me01", number: "058", plain: .holo,
-                details: #"{"type":"holo","foil":"cosmos"},{"type":"holo"}"#), ["holo", "cosmos"]),
-            (try foilCard(setID: "me02.5", number: "001", plain: .reverse,
-                details: #"{"type":"reverse","foil":"energy"},{"type":"reverse","foil":"pokeball"}"#,
-                pricing: #"{"tcgplayer":{"reverse-holofoil":{"productId":42,"marketPrice":1}}}"#),
-                ["reverse", "energy", "pokeBall"]),
-        ]
-        for (provider, expected) in cards {
-            XCTAssertEqual(Set(provider.catalogVariants.map(\.id)), expected)
-            let set = CatalogSet(catalogID: .init(game: .pokemon, providerID: provider.set.id),
-                name: "Fixture", code: "TST", logoURL: nil, symbolURL: nil, cardCount: 1, releaseDate: nil, sortRank: 0)
-            let providerSet = try JSONDecoder().decode(TCGdexSetCatalog.self, from: Data("""
-            {"id":"\(provider.set.id)","name":"Fixture","cardCount":{"total":1,"official":1},
-             "cards":[{"id":"\(provider.id)","localId":"\(provider.localId)","name":"Fixture Card"}]}
-            """.utf8))
-            let built = try PokemonMasterSetChecklistBuilder.build(providerSet: providerSet, baseSet: set,
-                cardDetails: [provider.id: provider])
-            let checklistRoot = root.appendingPathComponent(set.providerID).appendingPathComponent("checklists")
-            try await PokemonChecklistStore(root: checklistRoot, bundle: nil).publish(.from(builtSets: built))
-            let store = PokemonChecklistStore(root: checklistRoot, bundle: nil)
-            let slots = await store.mergedChecklist(for: set.catalogID)
-            XCTAssertEqual(Set(try XCTUnwrap(slots).compactMap { $0.masterSetVariant?.id }), expected)
+        // me01 and me02.5 are finish-certified, so this exercises the uncertified provider and cache path.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: root) }
+            let cards: [(TCGdexCard, Set<String>)] = [
+                (try foilCard(setID: "me01", number: "058", plain: .holo,
+                    details: #"{"type":"holo","foil":"cosmos"},{"type":"holo"}"#), ["holo", "cosmos"]),
+                (try foilCard(setID: "me02.5", number: "001", plain: .reverse,
+                    details: #"{"type":"reverse","foil":"energy"},{"type":"reverse","foil":"pokeball"}"#,
+                    pricing: #"{"tcgplayer":{"reverse-holofoil":{"productId":42,"marketPrice":1}}}"#),
+                    ["reverse", "energy", "pokeBall"]),
+            ]
+            for (provider, expected) in cards {
+                XCTAssertEqual(Set(provider.catalogVariants.map(\.id)), expected)
+                let set = CatalogSet(catalogID: .init(game: .pokemon, providerID: provider.set.id),
+                    name: "Fixture", code: "TST", logoURL: nil, symbolURL: nil, cardCount: 1, releaseDate: nil, sortRank: 0)
+                let providerSet = try JSONDecoder().decode(TCGdexSetCatalog.self, from: Data("""
+                {"id":"\(provider.set.id)","name":"Fixture","cardCount":{"total":1,"official":1},
+                 "cards":[{"id":"\(provider.id)","localId":"\(provider.localId)","name":"Fixture Card"}]}
+                """.utf8))
+                let built = try PokemonMasterSetChecklistBuilder.build(providerSet: providerSet, baseSet: set,
+                    cardDetails: [provider.id: provider])
+                let checklistRoot = root.appendingPathComponent(set.providerID).appendingPathComponent("checklists")
+                try await PokemonChecklistStore(root: checklistRoot, bundle: nil).publish(.from(builtSets: built))
+                let store = PokemonChecklistStore(root: checklistRoot, bundle: nil)
+                let slots = await store.mergedChecklist(for: set.catalogID)
+                XCTAssertEqual(Set(try XCTUnwrap(slots).compactMap { $0.masterSetVariant?.id }), expected)
 
-            let fingerprint = try XCTUnwrap(built.first).providerFingerprint
-            let artwork = "https://example.com/\(provider.localId)/high.png"
-            let registry = PokemonCatalogRegistry(release: .init(revision: 1, generatedAt: .now, sets: [
-                .init(providerSetID: set.providerID, displayName: set.name, releaseDate: "2026-01-01", releaseOrder: 1,
-                    recognitionKind: .expansion, printedCode: set.code, officialCount: 1, printedPrefix: nil,
-                    catalogLocalIDPrefix: nil, localIDPadWidth: nil, scanEnabled: true, logoURL: nil, symbolURL: nil,
-                    providerFingerprint: fingerprint,
-                    cardArtwork: [.init(localID: provider.localId, thumbnailURL: "https://example.com/low.png", imageURL: artwork)])
-            ]))
-            let definition = PokemonSetDefinition(printedCode: set.code, tcgdexSetID: set.providerID,
-                officialCount: 1, releaseIndex: 1)
-            let identifier = ScanIdentifier.pokemon(setCode: set.code, cardNumber: provider.localId, printedTotal: 1,
-                setDefinition: definition)
-            let diskRoot = root.appendingPathComponent(set.providerID).appendingPathComponent("disk")
-            let cache = ResolvedPokemonCardCache(root: diskRoot, appVersion: "fixture")
-            let catalog = CardCatalog(source: RetailVariantSource(cards: [:]), offline: .init(store: store, registry: registry),
-                resolvedDiskCache: cache, registry: registry)
-            let offline = try await catalog.resolution(for: identifier)
-            XCTAssertEqual(offline.path, .cacheHit)
-            XCTAssertEqual(offline.card.displayImageURL?.absoluteString, artwork)
-            XCTAssertEqual(Set(offline.card.variantEvidence.catalogVariants.map(\.id)), expected)
+                let fingerprint = try XCTUnwrap(built.first).providerFingerprint
+                let artwork = "https://example.com/\(provider.localId)/high.png"
+                let registry = PokemonCatalogRegistry(release: .init(revision: 1, generatedAt: .now, sets: [
+                    .init(providerSetID: set.providerID, displayName: set.name, releaseDate: "2026-01-01", releaseOrder: 1,
+                        recognitionKind: .expansion, printedCode: set.code, officialCount: 1, printedPrefix: nil,
+                        catalogLocalIDPrefix: nil, localIDPadWidth: nil, scanEnabled: true, logoURL: nil, symbolURL: nil,
+                        providerFingerprint: fingerprint,
+                        cardArtwork: [.init(localID: provider.localId, thumbnailURL: "https://example.com/low.png", imageURL: artwork)])
+                ]))
+                let definition = PokemonSetDefinition(printedCode: set.code, tcgdexSetID: set.providerID,
+                    officialCount: 1, releaseIndex: 1)
+                let identifier = ScanIdentifier.pokemon(setCode: set.code, cardNumber: provider.localId, printedTotal: 1,
+                    setDefinition: definition)
+                let diskRoot = root.appendingPathComponent(set.providerID).appendingPathComponent("disk")
+                let cache = ResolvedPokemonCardCache(root: diskRoot, appVersion: "fixture")
+                let catalog = CardCatalog(source: RetailVariantSource(cards: [:]), offline: .init(store: store, registry: registry),
+                    resolvedDiskCache: cache, registry: registry)
+                let offline = try await catalog.resolution(for: identifier)
+                XCTAssertEqual(offline.path, .cacheHit)
+                XCTAssertEqual(offline.card.displayImageURL?.absoluteString, artwork)
+                XCTAssertEqual(Set(offline.card.variantEvidence.catalogVariants.map(\.id)), expected)
 
-            await cache.store(card: provider, setCode: set.code, key: provider.id, catalogFingerprint: fingerprint)
-            let reopened = await ResolvedPokemonCardCache(root: diskRoot, appVersion: "fixture").card(for: provider.id)
-            XCTAssertEqual(Set(try XCTUnwrap(reopened).card.catalogVariants.map(\.id)), expected)
+                await cache.store(card: provider, setCode: set.code, key: provider.id, catalogFingerprint: fingerprint)
+                let reopened = await ResolvedPokemonCardCache(root: diskRoot, appVersion: "fixture").card(for: provider.id)
+                XCTAssertEqual(Set(try XCTUnwrap(reopened).card.catalogVariants.map(\.id)), expected)
+            }
         }
     }
 
     func testLegacyResolvedCacheDecodesPlainReverseWithNamedPatterns() async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        let storedAt = ISO8601DateFormatter().string(from: .now)
-        try Data("""
-        {"appVersion":"fixture","schemaGeneration":3,"entries":[
-          {"key":"old","storedAt":"\(storedAt)","cardID":"me02.5-001","localID":"001","name":"Fixture",
-           "setID":"me02.5","setName":"Fixture","officialCount":217,"setCode":"ASC","variants":[
-             {"id":"reverse","label":"Reverse"},{"id":"pokeBall","label":"Poké Ball"},{"id":"energy","label":"Energy"}
-           ]}
-        ]}
-        """.utf8).write(to: root.appendingPathComponent("ResolvedPokemonCards.json"))
-        let cached = await ResolvedPokemonCardCache(root: root, appVersion: "fixture").card(for: "old")
-        let loaded = try XCTUnwrap(cached)
-        XCTAssertNil(loaded.catalogFingerprint)
-        XCTAssertEqual(Set(loaded.card.catalogVariants.map(\.id)), ["reverse", "pokeBall", "energy"])
+        // me01 and me02.5 are finish-certified, so this exercises the uncertified provider and cache path.
+        try await PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+            let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: root) }
+            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            let storedAt = ISO8601DateFormatter().string(from: .now)
+            try Data("""
+            {"appVersion":"fixture","schemaGeneration":3,"entries":[
+              {"key":"old","storedAt":"\(storedAt)","cardID":"me02.5-001","localID":"001","name":"Fixture",
+               "setID":"me02.5","setName":"Fixture","officialCount":217,"setCode":"ASC","variants":[
+                 {"id":"reverse","label":"Reverse"},{"id":"pokeBall","label":"Poké Ball"},{"id":"energy","label":"Energy"}
+               ]}
+            ]}
+            """.utf8).write(to: root.appendingPathComponent("ResolvedPokemonCards.json"))
+            let cached = await ResolvedPokemonCardCache(root: root, appVersion: "fixture").card(for: "old")
+            let loaded = try XCTUnwrap(cached)
+            XCTAssertNil(loaded.catalogFingerprint)
+            XCTAssertEqual(Set(loaded.card.catalogVariants.map(\.id)), ["reverse", "pokeBall", "energy"])
+        }
     }
 
     func testSharedCertificateAndCertifiedFoilsKeepDetailAndChecklistMembership() async throws {

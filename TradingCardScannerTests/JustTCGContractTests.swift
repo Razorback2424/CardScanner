@@ -3596,12 +3596,15 @@ final class JustTCGContractTests: XCTestCase {
             let source = try JSONDecoder().decode(TCGdexCard.self,
                 from: JSONSerialization.data(withJSONObject: XCTUnwrap(entry["source"])))
             sourceIDs.insert(source.id)
-            XCTAssertEqual(source.catalogVariants, [.holo])
+            // The Unown are holo; the Futsal promos are certified non-holo.
+            let finish: PhysicalVariant = source.id.hasPrefix("fut2020-") ? .normal : .holo
+            XCTAssertEqual(source.catalogVariants, [finish], source.id)
             var vendor = try XCTUnwrap(entry["vendor"] as? [String: Any])
             let product = try XCTUnwrap((vendor["external_ids"] as? [String: String])?["tcgplayer"])
             XCTAssertEqual(CardPricing.tcgplayerProductID(for: .pokemon(source, setCode: ""),
-                variant: .holo, printRun: .unlimited).map(String.init), product)
-            vendor["variants"] = [["id": "reviewed-holo-slab", "type": "graded", "printing": "Holofoil",
+                variant: finish, printRun: .unlimited).map(String.init), product)
+            vendor["variants"] = [["id": "reviewed-holo-slab", "type": "graded",
+                "printing": finish == .normal ? "Normal" : "Holofoil",
                 "grading": ["company": "PSA", "grade": 10],
                 "markets": [["region": "NA", "currency": "USD", "price": 123]]]]
             let body = String(decoding: try JSONSerialization.data(withJSONObject: ["data": [vendor]]), as: UTF8.self)
@@ -3609,7 +3612,7 @@ final class JustTCGContractTests: XCTestCase {
                 RecordingURLProtocol.reset(body: body)
                 let client = try gradedFixtureClient(directory: ProductSetDirectoryProvider())
                 let identity = GradedCardIdentity(name: source.name, setName: source.set.name,
-                    collectorNumber: source.localId, catalogID: source.id, pokemonPrintRun: run, finish: .holo)
+                    collectorNumber: source.localId, catalogID: source.id, pokemonPrintRun: run, finish: finish)
                 let result = try await client.lookup(identity: identity, game: .pokemon)
                 guard case let .matched(variants) = result else { XCTFail("\(source.id): \(result)"); continue }
                 XCTAssertEqual(variants.map(\.id), ["reviewed-holo-slab"], source.id)

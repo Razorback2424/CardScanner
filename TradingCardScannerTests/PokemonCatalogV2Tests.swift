@@ -392,7 +392,7 @@ final class PokemonCatalogV2Tests: XCTestCase {
 
     // MARK: - Bootstrap
 
-    func testProductionIsV2AuthorityOnTheBundledSignedRevision3() throws {
+    func testProductionIsV2AuthorityOnTheBundledSignedRevision4() throws {
         XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_ROLLOUT_MODE") as? String,
                        "remoteAuthority")
         let delivery = try XCTUnwrap(try PokemonCatalogV2Bootstrap.delivery(bundle: .main, rootURL: root))
@@ -401,14 +401,17 @@ final class PokemonCatalogV2Tests: XCTestCase {
         let (manifest, _) = try PokemonCatalogV2.bundledManifest(keys: PokemonV2Fixture.productionKeys())
         XCTAssertNotNil(manifest.envelope)
         XCTAssertEqual(manifest.manifestEnvelopeSHA256,
-                       "87be682d0887a4f364dad4c9ab14e45e48f584aa224351dbed28d6c2a3a88a95")
-        XCTAssertEqual(manifest.payload.revision, 3)
-        XCTAssertEqual(manifest.payload.parentRevision, 2)
-        let revision2 = "7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768"
-        XCTAssertEqual(manifest.payload.parentManifestSHA256, revision2)
+                       "7530de762251e0831ed7c6bce24b96f214aeb26e6c610ca2ddfed4bc5cc92abd")
+        // Revision 4 is the finish certification (#247), signed as revision 3's successor.
+        XCTAssertEqual(manifest.payload.revision, 4)
+        XCTAssertEqual(manifest.payload.parentRevision, 3)
+        XCTAssertEqual(manifest.payload.reviewID, "pokemon-finish-certification-20261218")
+        let revision3 = "87be682d0887a4f364dad4c9ab14e45e48f584aa224351dbed28d6c2a3a88a95"
+        XCTAssertEqual(manifest.payload.parentManifestSHA256, revision3)
         XCTAssertEqual(manifest.payload.ancestors, [
             "1": "0845f4b1dd5c0e64f7c8863ebe15bcab57c5782b2408374504345828bfa50f92",
-            "2": revision2,
+            "2": "7114d5fb9bbe3b3bd7aae112e964d0a33c331d7ff5f1d406ab43f96bcc8a8768",
+            "3": revision3,
         ])
         XCTAssertEqual(manifest.payload.checkpointBaseSHA256, PokemonV2Fixture.originalUnsignedAnchorSHA256)
         let mappings = try PokemonCatalogV2.bundledMarketMappings(bundle: .main, keys: PokemonV2Fixture.productionKeys())

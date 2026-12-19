@@ -337,8 +337,9 @@ struct ReviewedPokemonProductIdentity: GradedProductIdentity {
             Entry(catalogID: "exu-" + local, name: "Unown", setName: "Unseen Forces Unown Collection",
                 printedNumber: (local == "%3F" ? "?" : local) + "/28", productID: product)
         } + futsal.map { local, name, product in
+            // Certified 2026-12-18: the Futsal promos are non-holo cards.
             Entry(catalogID: "fut2020-" + local, name: name, setName: "Pokémon Futsal 2020",
-                printedNumber: local + "/5", productID: product)
+                printedNumber: local + "/5", productID: product, finish: .normal)
         } + [
             Entry(catalogID: "xya-24a", name: "M Manectric-EX", setName: "Yellow A Alternate", printedNumber: "24a/119", productID: 131696),
             Entry(catalogID: "xya-28a", name: "Jolteon-EX", setName: "Yellow A Alternate", printedNumber: "28a/83", productID: 131697),

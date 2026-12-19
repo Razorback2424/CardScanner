@@ -74,8 +74,8 @@ jobs:
           # One Piece v2 authority bundles exactly the signed revision 1 manifest.
           echo "54fce00455693745f4e18e0b9c361db8f076c783811fdc1b0b03c2fdb65edbe9  $(dirname "$plist")/OnePieceCatalogV2Seed/manifest.json" \
             | shasum -a 256 -c
-          # Pokémon v2 authority bundles exactly the signed revision 3 manifest.
-          echo "87be682d0887a4f364dad4c9ab14e45e48f584aa224351dbed28d6c2a3a88a95  $(dirname "$plist")/PokemonCatalogV2Seed/manifest.json" \
+          # Pokémon v2 authority bundles exactly the signed revision 4 manifest.
+          echo "7530de762251e0831ed7c6bce24b96f214aeb26e6c610ca2ddfed4bc5cc92abd  $(dirname "$plist")/PokemonCatalogV2Seed/manifest.json" \
             | shasum -a 256 -c
           xcodebuild -showBuildSettings \
             -project TradingCardScanner.xcodeproj \

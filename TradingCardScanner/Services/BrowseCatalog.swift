@@ -4177,8 +4177,7 @@ enum PokemonMasterSetDefinition {
             var card = original
             card.isExpandedMasterSetVariant = !(isPackVariant(variant, setProviderID: card.setID.providerID)
                 || rarityFinishAliasesHolo(variant.id, cardID: card.providerID))
-            if variant == .normal, card.providerID == "sv08.5-082"
-                || PokemonBattleDeckFinishCatalog.entry(for: card) != nil {
+            if variant == .normal, PokemonBattleDeckFinishCatalog.entry(for: card) != nil {
                 card.isExpandedMasterSetVariant = true
             }
             let retained = certified ? siblings : siblings.filter {

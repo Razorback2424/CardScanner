@@ -872,9 +872,24 @@ private struct CollectionCardDetailContent: View {
             catalogVariants: card.variant.map { [$0] } ?? []
         )
         if card.cardGame == .pokemon {
+            if exactCatalogCard == nil { evidence = certifiedParallels(of: evidence) }
             evidence = evidence.excludingFirstEditionPseudoFinish()
         }
         return evidence
+    }
+
+    /// A certified card skips the finish rules, so a slab known only by its
+    /// saved finish would lose the parallels those rules offered: a Prismatic
+    /// Evolutions Reverse slab may really be a Poké Ball or Master Ball. Keep
+    /// the ones the certificate confirms.
+    private static func certifiedParallels(of evidence: VariantEvidence) -> VariantEvidence {
+        guard let certified = PokemonFinishCoverage.variants(cardID: evidence.setID + "-" + evidence.cardNumber)
+        else { return evidence }
+        let ruled = PokemonVariantRules.apply(to: evidence, ignoringCertificate: true).variants
+        let parallels = ruled.filter { certified.contains($0) && !evidence.catalogVariants.contains($0) }
+        guard !parallels.isEmpty else { return evidence }
+        return VariantEvidence(game: evidence.game, setID: evidence.setID, cardNumber: evidence.cardNumber,
+            catalogVariants: evidence.catalogVariants + parallels)
     }
 
     static func gradedVariantOptions(for card: CollectedCard) -> [PhysicalVariant] {

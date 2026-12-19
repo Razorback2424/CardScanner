@@ -180,7 +180,9 @@ enum CardPricing {
         if let printing = PokemonReviewedArtworkCatalog.printing(for: pokemon) {
             return printRun == nil && printing.marketFinishes.contains(variant.id) ? printing.artworkProductID : nil
         }
-        if pokemon.set.id == "xya", ReviewedPokemonProductIdentity.catalogIDs.contains(pokemon.id) {
+        // The provider lists the Futsal promos as holo; TCGplayer and the
+        // certificate say Normal, so the reviewed product table decides.
+        if ["xya", "fut2020"].contains(pokemon.set.id), ReviewedPokemonProductIdentity.catalogIDs.contains(pokemon.id) {
             return ReviewedPokemonProductIdentity.productID(for: pokemon, variant: variant, printRun: printRun)
         }
         let detailed = exactDetailedVariants(on: pokemon, variant: variant, printRun: printRun)
