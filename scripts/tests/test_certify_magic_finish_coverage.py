@@ -220,6 +220,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -319,6 +320,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -340,6 +342,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=drifted_protected,
             )
@@ -417,6 +420,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -501,6 +505,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -610,6 +615,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -698,6 +704,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -773,6 +780,7 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 sf, tc, root=ROOT,
                 review_policy_path=empty_policy,
                 reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
                 seed_dir=base / "no-seed",
                 protected=protected,
             )
@@ -786,6 +794,189 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 (CARD_C, "vendorHold"),
                 (card_d, "finishNotListed"),
             })
+
+    def test_lane_overrides_clear_only_exact_pinned_extra_lanes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            overrides_path = base / "lanes.json"
+            overrides_path.write_text(json.dumps({
+                "game": "magic",
+                "batch": "test-batch",
+                "records": [
+                    {
+                        "action": "laneOverride",
+                        "cardID": CARD_A,
+                        "setCode": "blb",
+                        "collectorNumber": "379",
+                        "product": {"groupId": 10, "productId": 101},
+                        "change": {"ignoreExtraMarketLane": "Normal", "reason": "phantomMarketLane"},
+                        "sources": ["https://example.test"],
+                    },
+                    {
+                        "action": "laneOverride",
+                        "cardID": CARD_B,
+                        "setCode": "blb",
+                        "collectorNumber": "380",
+                        "product": {"groupId": 10, "productId": 999},  # wrong productId
+                        "change": {"ignoreExtraMarketLane": "Normal", "reason": "phantomMarketLane"},
+                        "sources": ["https://example.test"],
+                    },
+                ],
+            }), encoding="utf-8")
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "blb", "name": "Bloomburrow",
+                 "set_type": "expansion", "digital": False, "released_at": "2024-08-02", "tcgplayer_id": 10},
+            ]
+            cards = [
+                _card(CARD_A, "blb", "Bria", "379", ("foil",), tcgplayer_id=101),
+                _card(CARD_B, "blb", "Other", "380", ("foil",), tcgplayer_id=102),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [{"groupId": 10, "categoryId": 1, "name": "Bloomburrow"}]
+            products = {
+                10: [
+                    {"productId": 101, "groupId": 10, "name": "Bria",
+                     "extendedData": [{"name": "Number", "value": "379"}]},
+                    {"productId": 102, "groupId": 10, "name": "Other",
+                     "extendedData": [{"name": "Number", "value": "380"}]},
+                ],
+            }
+            prices = {
+                10: [
+                    {"productId": 101, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 101, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 102, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 102, "subTypeName": "Foil", "marketPrice": 2.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=overrides_path,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["cardsBySet"]["blb"][CARD_A]["laneOverride"]["ignoredExtraMarketLane"], "Normal")
+            report = cert.build_set_report("blb", result, "2026-12-19")
+            self.assertEqual(report["cards"][CARD_A]["laneOverride"]["batch"], "test-batch")
+            self.assertEqual([(r["identity"], r["reason"]) for r in result["rows"]], [(CARD_B, "extraMarketLane")])
+
+    def test_unlinked_star_foil_twin_inherits_only_disjoint_nonfoil_base(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            card_f = "66666666-6666-4666-8666-666666666666"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "frf", "name": "Fate Reforged",
+                 "set_type": "expansion", "digital": False, "released_at": "2015-01-23", "tcgplayer_id": 1497},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "gpt",
+                 "name": "Guildpact", "set_type": "expansion", "digital": False,
+                 "released_at": "2006-02-03", "tcgplayer_id": 55},
+            ]
+            cards = [
+                # Valid disjoint twin pair in frf
+                _card(CARD_A, "frf", "Citadel Siege", "8", ("nonfoil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000010", tcgplayer_id=95280),
+                _card(CARD_B, "frf", "Citadel Siege", "8★", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000010"),
+                # Invalid: base already declares both nonfoil and foil
+                _card(CARD_C, "gpt", "Thunderheads", "37", ("nonfoil", "foil"),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000020", tcgplayer_id=13796),
+                _card(card_d, "gpt", "Thunderheads", "37★", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000020"),
+                # Invalid: base product lacks Foil lane
+                _card(card_e, "gpt", "No Foil Base", "40", ("nonfoil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000030", tcgplayer_id=13800),
+                _card(card_f, "gpt", "No Foil Base", "40★", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000030"),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 1497, "categoryId": 1, "name": "Fate Reforged"},
+                {"groupId": 55, "categoryId": 1, "name": "Guildpact"},
+            ]
+            products = {
+                1497: [{"productId": 95280, "groupId": 1497, "name": "Citadel Siege",
+                        "extendedData": [{"name": "Number", "value": "8"}]}],
+                55: [
+                    {"productId": 13796, "groupId": 55, "name": "Thunderheads",
+                     "extendedData": [{"name": "Number", "value": "37"}]},
+                    {"productId": 13800, "groupId": 55, "name": "No Foil Base",
+                     "extendedData": [{"name": "Number", "value": "40"}]},
+                ],
+            }
+            prices = {
+                1497: [
+                    {"productId": 95280, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 95280, "subTypeName": "Foil", "marketPrice": 4.0},
+                ],
+                55: [
+                    {"productId": 13796, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 13796, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 13800, "subTypeName": "Normal", "marketPrice": 1.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["frf"])
+            self.assertTrue(result["cardsBySet"]["frf"][CARD_A]["sharedProductTwin"])
+            self.assertEqual(result["cardsBySet"]["frf"][CARD_B]["inheritedTwinProductID"], 95280)
+            self.assertEqual(result["cardsBySet"]["frf"][CARD_B]["inheritedTwinBase"], CARD_A)
+            report = cert.build_set_report("frf", result, "2026-12-19")
+            self.assertEqual(report["cards"][CARD_B]["inheritedTwinProductID"], 95280)
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {(card_d, "noMarketplaceID"), (card_f, "noMarketplaceID")})
 
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:

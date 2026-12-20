@@ -1,0 +1,289 @@
+{
+  "browseEnabled": true,
+  "cardCount": 16,
+  "cards": {
+    "035be14f-57fc-47d4-9710-7f3bc36fcfdb": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Palladium Myr",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 650707,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1402d294-8772-4b13-b1d0-f4205d57208b": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spider-Ham, Peter Porker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 658355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "15f23472-8fd9-4218-9aab-73079daa7fd6": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Monstrous Rage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 650705,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1efc11ba-8fe9-45cc-9de5-bd5a577f0a87": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Carnage, Crimson Chaos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 658357,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c76914f-fc3a-4cb2-b825-e92d8b801ec3": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ultimate Green Goblin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 658359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d89f635-ce35-4f6d-9bfa-af4bafa9b052": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Despark",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 639906,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31572625-b4a8-4ac0-8f08-999d6a6636d7": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Yuna, Grand Summoner",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 667795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66cfaf27-3284-4d1d-a352-c50260998cd5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trinket Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 650708,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fc7d4ed-9e30-4daa-997d-6916c916c5fd": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Gran-Gran",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660650,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "790f5de2-d37d-4b00-b222-91a4549c3870": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "laneOverride": {
+        "batch": "extra-market-lanes-20261219",
+        "ignoredExtraMarketLane": "Normal",
+        "productID": 637993,
+        "reason": "phantomMarketLane"
+      },
+      "name": "Dragon's Hoard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 637993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9542c2ea-5ac9-400a-80f8-3486695f024e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rishkar's Expertise",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 619564,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a513b54a-fc86-4a8f-a427-6fe972d246a9": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mary Jane Watson",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 658358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be918553-aed5-455d-8b36-23a73dc3f907": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dragonspeaker Shaman",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 629567,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db7d9ff5-71ab-47af-80b4-07a5e83b0f16": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Culling Ritual",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 639905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f6415bd7-8585-4dc5-a183-4499e54fa42f": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Unlucky Cabbage Merchant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660651,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ffcf7acb-23e4-4658-a5fd-0ae585602dca": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Command Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 668657,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53,
+    1163,
+    2899
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw25",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

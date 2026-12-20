@@ -96,6 +96,7 @@ DEFAULT_VOCABULARY = Path("TradingCardScanner/MagicTreatmentCatalog/vocabulary.j
 DEFAULT_TREATMENT_CATALOG = Path("TradingCardScanner/MagicTreatmentCatalog/manifest.json")
 DEFAULT_DERIVED_PRODUCTS = Path("docs/research/magic-catalog/derived-marketplace-products.json")
 DEFAULT_TREATMENT_OVERRIDES = Path("docs/research/magic-catalog/reviewed-treatment-overrides.json")
+DEFAULT_LANE_OVERRIDES = Path("docs/research/magic-catalog/extra-market-lanes-20261219.json")
 DEFAULT_VENDOR_HOLDS = Path("TradingCardScanner/Games/Magic/MagicVendorHolds.generated.swift")
 DEFAULT_REVIEWED_NUMBERS = Path("docs/research/magic-catalog/reviewed-vendor-numbers.json")
 DEFAULT_REVIEW_POLICY = Path("docs/research/magic-catalog/reviewed-ledger-scope-and-groups.json")
@@ -221,6 +222,48 @@ def load_treatment_overrides(path: Path) -> dict[tuple[str, str], dict]:
             raise ValueError(f"Duplicate Magic treatment suppression in {path}: {key}")
         suppressions[key] = entry
     return suppressions
+
+
+def load_lane_overrides(path: Path) -> dict[str, dict]:
+    """Load reviewed extra-market-lane overrides keyed by lowercase Scryfall UUID."""
+    if not path.is_file():
+        return {}
+    doc = read_json(path)
+    if doc.get("game") != "magic" or not doc.get("batch") or not isinstance(doc.get("records"), list):
+        raise ValueError(f"Invalid Magic lane overrides file: {path}")
+    overrides: dict[str, dict] = {}
+    for entry in doc["records"]:
+        if entry.get("action") != "laneOverride":
+            continue
+        card_id = entry.get("cardID")
+        set_code = entry.get("setCode")
+        collector_number = entry.get("collectorNumber")
+        product = entry.get("product") or {}
+        product_id = product.get("productId")
+        change = entry.get("change") or {}
+        ignored = change.get("ignoreExtraMarketLane")
+        reason = change.get("reason")
+        sources = entry.get("sources")
+        if (
+            not isinstance(card_id, str)
+            or not UUID_RE.match(card_id)
+            or not isinstance(set_code, str)
+            or not set_code
+            or not isinstance(collector_number, str)
+            or not collector_number
+            or type(product_id) is not int
+            or product_id <= 0
+            or ignored not in {"Normal", "Foil"}
+            or not isinstance(reason, str)
+            or not reason
+            or not isinstance(sources, list)
+            or not sources
+        ):
+            raise ValueError(f"Malformed Magic lane override in {path}: {entry!r}")
+        if card_id in overrides:
+            raise ValueError(f"Duplicate Magic lane override in {path}: {card_id}")
+        overrides[card_id] = {**entry, "_batch": doc["batch"]}
+    return overrides
 
 
 def load_protected_tables(
@@ -642,6 +685,53 @@ def find_shared_product_twins(printings: list[dict], market: MagicTCGCSVMarket) 
     return twins
 
 
+def find_unlinked_star_twins(
+    printings: list[dict],
+    market: MagicTCGCSVMarket,
+    held_ids: set[str],
+) -> dict[str, dict]:
+    """Return unlinked `#N★` foil-only printings that uniquely inherit a disjoint `#N` nonfoil base product."""
+    by_set_cn: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for printing in printings:
+        by_set_cn[(printing["set"].lower(), printing.get("collector_number", ""))].append(printing)
+    inherited: dict[str, dict] = {}
+    for printing in printings:
+        cn = printing.get("collector_number", "")
+        if not cn.endswith("★"):
+            continue
+        if printing.get("tcgplayer_id") is not None or printing.get("tcgplayer_etched_id") is not None:
+            continue
+        if set(printing.get("finishes") or ()) != {"foil"}:
+            continue
+        set_code = printing["set"].lower()
+        base_cn = cn[:-1]
+        bases = []
+        for base in by_set_cn.get((set_code, base_cn), ()):
+            pid = base.get("tcgplayer_id")
+            if pid is None or base["id"].lower() in held_ids:
+                continue
+            if set(base.get("finishes") or ()) != {"nonfoil"}:
+                continue
+            same_identity = (
+                (printing.get("oracle_id") is not None and printing.get("oracle_id") == base.get("oracle_id"))
+                or name_key(printing.get("name", "")) == name_key(base.get("name", ""))
+            )
+            if not same_identity or pid not in market.products:
+                continue
+            active_lanes = {lane.lower() for lane in market.lanes_for(pid)}
+            if active_lanes != {"normal", "foil"}:
+                continue
+            bases.append(base)
+        if len(bases) == 1:
+            base = bases[0]
+            inherited[printing["id"].lower()] = {
+                "productID": base["tcgplayer_id"],
+                "basePrinting": base["id"].lower(),
+                "baseCollectorNumber": base_cn,
+            }
+    return inherited
+
+
 def evaluate_printing(
     printing: dict,
     descriptor: dict,
@@ -652,6 +742,8 @@ def evaluate_printing(
     flags: dict,
     *,
     is_shared_twin: bool = False,
+    lane_override: dict | None = None,
+    inherited_twin: dict | None = None,
 ) -> tuple[dict, list[dict]]:
     """Return `(proposed_card_entry, open_ledger_rows)` for one in-scope printing."""
     card_id = printing["id"].lower()
@@ -669,6 +761,8 @@ def evaluate_printing(
     derived_entry = protected["derivedProducts"].get(card_id)
     if ordinary_id is None and derived_entry is not None:
         ordinary_id = derived_entry["productID"]
+    if ordinary_id is None and inherited_twin is not None:
+        ordinary_id = inherited_twin["productID"]
 
     candidates: list[dict] = []
     seen_pids: set[int] = set()
@@ -793,6 +887,16 @@ def evaluate_printing(
     etched_lanes_raw = market.lanes_for(etched_id) if etched_product is not None else []
 
     sibling_foil = None
+    applied_lane_override = None
+    pinned_ignored_lane = None
+    if (
+        lane_override is not None
+        and lane_override["setCode"].lower() == set_code
+        and lane_override["collectorNumber"] == collector_number
+        and lane_override["product"]["productId"] == ordinary_id
+    ):
+        pinned_ignored_lane = lane_override["change"]["ignoreExtraMarketLane"].lower()
+
     if ordinary_product is not None:
         if "nonfoil" in finish_set and "normal" not in ordinary_lanes_norm:
             if is_serialized and not ordinary_lanes_raw:
@@ -806,18 +910,34 @@ def evaluate_printing(
                     unpriced_serialized_slots.append("foil")
                 else:
                     missing_slots.append("foil")
-        # Extra lane checks on ordinary product (ignore etched-only products sharing the ID
-        # and verified sharedProductTwin pairs whose partner printing covers the other lane)
+        # Extra lane checks on ordinary product (ignore etched-only products sharing the ID,
+        # verified sharedProductTwin pairs, and exact-pinned reviewed laneOverride entries)
         is_etched_only = finish_set == {"etched"}
         if "normal" in ordinary_lanes_norm and "nonfoil" not in finish_set and not is_shared_twin:
-            extra_lanes.append(ordinary_lanes_norm["normal"])
+            if pinned_ignored_lane == "normal":
+                applied_lane_override = {
+                    "ignoredExtraMarketLane": ordinary_lanes_norm["normal"],
+                    "productID": ordinary_id,
+                    "reason": lane_override["change"]["reason"],
+                    "batch": lane_override["_batch"],
+                }
+            else:
+                extra_lanes.append(ordinary_lanes_norm["normal"])
         if (
             "foil" in ordinary_lanes_norm
             and "foil" not in finish_set
             and not is_etched_only
             and not is_shared_twin
         ):
-            extra_lanes.append(ordinary_lanes_norm["foil"])
+            if pinned_ignored_lane == "foil":
+                applied_lane_override = {
+                    "ignoredExtraMarketLane": ordinary_lanes_norm["foil"],
+                    "productID": ordinary_id,
+                    "reason": lane_override["change"]["reason"],
+                    "batch": lane_override["_batch"],
+                }
+            else:
+                extra_lanes.append(ordinary_lanes_norm["foil"])
 
     if "etched" in finish_set and etched_product is not None and etched_id != printing.get("tcgplayer_id"):
         if not etched_lanes_raw:
@@ -855,6 +975,11 @@ def evaluate_printing(
     }
     if is_shared_twin:
         proposed_card["sharedProductTwin"] = True
+    if inherited_twin is not None:
+        proposed_card["inheritedTwinProductID"] = inherited_twin["productID"]
+        proposed_card["inheritedTwinBase"] = inherited_twin["basePrinting"]
+    if applied_lane_override is not None:
+        proposed_card["laneOverride"] = applied_lane_override
     if unpriced_serialized_slots:
         proposed_card["unpricedSerialized"] = sorted(unpriced_serialized_slots)
     if sibling_foil is not None:
@@ -873,6 +998,7 @@ def assess_all(
     root: Path = ROOT,
     review_policy_path: Path | None = None,
     reviewed_numbers_path: Path | None = None,
+    lane_overrides_path: Path | None = None,
     seed_dir: Path | None = None,
     protected: dict | None = None,
 ) -> dict:
@@ -890,6 +1016,8 @@ def assess_all(
     }
     rn_path = reviewed_numbers_path or (root / DEFAULT_REVIEWED_NUMBERS)
     reviewed_nums = reviewed_pairs(rn_path) if rn_path.is_file() else {}
+    lo_path = lane_overrides_path or (root / DEFAULT_LANE_OVERRIDES)
+    lane_overrides = load_lane_overrides(lo_path)
 
     seed_flags = load_seed_set_flags(seed_dir or (root / DEFAULT_SEED))
     directory = {record["code"].lower(): record for record in directory_rows(scryfall_dir / "sets.json", "set")}
@@ -916,12 +1044,19 @@ def assess_all(
         in_scope_printings.append(printing)
 
     shared_twins = find_shared_product_twins(in_scope_printings, market)
+    unlinked_star_twins = find_unlinked_star_twins(
+        in_scope_printings, market, set(protected["vendorHolds"])
+    )
+    for star_id, twin_info in unlinked_star_twins.items():
+        shared_twins.add(star_id)
+        shared_twins.add(twin_info["basePrinting"])
 
     for printing in in_scope_printings:
         code = printing["set"].lower()
         descriptor = directory[code]
         flags = seed_flags.get(code) or _policy_flags_for_set(descriptor)
         flags_by_set[code] = flags
+        card_id = printing["id"].lower()
         proposed_card, card_rows = evaluate_printing(
             printing,
             descriptor,
@@ -930,7 +1065,9 @@ def assess_all(
             reviewed_nums,
             group_reviews.get(descriptor["id"]),
             flags,
-            is_shared_twin=printing["id"].lower() in shared_twins,
+            is_shared_twin=card_id in shared_twins,
+            lane_override=lane_overrides.get(card_id),
+            inherited_twin=unlinked_star_twins.get(card_id),
         )
         if proposed_card.get("witnessProductID") is not None:
             witnesses[code].add(proposed_card["witnessProductID"])
@@ -1074,6 +1211,19 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                 "ordinaryLanes": entry["ordinaryLanes"],
                 "etchedLanes": entry["etchedLanes"],
                 **({"sharedProductTwin": True} if entry.get("sharedProductTwin") else {}),
+                **(
+                    {
+                        "inheritedTwinProductID": entry["inheritedTwinProductID"],
+                        "inheritedTwinBase": entry["inheritedTwinBase"],
+                    }
+                    if entry.get("inheritedTwinProductID") is not None
+                    else {}
+                ),
+                **(
+                    {"laneOverride": entry["laneOverride"]}
+                    if entry.get("laneOverride") is not None
+                    else {}
+                ),
                 **(
                     {"unpricedSerialized": entry["unpricedSerialized"]}
                     if entry.get("unpricedSerialized")
