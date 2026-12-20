@@ -1,0 +1,67 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "58ce16da-30d3-49ca-9c85-2dcb599f8913": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nira, Hellkite Duelist",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 205959,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 205959
+      }
+    },
+    "a4cf1827-2ce6-4592-b213-858dcb115ae0": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dungeon Master",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 205958,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 205958
+      }
+    },
+    "d7ee8f1a-76ca-48a5-b71c-bc787cf66a09": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Gremlin Wrangler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 205957,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "phtr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

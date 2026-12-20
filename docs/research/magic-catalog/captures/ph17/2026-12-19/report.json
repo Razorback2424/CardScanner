@@ -1,0 +1,69 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "3e6a0359-f4da-442f-a130-08d278ec2fec": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "M'Odo, the Gnarled Oracle",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 205956,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 205956
+      }
+    },
+    "8007e300-d16c-4257-9a93-4c82750414fe": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Diabolical Salvation",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 205954,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 205954
+      }
+    },
+    "b47e59bb-8d47-46a7-8ce5-b2060b4e3c19": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Inzerva, Master of Insights",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 205955,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 205955
+      }
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ph17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

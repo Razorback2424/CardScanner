@@ -1,0 +1,787 @@
+{
+  "browseEnabled": true,
+  "cardCount": 45,
+  "cards": {
+    "00d7d3e5-ae59-497b-a376-8a553f2020eb": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grim Giganotosaurus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526393,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "0a764ec9-6a30-4df3-91b4-c64fd8e32fa0": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blue, Loyal Raptor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "194406d0-7065-4c28-9771-52c179ce4d94": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Indoraptor, the Perfect Hybrid",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524291,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "1d06f729-990b-4c2c-ad2a-c17449117f75": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don't Move",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524341,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25e6ebfb-8f0b-44f0-a911-103ade41c6bc": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Indominus Rex, Alpha",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 517549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2be38927-637b-4dce-b228-83ce4f50c4a4": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ravenous Tyrannosaurus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524281,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "311b5a21-544c-4096-87cd-17e5a8c4b0fc": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ian Malcolm, Chaotician",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524295,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "33e9046c-6b87-429a-ac67-43b166469265": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swooping Pteranodon",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 526409,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 526409
+      }
+    },
+    "3826e2af-c134-4dc1-98b5-574b1bda9a98": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Indoraptor, the Perfect Hybrid",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524277,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "419ef4a1-20d2-4770-99a5-7673518d0b86": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hunting Velociraptor",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 525385,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 525385
+      }
+    },
+    "43aa5d97-7483-4f90-998d-70732a7ae1dc": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swooping Pteranodon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 526132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4de4a3a6-f50d-4fea-80a4-5615266189f1": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cresting Mosasaurus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526413,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "5b67d302-ddaa-4627-adc8-86bb665f69ad": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Henry Wu, InGen Geneticist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525605,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d095694-9016-4b1b-81d0-ffa1fc7662a3": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Life Finds a Way",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524294,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "64d141ed-31ed-4d05-9338-8bb7ff05d382": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ravenous Tyrannosaurus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524299,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "6620b5f4-b1e5-4d1b-bbf2-c6ad9c8284c5": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains // Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "678ad86d-6b2b-4e66-a535-9fc696cfa4ab": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Permission Denied",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526416,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "6d84e2d4-38bf-4d46-99a6-37c2dda66b16": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Welcome to . . . // Jurassic Park",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 517547,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72137cda-ab1b-4bb7-9190-66a954c36e1e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Life Finds a Way",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524279,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "76c343f5-6955-4ba2-a435-36d55182d1dd": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island // Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 526432,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e703632-5ed0-4509-a12b-594269f865f1": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest // Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "800871ee-7394-4a31-98a7-4b92860208a1": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Compy Swarm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "801b3fc9-722d-497a-a1ae-c3a158d5ca64": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Compy Swarm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524346,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "843b35ec-7b59-4a22-8fee-2e876a02306b": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp // Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 526433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9113178d-7e2e-4248-a338-f3b5f0bad301": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Indominus Rex, Alpha",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524298,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "a4c6aac8-2852-4948-9be1-b458f646f6c6": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ellie and Alan, Paleontologists",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524297,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "a85a1e4c-af02-4072-872f-956fa74f8aa6": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Owen Grady, Raptor Trainer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aae84079-b65b-4132-86fb-e82503bb6c7b": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain // Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae30b824-9586-413b-b925-ce6f915bf7e5": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grim Giganotosaurus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525604,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4a0402e-e39b-4008-b654-189b4a5e03a3": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ian Malcolm, Chaotician",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 517548,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6011e4b-a8a7-4cad-a276-c1022b45edc3": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cresting Mosasaurus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bffbe9ec-edbc-43ed-a3bf-60635e7e625c": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Command Tower // Command Tower",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524276,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3e8dd5a-d52d-481d-b48c-1392462beb33": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Permission Denied",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 526131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c40b25d7-73c9-4f30-a707-5afb08185a8d": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ellie and Alan, Paleontologists",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4150d37-36f2-49ba-8830-0bfa1d4df6e3": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Henry Wu, InGen Geneticist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526394,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "cd062615-648f-4cc7-9373-520f3f6a90e3": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spitting Dilophosaurus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526400,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "ceb287d3-cb8e-4ff2-8082-c0bd59c59b45": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dino DNA",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 524278,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d69d3be4-3ab2-426e-90a0-848acf7c2cdb": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Owen Grady, Raptor Trainer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 525384,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "e01e2ded-f3ed-41c2-b200-6573d2c15611": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Savage Order",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 526412,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "e2c5c161-49c5-404d-bd8e-86e634222232": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hunting Velociraptor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525381,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebcadd5b-bc0a-4a0b-b04f-7f49e50373b2": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Don't Move",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524347,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "f197b176-8fa0-451b-a981-a7a942890296": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blue, Loyal Raptor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 525386,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    },
+    "f4f0c479-5fd1-45c2-af3f-15b6e5811b0f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spitting Dilophosaurus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525597,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f571ef55-50dd-4624-aa42-fea5a0303033": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Savage Order",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 525601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5f192d0-6265-41a7-8d95-4cbe48d1657f": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dino DNA",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 524293,
+      "qualifiers": {},
+      "treatments": [
+        "embossed"
+      ]
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23317
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "rex",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

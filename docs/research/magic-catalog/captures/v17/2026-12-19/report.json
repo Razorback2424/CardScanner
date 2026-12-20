@@ -1,0 +1,263 @@
+{
+  "browseEnabled": true,
+  "cardCount": 16,
+  "cards": {
+    "24842e29-77ac-4904-bd8f-b2cd163dd357": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Archangel Avacyn // Avacyn, the Purifier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151632,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28059d09-2c7d-4c61-af55-8942107a7c1f": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Delver of Secrets // Insectile Aberration",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b45fb19-450d-40bd-91c7-b5ace4a77f2a": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bruna, the Fading Light",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3216d161-a43d-4a55-a14b-098061805409": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodline Keeper // Lord of Lineage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d553078-afaf-42db-879b-fb4cb4d25742": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Huntmaster of the Fells // Ravager of the Fells",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "63b2b7cd-a51d-4e50-b794-a52731196973": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa, Vastwood Seer // Nissa, Sage Animist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6473e356-2685-4f91-ab42-cca8c6be0816": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kytheon, Hero of Akros // Gideon, Battle-Forged",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e0cfe44-9b57-4b9a-b23f-18d3237bd7ee": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra, Fire of Kaladesh // Chandra, Roaring Flame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a66d5ee9-86a7-4052-a868-8dc6398342b3": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elbrus, the Binding Blade // Withengar Unbound",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b101dd14-aff1-4811-bf1b-468930dd2999": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana, Heretical Healer // Liliana, Defiant Necromancer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3c2bd44-4d75-4f61-89c0-1f1ba4d59ffa": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gisela, the Broken Blade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151642,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb89599a-1883-45da-a87a-25e3f70c5a33": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Garruk Relentless // Garruk, the Veil-Cursed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc750c64-fd83-4b7b-9a40-a99213e6fa6d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, Vryn's Prodigy // Jace, Telepath Unbound",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce0a6fa9-f664-4263-8deb-8112f860814c": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arlinn Kord // Arlinn, Embraced by the Moon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151634,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d78cd000-3908-446d-b155-dd8af3d8f166": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arguel's Blood Fast // Temple of Aclazotz",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151633,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eba8bb03-6093-4e2b-99a2-a3fc5d8eb659": {
+      "collectorNumber": "5b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "meldResultBackFace": {
+        "meldPartNames": [
+          "Bruna, the Fading Light",
+          "Gisela, the Broken Blade"
+        ],
+        "pairedFrontCollectorNumber": "5"
+      },
+      "name": "Brisela, Voice of Nightmares",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2078
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

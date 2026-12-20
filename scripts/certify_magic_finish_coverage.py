@@ -732,6 +732,117 @@ def find_unlinked_star_twins(
     return inherited
 
 
+MELD_BACK_CN = re.compile(r"^(\d+)b(s?)$", re.IGNORECASE)
+
+
+def find_meld_result_back_faces(printings: list[dict]) -> dict[str, dict]:
+    """Return unlinked `layout == 'meld'` result back-halves paired with same-set front meld parts."""
+    meld_by_set_cn: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    meld_names_by_set: dict[str, set[str]] = defaultdict(set)
+    for printing in printings:
+        if printing.get("layout") != "meld":
+            continue
+        set_code = printing["set"].lower()
+        meld_by_set_cn[(set_code, printing.get("collector_number", ""))].append(printing)
+        meld_names_by_set[set_code].add(name_key(printing.get("name", "")))
+    results: dict[str, dict] = {}
+    for printing in printings:
+        if printing.get("layout") != "meld":
+            continue
+        if printing.get("tcgplayer_id") is not None or printing.get("tcgplayer_etched_id") is not None:
+            continue
+        match = MELD_BACK_CN.fullmatch(printing.get("collector_number", ""))
+        if not match:
+            continue
+        num, suffix = match.group(1), match.group(2)
+        all_parts = printing.get("all_parts") or []
+        meld_results = [p for p in all_parts if p.get("component") == "meld_result"]
+        meld_parts = [p for p in all_parts if p.get("component") == "meld_part"]
+        if len(meld_parts) < 2 or not meld_results:
+            continue
+        card_id = printing["id"].lower()
+        card_name_key = name_key(printing.get("name", ""))
+        part_name_keys = {name_key(p.get("name", "")) for p in meld_parts if p.get("name")}
+        if card_name_key in part_name_keys:
+            continue
+        if not any(
+            p.get("id", "").lower() == card_id or name_key(p.get("name", "")) == card_name_key
+            for p in meld_results
+        ):
+            continue
+        set_code = printing["set"].lower()
+        present_parts = part_name_keys & meld_names_by_set[set_code]
+        if len(present_parts) < 2:
+            continue
+        paired_front = None
+        for front_cn in (f"{num}{suffix}", f"{num}a{suffix}"):
+            fronts = meld_by_set_cn.get((set_code, front_cn), ())
+            if any(name_key(f.get("name", "")) in part_name_keys for f in fronts):
+                paired_front = front_cn
+                break
+        if paired_front is None:
+            continue
+        results[card_id] = {
+            "pairedFrontCollectorNumber": paired_front,
+            "meldPartNames": sorted({p["name"] for p in meld_parts if p.get("name")}),
+        }
+    return results
+
+
+def find_unlinked_variant_twins(
+    printings: list[dict],
+    market: MagicTCGCSVMarket,
+    held_ids: set[str],
+    already_inherited: set[str],
+) -> dict[str, dict]:
+    """Return unlinked `#N†`/`#N★` printings that uniquely inherit a superset `#N` base product."""
+    by_set_cn: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for printing in printings:
+        by_set_cn[(printing["set"].lower(), printing.get("collector_number", ""))].append(printing)
+    inherited: dict[str, dict] = {}
+    for printing in printings:
+        card_id = printing["id"].lower()
+        if card_id in already_inherited:
+            continue
+        cn = printing.get("collector_number", "")
+        if not (cn.endswith("†") or cn.endswith("★")):
+            continue
+        if printing.get("tcgplayer_id") is not None or printing.get("tcgplayer_etched_id") is not None:
+            continue
+        c_fin = {f.lower() for f in (printing.get("finishes") or ())}
+        if not c_fin or not c_fin <= {"nonfoil", "foil"}:
+            continue
+        set_code = printing["set"].lower()
+        base_cn = cn[:-1]
+        c_name_key = name_key(printing.get("name", ""))
+        bases = []
+        for base in by_set_cn.get((set_code, base_cn), ()):
+            pid = base.get("tcgplayer_id")
+            if pid is None or base["id"].lower() in held_ids:
+                continue
+            if name_key(base.get("name", "")) != c_name_key:
+                continue
+            b_fin = {f.lower() for f in (base.get("finishes") or ())}
+            if not c_fin <= b_fin:
+                continue
+            if pid not in market.products:
+                continue
+            active_lanes = {lane.lower() for lane in market.lanes_for(pid)}
+            required_lanes = {("normal" if f == "nonfoil" else f) for f in c_fin}
+            if not required_lanes <= active_lanes:
+                continue
+            bases.append((base, b_fin))
+        if len(bases) == 1:
+            base, b_fin = bases[0]
+            inherited[card_id] = {
+                "productID": base["tcgplayer_id"],
+                "basePrinting": base["id"].lower(),
+                "baseCollectorNumber": base_cn,
+                "baseFinishes": sorted(b_fin),
+            }
+    return inherited
+
+
 def evaluate_printing(
     printing: dict,
     descriptor: dict,
@@ -744,6 +855,8 @@ def evaluate_printing(
     is_shared_twin: bool = False,
     lane_override: dict | None = None,
     inherited_twin: dict | None = None,
+    inherited_variant: dict | None = None,
+    meld_back_face: dict | None = None,
 ) -> tuple[dict, list[dict]]:
     """Return `(proposed_card_entry, open_ledger_rows)` for one in-scope printing."""
     card_id = printing["id"].lower()
@@ -763,6 +876,8 @@ def evaluate_printing(
         ordinary_id = derived_entry["productID"]
     if ordinary_id is None and inherited_twin is not None:
         ordinary_id = inherited_twin["productID"]
+    if ordinary_id is None and inherited_variant is not None:
+        ordinary_id = inherited_variant["productID"]
 
     candidates: list[dict] = []
     seen_pids: set[int] = set()
@@ -837,8 +952,22 @@ def evaluate_printing(
         )
         if different_number:
             different_name = not name_agrees(printing, product)
-            if not _is_vendor_number_reviewed(card_id, pid, product, numbers, reviewed_nums,
-                                              different_name=different_name):
+            inherited_base_id = (
+                inherited_variant["basePrinting"]
+                if inherited_variant is not None and pid == inherited_variant["productID"]
+                else inherited_twin["basePrinting"]
+                if inherited_twin is not None and pid == inherited_twin["productID"]
+                else None
+            )
+            number_reviewed = _is_vendor_number_reviewed(
+                card_id, pid, product, numbers, reviewed_nums, different_name=different_name
+            ) or (
+                inherited_base_id is not None
+                and _is_vendor_number_reviewed(
+                    inherited_base_id, pid, product, numbers, reviewed_nums, different_name=different_name
+                )
+            )
+            if not number_reviewed:
                 held_reasons.append(
                     f"product {pid} number {numbers} disagrees with {collector_number}"
                     + (" and name differs" if different_name else "")
@@ -864,9 +993,13 @@ def evaluate_printing(
         })
 
     # 4. Marketplace ID presence
-    if ordinary_id is None and etched_id is None:
+    if ordinary_id is None and etched_id is None and meld_back_face is None:
         emit("noMarketplaceID", "Deferred until Scryfall publishes an exact product ID or a derived link exists.")
-    if "etched" in finish_set and (etched_id is None or etched_id == printing.get("tcgplayer_id")):
+    if (
+        "etched" in finish_set
+        and meld_back_face is None
+        and (etched_id is None or etched_id == printing.get("tcgplayer_id"))
+    ):
         emit(
             "noEtchedMarketplaceID",
             "Deferred until an independent etched listing is verified.",
@@ -876,8 +1009,10 @@ def evaluate_printing(
     # 5. Price-lane parity
     missing_slots: list[str] = []
     unpriced_serialized_slots: list[str] = []
+    unpriced_single_finish: dict | None = None
     extra_lanes: list[str] = []
     is_serialized = "serialized" in treatments
+    base_variant_finishes = set(inherited_variant["baseFinishes"]) if inherited_variant is not None else set()
 
     ordinary_product = market.products.get(ordinary_id) if ordinary_id is not None else None
     ordinary_lanes_raw = market.lanes_for(ordinary_id) if ordinary_product is not None else []
@@ -901,6 +1036,8 @@ def evaluate_printing(
         if "nonfoil" in finish_set and "normal" not in ordinary_lanes_norm:
             if is_serialized and not ordinary_lanes_raw:
                 unpriced_serialized_slots.append("nonfoil")
+            elif len(finish_set) == 1 and not ordinary_lanes_raw:
+                unpriced_single_finish = {"productID": ordinary_id, "finish": "nonfoil"}
             else:
                 missing_slots.append("nonfoil")
         if "foil" in finish_set and "foil" not in ordinary_lanes_norm:
@@ -908,12 +1045,19 @@ def evaluate_printing(
             if sibling_foil is None:
                 if is_serialized and not ordinary_lanes_raw:
                     unpriced_serialized_slots.append("foil")
+                elif len(finish_set) == 1 and not ordinary_lanes_raw:
+                    unpriced_single_finish = {"productID": ordinary_id, "finish": "foil"}
                 else:
                     missing_slots.append("foil")
         # Extra lane checks on ordinary product (ignore etched-only products sharing the ID,
-        # verified sharedProductTwin pairs, and exact-pinned reviewed laneOverride entries)
+        # verified sharedProductTwin pairs, inherited base-variant lanes, and exact-pinned laneOverride entries)
         is_etched_only = finish_set == {"etched"}
-        if "normal" in ordinary_lanes_norm and "nonfoil" not in finish_set and not is_shared_twin:
+        if (
+            "normal" in ordinary_lanes_norm
+            and "nonfoil" not in finish_set
+            and not is_shared_twin
+            and "nonfoil" not in base_variant_finishes
+        ):
             if pinned_ignored_lane == "normal":
                 applied_lane_override = {
                     "ignoredExtraMarketLane": ordinary_lanes_norm["normal"],
@@ -928,6 +1072,7 @@ def evaluate_printing(
             and "foil" not in finish_set
             and not is_etched_only
             and not is_shared_twin
+            and "foil" not in base_variant_finishes
         ):
             if pinned_ignored_lane == "foil":
                 applied_lane_override = {
@@ -943,6 +1088,8 @@ def evaluate_printing(
         if not etched_lanes_raw:
             if is_serialized:
                 unpriced_serialized_slots.append("etched")
+            elif len(finish_set) == 1:
+                unpriced_single_finish = {"productID": etched_id, "finish": "etched"}
             else:
                 missing_slots.append("etched")
 
@@ -978,10 +1125,20 @@ def evaluate_printing(
     if inherited_twin is not None:
         proposed_card["inheritedTwinProductID"] = inherited_twin["productID"]
         proposed_card["inheritedTwinBase"] = inherited_twin["basePrinting"]
+    if inherited_variant is not None:
+        proposed_card["unlinkedVariantTwin"] = {
+            "productID": inherited_variant["productID"],
+            "basePrinting": inherited_variant["basePrinting"],
+            "baseCollectorNumber": inherited_variant["baseCollectorNumber"],
+        }
+    if meld_back_face is not None:
+        proposed_card["meldResultBackFace"] = meld_back_face
     if applied_lane_override is not None:
         proposed_card["laneOverride"] = applied_lane_override
     if unpriced_serialized_slots:
         proposed_card["unpricedSerialized"] = sorted(unpriced_serialized_slots)
+    if unpriced_single_finish is not None:
+        proposed_card["unpricedSingleFinishSKU"] = unpriced_single_finish
     if sibling_foil is not None:
         proposed_card["foilSiblingProductID"] = sibling_foil["productId"]
         proposed_card["foilSiblingTitle"] = sibling_foil["name"]
@@ -1050,6 +1207,10 @@ def assess_all(
     for star_id, twin_info in unlinked_star_twins.items():
         shared_twins.add(star_id)
         shared_twins.add(twin_info["basePrinting"])
+    unlinked_variant_twins = find_unlinked_variant_twins(
+        in_scope_printings, market, set(protected["vendorHolds"]), set(unlinked_star_twins)
+    )
+    meld_back_faces = find_meld_result_back_faces(in_scope_printings)
 
     for printing in in_scope_printings:
         code = printing["set"].lower()
@@ -1068,6 +1229,8 @@ def assess_all(
             is_shared_twin=card_id in shared_twins,
             lane_override=lane_overrides.get(card_id),
             inherited_twin=unlinked_star_twins.get(card_id),
+            inherited_variant=unlinked_variant_twins.get(card_id),
+            meld_back_face=meld_back_faces.get(card_id),
         )
         if proposed_card.get("witnessProductID") is not None:
             witnesses[code].add(proposed_card["witnessProductID"])
@@ -1220,6 +1383,16 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                     else {}
                 ),
                 **(
+                    {"unlinkedVariantTwin": entry["unlinkedVariantTwin"]}
+                    if entry.get("unlinkedVariantTwin") is not None
+                    else {}
+                ),
+                **(
+                    {"meldResultBackFace": entry["meldResultBackFace"]}
+                    if entry.get("meldResultBackFace") is not None
+                    else {}
+                ),
+                **(
                     {"laneOverride": entry["laneOverride"]}
                     if entry.get("laneOverride") is not None
                     else {}
@@ -1227,6 +1400,11 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                 **(
                     {"unpricedSerialized": entry["unpricedSerialized"]}
                     if entry.get("unpricedSerialized")
+                    else {}
+                ),
+                **(
+                    {"unpricedSingleFinishSKU": entry["unpricedSingleFinishSKU"]}
+                    if entry.get("unpricedSingleFinishSKU") is not None
                     else {}
                 ),
                 **(

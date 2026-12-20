@@ -1,0 +1,1553 @@
+{
+  "browseEnabled": true,
+  "cardCount": 102,
+  "cards": {
+    "04bbd231-0d5f-4cbf-92a7-10d2c5c4b82c": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Yawgmoth Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "067c44e9-1b23-42fd-9acb-daafb62c32a2": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Colossus of Sardia",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3272,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07793a71-1106-4303-b620-e403bd378020": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon Engine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3279,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0848d94a-2704-460f-986b-b192dd6d26b7": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dwarven Weaponsmith",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0987461a-45c0-4956-8627-cd27a7e038d0": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shatterstorm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0fd7c711-3ff4-4691-914f-242e6737066c": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rakalite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "107646bc-2181-49f4-8821-1eaa46291855": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Millstone",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "12ab9836-bc90-4d92-a86d-b8e1b7671aa7": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Damping Field",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3276,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "135de5c7-6ac9-4b68-8f1a-97f120a4b125": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's Workshop",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3300,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1506d99d-7b2e-4101-84a5-c950dadb263a": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Artifact Blast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3258,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1aa2d27b-cc25-4baa-86f4-4db45b30e2a4": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reconstruction",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ba61ccd-4429-4f7c-b9f3-30867878d88e": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Obelisk of Undoing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3301,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1dea8c2f-4aea-478d-aee7-cba1f74edd6c": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clockwork Avian",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3271,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f372950-6693-4838-80ef-8fd9aa3e0349": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gate to Phyrexia",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3284,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21a985a9-5612-4844-982e-fd1aa6249770": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Phyrexian Gremlins",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3305,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2249fc40-4412-48fd-800a-7ea3678aee3f": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Atog",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22ebd5a3-fef8-4097-b038-89a6cb38227d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Circle of Protection: Artifacts",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3268,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23eb19f9-2e8f-4bf0-9bf8-868e6da70e2d": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tetravus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27886da1-9161-4bed-81b5-06da21a25f91": {
+      "collectorNumber": "83b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71531,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27cf53e3-76f6-4831-800e-1259394d779d": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Yotian Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2aa5b289-36ba-49b1-a5ac-f23bf71f8241": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashnod's Transmogrant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3263,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3035cead-a501-4204-9154-5fd648577d32": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tawnos's Weaponry",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "35a335bf-7358-460f-b7c9-1e8bc4300f64": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Candelabra of Tawnos",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3267,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39d763bd-b0a9-46ba-bcd2-9304063446f2": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gaea's Avenger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3283,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4047df9c-335c-4c1a-968d-00f40e2e7386": {
+      "collectorNumber": "80b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's Factory",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "438f0c61-a61d-4a9e-b21f-4e86420c7913": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Miter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "448e1811-fb16-4390-ac22-b7066a4a019c": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Avenger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44a31889-6a8d-450c-a73d-381a7ff28bf9": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Armageddon Clock",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3257,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46adf48f-99d2-440e-9129-794584c1ea21": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Weakstone",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a03554a-0ee7-4106-b3e4-4bc51f48032d": {
+      "collectorNumber": "85c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71537,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4be2aa3b-207b-4d21-abfb-6788520c7676": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drafna's Restoration",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3278,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c7a7348-c82e-453c-975c-e5365e152a3a": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Grapeshot Catapult",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3287,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5149ffff-d38f-458e-bcfa-a4b6b332a0b4": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Xenic Poltergeist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5712e87a-2381-4f5b-a853-6973841f9bf1": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Argothian Pixies",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3255,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "583a53af-2e2a-4f3f-8eab-bd874c6ed80a": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Titania's Song",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "587d6ac8-fad8-49e0-862e-636e06628ff9": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Artifact Possession",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3259,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59cc9bdb-7cf2-4795-bac7-ffff605c9eb0": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ornithopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3304,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a5b7c5a-ee63-4a1b-9a0f-fb0a309168df": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jalum Tome",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5cc02459-83ae-4b6c-85a1-26eeaf7a2ee7": {
+      "collectorNumber": "84c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Power Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71532,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e34fc6b-5f00-4a22-9ee2-afc1caf99961": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Orcish Mechanics",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3303,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f604338-5ee4-4c47-ad5a-5c805c96c8de": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Argivian Blacksmith",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3254,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64975352-8d35-4d02-94ac-fa0c6ee12409": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clay Statue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3270,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6669d96e-9a7b-4427-a477-f4e76831f593": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Artisans",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6aba1f0f-73b0-4898-8d07-43322e43d74e": {
+      "collectorNumber": "85b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71539,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c6df9db-0a46-40a5-ae9d-59f47dae9056": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Coral Helm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3273,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d7a2718-301f-4191-b348-0c44c7c07d43": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tablet of Epityr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6eab6765-eba3-4844-81ca-ae37a6e903df": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Transmute Artifact",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fb10552-dd47-4f8a-ac7c-8c2b61e56736": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bronze Tablet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3266,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "720d871d-1e7b-482e-bd1e-8ec79519fb86": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cursed Rack",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3275,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "856be1dd-a20b-49c2-be9d-7db76c7efd8b": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golgothian Sylex",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3286,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8db8882e-4db6-4e3c-9e9e-8c71d557a071": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Argothian Treefolk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3256,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ed85655-fc59-4a57-bcf9-75e1899dff78": {
+      "collectorNumber": "85a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71536,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f6b4652-a1d4-418f-a89b-6a977a920a9e": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's War Machine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "917e98db-a0c4-4836-9e4b-3fda142eedf6": {
+      "collectorNumber": "82c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71524,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94896e0b-859c-47e4-bf27-35ed37b841e0": {
+      "collectorNumber": "84a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Power Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71535,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "978f09dd-121a-4da5-ba16-5c03fbdce084": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tawnos's Wand",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2f6ef2f-a3a2-4e1f-b7eb-59abc8414114": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Haunting Wind",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a48bd745-5e9f-4807-97b0-29222a5b838d": {
+      "collectorNumber": "82b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71526,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5f23039-45ca-4c15-af50-bfd40ea26453": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ivory Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3290,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a64d4f93-0c04-4078-aec0-7e9de92f260f": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Su-Chi",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a696c5b6-f216-454d-8029-74e84bbd1428": {
+      "collectorNumber": "80a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's Factory",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77296,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6bf858d-bba9-4a16-9045-55384b1de633": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Staff of Zegon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a79c99e1-722a-44b6-8fa3-2be3f0c193d8": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Triskelion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab9d0e3f-cf7c-41f8-bcd7-bb08ea8cc2f8": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Primal Clay",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac09a506-427f-4636-bcfd-b40f8d511905": {
+      "collectorNumber": "80d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's Factory",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae1d7b09-3a1f-410f-b330-04ae768b0455": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Powerleech",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aeeec853-dd3f-4ac3-8b20-c07fada8888f": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashnod's Battle Gear",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3262,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b094f8dd-0184-41a2-9767-e848a6e4eac1": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Amulet of Kroog",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3252,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0bbe643-3e07-4541-a2e6-45c63a5133cf": {
+      "collectorNumber": "84d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Power Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71534,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1dda179-c49a-4995-ba5a-db93ac43dbe7": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wall of Spears",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b28ba599-5299-4831-a118-1712ada10ef6": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mightstone",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3a5101a-ec66-4658-950c-9ad49c29b836": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Artifact Ward",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3260,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4ff60ce-073c-46b8-807c-8b40467b960c": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sage of Lat-Nam",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb6af436-bcfd-4d47-a1aa-e84b587a725a": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Feldon's Cane",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3282,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd1f624b-e8f2-462f-838a-7cb9e8fda988": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Energy Flux",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3281,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bde037b9-4947-4ff7-8ea4-e9f1a7e4ab88": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Martyrs of Korlis",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3292,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c27bc1de-8246-4dc8-af51-ec21def9e226": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tawnos's Coffin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c44669b2-bf9a-41c3-91c7-d845b0061fbf": {
+      "collectorNumber": "80c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mishra's Factory",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9fd4054-42fc-4f95-a6f7-369a5da43dd5": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Priest of Yawgmoth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc278af4-b60d-41b7-b9d7-36c8aefca1a7": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shapeshifter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3315,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc78f2e5-c02b-4f58-8510-660ca27d9a71": {
+      "collectorNumber": "85d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71538,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cca371f0-e7c9-4154-8e1d-47576c0202bc": {
+      "collectorNumber": "70†",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tawnos's Weaponry",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd8617d2-a0e9-4fb4-85da-2c7e385be3f6": {
+      "collectorNumber": "83d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71529,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdcccb0f-ce96-453b-9e82-41d87f52e58b": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashnod's Altar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3261,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce83a3cb-467d-44f6-a051-4855c8cf52a6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Argivian Archaeologist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3253,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2101f86-8d3c-4ba8-ac42-bd3df0644280": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Crumble",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3274,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d5bb2093-78a8-4a6c-abe7-9a5afc181ec5": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rocket Launcher",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d77fe8e2-8438-473e-ace5-01baddd2c4ed": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Onulet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3302,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da68a5c0-84fe-4a8f-93b2-790eca3cc95c": {
+      "collectorNumber": "83c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71528,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da7ed8ba-3886-4779-a9b3-6892a7ed3527": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reverse Polarity",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddf85792-470b-4b42-99ac-9cb43a575523": {
+      "collectorNumber": "83a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71530,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0f6a92f-edd8-4cb6-be91-f3ec229b20a6": {
+      "collectorNumber": "82d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71527,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e237d921-6d84-402e-b5e3-6bbdb3028f57": {
+      "collectorNumber": "84b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Power Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71533,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e48bc89e-6da5-43da-b4e0-60d5f850199c": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Power Artifact",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7880157-7f27-4f1b-9cdc-ab36a6252376": {
+      "collectorNumber": "82a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71525,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec0686ba-1277-4412-a397-7a6227808311": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Rack",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f32373dd-06d8-45d1-8777-3b1411bcb30a": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hurkyl's Recall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3728537-86d3-42be-9046-90bba1bfafc1": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Chalice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f77fda65-f70d-44b1-89db-910d2761b81c": {
+      "collectorNumber": "23†",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Atog",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3264,
+      "qualifiers": {},
+      "treatments": [],
+      "unlinkedVariantTwin": {
+        "baseCollectorNumber": "23",
+        "basePrinting": "2249fc40-4412-48fd-800a-7ea3678aee3f",
+        "productID": 3264
+      }
+    },
+    "f7a69e35-d209-41c0-aa3c-c78414617075": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Battering Ram",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3265,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8a130dc-3b1f-4fae-8459-b26bb5647fec": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Citanul Druid",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3269,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ffd7eb90-ae95-49df-898a-9510187bce1c": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Detonate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 3277,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    8
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "atq",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

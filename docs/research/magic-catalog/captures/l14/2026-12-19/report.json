@@ -1,0 +1,82 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "0a7c8ad6-b6c6-41ef-939b-ce3ec261a50b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 108437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "12856d0c-240f-42c6-80dd-715ccf314645": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 108438,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62a8926c-94d7-4399-ad38-f235bbfd1a7e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Minotaur",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 108434,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 108434
+      }
+    },
+    "8084eae3-6b2a-4803-9959-1fc5c80500de": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Squid",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 108433,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 108433
+      }
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2087
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "l14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

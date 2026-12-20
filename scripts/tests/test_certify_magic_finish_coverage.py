@@ -786,13 +786,16 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             )
             self.assertEqual(result["source"]["certifiableSets"], ["ser"])
             self.assertEqual(result["cardsBySet"]["ser"][CARD_A]["unpricedSerialized"], ["foil"])
+            self.assertEqual(
+                result["cardsBySet"]["opn"][card_d]["unpricedSingleFinishSKU"],
+                {"productID": 902, "finish": "foil"},
+            )
             report_ser = cert.build_set_report("ser", result, "2026-12-19")
             self.assertEqual(report_ser["cards"][CARD_A]["unpricedSerialized"], ["foil"])
             reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
             self.assertEqual(reasons, {
                 (CARD_B, "noMarketplaceID"),
                 (CARD_C, "vendorHold"),
-                (card_d, "finishNotListed"),
             })
 
     def test_lane_overrides_clear_only_exact_pinned_extra_lanes(self):
@@ -973,10 +976,351 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             self.assertTrue(result["cardsBySet"]["frf"][CARD_A]["sharedProductTwin"])
             self.assertEqual(result["cardsBySet"]["frf"][CARD_B]["inheritedTwinProductID"], 95280)
             self.assertEqual(result["cardsBySet"]["frf"][CARD_B]["inheritedTwinBase"], CARD_A)
+            # gpt #37★ is now covered by unlinkedVariantTwin (superset ['nonfoil', 'foil'] base)
+            self.assertEqual(result["cardsBySet"]["gpt"][card_d]["unlinkedVariantTwin"]["productID"], 13796)
             report = cert.build_set_report("frf", result, "2026-12-19")
             self.assertEqual(report["cards"][CARD_B]["inheritedTwinProductID"], 95280)
             reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
-            self.assertEqual(reasons, {(card_d, "noMarketplaceID"), (card_f, "noMarketplaceID")})
+            self.assertEqual(reasons, {(card_f, "noMarketplaceID")})
+
+    def test_meld_result_back_face_exempts_only_paired_meld_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            card_f = "66666666-6666-4666-8666-666666666666"
+            card_g = "77777777-7777-4777-8777-777777777777"
+            parts = [
+                {"id": CARD_A, "component": "meld_part", "name": "Part One"},
+                {"id": CARD_B, "component": "meld_part", "name": "Part Two"},
+                {"id": CARD_C, "component": "meld_result", "name": "Meld Result"},
+            ]
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "bro", "name": "The Brothers War",
+                 "set_type": "expansion", "digital": False, "released_at": "2022-11-18", "tcgplayer_id": 10},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "bad",
+                 "name": "Bad Meld", "set_type": "expansion", "digital": False,
+                 "released_at": "2022-11-18", "tcgplayer_id": 20},
+            ]
+            cards = [
+                _card(CARD_A, "bro", "Part One", "163", ("nonfoil",), layout="meld", all_parts=parts, tcgplayer_id=101),
+                _card(CARD_B, "bro", "Part Two", "216", ("nonfoil",), layout="meld", all_parts=parts, tcgplayer_id=102),
+                # Match by exact ID
+                _card(CARD_C, "bro", "Meld Result", "163b", ("nonfoil",), layout="meld", all_parts=parts),
+                # Alternate-art match by name (all_parts points to CARD_C)
+                _card(card_d, "bro", "Part One", "381", ("nonfoil",), layout="meld", all_parts=parts, tcgplayer_id=103),
+                _card(card_e, "bro", "Meld Result", "381b", ("nonfoil",), layout="meld", all_parts=parts),
+                # Unlinked meld_part front card stays open
+                _card(card_f, "bad", "Part One", "10", ("nonfoil",), layout="meld", all_parts=parts),
+                # Non-meld #10b stays open
+                _card(card_g, "bad", "Regular Back", "10b", ("nonfoil",), layout="normal"),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 10, "categoryId": 1, "name": "The Brothers War"},
+                {"groupId": 20, "categoryId": 1, "name": "Bad Meld"},
+            ]
+            products = {
+                10: [
+                    {"productId": 101, "groupId": 10, "name": "Part One",
+                     "extendedData": [{"name": "Number", "value": "163"}]},
+                    {"productId": 102, "groupId": 10, "name": "Part Two",
+                     "extendedData": [{"name": "Number", "value": "216"}]},
+                    {"productId": 103, "groupId": 10, "name": "Part One",
+                     "extendedData": [{"name": "Number", "value": "381"}]},
+                ],
+                20: [],
+            }
+            prices = {
+                10: [
+                    {"productId": 101, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 102, "subTypeName": "Normal", "marketPrice": 2.0},
+                    {"productId": 103, "subTypeName": "Normal", "marketPrice": 3.0},
+                ],
+                20: [],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["bro"])
+            self.assertEqual(result["cardsBySet"]["bro"][CARD_C]["meldResultBackFace"]["pairedFrontCollectorNumber"], "163")
+            self.assertEqual(result["cardsBySet"]["bro"][card_e]["meldResultBackFace"]["pairedFrontCollectorNumber"], "381")
+            report = cert.build_set_report("bro", result, "2026-12-19")
+            self.assertIn("meldResultBackFace", report["cards"][CARD_C])
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {(card_f, "noMarketplaceID"), (card_g, "noMarketplaceID")})
+
+    def test_unlinked_variant_twin_inherits_only_superset_matching_base(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            card_f = "66666666-6666-4666-8666-666666666666"
+            card_g = "77777777-7777-4777-8777-777777777777"
+            card_h = "88888888-8888-4888-8888-888888888888"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "aer", "name": "Aether Revolt",
+                 "set_type": "expansion", "digital": False, "released_at": "2017-01-20", "tcgplayer_id": 1857},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "bad",
+                 "name": "Bad Variants", "set_type": "expansion", "digital": False,
+                 "released_at": "2017-01-20", "tcgplayer_id": 2000},
+            ]
+            cards = [
+                # Valid nonfoil † inheriting ['nonfoil', 'foil'] base
+                _card(CARD_A, "aer", "Wrangle", "101", ("nonfoil", "foil"), tcgplayer_id=126539),
+                _card(CARD_B, "aer", "Wrangle", "101†", ("nonfoil",)),
+                # Valid foil ★ inheriting ['nonfoil', 'foil'] base
+                _card(CARD_C, "aer", "Strict Proctor", "33", ("nonfoil", "foil"), tcgplayer_id=235585),
+                _card(card_d, "aer", "Strict Proctor", "33★", ("foil",)),
+                # Invalid: variant finishes not subset of base
+                _card(card_e, "bad", "Nonfoil Only Base", "20", ("nonfoil",), tcgplayer_id=501),
+                _card(card_f, "bad", "Nonfoil Only Base", "20†", ("nonfoil", "foil")),
+                # Invalid: name mismatch
+                _card(card_g, "bad", "Real Base", "21", ("nonfoil", "foil"), tcgplayer_id=502),
+                _card(card_h, "bad", "Different Name", "21†", ("nonfoil",)),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 1857, "categoryId": 1, "name": "Aether Revolt"},
+                {"groupId": 2000, "categoryId": 1, "name": "Bad Variants"},
+            ]
+            products = {
+                1857: [
+                    {"productId": 126539, "groupId": 1857, "name": "Wrangle",
+                     "extendedData": [{"name": "Number", "value": "101"}]},
+                    {"productId": 235585, "groupId": 1857, "name": "Strict Proctor",
+                     "extendedData": [{"name": "Number", "value": "33"}]},
+                ],
+                2000: [
+                    {"productId": 501, "groupId": 2000, "name": "Nonfoil Only Base",
+                     "extendedData": [{"name": "Number", "value": "20"}]},
+                    {"productId": 502, "groupId": 2000, "name": "Real Base",
+                     "extendedData": [{"name": "Number", "value": "21"}]},
+                ],
+            }
+            prices = {
+                1857: [
+                    {"productId": 126539, "subTypeName": "Normal", "marketPrice": 0.25},
+                    {"productId": 126539, "subTypeName": "Foil", "marketPrice": 1.0},
+                    {"productId": 235585, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 235585, "subTypeName": "Foil", "marketPrice": 3.0},
+                ],
+                2000: [
+                    {"productId": 501, "subTypeName": "Normal", "marketPrice": 0.5},
+                    {"productId": 502, "subTypeName": "Normal", "marketPrice": 0.5},
+                    {"productId": 502, "subTypeName": "Foil", "marketPrice": 1.5},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["aer"])
+            self.assertEqual(result["cardsBySet"]["aer"][CARD_B]["unlinkedVariantTwin"]["productID"], 126539)
+            self.assertEqual(result["cardsBySet"]["aer"][card_d]["unlinkedVariantTwin"]["productID"], 235585)
+            report = cert.build_set_report("aer", result, "2026-12-19")
+            self.assertEqual(report["cards"][CARD_B]["unlinkedVariantTwin"]["baseCollectorNumber"], "101")
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {(card_f, "noMarketplaceID"), (card_h, "noMarketplaceID")})
+
+    def test_unlinked_variant_twin_reuses_reviewed_base_vendor_number(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            rn_path = base / "rn.json"
+            rn_path.write_text(
+                json.dumps({
+                    "decision": "test",
+                    "sources": ["s"],
+                    "pairs": [
+                        {
+                            "printing": CARD_A,
+                            "productID": 38445,
+                            "vendorName": "Fruitcake Elemental",
+                            "vendorNumbers": ["2007"],
+                            "source": "test",
+                        }
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "hho", "name": "Happy Holidays",
+                 "set_type": "funny", "digital": False, "released_at": "2007-12-01", "tcgplayer_id": 100},
+            ]
+            cards = [
+                _card(CARD_A, "hho", "Fruitcake Elemental", "7", ("foil",), tcgplayer_id=38445),
+                _card(CARD_B, "hho", "Fruitcake Elemental", "7†", ("foil",)),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [{"groupId": 100, "categoryId": 1, "name": "Happy Holidays"}]
+            products = {
+                100: [
+                    {"productId": 38445, "groupId": 100, "name": "Fruitcake Elemental",
+                     "extendedData": [{"name": "Number", "value": "2007"}]},
+                ],
+            }
+            prices = {
+                100: [{"productId": 38445, "subTypeName": "Foil", "marketPrice": 12.0}],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=rn_path,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["rows"], [])
+            self.assertEqual(result["source"]["certifiableSets"], ["hho"])
+            self.assertEqual(result["cardsBySet"]["hho"][CARD_B]["unlinkedVariantTwin"]["basePrinting"], CARD_A)
+
+    def test_unpriced_single_finish_sku_closes_only_empty_lane_single_finish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "sum", "name": "Summer Magic",
+                 "set_type": "core", "digital": False, "released_at": "1994-06-21", "tcgplayer_id": 100},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "7ed",
+                 "name": "Seventh Edition", "set_type": "core", "digital": False,
+                 "released_at": "2001-04-11", "tcgplayer_id": 2},
+            ]
+            cards = [
+                # Valid single-finish bound SKU with empty lanes -> closes
+                _card(CARD_A, "sum", "Lightning Bolt", "162", ("nonfoil",), tcgplayer_id=1001),
+                # Multi-finish bound SKU with empty lanes -> stays open
+                _card(CARD_B, "7ed", "Multi Unpriced", "1", ("nonfoil", "foil"), tcgplayer_id=2001),
+                # Single-finish bound SKU with non-empty mismatched lane -> stays open
+                _card(CARD_C, "7ed", "Sulfurous Springs", "345★", ("foil",), tcgplayer_id=3105),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 100, "categoryId": 1, "name": "Summer Magic"},
+                {"groupId": 2, "categoryId": 1, "name": "Seventh Edition"},
+            ]
+            products = {
+                100: [{"productId": 1001, "groupId": 100, "name": "Lightning Bolt",
+                       "extendedData": [{"name": "Number", "value": "162"}]}],
+                2: [
+                    {"productId": 2001, "groupId": 2, "name": "Multi Unpriced",
+                     "extendedData": [{"name": "Number", "value": "1"}]},
+                    {"productId": 3105, "groupId": 2, "name": "Sulfurous Springs",
+                     "extendedData": [{"name": "Number", "value": "345"}]},
+                ],
+            }
+            prices = {
+                100: [],
+                2: [{"productId": 3105, "subTypeName": "Normal", "marketPrice": 5.0}],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["sum"])
+            self.assertEqual(
+                result["cardsBySet"]["sum"][CARD_A]["unpricedSingleFinishSKU"],
+                {"productID": 1001, "finish": "nonfoil"},
+            )
+            report = cert.build_set_report("sum", result, "2026-12-19")
+            self.assertEqual(report["cards"][CARD_A]["unpricedSingleFinishSKU"]["finish"], "nonfoil")
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertIn((CARD_B, "finishNotListed"), reasons)
+            self.assertIn((CARD_C, "finishNotListed"), reasons)
+            self.assertIn((CARD_C, "extraMarketLane"), reasons)
 
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:
