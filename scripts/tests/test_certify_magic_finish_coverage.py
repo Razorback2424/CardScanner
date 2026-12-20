@@ -423,6 +423,202 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             conflicts = [r["identity"] for r in result["rows"] if r["reason"] == "treatmentFinishConflict"]
             self.assertEqual(conflicts, [CARD_B])
 
+    def test_shared_product_twin_clears_only_valid_nonfoil_foil_pairs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "8ed", "name": "Eighth Edition",
+                 "set_type": "core", "digital": False, "released_at": "2003-07-28", "tcgplayer_id": 3},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "7ed",
+                 "name": "Seventh Edition", "set_type": "core", "digital": False,
+                 "released_at": "2001-04-11", "tcgplayer_id": 2},
+            ]
+            cards = [
+                # Valid twin pair in 8ed
+                _card(CARD_A, "8ed", "Unholy Strength", "168", ("nonfoil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000001", tcgplayer_id=3131),
+                _card(CARD_B, "8ed", "Unholy Strength", "168★", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000001", tcgplayer_id=3131),
+                # Singleton foil missing Foil lane in 7ed
+                _card(CARD_C, "7ed", "Sulfurous Springs", "345★", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000002", tcgplayer_id=3105),
+                # Two different cards sharing one product must NOT clear
+                _card(card_d, "7ed", "Card One", "1", ("nonfoil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000003", tcgplayer_id=9999),
+                _card(card_e, "7ed", "Card Two", "2", ("foil",),
+                      oracle_id="aaaaaaaa-0000-4000-8000-000000000004", tcgplayer_id=9999),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 3, "categoryId": 1, "name": "Eighth Edition"},
+                {"groupId": 2, "categoryId": 1, "name": "Seventh Edition"},
+            ]
+            products = {
+                3: [{"productId": 3131, "groupId": 3, "name": "Unholy Strength",
+                     "extendedData": [{"name": "Number", "value": "168"}]}],
+                2: [
+                    {"productId": 3105, "groupId": 2, "name": "Sulfurous Springs",
+                     "extendedData": [{"name": "Number", "value": "345"}]},
+                    {"productId": 9999, "groupId": 2, "name": "Card One",
+                     "extendedData": [{"name": "Number", "value": "1"}]},
+                ],
+            }
+            prices = {
+                3: [
+                    {"productId": 3131, "subTypeName": "Normal", "marketPrice": 0.5},
+                    {"productId": 3131, "subTypeName": "Foil", "marketPrice": 5.0},
+                ],
+                2: [
+                    {"productId": 3105, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 9999, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 9999, "subTypeName": "Foil", "marketPrice": 2.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["8ed"])
+            self.assertTrue(result["cardsBySet"]["8ed"][CARD_A]["sharedProductTwin"])
+            self.assertTrue(result["cardsBySet"]["8ed"][CARD_B]["sharedProductTwin"])
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertIn((CARD_C, "finishNotListed"), reasons)
+            self.assertIn((CARD_C, "extraMarketLane"), reasons)
+            self.assertIn((card_d, "extraMarketLane"), reasons)
+            self.assertIn((card_e, "extraMarketLane"), reasons)
+
+    def test_sibling_treatment_foil_matches_only_unambiguous_sibling(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "m3c", "name": "Modern Horizons 3 Commander",
+                 "set_type": "commander", "digital": False, "released_at": "2024-06-14", "tcgplayer_id": 23445},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "bad",
+                 "name": "Bad Treatment Set", "set_type": "commander", "digital": False,
+                 "released_at": "2024-06-14", "tcgplayer_id": 24000},
+            ]
+            cards = [
+                # Exact Ripple Foil sibling
+                _card(CARD_A, "m3c", "Midnight Clock", "189", ("nonfoil", "foil"),
+                      promo_types=["ripplefoil"], tcgplayer_id=552915),
+                # Flavor-name Surge Foil sibling
+                _card(CARD_B, "m3c", "Mutavault", "542", ("nonfoil", "foil"),
+                      promo_types=["surgefoil"], tcgplayer_id=700001),
+                # Ambiguous: two matching Surge Foil siblings
+                _card(CARD_C, "bad", "Ambiguous Card", "10", ("nonfoil", "foil"),
+                      promo_types=["surgefoil"], tcgplayer_id=800001),
+                # Sibling lacks Foil lane / wrong number
+                _card(card_d, "bad", "Wrong Sibling", "11", ("nonfoil", "foil"),
+                      promo_types=["surgefoil"], tcgplayer_id=800010),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 23445, "categoryId": 1, "name": "Modern Horizons 3 Commander"},
+                {"groupId": 24000, "categoryId": 1, "name": "Bad Treatment Set"},
+            ]
+            products = {
+                23445: [
+                    {"productId": 552915, "groupId": 23445, "name": "Midnight Clock",
+                     "extendedData": [{"name": "Number", "value": "189"}]},
+                    {"productId": 553034, "groupId": 23445, "name": "Midnight Clock (Ripple Foil)",
+                     "extendedData": [{"name": "Number", "value": "189"}]},
+                    {"productId": 700001, "groupId": 23445, "name": "Galactic Menagerie - Mutavault",
+                     "extendedData": [{"name": "Number", "value": "542"}]},
+                    {"productId": 700002, "groupId": 23445, "name": "Galactic Menagerie - Mutavault (Surge Foil)",
+                     "extendedData": [{"name": "Number", "value": "542"}]},
+                ],
+                24000: [
+                    {"productId": 800001, "groupId": 24000, "name": "Ambiguous Card",
+                     "extendedData": [{"name": "Number", "value": "10"}]},
+                    {"productId": 800002, "groupId": 24000, "name": "Ambiguous Card (Surge Foil)",
+                     "extendedData": [{"name": "Number", "value": "10"}]},
+                    {"productId": 800003, "groupId": 24000, "name": "Ambiguous Card (Surge Foil)",
+                     "extendedData": [{"name": "Number", "value": "10"}]},
+                    {"productId": 800010, "groupId": 24000, "name": "Wrong Sibling",
+                     "extendedData": [{"name": "Number", "value": "11"}]},
+                    {"productId": 800011, "groupId": 24000, "name": "Wrong Sibling (Surge Foil)",
+                     "extendedData": [{"name": "Number", "value": "99"}]},
+                    {"productId": 800012, "groupId": 24000, "name": "Wrong Sibling (Surge Foil)",
+                     "extendedData": [{"name": "Number", "value": "11"}]},
+                ],
+            }
+            prices = {
+                23445: [
+                    {"productId": 552915, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 553034, "subTypeName": "Foil", "marketPrice": 3.0},
+                    {"productId": 700001, "subTypeName": "Normal", "marketPrice": 10.0},
+                    {"productId": 700002, "subTypeName": "Foil", "marketPrice": 25.0},
+                ],
+                24000: [
+                    {"productId": 800001, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 800002, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 800003, "subTypeName": "Foil", "marketPrice": 3.0},
+                    {"productId": 800010, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 800011, "subTypeName": "Foil", "marketPrice": 4.0},
+                    {"productId": 800012, "subTypeName": "Normal", "marketPrice": 5.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["m3c"])
+            self.assertEqual(result["cardsBySet"]["m3c"][CARD_A]["foilSiblingProductID"], 553034)
+            self.assertEqual(result["cardsBySet"]["m3c"][CARD_B]["foilSiblingProductID"], 700002)
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {(CARD_C, "finishNotListed"), (card_d, "finishNotListed")})
+
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_csv = Path(tmp) / "holds.csv"

@@ -54,6 +54,36 @@ PRICE_FIELDS = ("lowPrice", "midPrice", "highPrice", "marketPrice", "directLowPr
 PROVENANCE_TREATMENTS = frozenset({"serialized", "thick", "plastic", "metal", "glossy"})
 FOIL_OR_ETCHED_TREATMENTS = frozenset({"ripplefoil"})
 
+# Canonical display labels matching MagicTreatment.swift for the 26 foil / foil-or-etched treatments.
+FOIL_TREATMENT_LABELS = {
+    "surgefoil": "Surge Foil",
+    "galaxyfoil": "Galaxy Foil",
+    "silverfoil": "Silver Foil",
+    "ripplefoil": "Ripple Foil",
+    "rainbowfoil": "Rainbow Foil",
+    "halofoil": "Halo Foil",
+    "doublerainbow": "Double Rainbow",
+    "firstplacefoil": "First Place Foil",
+    "textured": "Textured",
+    "stepandcompleat": "Step and Compleat",
+    "raisedfoil": "Raised Foil",
+    "fracturefoil": "Fracture Foil",
+    "manafoil": "Mana Foil",
+    "gilded": "Gilded",
+    "confettifoil": "Confetti Foil",
+    "oilslick": "Oil Slick",
+    "invisibleink": "Invisible Ink",
+    "embossed": "Embossed",
+    "neonink": "Neon Ink",
+    "chocobotrackfoil": "Chocobo Track Foil",
+    "dazzlefoil": "Dazzle Foil",
+    "dragonscalefoil": "Dragon Scale Foil",
+    "facetfoil": "Facet Foil",
+    "cosmicfoil": "Cosmic Foil",
+    "singularityfoil": "Singularity Foil",
+    "gleaminggold": "Gleaming Gold",
+}
+
 # Mirrors ArtCardTreatment in TradingCardScanner/Models/MagicPhysicalObjects.swift
 ART_CARD_TREATMENTS = ("normal", "goldSignature", "goldPlaneswalker")
 
@@ -399,6 +429,7 @@ class MagicTCGCSVMarket:
         group_doc = self.snapshot.fetch_json(f"{TCGCSV_BASE}/groups")
         self.groups: dict[int, dict] = {g["groupId"]: g for g in group_doc["results"]}
         self.products: dict[int, dict] = {}
+        self.products_by_group: dict[int, list[dict]] = defaultdict(list)
         self.price_lanes: dict[int, set[str]] = defaultdict(set)
         self.priced_lanes: dict[int, set[str]] = defaultdict(set)
         for group_id in sorted(self.groups):
@@ -408,6 +439,7 @@ class MagicTCGCSVMarket:
                 if pid in self.products:
                     raise ValueError(f"Duplicate TCGCSV Magic product {pid}")
                 self.products[pid] = product
+                self.products_by_group[group_id].append(product)
             price_doc = self.snapshot.fetch_json(f"{TCGCSV_BASE}/{group_id}/prices")
             for price in price_doc["results"]:
                 pid = price.get("productId")
@@ -533,6 +565,83 @@ def _row_to_csv_entries(ledger_row: dict) -> list[dict]:
     }]
 
 
+def find_sibling_treatment_foil(
+    printing: dict,
+    ordinary_product: dict,
+    treatments: list[str],
+    market: MagicTCGCSVMarket,
+) -> dict | None:
+    """Find an unambiguous sibling foil product carrying a canonical treatment suffix."""
+    foil_labels = [FOIL_TREATMENT_LABELS[t] for t in treatments if t in FOIL_TREATMENT_LABELS]
+    if not foil_labels:
+        return None
+    group_id = ordinary_product.get("groupId")
+    base_pid = ordinary_product.get("productId")
+    base_title_key = name_key(ordinary_product.get("name") or "")
+    collector_number = printing.get("collector_number", "")
+    matches: list[dict] = []
+    for candidate in market.products_by_group.get(group_id, ()):
+        cid = candidate.get("productId")
+        if cid == base_pid:
+            continue
+        if "Foil" not in market.lanes_for(cid):
+            continue
+        pnums = [
+            field["value"].strip()
+            for field in candidate.get("extendedData", [])
+            if field["name"] == "Number" and field["value"].strip()
+        ]
+        if not pnums or not any(numbers_compatible(collector_number, num) for num in pnums):
+            continue
+        cname = candidate.get("name") or ""
+        matched_label = None
+        for label in foil_labels:
+            pattern = re.compile(rf"\s*\({re.escape(label)}\)", flags=re.IGNORECASE)
+            if pattern.search(cname):
+                stripped = pattern.sub("", cname, count=1).strip()
+                if name_key(stripped) == base_title_key or name_agrees(printing, {"name": stripped}):
+                    matched_label = label
+                    break
+        if matched_label is not None:
+            matches.append(candidate)
+    return matches[0] if len(matches) == 1 else None
+
+
+def find_shared_product_twins(printings: list[dict], market: MagicTCGCSVMarket) -> set[str]:
+    """Return lowercase Scryfall UUIDs that form exact (nonfoil, foil) twin pairs on one product."""
+    by_set_pid: dict[tuple[str, int], list[dict]] = defaultdict(list)
+    for printing in printings:
+        pid = printing.get("tcgplayer_id")
+        if pid is not None:
+            by_set_pid[(printing["set"].lower(), pid)].append(printing)
+    twins: set[str] = set()
+    for (_set_code, pid), pair in by_set_pid.items():
+        if len(pair) != 2:
+            continue
+        c0, c1 = pair
+        if {frozenset(c0.get("finishes") or ()), frozenset(c1.get("finishes") or ())} != {
+            frozenset({"nonfoil"}),
+            frozenset({"foil"}),
+        }:
+            continue
+        same_identity = (
+            (c0.get("oracle_id") is not None and c0.get("oracle_id") == c1.get("oracle_id"))
+            or name_key(c0.get("name", "")) == name_key(c1.get("name", ""))
+        )
+        if not same_identity:
+            continue
+        if not numbers_compatible(c0.get("collector_number", ""), c1.get("collector_number", "")):
+            continue
+        if pid not in market.products:
+            continue
+        active_lanes = {lane.lower() for lane in market.lanes_for(pid)}
+        if active_lanes != {"normal", "foil"}:
+            continue
+        twins.add(c0["id"].lower())
+        twins.add(c1["id"].lower())
+    return twins
+
+
 def evaluate_printing(
     printing: dict,
     descriptor: dict,
@@ -541,6 +650,8 @@ def evaluate_printing(
     reviewed_nums: dict,
     group_review: dict | None,
     flags: dict,
+    *,
+    is_shared_twin: bool = False,
 ) -> tuple[dict, list[dict]]:
     """Return `(proposed_card_entry, open_ledger_rows)` for one in-scope printing."""
     card_id = printing["id"].lower()
@@ -671,16 +782,25 @@ def evaluate_printing(
     etched_product = market.products.get(etched_id) if etched_id is not None else None
     etched_lanes_raw = market.lanes_for(etched_id) if etched_product is not None else []
 
+    sibling_foil = None
     if ordinary_product is not None:
         if "nonfoil" in finish_set and "normal" not in ordinary_lanes_norm:
             missing_slots.append("nonfoil")
         if "foil" in finish_set and "foil" not in ordinary_lanes_norm:
-            missing_slots.append("foil")
-        # Extra lane checks on ordinary product (ignore etched-only products sharing the ID)
+            sibling_foil = find_sibling_treatment_foil(printing, ordinary_product, treatments, market)
+            if sibling_foil is None:
+                missing_slots.append("foil")
+        # Extra lane checks on ordinary product (ignore etched-only products sharing the ID
+        # and verified sharedProductTwin pairs whose partner printing covers the other lane)
         is_etched_only = finish_set == {"etched"}
-        if "normal" in ordinary_lanes_norm and "nonfoil" not in finish_set:
+        if "normal" in ordinary_lanes_norm and "nonfoil" not in finish_set and not is_shared_twin:
             extra_lanes.append(ordinary_lanes_norm["normal"])
-        if "foil" in ordinary_lanes_norm and "foil" not in finish_set and not is_etched_only:
+        if (
+            "foil" in ordinary_lanes_norm
+            and "foil" not in finish_set
+            and not is_etched_only
+            and not is_shared_twin
+        ):
             extra_lanes.append(ordinary_lanes_norm["foil"])
 
     if "etched" in finish_set and etched_product is not None and etched_id != printing.get("tcgplayer_id"):
@@ -713,6 +833,12 @@ def evaluate_printing(
         "etchedLanes": etched_lanes_raw,
         "witnessProductID": witness_pid,
     }
+    if is_shared_twin:
+        proposed_card["sharedProductTwin"] = True
+    if sibling_foil is not None:
+        proposed_card["foilSiblingProductID"] = sibling_foil["productId"]
+        proposed_card["foilSiblingTitle"] = sibling_foil["name"]
+        proposed_card["foilSiblingLanes"] = market.lanes_for(sibling_foil["productId"])
     if derived_entry is not None:
         proposed_card["derivedRule"] = derived_entry["rule"]
     return proposed_card, open_rows
@@ -753,6 +879,7 @@ def assess_all(
     witnesses: dict[str, set[int]] = defaultdict(set)
     flags_by_set: dict[str, dict] = {}
 
+    in_scope_printings: list[dict] = []
     for printing in bulk_rows(scryfall_dir):
         if reason := scope_exclusion(printing):
             excluded[reason] += 1
@@ -763,6 +890,13 @@ def assess_all(
         if exclusion and (code, descriptor["name"]) == (exclusion["printed"], exclusion["name"]):
             excluded[exclusion["type"]] += 1
             continue
+        in_scope_printings.append(printing)
+
+    shared_twins = find_shared_product_twins(in_scope_printings, market)
+
+    for printing in in_scope_printings:
+        code = printing["set"].lower()
+        descriptor = directory[code]
         flags = seed_flags.get(code) or _policy_flags_for_set(descriptor)
         flags_by_set[code] = flags
         proposed_card, card_rows = evaluate_printing(
@@ -773,6 +907,7 @@ def assess_all(
             reviewed_nums,
             group_reviews.get(descriptor["id"]),
             flags,
+            is_shared_twin=printing["id"].lower() in shared_twins,
         )
         if proposed_card.get("witnessProductID") is not None:
             witnesses[code].add(proposed_card["witnessProductID"])
@@ -910,6 +1045,16 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                 "etchedProductID": entry["etchedProductID"],
                 "ordinaryLanes": entry["ordinaryLanes"],
                 "etchedLanes": entry["etchedLanes"],
+                **({"sharedProductTwin": True} if entry.get("sharedProductTwin") else {}),
+                **(
+                    {
+                        "foilSiblingProductID": entry["foilSiblingProductID"],
+                        "foilSiblingTitle": entry["foilSiblingTitle"],
+                        "foilSiblingLanes": entry["foilSiblingLanes"],
+                    }
+                    if entry.get("foilSiblingProductID") is not None
+                    else {}
+                ),
             }
             for card_id, entry in sorted(cards.items())
         },

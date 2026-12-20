@@ -1,0 +1,2645 @@
+{
+  "browseEnabled": true,
+  "cardCount": 132,
+  "cards": {
+    "00cf8be8-8359-4172-8e86-07ecbbf1fd58": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ninja Pizza",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679164,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "049ca0ff-0ca4-44f7-b144-731cf453afa9": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680858,
+      "foilSiblingTitle": "Arcane Signet (Surge Foil)",
+      "name": "Arcane Signet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679614,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "06c595fa-55ff-46f3-afaf-17edae465864": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter, the Mentor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657756,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "08a0ca58-e29e-477e-9377-f8b00e4b28a0": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680798,
+      "foilSiblingTitle": "Krang, the All-Powerful (Surge Foil)",
+      "name": "Krang, the All-Powerful",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679577,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "096a07e2-c213-4f8a-852f-813435bf1655": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680796,
+      "foilSiblingTitle": "Here Comes a New Hero! (Surge Foil)",
+      "name": "Here Comes a New Hero!",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679574,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "0b5e219b-28fa-40e3-8afb-355ae767326d": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680851,
+      "foilSiblingTitle": "Sodden Verdure (Surge Foil)",
+      "name": "Sodden Verdure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679632,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "0e850205-d010-49af-b68b-262360751b70": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680833,
+      "foilSiblingTitle": "Biogenic Ooze (Surge Foil)",
+      "name": "Biogenic Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679584,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "14dbce79-1fcc-4cc9-bf38-7729e44a411e": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680859,
+      "foilSiblingTitle": "Sol Ring (Surge Foil)",
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679619,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "1821e80b-f2f6-479a-a422-237c6cc644f0": {
+      "collectorNumber": "91",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raphael, the Muscle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679137,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "18836218-292e-4217-b040-2658cea94a29": {
+      "collectorNumber": "120",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Storm of Steel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679851,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b19f82a-9724-41b1-934d-a8ec1493587b": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680829,
+      "foilSiblingTitle": "Together Forever (Surge Foil)",
+      "name": "Together Forever",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679570,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "1ead9586-2b40-498e-90d3-c8a3aa81ef92": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680808,
+      "foilSiblingTitle": "Electric Seaweed (Surge Foil)",
+      "name": "Electric Seaweed",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679135,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "248757d9-f590-4f90-98a5-3df947b2bff6": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680825,
+      "foilSiblingTitle": "Mole Module (Surge Foil)",
+      "name": "Mole Module",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679611,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "26cb32c5-83b8-4288-ae2d-788cdc4e6445": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680788,
+      "foilSiblingTitle": "Thriving Grove (Surge Foil)",
+      "name": "Thriving Grove",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679635,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "2c99c472-8820-43d8-9dfa-508dc3d07478": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680794,
+      "foilSiblingTitle": "Continue? (Surge Foil)",
+      "name": "Continue?",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679567,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "2ef22a88-14f2-4f71-86f4-56e2ac2870a8": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krang, the All-Powerful",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679797,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "30f96e3b-fa3b-4737-ad66-1876a2482f14": {
+      "collectorNumber": "100",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hamato Ninpō",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679775,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31375e66-6519-4131-849f-5aef1ec4c4d9": {
+      "collectorNumber": "95",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Super Combo",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679875,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "387f6f60-69da-4965-9ab9-57bdb763a013": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680795,
+      "foilSiblingTitle": "Endless Foot Assault (Surge Foil)",
+      "name": "Endless Foot Assault",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679568,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "3a80b791-17e1-46be-bc65-ab96f52b23dd": {
+      "collectorNumber": "109",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Donatello, Rad Scientist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 657753,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c9595dc-e078-4b27-bf55-89574ce154fa": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Donatello, the Brains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679094,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "3deafdae-9083-4d64-b0bb-6204a1b6536a": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Supreme Verdict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679193,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fc23e7a-5059-4c8d-85bd-224f4c1bfc1c": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680826,
+      "foilSiblingTitle": "Roadkill Rodney (Surge Foil)",
+      "name": "Roadkill Rodney",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679612,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "416d888d-2699-49bd-830b-bf5bda25c91f": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680807,
+      "foilSiblingTitle": "Casey Jones, Back Alley Brute (Surge Foil)",
+      "name": "Casey Jones, Back Alley Brute",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679589,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "41f1503b-b056-4f7c-94a1-1e6d78eb209b": {
+      "collectorNumber": "126",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mona Lisa, Ever Adaptable",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679878,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "442feb65-9c0f-4962-8518-78e6d314c916": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680806,
+      "foilSiblingTitle": "Swift Demise (Surge Foil)",
+      "name": "Swift Demise",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679588,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "45f13a94-c693-4a3b-a0bb-f18ae9fb1ca0": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680841,
+      "foilSiblingTitle": "Cinder Glade (Surge Foil)",
+      "name": "Cinder Glade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679618,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "4824ad7c-e533-4357-b486-9e908721db65": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680784,
+      "foilSiblingTitle": "Cultivate (Surge Foil)",
+      "name": "Cultivate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679587,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "48444c3e-2068-4961-a9cd-9398052e5bd6": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680852,
+      "foilSiblingTitle": "Spire Garden (Surge Foil)",
+      "name": "Spire Garden",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679633,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "4b470e1e-579f-4230-99dc-ee4a833bf5bc": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Commander's Plate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679206,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c056bc2-e33e-4e8e-ab02-d5d0a4c8a13c": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wooden Cane",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c6b7f78-3882-42cc-bac5-4df33938a6f2": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Michelangelo, the Heart",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679162,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "4ccb74c9-046a-4d6b-b8c2-641e2a238d52": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680812,
+      "foilSiblingTitle": "Tempestra, Dame of Games (Surge Foil)",
+      "name": "Tempestra, Dame of Games",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679595,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "4d51a621-be31-4b74-8e0b-3958180a8bc5": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680785,
+      "foilSiblingTitle": "Command Tower (Surge Foil)",
+      "name": "Command Tower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679621,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "4f40a1d3-eb94-455d-a1f3-fcfd91fd888b": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rocksteady, Mutant Marauder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679874,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "5021063d-c5a1-4925-8ac6-0113b8c58dc0": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Food Chain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679167,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "514b6ffe-c887-4be5-8755-5da8e15e0cf4": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leonardo, the Balance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679068,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "52bed0d4-3bcf-4770-b9c9-2a1d0666d220": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680819,
+      "foilSiblingTitle": "Super Combo (Surge Foil)",
+      "name": "Super Combo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679579,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "5a92ec45-3eb5-4212-bdbd-073cbd0299d7": {
+      "collectorNumber": "108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Containment Protocol",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679799,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5eeb4a0e-20d4-461b-954e-ef65c8612f68": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Manhole Cover",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679873,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "600e2c3f-dfbd-4d5c-813a-47ae2d75ac12": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680811,
+      "foilSiblingTitle": "Special Move (Surge Foil)",
+      "name": "Special Move",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679594,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "60a80d88-1f76-4a97-9e61-3a0d6304c9c2": {
+      "collectorNumber": "124",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Michelangelo, On the Scene",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 657763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60e9e931-6e64-439f-9513-c64cf17047f5": {
+      "collectorNumber": "105",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Triceraton Regenta",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68625010-3e4e-4400-b503-bf381a7fd81b": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680839,
+      "foilSiblingTitle": "Chromatic Lantern (Surge Foil)",
+      "name": "Chromatic Lantern",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679616,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "6952b1c3-2a18-4ad5-8130-861fce1cb422": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680835,
+      "foilSiblingTitle": "Heralds of the Shredder - Vigor (Surge Foil)",
+      "name": "Vigor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679596,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "70e5e700-b215-4a55-ae96-04e9f886cad1": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680848,
+      "foilSiblingTitle": "Rain-Slicked Copse (Surge Foil)",
+      "name": "Rain-Slicked Copse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679629,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "7265ab42-5434-4127-acd6-8905ab63d62d": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680792,
+      "foilSiblingTitle": "April O'Neil, Live on the Scene (Surge Foil)",
+      "name": "April O'Neil, Live on the Scene",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679572,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "72e637db-7112-406f-809b-0eda248488b5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, the Balance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657747,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74c24ff9-d3d2-4ffb-bf8b-dba803481a99": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680817,
+      "foilSiblingTitle": "Ninja Pizza (Surge Foil)",
+      "name": "Ninja Pizza",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679161,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "7598a728-796b-4b82-b269-217ecca44c2c": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680847,
+      "foilSiblingTitle": "Hinterland Harbor (Surge Foil)",
+      "name": "Hinterland Harbor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679627,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "774716f4-d211-497a-be91-69cd700edbf2": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, the Brains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657752,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7869df96-ce77-45c0-829f-367819806356": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680834,
+      "foilSiblingTitle": "Slash Clone - Steelbane Hydra (Surge Foil)",
+      "name": "Steelbane Hydra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679592,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "796c1b1c-c701-4c7e-922b-0964f04e03a6": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680799,
+      "foilSiblingTitle": "Ray Fillet, Wave Warrior (Surge Foil)",
+      "name": "Ray Fillet, Wave Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679578,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "797589b8-a419-4396-91ba-ce6695291559": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Casey Jones, Back Alley Brute",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679844,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "7ab0a5f2-5260-403d-9522-954efc91e96d": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680853,
+      "foilSiblingTitle": "Sunken Hollow (Surge Foil)",
+      "name": "Sunken Hollow",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679634,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "7b4bdb8c-e19f-46bd-9743-edc26ee5c8e2": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Donnie & April, Adorkable Duo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 657754,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c787c6b-b6c7-47a0-8f8d-761629f5568e": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680845,
+      "foilSiblingTitle": "Fabled Passage (Surge Foil)",
+      "name": "Fabled Passage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679625,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "7d180bb8-6a33-4c55-b4c0-2abbf6595d7b": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680810,
+      "foilSiblingTitle": "Shellshock (Surge Foil)",
+      "name": "Shellshock",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679593,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "85caf05a-035b-47c0-975c-dec76799ffcf": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680838,
+      "foilSiblingTitle": "Humongous Fungus - Corpsejack Menace (Surge Foil)",
+      "name": "Corpsejack Menace",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679606,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "8729bd29-d525-4883-9455-6976218d28e1": {
+      "collectorNumber": "89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Splinter, the Mentor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679115,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "87514302-be90-4afe-9508-d9742425d1ba": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680830,
+      "foilSiblingTitle": "Vanquish the Horde (Surge Foil)",
+      "name": "Vanquish the Horde",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679571,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "897976cb-a242-493e-b215-843bcdb6b44d": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680843,
+      "foilSiblingTitle": "Dragonskull Summit (Surge Foil)",
+      "name": "Dragonskull Summit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679622,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "8bc5a0ac-5979-43ce-8a65-98c5f09f4aa6": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680813,
+      "foilSiblingTitle": "Tokka & Rahzar, Unsupervised (Surge Foil)",
+      "name": "Tokka & Rahzar, Unsupervised",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679597,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "8ce6647c-343a-45e8-9b6e-0292ae01ec81": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Utrom Monitor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f15d16e-b9cc-4edd-9792-f5d452488778": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Definitely Not a Turtle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679196,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f586a85-f9b7-49c4-bfb0-e348b9088841": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Big Mother Mouser",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679871,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "8fb141d9-addd-47ad-bfc1-b5b376d4c950": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680831,
+      "foilSiblingTitle": "Wave Goodbye (Surge Foil)",
+      "name": "Wave Goodbye",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679580,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "909b765a-1a2b-403b-8842-657e0d482357": {
+      "collectorNumber": "121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ticked Off",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90b42c40-d6ff-4fda-a040-1594f0ef9585": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680857,
+      "foilSiblingTitle": "Harmonize (Surge Foil)",
+      "name": "Harmonize",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679590,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "90bf15bd-4167-4a66-8729-73af5c65692a": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680789,
+      "foilSiblingTitle": "Thriving Isle (Surge Foil)",
+      "name": "Thriving Isle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679636,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "932efc19-9bfd-4501-a623-ff6765a356d8": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680837,
+      "foilSiblingTitle": "Assassin's Trophy (Surge Foil)",
+      "name": "Assassin's Trophy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679605,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "9a9cd2d2-74ba-497a-828c-ba22fbb9f2b1": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Splinter, Aging Champion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b215ce4-a085-4627-99b1-f4f1344ad41b": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680804,
+      "foilSiblingTitle": "Rat King, Pale Piper (Surge Foil)",
+      "name": "Rat King, Pale Piper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679586,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "9e2ee84d-1d11-48a3-b79d-6a67991a2e60": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680856,
+      "foilSiblingTitle": "Marauding Mutagen - Acidic Slime (Surge Foil)",
+      "name": "Acidic Slime",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679581,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "a2754751-031f-4682-86fd-ea9a60a33a05": {
+      "collectorNumber": "115",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Casey Jones, Asphalt Hooligan",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a30f5555-2fbe-4c88-9e4f-1f2e81ea6cfd": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680786,
+      "foilSiblingTitle": "Evolving Wilds (Surge Foil)",
+      "name": "Evolving Wilds",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679623,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "a4746e54-974a-4743-ab9b-a9e49034b16d": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680850,
+      "foilSiblingTitle": "Smoldering Marsh (Surge Foil)",
+      "name": "Smoldering Marsh",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679631,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "a8959c36-068f-48fa-ab6a-9dd24ba985ce": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Splinter & Leo, Father & Son",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679777,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9498b8c-cb1c-46e2-a0b0-6c53d27d0bc9": {
+      "collectorNumber": "102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Leo's Guidance",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac9d97ef-a64b-43ef-8e4d-f3ebe46d9932": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680844,
+      "foilSiblingTitle": "Exotic Orchard (Surge Foil)",
+      "name": "Exotic Orchard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679624,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ae25d91f-5489-4cd8-8634-42bcd32d4cf1": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680818,
+      "foilSiblingTitle": "Rocksteady, Mutant Marauder (Surge Foil)",
+      "name": "Rocksteady, Mutant Marauder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679575,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "af2a1494-9c0d-4590-999b-2c52725dc5d0": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680800,
+      "foilSiblingTitle": "Bebop, Skull & Crossbones (Surge Foil)",
+      "name": "Bebop, Skull & Crossbones",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679582,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b07eb189-559a-4cd5-95ac-f6612fd11cf1": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680846,
+      "foilSiblingTitle": "Grand Coliseum (Surge Foil)",
+      "name": "Grand Coliseum",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679626,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b2fd1df8-cc67-4209-af9d-5cf18c68cca9": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680821,
+      "foilSiblingTitle": "Arcade Cabinet (Surge Foil)",
+      "name": "Arcade Cabinet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679205,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b35b5b3f-3daa-4091-9de4-1e6a7da27a74": {
+      "collectorNumber": "136",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Hearth and Home",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679207,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3bae5c7-2c4a-42a6-a108-3f23d70204b4": {
+      "collectorNumber": "118",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Raphael, Tag Team Tough",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 657761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5e7cdb4-7b4d-4c6c-b016-d6cd3f9a04f2": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680791,
+      "foilSiblingTitle": "Vibrant Cityscape (Surge Foil)",
+      "name": "Vibrant Cityscape",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679640,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b6913056-de4a-45ac-a731-b478bdad6754": {
+      "collectorNumber": "101",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Leonardo, Worldly Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 657748,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7c7d0c0-ada6-4c89-b47b-977e35e67b39": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680790,
+      "foilSiblingTitle": "Thriving Moor (Surge Foil)",
+      "name": "Thriving Moor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679637,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b7e2ece7-8182-4ad8-a266-bffcb4be4522": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Turtle Tracks",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679166,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9077ef5-d19a-4106-950b-bb49b3b37510": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680814,
+      "foilSiblingTitle": "High Score (Surge Foil)",
+      "name": "High Score",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679158,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b9cc16f9-fea3-4527-9b81-3c84ce9c5e01": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680827,
+      "foilSiblingTitle": "Big Apple, 3 a.m. (Surge Foil)",
+      "name": "Big Apple, 3 a.m.",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679613,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ba8f92ec-cd84-4958-9b31-b89598cb274d": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680855,
+      "foilSiblingTitle": "Vernal Fen (Surge Foil)",
+      "name": "Vernal Fen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679639,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "bac2d744-db65-4b56-8634-c87fd00c090e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, the Heart",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb73c782-d246-4a4c-b15c-e7d8f944221a": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Prehistoric Turtlesaurus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc235c57-b263-418a-8d33-094d9ba1f5e6": {
+      "collectorNumber": "114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Casey & Raph, Hotheads",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679845,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bccdd54c-e64b-44d2-87b3-e80029672529": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, the Muscle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657760,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c0b94a92-48d5-4d08-a8fa-6f3a992db941": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680820,
+      "foilSiblingTitle": "Double Jump // Flying Kick (Surge Foil)",
+      "name": "Double Jump // Flying Kick",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679604,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "c0cacd61-bdce-46c6-ac7f-b084987d9aec": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680815,
+      "foilSiblingTitle": "Leatherhead, Iron Gator (Surge Foil)",
+      "name": "Leatherhead, Iron Gator",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679235,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "c21565d0-fc40-4d89-9b27-87c03385e0af": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680842,
+      "foilSiblingTitle": "City of Brass (Surge Foil)",
+      "name": "City of Brass",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679620,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "c3128529-4ccd-4809-8388-03f7faa0eabe": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680797,
+      "foilSiblingTitle": "Irma, Part-Time Mutant (Surge Foil)",
+      "name": "Irma, Part-Time Mutant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679576,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "c609e1a6-3976-4d54-889d-e95ba4f25c1f": {
+      "collectorNumber": "128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Study the Classics",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679880,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9ae6898-6b5a-43bd-8c84-4d8add285f7d": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680822,
+      "foilSiblingTitle": "Big Mother Mouser (Surge Foil)",
+      "name": "Big Mother Mouser",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679602,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ca053574-2ac9-4814-955d-87a97e0aca7e": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680823,
+      "foilSiblingTitle": "Coin of Mastery (Surge Foil)",
+      "name": "Coin of Mastery",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679603,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ccc2a4e6-f505-4040-9d8a-c7b8e1a2b55e": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Heroes in a Half Shell",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657766,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd6d7bba-2de4-49fe-8e07-a7c00c6bfc96": {
+      "collectorNumber": "107",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "April O'Neil, Human Element",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679091,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf1aa146-fa2e-4996-9b36-2262d3cdc04d": {
+      "collectorNumber": "119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Raph's Bravado",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4398907-17d2-4fad-bfa9-56925fb75834": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680816,
+      "foilSiblingTitle": "Level Up (Surge Foil)",
+      "name": "Level Up",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679160,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "d4c1c9ba-d930-435c-8978-f10a2adb3d4c": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680787,
+      "foilSiblingTitle": "Path of Ancestry (Surge Foil)",
+      "name": "Path of Ancestry",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679628,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "d54cd688-8950-4a84-a74f-5f31b344b6c9": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Foe-liage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679876,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7ed8569-7b6b-4924-aedd-4210930e3bfc": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bebop, Skull & Crossbones",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679819,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "d7f0365f-ec72-4472-9506-6cc3e490b2e2": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Donatello's Science Lesson",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679800,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc6c4337-7d3e-4700-9473-26185c109166": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680832,
+      "foilSiblingTitle": "Blasphemous Act (Surge Foil)",
+      "name": "Blasphemous Act",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679599,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ddf4d3c9-bef9-4796-91ef-3d5beebae571": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680805,
+      "foilSiblingTitle": "Shredder, Shadow Master (Surge Foil)",
+      "name": "Shredder, Shadow Master",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679112,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "dee26c1c-f890-46ca-81bb-2bd63fa691c9": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680824,
+      "foilSiblingTitle": "Exploding Barrel (Surge Foil)",
+      "name": "Exploding Barrel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679608,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "e11dfc36-0a70-4a7e-8395-854684a81a2c": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shredder, Shadow Master",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679113,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "e27bc544-ff5f-405c-914e-b727341b776e": {
+      "collectorNumber": "117",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Monster Mashup",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e428acf5-056e-4212-8069-d2b2c095c9f9": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "April O'Neil, Live on the Scene",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679796,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "e8510205-4baa-4f1c-bf64-5d931e2ddf48": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680840,
+      "foilSiblingTitle": "Ash Barrens (Surge Foil)",
+      "name": "Ash Barrens",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679617,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "ef9d3e48-85c2-4347-810f-a6a0725b288d": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657757,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f01bb3fd-14c6-47cb-aba3-e3069da56c9f": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680849,
+      "foilSiblingTitle": "Rootbound Crag (Surge Foil)",
+      "name": "Rootbound Crag",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679630,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f1eb50a6-07e2-41de-b948-8075bba197ee": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680803,
+      "foilSiblingTitle": "Game Over (Surge Foil)",
+      "name": "Game Over",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679111,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f25aa8aa-e2f7-4634-8a96-2082e76c6503": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680854,
+      "foilSiblingTitle": "Undergrowth Stadium (Surge Foil)",
+      "name": "Undergrowth Stadium",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679638,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f356522c-018d-43c7-988a-9ef9829ae75c": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680828,
+      "foilSiblingTitle": "Hidden Hideout (Surge Foil)",
+      "name": "Hidden Hideout",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679615,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f415b285-4771-43ba-9534-244e446f8f72": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680836,
+      "foilSiblingTitle": "Aggro Amalgam - Voracious Hydra (Surge Foil)",
+      "name": "Voracious Hydra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679598,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f43fa5c7-51e6-4824-95f8-837ccc77a6ce": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680802,
+      "foilSiblingTitle": "Foot Chopper (Surge Foil)",
+      "name": "Foot Chopper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679585,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f5ee290f-03cd-48a8-ba6e-d934cb3f4ff4": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680793,
+      "foilSiblingTitle": "Baxter, Fly in the Ointment (Surge Foil)",
+      "name": "Baxter, Fly in the Ointment",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679089,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "f611ebb9-8e71-46ee-b24e-9f2404678013": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Heroes in a Half Shell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679192,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "fb7fdad9-8a39-4c66-b9d2-cfce8c4928a5": {
+      "collectorNumber": "125",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mikey & Mona, Mutant Sitters",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679877,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd3e5359-97c4-41ec-b18e-4abcd2205886": {
+      "collectorNumber": "132",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Waste Not",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679116,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe07512e-46c1-4f45-a06f-5875acaf8928": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680809,
+      "foilSiblingTitle": "Fast Forward (Surge Foil)",
+      "name": "Fast Forward",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679591,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "fe4ab58f-3fb5-45fa-8ea1-794efa6f7da9": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "foilSiblingLanes": [
+        "Foil"
+      ],
+      "foilSiblingProductID": 680801,
+      "foilSiblingTitle": "Dimension X Pizzasaur (Surge Foil)",
+      "name": "Dimension X Pizzasaur",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 679583,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tmc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}
