@@ -615,19 +615,20 @@ def find_sibling_treatment_foil(
     market: MagicTCGCSVMarket,
 ) -> dict | None:
     """Find an unambiguous sibling foil product carrying a canonical treatment suffix."""
+    base_pid = ordinary_product.get("productId")
+    base_lanes = market.lanes_for(base_pid) if base_pid is not None else []
     foil_labels = [FOIL_TREATMENT_LABELS[t] for t in treatments if t in FOIL_TREATMENT_LABELS]
+    if "Normal" in base_lanes and "Rainbow Foil" not in foil_labels:
+        foil_labels.append("Rainbow Foil")
     if not foil_labels:
         return None
     group_id = ordinary_product.get("groupId")
-    base_pid = ordinary_product.get("productId")
     base_title_key = name_key(ordinary_product.get("name") or "")
     collector_number = printing.get("collector_number", "")
     matches: list[dict] = []
     for candidate in market.products_by_group.get(group_id, ()):
         cid = candidate.get("productId")
         if cid == base_pid:
-            continue
-        if "Foil" not in market.lanes_for(cid):
             continue
         pnums = [
             field["value"].strip()
@@ -645,8 +646,15 @@ def find_sibling_treatment_foil(
                 if name_key(stripped) == base_title_key or name_agrees(printing, {"name": stripped}):
                     matched_label = label
                     break
-        if matched_label is not None:
-            matches.append(candidate)
+        if matched_label is None:
+            continue
+        cand_lanes = market.lanes_for(cid)
+        if matched_label == "Rainbow Foil":
+            if "Foil" not in cand_lanes and cand_lanes:
+                continue
+        elif "Foil" not in cand_lanes:
+            continue
+        matches.append(candidate)
     return matches[0] if len(matches) == 1 else None
 
 

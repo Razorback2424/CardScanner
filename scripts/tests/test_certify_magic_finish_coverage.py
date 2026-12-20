@@ -625,6 +625,129 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
             self.assertEqual(reasons, {(CARD_C, "finishNotListed"), (card_d, "finishNotListed")})
 
+    def test_sibling_rainbow_foil_closes_exact_and_rejects_bad_matches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            card_f = "66666666-6666-4666-8666-666666666666"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "sld", "name": "Secret Lair Drop",
+                 "set_type": "box", "digital": False, "released_at": "2019-12-02", "tcgplayer_id": 2576},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "bad",
+                 "name": "Bad Rainbow Set", "set_type": "box", "digital": False,
+                 "released_at": "2019-12-02", "tcgplayer_id": 2577},
+            ]
+            cards = [
+                # 1. Exact (Rainbow Foil) match with Foil lane (<Name> (<CN>))
+                _card(CARD_A, "sld", "Soul-Scar Mage", "2039", ("nonfoil", "foil"), tcgplayer_id=629991),
+                # 2. Exact (Rainbow Foil) match with empty lanes ([])
+                _card(CARD_B, "sld", "Empty Foil Sibling", "2040", ("nonfoil", "foil"), tcgplayer_id=629993),
+                # 3. Wrong collector number
+                _card(CARD_C, "bad", "Wrong CN", "10", ("nonfoil", "foil"), tcgplayer_id=900001),
+                # 4. Ambiguous two (Rainbow Foil) siblings
+                _card(card_d, "bad", "Ambiguous Rainbow", "11", ("nonfoil", "foil"), tcgplayer_id=900010),
+                # 5. Base product lacks Normal lane (empty lanes [])
+                _card(card_e, "bad", "Unpriced Base", "12", ("nonfoil", "foil"), tcgplayer_id=900020),
+                # 6. Sibling has Normal lane only (non-empty, lacking Foil)
+                _card(card_f, "bad", "Normal Only Sibling", "13", ("nonfoil", "foil"), tcgplayer_id=900030),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 2576, "categoryId": 1, "name": "Secret Lair Drop Series"},
+                {"groupId": 2577, "categoryId": 1, "name": "Bad Rainbow Set"},
+            ]
+            products = {
+                2576: [
+                    {"productId": 629991, "groupId": 2576, "name": "Soul-Scar Mage (2039)",
+                     "extendedData": [{"name": "Number", "value": "2039"}]},
+                    {"productId": 629992, "groupId": 2576, "name": "Soul-Scar Mage (2039) (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "2039"}]},
+                    {"productId": 629993, "groupId": 2576, "name": "Empty Foil Sibling",
+                     "extendedData": [{"name": "Number", "value": "2040"}]},
+                    {"productId": 629994, "groupId": 2576, "name": "Empty Foil Sibling (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "2040"}]},
+                ],
+                2577: [
+                    {"productId": 900001, "groupId": 2577, "name": "Wrong CN",
+                     "extendedData": [{"name": "Number", "value": "10"}]},
+                    {"productId": 900002, "groupId": 2577, "name": "Wrong CN (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "99"}]},
+                    {"productId": 900010, "groupId": 2577, "name": "Ambiguous Rainbow",
+                     "extendedData": [{"name": "Number", "value": "11"}]},
+                    {"productId": 900011, "groupId": 2577, "name": "Ambiguous Rainbow (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "11"}]},
+                    {"productId": 900012, "groupId": 2577, "name": "Ambiguous Rainbow (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "11"}]},
+                    {"productId": 900020, "groupId": 2577, "name": "Unpriced Base",
+                     "extendedData": [{"name": "Number", "value": "12"}]},
+                    {"productId": 900021, "groupId": 2577, "name": "Unpriced Base (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "12"}]},
+                    {"productId": 900030, "groupId": 2577, "name": "Normal Only Sibling",
+                     "extendedData": [{"name": "Number", "value": "13"}]},
+                    {"productId": 900031, "groupId": 2577, "name": "Normal Only Sibling (Rainbow Foil)",
+                     "extendedData": [{"name": "Number", "value": "13"}]},
+                ],
+            }
+            prices = {
+                2576: [
+                    {"productId": 629991, "subTypeName": "Normal", "marketPrice": 2.0},
+                    {"productId": 629992, "subTypeName": "Foil", "marketPrice": 4.0},
+                    {"productId": 629993, "subTypeName": "Normal", "marketPrice": 1.0},
+                ],
+                2577: [
+                    {"productId": 900001, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 900002, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 900010, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 900011, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 900012, "subTypeName": "Foil", "marketPrice": 3.0},
+                    {"productId": 900021, "subTypeName": "Foil", "marketPrice": 2.0},
+                    {"productId": 900030, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 900031, "subTypeName": "Normal", "marketPrice": 2.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["sld"])
+            self.assertEqual(result["cardsBySet"]["sld"][CARD_A]["foilSiblingProductID"], 629992)
+            self.assertEqual(result["cardsBySet"]["sld"][CARD_A]["foilSiblingLanes"], ["Foil"])
+            self.assertEqual(result["cardsBySet"]["sld"][CARD_B]["foilSiblingProductID"], 629994)
+            self.assertEqual(result["cardsBySet"]["sld"][CARD_B]["foilSiblingLanes"], [])
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {
+                (CARD_C, "finishNotListed"),
+                (card_d, "finishNotListed"),
+                (card_e, "finishNotListed"),
+                (card_f, "finishNotListed"),
+            })
+
     def test_inferred_groups_handle_shared_multi_and_zero_match_sets(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
