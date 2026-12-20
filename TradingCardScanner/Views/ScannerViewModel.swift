@@ -3464,9 +3464,10 @@ final class ScannerViewModel: ObservableObject {
         if let pending = pendingChoice,
            pending.identifier.game == game,
            let lock,
-           let catalogFinish = pending.options.first(where: { $0.id == lock.finish.id })
+           let finish = lock.finish,
+           let catalogFinish = pending.options.first(where: { $0.id == finish.id })
                 ?? (game == .onePiece ? nil : pending.options.first(where: {
-                    $0.id.caseInsensitiveCompare(lock.finish.id) == .orderedSame
+                    $0.id.caseInsensitiveCompare(finish.id) == .orderedSame
                 })),
            lock.treatment.map({ pending.card.magicTreatments(for: catalogFinish).contains($0) }) ?? true {
             choose(catalogFinish)
