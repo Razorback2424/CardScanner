@@ -36,7 +36,6 @@ from reconcile_magic_catalog import (
     name_agrees,
     name_key,
     numbers_compatible,
-    reviewed_group_witness,
 )
 from write_magic_vendor_holds import reviewed_pairs
 
@@ -130,6 +129,28 @@ ALNUM_CODE = re.compile(r"[A-Z0-9]{3,4}")
 
 def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def reviewed_group_witness(printing, product, review):
+    if product["groupId"] != review["group"]["id"]:
+        return False
+    if "players" in review:
+        prefix = re.match(r"[a-z]+", printing["collector_number"])
+        player = review["players"].get(prefix[0]) if prefix else None
+        title = re.fullmatch(r"(.+) - (\d{4}) (.+?) \([A-Z0-9]+\)(?: \(SB\))?", product["name"])
+        return bool(
+            player
+            and title
+            and title[2] == review["year"]
+            and name_key(title[3]) == name_key(player)
+            and name_agrees(printing, {"name": title[1]})
+        )
+    if suffix := review.get("titleSuffix"):
+        return (
+            product["name"].endswith(suffix)
+            and name_key(product["name"].removesuffix(suffix)) == name_key(printing["name"])
+        )
+    return name_agrees(printing, product)
 
 
 def write_json(path: Path, value) -> None:
