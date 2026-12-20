@@ -6931,10 +6931,12 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(Set(page.items.map(\.providerID)), ["xy1-17", "tcgplayer:90395"])
         XCTAssertEqual(Set(page.items.map(\.displayName)), ["Vivillon · Meadow", "Vivillon · High Plains"])
         let meadowOnly = try await catalog.searchCards(named: "Vivillon Meadow", game: .pokemon, setIDs: [setID], cursor: nil)
-        XCTAssertEqual(meadowOnly.items.map(\.providerID), ["xy1-17"])
+        XCTAssertEqual(Set(meadowOnly.items.map(\.providerID)), ["xy1-17"])
 
         let checklist = await store.mergedChecklist(for: setID)
         let cards = try XCTUnwrap(checklist).filter { $0.name == "Vivillon" }
+        let meadowSlots = cards.filter { $0.providerID == "xy1-17" }
+        XCTAssertEqual(meadowOnly.items.map(\.masterSetVariant), meadowSlots.map(\.masterSetVariant))
         let groups = CatalogCardDisplayGrouping.groups(for: cards)
         XCTAssertEqual(groups.count, 2)
         XCTAssertEqual(groups.reduce(0) { $0 + $1.summaries.count }, 5)
