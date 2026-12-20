@@ -93,7 +93,7 @@ struct OnePieceBrowseAdapter: GameBrowseAdapter {
             let physicalRows = printings.compactMap { printing -> CatalogCardSummary? in
                 guard let canonical = registry.canonicalByID[printing.canonicalCardID] else { return nil }
                 let image = registry.artworkURLByID[printing.artworkID]
-                let qualifiers = [printing.treatment, printing.distributionLabel, printing.stamp]
+                let qualifiers = [OnePieceCatalogAdapter.displayTreatment(for: printing), printing.distributionLabel, printing.stamp]
                     .compactMap { $0 }.filter { !$0.isEmpty }
                 let name = qualifiers.isEmpty ? canonical.name : canonical.name + " · " + qualifiers.joined(separator: " · ")
                 let finishes: [PhysicalVariant]? = printing.status == .verified ? printing.supportedVariantIDs.compactMap { id in

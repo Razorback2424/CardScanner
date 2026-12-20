@@ -225,9 +225,9 @@ final class LorcanaCatalogV2Tests: XCTestCase {
         XCTAssertEqual(seed.catalog.generation, plain.generation)
         XCTAssertEqual(seed.catalog.registry.generation, plain.registry.generation)
         let physical = try XCTUnwrap(seed.catalog.registry.physicalCatalog)
-        XCTAssertEqual(physical.printingByID.count, 3_576)
+        XCTAssertEqual(physical.printingByID.count, 3_585)
         XCTAssertEqual(Set(physical.printingByID.keys), Set(try XCTUnwrap(plain.registry.physicalCatalog).printingByID.keys))
-        XCTAssertEqual(seed.manifest.payload.summary["printingCount"], .int(3_576))
+        XCTAssertEqual(seed.manifest.payload.summary["printingCount"], .int(3_585))
     }
 
     func testReaderRefusesMissingCorruptOrUnboundShards() throws {
@@ -374,7 +374,7 @@ final class LorcanaCatalogV2Tests: XCTestCase {
         XCTAssertEqual(LorcanaCatalogV2Seed.revision(refreshed.manifest), 2)
         XCTAssertEqual(refreshed.manifest.manifestEnvelopeSHA256, r2.pointer.manifestSHA256)
         XCTAssertNil(LorcanaCatalogV2Seed.revision(seed.manifest))
-        XCTAssertEqual(refreshed.catalog.registry.physicalCatalog?.printingByID.count, 3_576)
+        XCTAssertEqual(refreshed.catalog.registry.physicalCatalog?.printingByID.count, 3_585)
 
         // An install anchored to the generated seed activated revision 1.
         let server = LorcanaV2Server()
@@ -655,7 +655,7 @@ final class LorcanaCatalogV2BenchmarkTests: XCTestCase {
                      + "retained_footprint_delta_mb=%.1f peak_mb=%.1f", label, durations[2], durations[0],
                      durations[4], (Double(after.current) - Double(before.current)) / 1_048_576,
                      Double(after.peak) / 1_048_576))
-        XCTAssertEqual(retained.first?.registry.physicalCatalog?.printingByID.count, 3_576)
+        XCTAssertEqual(retained.first?.registry.physicalCatalog?.printingByID.count, 3_585)
     }
 
     func testMeasurePlainBundledDecode() throws {

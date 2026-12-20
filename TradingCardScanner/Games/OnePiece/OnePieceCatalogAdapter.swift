@@ -29,14 +29,24 @@ struct OnePieceCatalogAdapter: GameCatalogAdapter {
         case "TR": rarity = "Treasure Rare"
         default: rarity = code
         }
-        let treatment = printing.treatment
+        let treatment = Self.displayTreatment(for: printing)
         let artworkTreatment: String?
         switch treatment {
         case "Standard artwork": artworkTreatment = nil
         case "Alternate artwork": artworkTreatment = "Alt Art"
-        default: artworkTreatment = treatment?.localizedCaseInsensitiveContains("artwork") == true ? treatment : nil
+        default: artworkTreatment = printing.canonicalCardID == "one-piece:en:OP18-093"
+            || treatment?.localizedCaseInsensitiveContains("artwork") == true ? treatment : nil
         }
         return (rarity, artworkTreatment)
+    }
+
+    static func displayTreatment(for printing: OnePiecePhysicalPrinting) -> String? {
+        // Use the artwork label in selection while retaining the published printing identity.
+        if printing.canonicalCardID == "one-piece:en:OP18-093",
+           printing.sourceAliases.contains(where: { $0.provider == "tcgplayer" && $0.sourceID == "733000" }) {
+            return "Terrifies the Children"
+        }
+        return printing.treatment
     }
 
     func resolution(forPrintingID id: UUID) throws -> CardCatalog.CatalogResolution {
@@ -198,7 +208,7 @@ struct OnePieceCatalogAdapter: GameCatalogAdapter {
             language: printing.language, catalogGeneration: generation, name: canonical.name,
             printedIdentifier: canonical.printedNumber,
             releaseLabel: ["English", product?.label].compactMap { $0 }.joined(separator: " · "),
-            treatmentLabel: printing.treatment, distributionLabel: [printing.distributionLabel, printing.stamp].compactMap { $0 }.joined(separator: " · "),
+            treatmentLabel: Self.displayTreatment(for: printing), distributionLabel: [printing.distributionLabel, printing.stamp].compactMap { $0 }.joined(separator: " · "),
             releaseDate: product?.releaseDate.flatMap(OnePieceTextNormalization.releaseDate),
             thumbnailURL: registry.artworkURLByID[printing.artworkID],
             artworkID: includeAdditionalDetails ? printing.artworkID.uuidString.lowercased() : nil,

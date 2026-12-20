@@ -19,6 +19,7 @@ from magic_double_sided_tokens import link_entry, match_pairs, vendor_numbers
 
 TCGCSV = "https://tcgcsv.com"
 NUMBER_RULE = "numbers_compatible: List prefix, printed set size, zero padding and a one-sided suffix agree"
+REVIEW_POLICY = Path(__file__).resolve().parents[1] / "docs/research/magic-catalog/reviewed-ledger-scope-and-groups.json"
 
 
 def vendor_catalog(directory):
@@ -160,12 +161,32 @@ def derived_products(path):
     return {entry["printing"]: entry for entry in read_derived_table(path)["entries"]}
 
 
-def reconcile(source, groups, products, derived=None):
+def reviewed_group_witness(printing, product, review):
+    if product["groupId"] != review["group"]["id"]:
+        return False
+    if "players" in review:
+        prefix = re.match(r"[a-z]+", printing["collector_number"])
+        player = review["players"].get(prefix[0]) if prefix else None
+        title = re.fullmatch(r"(.+) - (\d{4}) (.+?) \([A-Z0-9]+\)(?: \(SB\))?", product["name"])
+        return bool(player and title and title[2] == review["year"] and name_key(title[3]) == name_key(player)
+                    and name_agrees(printing, {"name": title[1]}))
+    if suffix := review.get("titleSuffix"):
+        return (product["name"].endswith(suffix)
+                and name_key(product["name"].removesuffix(suffix)) == name_key(printing["name"]))
+    return name_agrees(printing, product)
+
+
+def reconcile(source, groups, products, derived=None, policy=None):
     directory = {record["code"]: record for record in directory_rows(source / "sets.json", "set")}
     visible_groups = {name_key(record["name"]) for record in groups.values()}
     pending = []
     excluded = Counter()
     sets_with_cards = set()
+    policy = policy or {}
+    exclusions = {entry["identity"]: entry for entry in policy.get("exclusions", [])}
+    group_reviews = {entry["identity"]: entry for entry in policy.get("groups", [])
+                     if groups.get(entry["group"]["id"], {}).get("name") == entry["group"]["name"]}
+    witnesses = defaultdict(set)
     pairs, pair_review = match_pairs(bulk_rows(source), directory, groups, products)
     proven_pairs = {identity: link_entry(link) for identity, link in pairs.items()}
     derived = derived or {}
@@ -180,6 +201,10 @@ def reconcile(source, groups, products, derived=None):
             continue
         code = printing["set"]
         descriptor = directory[code]
+        exclusion = exclusions.get(descriptor["id"])
+        if exclusion and (code, descriptor["name"]) == (exclusion["printed"], exclusion["name"]):
+            excluded[exclusion["type"]] += 1
+            continue
         sets_with_cards.add(code)
         identity = printing["id"]
         ordinary = printing.get("tcgplayer_id")
@@ -211,6 +236,10 @@ def reconcile(source, groups, products, derived=None):
             if product is None:
                 held.append({"productID": product_id, "issue": "absentFromCapture"})
                 continue
+            review = group_reviews.get(descriptor["id"])
+            if (review and (code, descriptor["name"]) == (review["printed"], review["name"])
+                    and reviewed_group_witness(printing, product, review)):
+                witnesses[code].add(product_id)
             numbers = [field["value"] for field in product.get("extendedData", [])
                        if field["name"] == "Number" and field["value"].strip()]
             source_number = printing["collector_number"]
@@ -237,6 +266,8 @@ def reconcile(source, groups, products, derived=None):
         descriptor = directory[code]
         if descriptor.get("tcgplayer_id") in groups or name_key(descriptor["name"]) in visible_groups:
             continue
+        if len(witnesses[code]) >= 2:
+            continue
         pending.append(row("magic", code, descriptor["id"], "noMarketplaceGroup",
                            "Deferred pending a reviewed group match.", {"name": descriptor["name"]}))
     return pending, dict(excluded)
@@ -248,6 +279,8 @@ def main(argv=None):
     parser.add_argument("--tcgcsv-capture", type=Path)
     parser.add_argument("--redispose", type=Path, help="Re-derive an older ledger's review rows from its evidence")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--review-policy", type=Path, default=REVIEW_POLICY,
+                        help="Reviewed ledger-only exclusions and set-to-group evidence")
     parser.add_argument("--derived-products", type=Path,
                         default=Path("docs/research/magic-catalog/derived-marketplace-products.json"),
                         help="Derived products for printings Scryfall has none for (default: %(default)s)")
@@ -263,11 +296,13 @@ def main(argv=None):
             return 0
         receipt = capture_receipt(args.source)
         build, groups, products = vendor_catalog(args.tcgcsv_capture)
-        pending, excluded = reconcile(args.source, groups, products, derived_products(args.derived_products))
+        policy = json.loads(args.review_policy.read_bytes())
+        pending, excluded = reconcile(args.source, groups, products, derived_products(args.derived_products), policy)
         source = {
             "scryfall": receipt, "tcgcsvBuild": build, "tcgcsvGroups": len(groups), "tcgcsvProducts": len(products),
             "tcgcsvCaptureSHA256": digest(args.tcgcsv_capture / "capture.json"),
             "outOfScopeCounts": excluded, "numberRule": NUMBER_RULE,
+            "reviewPolicySHA256": digest(args.review_policy),
         }
         if args.derived_products.is_file():
             source["derivedProducts"] = {"path": args.derived_products.as_posix(),

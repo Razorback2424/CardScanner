@@ -1,0 +1,37 @@
+{
+  "artworks": [],
+  "printings": [],
+  "observations": [],
+  "inventories": [
+    {
+      "provider": "bandai",
+      "snapshotID": "one-piece-coverage-certification:70c683b2fc8a9f38c7f0a9aa34d7135dd1522755fb9e77f7b6164de9e44f63ee",
+      "paginationComplete": true,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093:list",
+        "product:bandai-series:569118:OP18-093:render",
+        "product:bandai-series:569118:OP18-093_p1:list",
+        "product:bandai-series:569118:OP18-093_p1:render",
+        "product:bandai-series:569118:OP18-093_p2:list",
+        "product:bandai-series:569118:OP18-093_p2:render"
+      ]
+    },
+    {
+      "provider": "tcgplayer",
+      "snapshotID": "one-piece-coverage-certification:70c683b2fc8a9f38c7f0a9aa34d7135dd1522755fb9e77f7b6164de9e44f63ee",
+      "paginationComplete": true,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093:retailer-finish",
+        "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+        "product:bandai-series:569118:OP18-093_p2:retailer-finish"
+      ]
+    }
+  ],
+  "aliasAttachments": [],
+  "coverageCertifications": [
+    {
+      "canonicalCardID": "one-piece:en:OP18-093",
+      "reference": "one-piece-coverage-certification:70c683b2fc8a9f38c7f0a9aa34d7135dd1522755fb9e77f7b6164de9e44f63ee"
+    }
+  ]
+}

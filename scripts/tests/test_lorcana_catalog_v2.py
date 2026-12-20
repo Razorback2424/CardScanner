@@ -65,7 +65,7 @@ class LorcanaV2Tests(unittest.TestCase):
         self.assertEqual(sharding.sha256_hex(manifest), lorcana_v2.bundled_anchor_sha256(SEED))
         payload = json.loads(manifest)
         self.assertEqual((payload["status"], payload["revision"]), ("bundled", 1))
-        self.assertEqual(payload["summary"]["printingCount"], 3576)
+        self.assertEqual(payload["summary"]["printingCount"], 3585)
         # Only the manifest and DEFLATE shards ship; no immutable manifest or pointer.
         files = sorted(p.relative_to(first).as_posix() for p in first.rglob("*") if p.is_file())
         self.assertEqual(files[-1], "manifest.json")

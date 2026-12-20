@@ -3,7 +3,7 @@ import tempfile
 import unittest
 
 from test_build_magic_catalog import capture, uuid
-from reconcile_magic_catalog import name_agrees, reconcile, redispose
+from reconcile_magic_catalog import name_agrees, reconcile, redispose, reviewed_group_witness
 
 
 class MagicReconciliationTests(unittest.TestCase):
@@ -67,6 +67,14 @@ class MagicReconciliationTests(unittest.TestCase):
         self.assertTrue(name_agrees(printing, {"name": "Alternate (Extended Art)"}))
         self.assertTrue(name_agrees(printing, {"name": "Different Display Name - Front [Version 2]"}))
         self.assertFalse(name_agrees(printing, {"name": "Frontier"}))
+
+    def test_world_championship_group_witness_needs_the_year_and_player(self):
+        printing = {"name": "Chrome Mox", "collector_number": "ap152"}
+        review = {"group": {"id": 2198}, "year": "2004", "players": {"ap": "Aeo Paquette"}}
+        for title, matches in (("Chrome Mox - 2004 Aeo Paquette (MRD)", True),
+                               ("Chrome Mox - 2004 Manuel Bevand (MRD)", False),
+                               ("Chrome Mox - 2003 Aeo Paquette (MRD)", False)):
+            self.assertEqual(reviewed_group_witness(printing, {"name": title, "groupId": 2198}, review), matches)
 
 
 class MagicNumberCompatibilityTests(unittest.TestCase):

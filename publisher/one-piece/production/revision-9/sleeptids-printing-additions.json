@@ -1,0 +1,317 @@
+{
+  "artworks": [
+    {
+      "id": "3270A6A9-933A-5ED4-83A7-3FD6E5B750B0",
+      "imageSHA256": "e5cec5dc64df4a1d6d87998eaddab0a3ee20ab9013466b218cef3fc82256d052",
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p1:render"
+      ]
+    },
+    {
+      "id": "1E5D7C76-6036-5BAC-88B2-BE8A670E6095",
+      "imageSHA256": "43a9ddea01b1479fc35a208aa586db6517b93050e8f83dc9cb1105e086fcacad",
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p2:render"
+      ]
+    }
+  ],
+  "printings": [
+    {
+      "id": "F66B1553-5625-5517-9582-D84DAA3CA249",
+      "canonicalCardID": "one-piece:en:OP18-093",
+      "language": "en",
+      "artworkID": "3270A6A9-933A-5ED4-83A7-3FD6E5B750B0",
+      "releaseID": "product:bandai-series:569118",
+      "treatment": "No speech bubble",
+      "status": "verified",
+      "supportedVariantIDs": [
+        "foil"
+      ],
+      "sourceAliases": [
+        {
+          "provider": "bandai",
+          "sourceID": "product:bandai-series:569118:OP18-093_p1"
+        },
+        {
+          "provider": "tcgplayer",
+          "sourceID": "735247"
+        }
+      ],
+      "marketMappings": [],
+      "supersedes": [],
+      "review": {
+        "reference": "https://www.tcgplayer.com/product/735247",
+        "evidence": [
+          {
+            "kind": "printedIdentity",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:list",
+            "detail": "Exact collector number and artwork alias in the English Bandai product list."
+          },
+          {
+            "kind": "language",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+            "detail": "The marketplace lists this product in its English One Piece category."
+          },
+          {
+            "kind": "artwork",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:render",
+            "detail": "The retailer reference matches the exact Bandai presentation across three image regions."
+          },
+          {
+            "kind": "release",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:list",
+            "detail": "Bandai lists this exact artwork in the reviewed release."
+          },
+          {
+            "kind": "treatment",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+            "detail": "The retailer title and uniquely matching official artwork identify the treatment."
+          },
+          {
+            "kind": "finish",
+            "observationID": "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+            "detail": "The marketplace lists only this finish lane for the exact product."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2B3D18E1-02CC-5023-BF9C-5FF1A7B2068D",
+      "canonicalCardID": "one-piece:en:OP18-093",
+      "language": "en",
+      "artworkID": "1E5D7C76-6036-5BAC-88B2-BE8A670E6095",
+      "releaseID": "product:bandai-series:569118",
+      "treatment": "Vision of the World",
+      "status": "verified",
+      "supportedVariantIDs": [
+        "foil"
+      ],
+      "sourceAliases": [
+        {
+          "provider": "bandai",
+          "sourceID": "product:bandai-series:569118:OP18-093_p2"
+        },
+        {
+          "provider": "tcgplayer",
+          "sourceID": "735246"
+        }
+      ],
+      "marketMappings": [],
+      "supersedes": [],
+      "review": {
+        "reference": "https://www.tcgplayer.com/product/735246",
+        "evidence": [
+          {
+            "kind": "printedIdentity",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:list",
+            "detail": "Exact collector number and artwork alias in the English Bandai product list."
+          },
+          {
+            "kind": "language",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:retailer-finish",
+            "detail": "The marketplace lists this product in its English One Piece category."
+          },
+          {
+            "kind": "artwork",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:render",
+            "detail": "The retailer reference matches the exact Bandai presentation across three image regions."
+          },
+          {
+            "kind": "release",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:list",
+            "detail": "Bandai lists this exact artwork in the reviewed release."
+          },
+          {
+            "kind": "treatment",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:retailer-finish",
+            "detail": "The retailer title and uniquely matching official artwork identify the treatment."
+          },
+          {
+            "kind": "finish",
+            "observationID": "product:bandai-series:569118:OP18-093_p2:retailer-finish",
+            "detail": "The marketplace lists only this finish lane for the exact product."
+          }
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "tcgplayer",
+        "sourceID": "735247"
+      },
+      "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/products",
+      "observedAt": "2026-12-02T21:01:07+00:00",
+      "payloadSHA256": "2c030fff2a08a080e698bc4b801ae6523cde4cd5874f97955e36f9121a5593f7",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "sourceRole": "retailer-exact-printing-specification",
+        "finishVariantID": "foil",
+        "retailerListingPath": "https://www.tcgplayer.com/product/735247",
+        "retailerTitle": "Sleeptids",
+        "retailerLane": "TCGplayer - Foil",
+        "retailerReferenceProductID": "735247",
+        "retailerImageSHA256": "231893268ebb63ddb6d894e589d199db61ed888323d1c45b647cc62f3cf670a2",
+        "matchedBandaiImageSHA256": "e5cec5dc64df4a1d6d87998eaddab0a3ee20ab9013466b218cef3fc82256d052",
+        "artworkRegionMeanErrors": "0.0068,0.0065,0.0037",
+        "treatment": "No speech bubble",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p1"
+      }
+    },
+    {
+      "id": "product:bandai-series:569118:OP18-093_p1:list",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "bandai",
+        "sourceID": "product:bandai-series:569118:OP18-093_p1"
+      },
+      "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118",
+      "observedAt": "2026-12-02T21:02:01.671057+00:00",
+      "payloadSHA256": "949c5f1a01532368ec4ac213361fef20d6a595b062fdc745270abdfc723bcec1",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "productLabel": "",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p1"
+      }
+    },
+    {
+      "id": "product:bandai-series:569118:OP18-093_p1:render",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "bandai",
+        "sourceID": "product:bandai-series:569118:OP18-093_p1"
+      },
+      "sourceURL": "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-093_p1.png?261124",
+      "observedAt": "2026-12-02T21:04:16.439017+00:00",
+      "payloadSHA256": "e5cec5dc64df4a1d6d87998eaddab0a3ee20ab9013466b218cef3fc82256d052",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "sourceRole": "watermarked-digital-render",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p1"
+      },
+      "imageSHA256": "e5cec5dc64df4a1d6d87998eaddab0a3ee20ab9013466b218cef3fc82256d052"
+    },
+    {
+      "id": "product:bandai-series:569118:OP18-093_p2:retailer-finish",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "tcgplayer",
+        "sourceID": "735246"
+      },
+      "sourceURL": "https://tcgcsv.com/tcgplayer/68/24833/products",
+      "observedAt": "2026-12-02T21:01:07+00:00",
+      "payloadSHA256": "2c030fff2a08a080e698bc4b801ae6523cde4cd5874f97955e36f9121a5593f7",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "sourceRole": "retailer-exact-printing-specification",
+        "finishVariantID": "foil",
+        "retailerListingPath": "https://www.tcgplayer.com/product/735246",
+        "retailerTitle": "Sleeptids (These Things Are a Vision of the World...)",
+        "retailerLane": "TCGplayer - Foil",
+        "retailerReferenceProductID": "735246",
+        "retailerImageSHA256": "f0d27e80cddb1d4d372c569b8d3e7083ed764a7ee3016cb5216a07a99ded6a0d",
+        "matchedBandaiImageSHA256": "43a9ddea01b1479fc35a208aa586db6517b93050e8f83dc9cb1105e086fcacad",
+        "artworkRegionMeanErrors": "0.0052,0.0064,0.0037",
+        "treatment": "Vision of the World",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p2"
+      }
+    },
+    {
+      "id": "product:bandai-series:569118:OP18-093_p2:list",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "bandai",
+        "sourceID": "product:bandai-series:569118:OP18-093_p2"
+      },
+      "sourceURL": "https://en.onepiece-cardgame.com/cardlist/?series=569118",
+      "observedAt": "2026-12-02T21:02:01.671057+00:00",
+      "payloadSHA256": "949c5f1a01532368ec4ac213361fef20d6a595b062fdc745270abdfc723bcec1",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "productLabel": "",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p2"
+      }
+    },
+    {
+      "id": "product:bandai-series:569118:OP18-093_p2:render",
+      "kind": "catalog",
+      "language": "en",
+      "alias": {
+        "provider": "bandai",
+        "sourceID": "product:bandai-series:569118:OP18-093_p2"
+      },
+      "sourceURL": "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-093_p2.png?261124",
+      "observedAt": "2026-12-02T21:04:17.528444+00:00",
+      "payloadSHA256": "43a9ddea01b1479fc35a208aa586db6517b93050e8f83dc9cb1105e086fcacad",
+      "productEvidence": [
+        "product:bandai-series:569118"
+      ],
+      "printedEvidence": {
+        "sourceRole": "watermarked-digital-render",
+        "number": "OP18-093",
+        "sourceArtworkAlias": "OP18-093_p2"
+      },
+      "imageSHA256": "43a9ddea01b1479fc35a208aa586db6517b93050e8f83dc9cb1105e086fcacad"
+    }
+  ],
+  "inventories": [
+    {
+      "provider": "bandai",
+      "snapshotID": "retail-artwork-review:43a9ddea01b1479fc35a208aa586db6517b93050e8f83dc9cb1105e086fcacad:6e4ab3cb0aaeb8f3e2f8e6761c592d13cfa299bfe54d59394fa00a94bbd7dc21",
+      "paginationComplete": false,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p2:render"
+      ]
+    },
+    {
+      "provider": "bandai",
+      "snapshotID": "retail-artwork-review:949c5f1a01532368ec4ac213361fef20d6a595b062fdc745270abdfc723bcec1:f5e6e950f49c275a03c14217cf42a3b4762f0d543ddf71fd0431a1345c440f05",
+      "paginationComplete": false,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p1:list",
+        "product:bandai-series:569118:OP18-093_p2:list"
+      ]
+    },
+    {
+      "provider": "bandai",
+      "snapshotID": "retail-artwork-review:e5cec5dc64df4a1d6d87998eaddab0a3ee20ab9013466b218cef3fc82256d052:d1e2b30c8b7a5dccc2002d1412b517fd451f9e581edb4791c74b97205153fbe1",
+      "paginationComplete": false,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p1:render"
+      ]
+    },
+    {
+      "provider": "tcgplayer",
+      "snapshotID": "retail-artwork-review:2c030fff2a08a080e698bc4b801ae6523cde4cd5874f97955e36f9121a5593f7:935af1a7ff9400a94ccb77b263f521c2bde449475204b2e86604e29d94de4c2f",
+      "paginationComplete": false,
+      "observationIDs": [
+        "product:bandai-series:569118:OP18-093_p1:retailer-finish",
+        "product:bandai-series:569118:OP18-093_p2:retailer-finish"
+      ]
+    }
+  ],
+  "finishUpdates": []
+}

@@ -799,7 +799,189 @@
       "printedIdentifier": "13/C3 • EN • 9",
       "reference": "https://tcgplayer-cdn.tcgplayer.com/product/711520_400w.jpg",
       "bodySHA256": "8c58f7e65e9ad155ec22b14055540bbd6fdc4d5312d0ac18d88c29c8b611a5ca",
-      "expectedName": "Mother Knows Best (Foil)"
+      "expectedName": "Mother Knows Best (Foil)",
+      "groupID": 23234,
+      "foilTypes": [
+        "Foil"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": "Holofoil",
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 718571,
+      "printedIdentifier": "14/C3 • EN • 9",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/718571_400w.jpg",
+      "bodySHA256": "72864a30c70083e02758c32548cdb157b7e596ecf8b9a437a4f7b220e68586c0",
+      "expectedName": "Ursula - Deceiver (Foil)",
+      "groupID": 23234,
+      "foilTypes": [
+        "Foil"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": "Holofoil",
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 718574,
+      "printedIdentifier": "15/C3 • EN • 1",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/718574_400w.jpg",
+      "bodySHA256": "4e8b9717eb3993367fbc4e025c7354d87825b32895f1ee4bb6524bc85cfd6fb9",
+      "expectedName": "Be Prepared (Foil)",
+      "groupID": 23234,
+      "foilTypes": [
+        "Foil"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": "Holofoil",
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 718584,
+      "printedIdentifier": "4/C3 • EN • 13",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/718584_400w.jpg",
+      "bodySHA256": "d788a04c7f1b2808fceed4442a3168c9413d99dbe6d0bb01fd109e3c1f1b7222",
+      "expectedName": "Gaston - Superior Archer",
+      "groupID": 23234,
+      "foilTypes": [
+        "None"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": "Normal",
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 733373,
+      "printedIdentifier": "17/C3 • EN • 14",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/733373_400w.jpg",
+      "bodySHA256": "a4edf9aa982e94db34f4e9b4a55c0d21c46f0d65d195b6421c8dde142957dd48",
+      "expectedName": "Madam Mim - Resourceful Trickster (Foil)",
+      "groupID": 23234,
+      "foilTypes": [
+        "Foil"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": null,
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 733378,
+      "printedIdentifier": "5/C3 • EN • 14",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/733378_400w.jpg",
+      "bodySHA256": "e11a4b336ce72a26e4973439f96aed9a4a5981448a86d0b36694ed47479d3348",
+      "expectedName": "Madam Mim - Resourceful Trickster",
+      "groupID": 23234,
+      "foilTypes": [
+        "None"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": "Normal",
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 733751,
+      "printedIdentifier": "16/C3 • EN • 13",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/733751_400w.jpg",
+      "bodySHA256": "7ad443be04043affaf6ac99bf6575833b7e9b443df44aa57562ea6360a2aa681",
+      "expectedName": "Gaston - Superior Archer (Foil)",
+      "groupID": 23234,
+      "foilTypes": [
+        "Foil"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": null,
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 734009,
+      "printedIdentifier": "3/C3 • EN • 1",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/734009_400w.jpg",
+      "bodySHA256": "c6a8556af510b09a0fb270d97aba40aa95f84deac245b8cba7cfb66c7463da29",
+      "expectedName": "Be Prepared",
+      "groupID": 23234,
+      "foilTypes": [
+        "None"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": null,
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
+    },
+    {
+      "productID": 734014,
+      "printedIdentifier": "2/C3 • EN • 9",
+      "reference": "https://tcgplayer-cdn.tcgplayer.com/product/734014_400w.jpg",
+      "bodySHA256": "b99a95eadd0406cedab453fa5b775f505fa7b33cd3114ad278746cab5d788821",
+      "expectedName": "Ursula - Deceiver",
+      "groupID": 23234,
+      "foilTypes": [
+        "None"
+      ],
+      "layout": "normal",
+      "distribution": "Disney Lorcana Challenge Series 3",
+      "distributionID": "disney-lorcana-challenge-series-3",
+      "physicalReleaseEvidence": "https://collectacana.com/cards",
+      "marketLane": null,
+      "sources": [
+        "https://collectacana.com/cards",
+        "https://tcgcsv.com/tcgplayer/71/23234/products"
+      ],
+      "confidence": "high"
     },
     {
       "productID": 712024,

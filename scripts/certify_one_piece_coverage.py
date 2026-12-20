@@ -282,6 +282,10 @@ def certify_command(args):
     if set(resolutions) - cards.keys():
         raise ValueError("Resolutions name unknown canonical cards")
     certified = sorted(key for key, card in cards.items() if status(card, resolutions.get(key)) == "certifiable")
+    if requested := getattr(args, "card", None):
+        if unresolved := set(requested) - set(certified):
+            raise ValueError("Requested cards are not certifiable: " + ", ".join(sorted(unresolved)))
+        certified = sorted(set(requested))
     reference = REFERENCE_PREFIX + hashlib.sha256(report_bytes).hexdigest()
     attachments = [row for key in certified for row in cards[key]["aliasAttachments"]]
     providers = {row["id"]: row["alias"]["provider"] for row in release["observations"]}
@@ -313,6 +317,7 @@ def main():
         command.add_argument("--output", type=Path, required=True)
         if name == "certify":
             command.add_argument("--report", type=Path, required=True, help="Reviewed certification report")
+            command.add_argument("--card", action="append", help="Certify only this canonical card ID; repeat for a batch")
     args = parser.parse_args()
     (report_command if args.command == "report" else certify_command)(args)
 

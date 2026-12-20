@@ -359,7 +359,7 @@ def replay_resolution(row):
 
 def build_retail_additions(release, product_rules, bandai_root, retail_root, artwork_root, market, artwork_capture=None,
                            eb05_roots=(), promo_root=None, promo_photo_reviews=None, evidence_report=None,
-                           tcgplayer=False, tcgplayer_promos=False):
+                           tcgplayer=False, tcgplayer_promos=False, reviewed_artworks=None):
     from io import BytesIO
     from PIL import Image, ImageChops, ImageStat
 
@@ -492,6 +492,9 @@ def build_retail_additions(release, product_rules, bandai_root, retail_root, art
 
     for (release_id, group_id, manufacturer_url), sources in grouped_sources.items():
         promotion = group_id == PROMO_GROUP
+        exact_artworks = {}
+        if reviewed_artworks and (release_id, group_id) == (reviewed_artworks["releaseID"], reviewed_artworks["groupID"]):
+            exact_artworks = {row["productID"]: row for row in reviewed_artworks["records"]}
         market_products = capture_index((row for row in market.fetch_json(MARKET_ROOT + group_id + "/products")["results"]
                                          if row.get("categoryId") == 68 and row.get("groupId") == int(group_id)), "productId")
         market_finishes = defaultdict(set)
@@ -539,7 +542,12 @@ def build_retail_additions(release, product_rules, bandai_root, retail_root, art
                     continue
                 art_urls = promo_renders[number]
             else:
-                label = listing_treatment(number, names[number], listing["title"])
+                reviewed = exact_artworks.get(listing["imageProductID"])
+                if (reviewed and number == reviewed_artworks["number"] and listing["title"] == reviewed["title"]
+                        and listing["finish"] == reviewed["lane"].lower()):
+                    label = (reviewed["label"], reviewed["label"])
+                else:
+                    label = listing_treatment(number, names[number], listing["title"])
                 if label is None:
                     stats["unrecognized-retailer-title"] += 1
                     mark(series, family, "retailer-title-unrecognized")
@@ -600,6 +608,9 @@ def build_retail_additions(release, product_rules, bandai_root, retail_root, art
                     continue
             else:
                 alias = selected
+                if reviewed and (reviewed["identity"] != alias or label != (reviewed["label"], reviewed["label"])):
+                    mark(series, family, "reviewed-artwork-identity-drift")
+                    continue
             matches[alias].append((listing, receipt, label, scores[selected], (image_detail, image_fields)))
             entry = alias_report.get((series, alias))
             if entry is not None:
@@ -624,7 +635,16 @@ def build_retail_additions(release, product_rules, bandai_root, retail_root, art
                 stats["conflicting-source-identity"] += 1
                 mark(series, [row], "conflicting-source-identity-or-finish")
                 continue
-            if not market_agrees(listing, (label, treatment), names[number], market_products, market_finishes, promotion):
+            artwork_review = exact_artworks.get(listing["imageProductID"])
+            if artwork_review:
+                market_id = int(artwork_review["productID"])
+                product = market_products.get(market_id, {})
+                agrees = (product.get("name") == artwork_review["title"]
+                          and market_finishes[market_id] == {artwork_review["lane"].lower()}
+                          and [field["value"] for field in product["extendedData"] if field["name"] == "Number"] == [number])
+            else:
+                agrees = market_agrees(listing, (label, treatment), names[number], market_products, market_finishes, promotion)
+            if not agrees:
                 stats["unconfirmed-marketplace-crosscheck"] += 1
                 mark(series, [row], "marketplace-crosscheck-failed")
                 continue
@@ -793,6 +813,7 @@ def main():
                         help="Retained Cardboard Colosseum, Rocket City Toys or Weird Wolf Games EB-05 product responses")
     parser.add_argument("--promo-retail-captures", type=Path, help="Retained CoreTCG promo pages for named Bandai products")
     parser.add_argument("--reviewed-promo-photos", type=Path, help="Visually reviewed pairs keyed by retailer image product ID")
+    parser.add_argument("--reviewed-artworks", type=Path, help="Reviewed product-to-artwork bindings for one release")
     parser.add_argument("--artwork-captures", type=Path, required=True)
     parser.add_argument("--market-captures", type=Path, required=True, help="Retained category 68 TCGCSV snapshot")
     parser.add_argument("--fetch-missing-artwork", action="store_true",
@@ -836,7 +857,9 @@ def main():
                                                args.bandai_captures, args.retail_captures, args.artwork_captures,
                                                market, artwork_capture, args.eb05_retail_captures,
                                                args.promo_retail_captures, reviews, evidence_report=evidence_rows,
-                                               tcgplayer=args.tcgplayer_listings, tcgplayer_promos=args.tcgplayer_promos)
+                                               tcgplayer=args.tcgplayer_listings, tcgplayer_promos=args.tcgplayer_promos,
+                                               reviewed_artworks=json.loads(args.reviewed_artworks.read_bytes())
+                                               if args.reviewed_artworks else None)
         atomic_json(args.output, result)
         if args.evidence_report is not None:
             atomic_json(args.evidence_report, {

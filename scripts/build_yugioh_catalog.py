@@ -46,6 +46,29 @@ PACKAGING_NAME = re.compile(
 )
 CORRESPONDENCE_RULES = json.loads((ROOT / 'yugioh_correspondence_rules.json').read_text())
 PLACEHOLDER_RULES = json.loads((ROOT / 'yugioh_official_rarity_placeholders.json').read_text())
+SPEED_DUEL_REVIEWS = ROOT / 'yugioh_speed_duel_correspondence.json'
+
+
+def reviewed_speed_duel_codes(reviews, groups):
+    if reviews.get("schemaVersion") != 1:
+        raise ValueError("Unsupported Speed Duel correspondence review")
+    group_names = {group["groupId"]: group["name"] for group in groups}
+    codes = collections.defaultdict(set)
+    seen_products = set()
+    for release in reviews["releases"]:
+        group = release["groupID"]
+        if release["language"] != "en" or group_names.get(group) != release["groupName"]:
+            continue
+        for row in release["records"]:
+            code = row["identity"]
+            product = row["product"]
+            if (not CODE.fullmatch(code) or not code.startswith(release["set"] + "-EN")
+                    or type(product["id"]) is not int or product["id"] <= 0 or product["id"] in seen_products
+                    or not product["title"] or not row["rarity"] or not row["sources"] or row["confidence"] != "high"):
+                raise ValueError(f"Invalid reviewed Speed Duel product: {code}/{product['id']}")
+            seen_products.add(product["id"])
+            codes[code].add((group, product["id"], product["title"], row["rarity"]))
+    return codes
 
 
 def reviewed_placeholder_rarities(groups, products, cards, product_hashes, rules):
@@ -418,7 +441,7 @@ def reference_printings(inventory, edition_evidence, rows, canonical, sets, prev
 def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=10000, price_provenance=None,
           previous=None, taxonomy_scopes=None, printing_inventory=None, release_calendar=(), rarity_corrections=None,
           reference_inventory=None, reference_editions=None, previous_references=None, reviewed_dates=None,
-          passcode_corrections=None, product_hashes=None):
+          passcode_corrections=None, product_hashes=None, speed_duel_reviews=None):
     entries = collections.defaultdict(list)
     identity_entries = collections.defaultdict(set)
     names, by_id = {}, {}
@@ -438,6 +461,7 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
     canonical, rows, sets = {}, [], []
     correspondence = {}
     release_matches = matching_releases(groups, release_calendar, reviewed_dates)
+    speed_duel_codes = reviewed_speed_duel_codes(speed_duel_reviews, groups) if speed_duel_reviews else {}
     display_cards = []
     for group in sorted(groups, key=lambda x: x["groupId"]):
         gid = group["groupId"]
@@ -649,7 +673,16 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
             source_rows.remove(duplicate)
             expected_count -= 1
         if matched != source_rows: incomplete[code].add("printingCorrespondenceGap")
-        if not source_rows or len({x["r"] for x in family}) < len({norm(source_physical_rarity(r)) for _, _, r in source_rows}): incomplete[code].add("rarityShortfall")
+        reviewed_speed_duel = (code in speed_duel_codes and not identity_entries[code]
+            and all(not row["ir"] for row in family)
+            and len(family) == len(speed_duel_codes[code])
+            and {(row["g"], row.get("p"), row["pn"], row["r"]) for row in family} == speed_duel_codes[code])
+        if reviewed_speed_duel:
+            incomplete[code].difference_update(("nameMismatch", "unreviewedCorrespondence"))
+            for row in family:
+                row["correspondence"] = "reviewedSpeedDuelRelease"
+        elif not source_rows or len({x["r"] for x in family}) < len({norm(source_physical_rarity(r)) for _, _, r in source_rows}):
+            incomplete[code].add("rarityShortfall")
         if len({(x["g"], x["r"], x["art"]) for x in family}) < expected_count:
             first = family[0]
             if (len(family) != 1 or matched != source_rows or not reviewed_common_label_pair(
@@ -785,6 +818,39 @@ def exceptions_ledger(seed, incomplete, cards):
 
 def all_printings(seed):
     return seed["printings"] + seed.get("referencePrintings", [])
+
+
+def apply_speed_duel_replay(seed, replayed, reviews):
+    """Carry the approved correspondence onto the current seed without recapturing market history."""
+    groups = [{"groupId": row["g"], "name": row["n"]} for row in seed["sets"]]
+    reviewed = reviewed_speed_duel_codes(reviews, groups)
+    if not reviewed:
+        raise ValueError("The current seed contains no reviewed Speed Duel release")
+    live_families, replayed_families = collections.defaultdict(list), collections.defaultdict(list)
+    for catalog, families in ((seed, live_families), (replayed, replayed_families)):
+        for row in all_printings(catalog):
+            if row["c"] in reviewed:
+                families[row["c"]].append(row)
+    incomplete = set(seed["incompleteCodes"])
+    replay_holds = set(replayed["incompleteCodes"])
+    automatic = set(seed["autoEligibleCodes"])
+    for code, expected in reviewed.items():
+        for family in (live_families[code], replayed_families[code]):
+            actual = {(row["g"], row.get("p"), row["pn"], row["r"]) for row in family}
+            if actual != expected or len(family) != len(expected) or any(row["ir"] for row in family):
+                raise ValueError(f"Speed Duel printing evidence changed: {code}")
+        if (code in replay_holds or code in automatic
+                or any(row.get("correspondence") != "reviewedSpeedDuelRelease" for row in replayed_families[code])):
+            raise ValueError(f"Speed Duel replay did not independently clear {code}")
+    for code in reviewed:
+        incomplete.discard(code)
+        for row in live_families[code]:
+            row["correspondence"] = "reviewedSpeedDuelRelease"
+    seed["incompleteCodes"] = sorted(incomplete)
+    seed["generation"] = ""
+    seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]
+    validate_output(seed, strict=True)
+    return seed
 
 
 def keep_published_prices(seed, previous):
@@ -1021,6 +1087,8 @@ def main():
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--previous-seed", type=pathlib.Path)
+    parser.add_argument("--apply-speed-duel-replay", type=pathlib.Path,
+                        help="Apply only the reviewed correspondence from an offline replay onto --previous-seed")
     parser.add_argument("--price-receipt", action="append", type=pathlib.Path, default=[],
                         help="Offline price receipt binding a capture to raw hashes; repeat for disjoint group scopes")
     parser.add_argument("--official-inventory-html", type=pathlib.Path, action='append', help="Captured full Konami release inventory; repeat for each reviewed release")
@@ -1030,6 +1098,14 @@ def main():
     parser.add_argument("--hosting-root", type=pathlib.Path, help="Stage an immutable candidate under the existing Firebase site; never deploy")
     parser.add_argument("--publication-revision", type=int, default=1, help="Candidate publication sequence, independent of provider capture time")
     args = parser.parse_args()
+    if args.apply_speed_duel_replay:
+        if not args.previous_seed or not args.out or args.out.resolve() == args.previous_seed.resolve():
+            parser.error("--apply-speed-duel-replay requires a separate --previous-seed and --out")
+        candidate = apply_speed_duel_replay(
+            json.loads(args.previous_seed.read_bytes()), json.loads(args.apply_speed_duel_replay.read_bytes()),
+            json.loads(SPEED_DUEL_REVIEWS.read_bytes()))
+        args.out.write_bytes(packed(candidate))
+        return
     if args.self_test:
         import unittest
         import sys
@@ -1109,7 +1185,7 @@ def main():
         rarity_corrections=printing_corrections["products"], reference_inventory=reference_inventory, reference_editions=reference_editions,
         previous_references={x["id"]: x for x in previous.get("referencePrintings", [])} if previous else None,
         reviewed_dates=release_dates, passcode_corrections=printing_corrections.get("canonicalPasscodes"),
-        product_hashes=product_hashes)
+        product_hashes=product_hashes, speed_duel_reviews=json.loads(SPEED_DUEL_REVIEWS.read_text()))
     stats["keptPublishedCard"] = len(keep_published_cards(seed, previous))
     stats["keptPublishedPrices"] = keep_published_prices(seed, previous)
     stats["releaseCalendar"] = {"url": calendar["url"], "sha256": calendar["sha256"],

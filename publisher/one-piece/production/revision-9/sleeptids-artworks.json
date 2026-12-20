@@ -1,0 +1,13 @@
+{
+  "game": "one-piece",
+  "batch": "OP-18 Sleeptids",
+  "capture": "Bandai series 569118 and TCGCSV category 68 group 24833, December 2, 2026",
+  "groupID": "24833",
+  "releaseID": "product:bandai-series:569118",
+  "number": "OP18-093",
+  "records": [
+    {"identity": "OP18-093", "productID": "733000", "title": "Sleeptids (...That Terrifies the Children Most!!!)", "label": "Terrifies the Children", "lane": "Foil", "confidence": "high", "sources": ["https://en.onepiece-cardgame.com/cardlist/?series=569118", "https://onepiece.limitlesstcg.com/cards/en/OP18-093", "https://www.tcgplayer.com/product/733000"]},
+    {"identity": "OP18-093_p1", "productID": "735247", "title": "Sleeptids", "label": "No speech bubble", "lane": "Foil", "confidence": "high", "sources": ["https://en.onepiece-cardgame.com/cardlist/?series=569118", "https://onepiece.limitlesstcg.com/cards/en/OP18-093", "https://www.tcgplayer.com/product/735247"]},
+    {"identity": "OP18-093_p2", "productID": "735246", "title": "Sleeptids (These Things Are a Vision of the World...)", "label": "Vision of the World", "lane": "Foil", "confidence": "high", "sources": ["https://en.onepiece-cardgame.com/cardlist/?series=569118", "https://onepiece.limitlesstcg.com/cards/en/OP18-093", "https://www.tcgplayer.com/product/735246"]}
+  ]
+}

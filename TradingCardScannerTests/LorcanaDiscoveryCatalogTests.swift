@@ -209,7 +209,7 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
                 XCTAssertNil(fromBrowse.updateValue(row, forKey: row.providerID))
             }
         }
-        XCTAssertEqual(fromBrowse.count, 3_576)
+        XCTAssertEqual(fromBrowse.count, 3_585)
         for (footer, universe) in physical.universesByFooter where universe.isComplete {
             let identifier = try LorcanaRecognitionAdapter.identifier(footer, generation: bundled.generation)
             let outcome = try await catalog.lookupOutcome(for: identifier)
