@@ -13,6 +13,8 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from catalog_sharding import canonical_bytes, parse_iso_utc
+from market_price_feeds import digest, instant
+from one_piece_tcgcsv_capture import BUILD_MARKER_URL, TCGCSVSnapshot, fetch_response
 
 
 API = "https://api.scryfall.com"
@@ -20,6 +22,10 @@ MAX_BULK_BYTES = 1024 ** 3
 MAX_JSON_BYTES = 8 * 1024 ** 2
 CHUNK_BYTES = 1024 ** 2
 SOURCES = ("sets.json", "migrations.json", "default-cards.jsonl.gz")
+TCGCSV_CATEGORY = 1
+TCGCSV_BASE = f"https://tcgcsv.com/tcgplayer/{TCGCSV_CATEGORY}"
+TCGCSV_DELAY = 0.12
+TCGCSV_MAX_REQUESTS = 2_500
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -137,13 +143,58 @@ def capture(client, output):
             shutil.rmtree(staging)
 
 
+def tcgcsv_groups(snapshot):
+    groups = snapshot.fetch_json(f"{TCGCSV_BASE}/groups")["results"]
+    if not groups or any(type(group.get("groupId")) is not int or group["groupId"] <= 0
+                         or group.get("categoryId") != TCGCSV_CATEGORY or not isinstance(group.get("name"), str)
+                         for group in groups):
+        raise ValueError("Invalid Magic group inventory")
+    if len({group["groupId"] for group in groups}) != len(groups):
+        raise ValueError("Duplicate Magic group IDs")
+    return sorted(groups, key=lambda group: group["groupId"])
+
+
+def capture_tcgcsv(root: Path, *, user_agent: str = "TradingCardScannerCatalogPublisher/2.0 (Magic TCGCSV capture)",
+                   delay: float = TCGCSV_DELAY) -> Path:
+    repository = Path(__file__).resolve().parents[1]
+    if root.resolve().is_relative_to(repository):
+        raise ValueError("Store TCGCSV captures outside the repository")
+    marker = fetch_response(BUILD_MARKER_URL, user_agent, delay).decode().strip()
+    instant(marker)
+    directory = root / digest(marker.encode())[:20]
+    snapshot = TCGCSVSnapshot(directory, user_agent, delay, category_id=TCGCSV_CATEGORY,
+                              max_requests=TCGCSV_MAX_REQUESTS)
+    if snapshot.upstream_build != marker:
+        raise ValueError("TCGCSV rolled to a new daily build during startup; run again")
+    if snapshot.manifest["complete"]:
+        print(f"Reusing TCGCSV Magic build {marker}", flush=True)
+        return directory
+    groups = tcgcsv_groups(snapshot)
+    for index, group in enumerate(groups, 1):
+        group_id = group["groupId"]
+        for resource in ("products", "prices"):
+            snapshot.fetch_json(f"{TCGCSV_BASE}/{group_id}/{resource}")
+        if index % 25 == 0 or index == len(groups):
+            print(f"Captured {index}/{len(groups)} Magic groups", flush=True)
+    snapshot.finish()
+    return directory
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="New directory outside the repository")
+    parser.add_argument("--output", type=Path, help="New directory outside the repository for Scryfall bulk capture")
+    parser.add_argument("--tcgcsv-root", type=Path,
+                        help="Directory outside the repository for TCGCSV category 1 products and prices capture")
     parser.add_argument("--user-agent", default="TradingCardScannerCatalogPublisher/2.0 (Magic bulk capture)")
     args = parser.parse_args(argv)
+    if args.output is None and args.tcgcsv_root is None:
+        parser.error("Provide --output and/or --tcgcsv-root")
     try:
-        capture(CaptureClient(args.user_agent), args.output)
+        if args.output is not None:
+            capture(CaptureClient(args.user_agent), args.output)
+            print(args.output)
+        if args.tcgcsv_root is not None:
+            print(capture_tcgcsv(args.tcgcsv_root, user_agent=args.user_agent))
     except (OSError, KeyError, TypeError, ValueError) as error:
         print(f"Magic source capture: {error}", file=sys.stderr)
         return 1
