@@ -4204,4 +4204,67 @@ final class CardCenteringAnalyzerTests: XCTestCase {
             / max(measurement.leftBorderDistance + measurement.rightBorderDistance, .ulpOfOne)
         XCTAssertEqual(leftShare, 100 * 18.0 / 51.0, accuracy: 3.5)
     }
+
+    func testSegmentedRecoveryPrefersTrueInnerBorderOverOuterFoilBevel() throws {
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 40, y: 40, width: 520, height: 728)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            // Crisp left (24), top (28), bottom (26) borders.
+            UIColor(white: 0.32, alpha: 1).setFill()
+            context.fill(card)
+            // Bright interior field at 24/28/24/26 inset.
+            UIColor(red: 0.94, green: 0.86, blue: 0.30, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.minX + 24,
+                y: card.minY + 28,
+                width: card.width - 48,
+                height: card.height - 54
+            ))
+            // Two-step right silver foil border: outer bright lip (12 px) and
+            // darker inner bevel (12..24 px). Interrupt both across the middle
+            // so the 50th-percentile median snaps to 54 px and segmented recovery
+            // must choose between the 12 px bevel and the 24 px inner border.
+            let innerBevel = UIColor(white: 0.44, alpha: 1)
+            innerBevel.setFill()
+            context.fill(CGRect(x: card.maxX - 24, y: card.minY, width: 24, height: card.height))
+            let bleedStartY = card.minY + card.height * 0.27
+            let bleedHeight = card.height * 0.46
+            UIColor(white: 0.72, alpha: 1).setFill()
+            context.fill(CGRect(x: card.maxX - 12, y: card.minY, width: 12, height: bleedStartY - card.minY))
+            context.fill(CGRect(
+                x: card.maxX - 12,
+                y: bleedStartY + bleedHeight,
+                width: 12,
+                height: card.maxY - (bleedStartY + bleedHeight)
+            ))
+            innerBevel.setFill()
+            context.fill(CGRect(
+                x: card.maxX - 54,
+                y: bleedStartY,
+                width: 42,
+                height: bleedHeight
+            ))
+            // Strong vertical interior text-box edge at 54 px inward from the right edge.
+            UIColor(red: 0.14, green: 0.16, blue: 0.24, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.maxX - 58,
+                y: card.minY + 60,
+                width: 4,
+                height: card.height - 120
+            ))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad)
+        XCTAssertTrue(measurement.hasValidFrameGeometry)
+        XCTAssertEqual(measurement.rightBorderDistance, 24, accuracy: 4)
+        let leftShare = 100 * measurement.leftBorderDistance
+            / max(measurement.leftBorderDistance + measurement.rightBorderDistance, .ulpOfOne)
+        XCTAssertEqual(leftShare, 50, accuracy: 3)
+    }
 }

@@ -5511,7 +5511,8 @@ enum CardCenteringAnalyzer {
 
         func segmentedProfileRecovery(
             for side: ProfileSide,
-            maxNormalizedDepth: Double
+            maxNormalizedDepth: Double,
+            acceptsDepth: (Double) -> Bool
         ) -> (depth: Double, support: Double, line: GeometryLine)? {
             guard maxNormalizedDepth > 0.025 else { return nil }
             let depthCount = 120
@@ -5568,14 +5569,15 @@ enum CardCenteringAnalyzer {
             let residualLimit = max(radiusPixels, 0.5)
             let localRadius = 4 * radiusNormalized
             let progressValues = (0..<31).map { 0.12 + 0.76 * Double($0) / 30 }
-            typealias Observation = (point: CardCenteringPoint, strength: Double, bin: Int)
+            typealias Observation = (point: CardCenteringPoint, strength: Double, bin: Int, depth: Double)
+            var bestRecovery: (depth: Double, support: Double, line: GeometryLine, evidenceScore: Double)?
 
             for peakIndex in peakIndices {
                 let anchor = normalizedDepths[peakIndex]
                 let peakStrengthFloor = max(8.0, p75Scores[peakIndex] * 0.45)
                 var observations: [Observation] = []
                 for (sampleIndex, along) in progressValues.enumerated() {
-                    var best: (point: CardCenteringPoint, strength: Double, score: Double)?
+                    var best: (point: CardCenteringPoint, strength: Double, score: Double, depth: Double)?
                     for step in -12...12 {
                         let depth = anchor + localRadius * Double(step) / 12
                         guard depth >= 0.02,
@@ -5597,11 +5599,11 @@ enum CardCenteringAnalyzer {
                         let proximity = exp(-pow((depth - anchor) / localRadius, 2))
                         let score = strength * (0.5 + 0.5 * proximity)
                         if best == nil || score > best!.score {
-                            best = (point(side: side, progress: along, normalizedDepth: depth), strength, score)
+                            best = (point(side: side, progress: along, normalizedDepth: depth), strength, score, depth)
                         }
                     }
                     if let best, best.strength >= peakStrengthFloor {
-                        observations.append((best.point, best.strength, min(4, sampleIndex * 5 / progressValues.count)))
+                        observations.append((best.point, best.strength, min(4, sampleIndex * 5 / progressValues.count), best.depth))
                     }
                 }
                 guard observations.count >= 10 else { continue }
@@ -5648,13 +5650,19 @@ enum CardCenteringAnalyzer {
                 guard bins.count >= 2,
                       bins.contains(0) || bins.contains(1),
                       bins.contains(3) || bins.contains(4) else { continue }
-                return (
-                    depth: anchor,
-                    support: Double(retained.count) / 31.0,
-                    line: fitGeometryLine(retained.map(\.point))
-                )
+                let fittedDepth = median(retained.map(\.depth))
+                guard acceptsDepth(fittedDepth) else { continue }
+                let evidenceScore = Double(retained.count) * p75Scores[peakIndex] * strongFractions[peakIndex]
+                if bestRecovery == nil || evidenceScore > bestRecovery!.evidenceScore {
+                    bestRecovery = (
+                        depth: fittedDepth,
+                        support: Double(retained.count) / 31.0,
+                        line: fitGeometryLine(retained.map(\.point)),
+                        evidenceScore: evidenceScore
+                    )
+                }
             }
-            return nil
+            return bestRecovery.map { ($0.depth, $0.support, $0.line) }
         }
 
         var depths: [ProfileSide: Double] = [:]
@@ -5727,21 +5735,29 @@ enum CardCenteringAnalyzer {
 
                 if let outlierSide {
                     let maxRecoveryDepth = min(depths[outlierSide]! - 0.008, 0.09)
-                    if let recovered = segmentedProfileRecovery(for: outlierSide, maxNormalizedDepth: maxRecoveryDepth) {
+                    let acceptsDepth: (Double) -> Bool = { candidateDepth in
                         var candidateDepths = depths
-                        candidateDepths[outlierSide] = recovered.depth
+                        candidateDepths[outlierSide] = candidateDepth
                         let newLeftPx = candidateDepths[.left]! * cardWidth
                         let newRightPx = candidateDepths[.right]! * cardWidth
                         let newTopPx = candidateDepths[.top]! * cardHeight
                         let newBottomPx = candidateDepths[.bottom]! * cardHeight
                         let newShortSum = horizontalIsShort ? (newLeftPx + newRightPx) : (newTopPx + newBottomPx)
                         let newLongSum = horizontalIsShort ? (newTopPx + newBottomPx) : (newLeftPx + newRightPx)
-                        if newShortSum <= newLongSum * 1.32 && newLongSum <= newShortSum * 1.55 {
-                            depths[outlierSide] = recovered.depth
-                            supports[outlierSide] = recovered.support
-                            observedLines[outlierSide] = recovered.line
-                            usedSegmentedRecovery = true
-                        }
+                        return newShortSum >= newLongSum * 0.76
+                            && newShortSum <= newLongSum * 1.32
+                            && newLongSum >= newShortSum * 0.76
+                            && newLongSum <= newShortSum * 1.55
+                    }
+                    if let recovered = segmentedProfileRecovery(
+                        for: outlierSide,
+                        maxNormalizedDepth: maxRecoveryDepth,
+                        acceptsDepth: acceptsDepth
+                    ) {
+                        depths[outlierSide] = recovered.depth
+                        supports[outlierSide] = recovered.support
+                        observedLines[outlierSide] = recovered.line
+                        usedSegmentedRecovery = true
                     }
                 }
             }
