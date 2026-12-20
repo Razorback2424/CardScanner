@@ -451,7 +451,7 @@ final class BrowseViewModel: ObservableObject {
         guard !Task.isCancelled, !searchIsSuspended,
               searchGames.contains(game), sealedLaneIsRequested(for: game),
               sealedModel.searchLanes[game]?.error == nil else { return }
-        await sealedModel.loadMoreSearch(game: game, query: normalizedQuery)
+        await sealedModel.loadMoreSearch(game: game, query: providerQuery)
     }
 
     func retrySearch() {
@@ -533,7 +533,7 @@ final class BrowseViewModel: ObservableObject {
         let cardSearch = Task { await searchCardLanes(games: games, query: query, token: token) }
         await withTaskCancellationHandler {
             if selectedResultKind != .card && includesSealedProducts && normalizedQuery.count >= 2 {
-                await sealedModel.search(query: CardNameSearch.normalize(query),
+                await sealedModel.search(query: query,
                                          games: selectedGames.filter { gameRegistry.supports($0, .sealed) })
             }
             await cardSearch.value
@@ -1724,12 +1724,28 @@ struct BrowseView: View {
                         }
                 }
             case .loading:
-                VStack(spacing: 12) {
-                    ProgressView()
-                    Text("Searching…")
-                        .font(.headline)
+                if model.selectedResultKind != .sealed && !model.matchingSets.isEmpty {
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: [],
+                        showsCardsHeader: false
+                    )
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Searching…")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.top, 24)
+                } else {
+                    VStack(spacing: 12) {
+                        ProgressView()
+                        Text("Searching…")
+                            .font(.headline)
+                    }
+                    .padding(.top, 80)
                 }
-                .padding(.top, 80)
             case .idle:
                 EmptyView()
             case let .canContinue(hasFailures):
@@ -1739,18 +1755,39 @@ struct BrowseView: View {
                         .padding(.top, 8)
                         .contentWidthLimit(.wide)
                 }
+                if model.selectedResultKind != .sealed && !model.matchingSets.isEmpty {
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: [],
+                        showsCardsHeader: false
+                    )
+                }
                 Button("Continue search") { Task { await model.continueSearch() } }
                     .buttonStyle(.borderedProminent)
                     .padding(.top, 16)
             case .failed:
-                ContentUnavailableView(
-                    "Search failed",
-                    systemImage: "wifi.exclamationmark",
-                    description: Text("Some catalog providers could not be reached.")
-                )
-                .padding(.top, 40)
-                Button("Retry") { model.retrySearch() }
-                    .buttonStyle(.borderedProminent)
+                if model.selectedResultKind != .sealed && !model.matchingSets.isEmpty {
+                    searchPartialFailureBanner
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .contentWidthLimit(.wide)
+                    CatalogGameSearchMatches(
+                        sets: model.matchingSets,
+                        catalog: model.catalog,
+                        sealedMatches: [],
+                        showsCardsHeader: false
+                    )
+                } else {
+                    ContentUnavailableView(
+                        "Search failed",
+                        systemImage: "wifi.exclamationmark",
+                        description: Text("Some catalog providers could not be reached.")
+                    )
+                    .padding(.top, 40)
+                    Button("Retry") { model.retrySearch() }
+                        .buttonStyle(.borderedProminent)
+                }
             case let .empty(needsSealedSetup):
                 if !model.matchingSets.isEmpty {
                     CatalogGameSearchMatches(
@@ -2080,7 +2117,9 @@ private struct CatalogGameBrowseView: View {
         if CatalogIllustrators.supports(game), !showsSealed { return "Name, number, or illustrator" }
         return showsSealed ? "Search \(game.label) cards and sealed" : "Search \(game.label) cards"
     }
-    private var sealedSearchKey: String { showsSealed ? normalizedSearch : "" }
+    private var sealedSearchKey: String {
+        showsSealed && normalizedSearch.count >= 2 ? CardNameSearch.sealedProviderQuery(query.search) : ""
+    }
 
     var body: some View {
         // A container, not a Group: Group applies the modifiers below to each
@@ -2201,7 +2240,7 @@ private struct CatalogGameBrowseView: View {
         }
         .environment(\.openCatalogSet) { selectedSet = $0 }
         .task(id: sealedSearchKey) {
-            guard sealedSearchKey.count >= 2 else {
+            guard !sealedSearchKey.isEmpty else {
                 sealedModel.clearSearch()
                 return
             }

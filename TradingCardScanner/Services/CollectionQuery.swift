@@ -405,6 +405,47 @@ enum CardNameSearch {
         return result
     }
 
+    private static let sealedApostropheCharacters: Set<Character> = [
+        "\u{0027}", "\u{2018}", "\u{2019}", "\u{02BC}", "\u{0060}"
+    ]
+
+    /// Provider-safe query normalization for sealed search: folds case/diacritics,
+    /// normalizes apostrophe-like characters to ASCII `'`, preserves interior
+    /// apostrophes (e.g. `sam’s club` → `sam's club`), and collapses all other
+    /// separators into single spaces.
+    static func sealedProviderQuery(_ value: String) -> String {
+        let folded = value.folding(
+            options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
+            locale: Locale(identifier: "en_US_POSIX")
+        )
+
+        var result = ""
+        var pendingSeparator = false
+        var pendingApostrophe = false
+        for character in folded {
+            if sealedApostropheCharacters.contains(character) {
+                if !pendingSeparator, let last = result.last, last.isLetter || last.isNumber {
+                    pendingApostrophe = true
+                }
+                continue
+            }
+            if character.isLetter || character.isNumber {
+                if pendingSeparator, !result.isEmpty {
+                    result.append(" ")
+                } else if pendingApostrophe {
+                    result.append("'")
+                }
+                pendingSeparator = false
+                pendingApostrophe = false
+                result.append(character)
+            } else {
+                pendingApostrophe = false
+                pendingSeparator = true
+            }
+        }
+        return result
+    }
+
     /// An empty query matches everything: the box narrows whatever view is
     /// already there rather than being a mode of its own.
     static func matches(name: String, normalizedQuery: String) -> Bool {

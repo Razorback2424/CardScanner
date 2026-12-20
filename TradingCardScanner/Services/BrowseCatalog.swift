@@ -3588,7 +3588,7 @@ actor CatalogCacheStore {
     static let setDirectoryMaxAge: TimeInterval = 24 * 60 * 60
     private static let sealedSetDirectoryMaxAge: TimeInterval = 7 * 24 * 60 * 60
     private static let sealedProductMaxAge: TimeInterval = 6 * 60 * 60
-    private static let sealedPagePrefix = "sealed-v2|"
+    private static let sealedPagePrefix = "sealed-v3|"
     private static let magicCardPageMaxAge: TimeInterval = 24 * 60 * 60
     private static let sortPriceMaxAge: TimeInterval = 24 * 60 * 60
     private static let bulkPriceMaxAge: TimeInterval = 24 * 60 * 60

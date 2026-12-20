@@ -349,6 +349,14 @@ final class BrowseLoadingRefinementTests: XCTestCase {
         let inAlpha = try await catalog.searchCards(named: "lotus", game: .magic, setIDs: [alpha.catalogID], cursor: nil)
         XCTAssertEqual(inAlpha.items.map(\.name), ["Black Lotus"])
 
+        for query in ["Gandalf, Goblin's Bane", "gandalf,goblin’s bane", "gandalf goblins bane"] {
+            let gandalf = try await catalog.searchCards(named: query, game: .magic, setIDs: [], cursor: nil)
+            XCTAssertFalse(gandalf.items.isEmpty, query)
+            XCTAssertTrue(gandalf.items.allSatisfy { $0.name.hasPrefix("Gandalf, Goblins' Bane") }, query)
+        }
+        let joined = try await catalog.searchCards(named: "gandalfgoblins bane", game: .magic, setIDs: [], cursor: nil)
+        XCTAssertTrue(joined.items.isEmpty)
+
         // A transforming card is found by its back face name.
         let back = try await catalog.searchCards(named: "Insectile Aberration", game: .magic, setIDs: [], cursor: nil)
         XCTAssertFalse(back.items.isEmpty)
@@ -4342,6 +4350,59 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(searchedGames, [.magic])
     }
 
+    func testSealedProviderQueryFoldsApostrophesAndDropsStandalonePunctuation() {
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("sam\u{2019}s club"), "sam's club")
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("Sam's Club"), "sam's club")
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("  N\u{2019}s   Plan "), "n's plan")
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("Pikachu, Mini Tin"), "pikachu mini tin")
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("sams"), "sams")
+        XCTAssertEqual(CardNameSearch.sealedProviderQuery("'''"), "")
+    }
+
+    @MainActor
+    func testSealedSearchPreservesApostrophesAndSkipsPunctuationOnlyQueries() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let client = RecordingJustTCGProviding()
+        let model = SealedBrowseModel(
+            client: client,
+            cache: CatalogCacheStore(root: root),
+            isConfigured: { true }
+        )
+
+        await model.search(query: "'''", games: [.pokemon])
+        let emptyQueries = await client.sealedSearchQueries()
+        XCTAssertTrue(emptyQueries.isEmpty)
+
+        await model.search(query: "sam\u{2019}s club", games: [.pokemon])
+        let queries = await client.sealedSearchQueries()
+        XCTAssertEqual(queries, ["sam's club"])
+    }
+
+    @MainActor
+    func testBrowseViewModelForwardsApostropheSealedQuery() async throws {
+        let root = try makeTemporaryCacheDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let sealedClient = RecordingJustTCGProviding()
+        let sealedModel = SealedBrowseModel(
+            client: sealedClient,
+            cache: CatalogCacheStore(root: root),
+            isConfigured: { true }
+        )
+        let catalog = EmptyBrowseCatalog()
+        let model = BrowseViewModel(catalog: catalog, sealedModel: sealedModel, initialGame: .pokemon)
+
+        model.searchText = "sam\u{2019}s club"
+        let started = await waitUntil {
+            let count = await sealedClient.sealedSearchCount()
+            return count == 1
+        }
+        XCTAssertTrue(started)
+        let queries = await sealedClient.sealedSearchQueries()
+        XCTAssertEqual(queries, ["sam's club"])
+        model.suspendSearch()
+    }
+
     @MainActor
     func testBrowseSearchDebouncesBeforeStartingBothSearchLanes() async throws {
         let root = try makeTemporaryCacheDirectory()
@@ -6587,6 +6648,10 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(Set(names.items.filter { $0.name == "N" }.map(\.providerID)),
                        ["bw3-101", "bw3-92", "bw5-96", "xy10-105", "xy10-105a"])
         XCTAssertEqual(names.items.filter { $0.name != "N" }.map(\.providerID), ["exu-N"])
+        let punctuatedPlan = try await catalog.searchCards(named: "N’s Plan", game: .pokemon, setIDs: [], cursor: nil)
+        let plainPlan = try await catalog.searchCards(named: "ns plan", game: .pokemon, setIDs: [], cursor: nil)
+        XCTAssertFalse(plainPlan.items.isEmpty)
+        XCTAssertEqual(plainPlan.items.map(\.id), punctuatedPlan.items.map(\.id))
         let scope = CatalogSetID(game: .pokemon, providerID: "pl4")
         let number = try await catalog.searchCards(named: "AR1", game: .pokemon, setIDs: [scope], cursor: nil)
         XCTAssertEqual(number.items.map(\.providerID), ["pl4-AR1"])
@@ -10755,6 +10820,7 @@ private actor RecordingJustTCGProviding: SealedBrowseProviding {
     private let productsByGame: [CardGame: [SealedProductSummary]]
     private var sealedSearches = 0
     private var searchedGames: [CardGame] = []
+    private var searchedQueries: [String?] = []
 
     init(productsByGame: [CardGame: [SealedProductSummary]] = [:]) {
         self.productsByGame = productsByGame
@@ -10768,6 +10834,7 @@ private actor RecordingJustTCGProviding: SealedBrowseProviding {
     ) async throws -> MarketCatalogPage<SealedProductSummary> {
         sealedSearches += 1
         searchedGames.append(game)
+        searchedQueries.append(query)
         let items = productsByGame[game] ?? []
         return MarketCatalogPage(
             items: items,
@@ -10784,6 +10851,7 @@ private actor RecordingJustTCGProviding: SealedBrowseProviding {
 
     func sealedSearchCount() -> Int { sealedSearches }
     func sealedSearchGames() -> [CardGame] { searchedGames }
+    func sealedSearchQueries() -> [String?] { searchedQueries }
 }
 
 /// Holds each provider independently and deliberately finishes even when its

@@ -157,14 +157,15 @@ final class SealedBrowseModel: ObservableObject {
             return
         }
         let normalizedQuery = CardNameSearch.normalize(query)
-        guard normalizedQuery.count >= 2 else {
+        let providerQuery = CardNameSearch.sealedProviderQuery(query)
+        guard normalizedQuery.count >= 2, !providerQuery.isEmpty else {
             clearSearch()
             return
         }
 
         let token = UUID()
         searchGeneration = token
-        searchQuery = normalizedQuery
+        searchQuery = providerQuery
         var lanes: [CardGame: Lane] = [:]
         var gamesToFetch: [CardGame] = []
 
@@ -173,7 +174,7 @@ final class SealedBrowseModel: ObservableObject {
             let key = CatalogCacheStore.sealedPageKey(
                 game: game,
                 setID: nil,
-                query: normalizedQuery,
+                query: providerQuery,
                 offset: 0
             )
             var lane = Lane(isLoading: isConfigured)
@@ -208,7 +209,7 @@ final class SealedBrowseModel: ObservableObject {
                     let response = try await client.searchSealedProducts(
                         game: game,
                         setID: nil,
-                        query: normalizedQuery,
+                        query: providerQuery,
                         offset: 0
                     )
                     let page = try Self.cachePage(from: response, after: 0)
@@ -217,7 +218,7 @@ final class SealedBrowseModel: ObservableObject {
                         for: CatalogCacheStore.sealedPageKey(
                             game: game,
                             setID: nil,
-                            query: normalizedQuery,
+                            query: providerQuery,
                             offset: 0
                         )
                     )
@@ -250,8 +251,10 @@ final class SealedBrowseModel: ObservableObject {
         let isConfigured = isConfigured(for: game)
         guard gameRegistry.supports(game, .sealed) else { return }
         let normalizedQuery = CardNameSearch.normalize(query)
+        let providerQuery = CardNameSearch.sealedProviderQuery(query)
         guard normalizedQuery.count >= 2,
-              searchQuery == normalizedQuery,
+              !providerQuery.isEmpty,
+              searchQuery == providerQuery,
               var lane = searchLanes[game],
               let requestedOffset = lane.nextOffset,
               !lane.isLoading else { return }
@@ -271,7 +274,7 @@ final class SealedBrowseModel: ObservableObject {
         let cacheKey = CatalogCacheStore.sealedPageKey(
             game: game,
             setID: nil,
-            query: normalizedQuery,
+            query: providerQuery,
             offset: requestedOffset
         )
         if let saved = await cache.sealedProductPage(for: cacheKey),
@@ -298,7 +301,7 @@ final class SealedBrowseModel: ObservableObject {
             let page = try await client.searchSealedProducts(
                 game: game,
                 setID: nil,
-                query: normalizedQuery,
+                query: providerQuery,
                 offset: requestedOffset
             )
             let cachePage = try Self.cachePage(from: page, after: requestedOffset)

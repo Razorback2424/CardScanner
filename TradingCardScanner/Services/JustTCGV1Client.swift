@@ -137,6 +137,56 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
             return try await lorcanaSealedProvider().searchSealedProducts(
                 game: game, setID: setID, query: query, offset: offset)
         }
+        let page = try await sealedProductPage(game: game, setID: setID, query: query, offset: offset, limit: limit)
+        guard setID == nil, offset == 0, let query else { return page }
+        let normalized = CardNameSearch.normalize(query)
+        guard let anchor = Self.sealedSearchAnchor(
+            for: query,
+            normalized: normalized,
+            primaryIsEmpty: page.items.isEmpty
+        ) else {
+            return page
+        }
+
+        // Recover punctuation misses on the first page with one extra request.
+        // Keep paging the original provider query and retain its results if
+        // the supplemental request fails or the provider quota is exhausted.
+        let supplemental = try? await sealedProductPage(game: game, setID: nil, query: anchor, offset: 0, limit: limit)
+        try Task.checkCancellation()
+        guard let supplemental else { return page }
+        var seen = Set(page.items.map(\.id))
+        let matches = supplemental.items.filter {
+            CardNameSearch.matches(name: $0.name, normalizedQuery: normalized) && seen.insert($0.id).inserted
+        }
+        guard !matches.isEmpty else { return page }
+        return MarketCatalogPage(items: page.items + matches, total: max(page.total, page.items.count + matches.count),
+                                 offset: page.offset, limit: page.limit, hasMore: page.hasMore)
+    }
+
+    private static func sealedSearchAnchor(
+        for query: String,
+        normalized: String,
+        primaryIsEmpty: Bool
+    ) -> String? {
+        guard primaryIsEmpty else { return nil }
+        let words = normalized.split(separator: " ")
+        // A trailing s may be a possessive with the apostrophe omitted.
+        if !query.contains("'"),
+           let index = words.firstIndex(where: { $0.count >= 2 && $0.allSatisfy(\.isLetter) && $0.hasSuffix("s") }) {
+            var rewritten = words.map(String.init)
+            rewritten[index] = String(words[index].dropLast()) + "'s"
+            return rewritten.joined(separator: " ")
+        }
+        // A comma, dash or similar separator may interrupt the provider's
+        // phrase search. Try one word and verify the whole phrase locally.
+        guard words.count > 1 else { return nil }
+        let alphabetic = words.filter { $0.count >= 3 && $0.allSatisfy(\.isLetter) }
+        return alphabetic.max(by: { $0.count < $1.count }).map(String.init)
+    }
+
+    private func sealedProductPage(
+        game: CardGame, setID: String?, query: String?, offset: Int, limit: Int
+    ) async throws -> MarketCatalogPage<SealedProductSummary> {
         var parameters: [(String, String)] = [
             ("game", try Self.gameSlug(for: game)),
             // Verified against the live API: this genuinely filters, and the
