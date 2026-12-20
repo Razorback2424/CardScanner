@@ -2027,8 +2027,9 @@ final class VariantResolverTests: XCTestCase {
         }
     }
 
-    func testBallFamilyLockNarrowsAmbiguousChoicesButNotCorrectionOptions() {
-        let evidence = pokemon(setID: "sv08.5", variants: [.normal, .reverse], number: "001")
+    func testBallFamilyLockNarrowsAmbiguousChoicesButNotCorrectionOptions() throws {
+        let finishes = try XCTUnwrap(PokemonFinishCoverage.variants(cardID: "sv08.5-001"))
+        let evidence = pokemon(setID: "sv08.5", variants: finishes, number: "001")
         let lock = PokemonVariantPolicy.ballPatternLock
         XCTAssertEqual(VariantResolver.resolve(evidence, finishLock: lock),
                        .needsChoice(options: [.pokeBall, .masterBall], lockDidNotApply: nil))
