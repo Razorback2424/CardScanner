@@ -488,11 +488,10 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
         let catalog = try LorcanaDiscoveryCatalog.bundledMarket.get()
         let sets = try await catalog.sets()
         let recent = try XCTUnwrap(sets.first { $0.code == "C3" })
-        XCTAssertEqual(recent.collectionAvailabilityNotice, "Browse only")
-        XCTAssertEqual(recent.withSortRank(99).collectionAvailabilityNotice, "Browse only")
+        XCTAssertEqual(recent.collectionAvailabilityNotice, "Some cards are browse only")
+        XCTAssertEqual(recent.withSortRank(99).collectionAvailabilityNotice, "Some cards are browse only")
         let recentCards = try await catalog.cards(in: recent, cursor: nil)
-        let recentCard = try XCTUnwrap(recentCards.items.first)
-        XCTAssertEqual(recentCard.collectionAvailabilityNotice, "Browse only")
+        let recentCard = try XCTUnwrap(recentCards.items.first { $0.collectionAvailabilityNotice == "Browse only" })
         let recentDetail = try await catalog.details(for: recentCard)
         XCTAssertNotNil(recentDetail.collectionWriteUnavailableReason)
 
@@ -503,7 +502,9 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
         let reviewedDetail = try await catalog.details(for: reviewedCard)
         XCTAssertNil(reviewedDetail.collectionWriteUnavailableReason)
         let owned = CatalogOwnershipIndex(rows: [])
-        XCTAssertNil(owned.directoryProgress(for: recent).total)
+        let recentProgress = owned.directoryProgress(for: recent)
+        XCTAssertEqual(recentProgress.unit, "reviewed printings")
+        XCTAssertEqual(recentProgress.total, 9)
         let partial = owned.directoryProgress(for: firstSet)
         XCTAssertEqual(partial.unit, "reviewed printings")
         XCTAssertEqual(partial.total, firstSet.physicalPrintingIDs?.count)
@@ -653,7 +654,7 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
             XCTAssertEqual(resolved.card.name, row.name)
             XCTAssertEqual(try catalog.identifierForRetry(identifier), identifier)
         }
-        XCTAssertEqual(heldCount, 16)
+        XCTAssertEqual(heldCount, 8)
         XCTAssertThrowsError(try catalog.identifierForCatalogSelection(printingID: "tcgcsv:71:unknown", original: original))
     }
 
@@ -667,7 +668,7 @@ final class LorcanaDiscoveryCatalogTests: XCTestCase {
         let reviewedSets = try await LorcanaDiscoveryCatalog.bundledMarket.get().sets()
         XCTAssertTrue(try XCTUnwrap(reviewedSets.first { $0.code == "C3" }).name.contains("Partial catalog"))
         let c3 = try XCTUnwrap(sets.first { $0.code == "C3" })
-        XCTAssertEqual(c3.cardCount, 2)
+        XCTAssertEqual(c3.cardCount, 10)
         let first = try XCTUnwrap(sets.first { $0.code == "1" })
         let firstPage = try await catalog.cards(in: first, cursor: nil)
         XCTAssertTrue(firstPage.items.contains { $0.providerID == "tcgcsv:71:516775" }, "Oversized gift cards belong with their printed expansion")
