@@ -1,0 +1,1335 @@
+{
+  "browseEnabled": true,
+  "cardCount": 88,
+  "cards": {
+    "00325992-ec1c-469a-8df0-ffb9a197d221": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Bowling Team",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 864,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05213eec-322f-4bc7-b607-217290447f40": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Organ Harvest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 890,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "059fc73f-7a00-4014-9e92-75765798cf2d": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cardboard Carapace",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 834,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "08ae92f5-4219-4194-b152-c2b2653aef3f": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Handcuffs",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1285c125-e145-4565-a029-352ac6adf688": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Denied!",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14606012-d57b-4fe7-908b-b5cfc272994b": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sorry",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 901,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14fb0d87-b086-4546-8f7f-786cb0b7b2f5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Look at Me, I'm the DCI",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 883,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17c18690-cf8c-4006-a981-6258d18ba538": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ghazbán Ogress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 861,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17ed4800-dc0f-4681-9ae6-74bd0018e8dc": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Burning Cinder Fury of Crimson Chaos Fire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 833,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1834ac92-8b4e-4442-a834-acd580e1ef99": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jack-in-the-Mox",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 875,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c2953cd-1b7e-41aa-959f-fb7ba2964bfb": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clam Session",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 841,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1cdb8678-3c0c-4ee3-aeff-52a4db4e09c4": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Giant Fan",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 862,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ce65cbd-e2cf-4fbf-8424-287cd87c97f1": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flock of Rabid Sheep",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21943fe2-3eeb-441a-a3ae-99866c6e76bd": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bronze Calendar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 831,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2303a4e0-b8eb-4e8b-bc62-507eee52e7bc": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fowl Play",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23bc822d-a028-4162-bf23-6ff4b9f43688": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 865,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2757b582-d995-45f9-9482-0792b0f0784d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Get a Life",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2905accf-ea94-48fa-8dbe-b4a7dd57a277": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Growth Spurt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 866,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2abf208d-5fe6-4030-a19d-7505832dab3b": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mirror Mirror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 886,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "349ba052-10f7-4612-91b7-a1528c188ec3": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clambassadors",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a17ecb8-cf64-420a-9038-609bfdb4c669": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hungry Hungry Heifer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 869,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ef5452d-b5cb-4772-a5ac-1b4c976e03a5": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Landfill",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 881,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fcefcab-8988-47e8-89bb-9b76f14c9d8b": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chicken à la King",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43417d07-725e-4c3d-99d2-bbbfbdeee770": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bureaucracy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 832,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c85d097-e87b-41ee-93c6-0e54ec41b174": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blacker Lotus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4dfacc30-0acc-4b2d-bc7b-6ff72afc1077": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clay Pigeon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 844,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "547f89f2-30a0-493a-914e-6251d2574099": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 873,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "573cf5e6-35ee-4eb6-990a-524ba7335797": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Incoming!",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 871,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5979237f-ff41-4e87-b2e4-d09b81eca2dc": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "I'm Rubber, You're Glue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 874,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ba96c2a-9ccf-4b28-8af5-f8c221fc6823": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rock Lobster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 898,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60dfba09-9e75-4fb9-a163-40e3149f7785": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Psychic Network",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 896,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "616abc97-4276-4e96-bbe8-e47ba7cac075": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Ultimate Nightmare of Wizards of the Coast® Customer Service",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "630efac8-3033-4c2d-9127-b3b2f78bb136": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Free-for-All",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "640ac565-331b-47e2-b2af-a8a94a96488a": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chicken Egg",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69384f97-3333-4aa7-bc4f-928ba49a2c80": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 906,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d1cb9ab-512e-4bb1-8d77-37a0b2d3e7f8": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Paper Tiger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 892,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e68f012-307f-4ffb-909e-1284fb39e64f": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jester's Sombrero",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 877,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71941f1f-b41e-4ec9-a7c6-61eccaa47b0e": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Double Take",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "747ff5d4-69cd-447e-a18d-edcf583d0539": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Miss Demeanor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 887,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "777d1435-bde3-46f7-a35d-2a663e05fb97": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spatula of the Ages",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 903,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79624ebe-7110-486d-82ff-b64c662dc6de": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Prismatic Wardrobe",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 895,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8bfe56d0-c15f-4a68-a0b8-911e13b1bc9a": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Science Fair Project",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e3c2e1a-181e-4275-ad09-51c9de039d32": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 888,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "922663f0-f444-4364-a706-eb6b91ac36ef": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elvish Impersonators",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93b690ef-9fcb-42be-bbee-6aad516534a5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Charm School",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97cfc18c-ed01-4016-86a2-162d7bc1bf33": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sex Appeal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 900,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "987ddd67-305a-4c95-9f1a-17eeeb058aaa": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Squirrel Farm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99711b5b-3cb2-4d57-ac9a-f43cc86a7ca9": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Infernal Spawn of Evil",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 872,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ad6b646-a2b2-4817-856c-580a5953d87e": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Common Courtesy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 845,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b5d0ead-7798-49a2-8106-418db1d4fd69": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jalum Grifter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 876,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a135b61b-eb8c-44d7-8227-bd268c3ca463": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jumbo Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 878,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2996a63-9fb6-4455-906d-13f917a8bb29": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strategy, Schmategy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5cee00a-5ab5-43c3-8017-db20d37e69c4": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chaos Confetti",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a91f28e0-867a-4713-955d-582201af63ae": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mine, Mine, Mine!",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 885,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9f9c279-e382-4feb-9575-196e7cf5d7dc": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "B.F.M. (Big Furry Monster)",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aea8ab0f-6898-4312-9989-915d6357515f": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gerrymandering",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2b915b6-4436-4007-a014-415694117c7e": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Volrath's Motion Sensor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b39db7a3-028e-4c01-8ff9-64d2a1397379": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lexivore",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 882,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3ed8a17-ce32-4100-8ffc-fb8af1c35142": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b57e1b62-df2b-48dc-9cb1-d86c9d3ab986": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clam-I-Am",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7105d13-798e-472b-bb00-d419886e9cc7": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Temp of the Damned",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 908,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8369211-e7e1-45e1-a142-274f4236e230": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Team Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba42881b-9275-4b54-a17f-dec87d21a270": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Once More with Feeling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 889,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd53daa7-9130-4187-9e53-1075c6ab67d0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight of the Hokey Pokey",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6bec883-a2e0-49a5-8cdd-2755c0963a2d": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Poultrygeist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 894,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7b3502d-5519-4254-b946-226edc3bd7e4": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Scissors Lizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 899,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb382733-ff3d-43e2-9b1e-efa2f7c28173": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 893,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc70457a-34dc-48a1-8643-4a78c1e6f2d3": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Checks and Balances",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 838,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdb3998e-b4a1-4dd1-8e12-24579ec8938b": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Deadhead",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cfd1edbc-ea37-42c4-8fb9-deac011372b5": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mesa Chicken",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d01a114f-3349-4a62-bfad-0dc33b78a53f": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Cheese Stands Alone",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 909,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d15c6375-2e4e-47f7-88e1-d90794e7f724": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "B.F.M. (Big Furry Monster)",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 829,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d420010f-5389-4aa2-a5f8-d9631249679a": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashnod's Coupon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 827,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d957abcb-ba56-42b4-9316-f30ac821ecf9": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hurloon Wrangler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 870,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9b05428-d9f3-42ec-bef4-286f1ad06901": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 867,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc880e76-1e92-4af1-b89f-b5a2b60b86f0": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Bookie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 863,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd26c2a6-7b08-4de6-afbf-e34d321995ab": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ow",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 891,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e24d4fba-cf12-4ad3-bca3-6824dbc639af": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Censorship",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 835,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e35c66e0-0ca8-447f-b8d9-b03ce7ffaf7f": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Double Play",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 851,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e43ce658-12be-4eb2-b679-0aefea348de2": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Timmy, Power Gamer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e59e6414-62ac-427e-8e37-690ed401b4dd": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Free-Range Chicken",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8f90e34-3736-42ed-aade-e31247b3472d": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Double Cross",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e978fdf7-2243-49d0-b265-a3287f19b17d": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Krazy Kow",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 880,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea73a7ef-e9da-4d5b-aa4d-a953cbacd6c2": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spark Fiend",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea993e57-b72f-48f8-9132-0693f2e78ce4": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ricochet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 897,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebbdbd92-ec36-4fe9-b75d-13f55574db5e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Double Dip",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed8b3def-30ee-4dd2-9a25-ecf7d5663f96": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Double Deal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f386c088-fa37-4134-96bb-9fb784719101": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Contact Lenses",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 912,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ugl",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

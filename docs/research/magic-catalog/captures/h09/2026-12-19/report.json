@@ -1,0 +1,630 @@
+{
+  "browseEnabled": true,
+  "cardCount": 41,
+  "cards": {
+    "0122c2d9-7d4b-41a7-b39d-21b52e76e94e": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Might Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37067,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05e5de3c-e615-481a-a8f2-8300864d5e07": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Barbed Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37050,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c412d30-96bf-48fa-90a6-ba3e30aae6e5": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vivid Grove",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37083,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0db49f7f-1790-435a-a75a-59129fa1cf97": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Distant Melody",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37055,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f66aa7f-7043-4aeb-91da-ed155580e391": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crystalline Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37054,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "102ff1be-cc4a-4c43-9125-0e2699fb3e73": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Ziggurat",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37047,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17e5f194-5148-4991-9f75-750cb3e41c62": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37056,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2a50d5c6-8e9c-4950-8d8d-4aad0ce044cb": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Homing Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37064,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ffd66b5-08fe-416b-a680-2d98e9286b77": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sliver Overlord",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3df0c5b7-c24e-4a4e-b4c4-d46e1a708c4e": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gemhide Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43b794b5-4fd4-404a-813a-11020fab0ddc": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clot Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "486cfc00-9023-4286-bb76-fa45add2cc91": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Heartstone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a0bf9e6-c497-45bc-83e0-9f50ef424852": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spined Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "536c2bce-600f-43ce-9e6d-e6f4716c0309": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Metallic Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37066,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "542a8f0e-249e-4f07-86c0-7a7cfa8eab1d": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59e05b04-172b-4556-8984-a903cd7ac613": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aphetto Dredging",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37048,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dfbf5cb-ce19-4124-9dad-522809487faa": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rootbound Crag",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37073,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61e28b75-e228-450d-adff-f83db96e7186": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wild Pair",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37084,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a2f3f6f-3c41-446f-b3b0-f5059b153092": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Muscle Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "710d1f9d-ed1b-4134-bf28-7f6bdac9983e": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37068,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7142f9b7-3205-4f01-9174-0b48d52d90b2": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Quick Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37072,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "747d69d4-a7d4-4d6d-8f12-2366655c15d9": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hibernation Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37063,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75d4e080-f6a7-4be0-9191-306f55784bbe": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Amoeboid Changeling",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "812c6110-c825-48cd-ba40-ec8e9557f0e7": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necrotic Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37070,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85976808-b93e-44b3-96a3-103587548d22": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terramorphic Expanse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37079,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ae7319e-a12f-4e37-b184-0d15921ae72c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Frenzy Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37057,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90b3df6c-bddd-4680-b8e2-0f9698302f5e": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Victual Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37080,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "981af400-4293-4b90-9325-8cdc633c4ea8": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Heart Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad27f8cb-302b-411a-bb86-26ff4cabbd49": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37071,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aed60ac3-0374-432f-ab1b-478386b26da0": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vivid Creek",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37082,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bacc3f0e-1333-48e6-8d3d-64e3148694ac": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Virulent Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37081,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be17c49e-7634-4698-a2e4-7cd3068d9971": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fungus Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6dbe3ae-b48d-4186-afdd-95cd7d65a84e": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rupture Spire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc8da573-72fc-45fd-9024-24eca0804530": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spectral Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37076,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdab5cee-a90d-4b8b-b4d3-dd6fee87640d": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eed1b11e-ca86-4b1b-b989-3a59e5772099": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fury Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f20c1c1a-a964-40c7-8d74-2d08ff192bc3": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Armor Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37049,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2e23d03-9ee4-44c1-88d3-7708ef5b79c9": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Acidic Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f93e951a-ff0a-4629-b296-7cf3397bc583": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Winged Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37085,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa861228-5ceb-41f8-8ec0-9b96f1360271": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brood Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37051,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb802181-b550-43d1-a510-c46a5617cd97": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Coat of Arms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37053,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "h09",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

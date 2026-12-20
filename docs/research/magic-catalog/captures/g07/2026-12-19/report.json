@@ -1,0 +1,90 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "2c2d88dd-813a-4cd5-9a6a-ca6f80564078": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vindicate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38279,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68c1142a-58c1-4a8e-808b-d47a45abb76b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ravenous Baloth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38268,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75d4f6fc-c5cd-416c-aafd-19c2f2c0cd51": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Yawgmoth's Will",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38283,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c40e77eb-4363-4fd6-9f38-877d42e0f48c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cunning Wish",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38235,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3fd8bea-9fb2-4c28-b757-5b1dce091994": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Decree of Justice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38237,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g07",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

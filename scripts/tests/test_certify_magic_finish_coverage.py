@@ -95,7 +95,8 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
         self.assertEqual(len(protected["modelledTreatments"]), 31)
         self.assertEqual(protected["treatmentEntries"][NEO_RED]["qualifiers"], {"neonink": "red"})
         self.assertEqual(len(protected["derivedProducts"]), 2783)
-        self.assertEqual(len(protected["vendorHolds"]), 40)
+        self.assertEqual(len(protected["vendorHolds"]), 4)
+        self.assertEqual(len(protected["suppressedTreatments"]), 11)
 
     def test_require_protected_swift_tables_blocks_conflicts(self):
         protected = {
@@ -246,18 +247,194 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             self.assertEqual(replayed["sets"]["tst"]["cardCount"], 1)
             self.assertEqual(replayed["sets"]["tst"]["verdict"], "agree")
 
+    def test_double_sided_token_pair_skips_single_face_hold_when_capture_matches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            derived_doc = {
+                "entries": [
+                    {
+                        "printing": CARD_A,
+                        "pairedPrinting": CARD_B,
+                        "set": "tdst",
+                        "finish": "nonfoil",
+                        "rule": "doubleSidedToken",
+                        "productID": 777,
+                        "groupID": 30,
+                        "title": "Token A // Token B Double-sided Token",
+                        "vendorNumbers": ["1 // 2"],
+                    },
+                    {
+                        "printing": CARD_B,
+                        "pairedPrinting": CARD_A,
+                        "set": "tdst",
+                        "finish": "nonfoil",
+                        "rule": "doubleSidedToken",
+                        "productID": 777,
+                        "groupID": 30,
+                        "title": "Token A // Token B Double-sided Token",
+                        "vendorNumbers": ["1 // 2"],
+                    },
+                ]
+            }
+            derived_path = base / "derived.json"
+            derived_path.write_text(json.dumps(derived_doc), encoding="utf-8")
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "tdst", "name": "Test Tokens",
+                 "set_type": "token", "digital": False, "released_at": "2024-01-01", "tcgplayer_id": 30},
+            ]
+            cards = [
+                _card(CARD_A, "tdst", "Token A", "1", ("nonfoil",)),
+                _card(CARD_B, "tdst", "Token B", "2", ("nonfoil",)),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [{"groupId": 30, "categoryId": 1, "name": "Test Tokens"}]
+            products = {
+                30: [{"productId": 777, "groupId": 30, "name": "Token A // Token B Double-sided Token",
+                      "extendedData": [{"name": "Number", "value": "1 // 2"}]}],
+            }
+            prices = {
+                30: [{"productId": 777, "subTypeName": "Normal", "marketPrice": 0.5}],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                derived_path=derived_path,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["tdst"])
+            self.assertEqual(result["rows"], [])
+
+            # Drifted title/vendorNumbers must trigger vendorHold
+            drifted_doc = json.loads(json.dumps(derived_doc))
+            for entry in drifted_doc["entries"]:
+                entry["vendorNumbers"] = ["9 // 9"]
+            derived_path.write_text(json.dumps(drifted_doc), encoding="utf-8")
+            drifted_protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                derived_path=derived_path,
+                vendor_holds_path=empty_holds,
+            )
+            drifted = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=drifted_protected,
+            )
+            self.assertEqual(drifted["source"]["certifiableSets"], [])
+            reasons = {(r["identity"], r["reason"]) for r in drifted["rows"]}
+            self.assertEqual(reasons, {(CARD_A, "vendorHold"), (CARD_B, "vendorHold")})
+
+    def test_reviewed_treatment_overrides_suppress_only_cited_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+            overrides_path = base / "overrides.json"
+            overrides_path.write_text(json.dumps({
+                "schemaVersion": 1,
+                "decision": "Test suppression",
+                "sources": ["batch.json"],
+                "suppressions": [{
+                    "printing": CARD_A,
+                    "set": "plst",
+                    "collectorNumber": "M3C-286",
+                    "name": "Suppressed Card",
+                    "treatment": "ripplefoil",
+                    "reason": "Confirmed nonfoil only",
+                    "sources": ["source"],
+                }],
+            }), encoding="utf-8")
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "plst", "name": "The List",
+                 "set_type": "masters", "digital": False, "released_at": "2024-01-01", "tcgplayer_id": 40},
+            ]
+            cards = [
+                _card(CARD_A, "plst", "Suppressed Card", "M3C-286", ("nonfoil",),
+                      promo_types=["ripplefoil"], tcgplayer_id=401),
+                _card(CARD_B, "plst", "Uncited Card", "M3C-999", ("nonfoil",),
+                      promo_types=["ripplefoil"], tcgplayer_id=402),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [{"groupId": 40, "categoryId": 1, "name": "The List"}]
+            products = {
+                40: [
+                    {"productId": 401, "groupId": 40, "name": "Suppressed Card",
+                     "extendedData": [{"name": "Number", "value": "M3C-286"}]},
+                    {"productId": 402, "groupId": 40, "name": "Uncited Card",
+                     "extendedData": [{"name": "Number", "value": "M3C-999"}]},
+                ],
+            }
+            prices = {
+                40: [
+                    {"productId": 401, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 402, "subTypeName": "Normal", "marketPrice": 1.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=overrides_path,
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            conflicts = [r["identity"] for r in result["rows"] if r["reason"] == "treatmentFinishConflict"]
+            self.assertEqual(conflicts, [CARD_B])
+
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_csv = Path(tmp) / "holds.csv"
             rows = cert.export_vendor_holds_csv(out_csv, root=ROOT)
             swift_holds = cert.parse_vendor_holds_swift(ROOT / cert.DEFAULT_VENDOR_HOLDS)
-            self.assertEqual(len(rows), 40)
+            self.assertEqual(len(rows), 4)
             self.assertEqual({r["cardID"] for r in rows}, set(swift_holds))
             with out_csv.open(encoding="utf-8", newline="") as f:
                 reader = csv.DictReader(f)
                 self.assertEqual(reader.fieldnames, cert.CSV_COLUMNS)
                 parsed = list(reader)
-            self.assertEqual(len(parsed), 40)
+            self.assertEqual(len(parsed), 4)
             for item in parsed:
                 self.assertIsInstance(json.loads(item["candidates"]), list)
                 facts = json.loads(item["scryfallFacts"])

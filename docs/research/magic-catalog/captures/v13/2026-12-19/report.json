@@ -1,0 +1,315 @@
+{
+  "browseEnabled": true,
+  "cardCount": 20,
+  "cards": {
+    "1ca71fa1-c321-4ffb-b38d-b5c35be8bec6": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chainer's Edict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2672da84-92b0-41a9-afde-5f049aec506e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "293b5efe-3d3c-4543-bfc2-bac3e14986b8": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cruel Ultimatum",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70757,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b9942a3-39e6-4e2c-918d-0c2e2f456135": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, the Mind Sculptor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e48fe92-a2d7-49a8-a05d-6f032c532f14": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Impulse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a437d31-4288-4183-bc29-92ad26cc0b9c": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kessig Wolf Run",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c582edb-b78b-4aea-95c2-4284d4129574": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wall of Blossoms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f112edd-1d2f-45ad-aaeb-6c0934d24c1f": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Akroma's Vengeance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70759,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b966758-2377-4fce-a942-217d0869de80": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chameleon Colossus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74d29b3d-f588-431d-bf4e-f7215683ab39": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tangle Wire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9781b0d5-2ea0-49ed-ba8a-f61dbed840e0": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Green Sun's Zenith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98b4e60c-d2bc-4784-9dd5-76f97d6eec35": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fact or Fiction",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab107a7f-cafc-44a7-a58c-4d83acf8f99e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fyndhorn Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4fd3241-ac43-45fc-ac06-e441daee1b31": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Venser, Shaper Savant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc8add12-e02e-477d-b51d-d94d14923fd6": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gilded Lotus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd18a312-d5a4-456a-9bdc-9cd480c63c37": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swords to Plowshares",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2b88ff7-90c2-4a7e-aae5-2793833c2571": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Char",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d91bb516-f9b1-4efa-8e4f-a1dbacd19b61": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ink-Eyes, Servant of Oni",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e31071e1-1022-4a83-8f22-0d4fe13ac7d6": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thran Dynamo",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4089e6c-51eb-44c4-8395-68e43cbed93d": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hymn to Tourach",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70760,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

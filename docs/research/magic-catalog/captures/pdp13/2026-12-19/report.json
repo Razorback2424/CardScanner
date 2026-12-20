@@ -1,0 +1,60 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "3787d5c3-44dc-4d80-83dd-b1eb072baa82": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vampire Nocturnus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 72352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5bfcfb4e-1d1a-49b2-810c-cdcde29a3bcf": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra Avatar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 72351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa3fc5bf-f20c-47d3-8bbe-4c1c774074fb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Primordial Hydra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 72350,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdp13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

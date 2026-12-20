@@ -1,0 +1,151 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "10548126-2bac-435d-b7ee-cbfea97a40ea": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rite of Flame",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2dd80b9f-5c35-438b-ba52-da0e3e8ff781": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Young Pyromancer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c454a20-8ec8-41d9-b9c3-acaa510d050b": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fiery Confluence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c1a02f9-3ce7-46e9-8d0e-0d491bb13012": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cathartic Reunion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93c460dc-cef2-4345-b9b8-a774307ba2d6": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pyroblast",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aeffd6f6-0fee-4afc-9256-04099d9d41aa": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pyromancer Ascension",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7bbb911-9de2-455d-9677-e1004db65dbd": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chandra, Torch of Defiance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 210724,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1bf32c4-4f0d-4c50-b6e5-2e6a4456bd1d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Past in Flames",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 210726,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ss3",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

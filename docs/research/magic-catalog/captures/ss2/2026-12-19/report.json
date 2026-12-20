@@ -1,0 +1,151 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "206fd18a-f263-42cd-a77a-e40ae31a468a": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27946cc0-8278-4b45-8239-c22b5a57c40f": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shielded by Faith",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188995,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6eb1c64f-be2c-4033-913d-d8482a169509": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Martyr's Bond",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188992,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8532d72a-b2d2-49e1-85ea-35f4c91c6c8d": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Gideon Jura",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188991,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9aef2a48-07bb-44e4-943f-f62fdc384a81": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Worship",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188997,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9dccac19-a915-4189-beb8-5d279a15a54e": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blackblade Reforged",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188990,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd29035d-819f-43c4-a8fb-d056b1ccfe16": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rest in Peace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188994,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8f4c56b-76d1-4c1c-a9d6-383278de272d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "True Conviction",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 188996,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ss2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

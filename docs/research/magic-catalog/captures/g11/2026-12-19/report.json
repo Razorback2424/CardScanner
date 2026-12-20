@@ -1,0 +1,135 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "14266659-4f24-4489-be7d-57e05fc874a2": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Confidant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48134,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "298b410e-263e-4cb8-bc6d-309ecf3310d9": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Fire and Ice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 39031,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c7bb22c-55b0-43e1-b52c-8bb4e75daaf6": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Entomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 79288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78206620-db4a-44fb-b68c-fbbeaf2a9e24": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vendilion Clique",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 39332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af226b54-7cde-462a-b1c5-42dfef1c2ee6": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Crypt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd5157b8-07df-4aec-8ea6-792cd582598f": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Doubling Season",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e30ec0f5-5ce6-4498-abcb-8a116064ff3e": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Welder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc0d11d3-4d55-43a4-b59d-acc41aa671c5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bitterblossom",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 39331,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g11",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

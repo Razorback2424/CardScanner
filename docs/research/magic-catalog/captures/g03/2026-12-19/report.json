@@ -1,0 +1,60 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "3292ac2c-11cf-4fa1-aec5-5ce9a7ba2afb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Intuition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38251,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70364605-5f20-40e1-b18b-dec6d3d4d3aa": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Argothian Enchantress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37961,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c63ea5de-ac48-4c91-a2c6-758a8594bbb5": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Living Death",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38254,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g03",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

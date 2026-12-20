@@ -1,0 +1,105 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "077ab42e-2112-4ed6-8883-0039a34a3cec": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rabbit Battery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 483986,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73e50280-5202-43a8-9b80-14feaf0ea9fe": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arcbound Ravager",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 489669,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "885a4ac8-67ee-437c-9133-687be93ea117": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kwain, Itinerant Meddler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 489670,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9125314e-6d83-453e-9f0f-a3b674c1a5a7": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Food",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 483991,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4cc231e-7b86-4b64-a1d6-75aea64b85a0": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ethereal Armor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 489668,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7ad7dbd-fff5-4af9-a823-f9a09fa3dfd4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swiftfoot Boots",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 489671,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pl23",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

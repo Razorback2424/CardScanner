@@ -1,0 +1,312 @@
+{
+  "browseEnabled": true,
+  "cardCount": 19,
+  "cards": {
+    "04ab3fa9-13b2-42da-bdf7-1df93e4e3e08": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Second City",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616942,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05e9d580-5da2-4559-b611-870726c53791": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rograkh, Son of Rohgahh",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643119,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1445b61c-a105-4d4c-be42-5cbf7cd43f89": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sliver Hive",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 633052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20271e61-5f78-4b8d-a8c2-dc88a900033d": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scourge of Valkas",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649652,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24b23aef-6aca-4316-b904-76d4d1070e95": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The First Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 616939,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28f23108-0a1e-4406-9002-0bff20462e56": {
+      "collectorNumber": "1F",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Avacyn's Pilgrim",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 619687,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47fa71ec-18bd-4098-983b-f9ea59a9855a": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sokka, Bold Boomeranger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 656393,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4de700d8-2a0c-439e-b8c9-8663fa813ac7": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Ur-Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649653,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "527c262d-3315-4f7b-9f31-907f6656461c": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arcane Signet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 648212,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "548b1498-3dc0-4f0a-b183-24f66de10018": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "J. Jonah Jameson",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 651060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b0bb45b-1235-4b7a-8be7-f27cfda30838": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra the Benevolent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 616941,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6580f4f9-870b-4258-8dce-48c606b90a6c": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Bolt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6969ef4f-e27b-40fc-9558-c9281deae80c": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tifa Lockhart",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 638816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "719438b8-7b66-4f13-a568-80202365cc1a": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ugin, the Spirit Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 633051,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b2a86f5-15c0-4bf4-9591-b91681d83a7a": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "All-You-Can-Eat Buffet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 633077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c33afc48-c85e-42b7-aa00-22b0d36aaa09": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Yoshimaru, Ever Faithful",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 638804,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb91c551-8dde-4b07-bd8c-63aee651ac5e": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spaghetti Junction",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 649655,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7a7b817-90a3-4cb4-bbea-316f98ff0402": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swords to Plowshares",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef654617-02a2-4c2a-a5b7-06e8f47f2fd0": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ponder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 616938,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pf25",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

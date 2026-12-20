@@ -1,0 +1,90 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "412af58e-e46e-4346-aa25-6624f0c3d142": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74b109df-ce9e-4448-a5d5-3f53cf892731": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79fe9e5e-3ddc-4b15-81d5-9659cd087649": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90b3ef81-2c77-4355-afcb-7b419d4bcb2c": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5fce146-ac20-4fc2-ba5a-ab135c323d55": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21637,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pgru",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

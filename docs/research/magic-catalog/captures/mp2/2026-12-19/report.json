@@ -1,0 +1,825 @@
+{
+  "browseEnabled": true,
+  "cardCount": 54,
+  "cards": {
+    "0251408a-aa3c-45f6-8012-822355a6ec25": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Divert",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129563,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "026983a4-03ca-4812-b129-5ea523596942": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Force of Will",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129545,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07574b6a-de37-42a4-8584-2e3f440315be": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Opposition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e14c264-d2ce-414c-b2aa-4d3e1433d5a7": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Doomsday",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134906,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "122c819d-2b13-49af-92dc-af96d4de45de": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Capsize",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134901,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14a9cc52-a45b-4cde-8aff-d672b35c3118": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forbid",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14bd3d19-033e-41a7-8710-02b73ba0b4e4": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chain Lightning",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129538,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2bbcbe12-b615-47e6-8b6b-c59f92f16c3d": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129543,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "30053742-35e4-4ae0-a90e-d687a5f298d9": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sunder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3126d20f-1082-4ebc-b2fa-b12be3ba1bac": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129541,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34c9ef22-ea59-4bf6-b8b6-29e83e9a8e57": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avatar of Woe",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134898,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ab90299-547a-4538-a31c-f55afab10c50": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pact of Negation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f4a8acd-1d49-4fa7-a88e-83cfe741de89": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Counterbalance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129540,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4351bf97-0b9e-44a5-bb7c-1098a683b18d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wrath of God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129552,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "453d854c-5092-4e00-a388-499353f246c3": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rhonas the Indomitable",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 130058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "456b330e-5ff7-4192-bc6f-2f2b4654bee7": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Scarab God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 137121,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "466d6254-4d5c-4f66-a018-eb4a3ec1881c": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Entomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129564,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "547e80f7-7ec3-4c72-ad51-3245d429af3c": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blood Moon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134899,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57ebd0f2-3f5b-48ef-a530-ea6f667ee195": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bontu the Glorified",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 130066,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58bb576b-8ec9-49ed-bacb-d8b42ba2e787": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aven Mindcensor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129537,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b04f5e9-6728-45be-af2e-b2584cb67e1c": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Omniscience",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dd68790-cd9a-4527-8e53-798822ee2c6c": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mind Twist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129548,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "685dcf04-1453-4db5-b81b-9ef9a444ed71": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Armageddon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134897,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b34a328-8d6a-4baf-99de-c8b050b23e10": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diabolic Intent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129562,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6bcaa16c-4841-4962-88ca-b17175189e5c": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aggravated Assault",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129558,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d80f9af-e841-4d38-9136-367153fdd2a5": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Loyal Retainers",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129546,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "789196df-143d-4a60-a8e4-5bdcfdfd7ba8": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Through the Breach",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134918,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92874f7e-504f-4320-bc44-f626ddffe641": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Desolation Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9378ca0c-72b6-4020-8bb6-ea2b7581887a": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shatterstorm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "948bcca4-6e7a-4884-82f8-21926db8bdd5": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Attrition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129559,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96af17e0-91fa-4b99-8313-9dabea8685ea": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "No Mercy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134909,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97aeb745-5b98-4240-a1a8-861c06d616cc": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vindicate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129550,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2a384c1-a05f-4f00-bd77-f897d9819971": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cryptic Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129542,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9b037f1-3298-4ba8-92a8-0843f6e497d7": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Daze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129544,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3aa8c17-e37e-430e-a940-d016c4ab5852": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oketra the True",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 130052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc8475bd-bdd4-421c-ace7-c6262f7405ce": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Slaughter Pact",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd9a01b1-15a1-4590-8700-fbd4872c0bf9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Containment Priest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129561,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1a7890c-4b93-4181-900f-d95aeb6a8db3": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Extinction",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134908,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c916a119-9eee-440d-90ef-05ab35bf3fbe": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Damnation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134903,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cba0603a-37aa-47b5-bfda-6be2c0138f03": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Locust God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d64f89e7-a91b-4c67-bc64-8b6f03820a4d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Worship",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129551,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d827178a-dba3-4036-a0a8-50200d377d56": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Threads of Disloyalty",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da566bc8-6350-481d-99aa-9cea76da2a56": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Consecrated Sphinx",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129539,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbbf55bc-6bb3-458a-8cf0-1f603bb2acb3": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Austere Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129560,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2d85423-ebd8-4a6e-aedf-90e52f918764": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maelstrom Pulse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129547,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea24228f-da16-46eb-9dcf-a377286b6168": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stifle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129566,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea5ec419-8392-4f1b-9557-5404ba632bf1": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thoughtseize",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eef1f68a-b27c-4e81-9a3c-dccb86771bec": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spell Pierce",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129565,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef2d627d-60ec-4f68-bdfd-086841483b18": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kefnet the Mindful",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129893,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3653b53-1f68-4443-813f-58930f3c2715": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Scorpion God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134915,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4b586d8-3b8a-46ed-b2c3-b257bbbaf882": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Choke",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f582e3c3-c329-40bb-9ffb-c4812a7aedd5": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hazoret the Fervent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129729,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f6986173-56e2-41d8-9387-ab86721ed92e": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diabolic Edict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f84e0bcd-13f5-41c9-aa7b-06ef4cf8543a": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boil",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 134900,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "mp2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

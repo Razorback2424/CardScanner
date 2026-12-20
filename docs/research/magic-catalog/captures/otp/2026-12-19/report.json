@@ -1,0 +1,1375 @@
+{
+  "browseEnabled": true,
+  "cardCount": 80,
+  "cards": {
+    "016b0750-d48d-4b6e-ac9c-a7904371a914": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oko, Thief of Crowns",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544254,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "07fb25f7-1fb7-4c2a-abb8-adfb24860bce": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Siphon Insight",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d16af8d-4967-4244-8622-c6fa03ac739b": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Overwhelming Forces",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "117a70ac-ae6e-43ff-b210-c264bb8f11d2": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Anguished Unmaking",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544901,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "11cc603a-5d60-4959-a03f-e3dfbee4606b": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Surgical Extraction",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544865,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "170a06cd-501e-43c8-98e0-63ebd61cc0aa": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Skullcrack",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "183b321b-2214-42ba-a50a-54c15e3e8b77": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grindstone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544250,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "18cb625b-a41f-4f3b-8f56-257a3795aa8f": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Indomitable Creativity",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18d24d9a-a49e-4ce8-9158-03fe4cea39e2": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dust Bowl",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544242,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1995fed6-992f-4333-afa6-63d61cfdfa00": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pariah",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544871,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1cddae19-eb96-475c-9800-17ac57df4c0a": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fling",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d1aebf2-dd21-48b4-868f-f8fb164dcaae": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thoughtseize",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541262,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "2473bb43-4de4-402a-884b-42fd9fcadd7d": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bedevil",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544892,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "301f6df1-1b97-4a63-8043-8b97147b200b": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crime // Punishment",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541264,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "33ebd4c1-e7ea-4708-8b7c-c47ca6b63c22": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Drain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544249,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "3d98d6a5-36a0-441f-ac64-9d02b2dbb773": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Force of Vigor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544870,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41137be4-cfc2-40dc-873a-b9a63d0d8ea6": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Imp's Mischief",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4416de3b-ba68-44a9-843b-26743813c661": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Primal Command",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544887,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "442bb671-8b23-4e3b-bf39-18152a68887e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Journey to Nowhere",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544826,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4448d31e-faf4-4281-af48-4f638b939a62": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hypothesizzle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44fe86de-c131-41b2-a06a-827b4d374a6d": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Archmage's Charm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544881,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "454bb7c2-cb7b-4601-9f50-2d24e3ffe1c1": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Humiliate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b05cacb-1f62-46ca-90a0-202d4adcff2c": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Savage Smash",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c7f0ea5-a142-4157-b85d-ec49dd79adf6": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mana Drain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ddb33dd-a92a-4f71-bcb3-56678ef5e45d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mindbreak Trap",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544838,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f362332-3682-4638-bc8b-6984f48e3464": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Clear Shot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544248,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "507073ca-4f97-4fcb-b570-233f096bf0fd": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Buried in the Garden",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "539e00a6-6cb0-4960-8a45-52d70b575f5a": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cruel Ultimatum",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5447a777-769d-4773-ab64-31c67e310e15": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Unlicensed Hearse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544883,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54ee0802-62c1-46ac-907e-82ace59fbddb": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Decisive Denial",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "598f6fd1-51a3-4bb3-9696-911cd45367f9": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Void Rend",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e85d5db-ced3-406d-90d2-e506a9332468": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thoughtseize",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541261,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f48b1fe-175a-40bb-be21-84b5c768403e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leyline Binding",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "609c34f9-9f53-4773-a02b-517209024fc2": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reanimate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544888,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "659e8760-c7a8-445d-bfef-7cd445ea67c3": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Oko, Thief of Crowns",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544243,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65b007d5-d9da-4342-ba7e-4b5d8d79912b": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mindslaver",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66126f16-3d22-4d93-86c8-1800f1cfd22e": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Villainous Wealth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544831,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c776ca4-4950-4a27-8ce2-fbe534579d62": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Murder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544874,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d17cd3c-40a7-4df8-8687-c0eb94637c80": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leyline Binding",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544900,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "6d550bc9-2cb5-4947-a48d-2c92b5c72541": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Electrodominance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70afd040-59a8-491e-bd2a-92a12cda96dd": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Endless Detour",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544869,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8407c498-b972-49fe-b30a-a864c39ddc7a": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pest Infestation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544891,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84f71a16-915d-4b8e-8c39-cc46bcaa9de9": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Abrupt Decay",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "860f4304-38f1-4c2f-a122-2590619522fd": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hindering Light",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544822,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88941ed3-1cae-47ce-8ccb-938c5d0e767f": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Repulse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d6ecfd9-f126-411f-a7cb-99479302aa79": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mindslaver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544898,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "8eb4b155-ddde-465d-bd2e-3b7eb32bc052": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thornado",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544878,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92270719-352d-426f-b498-fbeaf8fd087b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fierce Retribution",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544834,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9857225a-3525-4e42-852c-6d2f7400e931": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mindbreak Trap",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544896,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "98c75555-8fe0-4902-a2c7-b807d95b71ab": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ionize",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f3261b6-4f5c-4cf0-a396-1d9397603602": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Skewer the Critics",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544873,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6166dde-22d8-4fd1-93f9-c4e7762ae2a0": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Decimate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544829,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa112736-7596-448a-be2f-0798acb3b2ee": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0870c73-bc83-44ac-a194-7455fcacadf0": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Overwhelming Forces",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544899,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "bb049418-44db-4f98-9d53-385c5cd0f5cc": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Detention Sphere",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544882,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd1db186-dd74-4e05-905c-34321fb3d641": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fractured Identity",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c03cc4a3-a526-4811-871e-290ae5bbe424": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Anguished Unmaking",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c127a3c8-be41-4135-8de6-c6331f4b880b": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fractured Identity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544893,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "c342bffb-3dcf-4f5a-9432-ff8f8e4cb26f": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Force of Vigor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544902,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "cbaaa9e0-e5d4-4ae1-8082-cc018eb1fe39": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Collective Defiance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce4bc5b7-233c-4076-8268-7f9bd346ec55": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crime // Punishment",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541263,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d06a1a70-aa26-4178-8486-e0a25c907cdb": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Heartless Pillage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544872,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d11a1ac4-b025-4bc7-a00f-5de04acefbf8": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Primal Might",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544889,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2bcfba6-fbd8-487c-8a89-2327c3d07870": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Essence Capture",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7cdccd8-13c0-49ab-9fc9-554e7897e782": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crackle with Power",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544864,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "defa687c-a064-4a7b-afa2-3c3ecdb5e13f": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Archive Trap",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544862,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e473db8a-ee0e-4753-aaab-76eda5808075": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Commandeer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544727,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e61f8b36-6ad2-4295-bd1d-7f9e90b23190": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tyrant's Scorn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8125bcb-b110-4705-b77d-0548aaac4c91": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Contagion Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544897,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "eb214fdf-edb1-49ab-8f98-dea62475f2fc": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Outlaws' Merriment",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544823,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebccedbd-558c-419d-a18f-8751afd937b2": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Terminal Agony",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0e2cc8c-9e2f-479b-9c47-ad3fd04d40f7": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Indomitable Creativity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544894,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "f1ec2b59-fbc5-464c-916c-b1accf29867d": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ride Down",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544833,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f21cca5c-dc1e-4e7c-9dab-218165f42b90": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Voidslime",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544886,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4a887d8-4afa-4551-9db2-dd90b95a68c0": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crackle with Power",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544895,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "f55e5aca-b6fe-4b2f-9943-568f4d1704ca": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Back for More",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544877,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5914135-d927-4d95-a4cd-85c871adaeee": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grindstone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544244,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fbd897e0-0f6b-4a35-9f33-a16d85ddfad8": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fell the Mighty",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc4b1507-7daa-4728-b79e-a9423dae6c57": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Vanishing Verse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544880,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe584bf8-cb71-42b5-b5c0-dea3fec79c9d": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Contagion Engine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 544825,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "otp",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

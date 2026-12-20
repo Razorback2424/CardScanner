@@ -1,0 +1,165 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "0df37cc8-3703-406a-adaf-ee0bb9d7aa61": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flooded Strand",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f470954-9bb4-44f9-a700-d28aaa778668": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Polluted Delta",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38267,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ffb39a7-02b0-416a-8e2b-3c4741cde1cd": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maze of Ith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38256,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b2bf78a-546a-4f77-85b2-a5ff8eec60b1": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Windswept Heath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38281,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "531e952f-6136-489e-b3c5-a533a4f9898f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38236,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62b5ee33-db0f-44f2-90f6-fb983b96b342": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodstained Mire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38233,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6af7133c-2c65-4977-9b72-c29985ec9d47": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wooded Foothills",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38282,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b5862b3-e62e-4539-ab57-6c8f1138ac5d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Survival of the Fittest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38273,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2d7235f-3716-4c1e-affd-19e57ca97788": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Burning Wish",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38234,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6228e16-72d4-4771-9e3f-a83ec856d315": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stifle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38271,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g09",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

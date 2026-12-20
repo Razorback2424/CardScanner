@@ -1,0 +1,151 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "3beb6fa5-44db-4056-b8ec-42547aa5581f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Command Tower",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ea495ff-33df-406b-98e3-5579e2158bbc": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bane of Progress",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f5bee0f-ebc8-4f41-91ee-4eed104ad980": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Seedborn Muse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ce5b167-df7a-499e-8dcc-7aec2e28b382": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Omnath, Locus of Mana",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221305,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d76d52c-7dd0-4d00-af84-fedae29590db": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a483778-b88b-473f-9217-7583e69b3e70": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sylvan Library",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "869118c9-1ebb-42a5-8020-d043ec653241": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Freyalise, Llanowar's Fury",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221304,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb6b6fbe-cb6f-4d0d-b3eb-f9629d6784b3": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Worldly Tutor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 221309,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "cc1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "5646ea19-0025-4f88-ad22-36968a1d3b89": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nightmare Moon // Princess Luna",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 200380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a4e07b3-b095-4335-b636-2d1c34c7db9b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Princess Twilight Sparkle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 200381,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ad30de4-8299-4252-99f9-866719ec047d": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rarity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 200382,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ptg",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

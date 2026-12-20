@@ -1,0 +1,285 @@
+{
+  "browseEnabled": true,
+  "cardCount": 18,
+  "cards": {
+    "03ac9b21-8c79-49ec-a0df-0fd22e4a0ed7": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rhystic Study",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67188,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "03c37c68-cccf-4309-80c5-828108b942a4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Decree of Pain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67183,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d5da41e-61a2-41fd-9d8e-83d51234cc71": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diaochan, Artful Beauty",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e18504b-33f7-4cdc-916e-858cf804d8b2": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mirari's Wake",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67186,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23ac8d69-dd92-43b2-b42b-a0ca97105f0e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kaalia of the Vast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3003d481-1b52-4aa9-bbdc-e948fbc8d49d": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sylvan Library",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67187,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41527ad3-cf03-42f3-8786-ff39c841a8c7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Desertion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67185,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47a832ae-0a8d-4710-8341-a1b3e3dbf763": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scroll Rack",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67189,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b573ef7-4fce-44d6-91ec-48a62be8d21c": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Loyal Retainers",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67180,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72ddec79-76aa-4c9d-8961-ce9004e0dfa2": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duplicant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67181,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "754994fa-cb29-487e-8772-1aa697716b35": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maelstrom Wanderer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67177,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c2d4e3e-2c4c-41ec-9e0b-4c70a6bdbdfd": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlair Spider",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67182,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96bddc7e-6dab-4ea8-a474-ed9b28ff1457": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Mimeoplasm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67175,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad3b9760-4bc7-4e69-8795-ff9abba11162": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vela the Night-Clad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67178,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf5dafb0-4fb1-470d-85ce-88f3ae32340b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Command Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d5f1e96a-9fa0-4a76-962d-9dcde253172f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Edric, Spymaster of Trest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f690eaac-11ce-4588-859e-5152b4b06b5b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chaos Warp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67184,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fdac5c59-f148-4037-8cf3-30a09ba8339c": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mind's Eye",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67190,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "cm1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

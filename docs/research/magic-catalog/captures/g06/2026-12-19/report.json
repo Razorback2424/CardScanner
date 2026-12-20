@@ -1,0 +1,75 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "00c1c7c9-ca58-465a-9001-05e1c7baa51a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grim Lavamancer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0ab545ad-5690-48f4-8d5e-7a06cfe8fc7c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Exalted Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38240,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ccb3e75-dc82-4dab-be96-38da1c3f20e6": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pernicious Deed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff33040f-08b3-4229-a543-d65610c25257": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Meddling Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38257,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g06",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,255 @@
+{
+  "browseEnabled": true,
+  "cardCount": 16,
+  "cards": {
+    "01007d7f-e29b-49d5-bc60-44b2fb77ed3d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Air Servant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ff4b431-3ca6-436f-aa44-911174538e04": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oakenform",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e28d7bb-4520-4cf4-85c9-c56f5da40d82": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sengir Vampire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41eaedf2-38be-4825-a711-3cc0f7659ae3": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Borderland Marauder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44a93838-caea-41da-bf00-163b40cfb758": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aegis Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8363865b-23f9-4cca-beb4-a5d467caff4c": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mind Rot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8752c1db-b924-4dda-8b71-4c254d0ef2de": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98485e9e-dbac-44dd-a446-ef3ef81830c1": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Walking Corpse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b434a60-0875-47f4-a626-2c9bfa3c9b3b": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cone of Flame",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afc8ec11-78cc-438f-9e49-50089fd247e6": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nightmare",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8017c06-82ea-4661-b422-e5b9089842e2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Disperse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca25d8fe-93b3-4d2c-96df-ca6e4f528543": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shivan Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6794f92-1895-41fe-931f-42b0744e9f2e": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soul of the Harvest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da35e1ce-cbfa-499d-b4e0-5857b1587506": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sphinx of Magosi",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e90aaa61-3281-4e8f-9eb3-548896d0c14d": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Incremental Growth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e944e39b-5268-47c0-8b09-2e666315e209": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marked by Honor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116786,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "w16",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

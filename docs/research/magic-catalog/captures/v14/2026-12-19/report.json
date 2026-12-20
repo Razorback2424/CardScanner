@@ -1,0 +1,240 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "1fe36d82-e59e-41f1-ab71-90c7336a28ff": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Decree of Annihilation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ed0d87b-1ce8-452b-9558-fa1923407f16": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cataclysm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50845867-20a7-433c-b97e-081276bc739f": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Martial Coup",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "63e00d79-cc6c-41ad-ab2c-0a6596e0e5b7": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Armageddon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fecf6d4-faa8-4d55-97a8-e05eca1d384f": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Virtue's Ruin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92305,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c353e83-4b63-4bc6-b029-273d2eca1f75": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Upheaval",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92304,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d2542e7-70b0-4feb-831d-fa610d8f33c7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Child of Alara",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fecd098-bbf2-44f1-b9f1-7b93ea660880": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Firespout",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92300,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98890cd7-ebd5-4fea-814e-4f612abfe3a5": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wrath of God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c91aca0c-677f-4ad3-9c32-049cd5d49a54": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Living Death",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf9d6522-567d-4357-a5de-25eaf8e9cac3": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fracturing Gust",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92301,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1392e68-fe1e-400f-9412-9ae11079b08c": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rolling Earthquake",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dda84c94-bc11-4af6-9fa0-a5af5c8c1d30": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terminus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92303,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec94adb9-277a-4237-b8ca-ad2f52a1d832": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smokestack",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92302,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "edb86d0d-e6cf-4988-a03e-26d52d78d929": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Burning of Xinye",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92296,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

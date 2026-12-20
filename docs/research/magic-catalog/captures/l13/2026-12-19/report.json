@@ -1,0 +1,75 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "3fb27481-e7c8-43e3-a1f1-06dcffb70154": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 108436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50c4f43e-ed03-43de-8ff1-2d4431c1684a": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sliver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78526,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75e49715-e5b6-475d-ab50-ddc5ff729c11": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82612,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d651b974-24f2-4c5d-a3bc-94b802b3b90c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78444,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "l13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,135 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "33c43f38-aa5f-47ec-8f09-1e722a0df698": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Commander's Sphere",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 166623,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "473d37d1-1829-47d2-99d4-ed9916520c16": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rhystic Study",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185032,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c679459-939a-4040-b6a3-e02a11f4071c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Merchant Scroll",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 166624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "891e5193-b512-4fbe-b939-2da6c5c19889": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Food Chain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185031,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2baad7e-980b-4e4a-a1d1-3f6456b8baab": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Teferi's Protection",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 179077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2eb3841-9c32-4886-8664-30378b9ac316": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Atlantis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 179078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0340198-d696-4e60-96eb-086cdd17a9f6": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nin, the Pain Artist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 170593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9ab4647-e025-4a63-b2c1-a90541ab17d1": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vampiric Tutor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 170592,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "j18",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

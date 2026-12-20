@@ -1,0 +1,180 @@
+{
+  "browseEnabled": true,
+  "cardCount": 11,
+  "cards": {
+    "01230f9e-9d35-47a5-bd96-2cf584b439e3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pillage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38020,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17d36674-2598-4df2-b9f3-0224ae08d37d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37991,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f04144b-5943-4d24-8a1a-ff5009322fd7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Uktabi Orangutan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38044,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4be19a74-09c3-4eb3-ba77-3e7700779cde": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38014,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d682f2d-cefa-451f-b58c-2d3c96de23f8": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Enlightened Tutor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37982,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "632fd85f-036f-48ef-8b3a-36f3d14f4dce": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stupor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38034,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7da9157-fdb6-477f-a605-5ee325410fda": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37978,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4311e22-d106-456a-9d81-6d6c6fbee9a7": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38000,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d453e952-0b24-4b95-849c-25fecc9c683d": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38023,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e44f31c6-8837-4659-98b8-98206f18cf92": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38037,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc9a7c57-bc83-4965-b670-144a0019b466": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chill",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37970,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal00",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "0640c256-ef99-476a-95e1-31368472647e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Frost Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17ac2bff-f570-4955-a8d4-7e12d616dd8b": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inferno Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6a86111-3556-43a0-b034-2bc9bd8c3230": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grave Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72347,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdp12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

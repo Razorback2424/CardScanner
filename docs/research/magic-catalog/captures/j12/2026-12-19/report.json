@@ -1,0 +1,150 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "02b642ff-eb7d-4c10-9d5b-477af2e52e59": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Noble Hierarch",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "387e7f85-cdd0-42ad-9205-1932fa0c8230": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Xiahou Dun, the One-Eyed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ff4de87-f871-4edc-9abb-b91053195bac": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sneak Attack",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58134,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7393a74a-5bf4-468f-a40e-3ad1b99bb701": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flusterstorm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57648,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9743a8f4-8eea-49c1-b533-b2aa40152260": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karmic Guide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a10140e7-90a2-49fa-b47e-61214e35f9b8": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Command Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d22437d0-b6e1-4175-b4bb-c2d67141ac84": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Light and Shadow",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da940567-0585-45c5-89b4-fbdaf39192ec": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karakas",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f27302e5-70eb-4c7a-a758-f37a6af98e12": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Centaur",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78477,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "j12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,355 @@
+{
+  "browseEnabled": true,
+  "cardCount": 20,
+  "cards": {
+    "108033ab-e9d0-4510-9075-f28c3044629c": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arcbound Ravager",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679208,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "19545db3-8be5-41e5-8d13-dec4f96fe624": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Undercity Sewers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679230,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24db0362-fb1a-4ab4-9922-c4db4b0ca6e1": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Conqueror's Flail",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679209,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f631a24-4d71-400c-a58d-ae91e193db2e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Trouble in Pairs",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679072,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "402e538f-c8f9-4fb7-9a9f-f9c75c9ca97f": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cytoplast Manipulator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679096,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "443b0960-a490-4287-80d9-2bfa0bdbea51": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Metallic Mimic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679210,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49c8b2ed-95bf-4a85-a0d7-6d7c01fc086d": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Underworld Breach",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679234,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ddaccfb-52e5-4448-8273-797cff31db2b": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Umezawa's Jitte",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679213,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6873a1d1-b1bc-4ed6-a734-0e35fd8dbc8e": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ashcoat of the Shadow Swarm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679117,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c6aca69-1624-420f-b83e-290a2c38291e": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plague of Vermin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679118,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d9681a6-1c22-41ee-8437-22baafbf8e4b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "All Will Be One",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679138,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83a8bff9-cf74-40d6-87c5-0c2a33cdaed0": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Waves of Aggression",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679195,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8bb0a0cf-5b04-4d68-bf7a-7131ae50d06b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brainstorm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679095,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c2d6fde-5c3b-48c3-828c-832f00570824": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Doubling Season",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90de17d0-1783-48f3-8aef-0b85df6da730": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shadowspear",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679211,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae0397e7-796b-412b-afec-d22759b610db": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679070,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af0d7cb4-aaac-4dbd-9daa-622342e33388": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Sinew and Steel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679212,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d042bcf5-476e-4994-bec5-831b6b84d74e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Silverclad Ferocidons",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679139,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4291f04-2f94-483f-93f6-db313ecffabf": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Teleportation Circle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679071,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7843a8a-a8d8-4236-a05d-287fad0a74b1": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rhythm of the Wild",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679194,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pza",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

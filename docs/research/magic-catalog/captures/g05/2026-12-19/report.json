@@ -1,0 +1,75 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "1a5b855b-f391-4963-a3d9-47880e084a7f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38270,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "397d5e83-0634-4312-aa95-9f3cf928533c": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mishra's Factory",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38260,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b825eb24-751c-438a-a058-e08a17a30894": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gemstone Mine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38243,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eea5640f-2f6e-485d-bd4c-4c4f9a29afc0": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Regrowth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38269,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g05",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

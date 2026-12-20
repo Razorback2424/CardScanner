@@ -1,0 +1,45 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "2c275a5f-ec89-4d0c-9183-cd657051fb5c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soul of Zendikar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91648,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7649b77-486e-45e4-87c7-a1e6c8e652af": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soul of Ravnica",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92835,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdp15",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

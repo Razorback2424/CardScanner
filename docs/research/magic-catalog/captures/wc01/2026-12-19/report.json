@@ -1,0 +1,2085 @@
+{
+  "browseEnabled": false,
+  "cardCount": 138,
+  "cards": {
+    "006a2cce-dd8f-47d5-aedd-135e51ecfa23": {
+      "collectorNumber": "jt0a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jan Tomcani Bio",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165083,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "09bf63e1-fe77-4d5e-b557-13eecfbc42b4": {
+      "collectorNumber": "jt348",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165081,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a3034f2-a4dc-42f3-8e68-9407dabad540": {
+      "collectorNumber": "jt191",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kavu Chameleon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165087,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a76d227-c899-409f-a01b-d3ca16b56ddc": {
+      "collectorNumber": "ar128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fire // Ice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165042,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d653d65-46e4-4b08-b72f-716b9fc8b8fe": {
+      "collectorNumber": "ab94sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Prodigal Sorcerer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165024,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d714006-281a-448a-ac69-9d3ecbaccfac": {
+      "collectorNumber": "tvdl154sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Persecute",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "160479a6-e18e-4728-84ca-d9f3a72f48ff": {
+      "collectorNumber": "tvdl345",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sulfurous Springs",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17dcc79a-ca76-463a-a9ac-3b5ea60aaaca": {
+      "collectorNumber": "jt336",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Karplusan Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165085,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17fefdc7-2f7c-4a63-8683-3dff21b4bb76": {
+      "collectorNumber": "ar336",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "180fa82e-9e25-4a9c-b9a7-3e1dffaaa5ea": {
+      "collectorNumber": "ab69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165002,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "192ac805-deb4-4275-8473-01b5abb7b385": {
+      "collectorNumber": "jt349a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165079,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b82c807-dbda-42b3-a1a1-0c4ef72f1683": {
+      "collectorNumber": "ab335a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165012,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2184c71a-b944-490e-ae2e-539bac3c0e57": {
+      "collectorNumber": "ab336",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165006,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2472bfbc-ab29-455d-8ce4-7faa2cd33abc": {
+      "collectorNumber": "jt343",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165091,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "249a844d-0e93-4ee0-abb5-c69bce2d6708": {
+      "collectorNumber": "jt345",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sulfurous Springs",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165096,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2593e33c-9f54-4929-b256-41ce954e9612": {
+      "collectorNumber": "tvdl170",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vendetta",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164404,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b3a671c-8b0b-45ea-9d65-095c19174e88": {
+      "collectorNumber": "ab338",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165014,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b9006f6-a436-49d9-bb6a-886093e92cf5": {
+      "collectorNumber": "jt246",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fires of Yavimaya",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165073,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2cf4d911-6aad-4007-9735-40d125496aec": {
+      "collectorNumber": "tvdl341",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2dcdcb91-bf08-4f40-9391-2824e905d5d4": {
+      "collectorNumber": "ab336a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165011,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e3019bf-c69e-4c61-b3d1-a8c4967031bb": {
+      "collectorNumber": "jt348a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165082,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e95799c-cedb-41d3-8879-97769cb8fe9b": {
+      "collectorNumber": "tvdl119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plague Spitter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31aca3b5-228f-4020-9f4a-60ffe8023fbb": {
+      "collectorNumber": "tvdl97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Crypt Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31e6cb6c-0055-4799-b96a-31c9c6337be4": {
+      "collectorNumber": "ab59sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mana Maze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165019,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32feab58-73c4-4cb3-a698-80623baeedc0": {
+      "collectorNumber": "ar149",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nether Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165053,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34fa98a0-5dce-4914-a827-964c4a596ed5": {
+      "collectorNumber": "jt328",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165076,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3513d5d3-7e88-4f5d-927f-1e67eb18e58e": {
+      "collectorNumber": "0",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "2001 World Championships Ad",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37a3fec5-d3ee-4822-8e5b-63264edd0302": {
+      "collectorNumber": "jt178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Rage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165100,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39180d5d-9e76-4ea3-a906-aeb28974e7a6": {
+      "collectorNumber": "ab335b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165007,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a66dc1f-a379-4d8f-ae00-f2cff5edfa9c": {
+      "collectorNumber": "tvdl209sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pyroclasm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e1fef54-5665-480d-ad3d-e5490a6853e4": {
+      "collectorNumber": "ab0a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Alex Borteh Bio",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164999,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "423af054-c57e-4b2f-9019-c663734b96b7": {
+      "collectorNumber": "ab92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Opposition",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165023,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44a3a729-f8bd-47e1-b5b7-8931316f7ed2": {
+      "collectorNumber": "ar128sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tsabo's Assassin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44c455b1-7cd7-45e6-aa4b-6aab16b64861": {
+      "collectorNumber": "ar326",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Salt Marsh",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165056,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4652c51c-881f-4732-872d-17f60847ef29": {
+      "collectorNumber": "ar67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165036,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47c4fa0e-cfd8-416a-8d88-9bd0791e7f5d": {
+      "collectorNumber": "tvdl348",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "483324e1-a5da-45b3-8f25-478f0ae3f08c": {
+      "collectorNumber": "tvdl128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Terminate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164401,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4968c2db-f817-4156-9942-bc1b25ff6182": {
+      "collectorNumber": "ar255sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lobotomy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165051,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b6211ac-ffbf-4d89-84a5-2b60a344d51e": {
+      "collectorNumber": "ab90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merfolk of the Pearl Trident",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165021,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4dab8252-5f15-4b83-a167-039ad64c95e4": {
+      "collectorNumber": "tvdl339a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ee1fe3a-8a5c-4198-b352-9958bc75e364": {
+      "collectorNumber": "ar337",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165044,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f058a5c-b9fd-4b3c-908f-41a2a4f788fa": {
+      "collectorNumber": "ar335",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165043,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5052be7a-01cf-4f9e-bf63-dab56214ea69": {
+      "collectorNumber": "ab87sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Misdirection",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165022,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52b46846-a320-4b82-a440-f96c84426938": {
+      "collectorNumber": "tvdl51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Phyrexian Scuta",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5323b7eb-976b-49fa-bc95-53337b43f9a3": {
+      "collectorNumber": "ab67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165001,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53d2b46e-4762-4496-994c-dab421f74a40": {
+      "collectorNumber": "tvdl330",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urborg Volcano",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164402,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "547f2f4a-c611-44d9-9f2c-83435a75c29d": {
+      "collectorNumber": "ar345",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sulfurous Springs",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5762354f-5623-4d2b-83b0-299ce1419aea": {
+      "collectorNumber": "tvdl60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flametongue Kavu",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "592a619f-1236-4085-b7e1-c093ce13f1a4": {
+      "collectorNumber": "ab333",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165015,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a813c2d-6a20-4a9b-b437-42ed963b1d9f": {
+      "collectorNumber": "jt60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flametongue Kavu",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ad6a1db-ddba-4fbd-81e7-c59e78fc6d68": {
+      "collectorNumber": "tvdl324",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rishadan Port",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d24dd92-c20c-4969-bc42-e301bc43ffa3": {
+      "collectorNumber": "ab87bsb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wash Out",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165030,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d3b9039-ffd0-4265-9854-9c722c88a40f": {
+      "collectorNumber": "jt343a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165090,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6268e570-5dd8-45ed-a3dc-387377410d26": {
+      "collectorNumber": "ar282",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Undermine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "67f1746f-4f15-48da-9de7-3dd62811afdb": {
+      "collectorNumber": "tvdl0a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tom van de Logt Bio (2001)",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6949fe68-f895-4c91-945c-8e473a6de2bf": {
+      "collectorNumber": "jt324",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rishadan Port",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165093,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b26fa12-82b3-4fa8-807e-12dd53ce7758": {
+      "collectorNumber": "jt75sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thunderscape Battlemage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165099,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b667700-9ea2-42cb-8d79-423272dd46b9": {
+      "collectorNumber": "ab89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merfolk Looter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165020,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e2ff7a5-ddd4-4581-93ea-2069a2d0dedf": {
+      "collectorNumber": "ar64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Opt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165054,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7059baa6-351a-42ec-966f-5741cfcd6371": {
+      "collectorNumber": "ab334",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165009,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70c60105-d32e-4e53-b408-aeba336d8e24": {
+      "collectorNumber": "ar338",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "712aff1a-a816-4f0c-9bbe-41f94f504614": {
+      "collectorNumber": "jt141",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Llanowar Wastes",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 189743,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72dbb928-fa14-4c91-b9d9-ed3787309fc9": {
+      "collectorNumber": "tvdl347",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7345b088-b89e-45b5-82ce-77985eeff174": {
+      "collectorNumber": "ar317",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tsabo's Web",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165063,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74c5f897-9ff9-4fdf-9820-45a61e5dce75": {
+      "collectorNumber": "jt156sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Obliterate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165092,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75a4cad2-4367-4084-8fe5-f85e49ca828d": {
+      "collectorNumber": "jt231",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Birds of Paradise",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165068,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "771e021b-7ef8-46c3-9545-1f625d38d1e6": {
+      "collectorNumber": "ar0b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Antoine Ruel Decklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165034,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "784badd7-9803-49b8-a675-aa34dcf267d6": {
+      "collectorNumber": "tvdl101sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Scoria Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "794b8b40-8cab-413d-8638-011bf769f2e2": {
+      "collectorNumber": "jt329",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d583168-33f4-4a2b-9f9e-117050debb76": {
+      "collectorNumber": "jt102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blastoderm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f9df5cb-af3f-42b1-b88d-1747e020e6c9": {
+      "collectorNumber": "ar350",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Underground River",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165064,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "80a372c6-cc5e-44f4-afab-2fd56aa79920": {
+      "collectorNumber": "tvdl343b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81c49cb2-ceb4-41e0-b3a6-d7820a01c92c": {
+      "collectorNumber": "tvdl337",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8210d0bb-1309-4de2-bd46-58759c72158f": {
+      "collectorNumber": "jt337",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165089,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "841b28eb-e16b-434e-aaaa-6a5ae8bccc19": {
+      "collectorNumber": "jt128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fire // Ice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165072,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85bb785b-c91c-4ae0-9775-bee39ec132eb": {
+      "collectorNumber": "ab319",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Static Orb",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165026,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86c015cf-3daa-40f6-9416-06678fa2800d": {
+      "collectorNumber": "ar99",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Crosis's Charm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165037,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88b9281b-471a-4491-84bb-dbdd48f71393": {
+      "collectorNumber": "jt94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thornscape Battlemage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165098,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a2d0438-6681-40e4-8786-04af3d4a169a": {
+      "collectorNumber": "ar336a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165049,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e2e0a15-59c8-408a-aa0b-1334d51562ec": {
+      "collectorNumber": "ar330",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urborg Volcano",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165066,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f0fa40d-c6a6-4e2a-9121-4ea6fc8ed5d5": {
+      "collectorNumber": "jt349",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "913e6724-4860-4795-a079-f8141e25f225": {
+      "collectorNumber": "jt347",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165080,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "922768fa-b765-4c5e-8f2b-ec7f2c4bbd46": {
+      "collectorNumber": "ab85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vodalian Merchant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165029,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "928c1db7-67f9-4dea-b4c0-1821b1f91bbb": {
+      "collectorNumber": "ab83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lord of Atlantis",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165018,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93ebc493-451e-495a-8e1e-b972d0abf4c4": {
+      "collectorNumber": "jt113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling Burst",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165094,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9597cfb4-f1ed-44ce-bb9c-cf80368546be": {
+      "collectorNumber": "ab0b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Alex Borteh Decklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165000,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96e0e3f9-6742-48cd-b042-ff8be70bbdb1": {
+      "collectorNumber": "ar142",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shivan Reef",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165057,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "987f9d85-c528-4c3c-8c9f-5bfdffb035e7": {
+      "collectorNumber": "ab72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Darting Merfolk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165003,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b4e9e76-677c-479a-949e-d7e47372bc58": {
+      "collectorNumber": "tvdl0b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tom van de Logt Decklist (2001)",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b9af958-19e1-40a3-a06d-cf0c87655f07": {
+      "collectorNumber": "ab78sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Teferi's Response",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165027,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d4f3fc5-eb10-4b50-8a56-8ef7dc7c3db3": {
+      "collectorNumber": "tvdl47sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Phyrexian Arena",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2722f0b-db7d-423a-a91d-c72ef595cc32": {
+      "collectorNumber": "ab337",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165010,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3a5521a-f9c3-4996-af49-98aaf82afc04": {
+      "collectorNumber": "ar334",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165048,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a4369a59-5a39-40f7-b97b-763b575203aa": {
+      "collectorNumber": "ab337a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165013,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a64934a3-7eba-4a31-9e7a-dc3e8815d46c": {
+      "collectorNumber": "ab332",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165016,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa0e9a0c-7d89-4dde-88c3-130fb4d41fb7": {
+      "collectorNumber": "ar209sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pyroclasm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165055,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab17d1ce-cc32-408d-8cd9-fe5a83b76b8c": {
+      "collectorNumber": "tvdl236",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blazing Specter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae058377-bf24-47a3-bb03-a98b5e0eabc3": {
+      "collectorNumber": "ar78sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Teferi's Response",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afbccd46-3c9f-4f70-8afd-d8b459ca01b6": {
+      "collectorNumber": "tvdl169",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skizzik",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 189748,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b044bf62-5e59-4c58-ab9e-02666459c9c5": {
+      "collectorNumber": "ab30sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rushing River",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165025,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b37d944e-89e7-4b68-b808-2e6d4a45e72e": {
+      "collectorNumber": "tvdl178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Rage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164403,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc126f6b-1118-4021-96ef-e547bde565ce": {
+      "collectorNumber": "jt327",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "City of Brass",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165071,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6d58c0f-8107-4ddf-8a9a-bd2e5d58d709": {
+      "collectorNumber": "ar131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165039,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c815745d-936b-44af-8c39-361b5db58923": {
+      "collectorNumber": "ab82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gush",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165004,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8748a46-7de5-4c7d-84a9-6cf2e8a5c78a": {
+      "collectorNumber": "jt177sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blood Oath",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165070,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca16326b-5405-4698-9cd6-b5dcc7ead788": {
+      "collectorNumber": "tvdl60sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flametongue Kavu",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb715851-cbc7-4891-9e54-3c733906c3db": {
+      "collectorNumber": "ar131sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165038,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce70fbc1-eb96-449b-bc3c-53dc5eb7f3d3": {
+      "collectorNumber": "tvdl343",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce956487-639e-49ea-a48a-e168322398dd": {
+      "collectorNumber": "jt121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spiritmonger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165095,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cedd799e-514f-4f63-a48f-a505eaf88665": {
+      "collectorNumber": "ar57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fact or Fiction",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165041,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d05931df-97e7-4d04-b5a9-4db3ff6a109f": {
+      "collectorNumber": "ar178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Urza's Rage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165067,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d134fdda-a3b7-4379-960a-8d1dd499f335": {
+      "collectorNumber": "tvdl342",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3455a72-c3c1-45a8-9bb7-c7c9e1c83ed0": {
+      "collectorNumber": "jt253",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Llanowar Elves",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165088,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3c3dfbe-b520-42fb-af03-bc6c15f7ba92": {
+      "collectorNumber": "tvdl97sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Crypt Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7e00b12-ffb5-458b-8f32-4a320e5fe888": {
+      "collectorNumber": "00",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blank Card",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "daed0e25-fdfb-410f-81d1-f79fc9a35e3c": {
+      "collectorNumber": "jt213sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tangle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165097,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db0b7cc4-fcc1-4c14-82c2-e2b3709baa2e": {
+      "collectorNumber": "tvdl131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd3ccfc6-d642-4ca1-8cab-9178ea51d058": {
+      "collectorNumber": "ar26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Accumulated Knowledge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165032,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "debd377d-b269-4a6b-a3d3-c8ca4a93859d": {
+      "collectorNumber": "ab79sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hibernation",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165005,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df50a901-d362-4144-8994-0f1cb71e1f08": {
+      "collectorNumber": "tvdl91sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Addle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df7718fe-0137-4b0d-95cc-f02813f9d970": {
+      "collectorNumber": "jt191sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kavu Chameleon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165086,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0fbcf00-be89-472e-af7d-495c4550d10d": {
+      "collectorNumber": "ar335b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165050,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2140fd0-4367-4ac6-b42c-7041b9f1d92e": {
+      "collectorNumber": "ab338a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165017,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2ffc06e-fed9-4241-9fa5-0d11858765a6": {
+      "collectorNumber": "jt0b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jan Tomcani Decklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165084,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7f4f2d8-22fe-42a6-8a18-7ac1d4b1d637": {
+      "collectorNumber": "ar133sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Engineered Plague",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165040,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e81e9cef-9c13-4c0d-9590-f7f2899e0320": {
+      "collectorNumber": "ar293",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spite // Malice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e86415a6-fd4c-4f04-ab0f-685ef062245a": {
+      "collectorNumber": "ab114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Waterfront Bouncer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165031,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea674ba3-71a9-4955-b9d7-d1fa97eff18c": {
+      "collectorNumber": "ar129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tsabo's Decree",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec4fb462-9226-43cb-862f-7467762e6c8b": {
+      "collectorNumber": "ar69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165035,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eeacc55d-d548-498a-8bc6-ac1ddcade841": {
+      "collectorNumber": "jt347a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1cc5242-5263-4c94-85dd-1355d354418c": {
+      "collectorNumber": "ab108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thwart",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165028,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f398f676-f079-44b9-a6c4-5a9d5dd6bbdc": {
+      "collectorNumber": "ab335",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165008,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f564f0da-db47-4552-be85-c29297809c7d": {
+      "collectorNumber": "ar307sb",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Meekstone",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7919aa3-044d-42b2-800f-a6e3226efe77": {
+      "collectorNumber": "ar335a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165047,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc10a108-dd8f-4dd5-9189-27a009bad1e3": {
+      "collectorNumber": "tvdl129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc807868-bf6f-4d62-8ca3-51ec6c507df7": {
+      "collectorNumber": "jt177sba",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Boil",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 189739,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe3fbedf-fe21-4b19-b383-20d986ea2117": {
+      "collectorNumber": "ar0a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Antoine Ruel Bio",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 165033,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff6e4fd4-ca86-420b-b731-22d417a55b29": {
+      "collectorNumber": "tvdl339",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164332,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "wc01",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

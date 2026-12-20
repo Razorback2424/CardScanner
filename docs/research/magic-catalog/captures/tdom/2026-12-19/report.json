@@ -1,0 +1,255 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "0b425bdc-b3d5-4825-9f97-a00e2d932438": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b527bcd-0d37-495a-8457-8123388056b9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d33b752-c806-4932-ae0a-46f00ed937de": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nightmare Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164759,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5371de1b-db33-4db4-a518-e35c71aa72b7": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164766,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73b858b5-803b-4bcf-99d6-8c20c8b37f07": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164760,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74791ac4-7297-4731-aff8-20130da8b4b7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cleric",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c0cdb0d-f720-4ed2-af08-ced9b54f6702": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Karox Bladewing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fcdb224-d4b3-4d99-abea-467def65ef42": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jaya Ballard Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164772,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b9cc37a-b9c3-40c2-a3e4-abfec86e199b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a49da8fe-559f-4c34-b904-c285188fb98d": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164768,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b82ac152-5df1-46c9-98e9-ad5585f7e799": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Teferi, Hero of Dominaria Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164775,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd79264f-0734-48b7-8333-4035e518d46c": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5eafa38-5333-4ef2-9661-08074c580a32": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164769,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc7d137c-f6c0-44e5-af9f-a8bbd52d3b2a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164755,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0bce908-fc95-40c6-a04a-752d56aca836": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164754,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9b56129-17a2-4512-a4d6-34779224473f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164757,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdom",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

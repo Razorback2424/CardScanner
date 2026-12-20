@@ -1,0 +1,255 @@
+{
+  "browseEnabled": true,
+  "cardCount": 16,
+  "cards": {
+    "022c7fe3-45bb-4efe-9b0c-2e4807d607b8": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blightstep Pathway // Searstep Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "13595b5d-5b78-4d63-89ae-02837693ba46": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Riverglide Pathway // Lavaglide Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230411,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1dce4e5a-08ab-4f52-bdfb-6d2dafbb055f": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brightclimb Pathway // Grimclimb Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230407,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "397470c4-7f02-44ee-a18f-00bd950844d4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Verdant Catacombs",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 210711,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dfa0e82-da04-418b-9c60-038f3c2c31a5": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Branchloft Pathway // Boulderloft Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230405,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e5288f2-b27e-4009-b537-d19f61b34c4a": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cragcrown Pathway // Timbercrown Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230409,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "723a163e-97c1-4177-a067-873bebd9a87d": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marsh Flats",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 210714,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79631e0a-b962-48f1-98fa-d871b2862866": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Barkchannel Pathway // Tidechannel Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81ad48fa-9464-40bf-8bf5-af31a6a38fb3": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arid Mesa",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 210710,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b13ff20-1dad-4c6a-979b-4d2662af5e74": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hengegate Pathway // Mistgate Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ed80db2-b30d-4306-8d9f-a43cd77d37e3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Misty Rainforest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 210712,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9102e1aa-7123-4c16-a810-d65b4505e147": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Needleverge Pathway // Pillarverge Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230410,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94598167-dec4-425a-86bc-5989e2c3ba7c": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clearwater Pathway // Murkwater Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 230408,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f10f026-eba0-4e33-b465-f3a852402718": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Scalding Tarn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 210716,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5d05ff7-78d4-45d9-8fd7-ec0468528ac7": {
+      "collectorNumber": "504",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blast Zone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 238536,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3d06331-a819-40d8-a0b4-bbc97ba1f42c": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Darkbore Pathway // Slitherbore Pathway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231815,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "slu",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

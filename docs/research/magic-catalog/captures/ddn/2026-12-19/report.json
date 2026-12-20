@@ -1,0 +1,1245 @@
+{
+  "browseEnabled": true,
+  "cardCount": 82,
+  "cards": {
+    "019be6df-da52-4cb0-81ee-a684e6f73e43": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mardu Heart-Piercer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b4fae95-9cce-4f15-8288-987e698b8c7d": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Traumatic Visions",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c0b85d3-ce46-4f12-8315-4cbf338eb8f0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Deathraiders",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92935,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11ee1e3c-32a4-4f2f-b7e3-09a19305521b": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92890,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "180f4220-bd76-4a2f-b9e1-414729cd1db2": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ogre Battledriver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92893,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1856ed2e-dfd6-4794-9fe3-b2a7babcee01": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92888,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "204f051f-50a6-48fe-aa0e-04c513f1b3ed": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22331eb5-c791-4d38-a6f7-cc5f4ef815ef": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sparkmage Apprentice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92876,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "246c1f79-bdd9-4a77-b481-02e81cf0b5aa": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "29adb64e-b584-46de-a96f-57f56587a2b8": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stonecloaker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92864,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e10be82-f186-45b1-a12d-7422c9f86a9d": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Evolving Wilds",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92878,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "313e89b3-8306-488e-8730-f918f8c6722e": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Krenko's Command",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92915,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31f21aae-e25b-4d14-b558-a848a9372f92": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zurgo Helmsmasher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32c00c59-7cf7-4957-83f7-d571a259a40b": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arc Trail",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "345a3696-1496-4726-a48b-6f1f421bf52a": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Warchief",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92934,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34f492d6-8ca9-4360-8608-9183bdb0eed8": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nomad Outpost",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92895,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "384cf91c-6cea-4279-b66d-d81b5791d411": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lightning Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b267d18-b3fd-49d8-a472-65f4436b518d": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beetleback Chief",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92863,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4327fd85-eb89-4707-80f8-bdf41179eda5": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reckless Abandon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92882,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44f76f49-b04e-4f67-aaa7-abd9e6d028cb": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Act of Treason",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46e05909-48fc-41b6-81a1-598e19883266": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Orcish Cannonade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a88705a-ab94-4e29-b556-e8f7ae1183fb": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4acaef84-55d1-43dc-b10a-696182e6709b": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Repeal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92881,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5028bb39-7f90-4b7e-96a1-060cf55fb763": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Frenzied Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92851,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52dd1712-6937-4630-b44c-952699307da4": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fury of the Horde",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92937,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5546fbd6-908d-46be-8d17-9470842f78a7": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faerie Invaders",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58fd5f88-2739-493e-9232-610f3a4645c3": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mystic Monastery",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92897,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a04a833-0ccf-4f59-9d94-2018e2f220e0": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Krenko, Mob Boss",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fb3e3b8-24a9-49bb-af3d-6b866f4187f1": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92900,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fdea923-094d-4f43-a5b6-b6e3f4b891d8": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shambling Remains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60ee28b6-03ed-4cbe-9367-b8db2ae5a66a": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "625ca28d-d918-440a-acbb-969cf7b1925c": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Scourge Devil",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92880,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "647f0ced-564d-46d4-99f1-fcc2ddfb047d": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oni of Wild Places",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92892,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69402ba7-5dac-43f6-bba4-429fac35a96b": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aquamorph Entity",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b63ac91-ea7b-4a6f-a53e-f2a216c01d80": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Steam Augury",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92870,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6bf5b682-6505-46ab-bf97-af26bda358ba": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92866,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f096de6-995a-4c54-9e9e-b46410d6022d": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shock",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92877,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "707ac400-885b-4424-87c3-1bb0cdbfea1e": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92901,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8257cc36-4886-449a-bb45-51f6abf09e82": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stave Off",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92872,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86ebccf6-96e2-45a6-96db-5f2bfd541e15": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kathari Bomber",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92920,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8956585b-1268-4eb4-b97e-74ffb9f82688": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c8e6ca4-9678-4032-aca5-c74aac7cd897": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Inferno Trap",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92927,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8cd4a965-2f3b-46a4-8e7d-5604877c885d": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Terramorphic Expanse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9128ec7b-5321-4810-b5e9-5d4c15644ecd": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mana Leak",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9277aeeb-5193-4996-9a5f-3ac610d4c742": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lightning Helix",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92909,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9526c2b3-f2a2-41ae-89d4-8d276193f43f": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9745cc70-d6a0-43c5-b8d7-a930d95e94c7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Leonin Snarecaster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "986104a6-16e7-4d4d-af5b-be1150543266": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fathom Seer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a5817e2-3834-4137-a0ec-c0e61c634ce6": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thousand Winds",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c49b9c5-f701-49ff-aa3c-59e11add5d52": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92887,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c5794e4-fc05-4e34-9cac-4c4bc074692d": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Coral Trickster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92867,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e3b9156-4b50-4883-a76b-3a418b39e62d": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92869,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1184362-9565-4ecd-b9cb-865b6c9a996b": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Whiplash Trap",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a206a7d8-5dd0-4573-b85e-2a352d8753c5": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fiery Fall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac814159-d7b8-43d2-a277-ea08339059f1": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Impulse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92929,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aeac2463-897d-4be2-ade8-7a6ef04699aa": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lone Missionary",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92908,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b05b371c-e66b-4219-863e-95e3ddca4a71": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92938,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6af3085-a24c-4a76-b4c0-a27a50993f1c": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ghitu Encampment",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92939,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8b3ea52-2338-4499-9100-c4be73cdfc32": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arrow Volley Trap",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3661c2d-f211-4e32-8edb-bb73617537e2": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hell's Thunder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c491fb83-ad9a-4b59-99d6-9fbf50535014": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fleshbag Marauder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6d4ab45-ab42-4144-9c57-ba046b76860c": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hellraiser Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92933,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7b2e97a-76f7-438d-9e4f-2447d468366f": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fleeting Distraction",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd97a3ed-e266-4cf3-bdf3-305d87373742": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92885,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdec8e65-8914-4a7a-9ed0-991a73242f3f": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faerie Impostor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d20c3de4-310d-4e1e-8a6d-1b8ed5432f72": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kor Hookmaster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92919,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d20ee9c8-6d58-42fc-8b27-bfd0ea6d4374": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hold the Line",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92931,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d5962a39-1c67-49e1-b4c9-580e6d37b814": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bone Splinters",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92865,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da7ad113-b04f-4611-b1cd-494cd2a8c5ac": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Master Decoy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92899,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbc0f5c0-2c76-4cac-9c4a-3c3fbe2c0ca4": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Willbender",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc0bb67c-9243-4ae1-b669-b813fefecb91": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Banefire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92861,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df2cc327-715b-4fb6-8218-9d01711d1022": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swift Justice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92862,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1f69adc-81a8-4009-a958-2a0d414fc4e4": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sphinx of Uthuun",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92874,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e375cfff-7a36-47ba-828c-c9d7402ea68b": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arcanis the Omnipotent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e856fbd5-0e8b-4f28-bfea-0ad73418d140": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Echo Tracer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92875,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea4ff6f3-cc53-4f4a-b884-2e751732f9c8": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jeskai Elder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92922,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef9fc225-71c0-4643-aac9-fe91abfb7bb1": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Bombardment",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92936,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f24906cd-9ace-4684-94b9-a66dc4fe5162": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Infantry Veteran",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92928,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3650f27-7ed5-41a4-80d7-a3101fe8849f": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flame-Kin Zealot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92918,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5606d36-2b3a-4d67-8392-b9a717fb4a2f": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dauntless Onslaught",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92871,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f990b683-e49e-422e-a4e2-85cd09a6eb0d": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dregscape Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92873,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "faaf07b2-57b0-4437-a8d7-51ff8894a7db": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hussar Patrol",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 92930,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ddn",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

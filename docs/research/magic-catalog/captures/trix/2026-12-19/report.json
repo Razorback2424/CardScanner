@@ -1,0 +1,120 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "577a3396-e974-47fb-91bd-01751cae83bf": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155670,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "859f645b-24e0-4c34-ae82-ba0ae9854377": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Huatli, Radiant Champion Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155673,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9236ab9c-7730-46d9-a543-84ff7b245ece": {
+      "collectorNumber": "CH1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rivals of Ixalan Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155989,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "925715e5-bb94-406b-82b1-93b4d51f0cc2": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155671,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7820eb9-6d7f-4bc4-b421-4e4420642fb7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155672,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba64ed3e-93c5-406f-a38d-65cc68472122": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "City's Blessing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155565,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd0bf1d7-2e66-41fd-ae9a-ea86b939e7c9": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 155669,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "trix",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

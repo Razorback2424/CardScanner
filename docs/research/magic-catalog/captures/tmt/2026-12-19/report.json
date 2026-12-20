@@ -1,0 +1,5425 @@
+{
+  "browseEnabled": true,
+  "cardCount": 320,
+  "cards": {
+    "003265d9-b2fc-4916-afc8-53ed2d6aa053": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Improvised Arsenal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "00436b30-d342-4c1d-81af-8f305bf53c86": {
+      "collectorNumber": "264",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Armaggon, Future Shark",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679100,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "018e9fd1-3e7f-4909-bab1-3edb9c9e4326": {
+      "collectorNumber": "231",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mondo Gecko",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "01ca65e2-898e-4150-a6bf-e61b183fd98a": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stockman, Mad Fly-entist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "01cb8ded-7f77-4b75-b799-23e9f5efb513": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Savanti Romero, Time's Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "021fa322-f38c-4d94-8122-5b13425106d9": {
+      "collectorNumber": "318",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679228,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "025aafbc-5b24-4f5b-9b4a-81f6b9cb5ef3": {
+      "collectorNumber": "108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Slash, Reptile Rampager",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02654f5c-177d-4088-8a4d-cafa03943337": {
+      "collectorNumber": "270",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Improvised Arsenal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679127,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02f7281f-b50c-4a1c-a2fc-3caeb6ab7d41": {
+      "collectorNumber": "120",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Mutant BFF",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "037fe188-3355-4724-b2eb-e2448fc55607": {
+      "collectorNumber": "152",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Karai's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "058490f4-0ada-45e6-b4f0-e433537f52d6": {
+      "collectorNumber": "95",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mouser Attack!",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679826,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07959845-63ea-4932-ae8a-743fe00b572a": {
+      "collectorNumber": "286",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Casey Jones, Vigilante",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679129,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "081944c3-f1c8-4906-911d-a9133835218c": {
+      "collectorNumber": "240",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "New Generation's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680446,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0825a28f-f60b-4f80-83e3-cad6f9b266ce": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ninja Teen",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673606,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "08b3af61-d516-45ca-aede-2f50ba23cb07": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bot Bashing Time",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680267,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0966b8ff-61d3-4394-a357-97c35f042a29": {
+      "collectorNumber": "161",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nobody",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b39c8fa-adbc-4ace-992d-45306e53bad4": {
+      "collectorNumber": "263",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtles in Time",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679081,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0dded2d4-1640-4431-809e-403b51b27db6": {
+      "collectorNumber": "151",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Karai, Future of the Foot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e3a0a26-c163-4f31-bed8-1be52a35feea": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Sewer Samurai",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657743,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f886117-aff3-4db7-9cf5-7cbe94c8cd02": {
+      "collectorNumber": "155",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lessons from Life",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679600,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0fada65d-fd8d-4be9-b2bb-ea5cac78fdd7": {
+      "collectorNumber": "107",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rock Soldiers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0ffce972-bed9-445a-a9a0-4816f156d88d": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cowabunga!",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679051,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "117b1341-2cf0-466e-b3a8-7e1afa42cd4c": {
+      "collectorNumber": "139",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Baxter Stockman",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1308dadc-08a9-40bd-98a4-fb66d792e27d": {
+      "collectorNumber": "160",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Neutrinos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680315,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "148e6acd-a96a-4bea-8cfe-a129cd8d1003": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prehistoric Pet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673552,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14e0892c-a556-43c3-974f-6be44188da2e": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ray Fillet, Man Ray",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14ff6944-fc47-4c90-b577-cad3a1355165": {
+      "collectorNumber": "197",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Way with Machines",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1515eed9-3b21-42f0-ab57-de5df19317af": {
+      "collectorNumber": "99",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Old Hob, Alleycat Blues",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680269,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1563592e-0f21-4488-a3ec-ca766386e423": {
+      "collectorNumber": "115",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Groundchuck & Dirtbag",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673560,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "16ceb9da-cf42-4202-a3ae-265f24532c04": {
+      "collectorNumber": "278",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Van",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679201,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "183c6c8d-3e5c-4a7b-bd5a-cbaa0a781a58": {
+      "collectorNumber": "218",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, Ninja Destroyer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679123,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18477047-218d-4b2a-a086-37431b6a3025": {
+      "collectorNumber": "121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Weirdness to 11",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673569,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b405611-27d4-435a-8e8e-6d528626fd27": {
+      "collectorNumber": "191",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679215,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c1b662b-3cf7-4dae-9657-927d7ea6cffc": {
+      "collectorNumber": "215",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Sewer Samurai",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c244fc2-70f0-4149-b0d2-d49fc6bac2b0": {
+      "collectorNumber": "183",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dimension X",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680447,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d91255d-e3d1-412b-8031-994779372496": {
+      "collectorNumber": "314",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657789,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "1f9bd4da-4626-40ba-95f4-14e3de36f989": {
+      "collectorNumber": "177",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Ooze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673656,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20882daf-a2ae-40ec-a363-8d564a2f3b2a": {
+      "collectorNumber": "250",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raph & Mikey, Troublemakers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679188,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20f26dde-d1a3-4d0f-9ed9-cfcd9e4ce01e": {
+      "collectorNumber": "255",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22b2d126-ddb4-413f-94ca-1ff39291c7c1": {
+      "collectorNumber": "212",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Gadget Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "239107f5-0912-4a74-bd6a-51f87a481425": {
+      "collectorNumber": "294",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Turtles in Time",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679087,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "243e392b-48b0-4e90-ae22-9a696f45e878": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Manhole Missile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24bd571e-652a-4e7c-afc6-a45f0ccf62f6": {
+      "collectorNumber": "146",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Foot Elite",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679171,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27619fa6-f9bf-4e9c-9d5e-bc0d050aacd6": {
+      "collectorNumber": "237",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679126,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "284f9012-a58d-41da-be7c-962dca052711": {
+      "collectorNumber": "171",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tokka & Rahzar, Terrible Twos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673678,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "287f5ab0-b15b-4507-8a24-585f9a9841ad": {
+      "collectorNumber": "179",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Technodrome",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673660,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2884abe5-80f4-4beb-850a-98f91ee929e3": {
+      "collectorNumber": "224",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ae30766-c858-4f4e-a042-14af55698cb2": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Renet, Temporal Apprentice",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2cb65388-dc6c-4e2a-93ac-49ea484849e9": {
+      "collectorNumber": "156",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mechanized Ninja Cavalry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2dbe9207-06e8-4837-8227-0f960490771b": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutant Town Musicians",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ddfcc4d-dd5f-42f1-8f33-a8e8b5354534": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mind Transfer Protocol",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2dfe1926-c0d5-40a2-b1aa-988524aefc31": {
+      "collectorNumber": "315",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679225,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e4f2148-d398-4f3d-9c59-81c87b6a4588": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Death in the Family",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680256,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e914c3d-2eed-48bf-af9a-a8998fd5111d": {
+      "collectorNumber": "118",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Game Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2edc1d40-3154-4ec0-88c7-faf35fd5e560": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ragamuffin Raptor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679861,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f60db2d-7594-43af-8554-ba54e9023306": {
+      "collectorNumber": "257",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31aa943f-c9db-43dc-8a72-7ef56f9f5c8b": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "April, Reporter of the Weird",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3271b821-8efc-49e2-96fd-c48e2b2585c6": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Mutant Mechanic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673596,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3630d2ad-9bfe-4e86-addb-c4b620b52b14": {
+      "collectorNumber": "273",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutagen Man, Living Ooze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36d5aba8-03e0-4ffb-9f0d-bc9d824fec95": {
+      "collectorNumber": "284",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Turtles in Time",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679086,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "371ba16d-73f7-450c-8b1f-c05012a4ca93": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bebop, Warthog Warrior",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680252,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "375c91a3-53c4-4f2d-bf7b-2c79a219d3ae": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Punk Frogs",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37a497b8-e908-4ddc-996e-a8470df72afb": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Super Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657755,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3942f813-6241-49f5-8df3-e60e2e332410": {
+      "collectorNumber": "230",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang, Master Mind",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "397036c0-57e7-40e2-a8cb-06ef54077bb4": {
+      "collectorNumber": "249",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raph & Leo, Sibling Rivals",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679187,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a63c06a-7c59-4b72-b916-e5b6ad78c684": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673574,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a74a878-7fc4-44a6-ac4a-0eb964a56e77": {
+      "collectorNumber": "243",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don & Raph, Hard Science",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679182,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ae61336-a4ee-40cd-9a18-392d96b873a4": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turncoat Kunoichi",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673556,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b303ea3-9f4d-4c28-9446-285a23f841a0": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ravenous Robots",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b84ec1e-ccce-4b8b-9302-b26f84cfa469": {
+      "collectorNumber": "319",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679229,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c2d8b09-8694-45ab-be01-f8dc17378cf0": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Metalhead",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680467,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d3d0a9a-3bde-451f-9d5a-af6c2a393953": {
+      "collectorNumber": "228",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fdec16f-77f5-4792-9698-b9099a204028": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stomped by the Foot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "405e4057-e26c-4882-89a9-706868548c37": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673551,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4079ca90-dcc3-4184-9dfc-a626e0776332": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Power!",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673589,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "40b9b1d0-b7d1-473e-b6a9-a29d527c2f35": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wingnut, Bat on the Belfry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679835,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41439cfe-bb3e-42f3-9d81-de9db537ce68": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "North Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "415d29b5-778b-4a22-bc9b-d3491e60d99d": {
+      "collectorNumber": "260",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turncoat Kunoichi",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41c7688d-8155-45fd-83ba-ff9be4d414a3": {
+      "collectorNumber": "193",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679217,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4208f96f-49ea-46d9-b6fc-2093ded1fadb": {
+      "collectorNumber": "232",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679099,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42cdb88d-675a-43bb-b85c-51c4cc526315": {
+      "collectorNumber": "165",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Putrid Pals",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43c80d9e-0180-491a-ab08-2ba00f273604": {
+      "collectorNumber": "210",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder, Unrelenting",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44443ad2-ef8c-4106-ba1b-ee3fb6fd8b17": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Anchovy & Banana Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680249,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "453f1766-c369-423a-8ce6-f6c25753125a": {
+      "collectorNumber": "289",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Leo & Shredder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679190,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45e68113-3f05-4547-947d-4cb9ebfa73c7": {
+      "collectorNumber": "185",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Foot Headquarters",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680448,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4673c261-8c4e-42c1-a4c9-d40bd7ce63b5": {
+      "collectorNumber": "251",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter, Radical Rat",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680473,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49293f77-5d7b-4106-b485-db6ce0ed37e6": {
+      "collectorNumber": "166",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raph & Leo, Sibling Rivals",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673670,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4996c35b-892a-4e9e-8337-cc656d8cecf8": {
+      "collectorNumber": "229",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kitsune's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679076,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4af284ba-fa54-43c5-8c76-3e1128957452": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Retro-Mutation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680258,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b1f1162-9470-4dd7-94ef-83c09b50d8ae": {
+      "collectorNumber": "214",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Weirdness to 11",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679872,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b9d7244-f3db-4ec1-95c8-64321d0343f4": {
+      "collectorNumber": "235",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Casey Jones, Vigilante",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679125,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4cbcb622-1aff-460f-b8fa-4502d991e0ad": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leader's Talent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e712d5c-d6fe-40bb-b8e5-5f50c6ea8d4f": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Madame Null, Power Broker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673605,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f38126c-26a9-4447-801f-4f19e84c4aa5": {
+      "collectorNumber": "144",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don & Raph, Hard Science",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50c4e65f-00dc-4fc5-bd5c-8482c2848f4c": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fugitive Droid",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680253,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50e349f8-9860-4197-a40f-610659057365": {
+      "collectorNumber": "313",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657788,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "511f6a96-520d-4e6d-aba8-c553c5c9c0a0": {
+      "collectorNumber": "277",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Ooze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679200,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "51409265-aa99-423e-be34-f62e122dbac3": {
+      "collectorNumber": "290",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krang, Utrom Warlord",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679203,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "519359e5-72d8-4d3d-887e-cd7208aa3f95": {
+      "collectorNumber": "292",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "April O'Neil, Hacktivist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679083,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "51d67bd5-b704-4e9d-9c39-c045f3c7a4e5": {
+      "collectorNumber": "205",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don & Raph, Hard Science",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679865,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52d58fe4-6070-4022-9cd7-c35a11b44525": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Negate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679073,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52e99505-17dc-4051-99f6-e23559fc6c95": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Return to the Sewers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680259,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "535461bd-f763-408b-816f-64b7bfb9210d": {
+      "collectorNumber": "140",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bebop & Rocksteady",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657765,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53a7b366-f27e-4aad-a732-11b2f2c6e452": {
+      "collectorNumber": "238",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Groundchuck & Dirtbag",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679148,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53c9184f-fa56-447e-b58d-a17eb5485cd3": {
+      "collectorNumber": "261",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtles Forever",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657746,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53f1ae0b-e3fd-467a-9fc2-a5d6cce47765": {
+      "collectorNumber": "247",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikey & Leo, Chaos & Order",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679185,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53f5f704-2265-42bb-bff5-fd9d85bc2bfb": {
+      "collectorNumber": "112",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Courier of Comestibles",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679144,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55f67220-3b95-49b9-9712-fedc6a67ff4b": {
+      "collectorNumber": "303",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raphael, Ninja Destroyer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "562395ef-fb28-4b34-b03b-5dbf0507fdc3": {
+      "collectorNumber": "236",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jennika's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56b62da5-80eb-4058-bcad-b7e2b374a9ba": {
+      "collectorNumber": "274",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Transdimensional Bovine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679153,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57d9b053-ed45-41f3-a0ab-0a08c41f587a": {
+      "collectorNumber": "254",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5989378b-0eac-43cf-bc83-8f7765536789": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Armaggon, Future Shark",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5aaae49a-75bf-44fd-b819-415cbcfa0827": {
+      "collectorNumber": "281",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leonardo, Cutting Edge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679066,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c2812cb-4fce-4ec0-a2d5-88ef4e34d5ef": {
+      "collectorNumber": "305",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679220,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "5d3dc219-f024-49de-b88d-dc1e9e84184c": {
+      "collectorNumber": "91",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hard-Won Jitte",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679121,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d9a4f9a-1e3a-4de8-a7c0-7158c6703b4e": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Uneasy Alliance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680248,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dd5369c-174c-450b-b776-553866787f8f": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mighty Mutanimals",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679770,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5df90940-15ea-418c-8547-6c75d69ec6d3": {
+      "collectorNumber": "184",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Escape Tunnel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679609,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f1ecc8a-4f83-46ce-80cc-acdff31d9ece": {
+      "collectorNumber": "307",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679222,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "5fbf2786-c591-49f8-8cfe-7137f02d0bb9": {
+      "collectorNumber": "201",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang & Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "600e3bc1-9777-4057-a11e-4f61582636c6": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dream Beavers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680261,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "608a13b4-0b94-4be5-ac4b-e939901e8419": {
+      "collectorNumber": "159",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mouser Mark III",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61696380-e152-43e4-9374-c643d8d8c5f6": {
+      "collectorNumber": "288",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Michelangelo, Weirdness to 11",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679156,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6194850b-d70a-4f3e-be3e-bfb23ce1170b": {
+      "collectorNumber": "195",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679219,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61e40a18-6cc8-436d-826b-1cf8cd037df3": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Foot Mystic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680265,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6243f79f-b0e3-4fba-b899-7535e1a277e2": {
+      "collectorNumber": "194",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679218,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6353df1a-9a1b-41fd-985b-8c8acba36c23": {
+      "collectorNumber": "157",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikey & Don, Party Planners",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673654,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6445b690-71ce-4371-ae9c-bac0e70dda81": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Triceraton Commander",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673554,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64c6cf57-bc43-4b36-a01c-f4b2fadc8ce2": {
+      "collectorNumber": "203",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jennika, Bad Apple Big Sister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679773,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "654e2646-78ac-4b08-bed1-3c71355d55fc": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Paramecia Coloniex",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680276,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65c50cfe-1452-407c-a651-6fc8bcc92a98": {
+      "collectorNumber": "199",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, Most Attitude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66081fd3-2457-4602-96c4-3075ddfec1c2": {
+      "collectorNumber": "150",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ice Cream Kitty",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6634e5d1-b16c-4aba-aab1-e3991022e5c6": {
+      "collectorNumber": "262",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kitsune, Dragon's Daughter",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679080,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "665e44f9-bc0d-40aa-83a4-f7fe64f2506d": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mondo Gecko",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673580,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "683cfef0-f164-4db8-b83f-79eb804e50ae": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Turtle Techie",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6af50b50-3776-4383-b493-7c5dd732c965": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, the Nightwatcher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c2e0f39-2941-4136-a673-6d5317643105": {
+      "collectorNumber": "291",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leonardo, Cutting Edge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679067,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "6c517308-831b-4e41-a82c-02ddf6383a0c": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bespoke Bō",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680250,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ccc8ba7-d5c1-4c52-9b57-21f847215f80": {
+      "collectorNumber": "227",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "April O'Neil, Hacktivist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d35cb39-8832-4cf1-be73-8de49fbea529": {
+      "collectorNumber": "168",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Slithering Cryptid",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679862,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6da89625-5278-49d4-813b-a1a631f114f5": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Utrom Scientists",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e118fc5-b0ae-4592-8292-d611856ae203": {
+      "collectorNumber": "180",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Blimp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680444,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e7b458c-c4be-44d6-905a-daf3916f0b27": {
+      "collectorNumber": "222",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Technodrome",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679198,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6edb8f34-f6d2-42d8-aa3f-dc8053dfb079": {
+      "collectorNumber": "246",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikey & Don, Party Planners",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679184,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70faf7d8-008a-454a-a21b-702aa661b8f9": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tunnel Rats",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7111e3e9-7175-4231-976c-c73e7d4cb40d": {
+      "collectorNumber": "233",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680472,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "711b5c8e-4c9a-449f-a495-ba960fc9752f": {
+      "collectorNumber": "297",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raphael, the Nightwatcher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679134,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "71597acf-1ce6-46a8-b6c0-88755c8a377c": {
+      "collectorNumber": "186",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Illegitimate Business",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680451,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71ce86cc-6367-4166-82f5-7e794a9e4c5d": {
+      "collectorNumber": "226",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Triceraton Commander",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72388199-85fa-4eba-9a9c-c2904e6da9ed": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grounded for Life",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72ab3ccf-3ddb-4dd1-9cfb-98802a18d954": {
+      "collectorNumber": "154",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Last Ronin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673648,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72fadf47-2e0b-4b24-b1bc-7c86780716b6": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder's Revenge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679097,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "735b540b-b472-46fa-a232-d444cabf6c4c": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hamato Guardian Stance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73a5749e-eec1-4dfc-acbc-b6e4fcabe9a4": {
+      "collectorNumber": "279",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Weather Maker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679202,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "745b5a3b-6fbb-467c-91a8-ebc2bfe144c4": {
+      "collectorNumber": "272",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leatherhead, Swamp Stalker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679150,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74628e5a-7500-45d3-8147-30d2ef06da50": {
+      "collectorNumber": "301",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leonardo, Sewer Samurai",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657744,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74c11ee3-19d1-4ad5-a727-1d74c565d6a5": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Cutting Edge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673550,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78c55706-4d00-4b97-965c-0b2d0963e59d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Featherbrained Filcher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a4f1ccc-2225-4cd0-abef-0eb7a8eae9cf": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Koya, Death from Above",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c375190-f81b-4ab1-a1b6-fe432796821f": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Buzz Bots",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ce8b00f-5a4f-4206-8eb3-e79308e91f47": {
+      "collectorNumber": "105",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657759,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7df26085-eedb-4bdd-a60a-aabfbe9c3157": {
+      "collectorNumber": "148",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Genghis Frog",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679173,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "807ed47f-53a6-40e5-a1d2-82414299c5e1": {
+      "collectorNumber": "242",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don & Leo, Problem Solvers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679181,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "808a5bc0-0999-47cf-854c-30db6277efe5": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Casey Jones, Jury-Rig Justiciar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "815261f8-daaa-4d76-86d9-d2801eb3f1f7": {
+      "collectorNumber": "309",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679224,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "819798cf-f685-49b6-b1fd-6bb75fc1f050": {
+      "collectorNumber": "217",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Super Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679098,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "82bc7c05-d107-43db-89ba-5c5984925d72": {
+      "collectorNumber": "283",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Donatello, Gadget Master",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679084,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "836f371b-34f5-40e8-a806-e457841e5bc7": {
+      "collectorNumber": "316",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679226,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83b46e45-2919-49b2-bb58-9c3e55c03490": {
+      "collectorNumber": "287",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raphael, the Nightwatcher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83f216cf-4b48-464f-ac65-655c1941f15a": {
+      "collectorNumber": "282",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "April O'Neil, Hacktivist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679082,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86dea688-a84b-4fe2-9c3a-165061d2bf63": {
+      "collectorNumber": "293",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Donatello, Gadget Master",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679085,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "8763e0ee-a48e-424f-8bce-132582d5944b": {
+      "collectorNumber": "125",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutant Chain Reaction",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679054,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8795fba4-0ff3-4c04-a81c-60408608a00c": {
+      "collectorNumber": "167",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raph & Mikey, Troublemakers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673671,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8817a1d6-ef39-4e7c-8277-74aea012803b": {
+      "collectorNumber": "189",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "TCRI Building",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680453,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88385a87-f931-409f-8a21-250f0866d63d": {
+      "collectorNumber": "101",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, Most Attitude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679050,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88a48867-5c65-483c-92b0-f70c53ea2a9e": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder, Unrelenting",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88d36c32-d6f9-46e4-9cc8-08e6c0ff05d2": {
+      "collectorNumber": "175",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang, Utrom Warlord",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673653,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8aae3bd6-a935-44a5-aa4d-a525b00cbf50": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mouser Foundry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b1982ea-686b-4acd-b677-47571430efb0": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "April O'Neil, Kunoichi Trainee",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680244,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b5dd830-dab8-4628-845f-3d17973f9ffa": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Gadget Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8bae4950-bf6d-4e96-91f9-26d27021b748": {
+      "collectorNumber": "276",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chrome Dome",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679199,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8cca5d97-c754-4d8a-8f59-b59a712a8fd0": {
+      "collectorNumber": "299",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Leo & Shredder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679191,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "8d1a9c8a-d0b6-4d83-a168-8078de4b14c7": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lord Dregg, Insect Invader",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680271,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f946b3d-7d2a-4210-a909-d16078757e3b": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shark Shredder, Killer Clone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673613,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90e68cd8-ea76-4bd1-9199-474da9c3e8bf": {
+      "collectorNumber": "149",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Go Ninja Go",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680303,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "919d670a-7555-4981-afba-b7c0706458d8": {
+      "collectorNumber": "200",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikey & Leo, Chaos & Order",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679864,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94449d88-2df4-4850-8ffa-d6d193835dda": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Cloning of Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673602,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9528cc07-df4b-417f-ad65-c2fae6fc2d49": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crustacean Commando",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "955848c0-5092-4e13-97c9-5978d44d5586": {
+      "collectorNumber": "119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Improviser",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673567,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96549dcb-86e4-4d88-9aea-6ceb51b109eb": {
+      "collectorNumber": "267",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Savanti Romero, Time's Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679105,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "989da63a-2cbd-41a9-9bbb-99f4ad1c6a25": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Does Machines",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673592,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "994a01eb-2689-49e7-be23-0713da9da9a8": {
+      "collectorNumber": "172",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chrome Dome",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9982e108-69d7-4a80-950d-4e30af140fe0": {
+      "collectorNumber": "296",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Casey Jones, Vigilante",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679130,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "99841fff-706c-469a-8551-6d397b0d6f8a": {
+      "collectorNumber": "268",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shark Shredder, Killer Clone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679106,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99a24349-7d11-421b-a161-c1edbb8f53b1": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b5437e2-e3f4-4c19-a2aa-a75f65a001bb": {
+      "collectorNumber": "153",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang & Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b89c6c0-97c4-4cd4-9f1e-ab229f2a2af0": {
+      "collectorNumber": "285",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Super Shredder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679108,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b8a9315-893d-4eee-a0a8-44f2372202a8": {
+      "collectorNumber": "221",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang, Utrom Warlord",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679197,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c769202-178c-442a-a9e2-aa08b5ae5c9a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Agent Bishop, Man in Black",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673548,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c925f63-9559-4a57-b57b-56ba296042e6": {
+      "collectorNumber": "241",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bebop & Rocksteady",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679180,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ca5327e-df90-483c-875f-73a23781f56d": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kitsune's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673570,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9cfeb2b4-937c-4bcc-bb03-467cc0effba2": {
+      "collectorNumber": "158",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikey & Leo, Chaos & Order",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ea9d072-aa98-405e-a475-26f93cc37e53": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter, Hamato Yoshi",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f9085f0-3702-462c-8c81-b4576236792d": {
+      "collectorNumber": "124",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutagen Man, Living Ooze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673579,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fbaabb5-e981-4cbf-888c-46449412711f": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lita, Little Orphan Amphibian",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679566,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a183e8f9-f2e3-4219-9efe-839e21aad4b7": {
+      "collectorNumber": "211",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Cutting Edge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679774,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1c70bf2-b2bd-4585-ba50-304f4dad8e62": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pain 101",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680273,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1eb7fd4-2aec-45dd-8d0a-925581131e70": {
+      "collectorNumber": "300",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krang, Utrom Warlord",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679204,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "a3a5b63a-3263-4f06-a643-808c38f64c77": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Way with Machines",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5405de0-16c9-4e5a-8ceb-00508e212f12": {
+      "collectorNumber": "116",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Guac & Marshmallow Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a566ab2d-6ec8-4833-8ad6-210378b1a20e": {
+      "collectorNumber": "89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cool but Rude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673622,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5b83101-e3ef-4ffe-a886-4fc2b57a0947": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jennika, Bad Apple Big Sister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679766,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6a3258d-2e9b-4862-b2e3-bbfae9bd4d33": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Casey Jones, Vigilante",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673621,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a83a70ba-448e-45f3-b23b-6f38af54811f": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zog, Triceraton Castaway",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a87a9257-4535-4286-8b59-a842ac45d05e": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kitsune, Dragon's Daughter",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673599,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9c717bf-0b1d-4234-8909-22488aed7379": {
+      "collectorNumber": "258",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Agent Bishop, Man in Black",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679063,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aaba62c1-760b-491b-8047-869bb1d3f67e": {
+      "collectorNumber": "182",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Weather Maker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673668,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab47a37b-b66d-4f70-9bf0-4d5ed6b518f3": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sewer-veillance Cam",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abb1ab9c-b067-4b75-8e5b-a893b7948df1": {
+      "collectorNumber": "147",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Foot Ninjas",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac182338-ab26-4f9e-87f9-be83c5cc7cd7": {
+      "collectorNumber": "269",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "South Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679107,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aedefd13-4a00-4b8c-b955-ced6e73b46fe": {
+      "collectorNumber": "306",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679221,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "affd8e02-5bae-447a-8621-d8fcfeff7135": {
+      "collectorNumber": "311",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657784,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b03cf0bb-3207-4e8e-bb3f-e3e4367aa86e": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pizza Face, Gastromancer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0e22017-301e-4c02-b496-c648ef97d919": {
+      "collectorNumber": "310",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657782,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "b1f6b5b5-12ca-468d-bc53-dd0cde60e7b6": {
+      "collectorNumber": "117",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leatherhead, Swamp Stalker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673562,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4676f98-2b9d-4a1b-9847-2a7ff9dc2676": {
+      "collectorNumber": "265",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Madame Null, Power Broker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679102,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6ca4caa-0b4b-46ae-9b43-1f27f5f6a1e3": {
+      "collectorNumber": "216",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello, Mutant Mechanic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b74bc1ad-72b0-4ea8-a43c-040a6fe0276b": {
+      "collectorNumber": "259",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prehistoric Pet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679064,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7ab2110-5aad-46c9-8dc4-1eac24b6f46b": {
+      "collectorNumber": "141",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brilliance Unleashed",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7bf8555-019d-4a08-8004-b31fe7bf494d": {
+      "collectorNumber": "256",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7f4581f-e0c1-4cc3-b94c-dd104606c4af": {
+      "collectorNumber": "196",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Leader in Blue",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679772,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b818aa60-b312-457a-b167-b66f7c0cc5f4": {
+      "collectorNumber": "302",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Donatello, Mutant Mechanic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8988f95-1c0b-4886-ad3f-b9d38edb672d": {
+      "collectorNumber": "220",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dark Leo & Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba38abbd-97b2-47e0-8cb6-7f4a02843e42": {
+      "collectorNumber": "295",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Super Shredder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679109,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    },
+    "bab93474-2f98-49a1-874f-b794bf81bd0c": {
+      "collectorNumber": "142",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dark Leo & Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673630,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbe1d7e5-68e2-4458-aa3f-5e97fa8e7cae": {
+      "collectorNumber": "100",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Purple Dragon Punks",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc0f5ca8-47bd-4451-8fd1-a312ff7d31ec": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Action News Crew",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679056,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc19807b-09e8-4923-abc3-d4bbe8cde5fc": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tenderize",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679863,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bcd8ee6b-7142-4548-8b7a-691a36411851": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sally Pride, Lioness Leader",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bdb3efe7-7b12-4503-83e9-7977eb099db5": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtles in Time",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673585,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be08d2b0-375b-434f-9e6d-060809e0ed34": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Squirrelanoids",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be2319a6-d089-4d13-8a7b-3552e654cdc5": {
+      "collectorNumber": "192",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679216,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be464d88-8933-46e8-97b0-3be05f1976a3": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rat King, Verminister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673608,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be8d96fb-a1be-4fff-b844-e38d185884e1": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dimensional Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679057,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "beef76b7-856e-48ab-bc73-e4f456c3a100": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ooze Spill",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680255,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c17bc07c-7147-4c84-aa0b-8a0865fba94e": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "South Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673616,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2164204-120c-4dff-86ac-46ca9012ccd9": {
+      "collectorNumber": "123",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mona Lisa, Science Geek",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679569,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3e68d0d-c259-423e-a319-8b2397c4892c": {
+      "collectorNumber": "271",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ravenous Robots",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679128,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4a798f3-9adf-4748-ae87-5f44762491ff": {
+      "collectorNumber": "234",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Broadcast Takeover",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679124,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4aeb45b-13ed-43ad-a366-7be10dec6222": {
+      "collectorNumber": "109",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spicy Oatmeal Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679122,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c50c4580-979b-4863-86b9-16e258198972": {
+      "collectorNumber": "190",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Lair",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679610,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6dc0dbf-0d41-4677-a200-62a966876c1d": {
+      "collectorNumber": "208",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Slash, Reptile Rampager",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679841,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6eac43d-08b6-45a4-803b-10a321a241d7": {
+      "collectorNumber": "187",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutant Town",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680452,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8c0be82-6448-4ae9-aed6-147b8e2988f0": {
+      "collectorNumber": "266",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rat King, Verminister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679104,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9d5b56c-ad2a-4958-8783-4eceb8733610": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "East Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cbce9297-f601-4478-8865-6848700c4a42": {
+      "collectorNumber": "206",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "April, Reporter of the Weird",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1a72d09-9cfc-463a-a9ec-3359003d54da": {
+      "collectorNumber": "114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Frog Butler",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2011f85-7ae2-423f-90b9-abbc69fd1056": {
+      "collectorNumber": "213",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, the Nightwatcher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d239beaf-4f5b-494e-be5c-ffa8b6e28bde": {
+      "collectorNumber": "143",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Don & Leo, Problem Solvers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d27b6f2a-84df-4097-a66a-8e463db47f58": {
+      "collectorNumber": "128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Party Dude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673584,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d27fa497-e842-4812-80fe-28517544e1c5": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang, Master Mind",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657751,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2cbe512-725f-4884-ac49-a98a78e7d14e": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shredder's Armor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680278,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4316e3e-550f-459d-bbcb-1006d029246d": {
+      "collectorNumber": "248",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "North Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679186,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6eaae35-d513-43d8-be2d-b97c15e25937": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Leader in Blue",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679768,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d77aa46e-fa57-4427-b0a3-0a957dc994dc": {
+      "collectorNumber": "174",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Henchbots",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da099bf3-786c-4c49-9a7f-3603df9c6cbc": {
+      "collectorNumber": "204",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bebop & Rocksteady",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679177,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbca168e-095f-4fbc-88f8-3048d83caf94": {
+      "collectorNumber": "188",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Northampton Farm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673669,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc54cba7-732c-4e09-9413-ad36603a6517": {
+      "collectorNumber": "304",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Michelangelo, Improviser",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679048,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de124563-205c-4f40-8c13-4ae203599912": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Transdimensional Bovine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673588,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "deadb6d8-3eea-4261-a07c-8536df89e85c": {
+      "collectorNumber": "178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Skateboard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679869,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df2cdaa5-9ea0-4aa5-89d3-9edf40fa2a39": {
+      "collectorNumber": "173",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Everything Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df559199-c8b9-455b-aa07-0a042348de96": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jennika's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679822,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfb18239-d373-4795-8598-c82abae2cb62": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Last Ronin's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679053,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e02e971f-6008-4c82-acd2-2aed13009ccb": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "General Traag, Heart of Stone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e07e1c31-d6f0-491c-b231-e1df87c9ea9f": {
+      "collectorNumber": "225",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sally Pride, Lioness Leader",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1a866e6-4108-4290-9680-8f1652fbcf77": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Primordial Pachyderm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e39a0633-3f65-4ae1-aef0-99018bbfa4f2": {
+      "collectorNumber": "244",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Karai's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680400,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e43ac31a-942e-4871-be29-426e19e52701": {
+      "collectorNumber": "317",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679227,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e570082f-8129-44d2-b471-ec7f46a98dbd": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Donatello's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680251,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5737e15-60d1-4423-bd3c-8d21f274a548": {
+      "collectorNumber": "219",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Improviser",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679146,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5f41ef3-9f3a-43ae-bb17-626788f84c01": {
+      "collectorNumber": "239",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679149,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e640e930-0907-40f2-9015-88f8c1e8ee5c": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Broadcast Takeover",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673620,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e65ff1f4-a061-4c31-a78e-92af6e7bc56f": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Oroku Saki, Shredder Rising",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680272,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e77abb3a-8034-4aa9-baac-21a223cde74b": {
+      "collectorNumber": "223",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Last Ronin's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7900a00-39be-40f2-bb36-2badfb98af3a": {
+      "collectorNumber": "252",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tokka & Rahzar, Terrible Twos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679189,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e802838f-cc8c-4313-8c3b-32a6a7248e64": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo, Big Brother",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8770f21-c869-400c-9031-2eb7c685910d": {
+      "collectorNumber": "280",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Northampton Farm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679214,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e927eb0b-1c69-421a-8acd-01e92f729ffb": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "High-Flying Ace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679765,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eaba0387-dbbf-4589-949c-2acbdcd6b5bd": {
+      "collectorNumber": "245",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Krang & Shredder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679183,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eb359844-c9e7-4ab2-ac5f-d426c4fe6fc7": {
+      "collectorNumber": "308",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679223,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "eb44c134-fcd8-4ad8-841c-f1723ba93216": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Null Group Biological Assets",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679833,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebbb5756-80fa-406f-8daa-be1f5a6c3c80": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rocksteady, Crash Courser",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680418,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec9ecf19-9f9d-4642-ac70-ddc08fad7e17": {
+      "collectorNumber": "253",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed8bdd98-6377-40cf-b381-cee38b1bda2a": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Make Your Move",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679769,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eeffadda-cb71-4434-89bf-36db1a36da0b": {
+      "collectorNumber": "102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, Ninja Destroyer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673626,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef9e227e-c581-479c-a962-2f191352b07f": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Quintessential Katana",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679771,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0147f6d-b797-4d5e-aca2-a9d309896eca": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "April O'Neil, Hacktivist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657750,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0797466-c527-4d35-86bc-e0e90fd04073": {
+      "collectorNumber": "169",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter, Radical Rat",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673673,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0b8dc67-40a6-4e54-bf4d-2afb59c58fef": {
+      "collectorNumber": "275",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Power!",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679154,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0db974a-3289-4727-9aaf-e9cca9113c87": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtles Forever",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 657745,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1210cc4-b968-4454-b314-4e9af9f56946": {
+      "collectorNumber": "207",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Casey Jones, Jury-Rig Justiciar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1616a07-e4a1-4574-b341-d6b31d76b3c5": {
+      "collectorNumber": "126",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "New Generation's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680408,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f24c90c8-ed04-4b4e-8b19-c7d07a90c6b8": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raphael, Tough Turtle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679049,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2bc8cc8-715b-42a3-83fe-25972b5cbfe1": {
+      "collectorNumber": "320",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shark Shredder, Killer Clone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679110,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2c8397c-2014-4a43-9ed7-41795880011f": {
+      "collectorNumber": "176",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Omni-Cheese Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680442,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f37ef012-c566-4d16-acf8-6079244907be": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Novel Nunchaku",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4b8f7e6-9bff-430b-b2f5-4308d57d1194": {
+      "collectorNumber": "137",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "West Wind Avatar",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f57ba8ff-2f8c-4ca1-9b13-42a7cc213e99": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zoo Escapees",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679866,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f6314c7f-41dc-4bbd-99db-3a8a1d2977b2": {
+      "collectorNumber": "132",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Saved by the Shell",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680430,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa684608-ecd3-43e2-99a1-71318f133e29": {
+      "collectorNumber": "170",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tainted Treats",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa84045f-f14a-42fc-ba07-9674239b3587": {
+      "collectorNumber": "209",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Foot Ninjas",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679867,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "faab52c0-ce79-40af-a156-b193a62d439e": {
+      "collectorNumber": "145",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "EPF Point Squad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc367cbb-1e39-475f-9611-56e9638877d3": {
+      "collectorNumber": "202",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Renet, Temporal Apprentice",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcb59b16-3d76-478e-9306-969dd2cb1b5a": {
+      "collectorNumber": "136",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Venus, Torn Between Worlds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680440,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcdfd30f-91f0-493c-92ac-b2e64eb08d89": {
+      "collectorNumber": "312",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 657785,
+      "qualifiers": {},
+      "treatments": [
+        "surgefoil"
+      ]
+    },
+    "fce6a8b6-b43c-4045-9378-97b2463f9b4d": {
+      "collectorNumber": "181",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle Van",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673663,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd3a5465-074a-4688-b79b-68e232076581": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Splinter's Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 673619,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff26f7ff-7f70-4204-9b48-de9e21dc89ec": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Insectoid Exterminator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 680268,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff378d21-eb8c-4e6d-9e63-5f1b6030a001": {
+      "collectorNumber": "198",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Michelangelo, Mutant BFF",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679870,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ffbff776-40d2-4d9b-9a4b-82ba4a456c0c": {
+      "collectorNumber": "298",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Michelangelo, Weirdness to 11",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 679157,
+      "qualifiers": {},
+      "treatments": [
+        "fracturefoil"
+      ]
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tmt",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

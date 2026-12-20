@@ -29,6 +29,7 @@ import zlib
 
 from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
 import catalog_exceptions
+from magic_double_sided_tokens import vendor_numbers
 from one_piece_tcgcsv_capture import TCGCSVSnapshot
 from reconcile_magic_catalog import (
     derived_products,
@@ -64,6 +65,7 @@ COLLECTIBLE_EDITIONS = frozenset({"30a", "ced", "cei"})
 DEFAULT_VOCABULARY = Path("TradingCardScanner/MagicTreatmentCatalog/vocabulary.json")
 DEFAULT_TREATMENT_CATALOG = Path("TradingCardScanner/MagicTreatmentCatalog/manifest.json")
 DEFAULT_DERIVED_PRODUCTS = Path("docs/research/magic-catalog/derived-marketplace-products.json")
+DEFAULT_TREATMENT_OVERRIDES = Path("docs/research/magic-catalog/reviewed-treatment-overrides.json")
 DEFAULT_VENDOR_HOLDS = Path("TradingCardScanner/Games/Magic/MagicVendorHolds.generated.swift")
 DEFAULT_REVIEWED_NUMBERS = Path("docs/research/magic-catalog/reviewed-vendor-numbers.json")
 DEFAULT_REVIEW_POLICY = Path("docs/research/magic-catalog/reviewed-ledger-scope-and-groups.json")
@@ -154,10 +156,48 @@ def parse_vendor_holds_swift(path: Path) -> dict[str, set[int]]:
     return holds
 
 
+UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def load_treatment_overrides(path: Path) -> dict[tuple[str, str], dict]:
+    """Load reviewed treatment suppressions keyed by (lowercase Scryfall UUID, treatment ID)."""
+    if not path.is_file():
+        return {}
+    doc = read_json(path)
+    if doc.get("schemaVersion") != 1 or not doc.get("decision") or not doc.get("sources"):
+        raise ValueError(f"Invalid Magic treatment overrides file: {path}")
+    suppressions: dict[tuple[str, str], dict] = {}
+    for entry in doc.get("suppressions", []):
+        printing = entry.get("printing")
+        set_code = entry.get("set")
+        treatment = entry.get("treatment")
+        reason = entry.get("reason")
+        sources = entry.get("sources")
+        if (
+            not isinstance(printing, str)
+            or not UUID_RE.match(printing)
+            or not isinstance(set_code, str)
+            or not set_code
+            or not isinstance(treatment, str)
+            or not treatment
+            or not isinstance(reason, str)
+            or not reason
+            or not isinstance(sources, list)
+            or not sources
+        ):
+            raise ValueError(f"Malformed Magic treatment suppression in {path}: {entry!r}")
+        key = (printing, treatment.strip().lower())
+        if key in suppressions:
+            raise ValueError(f"Duplicate Magic treatment suppression in {path}: {key}")
+        suppressions[key] = entry
+    return suppressions
+
+
 def load_protected_tables(
     root: Path = ROOT,
     *,
     treatment_catalog_path: Path | None = None,
+    treatment_overrides_path: Path | None = None,
     derived_path: Path | None = None,
     vendor_holds_path: Path | None = None,
 ) -> dict:
@@ -179,6 +219,9 @@ def load_protected_tables(
         treatment_entries[card_id] = normalized
         treatment_by_set[set_code][card_id] = normalized
 
+    to_path = treatment_overrides_path or (root / DEFAULT_TREATMENT_OVERRIDES)
+    suppressed = load_treatment_overrides(to_path)
+
     dp_path = derived_path or (root / DEFAULT_DERIVED_PRODUCTS)
     derived = derived_products(dp_path)
     derived_by_set: dict[str, dict[str, dict]] = defaultdict(dict)
@@ -193,6 +236,7 @@ def load_protected_tables(
         "modelledSet": frozenset(modelled),
         "treatmentEntries": treatment_entries,
         "treatmentBySet": dict(treatment_by_set),
+        "suppressedTreatments": suppressed,
         "derivedProducts": {k.lower(): v for k, v in derived.items()},
         "derivedBySet": dict(derived_by_set),
         "vendorHolds": vendor_holds,
@@ -224,6 +268,8 @@ def require_protected_swift_tables(
             continue
         finishes = {f.lower() for f in proposed.get("finishes", [])}
         for treatment_id in entry["treatments"]:
+            if (card_id, treatment_id) in protected.get("suppressedTreatments", {}):
+                continue
             required = required_finishes_for_treatment(treatment_id, modelled)
             if required and finishes.isdisjoint(required):
                 raise ValueError(
@@ -392,11 +438,12 @@ def _card_treatments(printing: dict, protected: dict) -> tuple[list[str], dict[s
     card_id = printing["id"].lower()
     modelled = protected["modelledTreatments"]
     modelled_set = protected["modelledSet"]
+    suppressed = protected.get("suppressedTreatments", {})
     result: list[str] = []
     qualifiers: dict[str, str] = {}
     if entry := protected["treatmentEntries"].get(card_id):
         for tid in entry["treatments"]:
-            if tid not in result:
+            if (card_id, tid) not in suppressed and tid not in result:
                 result.append(tid)
         qualifiers.update(entry.get("qualifiers") or {})
     signals = {
@@ -405,7 +452,7 @@ def _card_treatments(printing: dict, protected: dict) -> tuple[list[str], dict[s
         if isinstance(s, str) and s.strip()
     }
     for tid in modelled:
-        if tid in signals and tid in modelled_set and tid not in result:
+        if tid in signals and tid in modelled_set and (card_id, tid) not in suppressed and tid not in result:
             result.append(tid)
     return result, qualifiers
 
@@ -419,12 +466,13 @@ def _scryfall_facts(printing: dict) -> dict:
 
 
 def _is_vendor_number_reviewed(printing_id: str, product_id: int, product: dict, numbers: list[str],
-                               reviewed: dict) -> bool:
+                               reviewed: dict, *, different_name: bool = False) -> bool:
     entry = reviewed.get((printing_id, product_id))
     return (
         entry is not None
         and product.get("name") == entry["vendorName"]
         and numbers == entry["vendorNumbers"]
+        and (not different_name or entry.get("allowReviewedNameConvention") is True)
     )
 
 
@@ -561,6 +609,19 @@ def evaluate_printing(
         if product is None:
             held_reasons.append(f"product {pid} absent from capture")
             continue
+        if (
+            derived_entry is not None
+            and derived_entry.get("rule") == "doubleSidedToken"
+            and pid == derived_entry["productID"]
+        ):
+            if (
+                product.get("groupId") == derived_entry["groupID"]
+                and product.get("name") == derived_entry["title"]
+                and vendor_numbers(product) == derived_entry["vendorNumbers"]
+            ):
+                continue
+            held_reasons.append(f"derived doubleSidedToken {pid} no longer matches capture")
+            continue
         numbers = [
             field["value"]
             for field in product.get("extendedData", [])
@@ -571,7 +632,8 @@ def evaluate_printing(
         )
         if different_number:
             different_name = not name_agrees(printing, product)
-            if different_name or not _is_vendor_number_reviewed(card_id, pid, product, numbers, reviewed_nums):
+            if not _is_vendor_number_reviewed(card_id, pid, product, numbers, reviewed_nums,
+                                              different_name=different_name):
                 held_reasons.append(
                     f"product {pid} number {numbers} disagrees with {collector_number}"
                     + (" and name differs" if different_name else "")
@@ -923,6 +985,8 @@ def replay_reports(reports_dir: Path, *, root: Path = ROOT) -> dict:
                 continue
             finishes = {f.lower() for f in proposed.get("finishes", [])}
             for tid in entry["treatments"]:
+                if (card_id, tid) in protected.get("suppressedTreatments", {}):
+                    continue
                 req = required_finishes_for_treatment(tid, protected["modelledSet"])
                 if req and finishes.isdisjoint(req):
                     raise ValueError(
@@ -995,7 +1059,10 @@ def export_vendor_holds_csv(
             is_released = (
                 rev is not None
                 and "issue" not in product
-                and product.get("differentName") is False
+                and (
+                    product.get("differentName") is False
+                    or rev.get("allowReviewedNameConvention") is True
+                )
                 and product.get("vendorName") == rev["vendorName"]
                 and product.get("vendorNumbers") == rev["vendorNumbers"]
             )

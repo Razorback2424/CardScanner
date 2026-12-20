@@ -1,0 +1,150 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "03afc329-0e61-47f6-9750-25df24ae0b4d": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Genesis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 77309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fb69a6d-b02d-46f1-af7b-cfd8a2363ed2": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d7ef391-60d7-41cd-b3fe-d1ce250e807a": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crucible of Worlds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fef34ec-f728-4919-9254-576ed889a654": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vindicate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 77308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99c7c1d0-dc6b-413f-8346-54728a4c7b14": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bribery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67746,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c3e3c77-e6a6-4814-a2f5-0ae2d06e4b31": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Show and Tell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a69cba3a-e5a1-4539-a084-adefce507db1": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Overwhelming Forces",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd9f5e37-693a-4cba-9758-b003777d5583": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Imperial Recruiter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67748,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e136f064-459a-49b1-a501-9b935db11e35": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swords to Plowshares",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67747,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "j13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

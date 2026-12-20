@@ -1,0 +1,360 @@
+{
+  "browseEnabled": true,
+  "cardCount": 23,
+  "cards": {
+    "02de2d9d-2a7d-4059-9258-ef5b50f1f801": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wood Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 285069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0574d09f-5667-4ecf-bbbb-a1a0ed24068d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eternal Witness",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453554,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "058da946-cf26-4190-98bc-c155244339fb": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Acidic Slime",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453562,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e2c92c5-5f6f-4512-ae51-428b08a34fa2": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vito, Thorn of the Dusk Rose",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453577,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "148bbff4-ac34-45d1-9091-323947a6ff67": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wall of Roots",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 285065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18275369-858f-4a1f-9fbe-1aa7653c536d": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kor Haven",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453550,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "206791b3-eb19-4283-a3b4-51c3405dc2bc": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glen Elendra Archmage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453561,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "252d0061-9a93-4771-a4e9-f48c8c837d81": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Niv-Mizzet, the Firemind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453557,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2bdaa00e-4c28-4250-9841-c7d7a5cc7998": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Temple of the False God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "384bfb9e-3b87-40f9-98c1-615876583437": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deadly Dispute",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453578,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "384f886f-691c-484d-90e2-02201ea488ee": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Windfall",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 285071,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a5e1516-c2cf-4535-a6dc-42a5f3544d88": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dramatic Reversal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453572,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "788d404d-b866-4f29-a716-d2f1eb925111": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Exalted Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453552,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a4ecf14-1e8d-4e44-b7e4-47db5bef0588": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dovin's Veto",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453576,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84423ed1-ebf0-424f-9801-57b79d5ef721": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ball Lightning",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284955,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91b11e18-e29b-4b3b-a37b-91ef52c1c7b3": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Beast Whisperer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453574,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "978c9a84-c316-4d12-912d-d75ea43f06c3": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284951,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b5336e8-acbd-4326-ad6d-17a70070ff98": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terastodon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453563,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6a2c184-b59f-4522-926c-fd232eddc85e": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Path of Ancestry",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453573,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aaa010b4-5dd6-4e5b-954e-04e205a851b2": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Urza, Prince of Kroog",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 534126,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3b076d3-edb8-4bfe-9521-0ac7464cb3f5": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Atarka",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453570,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7b81deb-992c-4388-84c4-a18c78f58b24": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Harvester of Souls",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453566,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd58f9fd-261e-4ad5-b804-8b62b9c161a7": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Rabblemaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453569,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p30a",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

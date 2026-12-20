@@ -48,6 +48,8 @@ def reviewed_pairs(path: Path | None) -> dict[tuple[str, int], dict]:
                 or isinstance(product, bool) or product <= 0 or not entry.get("vendorName")
                 or not isinstance(entry.get("vendorNumbers"), list) or not entry.get("source")):
             raise LedgerError(f"{path}: malformed reviewed pair {entry!r}")
+        if "allowReviewedNameConvention" in entry and not isinstance(entry["allowReviewedNameConvention"], bool):
+            raise LedgerError(f"{path}: allowReviewedNameConvention must be a boolean {entry!r}")
         if (printing, product) in pairs:
             raise LedgerError(f"{path}: duplicate reviewed pair {printing} {product}")
         pairs[(printing, product)] = entry
@@ -55,9 +57,16 @@ def reviewed_pairs(path: Path | None) -> dict[tuple[str, int], dict]:
 
 
 def released(product: dict, reviewed: dict | None) -> bool:
-    return (reviewed is not None and "issue" not in product and product.get("differentName") is False
-            and product.get("vendorName") == reviewed["vendorName"]
-            and product.get("vendorNumbers") == reviewed["vendorNumbers"])
+    return (
+        reviewed is not None
+        and "issue" not in product
+        and (
+            product.get("differentName") is False
+            or reviewed.get("allowReviewedNameConvention") is True
+        )
+        and product.get("vendorName") == reviewed["vendorName"]
+        and product.get("vendorNumbers") == reviewed["vendorNumbers"]
+    )
 
 
 def holds(rows: list[dict], reviewed: dict | None = None) -> dict[str, list[str]]:

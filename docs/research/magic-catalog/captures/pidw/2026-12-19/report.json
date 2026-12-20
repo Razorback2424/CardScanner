@@ -1,0 +1,270 @@
+{
+  "browseEnabled": true,
+  "cardCount": 17,
+  "cards": {
+    "03e0147e-841c-4593-83ce-001bf03885f2": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faithless Looting",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82193,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1aca163e-abff-459f-9925-09dda212dce2": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gaze of Granite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22e088e4-91bc-4b0f-b999-660c0c371a2e": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wash Out",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 79912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25b9319e-1a6f-4e7e-b69d-1c0de558b14d": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "474f4537-905d-44f2-bc69-1e94c6727ad1": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ogre Arsonist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82195,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55db30a7-6834-4a64-8edc-05ce18166c91": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure Hunt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 57647,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b3eb5c5-7ff8-4557-afe7-056ea5f09a49": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Breath of Malfegor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71420,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "658bf8b7-fbc4-4046-9300-249cdeb87924": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Feast of Blood",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82194,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69311f43-a025-4760-a81b-e5d91c1775d9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Electrolyze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82192,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84f89c49-7202-47ca-8453-c62c448f9908": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Acquire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 79911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b5b9233-d183-41d1-a0a8-fdcf240f9d73": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arrest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71417,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a11b59db-b1e7-47c4-aed9-a1792fc31ce9": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Turnabout",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82196,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a4ca5099-48d1-4581-9345-b906c2e5b894": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Corrupt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b48dbe81-b964-4bd4-a17e-8a0186f6f040": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Standstill",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71416,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e199afa3-d16d-4b8e-b553-86bc3884aed1": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Voidmage Husher",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82197,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4bfe5d1-0914-4c0b-b851-598d0850dc01": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "High Tide",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f267137c-57f5-43b1-9a4b-98f2b84106b9": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Consume Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71421,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pidw",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

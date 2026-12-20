@@ -1,0 +1,135 @@
+{
+  "browseEnabled": false,
+  "cardCount": 8,
+  "cards": {
+    "03580d3a-4c02-4f2e-b667-f82028ccde0b": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ral, Izzet Viceroy Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176798,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "03c3dc23-d6f2-4209-82e1-a0b936c94231": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird Illusion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0436e71b-c1f9-4ca8-a29c-775da858a0cd": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45907b16-af17-4237-ab38-9d7537fd30e8": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74506297-41ad-40e5-bb05-175650ff4907": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176797,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "acb271a8-68bb-45e6-9f99-568479e92ea0": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b27dc0bd-ba46-4a5c-9559-7c11eb4ec37b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d81478ee-1ddf-44f5-98a0-df6d4eecad7e": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vraska, Golgari Queen Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 176435,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tgrn",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

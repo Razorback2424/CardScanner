@@ -1,0 +1,405 @@
+{
+  "browseEnabled": false,
+  "cardCount": 26,
+  "cards": {
+    "07ab720d-40fc-4315-bc8d-c7073cea588b": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Unwavering Initiate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130184,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a3814e3-7ad2-4c87-8630-ab56e13b6ee9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aven Initiate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130885,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1aea5e0b-dc4e-4055-9e13-1dfbc25a2f00": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hippo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "242c381e-df58-4365-a68c-add1127a83cc": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130180,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "29b7ecd1-c70e-467c-a9ea-99c2668c3405": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130173,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d1446ed-f114-421d-bb60-9aeb655e5adb": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130185,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "366c01a7-6399-496b-a5a3-8be45475ce33": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130186,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39520c16-1f4b-4f15-aeb4-53c91e8ecfcc": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vizier of Many Faces",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56ea5f68-3818-43d3-9b7b-c344305a8423": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sacred Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129739,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a6201e6-7dcd-40b1-97aa-fd9c860cea97": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Temmet, Vizier of Naktamun",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129740,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65844e72-aa84-483f-b07e-9e34e798aaec": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130175,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6aaa8539-8d21-4da1-8410-d4354078390f": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Snake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130182,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c2e835c-0f39-4fd1-a839-125bee0c9dbc": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tah-Crop Skirmisher",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130183,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e534d68-a97f-4ae1-b202-31c7a5366b58": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Heart-Piercer Manticore",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130178,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7365ffff-b171-4275-9fdb-e622f8456858": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Honored Hydra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129981,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "754eeff5-b495-4aa5-94ce-ff20216c952b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Labyrinth Guardian",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130181,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98956e73-04e4-4d7f-bda5-cfa78eb71350": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Anointer Priest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129737,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "993b4bfd-c5c1-4d0e-b7ff-7615245f9df8": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Punchcard // Punchcard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129738,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1786cb3-6f38-4f10-b5f1-8feb20e3baaf": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel of Sanctions",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8f339c6-2c0d-4631-849b-44d4360b5131": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aven Wind Guide",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130172,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa5fedcd-e5d5-4250-b64e-a04772cb9025": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oketra's Attendant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130166,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af0086cd-56b5-450e-818c-e54f45d1a104": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5bd6905-79be-4d2c-a343-f6e6a181b3e6": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130187,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c770d91c-b7d1-44ef-922d-128cb3faef08": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Trueheart Duelist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130886,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cbebd89c-0b29-44c7-bc99-53dd4b836520": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gideon of the Trials Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3d97a02-9187-4dbc-a511-2a15ca840cda": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Glyph Keeper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 130177,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "takh",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

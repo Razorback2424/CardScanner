@@ -1,0 +1,105 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "174e631f-f024-41fd-8660-7cc8708ee3a2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mind Stone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 251179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "286db2ad-ee23-4aeb-99f8-6786611264bb": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Collected Company",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 257372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2daa42ef-0981-4e4f-9916-b6a3d227943f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wurmcoil Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 257373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3178e55c-7e49-4621-906a-a66e5656e276": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arbor Elf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 257319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5de7e412-87b1-4c03-a074-f319a8c073ce": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Conjurer's Closet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 264192,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e374f1a8-0b90-4f62-9af5-3bbb11a0fbc4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fabled Passage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 242412,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw21",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

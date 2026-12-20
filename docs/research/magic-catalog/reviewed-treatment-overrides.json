@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "decision": "Suppress verified erroneous treatment tags that contradict confirmed nonfoil-only physical printings without mutating the 2026-09-04 MagicTreatmentSnapshot-backed catalog.",
+  "sources": [
+    "docs/research/magic-catalog/batches/vendor-holds-and-treatment-conflicts-20261219.json"
+  ],
+  "suppressions": [
+    {
+      "printing": "cac29a5e-7f06-4d9d-9ee8-14dd525e2c54",
+      "set": "plst",
+      "collectorNumber": "M3C-238",
+      "name": "Poison Dart Frog",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Poison Dart Frog (PLST #M3C-238): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Poison Dart Frog (727100): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "513d6a59-77fd-4a97-82c3-beebc1e7946f",
+      "set": "plst",
+      "collectorNumber": "M3C-246",
+      "name": "Selvala, Heart of the Wilds",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Selvala, Heart of the Wilds (PLST #M3C-246): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Selvala, Heart of the Wilds (M3C) (726620): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "bf60850a-0390-475e-b23f-171632e09625",
+      "set": "plst",
+      "collectorNumber": "M3C-272",
+      "name": "Sire of Stagnation",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Sire of Stagnation (PLST #M3C-272): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Sire of Stagnation (727016): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "3d1b788e-c982-42f8-9076-20fccb820228",
+      "set": "plst",
+      "collectorNumber": "M3C-286",
+      "name": "Coalition Relic",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Coalition Relic (PLST #M3C-286): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Coalition Relic (M3C) (721454): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "f8692db5-6f2d-4330-9e23-1c3246898a35",
+      "set": "plst",
+      "collectorNumber": "M3C-297",
+      "name": "Idol of Oblivion",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Idol of Oblivion (PLST #M3C-297): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Idol of Oblivion (M3C) (710576): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "fc57bd2a-785c-4025-b713-f07c204c68c0",
+      "set": "plst",
+      "collectorNumber": "M3C-300",
+      "name": "Mirage Mirror",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Mirage Mirror (PLST #M3C-300): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Mirage Mirror (721458): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "45e6f929-be9f-4b24-af3b-fae185693a4d",
+      "set": "plst",
+      "collectorNumber": "M3C-313",
+      "name": "Talisman of Progress",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Talisman of Progress (PLST #M3C-313): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Talisman of Progress (721464): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "a0eac775-5652-406e-9a06-8d20d693098c",
+      "set": "plst",
+      "collectorNumber": "M3C-315",
+      "name": "Wayfarer's Bauble",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Wayfarer's Bauble (PLST #M3C-315): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Wayfarer's Bauble (M3C) (721465): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "aeede3be-9191-4f74-81d8-f487b5658315",
+      "set": "plst",
+      "collectorNumber": "M3C-359",
+      "name": "Mystic Gate",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Mystic Gate (PLST #M3C-359): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Mystic Gate (721480): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "ef59fa4b-a116-431c-a946-31007f0f034d",
+      "set": "plst",
+      "collectorNumber": "M3C-409",
+      "name": "Yavimaya, Cradle of Growth",
+      "treatment": "ripplefoil",
+      "reason": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Yavimaya, Cradle of Growth (PLST #M3C-409): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Yavimaya, Cradle of Growth (721482): group 2715 The List Reprints, Normal lane only"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    },
+    {
+      "printing": "952d0fa0-86fe-4ddc-84e8-48dc96f9dcda",
+      "set": "tmsc",
+      "collectorNumber": "32",
+      "name": "Robot Hero",
+      "treatment": "surgefoil",
+      "reason": "remove erroneous surgefoil treatment from MagicTreatmentCatalog; TMSC #32 Robot Hero is Beginner Box nonfoil only",
+      "sources": [
+        "Wizards of the Coast, The Tokens of Marvel Super Heroes (2026-06-12): 'The Robot Hero token created by Iron Man, Tony Stark appears only in the Beginner Box.'"
+      ],
+      "batch": "vendor-holds-and-treatment-conflicts-20261219"
+    }
+  ]
+}

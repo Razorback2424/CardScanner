@@ -1,0 +1,4960 @@
+{
+  "browseEnabled": true,
+  "cardCount": 306,
+  "cards": {
+    "00fcb189-1a34-4bf5-8bde-3846eec88172": {
+      "collectorNumber": "270",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eivor, Wolf-Kissed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 555864,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "0157325c-b064-4c0a-9b5d-ecdf0ed15d9c": {
+      "collectorNumber": "282",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brotherhood Spy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556386,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "01de51d1-bbea-407c-b19e-dfef7fce1510": {
+      "collectorNumber": "297",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Raven Clan War-Axe",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556006,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02d6e71c-e401-4e5b-a4b9-d67c21bd1b7c": {
+      "collectorNumber": "211",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556344,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Restart Sequence",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07a6df7a-a080-4aef-9a76-5b08bbc4e762": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07ce00ad-acb5-4418-9ea1-50eaf2273242": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ezio Auditore da Firenze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "085568e5-d622-45ff-9a31-52eaa513ff31": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shao Jun",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b18205d-cce3-4aef-90bd-06cfb4d8387f": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Royal Assassin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c92faf6-1fbb-4e5e-93d8-22da66886f33": {
+      "collectorNumber": "226",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555928,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Arbaaz Mir",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0de40ccf-5db9-4e4f-b61b-8fc4454209ae": {
+      "collectorNumber": "115",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Silent Clearing",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555919,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e74cc38-108d-46d4-9d4b-43ed5653982a": {
+      "collectorNumber": "141",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Basim Ibn Ishaq",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555943,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0ef2d91d-97fc-4523-8471-511e6376ce64": {
+      "collectorNumber": "262",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555902,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Sword of Light and Shadow",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1068ed8a-a062-4249-802d-6f4070992de0": {
+      "collectorNumber": "158",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystal Skull, Isu Spyglass",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556394,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "116bf8c6-8488-4eff-b350-b3ea821353b1": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mary Read and Anne Bonny",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555881,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11de7338-243a-40e2-84e3-c31240840768": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mortify",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14da80cd-d0b8-4094-bfe7-28811d655f8b": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Origin of the Hidden Ones",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "160d6ce7-2452-41a2-aa70-41e1b8045c54": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Spear of Leonidas",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555431,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "16abb80e-12ef-48a2-855e-c237c10a3f92": {
+      "collectorNumber": "215",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556333,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Cathartic Reunion",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "16e66e29-ef63-4faa-b60f-8a128800e093": {
+      "collectorNumber": "300",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stone Quarry",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556381,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17dd0b7f-bd26-4a46-a7a1-bc65138d54ed": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Apple of Eden, Isu Relic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "181f4713-6167-4a79-8584-30cb87e6f92b": {
+      "collectorNumber": "143",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Edward Kenway",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "181fb6b8-7c74-42f7-82f2-33503c1f910a": {
+      "collectorNumber": "206",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556032,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Hemlock Vial",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a534ae1-4e6f-43ae-a8ad-89e306f11f21": {
+      "collectorNumber": "107",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b4b10aa-47ff-4897-b56a-00c8b19a2d34": {
+      "collectorNumber": "100",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Light and Shadow",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555901,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1bb19a35-7224-4fe2-a0c0-17b93d2837ad": {
+      "collectorNumber": "287",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merciless Harlequin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1bdc8ac7-a9aa-4323-84c9-fa0cade02bd1": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Coastal Piracy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d2e512d-0aa2-4a1e-82cc-8ed60129bf5e": {
+      "collectorNumber": "255",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556008,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Brotherhood Regalia",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1dba9494-1443-4043-8cb9-3b3f18cd6676": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aveline de Grandpré",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f053676-de35-4465-b3b2-ce6050055e85": {
+      "collectorNumber": "271",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kassandra, Eagle Bearer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 555430,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "2146945f-efdc-4612-a341-acadb4bb36f2": {
+      "collectorNumber": "230",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555941,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Basim Ibn Ishaq",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21ab7020-bd24-4c43-9c7c-5a283d6f650d": {
+      "collectorNumber": "190",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555808,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Eagle Vision",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2278d97e-791a-4843-a385-65bac79bde7a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Layla Hassan",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2285f6e4-99bd-4f61-9788-0107c119753e": {
+      "collectorNumber": "174",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555965,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Distract the Guards",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23422e75-e1c7-484b-aa1f-155ef9a998ec": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jacob Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23aa895d-659f-49cb-82af-fd8fa491004f": {
+      "collectorNumber": "147",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Haytham Kenway",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555873,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24dd5f46-2a61-4553-8469-fd69cccec9d8": {
+      "collectorNumber": "132",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jacob Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24f45655-c9c9-4adc-a263-106dcca97c69": {
+      "collectorNumber": "144",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eivor, Wolf-Kissed",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555865,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25ceade9-f12a-4724-b198-312fb4b1210b": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sigurd, Jarl of Ravensthorpe",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555892,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "262c036d-4c44-48e7-a6df-f54442d93386": {
+      "collectorNumber": "222",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556375,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Palazzo Archers",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26dbf574-3193-413e-a982-4b9d27dafaf5": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Excalibur, Sword of Eden",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "280e43b4-2208-4df0-a8b2-380cfd22dde5": {
+      "collectorNumber": "266",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555907,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Brotherhood Headquarters",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "282a9380-01a1-4fc6-bcd4-2c8543a75eba": {
+      "collectorNumber": "267",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ezio Auditore da Firenze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541334,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "283d04a5-3639-42de-b940-ffa7e609e527": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo da Vinci",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b16a212-602c-4839-9e34-fc5c5b0388f0": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ratonhnhaké꞉ton",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555883,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b4c0e5f-3437-4fae-ab9f-36a36a086e88": {
+      "collectorNumber": "166",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Assassin's Trophy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555935,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b60f18e-4709-4b91-a342-74eb3fca71e1": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Caduceus, Staff of Hermes",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d6b1b2f-903c-438c-baba-a3b3e60b1d4f": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ballad of the Black Flag",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d9b2ac8-5bb6-4d40-abd5-e885e1e1fa7b": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Apple of Eden, Isu Relic",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e0f02da-62b2-424a-9f1d-6b6b387c15cd": {
+      "collectorNumber": "117",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Capitoline Triad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2efbcea0-53ba-444d-b2e0-6d184f945f92": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Aesir Escape Valhalla",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "301310b3-c031-4fd3-a47e-9645b6177329": {
+      "collectorNumber": "280",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Settlement Blacksmith",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556035,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "30933821-a64e-4c15-a7aa-e13cb89f46f5": {
+      "collectorNumber": "217",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556031,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Monastery Raid",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31006604-83cf-4d8d-bf68-bc2ebb2fb5a0": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desmond Miles",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555825,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "317cb518-1b76-4402-93b5-01c971a5dc55": {
+      "collectorNumber": "194",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556396,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Loyal Inventor",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "318f8ec3-0613-448d-87d2-0bcc9e95da64": {
+      "collectorNumber": "161",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Black Market Connections",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555976,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31ce94a9-d6f4-432d-9447-e6d1446c393b": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Staff of Eden, Vault's Key",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3293c01a-5b3d-4405-979c-726c0a6b0e97": {
+      "collectorNumber": "248",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556342,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Shay Cormac",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "330dfd52-5e11-4df3-b2e6-7160c940e4cb": {
+      "collectorNumber": "168",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Animus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3351cae2-87be-4438-ba58-f4f4aff2416c": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ezio, Brash Novice",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555869,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "358026de-ab7c-4a17-8cac-cfbee391b127": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Altaïr Ibn-La'Ahad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3666fafa-54b5-495e-8168-c579fd901b58": {
+      "collectorNumber": "207",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556309,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Jacob Frye",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36aaa8d9-4b03-4dd2-9b3c-d8b3bf19da73": {
+      "collectorNumber": "304",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "381497ac-653e-4c98-be03-2192d42885f5": {
+      "collectorNumber": "231",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555857,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Bayek of Siwa",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39c42842-d844-4b3b-bef3-dc7da7d2efb8": {
+      "collectorNumber": "196",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541335,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Temporal Trespass",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b54844c-f757-426c-8d4b-5636673cb87a": {
+      "collectorNumber": "250",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555898,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Sokrates, Athenian Teacher",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ce4e330-d878-48f3-b9fe-3158d69f2da2": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Assassin Initiate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555970,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d5a1bec-9128-4c5e-98c3-317424f892d1": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Templar Knight",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ddd3561-0143-40b7-81bc-640a978b8b15": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desynchronization",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556388,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e2e91f0-3a4e-4388-9460-6756f758316b": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Monastery Raid",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556025,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e73be68-aec6-4033-9cdd-bc473d7db93a": {
+      "collectorNumber": "112",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fiery Islet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555909,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f43e214-2e20-4168-abff-e5abefc5b009": {
+      "collectorNumber": "170",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mjölnir, Storm Hammer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f9cdb95-d110-4cc8-bfb0-665539fb4712": {
+      "collectorNumber": "184",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556311,
+      "finishes": [
+        "etched"
+      ],
+      "name": "What Must Be Done",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4107fda1-ed94-4920-95c9-329d243fdc01": {
+      "collectorNumber": "183",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555798,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Templar Knight",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41142b10-a493-499a-9fc5-043eeca5d1ee": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arno Dorian",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4242961d-87e8-4dd2-bdea-5d765a5cf136": {
+      "collectorNumber": "274",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eivor, Battle-Ready",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42ca7f13-df00-4904-a7be-44f94272bfee": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shay Cormac",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4330d8ce-3b82-4297-ad5f-c63b54b6665a": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Smoke Bomb",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "454aa2e5-fc90-4338-a319-010d4d706ae7": {
+      "collectorNumber": "200",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555436,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Conspiracy",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4578c984-afb6-4532-b5be-093ed4ecb8b9": {
+      "collectorNumber": "102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555918,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "458bf178-a2d8-4f7d-afed-48a7e2bbf246": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arbaaz Mir",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555930,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45abc0a4-ae33-470f-9a39-2dd776dd6adb": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Petty Larceny",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555832,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46e791f0-297b-46bf-acd5-f62458009d76": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Haystack",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47c187b0-f196-4180-bbe0-d7f470974880": {
+      "collectorNumber": "261",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555421,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a6aeb38-811c-4b5b-8bdd-876f41211035": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Conspiracy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555435,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a71cfd0-0e24-4ae4-9a7e-a5ab5fea46c8": {
+      "collectorNumber": "219",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555432,
+      "finishes": [
+        "etched"
+      ],
+      "name": "The Spear of Leonidas",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ab4bfe8-c213-4cff-80fd-824b8f2c6f8f": {
+      "collectorNumber": "120z",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mary Read and Anne Bonny",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 557705,
+      "qualifiers": {},
+      "treatments": [
+        "doublerainbow",
+        "serialized"
+      ]
+    },
+    "4ba4c892-fe7e-4d0c-bce4-724eb4744831": {
+      "collectorNumber": "124",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c7c9072-d14c-442c-a386-bfdc0cbe110d": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Propaganda",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556385,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d197866-7633-493c-80dd-ec3a09165934": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Abstergo Entertainment",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555906,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d640f44-7521-4e36-ba27-cb1c94507d0e": {
+      "collectorNumber": "251",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556348,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Terminate",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d80d4e1-8883-4951-8081-a444ab26c5d7": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reconstruct History",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e357b2d-a3c1-490e-a37c-cdf42abcfa60": {
+      "collectorNumber": "256",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556014,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Excalibur, Sword of Eden",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f0e1e27-9a74-4151-8902-aacd12897946": {
+      "collectorNumber": "150",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ratonhnhaké꞉ton",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f95ad5d-d0c7-4a65-9e46-1d33abbf77aa": {
+      "collectorNumber": "91",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Go for the Throat",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556023,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4fa62c7e-7f03-42c0-b761-1fdeb3c9e4ee": {
+      "collectorNumber": "172",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556369,
+      "finishes": [
+        "etched"
+      ],
+      "name": "The Capitoline Triad",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ffdd5a9-bc4f-48de-b87b-8087241f6d41": {
+      "collectorNumber": "146",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Havi, the All-Father",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555983,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5096632a-a156-4aa5-9b09-f222939ab574": {
+      "collectorNumber": "159",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desynchronization",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556393,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50aef0eb-5b11-49e8-b2b2-a9e0422f6e65": {
+      "collectorNumber": "298",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rooftop Bypass",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "512263f7-975a-4107-b58f-6c8ec85e375e": {
+      "collectorNumber": "89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cover of Darkness",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5197e8d6-cbfe-4469-95e1-f17eeb4715f1": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eagle Vision",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555806,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52adcfc1-d8eb-4753-b6fd-a093b6d23637": {
+      "collectorNumber": "119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cleopatra, Exiled Pharaoh",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52b283b1-a3df-48f8-b1e6-a97a1aa1dcc6": {
+      "collectorNumber": "176",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555974,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Hookblade",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "535f43c4-8926-4981-967d-f681f98e07d9": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brotherhood Headquarters",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555908,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5395d40f-75ae-4198-bb8a-c91265bcf824": {
+      "collectorNumber": "152",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shaun & Rebecca, Agents",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555887,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55196729-4a74-49b9-acd0-07b8f2d632bb": {
+      "collectorNumber": "167",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jackdaw",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555985,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "551d1f1e-8bc0-4196-8998-0aa7db23b388": {
+      "collectorNumber": "283",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hookblade Veteran",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556389,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5554433e-0dee-4960-a58c-c4a24e01a989": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Distract the Guards",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555966,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55aaab05-db3b-4317-ae32-553c76f6bade": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cathartic Reunion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5671a03d-0858-41e7-976c-60825c29af04": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Senu, Keen-Eyed Protector",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556024,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58766566-6e19-4f74-bfce-5a61429ffaa9": {
+      "collectorNumber": "296",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bureau Headmaster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555954,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "597080d9-72a2-4da8-bcd5-53ac01da8503": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Layla Hassan",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59fcbf2a-46d5-4371-b4eb-a8dbebe18dcc": {
+      "collectorNumber": "289",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Headsplitter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a5184ac-f73a-4fdc-a531-0f577892997a": {
+      "collectorNumber": "203",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541332,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Ezio Auditore da Firenze",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b79ee23-d917-48f3-b014-d513f1c5ff54": {
+      "collectorNumber": "286",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brotherhood Patriarch",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556005,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e4510e9-dc3f-4403-ae52-348d2a3eef84": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bayek of Siwa",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5eb23cf5-f046-4310-853b-e5995693f2dd": {
+      "collectorNumber": "224",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555855,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Adéwalé, Breaker of Chains",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ef1c0fa-590b-437e-992c-811577e14e58": {
+      "collectorNumber": "264",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556211,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Yggdrasil, Rebirth Engine",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f532fa8-9a97-4d9d-b6aa-f9d356721459": {
+      "collectorNumber": "178",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556003,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60a97041-4c09-46f2-b979-e4f63c676fb4": {
+      "collectorNumber": "139",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arno Dorian",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555933,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60ad4bd6-c6a5-420f-8491-7696f9850a05": {
+      "collectorNumber": "284",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tranquilize",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556391,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6133c3ab-9552-4b02-8c07-4128773a78b9": {
+      "collectorNumber": "244",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555882,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Ratonhnhaké꞉ton",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62d341e9-4d06-48fe-b668-3bd883c1bbe8": {
+      "collectorNumber": "245",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556315,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Reconstruct History",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62f1ff84-d363-4aa2-b884-e9640cf62537": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Evie Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555811,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "63056bb9-e825-418a-a8ff-692980aa65fe": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jackdaw",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555987,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "650e47f3-476f-4b32-b892-c1a01335d0fe": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "653745b0-4e3b-4147-8b48-16560e706055": {
+      "collectorNumber": "197",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555971,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Assassin Initiate",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6631b9b3-57fb-45d0-94fc-7d07556c8f7f": {
+      "collectorNumber": "116",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Waterlogged Grove",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66ad5a57-7296-43cb-b477-826e65d37222": {
+      "collectorNumber": "101",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "67367ca8-0a23-4192-bca5-08dbd655f0ba": {
+      "collectorNumber": "177",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555794,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Layla Hassan",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68dbf10c-a813-4f76-9066-b3cdd9cfd5d4": {
+      "collectorNumber": "303",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a42db7f-b1f3-4588-9ff5-4f4bc3f53ee4": {
+      "collectorNumber": "173",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555792,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Caduceus, Staff of Hermes",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a63c09d-2898-4ebb-b88e-b5962d427abc": {
+      "collectorNumber": "260",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556027,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Staff of Eden, Vault's Key",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e4e1b9a-ac75-441c-bfdc-2dd7fc07d2c2": {
+      "collectorNumber": "239",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555986,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Jackdaw",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e4ed445-7b35-4090-9d0e-92532b07c8c7": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555998,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e942730-712a-42b2-8683-a18702d685f6": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bleeding Effect",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555953,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e9f47d4-44fc-4278-8cc8-8914e9a9e565": {
+      "collectorNumber": "265",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555905,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Abstergo Entertainment",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6edb50b3-27dd-4d1b-b811-8a2ea5bead1f": {
+      "collectorNumber": "160",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Temporal Trespass",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ef2b03a-0956-4086-85cf-c32cce09d6ef": {
+      "collectorNumber": "233",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541341,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Cleopatra, Exiled Pharaoh",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "720096c1-cbbc-4a2f-b585-899c3b87032c": {
+      "collectorNumber": "140",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aya of Alexandria",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555940,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "726bf33c-1555-4056-9544-e7477659726b": {
+      "collectorNumber": "191",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556395,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Escape Detection",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72c07fa3-a823-420a-b9c5-72f0b9766bb4": {
+      "collectorNumber": "187",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556392,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Coastal Piracy",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73468f53-7de5-4a64-8f83-c0376f1d1f3f": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Haytham Kenway",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555872,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7385611f-d26f-4a6e-b141-adcf3dbfc438": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Temporal Trespass",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7426f3dc-385b-42ea-85cb-853e6035ca6f": {
+      "collectorNumber": "295",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Auditore Ambush",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555937,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "760d9a05-e0b9-4c26-b994-6b0eaf0af90e": {
+      "collectorNumber": "171",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Abstergo Entertainment",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "769bbbb3-37e9-47ec-9cee-db63672275e6": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cleopatra, Exiled Pharaoh",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7769bc61-cde4-4033-9bbe-e01bc9574261": {
+      "collectorNumber": "154",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sigurd, Jarl of Ravensthorpe",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555893,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "780e0225-e272-4a25-a32b-085c4b950597": {
+      "collectorNumber": "123",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Staff of Eden, Vault's Key",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 557376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78f04f32-f672-443a-86c0-63f5f4747c67": {
+      "collectorNumber": "301",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Submerged Boneyard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ba4aba6-6ed8-46cc-89eb-ce546940e250": {
+      "collectorNumber": "225",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541348,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Altaïr Ibn-La'Ahad",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c44cc99-eb71-4be3-89f2-74473f2717d3": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Havi, the All-Father",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555982,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ea6cde3-a4e6-4052-aca3-4d209be15db3": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hemlock Vial",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556034,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f9bf9e0-cb43-411c-a955-dc8e2f331e2d": {
+      "collectorNumber": "156",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rest in Peace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555450,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "80bd1928-18ec-4f55-acd8-9a62f9869fff": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aya of Alexandria",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555939,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81a84bf5-bb15-4a6e-b4c7-7218967b33f2": {
+      "collectorNumber": "253",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541349,
+      "finishes": [
+        "etched"
+      ],
+      "name": "The Animus",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "825615d2-2bb9-486e-8a05-4244b7ba66c3": {
+      "collectorNumber": "182",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556268,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Tax Collector",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "829debdc-862d-4277-9c87-1e5966e4837d": {
+      "collectorNumber": "232",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555952,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Bleeding Effect",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "841fefda-5da3-455e-9f11-1ef5c97c1b0d": {
+      "collectorNumber": "204",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556016,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Fatal Push",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85a8c84b-7d6c-4068-97b1-bc5dec46732c": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fall of the First Civilization",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555972,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "861f4e4d-e3ed-483f-b9af-2f4072524742": {
+      "collectorNumber": "269",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Edward Kenway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 555863,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "86c3514a-5e57-44b5-867d-cbfb66a90dfb": {
+      "collectorNumber": "198",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555978,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Black Market Connections",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86d73f4c-0bbd-4616-81a6-102db6cd7db9": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Murder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88081ed8-0416-4c1b-bd59-5bf9fdc3cc5f": {
+      "collectorNumber": "241",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555874,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Lydia Frye",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88667198-3bec-413c-b41e-de96abc8db7b": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eivor, Wolf-Kissed",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555866,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a5f9cb4-a912-4117-97c8-ffe3f5c88eed": {
+      "collectorNumber": "157",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "What Must Be Done",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555453,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a6439a6-288d-427e-b14b-a99e8ef8c5cd": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brotherhood Regalia",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b729699-efb7-4769-a166-29aaadef335b": {
+      "collectorNumber": "165",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Spear of Leonidas",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "910570c8-c868-4513-8b27-22268d0cff68": {
+      "collectorNumber": "149",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lydia Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555877,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "914efc24-5c3a-4d22-9d77-fce337a08d4d": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Adéwalé, Breaker of Chains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91ef922e-81b4-47e6-bd37-8ec0cb29700a": {
+      "collectorNumber": "285",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brotherhood Ambushers",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555984,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "923c8a2b-dbba-423d-8f86-7c5ec184bfcf": {
+      "collectorNumber": "195",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556399,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Propaganda",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9313f099-7f76-4b3e-af6a-f62b13cad7b8": {
+      "collectorNumber": "151",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shao Jun",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9472be1e-388c-45fe-a18d-35b2cb12dc5f": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Edward Kenway",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555861,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94f9ff05-8a97-425e-b556-cc658630c869": {
+      "collectorNumber": "128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Senu, Keen-Eyed Protector",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556030,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95e18830-3668-4c23-96aa-d241f79adbd5": {
+      "collectorNumber": "208",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555830,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Murder",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9648392a-78a2-4ae5-a218-cfd2bcd9bc5d": {
+      "collectorNumber": "180",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556015,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Rest in Peace",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98040e14-8182-4a94-9322-bbd967dc4dfe": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rest in Peace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555448,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99ec58f0-494d-46bb-a49e-265a6d852244": {
+      "collectorNumber": "209",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555835,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Petty Larceny",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a2b1b20-e5fd-4ccb-8529-12dbde0e0811": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Restart Sequence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9bac8176-d0db-4397-820d-acbdd3264377": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Black Market Connections",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555973,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9dd6c700-f961-484a-8fe2-57107f5b7717": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lydia Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555875,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e5b5257-f171-4bd5-80db-f5a627fd337d": {
+      "collectorNumber": "210",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556331,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Phantom Blade",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f4c9ebe-996a-44ae-9f97-46f0e8096da4": {
+      "collectorNumber": "186",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555803,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Become Anonymous",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f92d7b6-58c8-485c-86ff-d63f1d3dd481": {
+      "collectorNumber": "268",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Altaïr Ibn-La'Ahad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541337,
+      "qualifiers": {},
+      "treatments": [
+        "textured"
+      ]
+    },
+    "a07a488f-cb64-4f4c-9c2e-6cdb5d563f13": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hidden Blade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0b107dc-387e-4c92-a273-6cb44a485caa": {
+      "collectorNumber": "121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokrates, Athenian Teacher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 557377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a22426c4-914a-4e0b-a28a-b8573b63e320": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a300b5af-9223-4e97-9d33-a9226bd900f3": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tax Collector",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a375bfc8-9272-4421-96cb-80bd8759db47": {
+      "collectorNumber": "247",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555885,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Shaun & Rebecca, Agents",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3c1e9c6-a9ec-4aca-a80d-9a00b05c1218": {
+      "collectorNumber": "202",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555822,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Desmond Miles",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3f8996b-bb80-4722-9b47-3b54472155e0": {
+      "collectorNumber": "193",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541344,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Leonardo da Vinci",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a40c2274-250c-4aa1-8c28-7d963d31435f": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cover of Darkness",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5e48432-2e3a-4673-aa08-1d1d4ed2f472": {
+      "collectorNumber": "236",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555868,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Ezio, Brash Novice",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a76f785d-1972-4bd6-8a43-848d51068712": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7f97fbc-2abd-4496-a29e-4cecac1440c1": {
+      "collectorNumber": "220",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556370,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Aveline de Grandpré",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8fb3313-b171-4264-81b7-8c043ddcacda": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Evie Frye",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a96abfdf-21fa-46dc-9632-37add4c10c2a": {
+      "collectorNumber": "137",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Altaïr Ibn-La'Ahad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9d27847-42d8-442d-9c3d-7e58f7d1ec5b": {
+      "collectorNumber": "142",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bayek of Siwa",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9ebdd18-7f07-417c-8f30-470c1f14dfae": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Assassin Gauntlet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aaeb2f71-f973-4565-9c24-dab21da80b14": {
+      "collectorNumber": "258",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556018,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Mjölnir, Storm Hammer",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab4b80c5-fe04-4e5e-9637-b745c2c8956b": {
+      "collectorNumber": "114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nurturing Peatland",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab907c09-56c0-40ed-aebd-63b64c7e1c2e": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Alexios, Deimos of Kosmos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac1cc216-14b3-4870-8162-18c646f958f4": {
+      "collectorNumber": "221",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556379,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Hunter's Bow",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac5c62a9-65b7-4ad8-a276-568c2a3d8cff": {
+      "collectorNumber": "249",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555891,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Sigurd, Jarl of Ravensthorpe",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac703b47-398c-42cd-8d30-99c398cf734e": {
+      "collectorNumber": "299",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hired Blade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556232,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad574010-01ee-4bbc-87c5-4b04338b6ef6": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Animus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "adeb049f-6d05-47c5-9f6c-e0f1547e3638": {
+      "collectorNumber": "189",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556397,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Desynchronization",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae86188f-dcee-4d19-b5b0-e0d18df4f081": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Royal Assassin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae9f36b1-9f73-490e-87df-c17434113dfd": {
+      "collectorNumber": "169",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Excalibur, Sword of Eden",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0f10999-c7c2-462e-bd75-e3710f7a3364": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Viewpoint Synchronization",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556363,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b10fa72b-6742-4b65-8654-ac70b6240e38": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystal Skull, Isu Spyglass",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556400,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b11bdd4a-861c-4df4-a34b-f1a49a8e74fa": {
+      "collectorNumber": "227",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555931,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Arno Dorian",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b16fba05-25d7-4495-a9f6-cec6b3aabbbd": {
+      "collectorNumber": "292",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spartan Veteran",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555988,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3d878fc-cc21-407f-b3cc-95bf2d717a80": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Adrestia",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b469d5fa-89c2-4e5e-9c1d-c3edb80f7b59": {
+      "collectorNumber": "305",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b62be00b-b6cb-47df-aa60-7c77c2f15fd3": {
+      "collectorNumber": "218",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556017,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Overpowering Attack",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7d9cde9-8937-4861-8eec-17a94e1602c7": {
+      "collectorNumber": "306",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Royal Assassin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 555848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8a081ef-a2d4-4989-8b06-721f8b2c9798": {
+      "collectorNumber": "109",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "badfc613-88d9-4a81-a525-1ef74f3ac420": {
+      "collectorNumber": "155",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Caduceus, Staff of Hermes",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bba0ca29-99a7-4cfd-8e16-e32ccaa5ee1e": {
+      "collectorNumber": "118",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Leonardo da Vinci",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bba72b7f-7dd2-47cf-a0fc-d14662878db8": {
+      "collectorNumber": "238",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555871,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Haytham Kenway",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbdc8019-9b5e-4d9a-a09b-2a14f41ddfe1": {
+      "collectorNumber": "275",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ezio, Blade of Vengeance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 541347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd5b2ce3-3cf0-47dd-9b76-940ae7eb8498": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sunbaked Canyon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555920,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be1e598a-840c-4166-88a6-92a8b9958536": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Loyal Inventor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be26a459-2595-44ed-a875-1163942b3656": {
+      "collectorNumber": "188",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556398,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Crystal Skull, Isu Spyglass",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be38985c-f7a9-4885-9035-09390b4b754a": {
+      "collectorNumber": "293",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Surtr, Fiery Jötun",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555951,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bede0e73-35ae-42f2-af1d-db1a346743ad": {
+      "collectorNumber": "185",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556372,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Assassin Gauntlet",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf3012ba-1537-4f54-bb4a-65b909b87e59": {
+      "collectorNumber": "153",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shay Cormac",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c014fb8d-748d-4a58-9065-17937fd4a9f2": {
+      "collectorNumber": "216",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556322,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Hidden Footblade",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c11c9e60-fc14-48fe-bca9-b74f82301835": {
+      "collectorNumber": "278",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Escarpment Fortress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555969,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c163a697-01ee-4a55-814f-b0ba79be3a7f": {
+      "collectorNumber": "105",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555922,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2e0ee24-94fc-4042-b3cf-a5a8a2432ba4": {
+      "collectorNumber": "136",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Adéwalé, Breaker of Chains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c319a380-974a-486f-9b1e-495383c58d82": {
+      "collectorNumber": "213",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555851,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Royal Assassin",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3f4e32b-9252-42a9-a259-cd9a68cb3f4a": {
+      "collectorNumber": "145",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ezio, Brash Novice",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555870,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c563a0e0-0f9b-450d-8840-728429b9f4d6": {
+      "collectorNumber": "126",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Yggdrasil, Rebirth Engine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5986796-08a5-4bbb-992e-5fb8cdf2864a": {
+      "collectorNumber": "257",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555423,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Hidden Blade",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5fffb8d-e639-4863-84a1-37cd330a3226": {
+      "collectorNumber": "175",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541356,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Haystack",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6c38679-5563-4390-ba1f-804731953206": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Terminate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6e84b05-15fe-4335-a5fd-a26d1905f313": {
+      "collectorNumber": "263",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556033,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Towering Viewpoint",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7187506-4af3-47e9-bad0-4ce8c78ccc10": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arbaaz Mir",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555929,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c803e701-61d5-4f13-a0c4-78f00af1a4ea": {
+      "collectorNumber": "240",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555428,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Kassandra, Eagle Bearer",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9523cd1-c3cf-4745-af09-77c1a83ac86f": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desmond Miles",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c96eb5dd-e846-433d-9cad-15c309c1ab75": {
+      "collectorNumber": "243",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556000,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Mortify",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c99b18c2-3732-4e3c-a553-d2cb833f5eb5": {
+      "collectorNumber": "237",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555980,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Havi, the All-Father",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca2765df-edff-4607-843c-8528d5d4fce9": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hunter's Bow",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cad1af4d-9643-46da-a91b-e85d56829c43": {
+      "collectorNumber": "235",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555867,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Eivor, Wolf-Kissed",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf0f7995-1817-46e9-93ba-6f10051d3865": {
+      "collectorNumber": "254",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556002,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Apple of Eden, Isu Relic",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d00d6fad-24c7-47dc-8feb-de58c8e51c33": {
+      "collectorNumber": "214",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556353,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Alexios, Deimos of Kosmos",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0a55d99-d668-4621-bb14-f7df210adbe4": {
+      "collectorNumber": "108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555915,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0e9c27c-d73a-4c8e-a396-4348a2695edb": {
+      "collectorNumber": "179",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556011,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Reconnaissance",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d19115bf-562c-4bef-967d-52ec1e54c82e": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Towering Viewpoint",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556341,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1f8afbe-1c29-4b23-9832-5656ac60acea": {
+      "collectorNumber": "229",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555938,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Aya of Alexandria",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d2cf2cd1-f7b3-4a23-a23a-6eb0af5451cf": {
+      "collectorNumber": "276",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Battlefield Improvisation",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d37a14c4-5398-491b-8b37-8c4eeff3054f": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Palazzo Archers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4bcd9c9-5957-48ee-9c12-f659c5fd07d0": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chain Assassination",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555994,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4f07870-359c-4f7a-8287-b5f59b7dc72b": {
+      "collectorNumber": "246",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556329,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Shao Jun",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d66da05e-b3a7-4557-a7c3-97051ba24cab": {
+      "collectorNumber": "228",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555936,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Assassin's Trophy",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d7016d0a-0352-4955-86af-949cf6ba6a3f": {
+      "collectorNumber": "148",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kassandra, Eagle Bearer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555429,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d90080ea-062b-4b92-89e7-b6dcb2c70a8c": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shaun & Rebecca, Agents",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555886,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da0ce737-8066-444b-ae33-c84713305b1a": {
+      "collectorNumber": "234",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555862,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Edward Kenway",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dae9ee75-30b8-4e24-af8b-031c816d3221": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ezio Auditore da Firenze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db3b4f73-e241-4d60-a877-25327092c291": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aveline de Grandpré",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556356,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd3df51a-d173-44c8-9630-4652630cc544": {
+      "collectorNumber": "302",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddc770fd-d513-420b-94f8-f2d28d8ed8d1": {
+      "collectorNumber": "290",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Labyrinth Adversary",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "def90432-6d13-4d28-aa27-f75dd26456bb": {
+      "collectorNumber": "95",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Assassin's Trophy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555934,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df09fc8c-e008-427b-b007-ceec9a4aa4ab": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mjölnir, Storm Hammer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfb6176a-3938-4c59-b485-8751969358ad": {
+      "collectorNumber": "99",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e127a40c-90c8-4c2d-aff4-daab1c56a4c5": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kassandra, Eagle Bearer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555427,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e17eca56-f658-410f-b505-8cbc87d4f253": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hookblade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555979,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e188fe5a-92ac-4c1c-a9a4-2dd5912cc14e": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hidden Footblade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e34a45ab-793e-4198-8327-e13287e0b74c": {
+      "collectorNumber": "291",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Misthios's Fury",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556196,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3efb96a-a722-493a-be0e-a64583f8c3df": {
+      "collectorNumber": "288",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Poison-Blade Mentor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4ad338e-88ee-4919-aec4-320071a7cfb5": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Overpowering Attack",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556007,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6949e85-2db2-43a7-93bd-485c7b196298": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fatal Push",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556012,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7736bed-b0db-435d-86b3-fa860dbf55f0": {
+      "collectorNumber": "125",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Light and Shadow",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555903,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e81b94b2-4052-4686-a788-9baf0fa0f81a": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Alexios, Deimos of Kosmos",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e90bbc98-f3ae-4963-910d-f5c8d9a0ba72": {
+      "collectorNumber": "201",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 541351,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Cover of Darkness",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eaa22038-6b13-422c-a07c-41e233b7405b": {
+      "collectorNumber": "223",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556373,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Viewpoint Synchronization",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eb17e6aa-8be5-40ea-a627-783c478c8eda": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Roshan, Hidden Magister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec5ec61b-5393-422b-b021-46b80bb42ac4": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Phantom Blade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec676a8f-612d-4ef4-a370-6208407a86af": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Escape Detection",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556387,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eca84e5a-4ce8-47fa-98b8-9d2dc65dd6c8": {
+      "collectorNumber": "181",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556022,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Senu, Keen-Eyed Protector",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed77def5-ac92-4907-805d-261cae0db357": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Revelations of Ezio",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef45be55-42d7-475c-b405-78e856530277": {
+      "collectorNumber": "281",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Assassin Den",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f203ce7d-a079-44b8-bfda-4c63ec79b82d": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reconnaissance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556010,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f240a9ef-06cd-4c48-ba97-fea1e55f20e2": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Yggdrasil, Rebirth Engine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f321777f-399b-4f80-9baf-da6a0aaa325a": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Become Anonymous",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555800,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f34d942a-8f41-49fb-982e-152001855ee0": {
+      "collectorNumber": "192",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555813,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Evie Frye",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f42de1eb-0d5a-406d-ab09-2913d59b9788": {
+      "collectorNumber": "252",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555995,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Adrestia",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f44a19dd-2ead-4712-928e-008a75c64fe2": {
+      "collectorNumber": "120",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mary Read and Anne Bonny",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555878,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4e2d197-48bf-4df1-bcd3-caf07339e383": {
+      "collectorNumber": "307",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hidden Blade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 555426,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7b07542-b347-43ca-8203-cbf648d5426c": {
+      "collectorNumber": "242",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555879,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Mary Read and Anne Bonny",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7b4c94f-a38a-461c-9bb8-aadc587a1ae6": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ezio Auditore da Firenze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8aa19c1-4e87-4f42-814c-490e75565f6e": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Basim Ibn Ishaq",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555942,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8ca1f92-2b5c-4d16-be17-6ba450b43ea3": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Roshan, Hidden Magister",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8ead24c-dd4a-40cd-839e-de08017a7c29": {
+      "collectorNumber": "294",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Achilles Davenport",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9266244-e8bc-47f8-a440-55d208b961df": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokrates, Athenian Teacher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555895,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f94ddae3-192e-4b88-836b-b0e3defd2e99": {
+      "collectorNumber": "212",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556352,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Roshan, Hidden Magister",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa1b63ce-47d3-4633-9062-3fecd810e85f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Capitoline Triad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 556366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa3cbcbb-d865-42df-88e1-0c9bd24b5c79": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Conspiracy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb11374a-183c-454a-882b-cbc2059dba26": {
+      "collectorNumber": "199",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 555997,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Chain Assassination",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fbeed2f0-f42a-4f1f-a9a3-12140f4842f6": {
+      "collectorNumber": "205",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556028,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Go for the Throat",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd57bdd4-9b93-4a0c-8c80-46bc02af9a3c": {
+      "collectorNumber": "259",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 556020,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Smoke Bomb",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fda99319-9312-42c4-adc0-77b49768d014": {
+      "collectorNumber": "279",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Keen-Eyed Raven",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555996,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe034544-e13f-45fc-ae43-83d0f399ed33": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "What Must Be Done",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 555454,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe06e87f-8915-4fc2-81fd-168a371dc407": {
+      "collectorNumber": "277",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Detained by Legionnaires",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555964,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "acr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

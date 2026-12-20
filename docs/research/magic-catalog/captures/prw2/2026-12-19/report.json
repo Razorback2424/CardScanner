@@ -1,0 +1,165 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "280cbdd4-57e1-49a0-a9b0-60b2d9fb9ac9": {
+      "collectorNumber": "B06",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "378318f0-c45b-4e02-a3c7-931796e8796a": {
+      "collectorNumber": "B03",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185155,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7562f3d1-bde9-4f5d-a51a-01e6d0578695": {
+      "collectorNumber": "B05",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8004052e-cb88-4ca6-a563-5396f13f7c6d": {
+      "collectorNumber": "B01",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185154,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b95a588-8dd1-49f7-92d8-34e2237769f2": {
+      "collectorNumber": "B07",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185153,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f71d5d2-49a5-4d5c-a218-8f0634c57d94": {
+      "collectorNumber": "B02",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185150,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abe92f9f-635a-4c76-95cc-163715553057": {
+      "collectorNumber": "B08",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185148,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac3772ad-581e-4ed6-9813-aa15cba27085": {
+      "collectorNumber": "B04",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185156,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac709474-7790-483f-9ed5-ea7abccfce53": {
+      "collectorNumber": "B10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185151,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b79ec1ab-99ac-4552-891e-839067f606fc": {
+      "collectorNumber": "B09",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 185149,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "prw2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}
