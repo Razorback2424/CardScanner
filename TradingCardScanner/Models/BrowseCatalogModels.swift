@@ -189,9 +189,8 @@ struct CatalogCardSummary: Identifiable, Hashable, Sendable, Codable {
     /// Adapter-verified finishes for a single printing. The details route
     /// still resolves authority independently of Browse metadata.
     var verifiedBrowseFinishes: [PhysicalVariant]? = nil
-    /// Pokémon set pages expand one numbered card into the pack-pulled
-    /// variations required by a master set. Search and Magic summaries leave
-    /// this nil because they still represent a printing rather than a slot.
+    /// Pokémon set pages and checklist search carry a slot for each supported
+    /// finish. Printing-level summaries leave this nil.
     var masterSetVariant: PhysicalVariant? = nil
     var isExpandedMasterSetVariant = false
     /// True when the catalog publishes exactly one physical slot for this

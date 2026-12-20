@@ -15,7 +15,7 @@ final class BrowsePresentationTests: XCTestCase {
         for query in ["charizard 4", "4/102"] {
             let results = try await store.search(CardNameSearch.normalize(query), sets: [set], offset: 0, limit: 60)
             let groups = try await builder.groups(for: inputs(cards, search: query), owned: CatalogOwnershipIndex(rows: []))
-            XCTAssertEqual(results.items.map(\.providerID), ["base1-4"], query)
+            XCTAssertEqual(Set(results.items.map(\.providerID)), ["base1-4"], query)
             XCTAssertEqual(groups.map(\.preferredSummary.providerID), ["base1-4"], query)
         }
     }

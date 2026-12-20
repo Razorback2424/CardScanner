@@ -11694,8 +11694,10 @@ final class BrowsePaginationRenderTests: XCTestCase {
             checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: .main))
         let sets = try await browse.sets(for: .pokemon)
         let first = try await browse.searchCards(named: "yuka", game: .pokemon, setIDs: [], cursor: nil)
-        XCTAssertEqual(first.items.count, 60)
-        XCTAssertNotNil(first.nextCursor)
+        let cardsBySet = Dictionary(grouping: first.items, by: \.setID)
+        let cardCount = cardsBySet.values.reduce(0) { $0 + Set($1.map(\.providerID)).count }
+        XCTAssertEqual(cardCount, 60)
+        XCTAssertEqual(first.nextCursor, "60")
         XCTAssertFalse(first.items.contains { $0.providerID == "neo2-37" })
         let neoDiscovery = Set(sets.lazy.filter { $0.providerID == "neo2" }.map(\.catalogID))
         let old = try await browse.searchCards(named: "yuka", game: .pokemon, setIDs: neoDiscovery, cursor: nil)

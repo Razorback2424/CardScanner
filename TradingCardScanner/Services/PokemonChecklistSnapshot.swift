@@ -1349,6 +1349,7 @@ actor PokemonChecklistStore {
         var generation = searchGeneration
         var matches: [CatalogCardSummary] = []
         var skipped = 0
+        var matchedCards = 0
         for set in sets {
             await yieldBetweenSets()
             try Task.checkCancellation()
@@ -1367,10 +1368,12 @@ actor PokemonChecklistStore {
                                      providerID: row.providerID)
                         || (query.count >= 2 && row.illustrators.contains { $0.contains(query) }) else { continue }
                 guard skipped >= offset else { skipped += 1; continue }
-                if matches.count == limit {
+                // All finish slots for a card travel together on the same page.
+                if matchedCards == limit {
                     return .init(items: matches, nextCursor: String(offset + limit))
                 }
                 matches.append(contentsOf: row.cards)
+                matchedCards += 1
             }
         }
         return .init(items: matches, nextCursor: nil)
