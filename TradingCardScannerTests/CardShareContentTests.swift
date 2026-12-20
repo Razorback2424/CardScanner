@@ -7,6 +7,52 @@ import UIKit
 /// recipient from a claim the app cannot stand behind.
 final class CardShareContentTests: XCTestCase {
 
+    @MainActor
+    func testEOS115KeepsGalaxyFoilInDetailAndShare() throws {
+        let json = """
+        {
+          "id":"901e5800-9004-4219-bd16-59a7ff282cee","name":"Mana Confluence",
+          "set":"eos","set_name":"Edge of Eternities: Stellar Sights","collector_number":"115",
+          "lang":"en","digital":false,"layout":"normal","rarity":"mythic","released_at":"2025-08-01",
+          "finishes":["foil"],"promo_types":["galaxyfoil","boosterfun"],"tcgplayer_id":641854
+        }
+        """
+        let printing = try JSONDecoder().decode(ScryfallCard.self, from: Data(json.utf8))
+        let card = IdentifiedCard.magic(printing)
+        XCTAssertEqual(card.finishAndTreatmentDisplayLabel(for: .foil), "Galaxy Foil")
+        let evidence = card.magicTreatmentEvidence
+        XCTAssertEqual(CardShareIdentity.finishBadge(for: .foil, evidence: evidence)?.text, "Galaxy Foil")
+        XCTAssertNil(CardShareIdentity.finishBadge(for: .nonfoil, evidence: evidence))
+        XCTAssertEqual(CardShareIdentity.finishBadge(for: .nonfoil, evidence: evidence,
+                                                    includeStandard: true)?.text, "Nonfoil")
+        XCTAssertEqual(CardShareIdentity.finishBadge(for: .foil, evidence: .init(treatments: []))?.text, "Foil")
+
+        let saved = CollectedCard(collectionKey: "eos-115|foil|galaxyfoil", game: .magic,
+            providerID: printing.id, name: printing.name, setName: printing.setName, setCode: "EOS",
+            cardNumber: "115", rarity: "mythic", imageURL: nil, thumbnailURL: nil, variant: .foil,
+            variantResolution: .uniqueInCatalog, magicTreatments: [.galaxyFoil])
+        XCTAssertEqual(CardShareIdentity(collectedCard: saved).finish, "Galaxy Foil")
+        XCTAssertEqual(CollectionShareOption.finishLabel(for: saved), "Galaxy Foil")
+    }
+
+    func testCatalogRefreshFailureRespectsDisplayedQuoteAndRetryIntent() {
+        let checked = Date(timeIntervalSince1970: 1_800_000_000)
+        let price = PriceDisplay(amount: 206.04, source: .scryfall, fetchedAt: checked)
+        let failure = CatalogDetailPriceCheck(error: ScryfallError.providerUnavailable)
+        XCTAssertNil(failure.retainedPriceNotice(for: price, manual: false, now: checked))
+        XCTAssertEqual(failure.retainedPriceNotice(for: price, manual: true, now: checked), .refreshFailed)
+        XCTAssertEqual(failure.retainedPriceNotice(for: price, manual: false,
+            now: checked.addingTimeInterval(25 * 3600)), .refreshFailed)
+        XCTAssertTrue(CatalogDetailPriceCheck.refreshFailed.canRetry)
+        XCTAssertNil(failure.retainedPriceNotice(for: .unknown, manual: false, now: checked))
+        XCTAssertNotNil(failure.message)
+        XCTAssertTrue(failure.canRetry)
+        let mismatch = CatalogDetailPriceCheck(error: ScryfallError.identityMismatch)
+        XCTAssertEqual(mismatch.retainedPriceNotice(for: price, manual: false, now: checked), .identityMismatch)
+        XCTAssertEqual(CatalogDetailPriceCheck.offline.retainedPriceNotice(for: price, manual: true,
+            now: checked), .offline)
+    }
+
     /// A saved copy often has no rarity of its own; the card page's catalog
     /// printing supplies it, but never overrides one the copy already has.
     @MainActor
