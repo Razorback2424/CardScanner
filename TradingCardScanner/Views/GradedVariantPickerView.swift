@@ -77,67 +77,106 @@ final class GradedVariantModel: ObservableObject {
     }
 }
 
-/// Grader, then grade. Two short lists rather than one long one.
+/// Every grade each grader actually issues, independent of what the market
+/// has listed. The vendor only publishes a slab after that exact slab has
+/// sold, so its list can never be the menu: a PSA 10 with no recorded sale is
+/// still a PSA 10. Scales checked 2026-12-17 against CGC's and TAG's published
+/// scales and GemRate's per-grader grade catalog (PSA, Beckett, BCCG, SGC).
+enum GradedGradeScale {
+    static let companies: [GradingCompany] = [.psa, .cgc, .bgs, .sgc, .tag, .bvg, .bccg]
+
+    static func grades(for company: GradingCompany) -> [CardGrade] {
+        let authentic = CardGrade(value: nil, label: "Authentic")
+        switch company {
+        case .psa:
+            // Half grades 1.5–8.5; PSA deliberately issues no 9.5.
+            return [grade("10")] + ladder(from: 9, halvesBelow: 9) + [authentic]
+        case .bgs:
+            return [grade("10", "Black Label"), grade("10", "Pristine")] + ladder(from: 9.5, halvesBelow: 10)
+        case .bvg:
+            // Beckett's vintage line shares the BGS scale; Black Label is a
+            // subgrade designation of modern BGS slabs.
+            return [grade("10", "Pristine")] + ladder(from: 9.5, halvesBelow: 10)
+        case .cgc:
+            // Perfect 10 is retired but keeps its status on existing slabs.
+            return [grade("10", "Perfect"), grade("10", "Pristine"), grade("10")]
+                + ladder(from: 9.5, halvesBelow: 10)
+                + [authentic, CardGrade(value: nil, label: "Authentic Altered")]
+        case .sgc:
+            return [grade("10", "Pristine"), grade("10")] + ladder(from: 9.5, halvesBelow: 10) + [authentic]
+        case .tag:
+            // Half points except between 9 and 10; Pristine is the 990–1000
+            // score band within grade 10.
+            return [grade("10", "Pristine"), grade("10")] + ladder(from: 9, halvesBelow: 9)
+        case .bccg:
+            // Whole grades 5–10 only, with no Pristine or Black tier.
+            return stride(from: 10, through: 5, by: -1).map { grade(String($0)) }
+        }
+    }
+
+    private static func grade(_ value: String, _ label: String? = nil) -> CardGrade {
+        CardGrade(value: value, label: label)
+    }
+
+    /// Descending from `top` to 1, with half steps only below `halvesBelow`.
+    private static func ladder(from top: Double, halvesBelow: Double) -> [CardGrade] {
+        stride(from: top, through: 1, by: -0.5).compactMap { value in
+            let whole = value == value.rounded()
+            guard whole || value < halvesBelow else { return nil }
+            return grade(whole ? String(Int(value)) : String(value))
+        }
+    }
+}
+
+/// Grader, then grade. Both lists are local, so they appear immediately; the
+/// market lookup only decorates grades it can price.
 struct GradedVariantPickerView: View {
     let card: IdentifiedCard
     let setReleaseOrder: Int?
     let pokemonPrintRun: PokemonPrintRun?
+    let finishes: [PhysicalVariant]
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model: GradedVariantModel
     @State private var retry = 0
+    @State private var finish: PhysicalVariant?
 
     init(
         card: IdentifiedCard,
         setReleaseOrder: Int?,
         pokemonPrintRun: PokemonPrintRun? = nil,
+        finishes: [PhysicalVariant] = [],
+        selectedFinish: PhysicalVariant? = nil,
         transport: JustTCGTransport
     ) {
         self.card = card
         self.setReleaseOrder = setReleaseOrder
         self.pokemonPrintRun = pokemonPrintRun
+        self.finishes = finishes
+        _finish = State(initialValue: selectedFinish ?? finishes.first)
         _model = StateObject(wrappedValue: GradedVariantModel(transport: transport))
     }
 
     var body: some View {
         NavigationStack {
             List {
-                if !model.isConfigured {
-                    Label(
-                        "Add a pricing API key in Settings to add graded copies.",
-                        systemImage: "key"
-                    )
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                } else if let errorMessage = model.errorMessage {
-                    Text(errorMessage)
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
-                    if model.canRetry {
-                        Button("Retry") {
-                            guard !model.isLoading else { return }
-                            retry += 1
-                        }
-                        .disabled(model.isLoading)
-                    }
-                }
-
-                ForEach(model.byCompany, id: \.company) { group in
-                    Section(group.company.label) {
-                        ForEach(group.variants) { variant in
-                            NavigationLink {
-                                confirmationView(for: variant)
-                            } label: {
-                                gradeRow(variant)
-                            }
+                if finishes.count > 1 {
+                    Section {
+                        Picker("Finish", selection: $finish) {
+                            ForEach(finishes, id: \.self) { Text($0.label).tag(Optional($0)) }
                         }
                     }
                 }
-            }
-            .overlay {
-                if model.isLoading {
-                    ProgressView("Loading graded prices…")
+                Section {
+                    ForEach(GradedGradeScale.companies, id: \.self) { company in
+                        NavigationLink(company.label) { gradeList(for: company) }
+                            .frame(minHeight: 44)
+                    }
+                } header: {
+                    Text("Grader")
+                } footer: {
+                    marketStatus
                 }
             }
             .navigationTitle("Add Graded Copy")
@@ -156,46 +195,111 @@ struct GradedVariantPickerView: View {
         }
     }
 
-    private func gradeRow(_ variant: GradedVariant) -> some View {
-        HStack {
-            VStack(alignment: .leading) {
-                Text(variant.displayName)
-                Text(variant.printing ?? "Finish not confirmed")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+    @ViewBuilder
+    private var marketStatus: some View {
+        if !model.isConfigured {
+            Text("Add a pricing API key in Settings to see graded prices. You can still add slabs.")
+        } else if model.isLoading {
+            Text("Checking graded sales…")
+        } else if model.canRetry, let message = model.errorMessage {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(message)
+                Button("Retry") { retry += 1 }.font(.footnote.weight(.semibold))
             }
+        }
+    }
+
+    private func gradeList(for company: GradingCompany) -> some View {
+        GradedGradeListView(model: model, company: company, card: card, finish: finish,
+            setReleaseOrder: setReleaseOrder, pokemonPrintRun: pokemonPrintRun, onAdded: { dismiss() })
+    }
+}
+
+/// Observes the market lookup itself, so a price that arrives after the user
+/// opened this list appears in place.
+private struct GradedGradeListView: View {
+    @ObservedObject var model: GradedVariantModel
+    let company: GradingCompany
+    let card: IdentifiedCard
+    let finish: PhysicalVariant?
+    let setReleaseOrder: Int?
+    let pokemonPrintRun: PokemonPrintRun?
+    let onAdded: () -> Void
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(GradedGradeScale.grades(for: company), id: \.self) { grade in
+                    let choice = choice(grade: grade)
+                    NavigationLink {
+                        GradedSlabConfirmationView(
+                            card: card, choice: choice, setReleaseOrder: setReleaseOrder,
+                            pokemonPrintRun: pokemonPrintRun, onAdded: { _ in onAdded() }
+                        )
+                    } label: {
+                        gradeRow(choice)
+                    }
+                }
+            } footer: {
+                Text("Prices come from recorded sales of that exact slab. Grades without a recent sale can still be added and are priced once one is recorded.")
+            }
+        }
+        .navigationTitle(company.label)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func choice(grade: CardGrade) -> GradedSlabChoice {
+        let slab = GradedSlabEvidence(company: company, grade: grade, certificationNumber: nil,
+            labelCardText: [], printedFinish: finish, printedPrintRun: pokemonPrintRun)
+        let variant = ScannedGradedResolver.matchingVariant(in: model.variants, for: slab, finish: finish,
+            printRun: pokemonPrintRun, catalogID: card.providerID)
+        return GradedSlabChoice(company: company, grade: grade, finish: finish, variant: variant)
+    }
+
+    private func gradeRow(_ choice: GradedSlabChoice) -> some View {
+        HStack {
+            Text(choice.displayName)
             Spacer()
-            if let price = variant.marketPriceUSD {
+            if let price = choice.variant?.marketPriceUSD {
                 Text(price, format: .currency(code: "USD"))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
-            } else {
-                // The vendor does not manufacture a number for every
-                // grader/grade permutation, and absence is stated as such.
-                Text("No price")
+            } else if let last = choice.lastSale {
+                Text("Last sale \(last.amount.formatted(.currency(code: "USD")))")
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
+            } else if model.isLoading {
+                ProgressView().controlSize(.small)
             }
         }
         .frame(minHeight: 44)
         .accessibilityElement(children: .combine)
     }
+}
 
-    private func confirmationView(for variant: GradedVariant) -> some View {
-        GradedSlabConfirmationView(
-            card: card,
-            variant: variant,
-            setReleaseOrder: setReleaseOrder,
-            pokemonPrintRun: pokemonPrintRun,
-            onAdded: { _ in dismiss() }
-        )
+/// What the user picked: always a grader and grade, plus the market's exact
+/// slab when one is listed for this finish.
+struct GradedSlabChoice: Hashable {
+    let company: GradingCompany
+    let grade: CardGrade
+    let finish: PhysicalVariant?
+    let variant: GradedVariant?
+
+    var displayName: String { variant?.displayName ?? grade.display(company: company) }
+
+    /// An expired graded quote keeps its last sale. It is shown as a dated
+    /// sale, never as the current market price, and never enters a total.
+    var lastSale: (amount: Double, date: Date?)? {
+        guard variant?.marketPriceUSD == nil, let lifecycle = variant?.quoteLifecycle,
+              let amount = lifecycle.lastPrice else { return nil }
+        return (amount, lifecycle.lastSaleAt)
     }
 }
 
 /// The last step: review the price, optionally record a certificate, add.
 struct GradedSlabConfirmationView: View {
     let card: IdentifiedCard
-    let variant: GradedVariant
+    let choice: GradedSlabChoice
     let setReleaseOrder: Int?
     let pokemonPrintRun: PokemonPrintRun?
     let onAdded: (String) -> Void
@@ -207,42 +311,62 @@ struct GradedSlabConfirmationView: View {
 
     init(
         card: IdentifiedCard,
-        variant: GradedVariant,
+        choice: GradedSlabChoice,
         setReleaseOrder: Int?,
         pokemonPrintRun: PokemonPrintRun? = nil,
         onAdded: @escaping (String) -> Void
     ) {
         self.card = card
-        self.variant = variant
+        self.choice = choice
         self.setReleaseOrder = setReleaseOrder
         self.pokemonPrintRun = pokemonPrintRun
         self.onAdded = onAdded
+    }
+
+    init(
+        card: IdentifiedCard,
+        variant: GradedVariant,
+        setReleaseOrder: Int?,
+        pokemonPrintRun: PokemonPrintRun? = nil,
+        onAdded: @escaping (String) -> Void
+    ) {
+        self.init(card: card, choice: GradedSlabChoice(company: variant.company, grade: variant.grade,
+            finish: nil, variant: variant), setReleaseOrder: setReleaseOrder,
+            pokemonPrintRun: pokemonPrintRun, onAdded: onAdded)
     }
 
     var body: some View {
         List {
             Section {
                 LabeledContent("Card", value: card.name)
-                LabeledContent("Grade", value: variant.displayName)
-                LabeledContent("Printed finish", value: variant.printing ?? "Not confirmed")
-                if let price = variant.marketPriceUSD {
+                LabeledContent("Grade", value: choice.displayName)
+                if let printing = choice.variant?.printing ?? choice.finish?.label {
+                    LabeledContent("Printed finish", value: printing)
+                }
+                if let price = choice.variant?.marketPriceUSD {
                     LabeledContent("Market price") {
                         Text(price, format: .currency(code: "USD")).monospacedDigit()
                     }
+                    if let updatedAt = choice.variant?.updatedAt {
+                        LabeledContent(
+                            "Price as of",
+                            value: updatedAt.formatted(date: .abbreviated, time: .shortened)
+                        )
+                    }
+                } else if let last = choice.lastSale {
+                    LabeledContent("Last sale") {
+                        Text(last.amount, format: .currency(code: "USD")).monospacedDigit()
+                    }
+                    if let date = last.date {
+                        LabeledContent("Sold", value: date.formatted(date: .abbreviated, time: .omitted))
+                    }
                 } else {
-                    LabeledContent("Market price", value: "No reliable market price")
-                }
-                if let updatedAt = variant.updatedAt {
-                    LabeledContent(
-                        "Price as of",
-                        value: updatedAt.formatted(date: .abbreviated, time: .shortened)
-                    )
+                    LabeledContent("Market price", value: "No recent sales")
                 }
             } footer: {
-                // Stated plainly rather than dressed up as a confidence score.
-                // Graded pricing is a beta API and has not been compared against
-                // sold comps, so the app says what it knows and no more.
-                Text("Beta graded pricing.")
+                Text(choice.variant?.marketPriceUSD != nil
+                    ? "Beta graded pricing from recorded sales."
+                    : "No current price for this slab. It is added now and priced when a sale is recorded.")
             }
 
             Section {
@@ -271,7 +395,7 @@ struct GradedSlabConfirmationView: View {
                 .listRowBackground(Color.clear)
             }
         }
-        .navigationTitle(variant.displayName)
+        .navigationTitle(choice.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: isAdding) {
             guard isAdding else { return }
@@ -304,10 +428,18 @@ struct GradedSlabConfirmationView: View {
             // is. Returning silently on a throw left the sheet sitting there
             // looking untouched, with the slab not in the collection.
             let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+            let certificate = trimmed.isEmpty ? nil : trimmed
             _ = try await CollectionExclusiveWrites.retryingIfRequired {
-                try await writer.addGradedSelection(underlying: card, variant: variant,
-                    certificationNumber: trimmed.isEmpty ? nil : trimmed, setReleaseOrder: setReleaseOrder,
-                    pokemonPrintRun: pokemonPrintRun, shouldContinue: shouldContinue)
+                if let variant = choice.variant {
+                    try await writer.addGradedSelection(underlying: card, variant: variant,
+                        certificationNumber: certificate, setReleaseOrder: setReleaseOrder,
+                        pokemonPrintRun: pokemonPrintRun, shouldContinue: shouldContinue)
+                } else {
+                    try await writer.addManualGradedSelection(underlying: card, company: choice.company,
+                        grade: choice.grade, finish: choice.finish, certificationNumber: certificate,
+                        setReleaseOrder: setReleaseOrder, pokemonPrintRun: pokemonPrintRun,
+                        shouldContinue: shouldContinue)
+                }
             }
         } catch is CancellationError {
             return
@@ -317,6 +449,6 @@ struct GradedSlabConfirmationView: View {
             return
         }
         guard !Task.isCancelled, generation.isCurrent(token) else { return }
-        onAdded(variant.displayName)
+        onAdded(choice.displayName)
     }
 }

@@ -430,6 +430,46 @@ final class CollectionItemKindTests: XCTestCase {
         print("M04 graded picker: mainThread=\(wroteOnMain), heartbeatDuringLock=\(heartbeatRanWhileLocked), elapsedMs=\(Date.now.timeIntervalSince(started) * 1000)")
     }
 
+    func testGradePickerOffersExactlyTheGradesEachGraderIssues() {
+        func labels(_ company: GradingCompany) -> [String] {
+            GradedGradeScale.grades(for: company).map { $0.display(company: company).replacingOccurrences(
+                of: company.label + " ", with: "") }
+        }
+        // 9 down to 1 with half steps below 9.
+        let ladder = ["9", "8.5", "8", "7.5", "7", "6.5", "6", "5.5", "5",
+                      "4.5", "4", "3.5", "3", "2.5", "2", "1.5", "1"]
+        XCTAssertEqual(labels(.psa), ["10"] + ladder + ["Authentic"])
+        XCTAssertEqual(labels(.bgs), ["10 Black Label", "10 Pristine", "9.5"] + ladder)
+        XCTAssertEqual(labels(.bvg), ["10 Pristine", "9.5"] + ladder)
+        XCTAssertEqual(labels(.cgc), ["10 Perfect", "10 Pristine", "10", "9.5"] + ladder
+            + ["Authentic", "Authentic Altered"])
+        XCTAssertEqual(labels(.sgc), ["10 Pristine", "10", "9.5"] + ladder + ["Authentic"])
+        XCTAssertEqual(labels(.tag), ["10 Pristine", "10"] + ladder)
+        XCTAssertEqual(labels(.bccg), ["10", "9", "8", "7", "6", "5"])
+        XCTAssertEqual(Set(GradedGradeScale.companies), Set(GradingCompany.allCases))
+    }
+
+    func testManualGradedSelectionSavesAnUnboundSlabWithItsFinish() async throws {
+        let container = try makePickerContainer()
+        let card = try firstEditionPokemonCard()
+        let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+        let receipt = try await writer.addManualGradedSelection(underlying: card, company: .psa,
+            grade: CardGrade(value: "10"), finish: .holo, certificationNumber: nil, setReleaseOrder: 123,
+            pokemonPrintRun: .firstEdition, shouldContinue: { true })
+        let fresh = ModelContext(container)
+        let slab = try XCTUnwrap(try fresh.fetch(FetchDescriptor<CollectedCard>()).first { $0.itemKind == .gradedCard })
+        XCTAssertEqual(slab.collectionKey, receipt.collectionKey)
+        XCTAssertEqual(slab.gradingCompany, .psa)
+        XCTAssertEqual(slab.gradeRaw, "10")
+        XCTAssertEqual(slab.variant, .holo, "The finish lets the background refresh bind a market slab later")
+        XCTAssertEqual(slab.pokemonPrintRun, .firstEdition)
+        XCTAssertNil(slab.justTCGVariantID)
+        let events = try fresh.fetch(FetchDescriptor<InventoryEvent>())
+        let activities = try fresh.fetch(FetchDescriptor<CollectionActivity>())
+        XCTAssertEqual(activities.first { $0.id == receipt.activityID }?.source, .gradedCatalog)
+        XCTAssertTrue(CollectionActivity.integrityDefects(activities: activities, events: events).isEmpty)
+    }
+
     func testBackgroundGradedPickerStaysResponsiveAndSavesSelectedIdentityAndPrice() async throws {
         for amount: Double? in [50, nil] {
             let container = try makePickerContainer()

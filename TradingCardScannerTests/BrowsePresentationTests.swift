@@ -19,6 +19,33 @@ final class BrowsePresentationTests: XCTestCase {
             XCTAssertEqual(groups.map(\.preferredSummary.providerID), ["base1-4"], query)
         }
     }
+    func testPokemonCatalogSearchListsEveryFinishLikeTheSetScreen() async throws {
+        let manifest = try XCTUnwrap(PokemonChecklistSnapshotManifest.bundled)
+        let store = PokemonChecklistStore(root: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        var subject: (set: CatalogSet, card: CatalogCardSummary, slots: [CatalogCardSummary])?
+        for entry in manifest.entries.reversed() where subject == nil {
+            guard let cards = await store.mergedChecklist(for: entry.set.catalogID) else { continue }
+            let slots = Dictionary(grouping: cards, by: \.providerID)
+            if let card = cards.first(where: { (slots[$0.providerID]?.count ?? 0) >= 2 }) {
+                subject = (entry.set, card, slots[card.providerID]!)
+            }
+        }
+        let (set, card, slots) = try XCTUnwrap(subject)
+        let query = CardNameSearch.normalize("\(card.name) \(card.collectorNumber)")
+        let results = try await store.search(query, sets: [set], offset: 0, limit: 60)
+        let found = results.items.filter { $0.providerID == card.providerID }
+        XCTAssertEqual(found.map(\.masterSetVariant), slots.map(\.masterSetVariant))
+
+        let ownership = CatalogOwnershipIndex(rows: [])
+        let candidates = CatalogBrowsePresentation.candidates(found, filters: .none, ownership: ownership)
+        let rows = CatalogBrowsePresentation.rows(candidates, filters: .none, sort: .recommended, sets: [set],
+            quotes: [:], ownership: ownership, groupPokemonPrintRuns: true)
+        XCTAssertEqual(rows.count, 1, "One tile per card")
+        let ledger = CatalogFinishLedgerItem.rows(for: rows[0].group, browseRow: rows[0], ownedCounts: [:])
+        XCTAssertFalse(ledger.map(\.label).contains("Market"))
+        XCTAssertEqual(ledger.count, slots.count)
+    }
+
     func testClassicCollectionFallbackAgreesWithChecklistAndSeparatesParent() {
         let parent = ownershipSet("30th", name: "30th Celebration", code: "30C", total: 128)
         let classic = ownershipSet("30th-c", name: "30th Celebration Classic Collection", code: "30C", total: 30)

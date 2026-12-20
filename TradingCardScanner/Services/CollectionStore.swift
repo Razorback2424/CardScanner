@@ -827,6 +827,29 @@ actor ScannerCollectionWriter: BackgroundModelActor {
         }
     }
 
+    /// A slab the user describes by grader and grade when the market has no
+    /// listing for it yet. It is stored unbound; the background graded refresh
+    /// binds and prices it once the vendor publishes that exact slab.
+    func addManualGradedSelection(
+        underlying card: IdentifiedCard, company: GradingCompany, grade: CardGrade,
+        finish: PhysicalVariant?, certificationNumber: String?,
+        setReleaseOrder: Int?, pokemonPrintRun: PokemonPrintRun?,
+        shouldContinue: StorageGenerationContinuation
+    ) throws -> CollectionMutation {
+        try withoutActuallyEscaping(shouldContinue) { escapingShouldContinue in
+            try performOwnershipWrite { context in
+                try Task.checkCancellation()
+                guard escapingShouldContinue() else { throw CancellationError() }
+                try validatePokemonAcquisition(card, finish: nil, printRun: pokemonPrintRun, in: context)
+                return try CollectionStore(context: context).addScannedGraded(underlying: card, company: company,
+                    grade: grade, certificationNumber: certificationNumber, setReleaseOrder: setReleaseOrder,
+                    pokemonPrintRun: pokemonPrintRun,
+                    resolved: ResolvedVariant(variant: finish, resolution: .userConfirmed),
+                    source: .gradedCatalog)
+            }
+        }
+    }
+
     func addSealedSelection(_ product: SealedProductSummary, game: CardGame,
                             shouldContinue: StorageGenerationContinuation) throws -> CollectionMutation {
         try performOwnershipWrite { context in
@@ -4351,6 +4374,7 @@ struct CollectionStore {
             variant: nil,
             resolution: .userConfirmed
         ),
+        source: CollectionActivitySource = .scan,
         savesChanges: Bool = true
     ) throws -> CollectionMutation {
         do {
@@ -4427,15 +4451,15 @@ struct CollectionStore {
                 try requireAppended(
                     ledger.record(
                         existing,
-                        kind: inventoryKind(for: .scan),
-                        source: .scan,
+                        kind: inventoryKind(for: source),
+                        source: source,
                         deltaQuantity: 1,
                         operationID: operationID
                     )
                 )
                 let activity = try appendActivity(
                     existing,
-                    source: .scan,
+                    source: source,
                     kind: .added,
                     deltaQuantity: 1,
                     ledgerOperationIDs: [operationID]
@@ -4494,15 +4518,15 @@ struct CollectionStore {
             try requireAppended(
                 ledger.record(
                     row,
-                    kind: inventoryKind(for: .scan),
-                    source: .scan,
+                    kind: inventoryKind(for: source),
+                    source: source,
                     deltaQuantity: 1,
                     operationID: operationID
                 )
             )
             let activity = try appendActivity(
                 row,
-                source: .scan,
+                source: source,
                 kind: .added,
                 deltaQuantity: 1,
                 ledgerOperationIDs: [operationID]

@@ -1176,7 +1176,9 @@ actor PokemonChecklistStore {
     private var downloadedChecklistCache = BoundedCache<String, [CatalogCardSummary]>(capacity: 10)
     private var bundledChecklistCache = BoundedCache<String, [CatalogCardSummary]>(capacity: 10)
     private struct SearchRow {
-        let card: CatalogCardSummary
+        /// The card's Master Set finish slots, in checklist order, so a search
+        /// tile lists and prices each finish exactly like the set screen.
+        let cards: [CatalogCardSummary]
         let name: String
         let number: String?
         let canonicalNumber: String?
@@ -1368,7 +1370,7 @@ actor PokemonChecklistStore {
                 if matches.count == limit {
                     return .init(items: matches, nextCursor: String(offset + limit))
                 }
-                matches.append(row.card)
+                matches.append(contentsOf: row.cards)
             }
         }
         return .init(items: matches, nextCursor: nil)
@@ -1377,15 +1379,26 @@ actor PokemonChecklistStore {
     private func searchRows(for setID: CatalogSetID) -> [SearchRow] {
         if let existing = searchRowsBySet[setID.id] { return existing }
         guard let cards = mergedChecklist(for: setID) else { return [] }
+        var slotsByProvider: [String: [CatalogCardSummary]] = [:]
+        for source in cards { slotsByProvider[source.providerID, default: []].append(source) }
         var seen = Set<String>()
         let rows = cards.compactMap { source -> SearchRow? in
             guard seen.insert(source.providerID).inserted else { return nil }
-            var identity = source
-            identity.masterSetVariant = nil
-            identity.isExpandedMasterSetVariant = false
-            identity.isSoleSlotForCard = false
+            let slots = slotsByProvider[source.providerID] ?? [source]
+            // Every physical finish, including deck exclusives and other Grand
+            // Master slots: search finds cards, it does not define completion.
+            let finishes: [CatalogCardSummary]
+            if slots.contains(where: { $0.masterSetVariant != nil }) {
+                finishes = slots
+            } else {
+                var identity = source
+                identity.masterSetVariant = nil
+                identity.isExpandedMasterSetVariant = false
+                identity.isSoleSlotForCard = false
+                finishes = [identity]
+            }
             let printedNumber = source.printedCollectorNumber
-            return SearchRow(card: identity, name: CardNameSearch.normalize(source.displayName),
+            return SearchRow(cards: finishes, name: CardNameSearch.normalize(source.displayName),
                 number: printedNumber.map(CardNameSearch.normalize),
                 canonicalNumber: printedNumber.map(PokemonChecklistSearchQuery.canonicalNumber),
                 providerID: CardNameSearch.normalize(source.providerID),

@@ -1145,9 +1145,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
             let setsByID = Dictionary(sets.map { ($0.catalogID, $0) }, uniquingKeysWith: { first, _ in first })
             let items = page.items.compactMap { summary -> CatalogCardSummary? in
                 guard let set = setsByID[summary.setID] else { return nil }
-                var identity = Self.applyingSignedCardArtwork([summary], set: set).first ?? summary
-                identity.masterSetVariant = nil
-                return identity
+                // Keep the finish slot: the tile lists and prices each finish.
+                return Self.applyingSignedCardArtwork([summary], set: set).first ?? summary
             }
             return .init(items: items, nextCursor: page.nextCursor)
 

@@ -54,7 +54,12 @@ enum TCGplayerLinkBuilder {
     }
 
     static func destination(for card: IdentifiedCard, summary: CatalogCardSummary) -> Destination? {
-        if let selected = destination(for: card, variant: summary.masterSetVariant, pokemonPrintRun: summary.pokemonPrintRun) {
+        if var selected = destination(for: card, variant: summary.masterSetVariant, pokemonPrintRun: summary.pokemonPrintRun) {
+            // A deck-exclusive finish slot keeps its label, so its link cannot
+            // be mistaken for the original printing.
+            if summary.masterSetVariant != nil, let deck = PokemonBattleDeckFinishCatalog.entry(for: summary) {
+                selected.printingLabel = deck.variant.label
+            }
             return selected
         }
         // Name search opens the card identity. Label the exact deck link with

@@ -308,6 +308,8 @@ struct CatalogCardDetailView: View {
                     card: details.card,
                     setReleaseOrder: details.set.releaseOrder,
                     pokemonPrintRun: summary.pokemonPrintRun,
+                    finishes: finishVariants(details.card),
+                    selectedFinish: selectedVariant(details.card),
                     transport: marketTransport
                 )
             }

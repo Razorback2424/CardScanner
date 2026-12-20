@@ -134,12 +134,16 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         }
         for query in ["MEP EN 117", "Kyogre"] {
             let search = try await browse.searchCards(named: query, game: .pokemon, setIDs: [promoSet.catalogID], cursor: nil)
-            XCTAssertEqual(search.items.map(\.providerID), ["mep-117"])
-            let summary = try XCTUnwrap(search.items.first)
-            let details = try await browse.details(for: summary)
-            XCTAssertNil(summary.masterSetVariant)
-            XCTAssertEqual(TCGplayerLinkBuilder.destinations(for: details.card, summary: summary).map(\.url.path),
-                ["/product/731799", "/product/732872"])
+            // Search returns the card's finish slots, as the set screen does;
+            // each slot links its own product and together they cover both.
+            XCTAssertEqual(Set(search.items.map(\.providerID)), ["mep-117"])
+            var paths: [String] = []
+            for summary in search.items {
+                XCTAssertNotNil(summary.masterSetVariant)
+                let details = try await browse.details(for: summary)
+                paths += TCGplayerLinkBuilder.destinations(for: details.card, summary: summary).map(\.url.path)
+            }
+            XCTAssertEqual(Set(paths), ["/product/731799", "/product/732872"])
         }
     }
 
@@ -330,8 +334,9 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         for entry in entries where [546428, 685652, 729923, 729924].contains(entry.productID) {
             let page = try await catalog.searchCards(named: entry.name, game: .pokemon,
                 setIDs: [.init(game: .pokemon, providerID: entry.setID)], cursor: nil)
-            let summary = try XCTUnwrap(page.items.first { $0.providerID == entry.cardID }, entry.cardID)
-            XCTAssertNil(summary.masterSetVariant)
+            let summary = try XCTUnwrap(page.items.first {
+                $0.providerID == entry.cardID && $0.masterSetVariant == entry.variant
+            }, entry.cardID)
             let details = await catalog.installedDetails(for: summary)
             let card = try XCTUnwrap(details?.card)
             XCTAssertTrue(CatalogCardDetailView.priceVariants(for: card, summary: summary).contains(entry.variant))
