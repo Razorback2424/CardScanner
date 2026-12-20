@@ -1367,6 +1367,256 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             self.assertEqual(result["source"]["certifiableSets"], ["hho"])
             self.assertEqual(result["cardsBySet"]["hho"][CARD_B]["unlinkedVariantTwin"]["basePrinting"], CARD_A)
 
+    def test_research_overrides_finish_removal_bind_product_and_unpriced_real_finish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            c_bad_fr = "44444444-4444-4444-8444-444444444444"
+            c_bind_ok = "55555555-5555-4555-8555-555555555555"
+            c_bind_bad_title = "66666666-6666-4666-8666-666666666666"
+            c_bind_missing_lane = "77777777-7777-4777-8777-777777777777"
+            c_ur_ok = "88888888-8888-4888-8888-888888888888"
+            c_ur_bad_gid = "99999999-9999-4999-8999-999999999999"
+            c_hold = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+            c_ur_bad_pid = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+
+            ro_path = base / "batch3.json"
+            ro_path.write_text(
+                json.dumps({
+                    "game": "magic",
+                    "batch": "test-batch3",
+                    "records": [
+                        {
+                            "action": "finishRemoval",
+                            "cardID": CARD_A,
+                            "setCode": "gdy",
+                            "collectorNumber": "1",
+                            "product": {"groupId": 52, "productId": 272565, "title": "Power Word Kill"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"removeFinishes": ["foil"], "reason": "nonfoilOnlyParticipationPromo"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Mismatched productId -> rejected
+                            "action": "finishRemoval",
+                            "cardID": c_bad_fr,
+                            "setCode": "bad",
+                            "collectorNumber": "2",
+                            "product": {"groupId": 99, "productId": 999999, "title": "Wrong PID"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"removeFinishes": ["foil"], "reason": "nonfoilOnly"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Valid double-sided token bind despite vendor number '1 // 2' vs '9'
+                            "action": "bindProduct",
+                            "cardID": c_bind_ok,
+                            "setCode": "cc2",
+                            "collectorNumber": "9",
+                            "product": {"groupId": None, "productId": 247541, "title": "Snake // Zombie Double-Sided Token"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"bindProductId": 247541, "reason": "doubleSidedTokenBind"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Title mismatch -> stays noMarketplaceID
+                            "action": "bindProduct",
+                            "cardID": c_bind_bad_title,
+                            "setCode": "bad",
+                            "collectorNumber": "3",
+                            "product": {"groupId": None, "productId": 500001, "title": "Expected Title"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil"]},
+                            "change": {"bindProductId": 500001, "reason": "doubleSidedTokenBind"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Valid bind but bound product lacks required foil lane -> emits finishNotListed
+                            "action": "bindProduct",
+                            "cardID": c_bind_missing_lane,
+                            "setCode": "bad",
+                            "collectorNumber": "4",
+                            "product": {"groupId": None, "productId": 500002, "title": "Missing Lane Token"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"bindProductId": 500002, "reason": "doubleSidedTokenBind"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Exact-pinned multi-slot unpricedRealFinish -> closes
+                            "action": "laneOverride",
+                            "cardID": c_ur_ok,
+                            "setCode": "pewk",
+                            "collectorNumber": "2025a",
+                            "product": {"groupId": 1163, "productId": 650784, "title": "Tendrils of Agony"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"acceptUnpricedFinishes": ["nonfoil", "foil"], "reason": "unpricedRealFinish"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Wrong groupId -> rejected
+                            "action": "laneOverride",
+                            "cardID": c_ur_bad_gid,
+                            "setCode": "bad",
+                            "collectorNumber": "5",
+                            "product": {"groupId": 7777, "productId": 500003, "title": "Wrong Group"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"acceptUnpricedFinishes": ["foil"], "reason": "unpricedRealFinish"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Wrong productId -> rejected
+                            "action": "laneOverride",
+                            "cardID": c_ur_bad_pid,
+                            "setCode": "bad",
+                            "collectorNumber": "6",
+                            "product": {"groupId": 99, "productId": 888888, "title": "Wrong Product"},
+                            "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                            "change": {"acceptUnpricedFinishes": ["foil"], "reason": "unpricedRealFinish"},
+                            "sources": ["s"],
+                        },
+                        {
+                            # Hold -> ignored and remains open
+                            "action": "hold",
+                            "cardID": c_hold,
+                            "setCode": "bad",
+                            "collectorNumber": "7",
+                            "product": None,
+                            "captureCheck": {"scryfallFinishes": ["nonfoil"]},
+                            "change": {"reason": "unreleasedPromo2027"},
+                            "sources": ["s"],
+                        },
+                    ],
+                }),
+                encoding="utf-8",
+            )
+
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "gdy", "name": "Game Day Promos",
+                 "set_type": "promo", "digital": False, "released_at": "2022-04-08"},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbc", "code": "cc2",
+                 "name": "Commander Collection: Black", "set_type": "arsenal", "digital": False,
+                 "released_at": "2022-01-28", "tcgplayer_id": 2905},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbd", "code": "pewk",
+                 "name": "Eternal Weekend", "set_type": "promo", "digital": False,
+                 "released_at": "2022-11-26"},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbe", "code": "bad",
+                 "name": "Bad Overrides", "set_type": "promo", "digital": False,
+                 "released_at": "2022-11-26", "tcgplayer_id": 99},
+            ]
+            cards = [
+                _card(CARD_A, "gdy", "Power Word Kill", "1", ("nonfoil", "foil"), tcgplayer_id=272565),
+                _card(c_bad_fr, "bad", "Wrong PID", "2", ("nonfoil", "foil"), tcgplayer_id=500000),
+                _card(c_bind_ok, "cc2", "Snake // Zombie", "9", ("nonfoil", "foil")),
+                _card(c_bind_bad_title, "bad", "Expected Title", "3", ("nonfoil",)),
+                _card(c_bind_missing_lane, "bad", "Missing Lane Token", "4", ("nonfoil", "foil")),
+                _card(c_ur_ok, "pewk", "Tendrils of Agony", "2025a", ("nonfoil", "foil"), tcgplayer_id=650784),
+                _card(c_ur_bad_gid, "bad", "Wrong Group", "5", ("nonfoil", "foil"), tcgplayer_id=500003),
+                _card(c_ur_bad_pid, "bad", "Wrong Product", "6", ("nonfoil", "foil"), tcgplayer_id=500004),
+                _card(c_hold, "bad", "Held Promo", "7", ("nonfoil",)),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 52, "categoryId": 1, "name": "Game Day and Store Championship Promos"},
+                {"groupId": 2905, "categoryId": 1, "name": "Commander Collection: Black"},
+                {"groupId": 1163, "categoryId": 1, "name": "Unique and Miscellaneous Promos"},
+                {"groupId": 99, "categoryId": 1, "name": "Bad Overrides"},
+            ]
+            products = {
+                52: [{"productId": 272565, "groupId": 52, "name": "Power Word Kill",
+                      "extendedData": [{"name": "Number", "value": "1"}]}],
+                2905: [{"productId": 247541, "groupId": 2905, "name": "Snake // Zombie Double-Sided Token",
+                        "extendedData": [{"name": "Number", "value": "1 // 2"}]}],
+                1163: [{"productId": 650784, "groupId": 1163, "name": "Tendrils of Agony",
+                        "extendedData": [{"name": "Number", "value": "2025a"}]}],
+                99: [
+                    {"productId": 500000, "groupId": 99, "name": "Wrong PID",
+                     "extendedData": [{"name": "Number", "value": "2"}]},
+                    {"productId": 500001, "groupId": 99, "name": "Different Title",
+                     "extendedData": [{"name": "Number", "value": "3"}]},
+                    {"productId": 500002, "groupId": 99, "name": "Missing Lane Token",
+                     "extendedData": [{"name": "Number", "value": "4"}]},
+                    {"productId": 500003, "groupId": 99, "name": "Wrong Group",
+                     "extendedData": [{"name": "Number", "value": "5"}]},
+                    {"productId": 500004, "groupId": 99, "name": "Wrong Product",
+                     "extendedData": [{"name": "Number", "value": "6"}]},
+                ],
+            }
+            prices = {
+                52: [{"productId": 272565, "subTypeName": "Normal", "marketPrice": 1.0}],
+                2905: [
+                    {"productId": 247541, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 247541, "subTypeName": "Foil", "marketPrice": 2.0},
+                ],
+                1163: [],
+                99: [
+                    {"productId": 500000, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 500002, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 500003, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 500004, "subTypeName": "Normal", "marketPrice": 1.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                research_overrides_path=ro_path,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["cc2", "gdy", "pewk"])
+            self.assertEqual(result["cardsBySet"]["gdy"][CARD_A]["finishes"], ["nonfoil"])
+            self.assertEqual(
+                result["cardsBySet"]["gdy"][CARD_A]["finishRemoval"]["removedFinishes"], ["foil"]
+            )
+            self.assertEqual(
+                result["cardsBySet"]["cc2"][c_bind_ok]["boundProduct"]["productID"], 247541
+            )
+            self.assertEqual(
+                result["cardsBySet"]["pewk"][c_ur_ok]["unpricedRealFinish"]["acceptedFinishes"],
+                ["foil", "nonfoil"],
+            )
+            report = cert.build_set_report("pewk", result, "2026-12-19")
+            self.assertEqual(
+                report["cards"][c_ur_ok]["unpricedRealFinish"]["batch"], "test-batch3"
+            )
+            self.assertEqual(
+                cert.build_set_report("cc2", result, "2026-12-19")["cards"][c_bind_ok]["boundProduct"]["productID"],
+                247541,
+            )
+            self.assertEqual(
+                cert.build_set_report("gdy", result, "2026-12-19")["cards"][CARD_A]["finishRemoval"]["removedFinishes"],
+                ["foil"],
+            )
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {
+                (c_bad_fr, "finishNotListed"),
+                (c_bind_bad_title, "noMarketplaceID"),
+                (c_bind_missing_lane, "finishNotListed"),
+                (c_ur_bad_gid, "finishNotListed"),
+                (c_ur_bad_pid, "finishNotListed"),
+                (c_hold, "noMarketplaceID"),
+            })
+
     def test_unpriced_single_finish_sku_closes_only_empty_lane_single_finish(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

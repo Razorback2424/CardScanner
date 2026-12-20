@@ -1,0 +1,223 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "3d68f607-b8a7-465c-a331-282a01916f5f": {
+      "collectorNumber": "2024b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crop Rotation",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 596910,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil",
+          "nonfoil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 596910,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "5caa7293-9674-4613-bc28-7d3534a4c365": {
+      "collectorNumber": "2022b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ponder",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 539301,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 539301
+      }
+    },
+    "6aeb2c1b-0f91-4afe-8105-dfb78c8e6420": {
+      "collectorNumber": "2025a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tendrils of Agony",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 650784,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil",
+          "nonfoil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 650784,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "70c0abe1-5003-472b-a8c7-894a60d72e62": {
+      "collectorNumber": "2023a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mental Misstep",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 530777,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 530777
+      }
+    },
+    "8cb56953-8450-475b-9be5-5ff628f56818": {
+      "collectorNumber": "2024a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tinker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 596911,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 596911,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "99843949-4bee-47a4-8bcc-7cf5a3ae4d33": {
+      "collectorNumber": "2022a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gush",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 539300,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "nonfoil",
+        "productID": 539300
+      }
+    },
+    "b9d0b72e-4ac4-4457-9e04-919bed223377": {
+      "collectorNumber": "2026a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Treasure Cruise",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 716363,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil",
+          "nonfoil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 716363,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "beea15ef-1b1f-4c6b-82d7-9c3b7f422f21": {
+      "collectorNumber": "2026b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Life from the Loam",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 716362,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil",
+          "nonfoil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 716362,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "d7a87d6d-597d-4798-a4b0-f8bf5a006866": {
+      "collectorNumber": "2023b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon's Rage Channeler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 530778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7a515e9-9db7-40e6-b967-bf3c7d7f8d25": {
+      "collectorNumber": "2025b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Trinisphere",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 650785,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil",
+          "nonfoil"
+        ],
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 650785,
+        "reason": "unpricedRealFinish"
+      }
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pewk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

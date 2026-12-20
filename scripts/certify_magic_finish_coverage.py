@@ -97,6 +97,7 @@ DEFAULT_TREATMENT_CATALOG = Path("TradingCardScanner/MagicTreatmentCatalog/manif
 DEFAULT_DERIVED_PRODUCTS = Path("docs/research/magic-catalog/derived-marketplace-products.json")
 DEFAULT_TREATMENT_OVERRIDES = Path("docs/research/magic-catalog/reviewed-treatment-overrides.json")
 DEFAULT_LANE_OVERRIDES = Path("docs/research/magic-catalog/extra-market-lanes-20261219.json")
+DEFAULT_RESEARCH_OVERRIDES = Path("docs/research/magic-catalog/single-row-sch-pewk-20261219.json")
 DEFAULT_VENDOR_HOLDS = Path("TradingCardScanner/Games/Magic/MagicVendorHolds.generated.swift")
 DEFAULT_REVIEWED_NUMBERS = Path("docs/research/magic-catalog/reviewed-vendor-numbers.json")
 DEFAULT_REVIEW_POLICY = Path("docs/research/magic-catalog/reviewed-ledger-scope-and-groups.json")
@@ -263,6 +264,88 @@ def load_lane_overrides(path: Path) -> dict[str, dict]:
         if card_id in overrides:
             raise ValueError(f"Duplicate Magic lane override in {path}: {card_id}")
         overrides[card_id] = {**entry, "_batch": doc["batch"]}
+    return overrides
+
+
+def load_research_overrides(path: Path) -> dict[str, dict]:
+    """Load exact-pinned Magic research overrides keyed by lowercase Scryfall UUID.
+
+    Supports `finishRemoval`, `bindProduct`, and `laneOverride` (`reason == "unpricedRealFinish"`).
+    `hold` records are intentionally skipped so they stay open.
+    """
+    if not path.is_file():
+        return {}
+    doc = read_json(path)
+    if doc.get("game") != "magic" or not doc.get("batch") or not isinstance(doc.get("records"), list):
+        raise ValueError(f"Invalid Magic research overrides file: {path}")
+    valid_finishes = set(CANONICAL_FINISHES)
+    overrides: dict[str, dict] = {}
+    for entry in doc["records"]:
+        action = entry.get("action")
+        if action == "hold":
+            continue
+        card_id = entry.get("cardID")
+        set_code = entry.get("setCode")
+        collector_number = entry.get("collectorNumber")
+        sources = entry.get("sources")
+        product = entry.get("product") or {}
+        change = entry.get("change") or {}
+        if (
+            not isinstance(card_id, str)
+            or not UUID_RE.match(card_id)
+            or not isinstance(set_code, str)
+            or not set_code
+            or not isinstance(collector_number, str)
+            or not collector_number
+            or not isinstance(sources, list)
+            or not sources
+        ):
+            raise ValueError(f"Malformed Magic research override in {path}: {entry!r}")
+        key = card_id.lower()
+        if key in overrides:
+            raise ValueError(f"Duplicate Magic research override in {path}: {key}")
+        product_id = product.get("productId")
+        reason = change.get("reason")
+        if action == "finishRemoval":
+            remove_finishes = change.get("removeFinishes")
+            if (
+                type(product_id) is not int
+                or product_id <= 0
+                or not isinstance(remove_finishes, list)
+                or not remove_finishes
+                or not all(isinstance(f, str) and f.lower() in valid_finishes for f in remove_finishes)
+                or not isinstance(reason, str)
+                or not reason
+            ):
+                raise ValueError(f"Malformed finishRemoval override in {path}: {entry!r}")
+        elif action == "bindProduct":
+            title = product.get("title")
+            bind_pid = change.get("bindProductId")
+            if (
+                type(product_id) is not int
+                or product_id <= 0
+                or not isinstance(title, str)
+                or not title
+                or type(bind_pid) is not int
+                or bind_pid != product_id
+                or not isinstance(reason, str)
+                or not reason
+            ):
+                raise ValueError(f"Malformed bindProduct override in {path}: {entry!r}")
+        elif action == "laneOverride":
+            accept = change.get("acceptUnpricedFinishes")
+            if (
+                type(product_id) is not int
+                or product_id <= 0
+                or reason != "unpricedRealFinish"
+                or not isinstance(accept, list)
+                or not accept
+                or not all(isinstance(f, str) and f.lower() in valid_finishes for f in accept)
+            ):
+                raise ValueError(f"Malformed unpricedRealFinish override in {path}: {entry!r}")
+        else:
+            raise ValueError(f"Unsupported Magic research override action in {path}: {action!r}")
+        overrides[key] = {**entry, "_batch": doc["batch"]}
     return overrides
 
 
@@ -862,6 +945,7 @@ def evaluate_printing(
     *,
     is_shared_twin: bool = False,
     lane_override: dict | None = None,
+    research_override: dict | None = None,
     inherited_twin: dict | None = None,
     inherited_variant: dict | None = None,
     meld_back_face: dict | None = None,
@@ -873,9 +957,21 @@ def evaluate_printing(
     collector_number = printing.get("collector_number", "")
     finishes = list(printing.get("finishes") or [])
     finish_set = {f.lower() for f in finishes}
+    orig_finish_set = set(finish_set)
     tier = set_tier(flags)
     facts = _scryfall_facts(printing)
     treatments, qualifiers = _card_treatments(printing, protected)
+
+    ro_pin_matches = False
+    if (
+        research_override is not None
+        and research_override["setCode"].lower() == set_code
+        and research_override["collectorNumber"] == collector_number
+    ):
+        cc = research_override.get("captureCheck") or {}
+        expected_fin = cc.get("scryfallFinishes")
+        if expected_fin is None or {f.lower() for f in expected_fin} == orig_finish_set:
+            ro_pin_matches = True
 
     ordinary_id = printing.get("tcgplayer_id")
     etched_id = printing.get("tcgplayer_etched_id")
@@ -886,6 +982,47 @@ def evaluate_printing(
         ordinary_id = inherited_twin["productID"]
     if ordinary_id is None and inherited_variant is not None:
         ordinary_id = inherited_variant["productID"]
+
+    applied_bind_product = None
+    if (
+        ro_pin_matches
+        and research_override["action"] == "bindProduct"
+        and printing.get("tcgplayer_id") is None
+        and ordinary_id is None
+    ):
+        bound_pid = research_override["change"]["bindProductId"]
+        bound_prod = market.products.get(bound_pid)
+        expected_gid = research_override["product"].get("groupId")
+        if (
+            bound_prod is not None
+            and bound_prod.get("name") == research_override["product"]["title"]
+            and (expected_gid is None or bound_prod.get("groupId") == expected_gid)
+        ):
+            ordinary_id = bound_pid
+            applied_bind_product = {
+                "productID": bound_pid,
+                "groupID": bound_prod.get("groupId"),
+                "title": bound_prod.get("name"),
+                "reason": research_override["change"]["reason"],
+                "batch": research_override["_batch"],
+            }
+
+    applied_finish_removal = None
+    if (
+        ro_pin_matches
+        and research_override["action"] == "finishRemoval"
+        and ordinary_id == research_override["product"]["productId"]
+    ):
+        remove_set = {f.lower() for f in research_override["change"]["removeFinishes"]}
+        if remove_set <= finish_set and (finish_set - remove_set):
+            finish_set = finish_set - remove_set
+            finishes = [f for f in finishes if f.lower() not in remove_set]
+            applied_finish_removal = {
+                "removedFinishes": sorted(remove_set),
+                "productID": ordinary_id,
+                "reason": research_override["change"]["reason"],
+                "batch": research_override["_batch"],
+            }
 
     candidates: list[dict] = []
     seen_pids: set[int] = set()
@@ -949,6 +1086,8 @@ def evaluate_printing(
             ):
                 continue
             held_reasons.append(f"derived doubleSidedToken {pid} no longer matches capture")
+            continue
+        if applied_bind_product is not None and pid == applied_bind_product["productID"]:
             continue
         numbers = [
             field["value"]
@@ -1018,6 +1157,7 @@ def evaluate_printing(
     missing_slots: list[str] = []
     unpriced_serialized_slots: list[str] = []
     unpriced_single_finish: dict | None = None
+    accepted_unpriced_real: list[str] = []
     extra_lanes: list[str] = []
     is_serialized = "serialized" in treatments
     base_variant_finishes = set(inherited_variant["baseFinishes"]) if inherited_variant is not None else set()
@@ -1028,6 +1168,32 @@ def evaluate_printing(
 
     etched_product = market.products.get(etched_id) if etched_id is not None else None
     etched_lanes_raw = market.lanes_for(etched_id) if etched_product is not None else []
+
+    ro_unpriced_pid = None
+    ro_unpriced_ordinary: set[str] = set()
+    ro_unpriced_etched: set[str] = set()
+    if (
+        ro_pin_matches
+        and research_override["action"] == "laneOverride"
+        and research_override["change"]["reason"] == "unpricedRealFinish"
+    ):
+        target_pid = research_override["product"]["productId"]
+        target_gid = research_override["product"].get("groupId")
+        allowed = {f.lower() for f in research_override["change"]["acceptUnpricedFinishes"]}
+        if (
+            ordinary_id == target_pid
+            and ordinary_product is not None
+            and (target_gid is None or ordinary_product.get("groupId") == target_gid)
+        ):
+            ro_unpriced_pid = target_pid
+            ro_unpriced_ordinary = allowed
+        if (
+            etched_id == target_pid
+            and etched_product is not None
+            and (target_gid is None or etched_product.get("groupId") == target_gid)
+        ):
+            ro_unpriced_pid = target_pid
+            ro_unpriced_etched = allowed
 
     sibling_foil = None
     applied_lane_override = None
@@ -1042,7 +1208,9 @@ def evaluate_printing(
 
     if ordinary_product is not None:
         if "nonfoil" in finish_set and "normal" not in ordinary_lanes_norm:
-            if is_serialized and not ordinary_lanes_raw:
+            if "nonfoil" in ro_unpriced_ordinary:
+                accepted_unpriced_real.append("nonfoil")
+            elif is_serialized and not ordinary_lanes_raw:
                 unpriced_serialized_slots.append("nonfoil")
             elif len(finish_set) == 1 and not ordinary_lanes_raw:
                 unpriced_single_finish = {"productID": ordinary_id, "finish": "nonfoil"}
@@ -1051,7 +1219,9 @@ def evaluate_printing(
         if "foil" in finish_set and "foil" not in ordinary_lanes_norm:
             sibling_foil = find_sibling_treatment_foil(printing, ordinary_product, treatments, market)
             if sibling_foil is None:
-                if is_serialized and not ordinary_lanes_raw:
+                if "foil" in ro_unpriced_ordinary:
+                    accepted_unpriced_real.append("foil")
+                elif is_serialized and not ordinary_lanes_raw:
                     unpriced_serialized_slots.append("foil")
                 elif len(finish_set) == 1 and not ordinary_lanes_raw:
                     unpriced_single_finish = {"productID": ordinary_id, "finish": "foil"}
@@ -1094,12 +1264,23 @@ def evaluate_printing(
 
     if "etched" in finish_set and etched_product is not None and etched_id != printing.get("tcgplayer_id"):
         if not etched_lanes_raw:
-            if is_serialized:
+            if "etched" in ro_unpriced_etched:
+                accepted_unpriced_real.append("etched")
+            elif is_serialized:
                 unpriced_serialized_slots.append("etched")
             elif len(finish_set) == 1:
                 unpriced_single_finish = {"productID": etched_id, "finish": "etched"}
             else:
                 missing_slots.append("etched")
+
+    applied_unpriced_real = None
+    if accepted_unpriced_real:
+        applied_unpriced_real = {
+            "acceptedFinishes": sorted(accepted_unpriced_real),
+            "productID": ro_unpriced_pid,
+            "reason": research_override["change"]["reason"],
+            "batch": research_override["_batch"],
+        }
 
     if missing_slots:
         emit(
@@ -1143,6 +1324,12 @@ def evaluate_printing(
         proposed_card["meldResultBackFace"] = meld_back_face
     if applied_lane_override is not None:
         proposed_card["laneOverride"] = applied_lane_override
+    if applied_bind_product is not None:
+        proposed_card["boundProduct"] = applied_bind_product
+    if applied_finish_removal is not None:
+        proposed_card["finishRemoval"] = applied_finish_removal
+    if applied_unpriced_real is not None:
+        proposed_card["unpricedRealFinish"] = applied_unpriced_real
     if unpriced_serialized_slots:
         proposed_card["unpricedSerialized"] = sorted(unpriced_serialized_slots)
     if unpriced_single_finish is not None:
@@ -1164,6 +1351,7 @@ def assess_all(
     review_policy_path: Path | None = None,
     reviewed_numbers_path: Path | None = None,
     lane_overrides_path: Path | None = None,
+    research_overrides_path: Path | None = None,
     seed_dir: Path | None = None,
     protected: dict | None = None,
 ) -> dict:
@@ -1183,6 +1371,8 @@ def assess_all(
     reviewed_nums = reviewed_pairs(rn_path) if rn_path.is_file() else {}
     lo_path = lane_overrides_path or (root / DEFAULT_LANE_OVERRIDES)
     lane_overrides = load_lane_overrides(lo_path)
+    ro_path = research_overrides_path or (root / DEFAULT_RESEARCH_OVERRIDES)
+    research_overrides = load_research_overrides(ro_path)
 
     seed_flags = load_seed_set_flags(seed_dir or (root / DEFAULT_SEED))
     directory = {record["code"].lower(): record for record in directory_rows(scryfall_dir / "sets.json", "set")}
@@ -1236,6 +1426,7 @@ def assess_all(
             flags,
             is_shared_twin=card_id in shared_twins,
             lane_override=lane_overrides.get(card_id),
+            research_override=research_overrides.get(card_id),
             inherited_twin=unlinked_star_twins.get(card_id),
             inherited_variant=unlinked_variant_twins.get(card_id),
             meld_back_face=meld_back_faces.get(card_id),
@@ -1403,6 +1594,21 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                 **(
                     {"laneOverride": entry["laneOverride"]}
                     if entry.get("laneOverride") is not None
+                    else {}
+                ),
+                **(
+                    {"boundProduct": entry["boundProduct"]}
+                    if entry.get("boundProduct") is not None
+                    else {}
+                ),
+                **(
+                    {"finishRemoval": entry["finishRemoval"]}
+                    if entry.get("finishRemoval") is not None
+                    else {}
+                ),
+                **(
+                    {"unpricedRealFinish": entry["unpricedRealFinish"]}
+                    if entry.get("unpricedRealFinish") is not None
                     else {}
                 ),
                 **(

@@ -1,0 +1,1611 @@
+{
+  "game": "magic",
+  "batch": "single-row-sch-pewk-20261219",
+  "capture": {
+    "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+    "tcgcsvCapturedAt": "2026-12-19T20:06:21+0000"
+  },
+  "records": [
+    {
+      "action": "bindProduct",
+      "cardID": "13e4832d-8530-4b85-b738-51d0c18f28ec",
+      "setCode": "cc2",
+      "collectorNumber": "9",
+      "name": "Snake // Zombie",
+      "slot": "noMarketplaceID",
+      "product": {
+        "groupId": null,
+        "productId": 247541,
+        "title": "Snake // Zombie Double-Sided Token",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "bindProductId": 247541,
+        "reason": "doubleSidedTokenBind"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/247541/magic-commander-collection-black-snake-zombie-double-sided-token",
+        "https://scryfall.com/card/cc2/9/snake-zombie"
+      ],
+      "confidence": "high",
+      "recommend": "Bind cc2 #9 Snake // Zombie to TCGplayer product 247541 (Commander Collection: Black Double-Sided Token).",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "cf5c1bd3-b628-433a-8e19-926e30870ba9",
+      "setCode": "dbl",
+      "collectorNumber": "456",
+      "name": "Bramble Wurm",
+      "slot": "foil",
+      "product": {
+        "groupId": 2942,
+        "productId": 255855,
+        "title": "Bramble Wurm",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://scryfall.com/card/dbl/456/bramble-wurm",
+        "https://www.pricecharting.com/game/magic-innistrad-double-feature/bramble-wurm-456"
+      ],
+      "confidence": "high",
+      "recommend": "Certify dbl #456 Bramble Wurm foil as unpriced real finish; Innistrad: Double Feature prints all cards in both nonfoil and foil (verified foil listings/sales).",
+      "nameTraps": []
+    },
+    {
+      "action": "bindProduct",
+      "cardID": "eac3b55f-ebf8-413e-b987-3b92e89ca7c5",
+      "setCode": "e02",
+      "collectorNumber": "T1",
+      "name": "Saproling",
+      "slot": "noMarketplaceID",
+      "product": {
+        "groupId": null,
+        "productId": 151647,
+        "title": "Saproling // Treasure (010) Double-Sided Token",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "bindProductId": 151647,
+        "reason": "doubleSidedTokenBind"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/151647/magic-explorers-of-ixalan-saproling-treasure-010-double-sided-token",
+        "https://scryfall.com/card/e02/T1/saproling"
+      ],
+      "confidence": "high",
+      "recommend": "Bind e02 #T1 Saproling to TCGplayer product 151647 (Explorers of Ixalan Saproling // Treasure (010) Double-Sided Token).",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "e8f47203-40a9-4a2c-8440-c0354f894c61",
+      "setCode": "fra",
+      "collectorNumber": "101b",
+      "name": "Compel Brutality",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "typoVariantNoStandaloneSKU"
+      },
+      "sources": [
+        "https://scryfall.com/card/fra/101b/compel-brutality",
+        "https://www.cardkingdom.com/mtg/reality-fracture/compel-brutality"
+      ],
+      "confidence": "high",
+      "recommend": "Hold (or optionally inherit base fra #101 via unlinkedVariantTwin): fra #101b Compel Brutality is a rules-text typo variant ('equal its loyalty' vs 'equal to its loyalty') with no separate TCGplayer SKU.",
+      "nameTraps": []
+    },
+    {
+      "action": "finishRemoval",
+      "cardID": "36c71043-1c11-4377-ab33-41d19927143a",
+      "setCode": "gdy",
+      "collectorNumber": "1",
+      "name": "Power Word Kill",
+      "slot": "foil",
+      "product": {
+        "groupId": 52,
+        "productId": 272565,
+        "title": "Power Word Kill",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "removeFinishes": [
+          "foil"
+        ],
+        "reason": "nonfoilOnlyParticipationPromo"
+      },
+      "sources": [
+        "https://mtg.wiki/page/Magic_Game_Day",
+        "https://starcitygames.com/power-word-kill-sgl-mtg-prm-gmdy_2022_001-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Remove erroneous Scryfall 'foil' finish from gdy #1 Power Word Kill; Streets of New Capenna Game Day 2022 participation promo was non-foil only (only Top 8 and Winner were foil).",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "8d239a23-9575-4202-804a-cab7c08a546d",
+      "setCode": "lmar",
+      "collectorNumber": "5",
+      "name": "Invisible Woman",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "noMarketplaceSKU"
+      },
+      "sources": [
+        "https://scryfall.com/card/lmar/5/invisible-woman"
+      ],
+      "confidence": "medium",
+      "recommend": "Hold: lmar #5 Invisible Woman (Marvel Legends Series action-figure insert) has no TCGplayer product listing.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "3ae4a761-6203-419c-8d49-499b6e74252c",
+      "setCode": "ltr",
+      "collectorNumber": "299",
+      "name": "Gandalf the White",
+      "slot": "foil",
+      "product": {
+        "groupId": 93,
+        "productId": 498568,
+        "title": "Gandalf the White",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.gg/news/where-and-how-to-play-the-lord-of-the-rings-tales-of-middle-earth",
+        "https://magic.gg/news/pro-tour-the-lord-of-the-rings-viewers-guide"
+      ],
+      "confidence": "high",
+      "recommend": "Certify ltr #299 Gandalf the White foil as unpriced real finish; Pro Tour Barcelona (July 2023) awarded traditional foil copies to Top 16 finishers only (~16 copies).",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "fb088162-f819-4abc-8ae9-5088c5a5b8a8",
+      "setCode": "pafr",
+      "collectorNumber": "217p",
+      "name": "Bard Class",
+      "slot": "foil",
+      "product": {
+        "groupId": 2868,
+        "productId": 244458,
+        "title": "Bard Class",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.cardkingdom.com/mtg/promo-pack/bard-class-promo-pack-foil",
+        "https://www.tcgplayer.com/product/244458/magic-promo-pack-adventures-in-the-forgotten-realms-bard-class"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pafr #217p Bard Class foil as unpriced real finish; Promo Pack foil SKU verified on Card Kingdom.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "24428c53-cc00-4e31-9fa5-47c73f3402aa",
+      "setCode": "pblb",
+      "collectorNumber": "172p",
+      "name": "For the Common Good",
+      "slot": "foil",
+      "product": {
+        "groupId": 23560,
+        "productId": 560979,
+        "title": "For the Common Good",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://mtgsickdeals.com/mtg/pblb/for-the-common-good",
+        "https://www.packmagik.com/cards/mtg-pblb-172p"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pblb #172p For the Common Good foil as unpriced real finish; Bloomburrow Promo Pack foil physically exists.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "8cb56953-8450-475b-9be5-5ff628f56818",
+      "setCode": "pewk",
+      "collectorNumber": "2024a",
+      "name": "Tinker",
+      "slot": "foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 596911,
+        "title": "Tinker (Retro Frame) (Eternal Weekend 2024 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.magic.gg/news/eternal-weekend-returns-in-2024"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2024a as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "3d68f607-b8a7-465c-a331-282a01916f5f",
+      "setCode": "pewk",
+      "collectorNumber": "2024b",
+      "name": "Crop Rotation",
+      "slot": "nonfoil,foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 596910,
+        "title": "Crop Rotation (Retro Frame) (Eternal Weekend 2024 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil",
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.magic.gg/news/eternal-weekend-returns-in-2024"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2024b as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "6aeb2c1b-0f91-4afe-8105-dfb78c8e6420",
+      "setCode": "pewk",
+      "collectorNumber": "2025a",
+      "name": "Tendrils of Agony",
+      "slot": "nonfoil,foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 650784,
+        "title": "Tendrils of Agony (Retro Frame) (Eternal Weekend 2025 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil",
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.gg/news/announcing-upcoming-rcqs-spotlight-events-eternal-weekends-and-more"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2025a as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "e7a515e9-9db7-40e6-b967-bf3c7d7f8d25",
+      "setCode": "pewk",
+      "collectorNumber": "2025b",
+      "name": "Trinisphere",
+      "slot": "nonfoil,foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 650785,
+        "title": "Trinisphere (Retro Frame) (Eternal Weekend 2025 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil",
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.gg/news/announcing-upcoming-rcqs-spotlight-events-eternal-weekends-and-more"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2025b as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "b9d0b72e-4ac4-4457-9e04-919bed223377",
+      "setCode": "pewk",
+      "collectorNumber": "2026a",
+      "name": "Treasure Cruise",
+      "slot": "nonfoil,foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 716363,
+        "title": "Treasure Cruise (Retro Frame) (Eternal Weekend 2026 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil",
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.gg/news/eternal-weekend-returns-in-2026-featuring-legacy-and-vintage"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2026a as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "beea15ef-1b1f-4c6b-82d7-9c3b7f422f21",
+      "setCode": "pewk",
+      "collectorNumber": "2026b",
+      "name": "Life from the Loam",
+      "slot": "nonfoil,foil",
+      "product": {
+        "groupId": 1163,
+        "productId": 716362,
+        "title": "Life from the Loam (Retro Frame) (Eternal Weekend 2026 Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil",
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.gg/news/eternal-weekend-returns-in-2026-featuring-legacy-and-vintage"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pewk #2026b as unpriced real finish; official WotC Eternal Weekend announcements confirm Top 32 receive non-foil and Top 8 also receive traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "a2ac3238-8eb4-4505-854f-fc1c9507a885",
+      "setCode": "piko",
+      "collectorNumber": "203p",
+      "name": "Rielle, the Everwise",
+      "slot": "foil",
+      "product": {
+        "groupId": 2643,
+        "productId": 213929,
+        "title": "Rielle, the Everwise",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.tcgstrat.com/mtg/index/cards/rielle-the-everwise",
+        "https://mtgsickdeals.com/mtg/piko/rielle-the-everwise/203p"
+      ],
+      "confidence": "high",
+      "recommend": "Certify piko #203p Rielle, the Everwise foil as unpriced real finish; Ikoria Promo Pack foil physically exists across multiple retailers.",
+      "nameTraps": []
+    },
+    {
+      "action": "finishRemoval",
+      "cardID": "fe6b9fbc-4060-4ca4-bccb-a631268b57d9",
+      "setCode": "pl21",
+      "collectorNumber": "2★",
+      "name": "Minotaur",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1163,
+        "productId": 232108,
+        "title": "Minotaur Token (2021 Lunar New Year Promo)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "removeFinishes": [
+          "nonfoil"
+        ],
+        "reason": "foilOnlyLunarNewYearPromo"
+      },
+      "sources": [
+        "https://scryfall.com/card/pl21/2%E2%98%85/minotaur",
+        "https://www.cardkingdom.com/mtg/promotional/minotaur-token-2021-lunar-new-year-foil",
+        "https://www.tcgplayer.com/product/232108/magic-unique-and-miscellaneous-promos-minotaur-token-2021-lunar-new-year-promo"
+      ],
+      "confidence": "medium",
+      "recommend": "Remove erroneous Scryfall 'nonfoil' finish from pl21 #2★ Minotaur Token; 2021 Lunar New Year (Year of the Ox) promo token is foil-only across Scryfall, Card Kingdom, and eBay.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "2ce1df32-37c8-45d3-8da1-b8d0d80d5d52",
+      "setCode": "pmh3",
+      "collectorNumber": "110p",
+      "name": "Warren Soultrader",
+      "slot": "foil",
+      "product": {
+        "groupId": 24465,
+        "productId": 683153,
+        "title": "Warren Soultrader",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.tcgstrat.com/mtg/index/cards/warren-soultrader",
+        "https://mtgsickdeals.com/mtg/pmh3/warren-soultrader/110p"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pmh3 #110p Warren Soultrader foil as unpriced real finish; MH3 Promo Pack foil physically exists across multiple retailers.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "570ca3e8-1563-4cef-8559-776982a78838",
+      "setCode": "ppro",
+      "collectorNumber": "2025-1",
+      "name": "Cloud, Midgar Mercenary",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 93,
+        "productId": 638818,
+        "title": "Cloud, Midgar Mercenary",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.cardkingdom.com/mtg/promotional/cloud-midgar-mercenary-pro-tour-non-foil",
+        "https://starcitygames.com/cloud-midgar-mercenary-sgl-mtg-prm-pt_2025_001-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Certify ppro #2025-1 Cloud, Midgar Mercenary nonfoil as unpriced real finish; Pro Tour 2025 nonfoil SKU explicitly stocked by Card Kingdom and Star City Games.",
+      "nameTraps": []
+    },
+    {
+      "action": "finishRemoval",
+      "cardID": "1bc9137e-a1e0-4412-8034-8471ae308bc7",
+      "setCode": "purl",
+      "collectorNumber": "2026-1",
+      "name": "Tom, Bert, and William",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1163,
+        "productId": 693063,
+        "title": "Tom, Bert, and William (Extended Art)",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "removeFinishes": [
+          "nonfoil"
+        ],
+        "reason": "foilOnlyConventionPromo"
+      },
+      "sources": [
+        "https://magic.wizards.com/en/news/feature/where-to-play-the-hobbit",
+        "https://scryfall.com/card/purl/2026-1/tom-bert-and-william",
+        "https://www.cardkingdom.com/mtg/promotional/tom-bert-and-william-gen-con-2026-foil"
+      ],
+      "confidence": "medium",
+      "recommend": "Remove erroneous Scryfall 'nonfoil' finish from purl #2026-1 Tom, Bert, and William; WotC's July 20, 2026 Hobbit convention promo announcement specifies Extended Art Traditional Foil only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "85b46861-2458-471a-ae03-cfee1d4f49dc",
+      "setCode": "pvow",
+      "collectorNumber": "186p",
+      "name": "Ascendant Packleader",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2892,
+        "productId": 263338,
+        "title": "Ascendant Packleader",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://scryfall.com/card/pvow/186p/ascendant-packleader",
+        "https://www.cardsphere.com/cards/131912"
+      ],
+      "confidence": "high",
+      "recommend": "Certify pvow #186p Ascendant Packleader nonfoil as unpriced real finish; Crimson Vow Promo Pack nonfoil physically exists on Scryfall and Cardsphere.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "15b09784-8e89-4013-975d-57e4d26cc926",
+      "setCode": "roe",
+      "collectorNumber": "140",
+      "name": "Devastating Summons",
+      "slot": "foil",
+      "product": {
+        "groupId": 98,
+        "productId": 34834,
+        "title": "Devastating Summons",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "foil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "foil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://www.tcgplayer.com/product/34834/magic-rise-of-the-eldrazi-devastating-summons",
+        "https://scryfall.com/card/roe/140/devastating-summons"
+      ],
+      "confidence": "high",
+      "recommend": "Certify roe #140 Devastating Summons foil as unpriced real finish; standard Rise of the Eldrazi booster rare foil with recent sales through Dec 2026.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "6ce9b68f-e634-4191-a564-d16b8d6de0d4",
+      "setCode": "sch",
+      "collectorNumber": "11",
+      "name": "Aether Channeler",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 492057,
+        "title": "Aether Channeler",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/schedule-your-store-championship-share-the-promos"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #11 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "5a7c0bd9-a2cb-4a85-a378-878760194b68",
+      "setCode": "sch",
+      "collectorNumber": "17",
+      "name": "Moonshaker Cavalry",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 509568,
+        "title": "Moonshaker Cavalry",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/schedule-your-wilds-of-eldraine-store-championship"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #17 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "3283939f-cdb5-4ade-9f5e-4ff58d5a92a8",
+      "setCode": "sch",
+      "collectorNumber": "19",
+      "name": "Dark Petition",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 528034,
+        "title": "Dark Petition",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/the-lost-caverns-of-ixalan-events-and-promos-overview",
+        "https://starcitygames.com/dark-petition-sgl-mtg-prm-schp_2023_019-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #19 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "6b229da4-609a-44e6-bf70-fb18bae25ed5",
+      "setCode": "sch",
+      "collectorNumber": "22",
+      "name": "Angel of Despair",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 542184,
+        "title": "Angel of Despair",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/murders-at-karlov-manor-events-and-promos-overview"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #22 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "c94a3780-74aa-4e1d-b08e-951db045b22f",
+      "setCode": "sch",
+      "collectorNumber": "23e",
+      "name": "Dauthi Voidwalker",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 542185,
+        "title": "Dauthi Voidwalker",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/murders-at-karlov-manor-events-and-promos-overview",
+        "https://scryfall.com/card/sch/23e/dauthi-voidwalker"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #23e nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "d6a51485-b07a-453c-a6fe-b9c464607dbb",
+      "setCode": "sch",
+      "collectorNumber": "25",
+      "name": "Hollow One",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 549567,
+        "title": "Hollow One",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/wpn-promo-usage-and-policies?product=M0bjH3gHAH7e9na7QpfTD",
+        "https://mtg.wiki/page/Store_Championship"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #25 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "f24d463e-adda-45b9-9254-17bdd42ba71a",
+      "setCode": "sch",
+      "collectorNumber": "28",
+      "name": "Shark Typhoon",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 562098,
+        "title": "Shark Typhoon",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/wpn-promo-usage-and-policies?product=M0bjH3gHAH7e9na7QpfTD",
+        "https://mtg.wiki/page/Store_Championship"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #28 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "38738808-0d32-4019-8e4e-11eeb97e27c3",
+      "setCode": "sch",
+      "collectorNumber": "35",
+      "name": "Virtue of Persistence // Locthwain Scorn",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 624063,
+        "title": "Virtue of Persistence",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://starcitygames.com/virtue-of-persistence-sgl-mtg-prm-schp_2025_035-enn/",
+        "https://mtg.wiki/page/Store_Championship"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #35 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "7c6fa517-5570-470a-88ca-d7afcb5fb475",
+      "setCode": "sch",
+      "collectorNumber": "40",
+      "name": "Death's Shadow",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 639608,
+        "title": "Diabolos, Guardian Force - Death's Shadow",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://starcitygames.com/death-s-shadow-sgl-mtg-prm-schp_2025_040-enn/",
+        "https://mtg.wiki/page/Store_Championship"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #40 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "6a0789b8-529d-4766-8667-65abfb4ed3bb",
+      "setCode": "sch",
+      "collectorNumber": "46",
+      "name": "Guide of Souls",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 677291,
+        "title": "Guide of Souls",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.wizards.com/en/news/feature/where-to-play-lorwyn-eclipsed",
+        "https://wpn.wizards.com/en/wpn-promo-usage-and-policies?product=M0bjH3gHAH7e9na7QpfTD"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #46 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "efbc5ec8-91ac-4a59-8f4d-577dc2d350c1",
+      "setCode": "sch",
+      "collectorNumber": "47",
+      "name": "Ocelot Pride",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 677293,
+        "title": "Ocelot Pride",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://magic.wizards.com/en/news/feature/where-to-play-lorwyn-eclipsed",
+        "https://wpn.wizards.com/en/wpn-promo-usage-and-policies?product=M0bjH3gHAH7e9na7QpfTD"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #47 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "b90faa91-3173-4898-a1fa-0b8e7ce35c72",
+      "setCode": "sch",
+      "collectorNumber": "49",
+      "name": "Psychic Frog",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 688470,
+        "title": "Psychic Frog",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/secrets-of-strixhaven-dates-and-details"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #49 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "ca7bf790-d48c-4b05-8550-c9d67d6c2060",
+      "setCode": "sch",
+      "collectorNumber": "50",
+      "name": "Abhorrent Oculus",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 688471,
+        "title": "Abhorrent Oculus",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/secrets-of-strixhaven-dates-and-details"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #50 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "ccd4addb-d43c-4bec-bb2b-822e9cd2ba47",
+      "setCode": "sch",
+      "collectorNumber": "52",
+      "name": "Mastermind's Acquisition",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 716345,
+        "title": "Mastermind's Acquisition",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/event/store-championship-reality-fracture",
+        "https://www.tcgplayer.com/product/716345/magic-game-day-and-store-championship-promos-masterminds-acquisition"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #52 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "4d0bf49d-3730-4f03-bd94-4095068aa2fc",
+      "setCode": "sch",
+      "collectorNumber": "53",
+      "name": "Jace Reawakened",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 716347,
+        "title": "Jace Reawakened",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://wpn.wizards.com/event/store-championship-reality-fracture",
+        "https://www.tcgplayer.com/product/716347/magic-game-day-and-store-championship-promos-jace-reawakened"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #53 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "87775ce6-e618-4f6e-9a4a-1816380ad830",
+      "setCode": "sch",
+      "collectorNumber": "54",
+      "name": "Novice Inspector",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "unreleasedPromo2027"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details",
+        "https://wpn.wizards.com/event/store-championship-nauctis-the-sunken-realm"
+      ],
+      "confidence": "high",
+      "recommend": "Hold: sch #54 is an unreleased Nauctis: The Sunken Realm Store Championship promo (Feb 19–Mar 18, 2027); no TCGplayer productId exists yet.",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "4d255975-b01a-450b-a7dd-d33bfb215565",
+      "setCode": "sch",
+      "collectorNumber": "55",
+      "name": "Phelia, Exuberant Shepherd",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "unreleasedPromo2027"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details",
+        "https://wpn.wizards.com/event/store-championship-nauctis-the-sunken-realm"
+      ],
+      "confidence": "high",
+      "recommend": "Hold: sch #55 is an unreleased Nauctis: The Sunken Realm Store Championship promo (Feb 19–Mar 18, 2027); no TCGplayer productId exists yet.",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "1b6fd0ff-8fcf-4e19-a0af-bf5b132bd1ff",
+      "setCode": "sch",
+      "collectorNumber": "56",
+      "name": "Cosmogrand Zenith",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "unreleasedPromo2027"
+      },
+      "sources": [
+        "https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details",
+        "https://wpn.wizards.com/event/store-championship-nauctis-the-sunken-realm"
+      ],
+      "confidence": "high",
+      "recommend": "Hold: sch #56 is an unreleased Nauctis: The Sunken Realm Store Championship promo (Feb 19–Mar 18, 2027); no TCGplayer productId exists yet.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "1ad1a82a-e606-4e80-820f-c498487fee70",
+      "setCode": "sch",
+      "collectorNumber": "8",
+      "name": "Memory Deluge",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 52,
+        "productId": 484403,
+        "title": "Memory Deluge",
+        "lane": null
+      },
+      "captureCheck": {
+        "blocker": "finishNotListed",
+        "openSlots": [
+          "nonfoil"
+        ],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil"
+        ]
+      },
+      "change": {
+        "acceptUnpricedFinishes": [
+          "nonfoil"
+        ],
+        "reason": "unpricedRealFinish"
+      },
+      "sources": [
+        "https://mtg.wiki/page/Store_Championship",
+        "https://starcitygames.com/memory-deluge-sgl-mtg-prm-schp_2023_008-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Certify sch #8 nonfoil as unpriced real finish; per official WPN Store Championship policy, WPN Premium stores receive store-name-stamped nonfoil copies of Top 8 / Winner promos alongside traditional foils.",
+      "nameTraps": []
+    },
+    {
+      "action": "hold",
+      "cardID": "08da7f82-cbcc-442c-ac3a-cb1435a62679",
+      "setCode": "slp",
+      "collectorNumber": "55",
+      "name": "Elspeth, Storm Slayer",
+      "slot": "noMarketplaceID",
+      "product": null,
+      "captureCheck": {
+        "blocker": "noMarketplaceID",
+        "openSlots": [],
+        "scryfallFinishes": [
+          "nonfoil",
+          "foil"
+        ],
+        "tcgplayerLanes": []
+      },
+      "change": {
+        "reason": "unreleasedPromo2027"
+      },
+      "sources": [
+        "https://scryfall.com/card/slp/55/elspeth-storm-slayer"
+      ],
+      "confidence": "high",
+      "recommend": "Hold: slp #55 Elspeth, Storm Slayer is an unreleased Jan–Feb 2027 Regional Championship Secret Lair promo; no TCGplayer SKU exists yet.",
+      "nameTraps": []
+    }
+  ],
+  "expected": {
+    "rowsClosing": 36,
+    "setsCompleting": [
+      "cc2",
+      "dbl",
+      "e02",
+      "gdy",
+      "ltr",
+      "pafr",
+      "pblb",
+      "pewk",
+      "piko",
+      "pl21",
+      "pmh3",
+      "pvow",
+      "roe"
+    ],
+    "nothingElseChanges": true
+  }
+}
