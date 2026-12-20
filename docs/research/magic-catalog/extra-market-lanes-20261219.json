@@ -1,0 +1,1518 @@
+{
+  "game": "magic",
+  "batch": "extra-market-lanes-20261219",
+  "capture": {
+    "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+    "tcgcsvCapturedAt": "2026-12-19T20:06:21+0000"
+  },
+  "records": [
+    {
+      "action": "laneOverride",
+      "cardID": "2110f97e-d9a2-4575-be70-8b13dc85d418",
+      "setCode": "10e",
+      "collectorNumber": "151★",
+      "name": "Hypnotic Specter",
+      "slot": "normal",
+      "product": {
+        "groupId": 1,
+        "productId": 15171,
+        "title": "Hypnotic Specter",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "151"
+      },
+      "sources": [
+        "https://scryfall.com/card/10e/151/hypnotic-specter",
+        "https://mtg.wiki/page/Tenth_Edition"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Normal lane on 10e #151★ (foil-only); Normal belongs to base nonfoil twin 10e #151 sharing product 15171. Note: product 15171 has no live Foil price in the 2026-12-19 capture, so closing extraMarketLane may surface an unpriced foil slot unless handled as unpriced vintage foil.",
+      "nameTraps": [
+        "Tenth Edition foils omit reminder text and are split by Scryfall into #151 (nonfoil) vs #151★ (foil) while sharing TCGplayer product 15171."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "3531a023-b37c-472c-9697-8b2c018139c5",
+      "setCode": "7ed",
+      "collectorNumber": "345★",
+      "name": "Sulfurous Springs",
+      "slot": "normal",
+      "product": {
+        "groupId": 2,
+        "productId": 3105,
+        "title": "Sulfurous Springs",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "345"
+      },
+      "sources": [
+        "https://scryfall.com/card/7ed/345%E2%98%85/sulfurous-springs",
+        "https://scryfall.com/card/7ed/345/sulfurous-springs",
+        "https://mtg.wiki/page/Seventh_Edition"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Normal lane on 7ed #345★ (black-bordered foil-only); Normal belongs to white-bordered nonfoil twin 7ed #345 sharing product 3105. Note: product 3105 has no live Foil price in the 2026-12-19 capture.",
+      "nameTraps": [
+        "Seventh Edition nonfoils are white-bordered (#345) while foils are black-bordered (#345★) sharing TCGplayer product 3105."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "eee325a6-0f87-4e14-89e2-2aba7cf0f441",
+      "setCode": "9ed",
+      "collectorNumber": "141★",
+      "name": "Hypnotic Specter",
+      "slot": "normal",
+      "product": {
+        "groupId": 4,
+        "productId": 12697,
+        "title": "Hypnotic Specter",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "141"
+      },
+      "sources": [
+        "https://scryfall.com/card/9ed/141/hypnotic-specter",
+        "https://mtg.wiki/page/Core_set"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Normal lane on 9ed #141★ (black-bordered foil-only); Normal belongs to white-bordered nonfoil twin 9ed #141 sharing product 12697. Note: product 12697 has no live Foil price in the 2026-12-19 capture.",
+      "nameTraps": [
+        "Ninth Edition nonfoils are white-bordered (#141) while foils are black-bordered (#141★) sharing TCGplayer product 12697."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "7ccd6864-1404-43c2-aa59-ccc8b3529a62",
+      "setCode": "aer",
+      "collectorNumber": "14†",
+      "name": "Dawnfeather Eagle",
+      "slot": "foil",
+      "product": {
+        "groupId": 1857,
+        "productId": 126471,
+        "title": "Dawnfeather Eagle",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "14"
+      },
+      "sources": [
+        "https://scryfall.com/card/aer/14%E2%80%A0/dawnfeather-eagle",
+        "https://scryfall.com/card/aer/14/dawnfeather-eagle",
+        "https://www.tcgplayer.com/product/126471/magic-aether-revolt-dawnfeather-eagle"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on aer #14† (nonfoil-only starter-deck reminder-text variant); Foil belongs to main-set twin aer #14 sharing product 126471.",
+      "nameTraps": [
+        "Aether Revolt starter-deck dagger variant #14† shares TCGplayer product 126471 with main-set #14."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "d0b97fa0-4c5b-4211-9c8d-99197dc20636",
+      "setCode": "aer",
+      "collectorNumber": "52†",
+      "name": "Alley Strangler",
+      "slot": "foil",
+      "product": {
+        "groupId": 1857,
+        "productId": 126455,
+        "title": "Alley Strangler",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "52"
+      },
+      "sources": [
+        "https://scryfall.com/card/aer/52%E2%80%A0/alley-strangler",
+        "https://scryfall.com/card/aer/52/alley-strangler",
+        "https://www.tcgplayer.com/product/126455/magic-aether-revolt-alley-strangler"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on aer #52† (nonfoil-only starter-deck reminder-text variant); Foil belongs to main-set twin aer #52 sharing product 126455.",
+      "nameTraps": [
+        "Aether Revolt starter-deck dagger variant #52† shares TCGplayer product 126455 with main-set #52."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "da46b47b-0156-4a01-b4b1-28526a6826f4",
+      "setCode": "afc",
+      "collectorNumber": "49",
+      "name": "Karazikar, the Eye Tyrant",
+      "slot": "normal",
+      "product": {
+        "groupId": 2870,
+        "productId": 243730,
+        "title": "Karazikar, the Eye Tyrant",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/afc/49/karazikar-the-eye-tyrant",
+        "https://starcitygames.com/karazikar-the-eye-tyrant-sgl-mtg-afc2-319-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on afc #49 (product 243730); Commander precon face/backup card is foil-only (nonfoil Collector Booster copy is Extended Art AFC #319).",
+      "nameTraps": [
+        "Nonfoil AFC Karazikar is separate Extended Art collector number #319."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "52a258be-39e3-4689-b2d0-7c353ce7d574",
+      "setCode": "blb",
+      "collectorNumber": "390",
+      "name": "Thieving Otter",
+      "slot": "foil",
+      "product": {
+        "groupId": 23447,
+        "productId": 559541,
+        "title": "Thieving Otter",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/blb/390/thieving-otter",
+        "https://magic.wizards.com/en/news/announcements/bloomburrow-starter-kit-decklists"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on blb #390 (product 559541); Bloomburrow Starter Kit non-face deck cards are nonfoil only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "7d171802-2604-45a5-a0f2-ab5afa1db5d5",
+      "setCode": "blb",
+      "collectorNumber": "388",
+      "name": "Charmed Sleep",
+      "slot": "foil",
+      "product": {
+        "groupId": 23447,
+        "productId": 559549,
+        "title": "Charmed Sleep",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/blb/388/charmed-sleep",
+        "https://magic.wizards.com/en/news/announcements/bloomburrow-starter-kit-decklists"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on blb #388 (product 559549); Bloomburrow Starter Kit non-face deck cards are nonfoil only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "390c96b3-68da-4a42-89ab-d9ccc79ce0dd",
+      "setCode": "blb",
+      "collectorNumber": "379",
+      "name": "Bria, Riptide Rogue",
+      "slot": "normal",
+      "product": {
+        "groupId": 23447,
+        "productId": 541384,
+        "title": "Bria, Riptide Rogue",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/blb/379/bria-riptide-rogue",
+        "https://magic.wizards.com/en/news/announcements/bloomburrow-starter-kit-decklists",
+        "https://seller.tcgplayer.com/blog/articles/navigating-bloomburrow-and-its-variants"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on blb #379 (product 541384); Bloomburrow Starter Kit face mythic Bria, Riptide Rogue is traditional foil only per WotC and TCGplayer's own BLB guide.",
+      "nameTraps": [
+        "Nonfoil paper printing of Bria exists only under a separate The List printing, not BLB #379."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "cba58beb-9524-46d4-ac63-119f19d9d44f",
+      "setCode": "blc",
+      "collectorNumber": "6",
+      "name": "Mr. Foxglove",
+      "slot": "normal",
+      "product": {
+        "groupId": 23448,
+        "productId": 559995,
+        "title": "Mr. Foxglove",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/blc/6/mr-foxglove",
+        "https://scryfall.com/card/blc/42/mr-foxglove"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on blc #6 (product 559995); Bloomburrow Commander backup commander precon card is foil-only (nonfoil Collector Booster copy is Extended Art BLC #42).",
+      "nameTraps": [
+        "Nonfoil BLC Mr. Foxglove is separate Extended Art collector number #42."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "c219dd22-433c-4f6a-a0c4-fae12239291c",
+      "setCode": "c16",
+      "collectorNumber": "50",
+      "name": "Yidris, Maelstrom Wielder",
+      "slot": "normal",
+      "product": {
+        "groupId": 1792,
+        "productId": 124203,
+        "title": "Yidris, Maelstrom Wielder",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/c16/50/yidris-maelstrom-wielder"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on c16 #50 (product 124203); Commander 2016 face commander is traditional foil only (no Collector Boosters existed in 2016; nonfoil reprint is PLST #C16-50).",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "c78c2713-39e7-4a6e-a132-027099a89665",
+      "setCode": "cmm",
+      "collectorNumber": "1",
+      "name": "The Prismatic Piper",
+      "slot": "foil",
+      "product": {
+        "groupId": 23020,
+        "productId": 503412,
+        "title": "The Prismatic Piper",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/cmm/1/the-prismatic-piper",
+        "https://magic.wizards.com/en/news/feature/collecting-commander-masters"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on cmm #1 (product 503412); per WotC Collecting Commander Masters, The Prismatic Piper appears only in the nonfoil Draft Booster common-replacement slot.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "5d0a1c0d-23cf-472e-a6b3-fd0c3905b4e4",
+      "setCode": "dmu",
+      "collectorNumber": "428",
+      "name": "Llanowar Loamspeaker",
+      "slot": "normal",
+      "product": {
+        "groupId": 2156,
+        "productId": 279822,
+        "title": "Llanowar Loamspeaker",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/dmu/428/llanowar-loamspeaker",
+        "https://mtg.wiki/page/Dominaria_United",
+        "https://www.cardsphere.com/cards/124911"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on dmu #428 (product 279822); Dominaria United Buy-a-Box alternate-art promo is foil-only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "f6395960-c48a-4098-91da-4ccfeddbaace",
+      "setCode": "dmu",
+      "collectorNumber": "423",
+      "name": "Serra Redeemer",
+      "slot": "foil",
+      "product": {
+        "groupId": 3102,
+        "productId": 282825,
+        "title": "Serra Redeemer (Extended Art)",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/dmu/423/serra-redeemer",
+        "https://magic.wizards.com/en/news/feature/collecting-dominaria-united-2022-08-18"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on dmu #423 (product 282825); WotC Collecting Dominaria United explicitly confirms the 5 Jumpstart Extended-Art cards are non-foil only.",
+      "nameTraps": [
+        "Localized FR/DE Scryfall pages display Foil, contradicting WotC's official English Collecting Dominaria United specification."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "bea4b0aa-7ed8-4e1c-867b-50754447f41b",
+      "setCode": "dsk",
+      "collectorNumber": "416",
+      "name": "Grievous Wound",
+      "slot": "normal",
+      "product": {
+        "groupId": 1163,
+        "productId": 576535,
+        "title": "Grievous Wound (DSK Bundle)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/dsk/416/grievous-wound",
+        "https://mtg.wiki/page/Bundle"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on dsk #416 (product 576535); Duskmourn Bundle alternate-art promo is traditional foil only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "2a3790b7-0235-40fb-bf20-41515db2f800",
+      "setCode": "evg",
+      "collectorNumber": "17",
+      "name": "Wirewood Symbiote",
+      "slot": "foil",
+      "product": {
+        "groupId": 1490,
+        "productId": 93676,
+        "title": "Wirewood Symbiote",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/evg/17/wirewood-symbiote",
+        "https://mtg.wiki/page/Duel_Decks:_Elves_vs._Goblins"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on evg #17 (product 93676); in Duel Decks Anthology: Elves vs. Goblins (EVG), only the 2 face cards (Ambush Commander, Siege-Gang Commander) are foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "29736ee5-cc53-4c2e-a6c2-0fb107932c38",
+      "setCode": "evg",
+      "collectorNumber": "23",
+      "name": "Wildsize",
+      "slot": "foil",
+      "product": {
+        "groupId": 1490,
+        "productId": 93673,
+        "title": "Wildsize",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/evg/23/wildsize",
+        "https://mtg.wiki/page/Duel_Decks:_Elves_vs._Goblins"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on evg #23 (product 93673); in Duel Decks Anthology: Elves vs. Goblins (EVG), only the 2 face cards are foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "534d28b7-1e56-428d-84a7-0eb6a2b5efda",
+      "setCode": "fdn",
+      "collectorNumber": "728",
+      "name": "Phyrexian Arena",
+      "slot": "normal",
+      "product": {
+        "groupId": 1163,
+        "productId": 589431,
+        "title": "Phyrexian Arena (FDN Bundle)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/fdn/728/phyrexian-arena",
+        "https://magic.wizards.com/en/news/feature/collecting-foundations"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on fdn #728 (product 589431); WotC Collecting Foundations lists the FDN Bundle promo as Borderless Traditional Foil only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "eef398b5-38f7-4a11-8fcf-d4e0d27267cf",
+      "setCode": "frf",
+      "collectorNumber": "43",
+      "name": "Monastery Siege",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95273,
+        "title": "Monastery Siege",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "43★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/43/monastery-siege",
+        "https://scryfall.com/card/frf/43%E2%98%85/monastery-siege"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #43 (nonfoil-only); Foil belongs to Fate Reforged shifting watermark foil twin frf #43★ sharing product 95273.",
+      "nameTraps": [
+        "Fate Reforged Siege cycle foil twin #43★ shares TCGplayer product 95273."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "239c373a-465c-4cda-9895-624871d8606e",
+      "setCode": "frf",
+      "collectorNumber": "8",
+      "name": "Citadel Siege",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95280,
+        "title": "Citadel Siege",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "8★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/8%E2%98%85/citadel-siege",
+        "https://scryfall.com/sets/frf"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #8 (nonfoil-only); Foil belongs to Fate Reforged shifting Khans/Dragons watermark foil twin frf #8★ sharing product 95280.",
+      "nameTraps": [
+        "Fate Reforged Siege cycle foils (#8★) have a shifting Khans/Dragons watermark; check whether frf #8★ is in noMarketplaceID and can bind to product 95280 Foil."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "a474981a-581a-49c0-a036-87afaaeea7ef",
+      "setCode": "frf",
+      "collectorNumber": "131",
+      "name": "Frontier Siege",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95264,
+        "title": "Frontier Siege",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "131★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/131%E2%98%85/frontier-siege",
+        "https://scryfall.com/sets/frf"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #131 (nonfoil-only); Foil belongs to Fate Reforged shifting watermark foil twin frf #131★ sharing product 95264.",
+      "nameTraps": [
+        "Fate Reforged Siege cycle foil twin #131★ shares TCGplayer product 95264."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "d9ee5a83-7096-4cbd-ad16-eb839d293d88",
+      "setCode": "frf",
+      "collectorNumber": "79",
+      "name": "Palace Siege",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95270,
+        "title": "Palace Siege",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "79★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/79/palace-siege",
+        "https://scryfall.com/card/frf/79%E2%98%85/palace-siege"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #79 (nonfoil-only); Foil belongs to Fate Reforged shifting watermark foil twin frf #79★ sharing product 95270.",
+      "nameTraps": [
+        "Fate Reforged Siege cycle foil twin #79★ shares TCGplayer product 95270."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "e1d45374-a41b-4b3f-a7c8-3eb5ca767cf6",
+      "setCode": "frf",
+      "collectorNumber": "65",
+      "name": "Crux of Fate",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95037,
+        "title": "Crux of Fate",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "65★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/65/crux-of-fate",
+        "https://scryfall.com/card/frf/65%E2%98%85/crux-of-fate"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #65 (nonfoil-only); Foil belongs to Fate Reforged shifting watermark foil twin frf #65★ sharing product 95037.",
+      "nameTraps": [
+        "Fate Reforged Crux of Fate foil twin #65★ has the shifting Khans/Dragons watermark and shares TCGplayer product 95037."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "880f6602-f335-4ad8-9e2f-f32b6d715f72",
+      "setCode": "frf",
+      "collectorNumber": "110",
+      "name": "Outpost Siege",
+      "slot": "foil",
+      "product": {
+        "groupId": 1497,
+        "productId": 95246,
+        "title": "Outpost Siege",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "110★"
+      },
+      "sources": [
+        "https://scryfall.com/card/frf/110/outpost-siege",
+        "https://scryfall.com/card/frf/110%E2%98%85/outpost-siege"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on frf #110 (nonfoil-only); Foil belongs to Fate Reforged shifting watermark foil twin frf #110★ sharing product 95246.",
+      "nameTraps": [
+        "Fate Reforged Siege cycle foil twin #110★ shares TCGplayer product 95246."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "924863b6-6d7b-441b-90cc-4e98e1c41aa9",
+      "setCode": "gpt",
+      "collectorNumber": "14★",
+      "name": "Shadow Lance",
+      "slot": "normal",
+      "product": {
+        "groupId": 55,
+        "productId": 13769,
+        "title": "Shadow Lance",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "14"
+      },
+      "sources": [
+        "https://scryfall.com/card/gpt/14/shadow-lance",
+        "https://scryfall.com/card/gpt/14%E2%98%85/shadow-lance"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Normal lane on gpt #14★ (misprinted foil collector number '1 /165'); Normal belongs to base printing gpt #14 sharing product 13769.",
+      "nameTraps": [
+        "Guildpact foil Shadow Lance misprint (#14★) shares TCGplayer product 13769 with base gpt #14."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "5b72634e-f38c-40d4-99d1-054306309706",
+      "setCode": "ltc",
+      "collectorNumber": "154",
+      "name": "Wake the Dragon",
+      "slot": "foil",
+      "product": {
+        "groupId": 23071,
+        "productId": 500148,
+        "title": "Wake the Dragon (Extended Art)",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/ltc/154/wake-the-dragon",
+        "https://scryfall.com/card/ltc/484/wake-the-dragon",
+        "https://magic.wizards.com/en/news/feature/collecting-the-lord-of-the-rings-tales-of-middle-earth"
+      ],
+      "confidence": "medium",
+      "recommend": "Ignore phantom TCGplayer Foil lane on ltc #154 (product 500148); non-mythic LTC Extended Art rares are nonfoil-only in Collector Boosters (only the 8 mythic commanders appeared in EA foil; Wake the Dragon's foil variant is Showcase Scrolls LTC #484).",
+      "nameTraps": [
+        "Wake the Dragon foil exists as Showcase Scrolls LTC #484, not Extended Art LTC #154."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "6a867c49-1842-4207-99d7-655cade4d357",
+      "setCode": "ltr",
+      "collectorNumber": "347",
+      "name": "Dawn of a New Age",
+      "slot": "foil",
+      "product": {
+        "groupId": 23019,
+        "productId": 499943,
+        "title": "Dawn of a New Age (Extended Art)",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/ltr/347/dawn-of-a-new-age",
+        "https://www.reddit.com/r/magicTCG/comments/14ksf7c/confirmed_list_of_lotr_cards_available_in/",
+        "https://mtgrocks.com/these-19-premium-mtg-lord-of-the-rings-cards-do-not-exist/"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on ltr #347 (product 499943); WotC's WPN confirmed list of LTR Extended Art Foil availability explicitly lists Dawn of a New Age as Non-Foil only (its Surge Foil / Scrolls printings have separate CNs #456 and #731).",
+      "nameTraps": [
+        "Surge Foil / Showcase Scrolls Dawn of a New Age are separate CNs #456 and #731, not #347."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "4a8085d0-48cd-4439-b516-e6c07fb477ac",
+      "setCode": "mb2",
+      "collectorNumber": "262",
+      "name": "Tenacious Pup",
+      "slot": "normal",
+      "product": {
+        "groupId": 23580,
+        "productId": 563281,
+        "title": "Tenacious Pup",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/mb2/262/tenacious-pup",
+        "https://mtg.wiki/page/MB2"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on mb2 #262 (product 563281); Mystery Booster 2 acorn Alchemy cards appear exclusively in traditional foil.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "4f2e53db-58f4-4a72-a1f3-cc3c322f6b70",
+      "setCode": "msc",
+      "collectorNumber": "577",
+      "name": "Tombstone, Career Criminal",
+      "slot": "foil",
+      "product": {
+        "groupId": 24554,
+        "productId": 697246,
+        "title": "Tombstone, Career Criminal (0577)",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/msc/577/tombstone-career-criminal",
+        "https://magic.wizards.com/en/news/feature/collecting-marvel-super-heroes",
+        "https://starcitygames.com/tombstone-career-criminal-sgl-mtg-msc-577-enn/"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on msc #577 (product 697246); per WotC Collecting Marvel Super Heroes, standard non-face Commander deck cards are nonfoil-only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "df9302a8-e918-429c-8853-133c489223f1",
+      "setCode": "msh",
+      "collectorNumber": "401",
+      "name": "Ultron, Artificial Malevolence",
+      "slot": "normal",
+      "product": {
+        "groupId": 24553,
+        "productId": 696583,
+        "title": "Ultron, Artificial Malevolence (Borderless) (0401)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/msh/401/ultron-artificial-malevolence",
+        "https://magic.wizards.com/en/news/feature/collecting-marvel-super-heroes",
+        "https://www.tcgplayer.com/product/696583/magic-marvel-super-heroes-ultron-artificial-malevolence-borderless-0401"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on msh #401 (product 696583); WotC Collecting Marvel Super Heroes explicitly states Classic Comic cards are available only in traditional foil in Collector Boosters.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "0c58b938-f856-4828-9d75-2e4db4547df7",
+      "setCode": "msh",
+      "collectorNumber": "395",
+      "name": "Elektra, Daughter of the Hand",
+      "slot": "normal",
+      "product": {
+        "groupId": 24553,
+        "productId": 696240,
+        "title": "Elektra, Daughter of the Hand (Borderless) (0395)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/msh/395/elektra-daughter-of-the-hand",
+        "https://www.tcgplayer.com/product/696240/magic-marvel-super-heroes-elektra-daughter-of-the-hand-borderless-0395"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on msh #395 (product 696240); Borderless Elektra (#395) is traditional foil only per Scryfall and market sales.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "f50f60a8-e99a-4891-b474-a21abee38970",
+      "setCode": "ons",
+      "collectorNumber": "200",
+      "name": "Embermage Goblin",
+      "slot": "foil",
+      "product": {
+        "groupId": 81,
+        "productId": 10588,
+        "title": "Embermage Goblin",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "sharedProductTwin",
+        "twinCollectorNumber": "200★"
+      },
+      "sources": [
+        "https://scryfall.com/card/ons/200/embermage-goblin",
+        "https://scryfall.com/card/ons/200%E2%98%85/embermage-goblin"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore extra TCGplayer Foil lane on ons #200 (nonfoil-only); Foil belongs to twin ons #200★ (distinct foil art variant) sharing product 10588.",
+      "nameTraps": [
+        "Onslaught Embermage Goblin foil (#200★) has distinct artwork and shares TCGplayer product 10588 with nonfoil #200."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "d9d8c22d-1352-4c2d-8a9c-79d19be507ff",
+      "setCode": "plst",
+      "collectorNumber": "CLB-680",
+      "name": "Green Slime",
+      "slot": "foil",
+      "product": {
+        "groupId": 2715,
+        "productId": 726987,
+        "title": "Green Slime",
+        "lane": "Foil"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "nonfoil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Foil"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Foil",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://facetofacegames.com/en-us/products/green-slime-clb-680-the-list-non-foil",
+        "https://mtgsickdeals.com/mtg/plst/green-slime/CLB-680"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Foil lane on plst #CLB-680 (product 726987); The List reprint of Green Slime is nonfoil-only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "72e6a305-8dee-4aeb-808e-2847bce44133",
+      "setCode": "psus",
+      "collectorNumber": "10",
+      "name": "Slith Firewalker",
+      "slot": "normal",
+      "product": {
+        "groupId": 61,
+        "productId": 192803,
+        "title": "Slith Firewalker (Junior Super Series)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/psus/10/slith-firewalker",
+        "https://www.cardsphere.com/cards/15088"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on psus #10 (product 192803); 2005 Junior Super Series tournament promo is foil-only.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "790f5de2-d37d-4b00-b222-91a4549c3870",
+      "setCode": "pw25",
+      "collectorNumber": "18",
+      "name": "Dragon's Hoard",
+      "slot": "normal",
+      "product": {
+        "groupId": 53,
+        "productId": 637993,
+        "title": "Dragon's Hoard (Retro Frame)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/pw25/18/dragons-hoard",
+        "https://www.wegeektogether.com/pages/mtg-card/dragons-hoard"
+      ],
+      "confidence": "medium",
+      "recommend": "Ignore phantom TCGplayer Normal lane on pw25 #18 (product 637993); WPN 2025 Retro Frame Dragon's Hoard promo is foil-only on Scryfall (two minor retailer catalogs show nonfoil SKU sync artifacts).",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "d5dfd236-b1da-4552-b94f-ebf6bb9dafdf",
+      "setCode": "sld",
+      "collectorNumber": "379",
+      "name": "Zndrsplt, Eye of Wisdom // Zndrsplt, Eye of Wisdom",
+      "slot": "normal",
+      "product": {
+        "groupId": 2576,
+        "productId": 259216,
+        "title": "Zndrsplt, Eye of Wisdom",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://magic.wizards.com/en/news/announcements/heads-i-win-tails-you-lose-commander-decklist-2021-11-18",
+        "https://mtg.wiki/page/Secret_Lair_Drop_Series:_Secretversary_2021"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on sld #379 (product 259216); all 5 reversible borderless cards in Heads I Win, Tails You Lose are foil-only (thick display commander is separate CN #379★).",
+      "nameTraps": [
+        "Thick display commander is separate collector number #379★."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "3e2091f9-eeef-4c60-be99-c70455e7df36",
+      "setCode": "sld",
+      "collectorNumber": "816",
+      "name": "Seven Dwarves",
+      "slot": "normal",
+      "product": {
+        "groupId": 2576,
+        "productId": 633390,
+        "title": "Seven Dwarves (0816)",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/eld/141/seven-dwarves",
+        "https://www.tcgplayer.com/product/633390/magic-secret-lair-drop-series-seven-dwarves-0816"
+      ],
+      "confidence": "medium",
+      "recommend": "Ignore phantom TCGplayer Normal lane on sld #816 (product 633390); chase bonus card from EVERYTHING IS ON FIRE is foil-only on Scryfall, Mana Pool, and live TCGplayer listings.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "94eea6e3-20bc-4dab-90ba-3113c120fb90",
+      "setCode": "sld",
+      "collectorNumber": "380",
+      "name": "Okaun, Eye of Chaos // Okaun, Eye of Chaos",
+      "slot": "normal",
+      "product": {
+        "groupId": 2576,
+        "productId": 259213,
+        "title": "Okaun, Eye of Chaos",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://magic.wizards.com/en/news/announcements/heads-i-win-tails-you-lose-commander-decklist-2021-11-18",
+        "https://mtg.wiki/page/Secret_Lair_Drop_Series:_Secretversary_2021"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on sld #380 (product 259213); all 5 reversible borderless cards in Heads I Win, Tails You Lose are foil-only (thick display commander is separate CN #380★).",
+      "nameTraps": [
+        "Thick display commander is separate collector number #380★."
+      ]
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "e564a5b3-92f3-4ca4-b9c3-4adf7264f752",
+      "setCode": "sld",
+      "collectorNumber": "7207",
+      "name": "Path of the Pyromancer",
+      "slot": "normal",
+      "product": {
+        "groupId": 2576,
+        "productId": 735912,
+        "title": "Path of the Pyromancer",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/sld/7207/path-of-the-pyromancer",
+        "https://mtg.wiki/page/Secret_Lair_Drop_Series:_Rise_of_the_Polygons_-_Extra_Life_2026",
+        "https://www.tcgplayer.com/product/735912/magic-secret-lair-drop-series-path-of-the-pyromancer"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on sld #7207 (product 735912); Extra Life 2026 Rise of the Polygons bonus card is foil-only per Scryfall and MTG Wiki.",
+      "nameTraps": []
+    },
+    {
+      "action": "laneOverride",
+      "cardID": "1f068ce9-f4c2-4d40-bfa3-7f21f6d3b0b7",
+      "setCode": "tle",
+      "collectorNumber": "249",
+      "name": "Earthbending Student",
+      "slot": "normal",
+      "product": {
+        "groupId": 24422,
+        "productId": 662789,
+        "title": "Earthbending Student",
+        "lane": "Normal"
+      },
+      "captureCheck": {
+        "scryfallFinishes": [
+          "foil"
+        ],
+        "tcgplayerLanes": [
+          "Foil",
+          "Normal"
+        ],
+        "extraMarketLane": "Normal"
+      },
+      "change": {
+        "ignoreExtraMarketLane": "Normal",
+        "reason": "phantomMarketLane",
+        "twinCollectorNumber": null
+      },
+      "sources": [
+        "https://scryfall.com/card/tle/249/earthbending-student",
+        "https://www.tcgplayer.com/product/662789/magic-avatar-the-last-airbender-eternal-legal-earthbending-student",
+        "https://starcitygames.com/earthbending-student-sgl-mtg-tle-249-enf/"
+      ],
+      "confidence": "high",
+      "recommend": "Ignore phantom TCGplayer Normal lane on tle #249 (product 662789); Avatar: The Last Airbender Eternal Jumpstart Foil #249 is foil-only per Scryfall, Star City Games, and TCGplayer.",
+      "nameTraps": []
+    }
+  ],
+  "expected": {
+    "rowsClosing": 40,
+    "setsCompleting": [
+      "afc",
+      "blb",
+      "blc",
+      "c16",
+      "cmm",
+      "dmu",
+      "dsk",
+      "evg",
+      "fdn",
+      "ltc",
+      "mb2",
+      "msc",
+      "tle"
+    ],
+    "nothingElseChanges": true
+  }
+}

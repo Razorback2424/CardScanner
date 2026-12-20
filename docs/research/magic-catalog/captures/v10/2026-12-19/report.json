@@ -1,0 +1,243 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "073bfdca-d7b8-4f4b-93f3-6e7c44bc0b0a": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18fb9c27-0027-4b77-87bf-af0d0bd2278b": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karn, Silver Golem",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ad373f3-c5f9-44a0-bbc4-518f80b08cfd": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zuran Orb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36770,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3356d686-c2f7-474d-bbdb-01148d086006": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mirari",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37dbe1a3-3c44-452b-9fb9-37f5d793d0b5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Memory Jar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "387c94bc-2981-405d-9def-7f8cda7aab40": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jester's Cap",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36760,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43aaef82-aa0b-499e-a78f-3e11e20e6ff5": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sundering Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36768,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bcbfa94-1de7-4770-b18d-c959738011ab": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Black Vise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36757,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52cb8c89-d8f3-4879-8ef7-a954b09ddce5": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nevinyrral's Disk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36766,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5bc29686-a89c-46e6-b32c-a70733aba389": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Body and Mind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36769,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3d44dad-dbb0-4642-b7dd-5b18bb09f7cc": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ivory Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36759,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6b7a27e-a275-4af2-84f6-a51f3120bdae": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Isochron Scepter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d93510d4-7772-4260-b862-6dc096496404": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aether Vial",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36756,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e65cc594-cfa1-42d8-82a1-a99986b9ebb3": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Masticore",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fadb218d-29e2-42d1-a7a1-1066741d63ad": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mox Diamond",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36765,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    50
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

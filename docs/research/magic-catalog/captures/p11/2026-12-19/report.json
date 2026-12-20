@@ -1,0 +1,124 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "0d51b82b-c3eb-457d-9556-882aa8028e8f": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Glissa, the Traitor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 232237,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2edaeabb-3734-4252-84e7-510a8a694985": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hero of Bladehold",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 550782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37468ade-27b1-4128-9a62-1293ec2aab41": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Doom Blade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41dc258e-701f-4f9d-b3fd-fa073e0324e8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure Hunt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46357985-9b59-4ad7-aa18-4c8c28fe8bb5": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brave the Elements",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38296,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "974c599b-170e-4948-b741-47f61c769b6e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Searing Blaze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aea87800-6725-4399-b489-651637e1804a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Day of Judgment",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38305,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71,
+    82
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p11",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

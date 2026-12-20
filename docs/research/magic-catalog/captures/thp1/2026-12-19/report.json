@@ -1,0 +1,123 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "4ef068ff-934c-4e4d-a4ae-e44f194b8dca": {
+      "collectorNumber": "1e",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Hunter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a12f3e3-5708-4d14-a1ed-600232002266": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Slayer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c17db56-68ee-44c5-82c5-9ed9f03c5899": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Harvester",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96922,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca66cd86-1574-4e6e-94de-a19d8d26836f": {
+      "collectorNumber": "1a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Protector",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0f83818-2c47-435c-ade3-302e4eabc2bf": {
+      "collectorNumber": "1c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Avenger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96919,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd60768a-c47f-4af5-bb33-c17777c7dd66": {
+      "collectorNumber": "1d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96920,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "efbffd56-92a1-4b17-8d53-e9f28b1872e1": {
+      "collectorNumber": "1b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Philosopher",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96918,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1524
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "thp1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

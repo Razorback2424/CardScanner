@@ -1,0 +1,214 @@
+{
+  "browseEnabled": true,
+  "cardCount": 13,
+  "cards": {
+    "1a5dbac5-273c-4452-a9c2-32fb6086a8d1": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Celestial Purge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28708c8c-4336-4d04-b43a-59a31471a9f6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Bolt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4159ba51-266f-4110-81a3-b0bb08ee66b9": {
+      "collectorNumber": "4★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Emrakul, the Aeons Torn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 232241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6103e32a-a6c9-43a9-a2e3-b3ea0514e9a8": {
+      "collectorNumber": "223",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurmcoil Engine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 213553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d3a69d2-518d-4b70-a03e-6d02a525f9ad": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Volcanic Fallout",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9350a640-3f22-478f-b463-6b50cfe766e1": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Infest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0ea92c4-84e3-494f-a2c0-f241521a5491": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sign in Blood",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7bc002c-58af-49ab-8a3e-038b286ebd30": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Harrow",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b368dae7-ca43-4c7e-9b75-826540383630": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bituminous Blast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc4d6368-03dc-488a-9a6b-07a549a87572": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cancel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "daa5e66a-bce1-41f6-8892-6987e65ab35a": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sun Titan",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 232236,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db539e3e-cefe-4f2c-bc8e-df049426895f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Burst Lightning",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ecdd1d7f-2634-461e-95f5-719db0099b1e": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Comet Storm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 218026,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71,
+    82
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

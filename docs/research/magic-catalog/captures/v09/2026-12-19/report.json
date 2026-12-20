@@ -1,0 +1,243 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "1e2fee55-227b-4373-a3f7-b463f220033f": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tinker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ea6289e-61c6-4221-8e44-07212f9ba3e4": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skullclamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b5315a4-6a78-456f-8d5a-fea9d62f3f0e": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fcc1f3a-85da-4012-8b01-adf9b8e56c63": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Berserk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32775,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f591d3d-31dc-442c-bc01-247ea5ea83e1": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serendib Efreet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "460b924d-04a3-4a8f-8055-54bded06193d": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gifts Ungiven",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32777,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a70cd23-a87b-49ad-a226-5c715509746c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kird Ape",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f197152-fadc-4c4b-b192-02d470376fe6": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trinisphere",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b786ea7-ac2a-406c-b61a-e61669fd1c53": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necropotence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "962f794a-dd25-4d80-94d5-3f2c5deae4c6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Balance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32774,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9814d8e8-c462-41ca-9909-1c659f488543": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Petal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7a62e45-c159-46c8-ba74-8a5c9d177556": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Lackey",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d96ee79e-aa92-4981-bc59-ec43ba63f2f2": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Channel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e16c9285-8963-4b09-93e6-e0209e22e52f": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sensei's Divining Top",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef095e72-5908-432c-bb36-e0aaee629e86": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mystical Tutor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 32781,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    48
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v09",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

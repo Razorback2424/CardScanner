@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "108ee811-4a22-40b5-91b1-effe9809e6c8": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gatekeeper of Malakir",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "220be468-93a3-4905-be7f-903234f9862e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ghostly Prison",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38104,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25176fe7-a5a0-44d2-9619-193063c55902": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rift Bolt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38147,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e92d855-397f-47e0-942f-002838ad3aed": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elvish Visionary",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38093,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "498f08b0-18c7-4593-b5df-9f9e0ae8fb6d": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cloudpost",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38082,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a631f4a-c79b-4d8a-8c78-6aeb980bc8cb": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Ziggurat",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71af4228-093e-4b07-8f9e-e95653da07e4": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tidehollow Sculler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38168,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96fe34d6-278e-4c02-aba0-93201e97e11a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Anathemancer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aec48573-394a-4069-9500-671b188d100a": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krosan Grip",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38118,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b48165ac-f1b7-49bd-a993-af6d2ef0a5b2": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wild Nacatl",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e15bdfae-c01b-4345-91b8-047dd0865ed4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodbraid Elf",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38071,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e669f0d0-30a2-488a-98a2-d9cfcbe9fc01": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Qasali Pridemage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38141,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

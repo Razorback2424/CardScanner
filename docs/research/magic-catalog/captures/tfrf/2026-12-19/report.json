@@ -1,0 +1,78 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "3142cb28-23cc-405f-9db5-7c4d168aab19": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Monk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b5eaba1-a7e1-4bbb-949c-e7f6a9592f50": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52e32ad7-d59e-4cd8-ab88-3c7c0c083357": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9f896d4-34b4-407d-be7e-bf7a69aaf811": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Manifest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95263,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1497
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tfrf",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

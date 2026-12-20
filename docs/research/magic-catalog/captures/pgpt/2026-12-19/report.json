@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "86af4d62-d0c3-4bad-ae3c-4568a80253b3": {
+      "collectorNumber": "142★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Djinn Illuminatus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94668543-3ad9-4454-a0c1-c3fdbc68f11e": {
+      "collectorNumber": "144★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gruul Guildmage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38374,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pgpt",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

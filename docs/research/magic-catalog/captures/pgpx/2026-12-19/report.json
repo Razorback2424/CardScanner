@@ -1,0 +1,320 @@
+{
+  "browseEnabled": true,
+  "cardCount": 20,
+  "cards": {
+    "1ab640f0-72cf-4659-98fd-20d0bb787e40": {
+      "collectorNumber": "2015",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Griselbrand",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95054,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45d524d4-4b7a-402d-85a5-e020bd56b8cd": {
+      "collectorNumber": "2018d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169685,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47ad789b-a519-4f90-91fc-e45f41dbbf22": {
+      "collectorNumber": "2018c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169687,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6003e1e8-13d5-4f17-bbd4-ee05a6c4b30d": {
+      "collectorNumber": "2016",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stoneforge Mystic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 111210,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "674a54bc-d283-4852-9b3a-71587874e628": {
+      "collectorNumber": "2014",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Batterskull",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 77847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6de7be0f-6f8a-4e34-a659-70b0eb2be6c0": {
+      "collectorNumber": "2009",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chrome Mox",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38409,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "714a0a11-837a-4c44-9d37-d418b60e8f12": {
+      "collectorNumber": "2018f",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169683,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8028dd6f-cd19-4dc4-925f-5f98daa56c45": {
+      "collectorNumber": "2012a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Guide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95f698a0-8cfb-4a3b-8558-8a49763fd5c8": {
+      "collectorNumber": "2018b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169684,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1d09418-de9b-42a3-b324-c04ce3012bf7": {
+      "collectorNumber": "2010",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Umezawa's Jitte",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a21333ae-490e-4614-b998-f1a99dafcff2": {
+      "collectorNumber": "2018a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169686,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bed54db2-20a8-400e-acd8-16d4e5d7c307": {
+      "collectorNumber": "2018",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mutavault",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce20919e-cdc7-465d-8653-4b912ff08997": {
+      "collectorNumber": "2007",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spiritmonger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38413,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d351c901-103b-460f-9d01-6e4d4b25cac8": {
+      "collectorNumber": "2011",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maelstrom Pulse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 39330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d502a87d-8b48-4173-8397-b4687b8a2b57": {
+      "collectorNumber": "2008",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Call of the Herd",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38407,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da7bc803-04b0-4030-9a69-1c89c6572eb1": {
+      "collectorNumber": "2012b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Cobra",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67398,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de2a35fe-d53b-4e3a-8d0e-94031dfae937": {
+      "collectorNumber": "2016b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 207377,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 207377
+      }
+    },
+    "ee61e609-afae-420c-bc63-439df485b649": {
+      "collectorNumber": "2013b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "All Is Dust",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 69983,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f046212e-9b3e-4605-b1f1-fd1540236d95": {
+      "collectorNumber": "2013a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Primeval Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67399,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9d8579f-d539-44fb-a016-2537cd27efeb": {
+      "collectorNumber": "2017",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Progenitus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126557,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    54
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pgpx",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

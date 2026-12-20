@@ -1,0 +1,81 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "918f0760-6a98-4099-8460-e003f3d0d655": {
+      "collectorNumber": "122★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Hellkite",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38284,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb07690e-d816-46de-84e7-617149a51b18": {
+      "collectorNumber": "35★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sun Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38401,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8c05f52-d800-4648-9a7e-f664faab192c": {
+      "collectorNumber": "A7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Knight Exemplar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df87b2e4-033c-447f-9b52-b67de3e6fe41": {
+      "collectorNumber": "165★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Birds of Paradise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38347,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pm11",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

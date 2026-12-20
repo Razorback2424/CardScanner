@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "15813b4a-9eee-4724-97f3-c1b845cba330": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ponder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b5549fa-ff74-44a9-8709-c407b1b89062": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Corrupt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38301,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "509cfb76-ab85-4473-ab81-83f6f62eb54c": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Harmonize",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "652b0ce3-293d-4599-8a04-9df01b9bc678": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mana Tithe",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68d77020-b313-429f-9005-a36ecf8caa05": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tidings",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c5823bb-d56d-4bed-ba3f-09bdd93c52dc": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Damnation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38304,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f09dd696-8dff-41dd-b510-b2ad4c5d6c36": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Incinerate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38315,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p08",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

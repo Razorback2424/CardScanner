@@ -1,0 +1,33 @@
+{
+  "browseEnabled": false,
+  "cardCount": 1,
+  "cards": {
+    "5bfb1440-d4c1-42cf-a777-ee1644dbbac7": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78388,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    570
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdgm",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

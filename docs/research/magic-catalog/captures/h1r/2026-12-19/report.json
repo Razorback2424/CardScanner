@@ -1,0 +1,738 @@
+{
+  "browseEnabled": true,
+  "cardCount": 40,
+  "cards": {
+    "05aa5b50-0f8a-4f8a-8b48-3c52512ea615": {
+      "collectorNumber": "27",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240265,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Ice-Fang Coatl",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2afc63e4-10be-415b-9512-f6c1a477af8f": {
+      "collectorNumber": "31",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240194,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Sword of Sinew and Steel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240185,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e1da79b-4392-47cc-ade9-776827695276": {
+      "collectorNumber": "25",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240317,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Etchings of the Chosen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "35c48959-caba-430a-9ac3-0e3459277ed0": {
+      "collectorNumber": "14",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240302,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Plague Engineer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3989e920-05df-4b30-9ec3-e6ecaa436fce": {
+      "collectorNumber": "8",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239452,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Faerie Seer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239610,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47f44d5a-f3d6-4a9a-8bd3-b17a88565c51": {
+      "collectorNumber": "2",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240414,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Generous Gift",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240413,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4da5a18d-b5d2-4c38-ae04-164f3e1adc6b": {
+      "collectorNumber": "23",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240113,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Scale Up",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240112,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55c67d56-62d5-417a-b1a6-51c91ba3abb1": {
+      "collectorNumber": "4",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239860,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "King of the Pride",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59fa538b-fa1c-4cdc-9fc0-801d6b618f01": {
+      "collectorNumber": "26",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239659,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "The First Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61f8ba6c-1fc9-42c5-94ea-1ee495fa4090": {
+      "collectorNumber": "17",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240421,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Magmatic Sinkhole",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240420,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6311f606-eed9-46b7-80b1-1f823a1183d0": {
+      "collectorNumber": "22",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239815,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Llanowar Tribe",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "673cfb84-b76f-44c2-9ca1-5d57d1ac525f": {
+      "collectorNumber": "6",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240286,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Sisay, Weatherlight Captain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7739490e-1389-440b-9efa-9df0e4fd30dc": {
+      "collectorNumber": "24",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240160,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Weather the Storm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240159,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a32f159-cc51-40d9-8c33-88ca8eb8b6f4": {
+      "collectorNumber": "33",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240123,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Talisman of Conviction",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240124,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ee142dc-bb72-4aa0-9037-cfc70de19cae": {
+      "collectorNumber": "18",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239673,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Shenanigans",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239672,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8445249d-5482-462b-9372-31aa745f33b4": {
+      "collectorNumber": "39",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239451,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Hall of Heliod's Generosity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86d744cd-225c-4279-898a-858dc316cf7f": {
+      "collectorNumber": "11",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240144,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Urza, Lord High Artificer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240143,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87731608-7038-453f-97dc-12cfa5b9211d": {
+      "collectorNumber": "29",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240422,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Lavabelly Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a2ab58d-a632-4162-82b2-664e9ac4b319": {
+      "collectorNumber": "7",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239974,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Archmage's Charm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239973,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96c5607b-55fe-43c2-93fe-0084d84499d9": {
+      "collectorNumber": "20",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239726,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Deep Forest Hermit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239725,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "991a1790-a3a2-4def-8848-cc698915a242": {
+      "collectorNumber": "40",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240310,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Prismatic Vista",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a92b3ded-40d9-4e50-a64c-b326e3fd52ed": {
+      "collectorNumber": "28",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239618,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Ingenious Infiltrator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239617,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab9eef1c-8e8e-45e6-aaef-98ff569a1845": {
+      "collectorNumber": "5",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240141,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Ranger-Captain of Eos",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240140,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad7eac9d-31e3-480e-92fa-58458d6f83b2": {
+      "collectorNumber": "19",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239630,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Ayula, Queen Among Bears",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239629,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b05fa81a-a0f5-4cb1-b4c7-f4016ab65c4c": {
+      "collectorNumber": "10",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239657,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Tribute Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239656,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1211495-12ba-4f57-90f9-8befec5fc03d": {
+      "collectorNumber": "38",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239459,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Universal Automaton",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239623,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b358328b-53f2-45ba-a5f2-d0a666241d53": {
+      "collectorNumber": "15",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239856,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Undead Augur",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b769ba9e-2ac8-48a9-9f45-23a4ccd0cb96": {
+      "collectorNumber": "9",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239399,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Force of Negation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239621,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8ed2d68-fd97-411f-8a8e-7e100cdb4c0e": {
+      "collectorNumber": "36",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240120,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Talisman of Hierarchy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240121,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9383190-c4b2-4b38-8938-2c57782faf03": {
+      "collectorNumber": "35",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240128,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Talisman of Curiosity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240127,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca1f4df7-6c34-406d-9cb5-84e18f6a7f3f": {
+      "collectorNumber": "37",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240119,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Talisman of Resilience",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240118,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cae12ba4-80d9-4c2d-af64-d88d003a0d6f": {
+      "collectorNumber": "16",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240258,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Goblin Engineer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240257,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d25ae489-1600-4eca-afd2-6274d525046a": {
+      "collectorNumber": "13",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240211,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Defile",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240210,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0373057-f5c2-4cfb-b6a4-dea05035d1c6": {
+      "collectorNumber": "34",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240130,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Talisman of Creativity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5434026-a606-41df-8dfd-23694040b488": {
+      "collectorNumber": "30",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239670,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Soulherder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239669,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e681338b-9938-4db0-bb95-28c460a98acf": {
+      "collectorNumber": "12",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240415,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Changeling Outcast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240416,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebd30c7a-7a8c-4176-b1e7-91f4c4a55140": {
+      "collectorNumber": "21",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 240350,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Force of Vigor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2bdcfec-d412-442c-91c8-53022c8e316d": {
+      "collectorNumber": "3",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239398,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Giver of Runes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239620,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f48ab69d-8a01-4dcb-af70-31e2c62278df": {
+      "collectorNumber": "1",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239667,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Ephemerate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239666,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f714386f-607a-41fd-ae72-f2d2641841aa": {
+      "collectorNumber": "32",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 239520,
+      "finishes": [
+        "etched",
+        "foil"
+      ],
+      "name": "Sword of Truth and Justice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 239622,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2422
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "h1r",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

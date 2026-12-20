@@ -1,0 +1,318 @@
+{
+  "browseEnabled": false,
+  "cardCount": 20,
+  "cards": {
+    "2c6d26ec-bf56-480b-9801-79c5f88961ba": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bayek of Siwa // Bayek of Siwa",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555948,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b76c53f-f88c-4f7f-9710-6d0effb80249": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cathartic Reunion // Cathartic Reunion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555963,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c6d9a18-ef30-41ad-ba9f-8445a2be11db": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hidden Blade // Hidden Blade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556026,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59354603-03cf-48d4-9c1c-d64f93af2ba0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kassandra, Eagle Bearer // Kassandra, Eagle Bearer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555989,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d504b52-3598-494c-94e5-cc812b0a5797": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rooftop Bypass // Rooftop Bypass",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ee2021e-0169-48cb-b258-b770c7b338d1": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eivor, Battle-Ready // Eivor, Battle-Ready",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555959,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77184f8b-2a3e-4ca4-a474-d3da107f7081": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Yggdrasil, Rebirth Engine // Yggdrasil, Rebirth Engine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556021,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b39305f-91a8-4b6a-9a8c-8e8fceadc354": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Adrestia // Adrestia",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556029,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ff7c58b-37e5-4ff2-b4f7-56c806c00738": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Restart Sequence // Restart Sequence",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556365,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8126c100-5462-4757-8589-69669850be25": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Adéwalé, Breaker of Chains // Adéwalé, Breaker of Chains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555947,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "856cbd55-f145-4865-9035-7d865dbb2af3": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ezio, Blade of Vengeance // Ezio, Blade of Vengeance",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555968,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8842be1b-c4ca-4bd4-b76b-16c86ada5fdd": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mortify // Mortify",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556001,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fed8d7e-6944-4b56-9f33-958a9c1b6fc3": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Spear of Leonidas // The Spear of Leonidas",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555977,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a03411f8-fa27-46b7-b0f7-f968efc9d3d5": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Edward Kenway // Edward Kenway",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555956,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a919ef73-7604-4fc8-8066-fcf0f6d0d81c": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Altaïr Ibn-La'Ahad // Altaïr Ibn-La'Ahad",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555945,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a979a548-e0bb-4c79-ae8b-0ed2e1c1f4e4": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Desmond Miles // Desmond Miles",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b167b409-d2aa-4d3b-8a0f-6f837a689428": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ezio Auditore da Firenze // Ezio Auditore da Firenze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 556362,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9559e47-3c6b-4945-a7d6-f65fc9435774": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eivor, Wolf-Kissed // Eivor, Wolf-Kissed",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555960,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8583bab-3e3b-4a5b-b009-d5c9df3015bb": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mary Read and Anne Bonny // Mary Read and Anne Bonny",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 555992,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "faeed7f4-b444-4cf5-ba7a-dcd99de54d61": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Evie Frye // Evie Frye",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 557905,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23542
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "aacr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

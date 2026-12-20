@@ -1,0 +1,170 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "0a5ef93a-da5c-44cb-ade6-4ddbecba5614": {
+      "collectorNumber": "5★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Llanowar Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284943,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3dbbfb7f-0e50-454b-a9a1-b4813a95112e": {
+      "collectorNumber": "4★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shivan Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284939,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ee0d81e-3450-450d-99da-e7d212eb9987": {
+      "collectorNumber": "3★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sengir Vampire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6996abea-6914-4c0c-863e-43f6d8a8daef": {
+      "collectorNumber": "1★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f5f2b62-292a-4794-abcc-d83d6b5800a1": {
+      "collectorNumber": "2★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Atlantis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284927,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "970dcf24-6f33-4264-974c-65f0123bc1bd": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Atlantis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a07f9f4b-fdac-42c7-b3e7-1852578a35c1": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Llanowar Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284942,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a68a73de-838e-4d44-ad60-e7cc5e831cc6": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sengir Vampire",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 284931,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 284931
+      }
+    },
+    "f76d1d4f-4911-46cd-8adb-af4b5eba48bb": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shivan Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284937,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc22536c-09b4-4dc3-9371-842d91c5251e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 284921,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    3178
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p30h",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

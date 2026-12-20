@@ -1,0 +1,633 @@
+{
+  "browseEnabled": true,
+  "cardCount": 41,
+  "cards": {
+    "028ad74f-8366-4c14-b532-63fa892f5784": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Qilin's Blessing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0410420a-c093-4540-8867-28d0f2d86b56": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Feiyi Snake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "101b36a6-9cfe-450b-9c61-7f3e8f8109d1": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "115a5d53-8638-44a9-a889-f2d73a02e672": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brilliant Plan",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a864ae8-18fc-4c70-8564-65b745aded9a": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sacred White Deer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31420a65-5f13-4ae9-8d45-2531ee2771e8": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drown in Shapelessness",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3da5b115-84b5-4eb3-bbef-e5024601ebc8": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Journey for the Elixir",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ee0a9b2-5570-44f0-bc66-6ed7677ce2e2": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "40ab4bcf-e6b9-4368-97d5-56862713a66a": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aggressive Instinct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "418df457-4aab-486c-b691-41f03ec8a6df": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Earthshaking Si",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41f2874a-2417-41cb-9cec-551eea78473c": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Breath of Fire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4662c681-fcc9-4fc8-a598-b068208132fd": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reckless Pangolin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "48a84e56-bed3-4f55-a41f-3aafa392ad16": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Giant Spider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168315,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b9477ba-e198-4085-8733-fd392a5648e7": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Screeching Phoenix",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53855022-7aff-4d13-bdd8-0abbf69204a4": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon's Presence",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168341,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "708e7438-b449-490e-820f-9ecd3199541b": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hardened-Scale Armor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79928b26-fcac-4c3f-9edd-292769c2e56e": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cleansing Screech",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a6d1184-15e0-4b41-ba2d-4f68e91c61d4": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ferocious Zheng",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f4cc1dc-7785-4375-a37c-8b2aaae91945": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "846169fb-8f63-4a0f-af94-e08af8927144": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Colorful Feiyi Sparrow",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88fd9890-131e-47dd-8d57-23ff12776336": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Meandering River",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91df110f-85d2-41cb-96b6-6c79cebfada7": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Leopard-Spotted Jiao",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98945e26-61e5-457d-ba8c-def924a7b1d1": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Confidence from Strength",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ba9d1f0-a864-490c-b258-6bf9de251c4b": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ancestor Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a120de1b-cfc2-4a21-9eb0-ddabb3d90896": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nine-Tail White Fox",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a24c9c98-9eff-4f4b-93ca-9281d61e6835": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fire-Omen Crane",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2ee3c3c-768b-434b-a121-6d897b2ae345": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mu Yanling",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 167153,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a85747dd-84c0-4e31-964e-c455c96f87bf": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Moon-Eating Dog",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa9b56b7-73f1-47fd-834b-37408482cebc": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Welkin Tern",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abcde784-d0cd-4bac-b1bf-bd686ac2f73d": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Earth-Origin Yak",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b10441dd-9029-4f95-9566-d3771ebd36bd": {
+      "collectorNumber": "T1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mowu // Mowu",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169263,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b36f41fa-b676-475e-bc2a-7dce5f249989": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cloak of Mists",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b371bba8-08b1-468b-924b-c1f3d64bb096": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stormcloud Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be82ea29-66d4-471d-bef7-c6524207b96d": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rhythmic Water Vortex",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6783b19-4d23-445c-9c4c-bb485a1e4149": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vivid Flying Fish",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6bb439c-e682-4c26-ac3a-4a810b12b509": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Timber Gorge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1a4064e-3fe3-49ab-9dd5-85872fc8477d": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e26c576d-94c8-4f63-9f54-732fb1eade12": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Purple-Crystal Crab",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eb8dae9a-dac2-4b80-b546-852b989bd8c1": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jiang Yanggu",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 167152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1cb6fba-e314-4270-bbba-fa0584530f72": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Heavenly Qilin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcc87fdf-6473-4b91-a8b9-2986e57dc071": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Armored Whirl Turtle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168322,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2247
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "gs1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

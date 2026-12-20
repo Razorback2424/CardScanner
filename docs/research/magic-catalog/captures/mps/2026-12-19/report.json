@@ -1,0 +1,828 @@
+{
+  "browseEnabled": true,
+  "cardCount": 54,
+  "cards": {
+    "01d0d061-e57a-4fe4-9e46-e4f369e564b3": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ornithopter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126290,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1497a9ac-c5c8-46d1-aa3a-998806d17440": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of War and Peace",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "16697bb0-55db-4210-b71e-31c72c3a8d73": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vedalken Shackles",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "168ff6af-877a-4842-8efa-254fd27bdf7e": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Engineered Explosives",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126284,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a79eebd-89bf-49a2-9c22-f86af934633a": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duplicant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126283,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2bffc898-16c6-46ab-89b7-cb218d08beea": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Platinum Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c6b7b40-e7c5-402b-a39f-97fc236c9a89": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Black Vise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "35e88348-c82a-4f64-a82e-a661e6cef536": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Planar Bridge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39997212-6943-4094-a9f7-cbdfa8938090": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Verdurous Gearhulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122772,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c0c495e-d2ac-45e4-9f75-5633e7ade26c": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Steel Overseer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122864,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c7c38ea-a1a4-47dd-9d73-a84872b57736": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rings of Brighthearth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122858,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45f924be-03f1-4295-8bdc-a249003ed84d": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Light and Shadow",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122867,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "480c2b30-c2c2-4b8b-ae0f-9f03732f92a1": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Crypt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122771,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a77c1e6-00bf-4e04-aa54-df65710c54d3": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Vault",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a894dab-1beb-4418-be64-34c6c0c54361": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chalice of the Void",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126281,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "522b853d-cfd9-466b-a6ff-08b466be2b6f": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mox Opal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57c976cc-db75-4293-9ea4-a777d9ab426c": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Body and Mind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126296,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57fb8472-b7ff-4d70-998f-7628eae979bd": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crucible of Worlds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "599c303c-7040-4a96-a5d4-cfe8489baaae": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Painter's Servant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c3ac941-2af2-4652-9b3d-c62d04c8af60": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gauntlet of Power",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122769,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f0340dd-cd14-4c6a-8577-30066abe84fe": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Static Orb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122863,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6927d6d4-93fe-4ded-b091-a0c671c1716b": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wurmcoil Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126300,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "696e623c-3b6d-4a6a-9f5e-52d0d5f9fba3": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Staff of Domination",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a78299b-27bc-4730-bcb3-75fabc8f92c7": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trinisphere",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "730564dc-76a6-4168-85b8-586b10a631e5": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Extraplanar Lens",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126286,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7892c45c-1b17-4474-82fd-01f6d9a83181": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Torrential Gearhulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c71065f-6242-4c1b-a2d4-e940d6d4fad7": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Champion's Helm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122845,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "880711b0-da06-4c4f-aa4e-1be58fc0bc67": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122862,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b73f2db-0604-4d23-a9fb-cd6855eda57d": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scroll Rack",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122859,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90bbc0fa-4810-490d-bda7-a8fd4aaa01c4": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chrome Mox",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99b26da0-2ddb-4f73-bb2e-1288e349fb46": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oblivion Stone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c57c6ee-1e97-4005-bae0-7df86b2cdc27": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Defense Grid",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126282,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9cc7bed9-863a-46a4-85db-4c5608542363": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pithing Needle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126292,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d9f95de-547f-4c1f-a14c-87dc022af398": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Paradox Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2df1622-bfdc-405f-bbd9-f03fe4acd347": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Solemn Simulacrum",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122861,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a861f50c-8152-4cf6-bb17-3efcfac3be9b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Combustible Gearhulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a94e3f4b-3c21-494b-9335-b9c258de66c0": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grindstone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126287,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b165eb23-df92-4769-ac56-9db083f4c45c": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ensnaring Bridge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2279cb1-089f-4c41-ae96-41837ed57822": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Petal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3205343-03f8-4ffd-8bbc-6df1ae5621b4": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aether Vial",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c246b845-dfca-47a3-aa56-074d30590320": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hangarback Walker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122770,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7970aee-494f-45c1-9842-04632ad27313": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chromatic Lantern",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8e5546c-7f46-4eb5-a330-384d68ee75b0": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sphere of Resistance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca483a44-0eaa-4a2c-abef-de1e8f3f3766": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Greaves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122851,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf767c80-ba6e-4206-89a2-727307145ed5": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Fire and Ice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122866,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3bb2c02-7153-4231-a313-f75f5a1338e3": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Noxious Gearhulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d581d8fd-a6af-4082-b8e3-3cf714db88c6": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cloudstone Curio",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd963b5b-598c-47ee-bacb-40a408051761": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sundering Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebb792e6-952b-4b28-a276-7d807c155de9": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sculpting Steel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122860,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec739943-9a29-4b5f-8a9c-deb34831cc1e": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mind's Eye",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eda7bda4-51cf-4648-8489-352d28d591fb": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arcbound Ravager",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126279,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4a32cc0-0d46-4af3-9b0c-e5384cd6aff5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cataclysmic Gearhulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122844,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7da250f-8cc0-4a1e-aa90-a2e39aa64bfb": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Meekstone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff6e62fc-6fca-40e7-a6d7-5e957412cea0": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 122865,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1837
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "mps",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

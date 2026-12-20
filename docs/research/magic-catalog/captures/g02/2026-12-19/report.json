@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "40afb383-0453-4e27-82a7-5712ef5b39c3": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hammer of Bogardan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38249,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "417d6751-6c77-4886-9d6a-5e5c9773825c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tradewind Rider",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38277,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g02",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

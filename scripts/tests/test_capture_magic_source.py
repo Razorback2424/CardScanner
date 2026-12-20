@@ -1,12 +1,16 @@
 import gzip
 import io
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from capture_magic_source import API, CaptureClient, bulk_metadata, capture, checked_url
+import capture_magic_source
+from capture_magic_source import API, CaptureClient, bulk_metadata, capture, capture_tcgcsv, checked_url
+from one_piece_tcgcsv_capture import BUILD_MARKER_URL, TCGCSVSnapshot
 
 
 class FakeClient(CaptureClient):
@@ -71,3 +75,43 @@ class CaptureMagicSourceTests(unittest.TestCase):
                 bulk_metadata({**metadata, "compressed_size": size})
         with self.assertRaises(ValueError):
             checked_url(API + "/sets", route="/migrations")
+
+    def test_capture_tcgcsv_saves_products_and_prices_and_replays_offline(self):
+        marker = "2026-12-19T20:06:15+0000"
+        base = "https://tcgcsv.com/tcgplayer/1"
+        responses = {
+            BUILD_MARKER_URL: marker.encode(),
+            f"{base}/groups": json.dumps({
+                "success": True, "errors": [], "totalItems": 1,
+                "results": [{"groupId": 100, "categoryId": 1, "name": "Test Set"}],
+            }).encode(),
+            f"{base}/100/products": json.dumps({
+                "success": True, "errors": [], "totalItems": 1,
+                "results": [{"productId": 1001, "groupId": 100, "name": "Bolt", "extendedData": []}],
+            }).encode(),
+            f"{base}/100/prices": json.dumps({
+                "success": True, "errors": [],
+                "results": [{"productId": 1001, "subTypeName": "Normal", "marketPrice": 1.25}],
+            }).encode(),
+        }
+
+        def fake_fetch(url, user_agent, delay):
+            return responses[url]
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "tcgcsv"
+            with mock.patch.object(capture_magic_source, "fetch_response", side_effect=fake_fetch), \
+                    mock.patch("one_piece_tcgcsv_capture.fetch_response", side_effect=fake_fetch):
+                directory = capture_tcgcsv(root, delay=0.12)
+            manifest = json.loads((directory / "captures.json").read_text())
+            self.assertTrue(manifest["complete"])
+            self.assertEqual(manifest["upstreamBuild"], marker)
+            self.assertIn(f"{base}/100/products", manifest["captures"])
+            self.assertIn(f"{base}/100/prices", manifest["captures"])
+            replayed = TCGCSVSnapshot(directory, "TestAgent/1.0", 0.12, offline=True, category_id=1)
+            self.assertEqual(replayed.fetch_json(f"{base}/100/prices")["results"][0]["subTypeName"], "Normal")
+
+    def test_capture_tcgcsv_rejects_repository_path(self):
+        repo_path = Path(__file__).resolve().parents[2] / "tmp-magic-tcgcsv"
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            capture_tcgcsv(repo_path)

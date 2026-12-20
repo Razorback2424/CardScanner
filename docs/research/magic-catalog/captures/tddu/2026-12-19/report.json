@@ -1,0 +1,78 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "4f5a36e3-0529-44d3-94d0-f1bd0399dc38": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164393,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a4649cc-07fb-4ff0-9ac6-846763b799df": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164394,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfc3f3dd-1392-4407-9640-9b7af6fba91b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164391,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd2eef3b-9001-477a-8ec4-2a59d906acc6": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Myr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 164392,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2207
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tddu",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

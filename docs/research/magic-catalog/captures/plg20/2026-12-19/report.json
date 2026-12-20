@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "773916fd-060e-4abc-a060-e18768807571": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hangarback Walker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 215335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d27b6a46-f9be-437a-a13c-ad8077ac0127": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reliquary Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 215334,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "plg20",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

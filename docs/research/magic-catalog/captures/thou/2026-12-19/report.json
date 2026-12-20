@@ -1,0 +1,213 @@
+{
+  "browseEnabled": false,
+  "cardCount": 13,
+  "cards": {
+    "289a9593-151e-47d0-b0de-5eb9f061515a": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sunscourge Champion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136742,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37022fc1-6a13-4873-9eaf-b827da73328e": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Punchcard // Punchcard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 138070,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "513f2ce9-0127-4479-b37a-a835fbada8f8": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sinuous Striker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136738,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57708b3d-ddfb-4924-b5c9-123aa9e967ad": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Snake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136740,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65eebe6c-5bc9-463c-b74c-eae79fc3c1b6": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Champion of Wits",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136732,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71dc8556-a658-40e1-8a93-6a62af208a28": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Adorned Pouncer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136731,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c9d8aac-c032-4e0d-a8ef-99a7c53c7a19": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Proven Combatant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136737,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "872694ba-0666-43c1-8884-47a2e92a127c": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Steadfast Sentinel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136741,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c362d05-f2f7-4415-8937-f9f368986e61": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dreamstealer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136733,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae56d9e8-de05-456b-af32-b5992992ee15": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136736,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1326c5d-b5a5-4942-b15d-37830ac62c7d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Resilient Khenra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136739,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4bb3bd7-5aef-495e-81ba-f5d287981dbd": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Earthshaker Khenra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136734,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3dd4d92-6471-4f4b-9c70-cbd2196e8c7b": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Horse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 136735,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1934
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "thou",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

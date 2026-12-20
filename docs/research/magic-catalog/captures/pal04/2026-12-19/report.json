@@ -1,0 +1,228 @@
+{
+  "browseEnabled": true,
+  "cardCount": 14,
+  "cards": {
+    "04c713fd-df47-4b35-bd37-ab65d853bdc8": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glacial Ray",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37995,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0fa0dd4a-40a2-4b15-b66a-42366c5f86a6": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Mime",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37996,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a196944-442c-4441-8209-2902010cf407": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Granny's Payback",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37997,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62190d2d-16fc-4d71-84fd-abdf52bb5af5": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Darksteel Ingot",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37974,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ecbc4d8-cb45-4c3d-8e93-8b517ca7da7f": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mise",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38011,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f3e5fd8-6b7e-4697-9e4b-4caa746a1312": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ashnod's Coupon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37966,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77e241f0-4cdc-4e37-b5b1-6f47f385d381": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serum Visions",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38030,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "901c4c2e-0403-483c-9505-63ca51156a29": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38036,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c090dcd-0fa4-4f36-8494-98d52f70ffef": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37985,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af2901cb-7c2a-4471-a824-326e97196201": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38012,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba69864e-aee2-4b9f-821c-8b4a1c05c2ac": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Circle of Protection: Art",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37971,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd0f1d3e-a659-4c07-9e5d-b18750dc00fc": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38021,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cae082e5-f757-4e7e-9d8c-7d916adf3308": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Booster Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37968,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd43b070-6a10-44b9-8501-0c2c8ef1f135": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37998,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal04",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

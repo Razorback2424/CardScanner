@@ -1,0 +1,243 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "253256a0-2891-45b0-be9f-8a4a425575f9": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maze of Ith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60138,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "29ce0a00-8f66-4d6b-b111-07855bd7d4f8": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Windbrisk Heights",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60143,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31984c11-5289-4fc3-9291-27e15b68146d": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Tomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60129,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "435cdb9a-ded1-4183-9118-5c26f168c20d": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grove of the Burnwillows",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60136,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5295d06d-97c5-4e10-8723-a62dfd9f0425": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Urborg, Tomb of Yawgmoth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60141,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c35ff55-6b92-4830-aa3a-b3b6da517035": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cephalid Coliseum",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83f625aa-d229-40b7-a1c6-69549bc46789": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dryad Arbor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c30eef6-c28d-43d1-aed8-6d93270ce0fd": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vesuva",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60142,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5d439cb-50bc-4a33-bb1e-7bb2b81bfce7": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glacial Chasm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60135,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cfd8a80e-1ff3-4a29-a38d-426bcffad255": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Murmuring Bosk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60139,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4573470-b4cf-4156-9714-e4932f6b42b5": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "High Market",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60137,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbc4396e-a463-41df-a3c7-0ac78e8aa619": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Desert",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e01b7141-9576-445b-bcd4-00d79850a4dd": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boseiju, Who Shelters All",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60130,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e32266dd-abd5-475d-9e89-1eb8ef30287b": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shivan Gorge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60140,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc815057-2a08-46d7-8d0f-a5e0837b9e70": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forbidden Orchard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 60134,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    368
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

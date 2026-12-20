@@ -1,0 +1,243 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "08a75fdb-05c0-4095-9eca-f24313571d1e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Iona, Shield of Emeria",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101469,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23350274-4df3-4c70-be86-9869e6bcd957": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jenara, Asura of War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "433c0d70-93ac-4dbc-b963-4a13f2215c4b": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Archangel of Strife",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102777,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e5780f1-f561-415f-99e3-907447d8280e": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Platinum Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ae63280-c39a-4e1a-9407-1b4a82b23135": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Entreat the Angels",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d2ecaad-2e10-4aef-8d7c-fc9f3f756f40": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avacyn, Angel of Hope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101468,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77bd8a6f-895c-4434-9eaf-644650b4e42c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Akroma, Angel of Fury",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 100612,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8010cc08-7035-4daf-a4c4-e8d8959e1e82": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Akroma, Angel of Wrath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 100611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b348957-f351-4b93-856a-f67a3fbf616e": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tariel, Reckoner of Souls",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d2d48db-b206-47cc-9634-6c0f2d6b020c": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Exalted Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0769d87-62f7-469a-936f-5a4f6b9360b6": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Iridescent Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c24806a1-c3b0-40ba-ac51-dbf0b29b35e7": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Baneslayer Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9d994b6-d043-42af-8e95-f4e856a7f8b4": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3fe3179-c32f-460c-a590-77f193100180": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd455e45-8139-41ea-b738-828f89ee72d6": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aurelia, the Warleader",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 102778,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1577
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "v15",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

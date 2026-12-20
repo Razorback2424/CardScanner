@@ -1,0 +1,33 @@
+{
+  "browseEnabled": true,
+  "cardCount": 1,
+  "cards": {
+    "bb2360f1-e868-410a-9f91-59e15c99de79": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38360,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pwos",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

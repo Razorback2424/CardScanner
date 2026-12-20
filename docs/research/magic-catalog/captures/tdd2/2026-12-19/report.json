@@ -1,0 +1,33 @@
+{
+  "browseEnabled": false,
+  "cardCount": 1,
+  "cards": {
+    "da6283ba-1297-4c7d-8744-f530c04194cd": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental Shaman",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37000,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    35
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdd2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

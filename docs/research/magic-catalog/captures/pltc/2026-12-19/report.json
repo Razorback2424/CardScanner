@@ -1,0 +1,78 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "02beed67-1968-4bc8-8e9a-02645da19c46": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gollum, Scheming Guide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 588089,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28768fb2-cf23-49c4-93f6-14cc36b9a812": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Balrog, Flame of Udûn",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 588092,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e7b9e2b-f773-4df8-b3ac-de6744e9b3b5": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gandalf, White Rider",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 588090,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1903d03-21c2-42e3-bac4-c8b972d8f62b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Frodo, Determined Hero",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 588091,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pltc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

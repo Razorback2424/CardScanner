@@ -1,0 +1,112 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "00e27348-54c7-4b48-bd04-884938c84728": {
+      "collectorNumber": "A9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angel of Glory's Rise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71899,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f37ac81-6656-4929-a979-9d2ad5f90feb": {
+      "collectorNumber": "217★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Moonsilver Spear",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58189,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "57976d9d-0c22-4274-9ebc-e34a15005cf2": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Latch Seeker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 58191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bde0dbd9-354d-42b2-83f4-7f8f98c7b4de": {
+      "collectorNumber": "36★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silverblade Paladin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58194,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c83c7429-751e-4103-b09a-f78a9617020d": {
+      "collectorNumber": "32★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Restoration Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58196,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e40ed6b1-7b92-4ba4-b197-07c3f171a935": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Killing Wave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 58193,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pavr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

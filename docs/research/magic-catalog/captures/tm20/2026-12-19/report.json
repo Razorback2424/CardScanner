@@ -1,0 +1,198 @@
+{
+  "browseEnabled": false,
+  "cardCount": 12,
+  "cards": {
+    "0574973b-a0d1-4e17-9ed7-42a98d25bb8d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192665,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18f0436e-9328-4266-9cf8-80b557a0c17c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42e54aad-ec80-4914-9ba8-91bd53924778": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192663,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "775f2b3e-4e3b-4037-b7bb-117ababf8e51": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Awakened Inferno Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78ea4711-a951-4a1b-88cb-f628f97b6164": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192662,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79b17be6-2ee7-4f3b-88df-f298bb058f46": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192658,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a491d9da-a58d-4423-b565-c5a99ef63132": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192656,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5582cd9-97e7-426f-a084-c05e2113ad13": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0819e8e-fb7e-43c7-a7cf-d768f43193ac": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ajani's Pridemate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192660,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd05e304-1a16-436d-a05c-4a38a839759b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192666,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdc0849c-3a2b-4666-8fa9-755f3ea27706": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mu Yanling, Sky Dancer Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192655,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfb61889-9bc6-426d-8ce5-7b1c0e6e959b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 192657,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2441
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm20",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

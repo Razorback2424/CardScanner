@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "049528b8-f922-4671-931d-9b37640d5a07": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 148749,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75384818-7003-4a9a-9da8-9b2455d98a4e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 148753,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8326b99f-9ccd-401e-aef9-9473303d10a0": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 148750,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a1636d7-2c04-4dfa-8501-0bd9771e3ddc": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 148751,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7720870-b6cc-4833-930d-6da05b36d17a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 148752,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2084
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

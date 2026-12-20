@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "01e70418-53a6-431c-a539-75c76567a5d2": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Icy Manipulator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38110,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "12359f11-1758-4005-ada4-5e4cfccee2c3": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fact or Fiction",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38096,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "13a736c5-9bff-4e2f-a150-2133b9c3af89": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blastoderm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38070,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "394d65a0-0792-43d5-ab09-354cf8984428": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38083,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "636fa9c2-e9a2-43f4-adaa-49f9a67d9e46": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Juggernaut",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38114,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72a6c655-92f8-486d-b56c-9f6753f58512": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rancor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38143,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "771611c7-38a2-4690-9882-9dc8ea2a038b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Circle of Protection: Red",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38080,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ead91e7-5668-4dfa-a55d-e2ee8cf7eff4": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Seal of Cleansing",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38116,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "911867c3-34d3-4c00-aa6c-7772b8fb05d7": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kird Ape",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38115,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e69f6e05-f39b-4eee-89a3-400ca5adf8a3": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38091,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec3f618a-7cf3-45a1-a710-c33609c63ec0": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flametongue Kavu",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38101,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f802ee1b-14d4-4ef3-84be-d9d959ec42d3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cabal Therapy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38076,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f05",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

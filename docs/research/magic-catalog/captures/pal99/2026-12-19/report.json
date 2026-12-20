@@ -1,0 +1,173 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "0a53d0e7-2dfd-48d3-88a8-286736b1e0d4": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karn, Silver Golem",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38008,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f3f309f-60bd-45e2-b226-27e634fe62d6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37986,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2511d12b-77eb-4ed8-8bb2-71c94d496dae": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skittering Skirge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38032,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d3f41dc-72f6-4346-b95f-4813addb5af0": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38022,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7953bca9-ed74-485d-860f-9574d6783284": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38041,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7afa126e-bc99-46c4-9205-c33802aa06e7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37999,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8755900e-ca16-43b3-8137-7af437e30410": {
+      "collectorNumber": "3†",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37999,
+      "qualifiers": {},
+      "treatments": [],
+      "unlinkedVariantTwin": {
+        "baseCollectorNumber": "3",
+        "basePrinting": "7afa126e-bc99-46c4-9205-c33802aa06e7",
+        "productID": 37999
+      }
+    },
+    "8b9a0fc6-b28c-4065-abaa-90b324288da2": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rewind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38029,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae6ad5a0-a58f-4dac-95d4-85bf4d6c3082": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38013,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2860980-7be2-4fdc-b758-4f7d2a9eab43": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pouncing Jaguar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38028,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal99",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

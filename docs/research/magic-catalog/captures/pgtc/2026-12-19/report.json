@@ -1,0 +1,172 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "0357e2ce-da68-46ff-a7e6-86df8a8ce91c": {
+      "collectorNumber": "133★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skarrg Goliath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05607d21-7613-4c28-b81f-995f36ab64f6": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Firemane Avenger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3422b1bf-c5b6-4d1c-bcea-8e81b83b996e": {
+      "collectorNumber": "191★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rubblehulk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67365,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50a38cb7-d663-4fca-a462-a0199694aee3": {
+      "collectorNumber": "A11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angelic Skirmisher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93515,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e42ff7d-b6f9-4e98-9782-bed98c202253": {
+      "collectorNumber": "165★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Foundry Champion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd7305f2-6e91-4d30-961b-b74a830d6eb3": {
+      "collectorNumber": "222★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nightveil Specter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca2a714e-4254-4138-ad36-4ae11da17289": {
+      "collectorNumber": "152★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Consuming Aberration",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67364,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9243a56-3551-454b-ab47-95d461b471b4": {
+      "collectorNumber": "201★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Treasury Thrull",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67363,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed0bdf8f-9086-4e30-8865-bb1eb55516f8": {
+      "collectorNumber": "209",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zameck Guildmage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 67370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f67f79ac-f28d-4244-994e-44cb8819db61": {
+      "collectorNumber": "162★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fathom Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67367,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pgtc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "244bdd06-bb74-4030-b343-9a764f0f2462": {
+      "collectorNumber": "99★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ghost-Lit Raider",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38421,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a08bec1b-6aba-489d-be77-b534a86beb96": {
+      "collectorNumber": "18★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kiyomaro, First to Stand",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38385,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "psok",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

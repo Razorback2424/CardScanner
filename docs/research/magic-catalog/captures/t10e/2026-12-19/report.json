@@ -1,0 +1,108 @@
+{
+  "browseEnabled": false,
+  "cardCount": 6,
+  "cards": {
+    "698d48fa-d6c1-44b9-8aa2-bb03e0e53788": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a73e348-5bf1-4465-978b-3f31408bade9": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78607,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "993b3b90-74c3-479b-b3e6-3f1cd8f1da04": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78608,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c75b81b5-5c84-45d4-832a-20c038372bc6": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wasp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78609,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8ae31d1-9a6e-43f3-9b04-bd15699f73d6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78612,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9577d3c-ee19-4b53-adac-b304287a066f": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78610,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "t10e",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

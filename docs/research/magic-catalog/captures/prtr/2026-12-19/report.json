@@ -1,0 +1,172 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "07baef91-d7fd-4890-8c00-62f1a416dc76": {
+      "collectorNumber": "142★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Archon of the Triumvirate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "35e3b17c-1af9-4a6d-9cbe-e9d23ea52c53": {
+      "collectorNumber": "201★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Supreme Verdict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71223,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b164a0b4-b2b8-4ea6-b271-e89291d0d4b3": {
+      "collectorNumber": "240★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grove of the Guardian",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b519f1ed-0411-4c85-a266-3c4f2895000a": {
+      "collectorNumber": "152★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Corpsejack Menace",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71225,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba617296-3cce-4933-8939-dde6445225e2": {
+      "collectorNumber": "170★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hypersonic Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71281,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0b9097b-e2c8-4d9f-abb3-1cb410888988": {
+      "collectorNumber": "212",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cryptborn Horror",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d88f8449-748f-4843-b4a2-480f6ebd384d": {
+      "collectorNumber": "214",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dryad Militant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 71294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ecc43058-6708-489f-a88f-33930c58ebce": {
+      "collectorNumber": "158",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dreg Mangler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71510,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5833bc8-dfbe-42d1-b47a-c107ff4f5916": {
+      "collectorNumber": "120★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deadbridge Goliath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7c622d7-c8e4-4eaa-8102-3fae136559cb": {
+      "collectorNumber": "147★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Carnival Hellsteed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71290,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1874,
+    2084,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "prtr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

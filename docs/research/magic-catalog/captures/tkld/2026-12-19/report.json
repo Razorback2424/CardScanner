@@ -1,0 +1,213 @@
+{
+  "browseEnabled": false,
+  "cardCount": 13,
+  "cards": {
+    "4de1d095-459f-42fd-9d9f-8f71d002a5b2": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123085,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50ce1db3-417c-4c22-84e5-c463addde476": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Torch of Defiance Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123088,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54986eaa-1bbb-4d34-ae09-fa7de2627ba0": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nissa, Vital Force Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123089,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60842b1a-6ae7-4b3b-a23f-0d94a3d89884": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Servo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123082,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "623a08d1-f5ff-48b7-bdb6-54b8d7a4b931": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123086,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d39524b-a4af-44ed-8f04-50680628c28f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123080,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c9a3d08-040a-4fec-b86d-c41a074f925c": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123081,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a446b9f8-cb22-408a-93ff-bee44a0dccc0": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Energy Reserve",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123476,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a55f071a-f250-4a2b-9060-da27f2fc0f48": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123087,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a76ccde7-c78d-4f4a-9fe4-ad6986e2cb8e": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dovin Baan Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123090,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d79e2bf1-d26d-4be3-a5ad-a43346ed445a": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Servo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123083,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1980809-4c81-4080-92cd-31776962a4e1": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Servo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123084,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd03a2b9-bfd7-4e1d-b660-e9f945699b78": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 123079,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1791
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tkld",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

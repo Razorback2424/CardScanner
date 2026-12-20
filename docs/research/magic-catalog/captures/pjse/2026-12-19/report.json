@@ -1,0 +1,138 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "34b6c51a-673b-4bbc-8423-f49fc5a05270": {
+      "collectorNumber": "1E08",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glorious Anthem",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "48b07346-f271-441f-9327-fd519a88f628": {
+      "collectorNumber": "2E06",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shard Phoenix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38223,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a9bed5f-44e9-48f9-be50-2071b926121e": {
+      "collectorNumber": "2E05",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Royal Assassin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38220,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e44c6aa-75ef-412a-94a7-d95d9d41b9cf": {
+      "collectorNumber": "1E07",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soltari Priest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38225,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65195553-a7a0-414f-b945-25d93dc76395": {
+      "collectorNumber": "1E06",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sakura-Tribe Elder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38221,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ede03a3-9999-4eb4-b9c6-b0c0f68164c3": {
+      "collectorNumber": "2E08",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elvish Champion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd0aef6e-39ba-4231-9d53-2619930f52b4": {
+      "collectorNumber": "2E07",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Whirling Dervish",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38229,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d087c754-df96-49de-87cd-d27d96d45ec3": {
+      "collectorNumber": "1E05",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Slith Firewalker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38224,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    61
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pjse",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "04cb4e4e-8275-4132-8f1a-84b486725400": {
+      "collectorNumber": "12a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fire // Ice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38097,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0558a53a-e05b-4eb8-9c48-519f3e6bb13c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wild Mongrel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "566a29cb-e96a-49a3-98b9-43d8a8ad97e8": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Warchief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38109,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56d58edc-5c78-48b1-8d33-77e5a728f6bd": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Astral Slide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "617152ea-bacd-42f3-928b-e0bcc686dd41": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Circular Logic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38081,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "776d76de-f8b3-4ab3-a326-6d9623b78ba3": {
+      "collectorNumber": "11a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Life // Death",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38121,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "894e5b74-61e0-4165-82ab-5e7e22e5a817": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lobotomy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38125,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b752cbd8-5f8b-4cd6-854d-69138be9fbdc": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terminate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38165,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3f3777a-16b4-4860-b67e-23a25e65df50": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Armadillo Cloak",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc56b3a4-163c-4e7e-bcea-8c4213c2a2f5": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arrogant Wurm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38064,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "edcff171-587d-4459-b6cc-8d7bc5ae145e": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chainer's Edict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38079,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f74f4377-38ab-4822-b14b-e679247ec991": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elves of Deep Shadow",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38092,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f06",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

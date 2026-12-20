@@ -1,0 +1,69 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "0d554c5c-33b7-4605-b7ab-14f92892ed4d": {
+      "collectorNumber": "198p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wheel of Fate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 516941,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "48f06104-ee08-4935-a1d9-08f36542705a": {
+      "collectorNumber": "4p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Angel's Grace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 516942,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fb0c910-0059-42bc-9ab1-384005653a15": {
+      "collectorNumber": "284p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swarmyard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 516943,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23224
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ptsr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

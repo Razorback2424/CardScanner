@@ -1,0 +1,318 @@
+{
+  "browseEnabled": false,
+  "cardCount": 20,
+  "cards": {
+    "0057f94e-c2be-44e1-a93b-e31432f4ffa5": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115994,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a5ac360-dc47-4bc5-a4cc-ff223abc3ffc": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115998,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "271afa7e-2126-4497-b871-9795b7355d69": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116001,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "291e6490-6727-45ae-90ba-de2ff8f63162": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116002,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a53a7c6-6b32-4491-8c96-e564abea8880": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115996,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d66ec9c-7e5d-47ca-bce4-46798152d1f4": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116004,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e78c4b8-371b-43d7-a315-fb299704aa60": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Devil",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115991,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4825c59d-9e27-4a12-ba84-642b8540e573": {
+      "collectorNumber": "CH2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shadows Over Innistrad Checklist 2",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116998,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d323ead-24f5-42e4-9e23-aa14eb66264d": {
+      "collectorNumber": "CH1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shadows Over Innistrad Checklist 1",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116997,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f1241c3-d960-4eb4-a726-ca474209645b": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "623a7905-3a10-4d23-96fa-4960cac8f4e3": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115995,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7aa30438-3733-467e-aa31-f8e8ad2e62f3": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jace, Unraveler of Secrets Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116500,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8989fdb4-723b-4c80-89b4-930ccac13b22": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vampire Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115997,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94ed2eca-1579-411d-af6f-c7359c65de30": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Cleric",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115992,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2d16818-7812-4d36-b1bf-fb954e5ac958": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116003,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb0686c3-a44a-449d-ab12-eeb9c0c25489": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arlinn, Embraced by the Moon Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116501,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bdb975fe-ac30-4249-bb55-7efb64645e4d": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115990,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9cbf36e-4044-4f08-9bae-f0dcb2455716": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0a12a72-5cd9-4f1b-997d-7dabb65e9f51": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115999,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2c859e1-181e-44d1-afbd-bbd6e52cf42a": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 116000,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1708
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tsoi",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

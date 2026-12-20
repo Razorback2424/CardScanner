@@ -1,0 +1,183 @@
+{
+  "browseEnabled": true,
+  "cardCount": 11,
+  "cards": {
+    "1ef36c44-dda9-45e3-bd58-b336235731e0": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stone Rain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38162,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24e1fbc9-a891-401a-99f6-0173ca7b45ad": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terror",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38166,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "390dc916-2207-4a76-a886-13fe47496a4a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "River Boa",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38148,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a5f56ed-a3f6-4818-a53f-c88400c80658": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mind Warp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38129,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "552b3d29-2490-4129-ad57-bf1d3eec9da3": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Staunch Defenders",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38161,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62a8cde9-e049-4a96-8183-a768a8f1c4ee": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Giant Growth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38105,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "82c547f6-31e3-4e0b-b548-a0e467ceaa84": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Llanowar Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38124,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "adb9c01f-626f-48b4-abfa-ede3972fcebc": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Volcanic Geyser",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38170,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8e54f25-6138-4de4-8322-f09d3b311eb1": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shock",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38153,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dcac27a2-69b2-4427-ba91-671c3d8496a9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Longbow Archer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38126,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fbd5c87e-db03-49d2-b4c6-3794ddf40030": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Prodigal Sorcerer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38140,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "fnm",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

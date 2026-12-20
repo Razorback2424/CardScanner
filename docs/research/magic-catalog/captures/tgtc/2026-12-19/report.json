@@ -1,0 +1,138 @@
+{
+  "browseEnabled": false,
+  "cardCount": 8,
+  "cards": {
+    "1612f546-1bdb-4861-966c-4eeb7d1e65e8": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Domri Rade Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78397,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71766a5a-ce00-4e48-b4f6-0d1a7f5b2691": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78438,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79a71b52-58f9-4945-9557-0fbcbbf5a241": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78441,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91f3a4b0-0992-4245-b245-033ad1083a93": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9af74e26-69d7-4683-9a71-9b420c03d75f": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cleric",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78439,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8a5a5a5-a8ae-41ed-9af5-b99d80ce0b35": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78443,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b938d2e0-7e90-4f57-b363-5c68a6207d6c": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Frog Lizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78440,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1fb8ca6-7351-457a-b2a4-48f57ec3c64a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78442,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    569
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tgtc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "3194ae81-90fb-49e9-90de-9d161e296770": {
+      "collectorNumber": "118★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vampire Nocturnus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38403,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d868d3b8-997c-4984-a2b3-72de90e280f7": {
+      "collectorNumber": "166★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ant Queen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e09a2f0a-333a-4114-8b9b-f0011628cb90": {
+      "collectorNumber": "16★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Honor of the Pure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38247,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pm10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

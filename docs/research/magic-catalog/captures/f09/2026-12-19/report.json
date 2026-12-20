@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "1170ee2d-ab25-4c7f-a910-cc01471a2cab": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Browbeat",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31665dc9-d0af-4c63-b170-039f1afbdee3": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Merrow Reejerey",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38128,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "342408be-4280-4c91-b431-ffa02d317aff": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Greaves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38122,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "48cbc1ad-23ad-4666-b178-060ee602fc6d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mulldrifter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49577949-b721-40e1-9190-643c5e01b2b5": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oblivion Ring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38136,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ac85851-7330-4829-9e75-240f3bae6ca9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wren's Run Vanquisher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38181,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c14ca74-fc08-46ea-926f-82d987f6798e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kitchen Finks",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38117,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50b28eca-631b-4421-a72b-d66f89729f78": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Murderous Redcap",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a4b5585-78c2-45e7-a6d4-d0203117a163": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Watchwolf",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38173,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a976356e-eef3-4f61-8896-5de3bec26c54": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sakura-Tribe Elder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38150,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd437677-8b07-4fa2-8691-fc65684f0efc": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Myr Enforcer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38134,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be7552ac-4546-492d-8d11-d6678a04b9c3": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Magma Jet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38127,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f09",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

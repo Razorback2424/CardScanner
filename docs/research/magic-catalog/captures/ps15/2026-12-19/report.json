@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "008b1ea5-1a8d-4a9d-b208-421fea2f9c58": {
+      "collectorNumber": "189",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa, Vastwood Seer // Nissa, Sage Animist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "249cfc69-062a-43d4-9f09-7a8ba976f899": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kytheon, Hero of Akros // Gideon, Battle-Forged",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b567975-53b5-4716-831d-e65612285d51": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra, Fire of Kaladesh // Chandra, Roaring Flame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d93a27d8-26cf-410b-a8a9-707239134951": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana, Heretical Healer // Liliana, Defiant Necromancer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7b5705f-dc56-41af-a781-8a41aaa7c5b8": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, Vryn's Prodigy // Jace, Telepath Unbound",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 101347,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ps15",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

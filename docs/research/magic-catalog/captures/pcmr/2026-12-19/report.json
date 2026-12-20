@@ -1,0 +1,120 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "345a4b89-1030-40b9-9e79-f3838f25946c": {
+      "collectorNumber": "27p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Keeper of the Accord",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 543423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7796c3cd-1f0d-4c31-b4fa-5e5dab6a85ca": {
+      "collectorNumber": "349p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Command Beacon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 539161,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b0336f5-e6a2-49e0-8d8e-760adf7112b7": {
+      "collectorNumber": "141p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Opposition Agent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541511,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdab94e2-f0a1-42ad-9b03-a780f3de6901": {
+      "collectorNumber": "305p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Commander's Plate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 539160,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df72c35b-168a-45e3-b1f1-4f1c69d37eb1": {
+      "collectorNumber": "361p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "War Room",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 545715,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fecc2117-fff8-4852-b31b-b494648b1770": {
+      "collectorNumber": "107p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wrong Turn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541510,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23420
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pcmr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

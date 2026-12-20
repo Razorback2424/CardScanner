@@ -1,0 +1,948 @@
+{
+  "browseEnabled": true,
+  "cardCount": 62,
+  "cards": {
+    "0afb57ba-9698-4978-992b-0afa12982af4": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Barren Moor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c4ba0a5-2d4f-478d-897d-7206b9449911": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra's Embrace",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36834,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "19725dbe-1d23-439a-aa94-a8ec5c593a28": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon's Horn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36808,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "19ac44d0-f648-4a84-ac70-f840fe3cf82c": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cruel Edict",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36802,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1e91bd19-e9b0-45df-98da-a2e93239222f": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oni Possession",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "253c1d49-9ebf-4970-a1b5-0c960d9bf71c": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Consume Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36800,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27c4f032-0a26-4d21-906f-dd80310a14b8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36832,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "296359f9-e236-410c-9efe-40089f1607c5": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pacifism",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c37f466-b78b-49a8-8e91-539a1bba63b2": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Charging Paladin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36799,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "337fb10f-ecea-4c4e-a0bc-55b821cae4b3": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dusk Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36811,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3bd7e791-61c7-4914-8085-d94f2b8bc3c9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Venerable Monk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36844,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "478240fd-864f-451d-9583-1f46f98f7f2e": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Abyssal Specter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47c22b98-70f9-43e6-a26b-53fb81b1c548": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Unholy Strength",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f10be33-bbf8-4b38-bb27-024c2d8dac7a": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36825,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "506ae06e-cf80-4efa-8c54-022b65b2495f": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Abyssal Gatekeeper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5195dfe0-9821-4df9-accb-d2858927a646": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Barter in Blood",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5452d4a3-0f0e-4c97-b272-786f0f9c5adc": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angelic Benediction",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58ba055f-18fd-4981-b181-85729e19112d": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a8f58d6-aebb-4472-a854-134710c9fadb": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Corrupt",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c6b56f5-18f2-4efc-9963-2d1b44827aac": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Otherworldly Journey",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36822,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61834f64-3114-44ee-9947-ae35504ae220": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Luminous Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61f3353c-8894-4410-8ccb-76b3061fc91d": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Breeding Pit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36797,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69436458-c449-43ab-9ff7-5109b5695a6d": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kuro, Pitlord",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c8cc721-7a7e-4cda-817e-30e5e6cb4929": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Akroma, Angel of Wrath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6cb64234-41a3-4b73-b147-e1bf3d61de8e": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Secluded Steppe",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e4454b1-ec19-4917-915b-0c913964e9e9": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81885,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73d95453-8e10-4a62-9fa8-1e079b63c4cb": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel of Mercy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79c0efd5-4140-4710-9e02-87d5394aa902": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stinkweed Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36838,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c1d966b-7527-4620-9ce4-7e6a0864f93a": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dark Banishing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36804,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ee7d4a5-25ee-4efe-bfd3-75873a1e83f3": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reya Dawnbringer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "833f9340-4600-4e11-876b-93b80387c895": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 83135,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8668c8c0-5cd8-4000-900a-d36ad2f1db99": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angelsong",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "881aae7e-1458-4b0c-b991-82ed93f7932a": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra's Boon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36833,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8be2edf8-4461-404e-902a-d5d398670221": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Promise of Power",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36826,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9820b4e0-300f-4dce-9f25-e8f59cdd10e0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angelic Protector",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98d96a8e-afce-47c5-890c-29a08f875300": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angelic Page",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a50165d-2ee4-4d7b-be20-d326b8bc0728": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 83133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a06f73a0-e08f-48e6-9234-28d89bd53273": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soot Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36835,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0987469-20dd-4c42-9047-4ff0a7e1761f": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fallen Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abbb7db8-2290-41bc-be5a-507604ad08e8": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel's Feather",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae782efc-5e33-4eb2-972a-d6d03b9845fa": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Healing Salve",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afaffa1d-bdc5-49ae-bcb9-2745a512a0d3": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Icatian Priest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3212559-0af0-4d07-9be1-badabfc5231f": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Daggerclaw Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36803,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b53cde03-6f3b-443c-9f55-1f8de24c1722": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of the Pit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 36818,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5f7cc91-e555-4f40-82db-12ffc74dfc6d": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 83134,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bce81713-109e-460e-a63a-b19a4b85d39f": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marble Diamond",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c183a894-c06b-4941-97a2-f4f80da491a0": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faith's Fetters",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1e5fbc6-d129-4843-96a5-ee4406b2700f": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demonic Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36807,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c825f254-6f22-4610-85be-4d04275e6601": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dark Ritual",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36805,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8a2f9f9-52d5-4cd4-894f-bcb86c5c085b": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reiver Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36827,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9af4bd6-33fb-4153-b1a5-7496dcf3c806": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra Advocate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36831,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9f72fea-b4f9-4963-997e-e9ef2aca498a": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36810,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc34d24d-9c1e-45a5-8d0e-ccef1211906f": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81886,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd2c9b9c-552b-41a9-85a4-83c0a48f3bfa": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Souldrinker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e18c76f6-5fca-4910-a9db-8a0ba72cf28b": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon's Jester",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36809,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6b8ec5d-cc73-41be-bdea-51474c3a9fa6": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Overeager Apprentice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36823,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ecae92e2-e2d0-4f32-b90b-3762e7c0e11d": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cackling Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36798,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ece67927-02db-44da-b074-243f2e053bb7": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Foul Imp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f097d952-b3c5-4cce-8ca3-36c1ab0cf538": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 83132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc07a05c-7dad-4d51-be5f-6ba61b384333": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Twilight Shepherd",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff4226fb-2152-48a4-aa58-896138b68b4c": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sustainer of the Realm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff5150b6-fd97-445f-a726-6338e43cdeb5": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Righteous Cause",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36829,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    31
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ddc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

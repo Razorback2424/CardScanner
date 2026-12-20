@@ -1,0 +1,243 @@
+{
+  "browseEnabled": false,
+  "cardCount": 15,
+  "cards": {
+    "0fe46ef0-86f6-42f7-b78e-a148d7f00456": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Torn Between Heads",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231490,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11decc7a-58e7-43f3-acc5-9ec94cce858d": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Snapping Fang Head",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 224160,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21533aec-7c28-4d20-9cc8-96b962d445bf": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Noxious Hydra Breath",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231487,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "263da86e-6e10-40fb-bbf0-5a577c63fc0a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Distract the Hydra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231483,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27d772a9-7542-4ffe-9cd4-e144d129f342": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hydra Head",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 224156,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "40ffc5ec-67da-4af7-ae3a-e33fea136eac": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strike the Weak Spot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231488,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44ef6754-b611-4e52-a04b-dc2c794d2cb8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shrieking Titan Head",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 224159,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b90bd09-d6aa-4201-a7fe-78accbcfc4e8": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Savage Vigor Head",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 224158,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f85efed-56e7-488f-ac82-8829ad8b64ad": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hydra's Impenetrable Hide",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231485,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b0f9139-6366-4334-b532-1385336f5a04": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Disorienting Glower",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231482,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b1871c1-59e5-4c2f-8e05-944d6cbabf99": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swallow the Hero Whole",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231489,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a76d49f7-2860-4972-ab97-1e798ea017d1": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ravenous Brute Head",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 224157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1f3cf6e-e681-461f-8754-b3e464b150d9": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Neck Tangle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231486,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbb3bcaf-73f4-4f41-a0dc-0a3d710ad507": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Unified Lunge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231491,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e24e319f-494e-4ea8-8435-1207d18cc86b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Grown from the Stump",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231484,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1524
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tfth",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

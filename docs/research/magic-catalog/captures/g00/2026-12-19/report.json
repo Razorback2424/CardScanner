@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "33a6402e-1042-41be-a903-3a572aa5be3f": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vampiric Tutor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38278,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7700d907-e212-4893-8c65-02c8906a803c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 21702,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g00",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

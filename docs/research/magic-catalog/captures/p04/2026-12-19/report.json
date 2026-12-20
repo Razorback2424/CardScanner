@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "187cf6d5-c352-48f2-b8bf-fe1bf946e2ac": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Myr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78626,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b77caf8-711b-4597-a5a5-dead81568e5b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Powder Keg",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46b60d95-b9bc-40f8-b986-bfa8e3eb74f3": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78633,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4fbb0dc6-2f9e-4389-8a90-531e94009bfb": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pentavite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78627,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7f3264a-7b4a-4fef-af73-d4241742a4e8": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78613,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d02d5670-fff3-4011-8e45-e6843e4e8988": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78616,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p04",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

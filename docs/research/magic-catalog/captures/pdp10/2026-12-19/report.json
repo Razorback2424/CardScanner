@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "4afe1f83-f53d-477d-8523-3e6fa8e51a0b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa Revane",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a628087-9179-49eb-87a5-f67cfd0a814c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana Vess",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48139,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdp10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "267bf226-3326-49ae-a6a3-8aed8a61ff40": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Impulse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38111,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ea010a6-75dc-468f-862c-c0857b04a1a3": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fireblast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38098,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "581b5da1-764e-48c1-9711-35d50a6d16ec": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jackal Pup",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38113,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7a64413-ab7b-4f0d-8e9a-3d1fbe66a99f": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Quirion Ranger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38142,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3aecfdf-a1ad-4884-bd29-2fa53d39b8a3": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ophidian",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38137,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6b157a0-e922-4a87-8856-ec86e81ed222": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Carnophage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e95a352d-187f-4d8d-a6bb-4188da756b7c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swords to Plowshares",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38163,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f01",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

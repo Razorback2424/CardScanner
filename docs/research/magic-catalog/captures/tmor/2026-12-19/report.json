@@ -1,0 +1,63 @@
+{
+  "browseEnabled": false,
+  "cardCount": 3,
+  "cards": {
+    "0661166a-7d6c-4cba-8190-8d3eedf7f58c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Giant Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78583,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1666cae8-8750-4091-8e45-259e76268db9": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faerie Rogue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 79455,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55c82ec9-692e-48eb-9337-c350fe815a3e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treefolk Shaman",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78584,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    77
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tmor",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

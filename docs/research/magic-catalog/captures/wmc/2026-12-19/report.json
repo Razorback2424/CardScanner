@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "0b10ef54-368c-4841-ab5d-f2e8e1265c83": {
+      "collectorNumber": "2016",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Abrupt Decay",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 121730,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27153f2f-998d-42ce-a718-ee08412ba0f6": {
+      "collectorNumber": "2014",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Geist of Saint Traft",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 90868,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "956238ab-52ff-4787-aebc-efd13b6a2468": {
+      "collectorNumber": "2013",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vengevine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 77355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2c931cd-f2de-4d65-8dee-8b0fdade6594": {
+      "collectorNumber": "2017",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146662,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6f9792f-7435-49dd-98b4-cc2e9f556338": {
+      "collectorNumber": "2015",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thalia, Guardian of Thraben",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97698,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1832
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "wmc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,303 @@
+{
+  "browseEnabled": false,
+  "cardCount": 19,
+  "cards": {
+    "05aa19b7-da04-4845-868e-3ad2edb9a9ba": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lightning Rager",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b1686c8-5ce1-49bd-aae3-dce89578094a": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tuktuk the Returned",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168379,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1374bfa2-9714-486d-90aa-7a9b8d8ef3a8": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Experience",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1e938ebe-be52-4803-8fce-db0b82d9b892": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168364,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2896024f-c294-4629-975c-368fe781f118": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Myr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "309be48a-cb15-4530-8393-04ccb945c998": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34f6ffaa-6dee-49db-ac59-745eae5e75b2": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4914610d-7d4f-4cf6-98db-c39e79cce25c": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61f94e32-3b22-4c47-b866-1f36a7f3c734": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Germ",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64165269-d8c9-4d10-8c45-2c37455f7d6c": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Daretti, Scrap Savant Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a0b0bdf-13c7-498a-b2fb-83257f1e0fea": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0c79cdb-969b-4c3b-8ad0-cbbd359a966b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a271bdf3-2868-425d-987c-4ce272152a2f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental Shaman",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168365,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5ddb67c-82fb-42d6-a4c2-11cd38eb128d": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Triskelavite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6571af0-80e2-474b-a8b1-d3d90e954d2b": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pentavite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d28f610d-1d72-4afe-86fe-6f123ee6ef4e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shapeshifter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dff50bc7-3d7e-49e9-9557-658a4f083c6e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebe4227f-6e53-4150-80b2-2d764d1ca32d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec840840-36d2-419e-9ed8-0635a225f0df": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 168381,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2246
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tcm2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

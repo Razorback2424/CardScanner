@@ -1,0 +1,460 @@
+{
+  "browseEnabled": true,
+  "cardCount": 26,
+  "cards": {
+    "0c28edfe-8b30-41b6-889b-c42d5eca778b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Alchemax Slayer-Bots",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646038,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "169fbdcd-5a08-4410-b7d4-fe04ad7891cc": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prowler, Misguided Mentor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646156,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26ea86d7-34f8-4358-8fdf-a18e53397755": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lyla, Holographic Assistant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646034,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "38d3b35d-3ae7-4f41-879f-e05146112b24": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Amateur Hero",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646009,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "415bf221-215b-4c9f-b995-8d31ca95adc0": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spider-Man, Peter Parker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646008,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46734558-4af4-4773-8c13-59e110bacae9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "MJ, Rising Star",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646015,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e88f2d0-d014-49cf-bb3c-fadbfc12765d": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Venom Blast",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646159,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58bd0a52-3e71-4059-b1c5-b3b3e3e99cfd": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rampaging Classmate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646137,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fa7a8dc-67b3-4f96-af6e-98bb0a052d92": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grendel, Spawn of Knull",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646126,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61c17573-437e-4ffb-811f-8390d388d5a7": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spider-Man, Miles Morales",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646151,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62a8b9a4-86cd-4fb3-bda6-a044a79cc6fd": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Future Flight",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646043,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a79e848-ca3e-48d6-8522-f564f6f3e908": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Symbiote Spawn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e9a83b6-2881-4ba3-96d4-0fd89110837d": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pumpkin Bombs",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621155,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a938fa9-cba2-4773-9be9-db1e37aa001f": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sensational Spider-Man",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621160,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d2cb243-08a7-47c9-9d71-7748c499ac30": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Venom, Deadly Devourer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621161,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83e8c09e-c195-4137-a6c1-45abdcaed10e": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grasping Tentacles",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88ede451-65c2-4169-b7a1-34edfc4e92ce": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Mary Janes",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646142,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5dbd3de-4ddd-4243-904d-0cedb4545729": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Twisted Spider-Clone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646160,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad287357-9602-4090-8feb-6f658f2a47b0": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Doc Ock, Evil Inventor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621156,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2860277-5b9e-444a-81f9-58e23355a722": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Green Goblin, Nemesis",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 621158,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d98f0e44-f5c7-4e08-8a4a-d0280f22d132": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lethal Protection",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646132,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddc2386e-18a4-49f0-9c08-da870dc6f96e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Amazing Alliance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646025,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eab647ce-fe86-450d-b5e8-ebcda631f6a1": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Venom, Eddie Brock",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eca05fe2-f203-4e7c-ae90-41f1f2ae94cb": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spider-Man 2099, Miguel O'Hara",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646029,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9a73605-3a17-4887-8395-5bb8d10714bd": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Double Trouble",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646147,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa0ccd32-63c8-47a2-8de1-5845dad8e682": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ghost-Spider, Gwen Stacy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 646136,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24246
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "spe",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

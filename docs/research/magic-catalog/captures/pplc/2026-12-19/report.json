@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "078e67bb-aaae-4d3c-a5b2-1e95b741d187": {
+      "collectorNumber": "151★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hedge Troll",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c287d593-cfd0-46b6-bde0-0c04a83d828b": {
+      "collectorNumber": "161★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oros, the Avenger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38391,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pplc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

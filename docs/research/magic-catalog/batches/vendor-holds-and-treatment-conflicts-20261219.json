@@ -1,0 +1,1209 @@
+{
+  "game": "magic",
+  "batch": "vendor-holds-and-treatment-conflicts-20261219",
+  "capture": "scryfall:2026-12-19T22:06:40.019+00:00 + tcgcsv:2026-12-19T20:06:21+0000",
+  "records": [
+    {
+      "action": "vendorMismatch",
+      "cardID": "1956cebe-bb71-45cc-b4ff-72ee3bb95c81",
+      "setCode": "40k",
+      "collectorNumber": "173",
+      "name": "Inquisitor Greyfax",
+      "slot": "foil",
+      "product": {
+        "groupId": 3079,
+        "productId": 286677,
+        "title": "Inquisitor Greyfax (Display Commander) (Surge Foil) - Thick Stock",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "keep vendor hold; Scryfall tcgplayer_id 286677 is #179 Display Commander (Surge Foil) Thick Stock, not #173 (true product is 285791)",
+      "sources": [
+        "TCGplayer, Inquisitor Greyfax (Display Commander) (Surge Foil) - Thick Stock (286677): '#:179'",
+        "TCGplayer, Inquisitor Greyfax (285791): 'Inquisitor Greyfax - Universes Beyond: Warhammer 40,000 (40K) ... #:173'"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "40k #3 (main deck), #173 (285791), #179 (286677 Thick Stock Surge Foil), #320"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "67098362-47be-4c5d-8189-6bf4e6807f06",
+      "setCode": "oe01",
+      "collectorNumber": "10★",
+      "name": "The Mighty Will Fall",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 82,
+        "productId": 132369,
+        "title": "The Mighty Will Fall (Archenemy: Nicol Bolas)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "vendor number ['15'] accepted as exact oversized card (also excluded by oversized set policy for oe01)",
+      "sources": [
+        "TCGplayer, The Mighty Will Fall (Archenemy: Nicol Bolas) (132369): exact oversized set title in group 82"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Oversized set already excluded in reviewed-ledger-scope-and-groups.json"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "56c735c0-9346-431b-869f-3accfa193016",
+      "setCode": "opca",
+      "collectorNumber": "14",
+      "name": "Astral Arena",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 82,
+        "productId": 125574,
+        "title": "Astral Arena (Planechase Anthology)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "vendor number ['11'] accepted as exact oversized card (also excluded by oversized set policy for opca)",
+      "sources": [
+        "TCGplayer, Astral Arena (Planechase Anthology) (125574): exact oversized set title in group 82"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Oversized set already excluded in reviewed-ledger-scope-and-groups.json"
+    },
+    {
+      "action": "hold",
+      "cardID": "c1995b46-cd88-470d-89ec-37ffb6596348",
+      "setCode": "phel",
+      "collectorNumber": "208",
+      "name": "Bruna, Light of Alabaster",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 0,
+        "productId": 77445,
+        "title": "",
+        "lane": "Normal"
+      },
+      "captureCheck": "no:absentFromCapture (oversized Helvault card)",
+      "change": "exclude or hold as oversized non-standard-back Helvault card",
+      "sources": [
+        "Scryfall, Bruna, Light of Alabaster (PHEL #208): 'This version of this card is oversized with a non-standard Magic back.'"
+      ],
+      "confidence": "high",
+      "recommend": "hold",
+      "nameTraps": "AVR #208 standard-size Bruna vs PHEL #208 oversized Helvault promo"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "65195553-a7a0-414f-b945-25d93dc76395",
+      "setCode": "pjse",
+      "collectorNumber": "1E06",
+      "name": "Sakura-Tribe Elder",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 38221,
+        "title": "Sakura-Tribe Elder (Junior Super Series)",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 38221 (Scryfall maps Junior Series Europe 1E06 to 38221 and US Super Series #12 to 662553 in group 61)",
+      "sources": [
+        "Scryfall, Sakura-Tribe Elder (PJSE #1E06): Junior Series foil promo",
+        "TCGplayer, Sakura-Tribe Elder (Junior Super Series) (38221): Junior Series Promos group 61, vendor number ['1']"
+      ],
+      "confidence": "medium-high",
+      "recommend": "apply",
+      "nameTraps": "Distinguish US Super Series (662553, PSUS #12) vs Europe (38221, PJSE #1E06) vs APAC (PJAS #1U06)"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "110dd279-0aa1-43a7-a2de-42abde34220f",
+      "setCode": "plst",
+      "collectorNumber": "MID-301",
+      "name": "Dawnhart Rejuvenator",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 638135,
+        "title": "Dawnhart Rejuvenator",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept The List Reprints product 638135; TCGplayer recorded base-set regular collector number ['180/277'] on the showcase List reprint MID-301",
+      "sources": [
+        "TCGplayer, Dawnhart Rejuvenator - The List Reprints (638135): listed in group 2715 with vendor number ['180/277']",
+        "Scryfall, Dawnhart Rejuvenator (PLST #MID-301): The List reprint matching single group 2715 listing"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set regular vs showcase printings (MID-301); only one List Reprints product exists in group 2715"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "74f9c35d-1c6b-4cbe-a7e3-af7f56776496",
+      "setCode": "plst",
+      "collectorNumber": "NEO-341",
+      "name": "Inkrise Infiltrator",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 638174,
+        "title": "Inkrise Infiltrator",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept The List Reprints product 638174; TCGplayer recorded base-set regular collector number ['100/302'] on the showcase List reprint NEO-341",
+      "sources": [
+        "TCGplayer, Inkrise Infiltrator - The List Reprints (638174): listed in group 2715 with vendor number ['100/302']",
+        "Scryfall, Inkrise Infiltrator (PLST #NEO-341): The List reprint matching single group 2715 listing"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set regular vs showcase printings (NEO-341); only one List Reprints product exists in group 2715"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "91ae4a21-e22b-4c35-958a-722389e862d8",
+      "setCode": "plst",
+      "collectorNumber": "MAT-67",
+      "name": "Kolaghan Warmonger",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 638176,
+        "title": "Kolaghan Warmonger",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept The List Reprints product 638176; TCGplayer recorded base-set regular collector number ['17'] on the showcase List reprint MAT-67",
+      "sources": [
+        "TCGplayer, Kolaghan Warmonger - The List Reprints (638176): listed in group 2715 with vendor number ['17']",
+        "Scryfall, Kolaghan Warmonger (PLST #MAT-67): The List reprint matching single group 2715 listing"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set regular vs showcase printings (MAT-67); only one List Reprints product exists in group 2715"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "b167d4d1-e3ce-4bff-be4e-e184ffb99f7f",
+      "setCode": "plst",
+      "collectorNumber": "M21-303",
+      "name": "Chandra's Magmutt",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 638134,
+        "title": "Chandra's Magmutt",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept The List Reprints product 638134; TCGplayer recorded base-set regular collector number ['137/274'] on the showcase List reprint M21-303",
+      "sources": [
+        "TCGplayer, Chandra's Magmutt - The List Reprints (638134): listed in group 2715 with vendor number ['137/274']",
+        "Scryfall, Chandra's Magmutt (PLST #M21-303): The List reprint matching single group 2715 listing"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set regular vs showcase printings (M21-303); only one List Reprints product exists in group 2715"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "e126e30c-c770-4eea-a25d-758f120b6b1a",
+      "setCode": "plst",
+      "collectorNumber": "ONE-287",
+      "name": "Quicksilver Fisher",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 638178,
+        "title": "Quicksilver Fisher",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept The List Reprints product 638178; TCGplayer recorded base-set regular collector number ['66'] on the showcase List reprint ONE-287",
+      "sources": [
+        "TCGplayer, Quicksilver Fisher - The List Reprints (638178): listed in group 2715 with vendor number ['66']",
+        "Scryfall, Quicksilver Fisher (PLST #ONE-287): The List reprint matching single group 2715 listing"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set regular vs showcase printings (ONE-287); only one List Reprints product exists in group 2715"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "15425ce4-0541-460b-9d50-8de388837a34",
+      "setCode": "psus",
+      "collectorNumber": "1",
+      "name": "Thran Quarry",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 38226,
+        "title": "Thran Quarry",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 38226 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Thran Quarry (PSUS #1): Junior Series foil promo",
+        "TCGplayer, Thran Quarry (38226): Junior Series Promos group 61, vendor number ['329']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "31ab2c47-f9b9-4023-aa55-6657767a828a",
+      "setCode": "psus",
+      "collectorNumber": "17",
+      "name": "Elvish Champion",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 192936,
+        "title": "Elvish Champion (Scholarship Series)",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 192936 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Elvish Champion (PSUS #17): Junior Series foil promo",
+        "TCGplayer, Elvish Champion (Scholarship Series) (192936): Junior Series Promos group 61, vendor number ['2']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "38b3d0dc-aca3-484d-a7fa-e188bb217cad",
+      "setCode": "psus",
+      "collectorNumber": "16",
+      "name": "Glorious Anthem",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 95438,
+        "title": "Glorious Anthem (Scholarship Series)",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 95438 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Glorious Anthem (PSUS #16): Junior Series foil promo",
+        "TCGplayer, Glorious Anthem (Scholarship Series) (95438): Junior Series Promos group 61, vendor number ['1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "6b622228-4ffe-4d05-ba2b-67c79bd34056",
+      "setCode": "psus",
+      "collectorNumber": "14",
+      "name": "Soltari Priest",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 110933,
+        "title": "Soltari Priest (Scholarship Series)",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 110933 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Soltari Priest (PSUS #14): Junior Series foil promo",
+        "TCGplayer, Soltari Priest (Scholarship Series) (110933): Junior Series Promos group 61, vendor number ['1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "c7d83313-ca4d-441b-b540-d305e470fe7b",
+      "setCode": "psus",
+      "collectorNumber": "18",
+      "name": "Mad Auntie",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 92497,
+        "title": "Mad Auntie",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 92497 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Mad Auntie (PSUS #18): Junior Series foil promo",
+        "TCGplayer, Mad Auntie (92497): Junior Series Promos group 61, vendor number ['3']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "f630b943-4ca2-4168-8522-3fd2cfacab5a",
+      "setCode": "psus",
+      "collectorNumber": "12",
+      "name": "Sakura-Tribe Elder",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 662553,
+        "title": "Sakura-Tribe Elder (Super Series)",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 662553 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Sakura-Tribe Elder (PSUS #12): Junior Series foil promo",
+        "TCGplayer, Sakura-Tribe Elder (Super Series) (662553): Junior Series Promos group 61, vendor number ['1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Distinguish US Super Series (662553, PSUS #12) vs Europe (38221, PJSE #1E06) vs APAC (PJAS #1U06)"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "f842e304-a488-401c-8762-005a8b3f7d94",
+      "setCode": "psus",
+      "collectorNumber": "2",
+      "name": "Serra Avatar",
+      "slot": "foil",
+      "product": {
+        "groupId": 61,
+        "productId": 38222,
+        "title": "Serra Avatar",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept group 61 promo product 38222 (Scryfall numbers Junior Super Series sequentially (1-18) while TCGplayer uses printed year/original collector numbers)",
+      "sources": [
+        "Scryfall, Serra Avatar (PSUS #2): Junior Series foil promo",
+        "TCGplayer, Serra Avatar (38222): Junior Series Promos group 61, vendor number ['45']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Base-set non-promo printings"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "4b236f7a-62b0-4605-9328-6994ca65909b",
+      "setCode": "sld",
+      "collectorNumber": "152",
+      "name": "Walker",
+      "slot": "foil",
+      "product": {
+        "groupId": 2576,
+        "productId": 224343,
+        "title": "Walker (Metal Head // Treasure) Double-sided Token",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 224343; vendor number ['152 // 153'] is TCGplayer's double-sided or prefix convention for sld #152",
+      "sources": [
+        "TCGplayer, Walker (Metal Head // Treasure) Double-sided Token (224343): exact sld token/emblem match in group 2576 with vendor number ['152 // 153']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "5c53bf06-f681-4d5c-b303-cc7c050f5b01",
+      "setCode": "sld",
+      "collectorNumber": "1517",
+      "name": "Cat",
+      "slot": "foil",
+      "product": {
+        "groupId": 2576,
+        "productId": 533867,
+        "title": "Dog // Cat Double-Sided Token",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 533867; vendor number ['1516 // 1517'] is TCGplayer's double-sided or prefix convention for sld #1517",
+      "sources": [
+        "TCGplayer, Dog // Cat Double-Sided Token (533867): exact sld token/emblem match in group 2576 with vendor number ['1516 // 1517']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "a121c039-ec93-4383-bdb5-bc7acf9e1a05",
+      "setCode": "sld",
+      "collectorNumber": "150",
+      "name": "Walker",
+      "slot": "foil",
+      "product": {
+        "groupId": 2576,
+        "productId": 224149,
+        "title": "Walker (Blade Walker // Winslow) Double-sided Token",
+        "lane": "Foil"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 224149; vendor number ['150 // 151'] is TCGplayer's double-sided or prefix convention for sld #150",
+      "sources": [
+        "TCGplayer, Walker (Blade Walker // Winslow) Double-sided Token (224149): exact sld token/emblem match in group 2576 with vendor number ['150 // 151']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "43a3cfba-50f5-4d8c-96dd-3c4a70cb36ee",
+      "setCode": "tc14",
+      "collectorNumber": "36",
+      "name": "Daretti, Scrap Savant Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1476,
+        "productId": 94193,
+        "title": "Emblem - Daretti, Scrap Savant // Tuktuk the Returned Double-Sided Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 94193; vendor number ['36 // 31'] is TCGplayer's double-sided or prefix convention for tc14 #36",
+      "sources": [
+        "TCGplayer, Emblem - Daretti, Scrap Savant // Tuktuk the Returned Double-Sided Token (94193): exact tc14 token/emblem match in group 1476 with vendor number ['36 // 31']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "4c29f6a1-42a5-433f-9c09-c160b096f8e1",
+      "setCode": "tc14",
+      "collectorNumber": "35",
+      "name": "Ob Nixilis of the Black Oath Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1476,
+        "productId": 94498,
+        "title": "Emblem - Ob Nixilis of the Black Oath // Zombie Double-Sided Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 94498; vendor number ['35 // 16'] is TCGplayer's double-sided or prefix convention for tc14 #35",
+      "sources": [
+        "TCGplayer, Emblem - Ob Nixilis of the Black Oath // Zombie Double-Sided Token (94498): exact tc14 token/emblem match in group 1476 with vendor number ['35 // 16']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "ccdc8ec0-0c50-4eab-90b3-847498d1612c",
+      "setCode": "tc14",
+      "collectorNumber": "34",
+      "name": "Teferi, Temporal Archmage Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1476,
+        "productId": 94499,
+        "title": "Emblem - Teferi, Temporal Archmage // Zombie (011) Double-Sided Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 94499; vendor number ['34 // 11'] is TCGplayer's double-sided or prefix convention for tc14 #34",
+      "sources": [
+        "TCGplayer, Emblem - Teferi, Temporal Archmage // Zombie (011) Double-Sided Token (94499): exact tc14 token/emblem match in group 1476 with vendor number ['34 // 11']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "0e5578f7-3b45-470d-a5b0-7a2c50b9a333",
+      "setCode": "tc16",
+      "collectorNumber": "21",
+      "name": "Daretti, Scrap Savant Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1792,
+        "productId": 125097,
+        "title": "Emblem - Daretti, Scrap Savant // Thopter Double-Sided Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 125097; vendor number ['21 // 9'] is TCGplayer's double-sided or prefix convention for tc16 #21",
+      "sources": [
+        "TCGplayer, Emblem - Daretti, Scrap Savant // Thopter Double-Sided Token (125097): exact tc16 token/emblem match in group 1792 with vendor number ['21 // 9']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "89afdaa4-3555-4adf-b3c4-63f905710c76",
+      "setCode": "tddi",
+      "collectorNumber": "2",
+      "name": "Koth of the Hammer Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 367,
+        "productId": 78395,
+        "title": "Emblem - Koth of the Hammer",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 78395; vendor number ['E2'] is TCGplayer's double-sided or prefix convention for tddi #2",
+      "sources": [
+        "TCGplayer, Emblem - Koth of the Hammer (78395): exact tddi token/emblem match in group 367 with vendor number ['E2']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "c9ad6e7a-8ad8-4a35-b6c9-151720d88af9",
+      "setCode": "tddi",
+      "collectorNumber": "1",
+      "name": "Venser, the Sojourner Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 367,
+        "productId": 78396,
+        "title": "Emblem - Venser, the Sojourner",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 78396; vendor number ['E1'] is TCGplayer's double-sided or prefix convention for tddi #1",
+      "sources": [
+        "TCGplayer, Emblem - Venser, the Sojourner (78396): exact tddi token/emblem match in group 367 with vendor number ['E1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "cd8586f9-97e2-438d-b74f-1e53c811f314",
+      "setCode": "temn",
+      "collectorNumber": "CH1",
+      "name": "Eldritch Moon Checklist",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1790,
+        "productId": 120978,
+        "title": "Checklist Card - Eldritch Moon",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 120978; vendor number ['1'] is TCGplayer's double-sided or prefix convention for temn #CH1",
+      "sources": [
+        "TCGplayer, Checklist Card - Eldritch Moon (120978): exact temn token/emblem match in group 1790 with vendor number ['1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorMismatch",
+      "cardID": "887efa4e-f713-4165-a7e1-b0f00ac81784",
+      "setCode": "tgk1",
+      "collectorNumber": "2",
+      "name": "Soldier // Soldier",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2334,
+        "productId": 179404,
+        "title": "Soldier (002) // Goblin Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "keep vendor hold; Scryfall tgk1 #2 is Soldier // Soldier (Selesnya), while 179404 is Soldier (002) // Goblin Token (2 // 4, Boros)",
+      "sources": [
+        "Scryfall, Soldier // Soldier (TGK1 #2): 'Soldier // Soldier · GRN Guild Kit Tokens (TGK1) #2'",
+        "TCGplayer, Soldier (002) // Goblin Token (179404): '#:2 // 4 · Token Creature — Soldier // Token Creature — Goblin'"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Boros Soldier (002) // Goblin (179404) vs Selesnya Soldier // Soldier (TGK1 #2)"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "8360fc12-57c0-4701-8e19-0878ed5abb4f",
+      "setCode": "tmd1",
+      "collectorNumber": "4",
+      "name": "Elspeth, Knight-Errant Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 1346,
+        "productId": 83374,
+        "title": "Emblem - Elspeth, Knight-Errant // Soldier Double-Sided Token",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 83374; vendor number ['4 // 1'] is TCGplayer's double-sided or prefix convention for tmd1 #4",
+      "sources": [
+        "TCGplayer, Emblem - Elspeth, Knight-Errant // Soldier Double-Sided Token (83374): exact tmd1 token/emblem match in group 1346 with vendor number ['4 // 1']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "0aaa3cf1-b6ef-4067-aa25-e99cf3bd82a8",
+      "setCode": "tmed",
+      "collectorNumber": "W3",
+      "name": "Garruk, Apex Predator Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2444,
+        "productId": 190581,
+        "title": "Emblem - Garruk, Apex Predator",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 190581; vendor number ['3'] is TCGplayer's double-sided or prefix convention for tmed #W3",
+      "sources": [
+        "TCGplayer, Emblem - Garruk, Apex Predator (190581): exact tmed token/emblem match in group 2444 with vendor number ['3']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "18a2790c-0dcd-4564-bd5e-7d453d1c4edf",
+      "setCode": "tmed",
+      "collectorNumber": "G6",
+      "name": "Ral, Izzet Viceroy Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2326,
+        "productId": 177057,
+        "title": "Emblem - Ral, Izzet Viceroy",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 177057; vendor number ['6'] is TCGplayer's double-sided or prefix convention for tmed #G6",
+      "sources": [
+        "TCGplayer, Emblem - Ral, Izzet Viceroy (177057): exact tmed token/emblem match in group 2326 with vendor number ['6']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "3caeb24f-b4b3-4ede-9bee-4b4272b2bbcd",
+      "setCode": "tmed",
+      "collectorNumber": "G7",
+      "name": "Teferi, Hero of Dominaria Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2326,
+        "productId": 177061,
+        "title": "Emblem - Teferi, Hero of Dominaria",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 177061; vendor number ['7'] is TCGplayer's double-sided or prefix convention for tmed #G7",
+      "sources": [
+        "TCGplayer, Emblem - Teferi, Hero of Dominaria (177061): exact tmed token/emblem match in group 2326 with vendor number ['7']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "5a23656c-3af3-49e3-ad15-aa1056027df7",
+      "setCode": "tmed",
+      "collectorNumber": "G5",
+      "name": "Liliana, the Last Hope Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2326,
+        "productId": 177062,
+        "title": "Emblem - Liliana, the Last Hope",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 177062; vendor number ['5'] is TCGplayer's double-sided or prefix convention for tmed #G5",
+      "sources": [
+        "TCGplayer, Emblem - Liliana, the Last Hope (177062): exact tmed token/emblem match in group 2326 with vendor number ['5']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "6a62619f-a432-4314-b018-7eacda9252a7",
+      "setCode": "tmed",
+      "collectorNumber": "G4",
+      "name": "Elspeth, Knight-Errant Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2326,
+        "productId": 177059,
+        "title": "Emblem - Elspeth, Knight-Errant",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 177059; vendor number ['4'] is TCGplayer's double-sided or prefix convention for tmed #G4",
+      "sources": [
+        "TCGplayer, Emblem - Elspeth, Knight-Errant (177059): exact tmed token/emblem match in group 2326 with vendor number ['4']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "828f3798-a495-42f8-b989-97f0fe662326",
+      "setCode": "tmed",
+      "collectorNumber": "G8",
+      "name": "Vraska, Golgari Queen Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2326,
+        "productId": 177060,
+        "title": "Emblem - Vraska, Golgari Queen",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 177060; vendor number ['8'] is TCGplayer's double-sided or prefix convention for tmed #G8",
+      "sources": [
+        "TCGplayer, Emblem - Vraska, Golgari Queen (177060): exact tmed token/emblem match in group 2326 with vendor number ['8']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "a02ffa48-e414-493c-af51-1400913f8af4",
+      "setCode": "tmed",
+      "collectorNumber": "R4",
+      "name": "Jaya Ballard Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2386,
+        "productId": 184416,
+        "title": "Emblem - Jaya Ballard",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 184416; vendor number ['4'] is TCGplayer's double-sided or prefix convention for tmed #R4",
+      "sources": [
+        "TCGplayer, Emblem - Jaya Ballard (184416): exact tmed token/emblem match in group 2386 with vendor number ['4']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "a23051f6-b2e6-42b2-86ea-ed8535ba0922",
+      "setCode": "tmed",
+      "collectorNumber": "R5",
+      "name": "Tamiyo, the Moon Sage Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2386,
+        "productId": 184415,
+        "title": "Emblem - Tamiyo, the Moon Sage",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 184415; vendor number ['5'] is TCGplayer's double-sided or prefix convention for tmed #R5",
+      "sources": [
+        "TCGplayer, Emblem - Tamiyo, the Moon Sage (184415): exact tmed token/emblem match in group 2386 with vendor number ['5']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "bdc404cd-d518-41f7-858c-f1928e44a88c",
+      "setCode": "tmed",
+      "collectorNumber": "R3",
+      "name": "Domri, Chaos Bringer Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2386,
+        "productId": 184414,
+        "title": "Emblem - Domri, Chaos Bringer",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 184414; vendor number ['3'] is TCGplayer's double-sided or prefix convention for tmed #R3",
+      "sources": [
+        "TCGplayer, Emblem - Domri, Chaos Bringer (184414): exact tmed token/emblem match in group 2386 with vendor number ['3']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "vendorNumberAccepted",
+      "cardID": "c80136c2-7230-4fe5-b7dc-37ee32f1bd8e",
+      "setCode": "tmed",
+      "collectorNumber": "R2",
+      "name": "Dack Fayden Emblem",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2386,
+        "productId": 184412,
+        "title": "Emblem - Dack Fayden",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "accept exact token/emblem/checklist product 184412; vendor number ['2'] is TCGplayer's double-sided or prefix convention for tmed #R2",
+      "sources": [
+        "TCGplayer, Emblem - Dack Fayden (184412): exact tmed token/emblem match in group 2386 with vendor number ['2']"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "None; unique token/emblem product in set group"
+    },
+    {
+      "action": "hold",
+      "cardID": "37a9336b-c9ac-4548-9b40-28b218722732",
+      "setCode": "trk",
+      "collectorNumber": "566",
+      "name": "Mountain",
+      "slot": "foil|surgefoil",
+      "product": {
+        "groupId": 0,
+        "productId": 729670,
+        "title": "",
+        "lane": "Foil"
+      },
+      "captureCheck": "needsCapture:729670",
+      "change": "recheck product 729670 in 2026-12-19 capture (absent from 2026-12-03 capture)",
+      "sources": [
+        "Scryfall, Mountain (TRK #566): 'Star Trek (TRK) #566 · Common · English · Surgefoil.'"
+      ],
+      "confidence": "high",
+      "recommend": "hold",
+      "nameTraps": "Other TRK Mountain collector numbers"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "3d1b788e-c982-42f8-9076-20fccb820228",
+      "setCode": "plst",
+      "collectorNumber": "M3C-286",
+      "name": "Coalition Relic",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721454,
+        "title": "Coalition Relic (M3C)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Coalition Relic (PLST #M3C-286): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Coalition Relic (M3C) (721454): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #286 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-286 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "45e6f929-be9f-4b24-af3b-fae185693a4d",
+      "setCode": "plst",
+      "collectorNumber": "M3C-313",
+      "name": "Talisman of Progress",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721464,
+        "title": "Talisman of Progress",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Talisman of Progress (PLST #M3C-313): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Talisman of Progress (721464): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #313 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-313 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "513d6a59-77fd-4a97-82c3-beebc1e7946f",
+      "setCode": "plst",
+      "collectorNumber": "M3C-246",
+      "name": "Selvala, Heart of the Wilds",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 726620,
+        "title": "Selvala, Heart of the Wilds (M3C)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Selvala, Heart of the Wilds (PLST #M3C-246): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Selvala, Heart of the Wilds (M3C) (726620): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #246 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-246 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "a0eac775-5652-406e-9a06-8d20d693098c",
+      "setCode": "plst",
+      "collectorNumber": "M3C-315",
+      "name": "Wayfarer's Bauble",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721465,
+        "title": "Wayfarer's Bauble (M3C)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Wayfarer's Bauble (PLST #M3C-315): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Wayfarer's Bauble (M3C) (721465): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #315 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-315 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "fc57bd2a-785c-4025-b713-f07c204c68c0",
+      "setCode": "plst",
+      "collectorNumber": "M3C-300",
+      "name": "Mirage Mirror",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721458,
+        "title": "Mirage Mirror",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Mirage Mirror (PLST #M3C-300): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Mirage Mirror (721458): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #300 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-300 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "ef59fa4b-a116-431c-a946-31007f0f034d",
+      "setCode": "plst",
+      "collectorNumber": "M3C-409",
+      "name": "Yavimaya, Cradle of Growth",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721482,
+        "title": "Yavimaya, Cradle of Growth",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Yavimaya, Cradle of Growth (PLST #M3C-409): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Yavimaya, Cradle of Growth (721482): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #409 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-409 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "f8692db5-6f2d-4330-9e23-1c3246898a35",
+      "setCode": "plst",
+      "collectorNumber": "M3C-297",
+      "name": "Idol of Oblivion",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 710576,
+        "title": "Idol of Oblivion (M3C)",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Idol of Oblivion (PLST #M3C-297): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Idol of Oblivion (M3C) (710576): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #297 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-297 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "cac29a5e-7f06-4d9d-9ee8-14dd525e2c54",
+      "setCode": "plst",
+      "collectorNumber": "M3C-238",
+      "name": "Poison Dart Frog",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 727100,
+        "title": "Poison Dart Frog",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Poison Dart Frog (PLST #M3C-238): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Poison Dart Frog (727100): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #238 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-238 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "aeede3be-9191-4f74-81d8-f487b5658315",
+      "setCode": "plst",
+      "collectorNumber": "M3C-359",
+      "name": "Mystic Gate",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 721480,
+        "title": "Mystic Gate",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Mystic Gate (PLST #M3C-359): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Mystic Gate (721480): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #359 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-359 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "bf60850a-0390-475e-b23f-171632e09625",
+      "setCode": "plst",
+      "collectorNumber": "M3C-272",
+      "name": "Sire of Stagnation",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 2715,
+        "productId": 727016,
+        "title": "Sire of Stagnation",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous ripplefoil treatment; physical PLST Odds and Ends Secret Lair Commander Deck print is nonfoil only",
+      "sources": [
+        "mtg.wtf, Sire of Stagnation (PLST #M3C-272): 'Available only as nonfoil ... Odds and Ends (Secret Lair Drop Commander Deck)'",
+        "TCGplayer, Sire of Stagnation (727016): group 2715 The List Reprints, Normal lane only"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Parent M3C #272 Collector's Edition Ripple Foil vs nonfoil PLST #M3C-272 List reprint"
+    },
+    {
+      "action": "treatmentQualifier",
+      "cardID": "952d0fa0-86fe-4ddc-84e8-48dc96f9dcda",
+      "setCode": "tmsc",
+      "collectorNumber": "32",
+      "name": "Robot Hero",
+      "slot": "nonfoil",
+      "product": {
+        "groupId": 0,
+        "productId": 0,
+        "title": "",
+        "lane": "Normal"
+      },
+      "captureCheck": "yes",
+      "change": "remove erroneous surgefoil treatment from MagicTreatmentCatalog; TMSC #32 Robot Hero is Beginner Box nonfoil only",
+      "sources": [
+        "Wizards of the Coast, The Tokens of Marvel Super Heroes (2026-06-12): 'The Robot Hero token created by Iron Man, Tony Stark appears only in the Beginner Box.'"
+      ],
+      "confidence": "high",
+      "recommend": "apply",
+      "nameTraps": "Collector's Edition Commander surge foil tokens (Robot Hero is excluded; Beginner Box only)"
+    }
+  ],
+  "expected": {
+    "rowsClosing": [
+      "1956cebe-bb71-45cc-b4ff-72ee3bb95c81",
+      "67098362-47be-4c5d-8189-6bf4e6807f06",
+      "56c735c0-9346-431b-869f-3accfa193016",
+      "65195553-a7a0-414f-b945-25d93dc76395",
+      "110dd279-0aa1-43a7-a2de-42abde34220f",
+      "74f9c35d-1c6b-4cbe-a7e3-af7f56776496",
+      "91ae4a21-e22b-4c35-958a-722389e862d8",
+      "b167d4d1-e3ce-4bff-be4e-e184ffb99f7f",
+      "e126e30c-c770-4eea-a25d-758f120b6b1a",
+      "15425ce4-0541-460b-9d50-8de388837a34",
+      "31ab2c47-f9b9-4023-aa55-6657767a828a",
+      "38b3d0dc-aca3-484d-a7fa-e188bb217cad",
+      "6b622228-4ffe-4d05-ba2b-67c79bd34056",
+      "c7d83313-ca4d-441b-b540-d305e470fe7b",
+      "f630b943-4ca2-4168-8522-3fd2cfacab5a",
+      "f842e304-a488-401c-8762-005a8b3f7d94",
+      "4b236f7a-62b0-4605-9328-6994ca65909b",
+      "5c53bf06-f681-4d5c-b303-cc7c050f5b01",
+      "a121c039-ec93-4383-bdb5-bc7acf9e1a05",
+      "43a3cfba-50f5-4d8c-96dd-3c4a70cb36ee",
+      "4c29f6a1-42a5-433f-9c09-c160b096f8e1",
+      "ccdc8ec0-0c50-4eab-90b3-847498d1612c",
+      "0e5578f7-3b45-470d-a5b0-7a2c50b9a333",
+      "89afdaa4-3555-4adf-b3c4-63f905710c76",
+      "c9ad6e7a-8ad8-4a35-b6c9-151720d88af9",
+      "cd8586f9-97e2-438d-b74f-1e53c811f314",
+      "887efa4e-f713-4165-a7e1-b0f00ac81784",
+      "8360fc12-57c0-4701-8e19-0878ed5abb4f",
+      "0aaa3cf1-b6ef-4067-aa25-e99cf3bd82a8",
+      "18a2790c-0dcd-4564-bd5e-7d453d1c4edf",
+      "3caeb24f-b4b3-4ede-9bee-4b4272b2bbcd",
+      "5a23656c-3af3-49e3-ad15-aa1056027df7",
+      "6a62619f-a432-4314-b018-7eacda9252a7",
+      "828f3798-a495-42f8-b989-97f0fe662326",
+      "a02ffa48-e414-493c-af51-1400913f8af4",
+      "a23051f6-b2e6-42b2-86ea-ed8535ba0922",
+      "bdc404cd-d518-41f7-858c-f1928e44a88c",
+      "c80136c2-7230-4fe5-b7dc-37ee32f1bd8e",
+      "3d1b788e-c982-42f8-9076-20fccb820228",
+      "45e6f929-be9f-4b24-af3b-fae185693a4d",
+      "513d6a59-77fd-4a97-82c3-beebc1e7946f",
+      "a0eac775-5652-406e-9a06-8d20d693098c",
+      "fc57bd2a-785c-4025-b713-f07c204c68c0",
+      "ef59fa4b-a116-431c-a946-31007f0f034d",
+      "f8692db5-6f2d-4330-9e23-1c3246898a35",
+      "cac29a5e-7f06-4d9d-9ee8-14dd525e2c54",
+      "aeede3be-9191-4f74-81d8-f487b5658315",
+      "bf60850a-0390-475e-b23f-171632e09625",
+      "952d0fa0-86fe-4ddc-84e8-48dc96f9dcda"
+    ],
+    "setsCompleting": [],
+    "nothingElseChanges": true
+  }
+}

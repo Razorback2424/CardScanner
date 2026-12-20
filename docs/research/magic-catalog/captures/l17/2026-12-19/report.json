@@ -1,0 +1,33 @@
+{
+  "browseEnabled": false,
+  "cardCount": 1,
+  "cards": {
+    "d67c7d80-05c9-4bd3-9a8e-14dfe4c075cd": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gremlin // Energy Reserve",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 139859,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2087
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "l17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

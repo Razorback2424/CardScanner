@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "b9ab53af-749e-4559-85fa-f8d4181cf7da": {
+      "collectorNumber": "245★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dimir Guildmage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38419,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c62b3627-34d3-4c05-b479-c2cfbf3b8c91": {
+      "collectorNumber": "247★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gleancrawler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38380,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "prav",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

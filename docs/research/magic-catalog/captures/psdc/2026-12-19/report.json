@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "15c0c1eb-09ac-4d07-aeef-181af9f2a1ca": {
+      "collectorNumber": "102★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana of the Dark Realms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70710,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53ce8381-4cbb-4bf9-bdac-3b2375a46340": {
+      "collectorNumber": "132★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra, Pyromaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70709,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2ff8a87-b07d-436f-9e0b-86ef6aa918d2": {
+      "collectorNumber": "1★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ajani, Caller of the Pride",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70708,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca17ab95-2799-4822-a345-d81dc2c8dba9": {
+      "collectorNumber": "60★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, Memory Adept",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70707,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d61f670e-8e4c-493f-bef0-c4c7b0bcd288": {
+      "collectorNumber": "172★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Garruk, Caller of Beasts",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70711,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "psdc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

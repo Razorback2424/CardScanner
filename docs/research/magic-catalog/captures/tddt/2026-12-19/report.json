@@ -1,0 +1,63 @@
+{
+  "browseEnabled": false,
+  "cardCount": 3,
+  "cards": {
+    "159c6eb5-c6a8-4d11-8e09-0a5a3f04cd0e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 151977,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "353aaec9-79fb-4b83-b4f4-8c7dc2a6b1c1": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 151976,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae196fbc-c9ee-4dba-9eb3-52209908b898": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 151975,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2076
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tddt",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

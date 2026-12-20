@@ -1,0 +1,1559 @@
+{
+  "browseEnabled": true,
+  "cardCount": 98,
+  "cards": {
+    "010d1d16-4219-4445-b25b-6d133a4c469b": {
+      "collectorNumber": "94p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brass's Bounty",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 237358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b480b36-61b1-476c-a04c-37720fd35c05": {
+      "collectorNumber": "115p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Silverclad Ferocidons",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193363,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "10027c0a-7ee2-424f-a879-374d857ae359": {
+      "collectorNumber": "66s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dead Man's Chest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155935,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1008fb35-9e51-4e58-b698-3bb8dc5aad09": {
+      "collectorNumber": "86s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tetzimoc, Primal Death",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155971,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11ccbbb2-0631-4fdf-a1ed-06207c98ed85": {
+      "collectorNumber": "46s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Release to the Wind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155962,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1286b253-dacd-4e9c-a704-d21b4230a08e": {
+      "collectorNumber": "130s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ghalta, Primal Hunger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155942,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d98486a-bfbe-4144-b65c-c2e8e8e5a3ca": {
+      "collectorNumber": "150p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wayward Swordtooth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f5419d8-a8bb-4bb5-84b1-a5d977917b34": {
+      "collectorNumber": "127p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deeproot Elite",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "201b527a-f6a1-47af-95d0-a15d6c0d3107": {
+      "collectorNumber": "154s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Azor, the Lawbringer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155927,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23402650-7f1c-481f-b311-c8e6c40c6c95": {
+      "collectorNumber": "92p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blood Sun",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2344cba3-85ec-4fb1-9cfc-b4298aeb47ad": {
+      "collectorNumber": "100s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Etali, Primal Storm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155940,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27e508f2-5f4e-4d8c-8e72-b896d5e204ad": {
+      "collectorNumber": "31p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Admiral's Order",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28416303-b036-4fab-b8eb-f5754d4ff7dc": {
+      "collectorNumber": "130p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ghalta, Primal Hunger",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "284eccf9-957a-40a7-8f0a-7f71422055e1": {
+      "collectorNumber": "171p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Siegehorn Ceratops",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28e4b40f-4ce4-4d8b-96b1-35c6bac74fda": {
+      "collectorNumber": "147p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tendershoot Dryad",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "30d8237e-cec6-496b-93cb-7b522159fbaf": {
+      "collectorNumber": "86p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tetzimoc, Primal Death",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193357,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32067e8a-4d68-494c-95fa-6e8172496f0d": {
+      "collectorNumber": "121s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tilonalli's Summoner",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155973,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3304111e-4689-4dc8-b32b-9621087bbf1a": {
+      "collectorNumber": "136p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jadelight Ranger",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3581f83f-f757-468d-bb4d-17793ac666b3": {
+      "collectorNumber": "174p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zacama, Primal Calamity",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "358a3c0e-1ff3-4490-99d7-d1597b915ff0": {
+      "collectorNumber": "185s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arch of Orazca",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36da8a69-2547-4836-ac33-805306a7f3af": {
+      "collectorNumber": "111p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rekindling Phoenix",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193362,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3767d0d8-817b-4cc5-ac55-f5d5c61703fc": {
+      "collectorNumber": "45s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nezahal, Primal Tide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155952,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3effc85e-14e0-42b5-b730-f1594968ee06": {
+      "collectorNumber": "45p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nezahal, Primal Tide",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "402711d6-2010-4015-8f06-e1aad02ed556": {
+      "collectorNumber": "16s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Paladin of Atonement",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155954,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d171fae-6c67-401d-84af-322cb300a078": {
+      "collectorNumber": "176s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Azor's Gateway // Sanctum of the Sun",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155928,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e960e96-9044-41a5-807e-8a29b30ba828": {
+      "collectorNumber": "30s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zetalpa, Primal Dawn",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155983,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4fd4e6cf-73ef-4d0f-89a3-ddc14f055a33": {
+      "collectorNumber": "115s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silverclad Ferocidons",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155966,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53cfded0-ff53-49f6-85be-f8e9225a91fa": {
+      "collectorNumber": "144s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Polyraptor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155957,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56214360-6790-49a2-950c-5365b6a9b630": {
+      "collectorNumber": "186",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Evolving Wilds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 157850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e92b0d5-b171-4096-b1bb-65755db73b73": {
+      "collectorNumber": "180p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Immortal Sun",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f156bb8-11b2-4f56-9f48-31a5cdf04474": {
+      "collectorNumber": "92s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blood Sun",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155930,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6100ec8a-25d7-4f46-9b0b-1b160ddc3dd6": {
+      "collectorNumber": "111s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rekindling Phoenix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155961,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6645cfbc-a384-4f48-b4de-7ec0e889d387": {
+      "collectorNumber": "87s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tomb Robber",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155975,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6bd7af95-f5be-48a0-b9f3-b294045cc298": {
+      "collectorNumber": "103s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Form of the Dinosaur",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155941,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "720406ef-4460-475f-bbc1-491c8c48794e": {
+      "collectorNumber": "31s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Admiral's Order",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73060667-df78-4db7-a75e-9d3036010d39": {
+      "collectorNumber": "100★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Etali, Primal Storm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 173945,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77dab686-9e53-4bab-8851-e04d6e413206": {
+      "collectorNumber": "182p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Silent Gravestone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b597c97-dad9-4caf-adfc-b5a33dad9c8c": {
+      "collectorNumber": "179s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Golden Guardian // Gold-Forge Garrison",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155943,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c2ba82b-8bf5-49d2-a2e0-ee9fc0de7eb0": {
+      "collectorNumber": "18p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Radiant Destiny",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7cb5fc7e-5ac4-4245-9f88-3921ab5704b9": {
+      "collectorNumber": "29s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trapjaw Tyrant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155976,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ef0afd7-9746-4c5c-9c90-70aaeb6c3de2": {
+      "collectorNumber": "90p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Vona's Hunger",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "828e8abf-30bc-486b-a3fb-8a0a9c73eeb1": {
+      "collectorNumber": "166s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Profane Procession // Tomb of the Dusk Rose",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155958,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "82b6bcb6-110d-47ec-8d41-31c156a45a41": {
+      "collectorNumber": "160s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Journey to Eternity // Atzal, Cave of Eternity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155948,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84ce5147-c418-4b11-8a78-46bd0bdced8d": {
+      "collectorNumber": "77p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mastermind's Acquisition",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "853c8df2-75b2-403e-87a4-5e5aa43a31b8": {
+      "collectorNumber": "173s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Storm the Vault // Vault of Catlacan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155968,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a07e800-c3d8-4383-a1c5-31561b609622": {
+      "collectorNumber": "68s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dire Fleet Poisoner",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155938,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a57f003-d162-4ea7-880c-328413235fd4": {
+      "collectorNumber": "180s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Immortal Sun",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155972,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b15b721-f69f-464b-ab5b-68ca323615d3": {
+      "collectorNumber": "152s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angrath, the Flame-Chained",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b18133c-3522-4922-9a49-4bed75c5a51a": {
+      "collectorNumber": "151p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "World Shaper",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c9daefa-3716-4391-b95c-fc6f2abea56d": {
+      "collectorNumber": "24s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sphinx's Decree",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155990,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d4aa064-240f-4aea-97b7-b687e67b4cb9": {
+      "collectorNumber": "165s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Path of Mettle // Metzali, Tower of Triumph",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155956,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e2ac1bf-be41-4011-adc4-0398539386b4": {
+      "collectorNumber": "88p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Twilight Prophet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 213907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9093ef42-ab58-45b3-9dd5-a30baf20c46a": {
+      "collectorNumber": "158s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hadana's Climb // Winged Temple of Orazca",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155944,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "918b9b18-8da3-4cfa-90f7-f3271dfc49a3": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silvergill Adept",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "943c3b7d-d6f2-41ce-9980-d54827c6f26b": {
+      "collectorNumber": "185p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arch of Orazca",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94ff8403-67fe-4f5a-9a60-98d687bd3ef3": {
+      "collectorNumber": "51p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Seafloor Oracle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96f2b208-ea5e-42d2-ba7c-f7d41e9b0bc9": {
+      "collectorNumber": "42s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kumena's Awakening",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155950,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "974e0e45-4820-4e8d-b397-15eb09628e10": {
+      "collectorNumber": "88s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Twilight Prophet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155977,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99386fa2-2519-4560-80b7-f4721663dec3": {
+      "collectorNumber": "99s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dire Fleet Daredevil",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155937,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a3df66a-2332-4734-9236-23b0d3163569": {
+      "collectorNumber": "28s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Temple Altisaur",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155969,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9bdcc765-bb32-46bf-b2ab-3fd7b8ebf591": {
+      "collectorNumber": "60p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Warkite Marauder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fdb033d-3ce7-419f-a2be-76df80a841cd": {
+      "collectorNumber": "22s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Slaughter the Strong",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155967,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0009f87-532b-4b75-b9ce-fb9d93c7671f": {
+      "collectorNumber": "64s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Champion of Dusk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155933,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a16dbcb7-9cdb-463c-858a-510fed9e9b80": {
+      "collectorNumber": "59s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Timestream Navigator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155974,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a482fc37-70df-4565-a607-7192eeef86ee": {
+      "collectorNumber": "142p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path of Discovery",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a53cf129-3ab1-4106-9cef-ce76c5ffcc4f": {
+      "collectorNumber": "150s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wayward Swordtooth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155980,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7ef4fa8-76a9-4643-8823-cc7c7fada383": {
+      "collectorNumber": "33s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crafty Cutpurse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155934,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a838fba4-afe4-40d3-9466-05e384a28112": {
+      "collectorNumber": "174s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zacama, Primal Calamity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155982,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a907663c-d249-4b59-b6b8-44a10fa6fc40": {
+      "collectorNumber": "142s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Path of Discovery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155955,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab7c0987-8e84-44e2-b894-c36911bcff79": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brass's Bounty",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 157812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b05050d6-0893-493b-9d69-c6540cfcaca0": {
+      "collectorNumber": "151s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "World Shaper",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155981,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b259a0dd-9ffc-4eee-b67b-d68d06992a6f": {
+      "collectorNumber": "121p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tilonalli's Summoner",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193364,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b27c1231-b3cf-4dcb-ab32-4ffea5e36138": {
+      "collectorNumber": "30p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zetalpa, Primal Dawn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b57cd8bb-b35a-463e-b9b5-528762893b64": {
+      "collectorNumber": "157s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elenda, the Dusk Rose",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155939,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b70c0b83-47f9-4f29-93a9-61d616534452": {
+      "collectorNumber": "171s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Siegehorn Ceratops",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155964,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb8f2fbe-e4f2-45e7-8cd1-a20f59f1859f": {
+      "collectorNumber": "68p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dire Fleet Poisoner",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193353,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c11a7c2e-75e8-432e-84c4-df63e0df0981": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ghalta, Primal Hunger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155562,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c52e687d-cd81-458b-a0c2-3b77db2a8aa4": {
+      "collectorNumber": "18s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Radiant Destiny",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155960,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c60b7724-6333-42a0-9abb-12feea5f3cb1": {
+      "collectorNumber": "94s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brass's Bounty",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155931,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c66f8e05-06e4-4315-9ae4-1e9b52533da1": {
+      "collectorNumber": "60s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Warkite Marauder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155979,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c67d1402-6026-4aad-9f89-6c5828f8bde0": {
+      "collectorNumber": "177",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Captain's Hook",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 154730,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c80973f3-ee03-491d-9e91-d4bcca5667ef": {
+      "collectorNumber": "147s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tendershoot Dryad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155970,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c80bf440-ba93-4e72-bdf8-14d360e2d337": {
+      "collectorNumber": "162s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kumena, Tyrant of Orazca",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155949,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb75eabb-c366-48fa-9fb7-d3fb2d43a849": {
+      "collectorNumber": "167s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Protean Raider",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155959,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ccb6e7af-5317-4b7f-aaee-c6ea420d0431": {
+      "collectorNumber": "90s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vona's Hunger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155978,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d36d5b78-6d63-4666-a103-66c449d5f734": {
+      "collectorNumber": "40s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Induced Amnesia",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155946,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d56a9058-ab65-4023-baf8-4f199b8e56e4": {
+      "collectorNumber": "159s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Huatli, Radiant Champion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155945,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d734aa18-6efd-460e-93c8-03a30d6d019d": {
+      "collectorNumber": "177s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Captain's Hook",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9dc4cc4-19b2-43ae-a008-996184f67f90": {
+      "collectorNumber": "51s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Seafloor Oracle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155963,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbc08bf3-3af3-4d67-84eb-ecececd1a91e": {
+      "collectorNumber": "22p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Slaughter the Strong",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6c54914-885f-4c9f-a74d-e26aa3ce09f1": {
+      "collectorNumber": "77s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mastermind's Acquisition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155951,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e738223b-c685-40d7-a6e6-6417b1a65554": {
+      "collectorNumber": "175s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Awakened Amalgam",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e809730a-aa0e-4e15-9046-1da11f7832d6": {
+      "collectorNumber": "136s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jadelight Ranger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155947,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea584586-17b8-4bcb-b4b7-92ecdd57f81a": {
+      "collectorNumber": "182s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silent Gravestone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155965,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "efdf96d6-2428-4192-a904-300782e338af": {
+      "collectorNumber": "2s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bishop of Binding",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155929,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3f7fd09-e62b-45c7-a0df-c2e2d10eb96c": {
+      "collectorNumber": "127s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deeproot Elite",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155936,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f92e75f4-a892-4b71-a0cf-05fd7f0b2c4e": {
+      "collectorNumber": "100p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Etali, Primal Storm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa489267-6f8d-42ae-81ea-3a9d270bb64e": {
+      "collectorNumber": "99p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dire Fleet Daredevil",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193360,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    72,
+    92,
+    1874,
+    2045,
+    2087,
+    2156,
+    2477,
+    2643,
+    2802
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "prix",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

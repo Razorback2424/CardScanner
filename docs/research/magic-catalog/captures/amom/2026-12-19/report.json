@@ -1,0 +1,1233 @@
+{
+  "browseEnabled": false,
+  "cardCount": 81,
+  "cards": {
+    "066139cc-2b4b-4ae7-9da5-a2524a55c218": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ragavan, Nimble Pilferer // Ragavan, Nimble Pilferer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492420,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b290b7a-e5c4-4887-9a69-46cb006c93a3": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Tarkir // Invasion of Tarkir",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b29e988-cae2-4e96-b726-7166a94e3a92": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nezumi Informant // Nezumi Informant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b3f8794-958c-4304-bf0a-74542ea1369b": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Etali, Primal Conqueror // Etali, Primal Conqueror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492303,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d2fc1ee-ad0a-4060-88c8-01c5178bfdea": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Atris, Oracle of Half-Truths // Atris, Oracle of Half-Truths",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492429,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d89b9a5-7d98-447b-a187-a8ef027369da": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zada, Hedron Grinder // Zada, Hedron Grinder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11156d71-b4c4-48f7-9e4b-2c31a4c27b06": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mirrodin Avenged // Mirrodin Avenged",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11683aa0-dfcc-4f92-99d3-ef119cca2a3a": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hoarding Broodlord // Hoarding Broodlord",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492286,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "219773f1-65eb-45ef-a520-e67feef2e3f6": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Defiant Thundermaw // Defiant Thundermaw",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2629c656-2ab1-4634-9ac9-9ddd15a12001": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stoke the Flames // Stoke the Flames",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2709614c-9b08-4d5b-853a-a4d061d85d70": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Baral, Chief of Compliance // Baral, Chief of Compliance",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492403,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28fc27d1-51e2-45f7-95fb-a88a0e87a67a": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Imoti, Celebrant of Bounty // Imoti, Celebrant of Bounty",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f072b34-c74a-4238-984f-a2a26a37c2d7": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skyclave Invader // Skyclave Invader",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492271,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "30e92f24-6593-4756-a21b-60befff589f9": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bloodfell Caves // Bloodfell Caves",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32112556-b88f-4e05-9ae0-a45a20297c6a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Archangel Elspeth // Archangel Elspeth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492223,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32316153-e57b-45a2-a0fb-153426c5735e": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rankle and Torbran // Rankle and Torbran",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492394,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34626d08-cb6d-4667-8173-60a60b390537": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thalia, Guardian of Thraben // Thalia, Guardian of Thraben",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492401,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36e490fc-e527-4830-854e-49dd20288072": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drana and Linvala // Drana and Linvala",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b478289-7116-4f81-a799-b432d060218e": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Judith, the Scourge Diva // Judith, the Scourge Diva",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3cc17650-b177-4ab3-b441-0053daf070b1": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kogla and Yidaro // Kogla and Yidaro",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492389,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f478423-40a7-4cd7-ab8b-ed7b83a32f42": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Horobi, Death's Wail // Horobi, Death's Wail",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492411,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fa79310-ea64-4cef-a06e-f05d0adfb5fb": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Hope's Beacon // Chandra, Hope's Beacon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492301,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "444b50d5-5595-4aed-9047-770ce81aa736": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Etali, Primal Sickness // Etali, Primal Sickness",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "477786da-d6c8-4871-bfd3-63c778a0e8e4": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marshal of Zhalfir // Marshal of Zhalfir",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47809901-3c30-468c-9532-37285750c381": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rona, Herald of Invasion // Rona, Herald of Invasion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492265,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4aedd870-8435-41c4-8987-34092cb7de53": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Realmbreaker, the Invasion Tree // Realmbreaker, the Invasion Tree",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "51d81af9-5c07-491e-a27b-9b67b1f71496": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rona, Tolarian Obliterator // Rona, Tolarian Obliterator",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492268,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5206c94e-1af8-4b0b-8b9f-9c3a21a40748": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Collective Nightmare // Collective Nightmare",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492284,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a6aaf7b-4982-4259-9e91-828fb8f57faa": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ramosian Greatsword // Ramosian Greatsword",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61819d88-699e-4abe-9b90-861ff423abb4": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serra Faithkeeper // Serra Faithkeeper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492239,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6400f2e8-0099-4bf1-99cb-87f3b9212e98": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Moment of Truth // Moment of Truth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492254,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66377e30-cabc-47b9-b21c-7f93a6714d63": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Heliod, the Warped Eclipse // Heliod, the Warped Eclipse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492386,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "689a4424-9188-46b7-9fb4-7a799d3a26e0": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Atraxa, Praetors' Voice // Atraxa, Praetors' Voice",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492427,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69a4534e-5c50-43e7-9b85-0a3338f78a7f": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hidetsugu and Kairi // Hidetsugu and Kairi",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7262011a-cdf3-4785-a752-1031f641fdcf": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Borborygmos and Fblthp // Borborygmos and Fblthp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73a5af65-0d77-4f05-8a26-ed853e98ac78": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Kamigawa // Invasion of Kamigawa",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492250,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74a072a4-95e3-48d9-a313-4947d57985cf": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Dominaria // Invasion of Dominaria",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492236,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75b0b4ec-6085-4667-a92e-5c0158340348": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serpent-Blade Assailant // Serpent-Blade Assailant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "76005a95-c053-4157-9b1d-e51e04519adb": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Transcendent Message // Transcendent Message",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492275,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77a4a1a2-e4c8-40dd-83b8-3fa52345e854": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marchesa, Resolute Monarch // Marchesa, Resolute Monarch",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7943f31e-cded-41ee-ace4-bb42d243ac90": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Kaldheim // Invasion of Kaldheim",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492312,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79b5b8fe-13ac-4655-a990-1326c5400624": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Burning Sun's Fury // Burning Sun's Fury",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d1663d3-8eb1-4614-854a-722b60861ac8": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Eldraine // Invasion of Eldraine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7d1e12de-de62-4e13-ad1a-43ef80ff4322": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lurrus of the Dream-Den // Lurrus of the Dream-Den",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "824ccb71-524e-4ce8-9d29-d80d7f456a67": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marauding Dreadship // Marauding Dreadship",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "836ff6c2-53fb-481c-8cd7-c5dd3af56d09": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jin-Gitaxias // Jin-Gitaxias",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492253,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86f17ebc-7846-4d74-a3bb-879b2c3e9fb8": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Placid Rottentail // Placid Rottentail",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a30646c-8048-43ee-b6c9-bfd512c33877": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cut Short // Cut Short",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492227,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c46c778-02b0-415d-8993-885d77fbd65a": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wrenn and Realmbreaker // Wrenn and Realmbreaker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d13f2d2-a1c9-43e3-ab49-c4223691418f": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sigiled Sentinel // Sigiled Sentinel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492244,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "901793c6-54c3-4c64-84ce-01cb32a5a229": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Borborygmos and Fblthp // Borborygmos and Fblthp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "915069ed-7923-41ec-95c8-220c3e2d1faf": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Djeru and Hazoret // Djeru and Hazoret",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "918e29ec-e848-4dcb-bb36-16d67df0924b": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Yargle and Multani // Yargle and Multani",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92139850-57a9-437c-a09b-d9845e5f0c6d": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Omnath, Locus of All // Omnath, Locus of All",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d9caa28-6745-4eb7-aeec-62d5cbfd48d3": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Emry, Lurker of the Loch // Emry, Lurker of the Loch",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492405,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fc01b21-283e-45f1-ac4e-a7eebf4a0da8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Surge of Salvation // Surge of Salvation",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a09204f2-6559-4dfa-b143-fd62e9222f0e": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashen Reaper // Ashen Reaper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2ac2b39-16cc-4253-ae31-95919f8c9e20": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Storm the Seedcore // Storm the Seedcore",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a316875b-b73f-4db8-8ca7-ce8b6f6285f2": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Omnath, Locus of All // Omnath, Locus of All",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492363,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3f6e0b4-4f02-4264-b132-d341f988596b": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Captain Lannery Storm // Captain Lannery Storm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492417,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa61f2a6-c01a-4456-beb3-c49d4648dfdf": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Joyful Stormsculptor // Joyful Stormsculptor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afbe8c0d-397d-4d49-acea-581cbdebba5c": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Xerex Strobe-Knight // Xerex Strobe-Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492277,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b31de941-dcc4-4285-a4d5-491fadbe8ac3": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sheoldred // Sheoldred",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b48f2994-80de-49ea-9372-55c1c25afe71": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ayara, Furnace Queen // Ayara, Furnace Queen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4dd4923-6d81-4bb9-8b3e-5ee4c8679d6e": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zurgo and Ojutai // Zurgo and Ojutai",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492398,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6d2bd88-b315-44f8-862c-fb4d4c4beed7": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fynn, the Fangbearer // Fynn, the Fangbearer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492425,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b77f9993-94ad-4235-9285-7f18410ce3cc": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Quintorius, Loremaster // Quintorius, Loremaster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492392,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf09b0a9-ef9d-4bc0-b60f-9a4e23293f46": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skithiryx, the Blight Dragon // Skithiryx, the Blight Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492412,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1f8eeb7-afe6-49f9-90ab-77228822daec": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Arcavios // Invasion of Arcavios",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492247,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c946244a-9f94-4ae3-90c7-acfb24e47b50": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Botanical Brawler // Botanical Brawler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0e7fe91-4812-457b-ac86-f4177c92c6fd": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thalia and The Gitrog Monster // Thalia and The Gitrog Monster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492396,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d44e1ac2-7110-4d15-96e2-57779dc0ef78": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oculus Whelp // Oculus Whelp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492260,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dee623bf-e8d5-432b-a5c3-cc4bd415cc21": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Invasion of Pyrulea // Invasion of Pyrulea",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e265d76a-b428-48e7-87ca-0bd59ba38913": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elspeth's Smite // Elspeth's Smite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492234,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e46638aa-f3f7-4d47-8701-74d52199bee4": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Errant and Giada // Errant and Giada",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492385,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e608a351-e550-4a45-a049-ea00c1c52392": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Yargle, Glutton of Urborg // Yargle, Glutton of Urborg",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492414,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f07b436f-bde1-4f86-98a9-b8a9700cc376": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vertex Paladin // Vertex Paladin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492356,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0cc692c-b9fe-4100-b618-4ef45226c4a6": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ephara, Ever-Sheltering // Ephara, Ever-Sheltering",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9fb3d6f-4b0a-44a9-bf60-0a701a51e795": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elesh Norn // Elesh Norn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492229,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc7fd206-579d-4296-9fe0-4a561fda3c03": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Quintorius, Loremaster // Quintorius, Loremaster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc8385a8-1486-4bb0-8207-5f0157132f57": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Boon-Bringer Valkyrie // Boon-Bringer Valkyrie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 492226,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23102
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "amom",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

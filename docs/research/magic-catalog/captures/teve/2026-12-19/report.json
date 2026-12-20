@@ -1,0 +1,123 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "0788f7a4-793a-42f4-a7c9-05e4b4587897": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Worm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81748,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fc3a29a-280d-4f2c-9a01-8cfead75f583": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78568,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90f67615-8a09-4ab9-9927-899a15e72c03": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78572,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c48d8e99-a530-4eec-a938-254c98073975": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78571,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c702fc63-4a79-4c54-b22e-7e479b8354d2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78570,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d453ee89-6122-4d51-989c-e78b046a9de3": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78569,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e836db04-161c-4f4f-88d2-4271cec62008": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78573,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    39
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "teve",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

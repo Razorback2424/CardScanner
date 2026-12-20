@@ -1,0 +1,468 @@
+{
+  "browseEnabled": true,
+  "cardCount": 30,
+  "cards": {
+    "06c0c35d-a26e-473a-9206-8fbda7191700": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Entomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57248,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "116af68d-2f2a-454e-947a-ceeda00f5905": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57650,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ade106b-a96c-45cc-bedb-652646f7dd1a": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crystal Vein",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20326b65-8981-44ad-9738-d8246d1c60fd": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Verdant Force",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23d64aa6-b677-4292-9e24-7b239f0e5065": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Polluted Mire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57364,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d62a682-29b5-491e-97d1-86adb6d4d090": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57651,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "33a27556-5fb2-42de-ae41-31c6afd583d8": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dread Return",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "349e598a-aa12-44b7-b9de-067c9b85fcec": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crosis, the Purger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57247,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a05ab2e-22c4-4022-9514-11aa7e041027": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inkwell Leviathan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54aca743-cdc7-4e98-a91c-035591cd09f2": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Animate Dead",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57244,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56aece28-d590-44f5-90c0-98e8244bfc16": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sickening Dreams",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dbb2d73-ba3c-4266-8945-63629f932566": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reanimate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "706d0bdc-1122-4483-b243-3f011ef85598": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Buried Alive",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "751b406f-59cd-4059-9c2d-eb3ee8133444": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hidden Horror",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84d885c0-5271-4ba0-8d63-fa3f72693399": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Exhume",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57381,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8757d6f1-cc46-48f8-8371-558a5d8df3c3": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Faceless Butcher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e9c4341-18c6-4b1d-87bd-2f479d44914d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terastodon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93b057e4-1ef2-4ce0-a74b-899ff41ffd13": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ebon Stronghold",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57365,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97d7769d-a5e8-4fa1-8d55-0ed34cc65f0c": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blazing Archon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af440c35-c549-4532-8c8d-78d312f5f56f": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b662bca8-229e-4d25-b995-462176edbbf9": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cabal Therapy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b95c1f54-c605-451e-abc4-87cf0f2c5c39": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sphinx of the Steel Wind",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbf5d038-64ae-4c0b-aebe-03c8e7e00315": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57652,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3830844-fd4b-44af-b2b6-2ed523ac7863": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avatar of Woe",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de496c0a-5651-47db-916b-38107a7792b4": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Last Rites",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57379,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2709a7b-734e-45df-beb4-950b102d42e9": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zombie Infestation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e43bf79f-faea-4a35-8b3a-e282fc2f19af": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Putrid Imp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eaabc6e1-3b29-4301-97b7-a8392ae63f18": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diabolic Servitude",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2b09a90-5b41-464b-addf-ce46ee21a537": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Twisted Abomination",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f96c34c5-b676-47d6-ac83-01ba59c23bab": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57363,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    90
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pd3",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

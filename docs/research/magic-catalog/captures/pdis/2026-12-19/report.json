@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "48ccc561-5726-45df-b27a-e101ea9c0bac": {
+      "collectorNumber": "140★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avatar of Discord",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d35674a0-2704-46d0-8eba-dd06251abfea": {
+      "collectorNumber": "141★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Azorius Guildmage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38417,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdis",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

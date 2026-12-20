@@ -1,0 +1,318 @@
+{
+  "browseEnabled": false,
+  "cardCount": 20,
+  "cards": {
+    "1008e47a-a8c4-4f4f-8628-ac4b8f978dd0": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Faerie Spy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1935902c-d84f-496a-b9f1-f96d1f5e2b84": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d844ee2-20a0-4071-bc2c-4a58ab1dc07f": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thopter // Thopter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152591,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41fc8b22-f6fe-4853-b80a-64ab70a41f1d": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spirit // Spirit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152590,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44c65dfd-69be-4345-92e9-51a35a486f21": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153064,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b633d7b-6d61-4b1a-8d65-6e1f3d5ffba7": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rogue",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53500f0f-ef65-4534-a8db-80ce73030bc1": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Squirrel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153063,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a561f84-5696-44a5-8dc1-227af883341d": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zombie // Zombie",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152592,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d9e999f-7033-4ccd-933a-eac4105b3edc": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vampire // Vampire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "610def80-1303-488e-bfd9-4a27f031d20e": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Beast // Beast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152594,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6be4b0d5-b3f8-4a5d-8a38-eb0e1886f655": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70f1f745-9fc2-41a6-9d39-fb4964595cf5": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elemental // Elemental",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152596,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72b45263-d4e9-4a53-a78b-be651e18b615": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elemental // Elemental",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "80165be4-c6c8-4b22-b259-c64eb4b7fc95": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Storm Crow",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152431,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ce60642-e207-46e6-b198-d803ff3b47f4": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Saproling // Saproling",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b111525-0600-4bae-94a3-df8f9472388f": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clue // Clue",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152597,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af1a8115-127d-4268-a4d0-95360862e5fb": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brainiac",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153017,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4b44a88-85e8-4f82-8968-cf1352f0fb87": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goat",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbf33cc3-254f-4c5c-be22-3a2d96f29b80": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gnome",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 153066,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2235007-b02e-463b-95e1-a8bea74a0f9d": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angel // Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 152589,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2092
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tust",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

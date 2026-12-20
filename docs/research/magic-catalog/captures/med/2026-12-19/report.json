@@ -1,0 +1,380 @@
+{
+  "browseEnabled": true,
+  "cardCount": 24,
+  "cards": {
+    "071421ba-b54a-4510-9065-ace62368d3cb": {
+      "collectorNumber": "WS2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gideon Blackblade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188901,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0cd43687-0ae1-47e9-b0d6-2af56bdbe2e9": {
+      "collectorNumber": "RA1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karn, Scion of Urza",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183443,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d237175-0bda-44df-af32-ca963d0a0520": {
+      "collectorNumber": "RA2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tamiyo, the Moon Sage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183444,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "260ecd56-a86f-49e7-81e0-919231aa9945": {
+      "collectorNumber": "GR3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Daretti, Ingenious Iconoclast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c3d5102-c305-4461-8360-534aba0f5c02": {
+      "collectorNumber": "WS6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nicol Bolas, Dragon-God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "411e8228-b594-4af8-8008-c6c8c815d254": {
+      "collectorNumber": "WS1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ugin, the Spirit Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188898,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45f43bd0-d4d9-4a64-a829-f1ea3dfc9e90": {
+      "collectorNumber": "WS7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nahiri, the Harbinger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bd12cfd-7e99-4b6e-9e6a-05440594462a": {
+      "collectorNumber": "RA7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Domri, Chaos Bringer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183451,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5335ad67-5145-48f5-b5af-19996c4d11c0": {
+      "collectorNumber": "RA6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dack Fayden",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183448,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "543515aa-4b8c-437c-89aa-56dd57a4a6d5": {
+      "collectorNumber": "WS5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Garruk, Apex Predator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188903,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "596f6812-2cee-4f0b-b1e5-ddf1f57c3f95": {
+      "collectorNumber": "RA5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ajani, Mentor of Heroes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183447,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6052dc6a-8f70-4c3b-b111-b213c29a7a7f": {
+      "collectorNumber": "GR1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elspeth, Knight-Errant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "605a6165-bf78-486b-b186-6a55e0ffe28f": {
+      "collectorNumber": "GR4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nicol Bolas, Planeswalker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175247,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d0f3a05-7bd1-45f0-984e-670ef43554b7": {
+      "collectorNumber": "WS8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sarkhan Unbroken",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ffc77bf-21e7-4e1e-a635-d6b61213b3e1": {
+      "collectorNumber": "GR2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana, the Last Hope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175244,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "829e38d8-2421-4a16-9bbd-c3f9e927247b": {
+      "collectorNumber": "GR6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Teferi, Hero of Dominaria",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175242,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "963f641d-aabe-4432-87c5-d8cddf95d8d5": {
+      "collectorNumber": "GR8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vraska, Golgari Queen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 176849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5d1f66f-75b5-4a9b-8b98-f237f065de9c": {
+      "collectorNumber": "WS3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, the Mind Sculptor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188896,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab6ccbe1-937e-405b-afd5-333abfd5c6a5": {
+      "collectorNumber": "RA3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sorin Markov",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bfacd218-8854-436b-94df-e56256eeae64": {
+      "collectorNumber": "WS4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tezzeret the Seeker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 188902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dafb9f6b-0939-444b-b9b3-5437713e958d": {
+      "collectorNumber": "GR7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tezzeret, Agent of Bolas",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175243,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e360f0de-375e-4ba5-8f0c-0ee630b5b1a3": {
+      "collectorNumber": "RA8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kaya, Orzhov Usurper",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183452,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3e5c13e-2e85-4618-a349-1f79dc918390": {
+      "collectorNumber": "GR5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ral, Izzet Viceroy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4da5284-52a4-4999-9e95-9495cee5cade": {
+      "collectorNumber": "RA4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jaya Ballard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 183446,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2326,
+    2386,
+    2444
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "med",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

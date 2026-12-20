@@ -1,0 +1,78 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "13ff769b-455b-497a-afc4-d87e1ff7e33d": {
+      "collectorNumber": "248",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Evolving Wilds",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96439,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47202d15-cb80-496f-84fb-8e3998c3d27b": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon Fodder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96438,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "865d90ee-c436-47b0-a77b-d77043b9fe36": {
+      "collectorNumber": "187",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Foe-Razer Regent",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce134b85-2cbd-4dab-b233-040fd1f31765": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragonlord's Servant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96437,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1520
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ptkdf",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

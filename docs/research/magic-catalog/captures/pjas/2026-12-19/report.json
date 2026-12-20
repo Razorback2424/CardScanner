@@ -1,0 +1,116 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "08c7812a-99a1-46be-8729-08321e64ef6e": {
+      "collectorNumber": "1U06",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sakura-Tribe Elder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 503273,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a24a043-b8e4-42de-bfa4-e7e8bb9c473a": {
+      "collectorNumber": "2U07",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Whirling Dervish",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 452996,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 452996
+      }
+    },
+    "3f1b4646-7016-4b56-8b9a-fabf8624ec1a": {
+      "collectorNumber": "2U06",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shard Phoenix",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 503274,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 503274
+      }
+    },
+    "a8159908-afa4-499c-99af-c5efb4263077": {
+      "collectorNumber": "2U08",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elvish Champion",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 192935,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 192935
+      }
+    },
+    "c1e92953-a469-4aaa-92bf-7f7880487202": {
+      "collectorNumber": "1U08",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glorious Anthem",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cffcd230-6e01-45b0-91ac-fb8be99593ae": {
+      "collectorNumber": "1U07",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soltari Priest",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 110934,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 110934
+      }
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    61
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pjas",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "3313f4ea-1275-4835-b4ff-73d3601c04e1": {
+      "collectorNumber": "176★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Garruk's Horde",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48137,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "972fafa6-a001-4597-962b-1aed8e40adad": {
+      "collectorNumber": "82★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodlord of Vaasgoth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48143,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7c319cd-74ed-4ad8-ac0f-efb932bf5813": {
+      "collectorNumber": "126★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra's Phoenix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48146,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pm12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

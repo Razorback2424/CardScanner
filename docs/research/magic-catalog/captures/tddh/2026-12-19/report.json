@@ -1,0 +1,48 @@
+{
+  "browseEnabled": false,
+  "cardCount": 2,
+  "cards": {
+    "4fb8f4f1-6372-41ea-802c-4b952a78a08b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96c36884-df5e-435d-9473-65da550535fb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Griffin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78548,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    30
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tddh",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

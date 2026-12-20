@@ -1,0 +1,49 @@
+{
+  "browseEnabled": false,
+  "cardCount": 2,
+  "cards": {
+    "c18e2175-ec42-47f2-a40f-426ccaa1e89e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Garruk the Slayer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 91617,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f36559a1-6fe9-451f-b1a5-5baa9e9301fa": {
+      "collectorNumber": "T1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 91618,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    82,
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ppc1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

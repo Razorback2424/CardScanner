@@ -1,0 +1,3078 @@
+{
+  "browseEnabled": true,
+  "cardCount": 180,
+  "cards": {
+    "010abd40-3f9c-44bc-8570-d539750c3cd7": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eldrazi Temple",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641822,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "01539181-c6ee-49b3-9136-249712e30ef7": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scavenger Grounds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644822,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "016a3d0d-08f5-4352-97a2-262b802c46e2": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cascading Cataracts",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644806,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02a16e1e-1ea8-49af-9cde-2166134f7bdc": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bonders' Enclave",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 642774,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02c54350-36ad-4d09-9e01-a5ffc7fef54c": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stirring Wildwood",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643946,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "04dc507d-aaa9-4fdf-b844-b87f26cb8664": {
+      "collectorNumber": "174",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stirring Wildwood",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643959,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "06b24278-4d20-4d74-8be8-c8078e0a1873": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inventors' Fair",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "080edb03-932f-4e0f-a230-5c7794925017": {
+      "collectorNumber": "144",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Creeping Tar Pit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643940,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "08fb8639-a0bb-4ad7-86b0-46116a078556": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Needle Spires",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "095b2580-9f15-41eb-9f2f-bc5fd5889565": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystal Quarry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0aec35cb-aaa8-4952-b421-a8b6c26d5e74": {
+      "collectorNumber": "155",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643062,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "0c0b83b9-f6fd-4236-b96f-54c46b76be26": {
+      "collectorNumber": "147",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dust Bowl",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643646,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "0d79548c-bcef-46b5-929c-efbaf72cb29e": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Endless Sands",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0dcf26d2-4fe0-41cf-8fb9-cb2c529b109b": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blinkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641848,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "0e386ba8-3621-4e55-9326-e239341142ef": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Petrified Field",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644818,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f8a9286-17b7-4e21-8002-d5aceb007d9c": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blinkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "15229ac3-6466-43fd-b4ab-4bffeac4d76b": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Field",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643939,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "1617ef81-5815-47e1-9532-2af791bbd5b3": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Contested War Zone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "16d147fe-1411-4c46-9afd-6e2b7612c0a5": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sunken Citadel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643509,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "19082885-8180-430c-9c7a-e1d77f31f726": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Celestial Colonnade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641810,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a3b19c3-d532-4779-94b8-6393d0a02e67": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bonders' Enclave",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 642778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b9ac749-c642-47a1-bc23-281f505edff4": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Needle Spires",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643928,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1cb9aaeb-4996-4c21-969d-5861b05dc432": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cathedral of War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643933,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "1d503baa-c041-46b6-8589-5369b49dd3a3": {
+      "collectorNumber": "171",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reflecting Pool",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 642781,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "203ecf3d-2c29-43ff-8a48-d1ac89fce6b7": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dust Bowl",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20d6d27a-cc2f-4a08-a633-c2c8368dc17f": {
+      "collectorNumber": "149",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eldrazi Temple",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641863,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "229c383b-305b-44b1-ba0f-fbe95bbd633f": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "High Market",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2520c11e-5751-493e-bdae-defe2e05e448": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mystifying Maze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643657,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "263aac65-b18b-45ed-80c1-12428dfc5a4c": {
+      "collectorNumber": "160",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641867,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "26b000cd-3f1e-4a97-9a20-add9d98d17e4": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cathedral of War",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643919,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2801cfa4-7796-4d2b-997b-35e284c19c94": {
+      "collectorNumber": "166",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nesting Grounds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641868,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "2ac4ada1-1b60-49ec-b187-0b2844d5704f": {
+      "collectorNumber": "118",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mutavault",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638927,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "2aca34aa-f07a-4d91-8050-c2dbf036c4a3": {
+      "collectorNumber": "108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "High Market",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641853,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "2b4e8ad6-7a60-43d6-a402-c91284993c14": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reflecting Pool",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 642776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b4ee0e7-7528-4fdc-a768-055d2c097f05": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swarmyard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643670,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c8b3180-6e29-484a-95f1-3e75af2766d3": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ancient Tomb",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fd26d73-0aa4-4169-9a6a-522a5a9519c7": {
+      "collectorNumber": "128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shambling Vent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643945,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "320287cb-b612-469c-a9e8-ac0cb2d93676": {
+      "collectorNumber": "175",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643669,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "3283c6d2-7061-460f-9c2b-a362cd7085bf": {
+      "collectorNumber": "91",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Tomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643636,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "352b132b-7f97-46e3-8efd-238cb7f87b29": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nesting Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641804,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37d6d2c5-5cf7-4c31-ab5b-f1546532a22e": {
+      "collectorNumber": "139",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bonders' Enclave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 642779,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "38900352-9087-4842-9a99-aceb862e5d70": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grove of the Burnwillows",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643908,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3afebe8a-9f21-4260-8e93-1ab1dff13c09": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ancient Tomb",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3cfe344d-45e0-451b-8743-e4da125fdc24": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mutavault",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638928,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "3e8518fb-2233-4e88-b182-7ab93fba4a97": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mystifying Maze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643660,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "3f051a88-4708-4d78-809e-2fcd6fc39247": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Celestial Colonnade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641849,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "4069927a-1d3b-4ded-a012-eec8e7674ba6": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Meteor Crater",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643654,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41914164-311e-4f8d-b002-c0d313bf658b": {
+      "collectorNumber": "136",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Tomb",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643638,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "42cc38d7-04d7-4aac-a000-785a7177bc94": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Contested War Zone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644809,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42defc87-d1b2-4d7d-bf41-2d9b8f73364b": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wandering Fumarole",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643947,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "463d8132-fe98-4b71-b6a8-0feb4d40a391": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deserted Temple",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "490b5da5-99c3-4e16-85b8-49c52ff947d7": {
+      "collectorNumber": "117",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mirrorpool",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643942,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "49fec8b8-f418-40d7-9a81-0a1312db622b": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Creeping Tar Pit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643920,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bdcdc32-0e38-4b50-9120-defbc8b2b18f": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mystifying Maze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bdd6634-6de1-4938-9038-317c15c8bfc7": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terrain Generator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643676,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "4c65f0c0-e771-4236-a3aa-02a0104eb4bc": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4eb20a10-8b7e-4e4c-8258-029bd506ea0d": {
+      "collectorNumber": "105",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Endless Sands",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644810,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "50560bc8-b8e0-4fd9-a3be-05ad0ac0b661": {
+      "collectorNumber": "176",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sunken Citadel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643511,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "532231fb-607f-46a6-85eb-4736d3371964": {
+      "collectorNumber": "100",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crystal Quarry",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643640,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "53aed562-0963-438e-a3b7-e05f789c2c28": {
+      "collectorNumber": "173",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shambling Vent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643958,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "56c07e41-0835-42ef-a12a-5e45613d1474": {
+      "collectorNumber": "140",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cascading Cataracts",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644805,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "5766b7ed-eb92-4c53-a5ad-577b5466ff6f": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lavaclaw Reaches",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "582e10e0-2df9-4b8a-b2d9-9e5fa7c7b5d6": {
+      "collectorNumber": "158",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Field",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643953,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "5a5e0599-62b0-4063-9872-33d5add06754": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plaza of Heroes",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643663,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c29b036-2ece-4c85-a1e9-75e8fe40ce7b": {
+      "collectorNumber": "178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terrain Generator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643679,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "5d494275-299c-4221-8d9d-dc7ce6314261": {
+      "collectorNumber": "145",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crystal Quarry",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643642,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "61f91b79-c135-4de8-b7f8-2ad440b3a64d": {
+      "collectorNumber": "152",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grove of the Burnwillows",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643950,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "6215a662-b8bc-441d-89ef-3a2eb47582aa": {
+      "collectorNumber": "124",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Power Depot",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644819,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "62168ed0-57ef-4af1-bb6c-4ed52dc4aead": {
+      "collectorNumber": "165",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Needle Spires",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643956,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "62aa232c-6034-4417-95a6-77b3a81c505c": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643665,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62e5009c-01b8-482c-ae4e-03914b44101e": {
+      "collectorNumber": "101",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deserted Temple",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643935,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "648c4597-9270-44e5-a21d-ce5fafac00d7": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sunken Citadel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643510,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65e95088-de4d-4881-b907-c6b20062de7a": {
+      "collectorNumber": "146",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deserted Temple",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643949,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "68a19f91-82b2-4f60-94a1-911d817125a1": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blast Zone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644803,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "6a540810-83c0-40c0-846b-98241a3ed9c1": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blinkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641860,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "6c35a930-86ee-41bf-a287-30084b33c4a4": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643667,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c521e85-9b38-4c75-ac04-b6de0e36c36c": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inventors' Fair",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6cb11668-a672-4c12-a15f-96930cc3bd3b": {
+      "collectorNumber": "114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lumbering Falls",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643941,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "6d9b32b9-837f-438f-b0dd-1f8fb74b9e6b": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dust Bowl",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6eb39df3-d70a-4d7a-a0f4-d52d2504466b": {
+      "collectorNumber": "141",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cathedral of War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643948,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "6f80b450-70fe-4148-a7ce-1463c4c7b28c": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Echoing Deeps",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72164dfc-bc01-485d-8d1e-f88383e7ef37": {
+      "collectorNumber": "143",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Contested War Zone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644808,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "740eae1a-bfe0-4f3c-81e3-3fef962fa02d": {
+      "collectorNumber": "123",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plaza of Heroes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643662,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "75a02940-4930-4cd6-ba20-a88efd6e82ce": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blast Zone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75ea63a8-3046-4578-a190-72efa34f8d88": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stirring Wildwood",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "765fad0a-50fe-4e19-87a1-c3ec70937f61": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blinkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a524818-c35e-4205-82a2-3268ba4f67ca": {
+      "collectorNumber": "107",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grove of the Burnwillows",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643936,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "7e0ca89e-c677-46c1-a505-b50208736988": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reflecting Pool",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 642780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7eca11b2-6749-4ca2-9841-f3e3a25d031b": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mirrorpool",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643927,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f39bc7a-129e-4d52-8024-396c06906a45": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shambling Vent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f7903b2-b495-406d-ba7f-d65519d83b66": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raging Ravine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643929,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7fa037c9-2d43-480e-92b0-30ce24843ef3": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutavault",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 638926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "80b83d88-18cb-4e47-bc29-d07260ea689a": {
+      "collectorNumber": "153",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "High Market",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641866,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "80c235ae-8297-4860-babe-de4a9df48c58": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Gemstone Caverns",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641811,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8262562c-7328-47f8-8225-bf0613b7944e": {
+      "collectorNumber": "179",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thespian's Stage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641869,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "82c18acf-fb83-4045-89c6-6dcea1cc63b7": {
+      "collectorNumber": "156",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inventors' Fair",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644814,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "86068b79-0532-40b6-9ff1-1f15015739fd": {
+      "collectorNumber": "132",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swarmyard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643671,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "86bcfd8b-1ae5-4cc3-8cfa-908b2e2b5352": {
+      "collectorNumber": "120",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Needle Spires",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643943,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "89d53010-d85f-48e4-bf75-c02e8942f508": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wandering Fumarole",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643918,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "89f9ff89-2221-409e-b025-fa94dcbfecbc": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Echoing Deeps",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643648,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "8ecac908-4728-405f-9f94-7533a4cc1b6e": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643059,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "8eed8ea9-3035-4f3f-a6a9-bbfe0edbd382": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shambling Vent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643930,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "901e5800-9004-4219-bd16-59a7ff282cee": {
+      "collectorNumber": "115",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mana Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641854,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "901e9ec0-2584-4acd-ab43-378c7dde6da9": {
+      "collectorNumber": "137",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blast Zone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644802,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "90a28818-caed-45cf-a223-65de7aa1b536": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Petrified Field",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644816,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "91356a0f-3fe8-4d01-9fe0-ae8ef1437f2b": {
+      "collectorNumber": "95",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cascading Cataracts",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644804,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "930ff1c5-7f34-47b8-8e8b-720909cc6a69": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Gemstone Caverns",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641799,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93183338-d692-48d4-9549-164006ef776f": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eldrazi Temple",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641823,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "946f355a-f621-4571-8082-cebba73ebd1c": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gemstone Caverns",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641851,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "95957846-d24e-4d7e-acd3-23dc528e2af8": {
+      "collectorNumber": "116",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Meteor Crater",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643652,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "96df3087-45cd-47bc-a4b7-7c8b995b9ff6": {
+      "collectorNumber": "157",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lavaclaw Reaches",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643952,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "97b4d936-a7d6-4d43-87b5-0378f57e9e61": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Terrain Generator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643675,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d52ff66-d02d-482e-b6aa-ac78391d590b": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lavaclaw Reaches",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e1cc021-a41a-4969-a007-3cf88d7b8c8e": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lumbering Falls",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643922,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a03daca1-eb33-48a7-b5c1-fc4c524249c0": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deserted Temple",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0948c7e-b3ca-422d-ba04-94b907042566": {
+      "collectorNumber": "109",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hissing Quagmire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643937,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "a12a9d09-7b6a-4207-96db-0d968cbdc09c": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sunken Citadel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643508,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2184faf-6fa0-4d3c-b811-814beffe4320": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Creeping Tar Pit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643906,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a374b6ef-bd75-4eae-ac7a-09332b0a653d": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mana Confluence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3832d2f-57a3-4536-9b10-83d1b87260ee": {
+      "collectorNumber": "177",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swarmyard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643673,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "a43e99aa-e9eb-4cf7-bf0e-067b1aeb696f": {
+      "collectorNumber": "167",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Petrified Field",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644817,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "a74e587e-d79e-48e3-8902-b02352b22975": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stirring Wildwood",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643931,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8eaadbb-2f83-4fc5-8e69-5b31b48eb254": {
+      "collectorNumber": "151",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gemstone Caverns",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641864,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "aa31c7a0-2cb1-463b-97ce-6fa6fbd9167c": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Terrain Generator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643678,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa889b11-226a-4950-bea4-629aade6ad9c": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inkmoth Nexus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afc8d797-624b-48d9-8d67-3bd8e6e7d2ac": {
+      "collectorNumber": "126",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reflecting Pool",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 642777,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b13486fe-e5c7-47bf-abe7-d252fd4db459": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mutavault",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 638925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b160bd45-4174-4b4b-ad17-2a211df4aad8": {
+      "collectorNumber": "142",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Celestial Colonnade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641862,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b3cb3c82-ae92-4afe-bf30-bc9f8119a11e": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thespian's Stage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641859,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b43d9b73-73c1-4b23-be72-0924bae9b7b8": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bonders' Enclave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 642775,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b462bd2a-c49c-4f6d-9525-523c4510b40f": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Strip Mine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643666,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b50b1c57-b8c7-49f7-90e1-a6f30a18fa1d": {
+      "collectorNumber": "119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mystifying Maze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643658,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b583f66f-b87e-4bcf-aca4-7b41ff23ff20": {
+      "collectorNumber": "125",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raging Ravine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643944,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b6adb5b0-7c5b-4da3-9405-8cd3e69ffc19": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lotus Field",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b89155de-2fd1-4799-8571-c2d51be94c79": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Inventors' Fair",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644813,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "b8a61e4e-e51f-4175-be3a-1f71fefc966f": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Echoing Deeps",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643647,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbedda3e-8cdd-4c80-97ef-89046840555d": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hissing Quagmire",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc20f043-aec6-405f-aa85-57a16bb037f9": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nesting Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc835879-84e8-4670-a466-89f8876b871b": {
+      "collectorNumber": "172",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scavenger Grounds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644823,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "bce02db1-3a50-4ba8-a527-81d2bb3ddfcf": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Endless Sands",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be6c67b2-4142-4bb4-a707-6dba787f811e": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystal Quarry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bea9fa70-62d4-4afb-9317-8ee24914ffbd": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blast Zone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf41d9f3-4e77-4b93-b153-d0aeb01ac312": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Petrified Field",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c0faf723-a9b6-458c-bdd4-f6a1b9c2356c": {
+      "collectorNumber": "170",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raging Ravine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643957,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "c1394924-511a-43db-b9cd-5fb1b64c6597": {
+      "collectorNumber": "89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thespian's Stage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641825,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c287ec37-c54e-4df8-a7be-50d6c4ffc744": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Scavenger Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5653373-d4ed-4211-9393-c7839d2d0a73": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plaza of Heroes",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6b18511-a506-4067-bb8f-1790d59eb6b5": {
+      "collectorNumber": "154",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hissing Quagmire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643951,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "c7c5efdb-ba10-456d-9dc2-4ca6e3550108": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mana Confluence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9c2562f-21c1-4d61-a397-b8a44c517f56": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grove of the Burnwillows",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca355f8f-c0a1-45e1-8c55-8a540046effc": {
+      "collectorNumber": "159",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lumbering Falls",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643954,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "ca60d7c8-4ceb-46c8-85be-30ba5879b130": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Celestial Colonnade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641797,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc67cb3d-76ae-4394-9f45-41865b12edf5": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Meteor Crater",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643651,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d354fa5b-b216-4037-b7e0-0e4736b8d3cf": {
+      "collectorNumber": "121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nesting Grounds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641858,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "d379494b-427a-4e1b-8268-7223a45c418c": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wandering Fumarole",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643932,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6ca2f32-dd29-4fd5-9d36-253209230ebd": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cathedral of War",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643905,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d75fb845-e000-4f5d-9546-1fd610726aa2": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lumbering Falls",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643912,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d87b5888-554a-4940-ac3b-a675cfa0bb6f": {
+      "collectorNumber": "168",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plaza of Heroes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643664,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "d9bb686f-d66d-4de3-9497-a7d23d5c87b7": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hissing Quagmire",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643909,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc03cbbf-6157-48ee-9687-c91513a95f18": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thespian's Stage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e19af63c-41b9-4808-a4dc-2910e088f3d7": {
+      "collectorNumber": "169",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Power Depot",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644820,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "e1c760a9-55ef-417d-9dc6-ef96fdc7c5d5": {
+      "collectorNumber": "102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dust Bowl",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643644,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "e1d41bbc-a1e6-4706-99cd-99113db258a2": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Contested War Zone",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644807,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "e2fdbc99-7696-434e-bbc5-366393ea7f04": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lotus Field",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e65fa513-c449-4107-a44d-a4748f1ffd9f": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eldrazi Temple",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 641850,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "e90fadb8-0400-493c-a443-122e1c9764b8": {
+      "collectorNumber": "99",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Creeping Tar Pit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643934,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "ea5314a6-244b-4375-9965-c7ea93f4d52f": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Power Depot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ead69420-a4c8-47f5-8d2d-f433e919dfa6": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mirrorpool",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643955,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "ed878350-ebc3-419b-9dd9-384e44906569": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Raging Ravine",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643915,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eebffbb3-5421-40e4-af92-999d8eb504f4": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mirrorpool",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643913,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef2082bd-eab7-4fe7-9b54-b9c3cc85405e": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swarmyard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 643672,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4d42fb7-9946-4608-83d8-b9f8adfaf3da": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "High Market",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 641815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f74406a2-61f5-4ee4-bfea-8ba74f186e91": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cascading Cataracts",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fadc0fff-ab1c-4ad4-80ea-8bf903b94cf2": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Scavenger Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb829d70-c903-4d99-a72e-900e4058b3a4": {
+      "collectorNumber": "112",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lavaclaw Reaches",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643938,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "fc05bc6b-6aa2-47c2-a1e1-f2fb5a236d5a": {
+      "collectorNumber": "150",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Endless Sands",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 644811,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "fc537de2-a40e-4544-b499-87d558683bd4": {
+      "collectorNumber": "180",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wandering Fumarole",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643960,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "fcf5ef87-99f8-4235-94cc-0ef1faf69971": {
+      "collectorNumber": "148",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Echoing Deeps",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643650,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    },
+    "feaffb58-26e0-4f14-80af-681b785bb059": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Power Depot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 644792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fff60007-e50a-4f20-a98c-165f426505a8": {
+      "collectorNumber": "161",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Meteor Crater",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 643655,
+      "qualifiers": {},
+      "treatments": [
+        "galaxyfoil"
+      ]
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24361
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "eos",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

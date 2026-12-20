@@ -1,0 +1,5274 @@
+{
+  "browseEnabled": true,
+  "cardCount": 317,
+  "cards": {
+    "006b8547-1427-4aa2-88e4-e82b0ff4bb6d": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Heartbeat of Spring",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661984,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "00cc4de5-f9b2-4a46-a410-b39446a9eaee": {
+      "collectorNumber": "121",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lost in Memories",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662412,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "02d07692-9a18-434a-876f-7311349178c2": {
+      "collectorNumber": "180",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Katara, Waterbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "039cb105-f8f7-4d04-a137-34b13491ee9a": {
+      "collectorNumber": "219",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sokka, Wolf Cove's Protector",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "052c27d2-1aa4-44be-b0eb-39f413a7205d": {
+      "collectorNumber": "140",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kyoshi Warrior Exemplars",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662408,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0568f28f-e830-4a7a-91d3-43e78bb86c8f": {
+      "collectorNumber": "228",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Elephant-Rat",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649497,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05a50445-6d0f-423d-b27b-b2b0611f85d5": {
+      "collectorNumber": "250",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eel-Hounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "06221eef-465c-467f-9cb5-d59529bff56f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Three Dreams",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "068bbaea-874c-4f02-8188-9a15f3cd9cb9": {
+      "collectorNumber": "295",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0760068d-71c2-4b38-9f66-4454875de27e": {
+      "collectorNumber": "305",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Enlightened Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662388,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07ec5941-203a-4f6d-b5fa-3054050990ee": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Training Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "083f501f-13f4-415b-b46b-4a365007a19a": {
+      "collectorNumber": "284",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Run Amok",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662307,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0992a8a7-e992-4fbd-bafd-e28761d2f677": {
+      "collectorNumber": "108",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lo and Li, Royal Advisors",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662446,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "09af9bc0-1c73-4d16-8116-b76ad23c6b8f": {
+      "collectorNumber": "170",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Suspicious Bookcase",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662399,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "09c224c7-418d-4b64-9d56-a87e4ff631ab": {
+      "collectorNumber": "56",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dark Depths",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660539,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a527dbe-4d9e-4fd3-a875-b9aabefe01fe": {
+      "collectorNumber": "313",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Obscuring Haze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662429,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d6d68fd-59a3-4893-b804-e08c48b8d104": {
+      "collectorNumber": "172",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jet, Rebel Leader",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0dbb9439-6a4c-482a-83e7-5d6aa80d0cbd": {
+      "collectorNumber": "266",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aang's Defense",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0ef9c823-3810-4e1f-8bb4-aba59e29c111": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Intruder Alarm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662757,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "10dc44c7-634f-4210-9c22-ce9e8860568b": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Toucan-Puffin",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11113a97-a632-4a96-acb9-9505e770bc0c": {
+      "collectorNumber": "193",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fang, Roku's Companion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1126b572-1cac-44aa-8fec-e2c72a9fea47": {
+      "collectorNumber": "242",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Loyal Fire Sage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649567,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "119d4579-26e6-4985-b232-40d11d60fd96": {
+      "collectorNumber": "77",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inspired Insurgent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1280d51a-f4a9-4021-b229-8d9af701318c": {
+      "collectorNumber": "115",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fang, Roku's Companion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660566,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "137f41ee-e6a8-4e84-8d43-9e6fa269f31f": {
+      "collectorNumber": "292",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "144d5261-ee05-4b7f-ba9d-68aefbdab48e": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Diresight",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662457,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "15564a92-7980-438e-b4cb-8ffb50fb6393": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cityscape Leveler",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662038,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1897db0c-db6d-4018-bf2a-9221bb0d6e61": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Art of Tea",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662379,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18e539c8-f0c5-4715-97a5-b060d996eef2": {
+      "collectorNumber": "75",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Air Nomad Student",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c2e1d6d-e7c3-4dd4-b8e1-cd89c28afa3a": {
+      "collectorNumber": "94",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nightmares and Daydreams",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662442,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c4d0743-0f3b-492e-82a5-725dc6d3b582": {
+      "collectorNumber": "306",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Flawless Maneuver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662391,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c5ae0d3-26e4-4d10-85ae-0578cf90eead": {
+      "collectorNumber": "214",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Appa, Aang's Companion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ca86e9b-93af-461a-b69d-799711afddb8": {
+      "collectorNumber": "296",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ce491a2-bb43-48fc-acc7-273bc7f418d5": {
+      "collectorNumber": "217",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Momo, Rambunctious Rascal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d470cfd-1964-4800-957c-f9625f2258ea": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brought Back",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d5a5e01-bfe1-474a-82b7-4b4981c3b2f4": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Volcanic Torrent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662541,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ebccc72-45d3-441c-9680-704f9f61ce67": {
+      "collectorNumber": "95",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Princess Yue",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662447,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ee4bc92-1101-4652-be27-65450abebf00": {
+      "collectorNumber": "240",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Iroh, Firebending Instructor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f068ce9-f4c2-4d40-bfa3-7f21f6d3b0b7": {
+      "collectorNumber": "249",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "laneOverride": {
+        "batch": "extra-market-lanes-20261219",
+        "ignoredExtraMarketLane": "Normal",
+        "productID": 662789,
+        "reason": "phantomMarketLane"
+      },
+      "name": "Earthbending Student",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "201776a8-db41-4afe-a417-7e4d1d5d05d9": {
+      "collectorNumber": "178",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Blue Spirit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662478,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "202ae1e5-df13-4a6f-9202-6a2573809f73": {
+      "collectorNumber": "262",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thriving Heath",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662986,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2149962b-1611-4841-8288-a168a6b4a977": {
+      "collectorNumber": "197",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reckless Blaze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662501,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2172e69c-3079-42d0-9bda-691571eb87fa": {
+      "collectorNumber": "192",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chong and Lily, Nomads",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662494,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2246c098-1071-4cc3-a60a-802406e2827b": {
+      "collectorNumber": "257",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Feed the Swarm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649498,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22ca9f67-0097-4ff9-9246-fce61eab13d4": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Captain Sisay",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662406,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22d1b078-9175-45ab-8fbe-ed4af2abde1f": {
+      "collectorNumber": "145",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Toph, Earthbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660581,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24ca6ca8-e239-4fe5-8711-24098b74e2fe": {
+      "collectorNumber": "252",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hippo-Cows",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649598,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "253266de-0eeb-46c7-9912-145586661fc4": {
+      "collectorNumber": "126",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Storm of Memories",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662389,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2555ec7b-5cc2-4ffd-9344-6368019feff9": {
+      "collectorNumber": "168",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Inspiring Call",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2558ce86-ee30-4075-b991-bfb5f7513a5e": {
+      "collectorNumber": "137",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystalline Armor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662398,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25b26103-d7f4-43c4-976f-f061476b11bc": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Koma, Cosmos Serpent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662033,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26f073a7-e4a7-4b2a-a768-f649fe337f2d": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rending Volley",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662032,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2751062e-ffe8-4e33-912c-5dfc334290e2": {
+      "collectorNumber": "196",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Overwhelming Victory",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662499,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "278605d1-7e33-4949-9688-7a89571ce562": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Eladamri's Call",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660612,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28494ff6-efb7-4d3b-a7b3-21425df80490": {
+      "collectorNumber": "253",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Match the Odds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649600,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "29267b6b-e0d9-4514-8932-16bf8e6db3bb": {
+      "collectorNumber": "169",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Many Partings",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662426,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2a2330fa-a1e1-41d9-bb7b-8aa9b03a0543": {
+      "collectorNumber": "246",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zuko, Avatar Hunter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ad14406-4504-4951-83f0-82c298964d6c": {
+      "collectorNumber": "158",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dramatic Reversal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662463,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c19acaa-29c2-4c73-a323-88051dba1bae": {
+      "collectorNumber": "173",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Monk Gyatso",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662356,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c348122-37e0-443b-861d-ccf2837ce7a3": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Katara, Waterbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 648689,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f05ea5f-891e-4a66-82db-3ffb17efd002": {
+      "collectorNumber": "303",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662327,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f1cae39-6120-4630-83c6-9ededc96308c": {
+      "collectorNumber": "198",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Smellerbee, Rebel Fighter",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662503,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f472af3-0449-45be-b7d5-f13848f345c3": {
+      "collectorNumber": "204",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystalline Armor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662510,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fcfb238-121c-46b8-a4a9-1b45b4dbb4a0": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokka, Swordmaster",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660502,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fea0356-6684-4730-9eb4-0262856bc1f9": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Cabbage Merchant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 648732,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3065a184-58f8-43d4-9d9f-ed0f266ec8c9": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Clone",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "30c055b8-a332-4c4b-86e3-86b8bf085e29": {
+      "collectorNumber": "201",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Avatar Kyoshi, Earthbender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32d4a2b1-5f39-49a2-b067-e74d2dc31b30": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bison Whistle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "33113622-b3b3-4edd-94cb-821575f1fa74": {
+      "collectorNumber": "202",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bison Whistle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662508,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "332914f3-9c79-4f76-882e-f72e42681d21": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dutiful Knowledge Seeker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662439,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "334d02cb-3a9c-4f1b-b6da-5ac4b1bef471": {
+      "collectorNumber": "86",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tale of Momo",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "33ace025-c949-482d-bb6a-b3ad13bc981c": {
+      "collectorNumber": "309",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Deadly Rollick",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662459,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "344e6464-62a0-4766-b9cc-af719e3e211d": {
+      "collectorNumber": "290",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3455d55e-aef5-4eb1-bcd9-1ff9d1ab3698": {
+      "collectorNumber": "105",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Occupation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662443,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3489930a-208d-4bb2-b200-58a0dd4f6e81": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokka's Sword Training",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662362,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3644d39d-16ea-419b-8602-83853478e623": {
+      "collectorNumber": "191",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Avatar Roku, Firebender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "365e5205-ce45-4c97-8a06-6d06e4f8fd72": {
+      "collectorNumber": "175",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Suki, Kyoshi Captain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "365fa3f6-a210-4342-9413-fcb7812ff4f4": {
+      "collectorNumber": "150",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zuko, Seeking Honor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3682f6c9-3f24-478f-abed-2583ea686457": {
+      "collectorNumber": "280",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fire Nation Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662303,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37599371-29e6-4fae-a236-6a566bfeeff7": {
+      "collectorNumber": "279",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Explosive Shot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662301,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37afa6fb-cb57-4ba7-ab77-1a40ad14db5b": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Insurrection",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662360,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3912c5c8-3b80-4e92-abc2-eb482e49e9b1": {
+      "collectorNumber": "304",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3959cf4e-57a5-4355-9837-56f70b321874": {
+      "collectorNumber": "288",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zuko's Offense",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662311,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39e88a59-9aa5-40c6-8b27-275ec51aa21a": {
+      "collectorNumber": "206",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Master's Guidance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662512,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a144e7f-e0f7-4346-a4e8-f4a358c3b4a9": {
+      "collectorNumber": "226",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Turtle-Seals",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649379,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a2f358d-93a9-4cd7-a846-3cc55042e4fe": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Empty City Ruse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3bce6015-a7df-43d4-849b-0f306d501658": {
+      "collectorNumber": "312",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gamble",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662432,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3c3d9916-76c4-425a-a215-6226d0921f0b": {
+      "collectorNumber": "156",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Coastal Piracy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662460,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d609e89-cbb0-4715-bfcc-d4cbf1c303f9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Release to Memory",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660501,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3dd36ba1-4f96-415a-90ec-1d9e5e355eb9": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Meteorite",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662540,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e1b9878-62b4-45eb-943e-0230a6e78764": {
+      "collectorNumber": "102",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dai Li Censor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662440,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e58decb-b5f8-4bbb-8054-3db3b2073466": {
+      "collectorNumber": "185",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desperate Plea",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662485,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4144eca9-13c0-41a7-810b-8f30813945d0": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Moku, Meandering Drummer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662400,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42506388-0cde-413c-9fd3-b2a6f656ecfe": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Visions of Beyond",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662435,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42543a13-c83f-4f94-b3f2-73c948c2b3ac": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prosperity",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "430564c9-1cb7-4f46-8737-d5f78745846d": {
+      "collectorNumber": "291",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662315,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44bd7972-c32b-4c39-9be9-5f81918786b7": {
+      "collectorNumber": "281",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fire Nation's Conquest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662304,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45834bc6-be8d-4064-930d-efc73cf3c64d": {
+      "collectorNumber": "153",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Duelist's Heritage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "485eef24-d27d-4d87-8cbd-ab59639d4351": {
+      "collectorNumber": "205",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hei Bai, Forest Guardian",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "496a4fa5-b3e5-4020-b432-6d353095aa33": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zuko, Firebending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660567,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "498b0bff-28f2-458f-844b-13814cfa8b14": {
+      "collectorNumber": "123",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Overwhelming Victory",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662392,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49ae7f36-4b37-415e-ab39-5fa1e3f2e3e9": {
+      "collectorNumber": "220",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tundra Wall",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a08c7c4-d20f-4c5b-a308-b8c84c9030a9": {
+      "collectorNumber": "230",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Sentinels",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649500,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b3b0ca4-0ee2-461c-811f-ce51ea12366c": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fevered Visions",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662834,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b50fe92-e596-4949-929b-54ae25a7992c": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mai and Zuko",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660707,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ba5e3b0-98df-40cc-96a3-0a87c3d39b99": {
+      "collectorNumber": "261",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thriving Grove",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662985,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ba682a6-1045-4ed6-ae95-bd5af8bd7224": {
+      "collectorNumber": "236",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Explosive Shot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e2ed002-abef-439f-b0ac-7f06d6843151": {
+      "collectorNumber": "190",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nyla, Shirshu Sleuth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662493,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e68d1fb-0330-4427-9104-0eedc7cceec9": {
+      "collectorNumber": "187",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Occupation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662488,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f28e706-c488-4525-ad8a-977a5fa77f80": {
+      "collectorNumber": "157",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Consider",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662462,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50a22ad6-d2a4-48a6-91c9-147c946a60a5": {
+      "collectorNumber": "146",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aang, A Lot to Learn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662417,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "51bb9dee-0246-41f7-bcc6-e402ebc2b701": {
+      "collectorNumber": "301",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662325,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "528531e8-4574-4dd5-aa4e-d31ce0f4eb5c": {
+      "collectorNumber": "264",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thriving Moor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662988,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53220651-7ee9-476d-ab2a-299ba0b3b34e": {
+      "collectorNumber": "176",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tale of Momo",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "541785d2-e9c6-4434-94b5-e84ff6845a11": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cruel Tutor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660529,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54ec5233-6b27-4655-b68c-4c1aaf64d89b": {
+      "collectorNumber": "114",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deer-Dog",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662421,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "55724dab-93c8-4a7f-89c2-13e94820635b": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Uncle's Musings",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660704,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58e59eba-3cf5-4ebe-8bc1-28568921650b": {
+      "collectorNumber": "238",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fire Nation Soldier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a7f5e2d-bf26-401c-8ca1-1772f1ef8a2d": {
+      "collectorNumber": "207",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tale of Katara and Toph",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662515,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5aef6ece-929b-4636-b32e-58f91741b869": {
+      "collectorNumber": "125",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Smellerbee, Rebel Fighter",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ce9ea15-6ec0-4044-a130-8e75f4d32ebb": {
+      "collectorNumber": "275",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tundra Wall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dbb0c4b-c5f1-4860-aa2c-8ee55a7564e8": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Black Sun's Zenith",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e861bb6-0841-4a84-9d65-1d45ea87e90d": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Great Henge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660577,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5ebfcdf7-44a9-4b8c-afba-ad2d2d8edc24": {
+      "collectorNumber": "184",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Azula, Ruthless Firebender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662759,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "63918f55-e676-4695-b5cf-77bb8efa6ead": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fervor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "642e1b90-c240-44fe-82b2-7522026224ae": {
+      "collectorNumber": "211",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aang's Defense",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6466873b-c1a5-4614-9409-a448221e06f1": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Searing Blood",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662031,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65ffb473-0a11-44c2-9311-f39d69eef713": {
+      "collectorNumber": "203",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Cabbage Merchant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "686e3587-6f0a-4648-99e0-3dae9cdda3de": {
+      "collectorNumber": "107",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Giant Fly",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6881d7c8-5bb7-4f8c-9f03-50fb1309d9c8": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lightning Bolt",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6969b172-8c86-4c2e-95a6-7b23e6f2092f": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Heroic Intervention",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660578,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a0460f9-9097-4276-a55d-23c491c32bd5": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mirrorwing Dragon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660771,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c382c6a-ec47-4b8d-8ad4-cfc935765742": {
+      "collectorNumber": "260",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thriving Bluff",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662984,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6cf1c3d5-3fae-4a43-81c8-c823d2755b99": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chong and Lily, Nomads",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d895646-a677-44af-868f-6e5711cb3ae7": {
+      "collectorNumber": "183",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Waterbender's Restoration",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662484,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6dc0c976-26d2-40c9-a571-c370e9139d1d": {
+      "collectorNumber": "152",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cloudshift",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e359c40-0175-48dd-9b4a-f416302210e8": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Imprisoned in the Moon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661991,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e593b9b-a584-48cd-8b92-b65c3eee0b80": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Agent of Treachery",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660702,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ea94d38-d99a-4668-adb4-5f60724ca484": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Noxious Gearhulk",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662756,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6edb20a3-31f5-4bf9-a5e3-943d8d5a1def": {
+      "collectorNumber": "167",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Descendants' Path",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ee743f6-0c8b-4fbc-a0ef-0b9933b77617": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pipsqueak, Rebel Strongarm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6eebedac-4b53-4b4f-a96b-a5a804b90a83": {
+      "collectorNumber": "270",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Momo, Rambunctious Rascal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fcab890-2ab0-4ab3-a8bb-884c836a253e": {
+      "collectorNumber": "111",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Scarring Memories",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662452,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6fe6ccad-e303-48f9-9dfa-0db7c1878031": {
+      "collectorNumber": "160",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bastion of Remembrance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662454,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "704b3385-bd73-4479-9579-4d9e38711529": {
+      "collectorNumber": "144",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tectonic Split",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662419,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71fb2595-b4b5-40b4-a3b6-236c0e2cdc83": {
+      "collectorNumber": "278",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon Moose",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662300,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "725bc6de-140e-4b28-a781-daf17c465a53": {
+      "collectorNumber": "117",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Frantic Confrontation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662416,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73f4c4b7-5c05-48a5-adb2-ca850df8cd03": {
+      "collectorNumber": "251",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Frog-Squirrels",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649597,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75cfa6e8-5a4d-4a10-bd99-d45df8775549": {
+      "collectorNumber": "267",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aardvark Sloth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662290,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "769a8758-6638-45f6-b3a0-1f161f80983d": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Taunting Challenge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "771b9f25-76f8-4da9-b3ab-ee51f4ad32d9": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bolt Bend",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "777fcc21-2856-4181-8ecd-c272f9769e36": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wan Shi Tong, All-Knowing",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660521,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7785ddfe-f8ae-473a-8064-549884c5aabc": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Koala-Sheep",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77e548c9-8bed-40c3-bcdd-9d97a82c885d": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Lord Ozai",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 648702,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79d4b68c-36b9-4597-83f8-a869c5cf4b93": {
+      "collectorNumber": "78",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jet, Rebel Leader",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a2acb28-c0e2-492b-a227-ef49e905e0fb": {
+      "collectorNumber": "216",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kyoshi Warrior Guard",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7dbeced9-d27d-476c-92d4-3c14d8a40458": {
+      "collectorNumber": "221",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wolf Cove Villager",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e6939a5-0890-4c2f-b517-7d16f6490e76": {
+      "collectorNumber": "254",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Seismic Tutelage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649604,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f092712-58eb-4168-8616-dc5f2239915a": {
+      "collectorNumber": "189",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lo and Li, Royal Advisors",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662491,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "82c686f9-b403-4ab2-af5d-cf586e18ecf5": {
+      "collectorNumber": "124",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Reckless Blaze",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662404,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "832d9185-fa03-4e10-b612-e7916da8bb55": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Beastmaster Ascension",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662037,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83ab9db4-b2e1-406a-bc0b-26a700fddb81": {
+      "collectorNumber": "186",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Lord Ozai",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83ee7310-d5cc-4f1f-b0c9-f0bde22a695d": {
+      "collectorNumber": "294",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83fdb879-945c-4b33-8c5a-acce7247e8c4": {
+      "collectorNumber": "177",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Baboon Spirit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662765,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84332812-367a-4ac4-9be5-2adc57562c9d": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kindly Customer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85d431c2-e4fa-426d-83cb-ecb782e7e87d": {
+      "collectorNumber": "165",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fiery Confluence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660568,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "864f3e70-d56b-4419-8e1c-80a672f28a72": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ruthless Waterbender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662450,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "878571d5-cc25-45a7-aab1-25f01c173c77": {
+      "collectorNumber": "272",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Razor Rings",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662267,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88745474-d8e7-407e-80df-02541ad1ab0b": {
+      "collectorNumber": "224",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lost in the Spirit World",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "89ac0b50-8c64-46b0-b670-cd2321153502": {
+      "collectorNumber": "315",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arcane Signet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662394,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "89e175a5-662c-4a27-88b2-d608f7f06ae6": {
+      "collectorNumber": "147",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hook Swords",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662424,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a347283-eb16-4339-945e-316a5ce9e2c5": {
+      "collectorNumber": "213",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Allied Teamwork",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649356,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b5a7f24-63df-40fa-9200-c862544b0ffa": {
+      "collectorNumber": "89",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Baboon Spirit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ba06a79-d3b7-4705-9c5e-becaea1dd9e3": {
+      "collectorNumber": "63",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Katara's Reversal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660520,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ba7c131-68c6-4ab1-a192-0cfa77d85645": {
+      "collectorNumber": "258",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Run Amok",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d3569de-ff5e-44a2-94a2-86e994d2a0f1": {
+      "collectorNumber": "314",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Worldly Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662431,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fb2afd8-7958-4864-81d4-210d91470aca": {
+      "collectorNumber": "298",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662322,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fe2bd89-a7cc-4e8e-98b4-69f196bd1024": {
+      "collectorNumber": "143",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tale of Katara and Toph",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9045a9a2-e63f-4a68-9f20-28a43518f71f": {
+      "collectorNumber": "297",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90b5d4f1-273b-4293-8bc4-fcb29331e9da": {
+      "collectorNumber": "287",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zuko, Avatar Hunter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91070e35-2e17-4045-a8ac-0056cb0a2b11": {
+      "collectorNumber": "209",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Toph, Earthbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "91cbed11-3b5c-4e7a-9b13-125c1fe5f22f": {
+      "collectorNumber": "234",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Capital Guard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649341,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94f93e5f-dba0-4079-8e6a-dd5d6fe6afa4": {
+      "collectorNumber": "263",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thriving Isle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662987,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95a3fda4-64d6-4440-a77c-b249edca7860": {
+      "collectorNumber": "139",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hei Bai, Forest Guardian",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660580,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95d376eb-39e5-4215-97fc-6a1a86e453d4": {
+      "collectorNumber": "154",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Valorous Stance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662385,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97c41057-cf06-4f78-8c68-870fb763cfa6": {
+      "collectorNumber": "255",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hog-Monkey Rampage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649599,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97f713ae-c70a-401c-ad10-323f1d7b8f47": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Suki, Kyoshi Captain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662364,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98319aec-f95b-4343-beb9-7804551369f3": {
+      "collectorNumber": "141",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Master's Guidance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662410,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98392aac-2c1c-4cff-ad14-0e2f51439012": {
+      "collectorNumber": "91",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chakra Meditation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662438,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "993652d5-b44b-4142-a081-427edb480dcf": {
+      "collectorNumber": "276",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf Cove Villager",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662298,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9af44900-0afe-4409-8bad-0db4a915be92": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Blasphemous Act",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662775,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c6a20a8-7869-4b5d-aa22-acf232cc2d41": {
+      "collectorNumber": "222",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deny Entry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649391,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9deda16b-ce26-4228-9bc2-28b7358d3f7c": {
+      "collectorNumber": "256",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mechanical Glider",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f49fb5b-bd3f-4319-9f1d-626e9d7c9e4e": {
+      "collectorNumber": "208",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tectonic Split",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662518,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a071a829-b3dc-4229-9b09-0e96bd7a40dd": {
+      "collectorNumber": "182",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wan Shi Tong, All-Knowing",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662771,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a08b578d-cc45-421e-86cf-9e3c9066a726": {
+      "collectorNumber": "174",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokka, Swordmaster",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662746,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0a0547d-1da6-44cd-9652-e815c49c2f65": {
+      "collectorNumber": "200",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Zuko, Firebending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1c3f58b-9323-44ea-93f0-64d5992c5674": {
+      "collectorNumber": "148",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Katara, Seeking Revenge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662428,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a20aaa6c-7032-43c1-9e7c-57cf8c8ecfd4": {
+      "collectorNumber": "229",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Ambushers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649406,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a23d6283-c7a3-45a1-8c6b-cd806212d5e3": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Elephant-Mandrill",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662401,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2d75e36-0824-48db-86ff-ca163be27e2b": {
+      "collectorNumber": "118",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Freedom Fighter Recruit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662409,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3e6ff4d-bf7d-488f-a02f-f40e7f8761ca": {
+      "collectorNumber": "128",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Animal Attendant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5e23253-873d-4c0b-b446-ea2c21af11dd": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cathartic Reunion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a7b81898-e7d6-4a5d-aab7-9d79641d361a": {
+      "collectorNumber": "194",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Iroh, Dragon of the West",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662495,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8a10d10-18d3-46e6-99db-43b24dcf2ae0": {
+      "collectorNumber": "277",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Capital Guard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662299,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8b4bc34-cc8d-41d0-88ee-f40ec95cc0b8": {
+      "collectorNumber": "151",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Acrobatic Leap",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9dd7fc2-1eab-4f73-a4e8-6d7551c73a3e": {
+      "collectorNumber": "66",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokka's Charge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa261709-8966-4dee-b16b-f9e2a32ad84b": {
+      "collectorNumber": "119",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Iroh, Dragon of the West",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662425,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aac6ecc6-e5d7-40a3-b689-f4ed2d5c78cf": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Teferi's Protection",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661947,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab9dbf0b-2c1d-463c-b675-ff711c282e56": {
+      "collectorNumber": "259",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Explore",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac4fc06d-50b8-455f-8d14-85c0c791c422": {
+      "collectorNumber": "307",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fierce Guardianship",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662465,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae4cebb7-927c-4958-974a-279924ec6d48": {
+      "collectorNumber": "136",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Creeping Crystal Coating",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662393,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae735220-413d-4309-8e31-38ff27ead5ee": {
+      "collectorNumber": "232",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lion Vulture",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649410,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae943628-f7d2-4ad7-ba12-0e19520a1bb5": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Unagi's Spray",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662451,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aef2ab8e-49de-443a-9236-97356aae2bb1": {
+      "collectorNumber": "293",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662317,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aff074f2-6ad9-4c0c-88e2-fc622772d2a1": {
+      "collectorNumber": "317",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swiftfoot Boots",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662395,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aff2d73b-cba9-4f76-97d7-8b6dd085e656": {
+      "collectorNumber": "171",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aang, Airbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662743,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0a8ee49-7bb0-48e2-bc43-a2cfa0a7196c": {
+      "collectorNumber": "65",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swampbenders",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662073,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b10e1e95-414b-446a-bc36-56f116abfa78": {
+      "collectorNumber": "57",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fabled Passage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662420,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b15acc09-dd32-4e93-a788-7c0ae965a0c8": {
+      "collectorNumber": "70",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Toph, Greatest Earthbender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660703,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1a95982-be16-465a-9c1b-1f4d875c0c40": {
+      "collectorNumber": "244",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Warship Scout",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1fced2b-eba2-4e70-8f1c-6d3c973b6a8d": {
+      "collectorNumber": "112",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Avatar Roku, Firebender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660565,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b2a3a642-3471-4d93-9f05-829f29a9cbf3": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Warstorm Surge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662542,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b36efbe2-3798-43e5-8640-f003c77440a1": {
+      "collectorNumber": "120",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Longshot, Rebel Bowman",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662414,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b42b4b0e-39f6-4f93-a358-9bcec8d13b65": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Desperate Plea",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662441,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5545882-6963-4729-b2c6-fb4bdc75ffcc": {
+      "collectorNumber": "155",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Brainstorm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662458,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6fcdc4c-547a-4df4-93c8-911fd400c837": {
+      "collectorNumber": "239",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fire Nation's Conquest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7ea0b25-19e3-4d75-9daa-9110dce7e6fd": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Clone Legion",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661987,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7f90eef-2393-4e44-9895-00489d3eaa92": {
+      "collectorNumber": "231",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Gilacorn",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649501,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bad24eac-4dd7-4f2a-b2b9-fed9ba523bcf": {
+      "collectorNumber": "181",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tui and La, Moon and Ocean",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662482,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc2ec498-54eb-41a7-bdf2-8772430e177f": {
+      "collectorNumber": "215",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Katara, Heroic Healer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc372135-f664-41c3-b97c-88b05498f6fa": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sakashima of a Thousand Faces",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662418,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be16ae8f-e337-4a76-a0fb-8f5c6e3c52df": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bloodchief Ascension",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661960,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bea7b199-0b4f-4ae3-8432-7511de794b76": {
+      "collectorNumber": "142",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Solid Ground",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662413,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf5bc68e-8416-431d-8a5a-f9ebca24721a": {
+      "collectorNumber": "60",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Treetop Village",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662544,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bfc80abe-c36e-4a96-82d5-4d4c1a793ae4": {
+      "collectorNumber": "72",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Momo's Heist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660706,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c0688a03-05b6-472e-8559-f30169145bfa": {
+      "collectorNumber": "188",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Salvagers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662489,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c06d88b3-d882-4c98-8f70-fed67b772386": {
+      "collectorNumber": "166",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fists of Flame",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662397,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1aab711-c113-458c-848e-9369c0149d61": {
+      "collectorNumber": "101",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Azula, Ruthless Firebender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660530,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1b854c2-493b-4129-9688-c9db1524ee94": {
+      "collectorNumber": "289",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1f93f78-645b-4f21-a80b-5542f3328111": {
+      "collectorNumber": "316",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662396,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2cb5a93-d2f9-4df6-9488-c57b6f18ae2b": {
+      "collectorNumber": "311",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Deflecting Swat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662430,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3ec1b6e-2f63-4b84-a101-8764c3e6d0f2": {
+      "collectorNumber": "233",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Purple Pentapus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649411,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4c603c9-f2ed-419b-8704-6fe306f158fa": {
+      "collectorNumber": "116",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Founding of Omashu",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662427,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c62977b4-ffbd-43e5-9b36-2d3e6557b56b": {
+      "collectorNumber": "300",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6d9145b-cef7-4e39-8f62-0e5a6a1f08a3": {
+      "collectorNumber": "243",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Roku's Mastery",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649570,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c75ee954-9a94-4be2-965d-58979a560827": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dockside Extortionist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662777,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c924fa52-a835-4259-8bfd-2cde60bdfcc5": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Return of the Wildspeaker",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661985,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb795f86-3721-4ae5-9893-49d7d9973f86": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Force of Negation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660518,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ccb61a51-cff6-4f88-ac17-f10852a27d06": {
+      "collectorNumber": "223",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Flying Dolphin-Fish",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649385,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd9d91a8-7315-4355-af99-941f3cf7398c": {
+      "collectorNumber": "76",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Duke, Rebel Sentry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdd47fc3-6ea7-4516-ad66-b73f545f8221": {
+      "collectorNumber": "265",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aang, Air Nomad",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662990,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf5b4b3b-fb88-48da-ac3f-6a423be9cd44": {
+      "collectorNumber": "268",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Appa, Aang's Companion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cfcd77b0-0081-4146-880f-71c51e78bfad": {
+      "collectorNumber": "135",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Cracked Earth Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d005f6e3-ee7e-4076-a1df-1a76c1a5e779": {
+      "collectorNumber": "195",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lost in Memories",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662497,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d05c852c-09d2-40ad-afed-4c781fde4e72": {
+      "collectorNumber": "100",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Whirlwind Technique",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662455,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d08fbd18-faee-4f87-b4d4-1f43b2d73e56": {
+      "collectorNumber": "87",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "That's Rough Buddy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0d1f5b0-f842-40d5-ae51-015eefe68fa1": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Blue Spirit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3b0800f-23c3-4aad-8b62-3ea3d4d5b591": {
+      "collectorNumber": "71",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sokka and Suki",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660613,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3e0f159-029d-4177-8f20-c96eca0a421c": {
+      "collectorNumber": "218",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sledding Otter-Penguin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3e4f572-e8dd-4440-887c-e9e28693ca42": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Diaochan, Artful Beauty",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4296046-23bc-456c-b478-4da73836b843": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Standstill",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662760,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d5e327d5-2e51-4fdc-a0c8-edd3dd77c058": {
+      "collectorNumber": "299",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6f0fcd5-232f-4e99-8cfc-ea0fe9c915a6": {
+      "collectorNumber": "161",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dark Deal",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662456,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d81fb19f-32f5-46ec-8532-ca24128fb0dc": {
+      "collectorNumber": "283",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Komodo Rhino",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d820fed7-fbe8-4175-834a-33b6742481ea": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bribery",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660701,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8649f3c-1b1f-412e-b9b4-f29d2400c0d5": {
+      "collectorNumber": "179",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Chakra Meditation",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662481,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d873c678-c8f2-40f0-ab03-a2fdf5187aea": {
+      "collectorNumber": "67",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Earthshape",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8c5e52d-57ae-464b-8860-7dd39ebfef64": {
+      "collectorNumber": "159",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Frantic Search",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662464,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d95cd0be-5a70-4402-8e53-04151d6652e1": {
+      "collectorNumber": "61",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Valakut, the Molten Pinnacle",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660540,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d98bed02-600c-4cb3-bff5-960d362861fb": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Drannith Magistrate",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da25ea1d-2fa6-42ca-bd06-a2edeb300eb5": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Elemental Bond",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dca6553f-4ba0-416b-8c04-f1c455a7cfc2": {
+      "collectorNumber": "271",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Path to Redemption",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662266,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dcdb397d-3f68-4ede-b28a-4fa5c6f934dd": {
+      "collectorNumber": "273",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sledding Otter-Penguin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd5d1ae1-2168-429e-a205-787b722f2637": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shattering Spree",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662036,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd632fa3-3a44-43ca-8810-d4e31c3a3774": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tarnished Citadel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662615,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddfb5e68-324a-45e1-b2b5-d62a1c9e554c": {
+      "collectorNumber": "286",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zhao, the Seething Flame",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662309,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de7a150b-1b0d-4928-a2cc-80a4b7412350": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aang, Airbending Master",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 648664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "def589e7-f84a-4a13-a65a-130a687bc124": {
+      "collectorNumber": "149",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stand United",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfb85545-22d0-4265-94e2-8805d2ccf0f8": {
+      "collectorNumber": "132",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bosco, Just a Bear",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e16365a2-4969-4ad5-af95-9dd2d0499f06": {
+      "collectorNumber": "212",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aardvark Sloth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e27ed185-eb2b-42dd-b48e-3c8d4456268b": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Monk Gyatso",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2b84af1-b40b-476a-87b2-ee8e3a018171": {
+      "collectorNumber": "241",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Komodo Rhino",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2ea145d-3be2-4660-8cf2-0157c76ec9c1": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Humble Defector",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4760b87-b109-496a-98d1-353f67c265b8": {
+      "collectorNumber": "109",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nyla, Shirshu Sleuth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662448,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5505044-d181-4af7-bd24-1a703e58d400": {
+      "collectorNumber": "130",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Avatar Kyoshi, Earthbender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660579,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5619082-08a9-4b03-8df0-b167e4212095": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Scout's Warning",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662056,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5ead59f-4c09-4b56-913e-4ff5d6d48ac2": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Appa, the Vigilant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662078,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e69297e4-17a1-4767-9a6a-0c0dc732d936": {
+      "collectorNumber": "55",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sundial of the Infinite",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 661950,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6dde9fc-def0-422f-94d0-e6d09101d543": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Join the Dance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e83ee667-7726-42e9-9483-6cfc6f9ce638": {
+      "collectorNumber": "237",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Archers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649563,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8c8a887-0e1c-48a0-9977-1f4b2e5748a6": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rites of Flourishing",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660768,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9211079-9499-4443-8cb9-4c2bb2849994": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lita, Mechanical Engineer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662603,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9e69236-3a67-449f-8591-094ef78da6e7": {
+      "collectorNumber": "58",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sunbaked Canyon",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662543,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebb35754-99e3-47de-8df5-ee485b5a7b49": {
+      "collectorNumber": "302",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebcf9ad6-5c1c-4b12-9778-2b9338bf49aa": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rhys the Redeemed",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660749,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "edf0d06a-4eef-40cb-951c-74d7e0ffae13": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tui and La, Moon and Ocean",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662449,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef442a4a-c58d-4b63-b751-9d3bd82fcc1d": {
+      "collectorNumber": "274",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sokka, Wolf Cove's Protector",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662296,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "efc6eea1-9872-47e5-a3bc-3c8c1b9705be": {
+      "collectorNumber": "247",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zuko's Offense",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f25cc190-05e2-4aba-b214-46f687c07a10": {
+      "collectorNumber": "64",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Turret",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662076,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f29ba4cb-112a-4065-883b-94d1e154b83f": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bumi's Feast Lecture",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662387,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3054d9f-7080-46dc-aa2f-804f8120c094": {
+      "collectorNumber": "308",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mystical Tutor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662466,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f324a384-7380-4f6e-bbba-fac1f2a01b5d": {
+      "collectorNumber": "248",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bumi, Eclectic Earthbender",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649608,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f333ea01-124f-4125-87ab-609be40e774c": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Aang and Katara",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660705,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f369827d-e4cd-4bc7-8c5e-72882eff0908": {
+      "collectorNumber": "210",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aang, Air Nomad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3fa493e-b58a-4b77-88e8-b8890eefb2b7": {
+      "collectorNumber": "245",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zhao, the Seething Flame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 649350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f47fc407-5b7d-4c9d-90b4-3eb234f9f18b": {
+      "collectorNumber": "285",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Warship Scout",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f6c6b05f-a9dd-4b69-868f-bee224d40df9": {
+      "collectorNumber": "199",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Storm of Memories",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662507,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7569861-5b68-4265-bb45-3d54992bfe66": {
+      "collectorNumber": "225",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Terror of Serpent's Pass",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8783863-699b-4362-a211-7db7ab8f36ad": {
+      "collectorNumber": "227",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Water Whip",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb0c34e3-5235-413c-a6b2-4a041a6b3da9": {
+      "collectorNumber": "269",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Katara, Heroic Healer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fbc089cf-affb-4713-bd39-aa776d1805b9": {
+      "collectorNumber": "310",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Entomb",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662461,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fce23be6-787a-43bb-8bfd-c6672fad9105": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mystic Remora",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 660519,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd440b2c-e843-4760-a467-5f61f1d74314": {
+      "collectorNumber": "282",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Iroh, Firebending Instructor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 662305,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd61f469-5377-4bc1-a42b-dd66ca4ede1d": {
+      "collectorNumber": "235",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dragon Moose",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe68e08e-8d84-4f87-b2e9-b552788d78e7": {
+      "collectorNumber": "99",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Waterbender's Restoration",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662453,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fea1319c-7589-480d-a204-65ec68837e59": {
+      "collectorNumber": "106",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fire Nation Salvagers",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 662444,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24422
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tle",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

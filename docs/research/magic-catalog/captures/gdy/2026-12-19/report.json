@@ -1,0 +1,161 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "29c63c32-ec2d-49fa-9c81-ab9e1abc8494": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Recruitment Officer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 475660,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36c71043-1c11-4377-ab33-41d19927143a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishRemoval": {
+        "batch": "single-row-sch-pewk-20261219",
+        "productID": 272565,
+        "reason": "nonfoilOnlyParticipationPromo",
+        "removedFinishes": [
+          "foil"
+        ]
+      },
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Power Word Kill",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 272565,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "538c4a9d-5733-4abd-a7a1-1514c8d33100": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Surge Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 453108,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d02afc8-0192-4e7d-9d10-60a4434ed8db": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Touch the Spirit Realm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 450973,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95be5b75-5cef-45e2-8a51-1418e302f13b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skyclave Apparition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 272569,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bcad78f4-2e16-4817-8ede-b8d1fd3945f3": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Braids, Arisen Nightmare",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 476146,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "beadc5fe-1c55-4707-a3c8-2ba318cc8846": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shivan Devastator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 448921,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d70fc472-a4b4-426e-ab86-87d1a7e52623": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Workshop Warchief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 451100,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfc831bf-be32-42e4-b266-285b685abf90": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "All-Seeing Arbiter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 272572,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "gdy",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

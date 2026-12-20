@@ -66,15 +66,16 @@ def validate_document(doc: object, url: str) -> dict:
 
 class TCGCSVSnapshot:
     def __init__(self, directory: Path, user_agent: str, delay: float, offline: bool = False,
-                 *, category_id: int = 68):
+                 *, category_id: int = 68, max_requests: int = 1_000):
         if not math.isfinite(delay) or delay < 0.10:
             raise ValueError("TCGCSV requests must be paced at least 100 ms apart")
         if not user_agent.strip() or "/" not in user_agent or "\n" in user_agent or "\r" in user_agent:
             raise ValueError("A custom versioned User-Agent is required")
-        if category_id not in (3, 68):
-            raise ValueError("Only Pokémon and One Piece captures are supported")
+        if category_id not in (1, 3, 68):
+            raise ValueError("Only Magic, Pokémon and One Piece captures are supported")
         self.directory = directory
         self.category_id = category_id
+        self.max_requests = max_requests
         self.user_agent = user_agent
         self.delay = delay
         self.offline = offline
@@ -118,7 +119,7 @@ class TCGCSVSnapshot:
             raise ValueError("Cannot extend a retained snapshot after 24 hours; create a newly reviewed daily capture")
         if path.exists():
             raise ValueError(f"Untracked response file would be overwritten: {filename}")
-        if self.request_count >= 1_000:
+        if self.request_count >= self.max_requests:
             raise ValueError("TCGCSV capture exceeded its request budget")
         self.request_count += 1
         raw = fetch_response(url, self.user_agent, self.delay)

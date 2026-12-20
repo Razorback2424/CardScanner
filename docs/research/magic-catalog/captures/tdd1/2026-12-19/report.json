@@ -1,0 +1,63 @@
+{
+  "browseEnabled": false,
+  "cardCount": 3,
+  "cards": {
+    "04af8edc-19c6-47df-8ea1-c87a72d1ce65": {
+      "collectorNumber": "T2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78555,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31f173fc-112c-4aec-b464-3f81e2ee213e": {
+      "collectorNumber": "T3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78556,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e37e5ee-d860-4a81-951b-d03bcea9feff": {
+      "collectorNumber": "T1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78554,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    33
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdd1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

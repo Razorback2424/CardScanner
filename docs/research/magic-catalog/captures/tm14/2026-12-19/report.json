@@ -1,0 +1,213 @@
+{
+  "browseEnabled": false,
+  "cardCount": 13,
+  "cards": {
+    "07d82a8d-4c57-401f-92c3-8fd9ba20174a": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0efaa5b5-984d-4eff-81b6-9b4989f149eb": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78427,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "309f1bd4-78af-4722-9d45-b5f40b001570": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64e90524-bad8-4d24-85be-9402401e7b42": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78430,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68353af0-9cd0-43c0-9b39-8f904c618e3a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sliver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78432,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "826320b7-4ccf-4ace-8c2c-15052b6bad73": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78424,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a8fc2dc9-40df-46d8-98c0-ca4919bd5524": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78425,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "afd66b96-eccb-44ce-9125-063d34af2ff8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78431,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d16429cb-9b00-4411-9ffc-252b38ad0b8c": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Garruk, Caller of Beasts Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78394,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db41ce71-52df-4bc1-884d-b09419d8dd13": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78426,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed37fa8e-5930-4e57-8ead-73894ac40c19": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78429,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f327de6e-c9f1-478d-9940-b500df8cef10": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Liliana of the Dark Realms Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78393,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc7315d5-26d9-4ecc-bca2-b75c6fb12597": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78428,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1113
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

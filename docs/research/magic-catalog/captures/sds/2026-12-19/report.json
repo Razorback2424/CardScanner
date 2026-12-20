@@ -1,0 +1,528 @@
+{
+  "browseEnabled": true,
+  "cardCount": 30,
+  "cards": {
+    "158bbb41-a954-4bd2-8414-8bf1c275f7cf": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arcum Dagsson",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a4903bb-3df8-4852-a655-62d0757421c7": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rishkar, Peema Renegade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ddcb7a0-d5ab-44e3-8579-657c2b6c0222": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Thada Adel, Acquisitor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2a22afed-3256-4f19-8f0a-d28461ea7263": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hull Breach",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726804,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c0b7e4c-5895-4fcf-809d-9be5fb69ecff": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Loot, Exuberant Explorer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726800,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "362e20d5-5e7f-4367-86d0-ac5fc556682d": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Flare of Fortitude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e2c6447-e599-4b89-8a34-e46aa306a3f7": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Talon Gates of Madara",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "40a91407-3463-4a72-9a5d-497a877e7125": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Drivnod, Carnage Dominus",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726798,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "426bd73c-67d2-4f9a-8fd9-214ccacb1d7d": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bruvac the Grandiloquent",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "528f2bfb-c09f-4bb9-a92f-6fcf23525046": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ertai Resurrected",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726806,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54820d80-f32e-4e2f-a0e2-4db781444217": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Stella Lee, Wild Card",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726810,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d041b08-0021-438a-80fd-ca54839ffe5e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Decree of Pain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726797,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "642ac210-8933-40bc-b8e0-c7461fdbe05b": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mogis, God of Slaughter",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726811,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7002530b-41cf-4b2e-9ccd-4fd305364c6b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sisay, Weatherlight Captain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70a62c18-ccce-4c6a-8a72-9300c03b2c83": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tatyova, Benthic Druid",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726803,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a4eed16-2ac2-4d99-b2bf-7182e184c3cb": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Isshin, Two Heavens as One",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726805,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ffdcede-29bf-45c2-9f5a-dee72748c424": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Riku of Many Paths",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726809,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9782a592-6c58-4c9b-af34-d1af28c97dac": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Empress Galina",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9845bd74-326f-4506-87f9-ead7d2fa6cfa": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bristly Bill, Spine Sower",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 725248,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1649447-4442-44ce-90f6-a328c123623b": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Phyrexian Tower",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c452702c-4780-4f1f-aa96-38342943043c": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Jhoira, Weatherlight Captain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726807,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c68629ff-72b3-40a2-b578-cddb6ddb4ccf": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sheoldred, the Apocalypse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 706216,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cac2da3a-b0a3-49c6-a988-4cd964e49bb5": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Kenrith, the Returned King",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 725247,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb853023-8e88-4af6-9257-ef465c7844c6": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Torbran, Thane of Red Fell",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726799,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d25109e0-f9dd-4cc4-b58f-9e05fb979052": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sen Triplets",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726802,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d291660e-cbbc-4b69-bbc8-2c905f70dd0b": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Minamo, School at Water's Edge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 725250,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df6930d1-2ce3-4257-a212-0e562a1b152c": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Shizo, Death's Storehouse",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5fb20b1-2270-463a-b307-e337ceb1fd47": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prosper, Tome-Bound",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 725249,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed9010d9-3ebc-4374-b7d0-56660fbc49a2": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Captain Sisay",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726808,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f57d8134-4ec9-40f2-8d7b-560f246215a5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mikaeus, the Lunarch",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 726790,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24771
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "sds",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

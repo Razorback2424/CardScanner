@@ -1,0 +1,78 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "0d6abdaa-7be5-48a1-acc9-b3cba4c10619": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vampire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "327ddaaf-b6a7-4c80-9b38-5ab68181b3d6": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sorin, Lord of Innistrad Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "825c61e7-bf33-45ea-af78-97ab3bc96753": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dark Ascension Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 77319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd5cd362-34f9-445f-85e1-9f6694f0f90a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78435,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    125
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdka",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

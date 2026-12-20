@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "3f55274a-54f1-4ab2-90ae-8634073baf5f": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reciprocate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c11fcd9-abad-47c8-ae47-55750bc1c9de": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fireball",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96837aad-424c-4d25-9ec1-b3121e6ac9a6": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Oxidize",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38324,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba9d4863-75f2-4894-8033-e4ffebe0547a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Terror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4d067fb-f3c9-4fe0-8330-da5e566eae9c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Psychatog",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dea41eb7-5828-4735-bca1-0dbb0fda04e3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mana Leak",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38319,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p05",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "12a735d4-20cb-4b85-b772-f0ab26fa2325": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Disdainful Stroke",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 547713,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b25a7a3-a995-4570-ac85-128d215cef9e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Go for the Throat",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 547717,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "722b3cf0-f25b-4dbc-8885-d8eb96a7ce51": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Snakeskin Veil",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 547715,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "983f30b6-a65b-4a14-a9a0-e66870875b3e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning Strike",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 547716,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "edefaf86-5749-47b6-a28a-70c1a7f0b8f6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ossification",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 547712,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pcbb",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

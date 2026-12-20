@@ -1,0 +1,111 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "116ca4c6-394e-42d9-bbef-def35e7dbed5": {
+      "collectorNumber": "C3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Path of Ancestry",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 257493,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1e6e80ec-68a4-4cfb-a712-2ea0d26dc6a1": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bolas's Citadel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 245173,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "508c8a22-a11a-42e3-9968-b0ced52ed3f5": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aven Mindcensor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 245171,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b2198b7-ba8f-4097-89c9-d6644feb70bd": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scavenging Ooze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 245175,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "636603a2-98d7-4d1e-a270-68756024b448": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Guide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 245174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9914fb69-ebe8-469a-953a-763d89deb810": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dig Through Time",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 245172,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53,
+    2376
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "plg21",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

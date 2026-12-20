@@ -1,0 +1,243 @@
+{
+  "browseEnabled": false,
+  "cardCount": 15,
+  "cards": {
+    "1eda2434-523d-4e9c-a8f1-acbee5c87aac": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Phoberos Reaver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231495,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c8e22f9-6b70-425c-a0a8-09b6101a286e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Minotaur Younghorn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231493,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d2f2bcc-0db9-4aa1-b63d-587c62468015": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Minotaur Goreseeker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231492,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "553ae9d2-3807-4ca8-a575-7fa6667ee212": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mogis's Chosen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231494,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "661e8959-4c63-439b-8cbf-837f84ad3e57": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Intervention of Keranos",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231499,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ede8ada-95c6-426b-83f6-17f25afc3c21": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vitality Salve",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231505,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e5d19fa-0f12-41cb-90a8-c027edbc893b": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Consuming Rage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231497,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8eea07ed-a321-4403-b3a9-ce5e69a175fd": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plundered Statue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231504,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "938272b2-8e1c-4196-8557-c597735dd96e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reckless Minotaur",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231496,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95e0a522-2395-438a-83bc-ea092e4286c3": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Descend on the Prey",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231498,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6e352e9-20ac-485b-bcaf-1d053c4ecb40": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Massacre Totem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231503,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1d75296-e2a5-48f3-a98d-3633be9f6138": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Refreshing Elixir",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 239067,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c58bacd4-e84b-4c73-802f-5f65e5c94a46": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Touch of the Horned God",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231500,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4d98fc6-da00-4d65-9469-9d2c5b111f2e": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Unquenchable Fury",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231501,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f6882d51-1db2-4b08-8873-cb6f2d96b260": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Altar of Mogis",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 231502,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1524
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tbth",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

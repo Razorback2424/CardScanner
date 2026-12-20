@@ -1,0 +1,64 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "2e18f380-320c-4f53-9270-debf3e00914a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Faerie Conclave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37983,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a84d055-2afb-4a13-9158-3300a9f7187b": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reya Dawnbringer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38186,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9c6a303-1f59-4d41-b5b5-ae8739e2e0a8": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Treetop Village",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38043,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    53
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p10e",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

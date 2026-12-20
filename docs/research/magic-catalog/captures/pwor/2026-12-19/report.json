@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "79da06af-8f75-4094-ba8a-ab082b339f8a": {
+      "collectorNumber": "2019",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crucible of Worlds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 209907,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98531409-da0e-47cc-8727-5e0ca5734887": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Balduvian Horde",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38231,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pwor",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

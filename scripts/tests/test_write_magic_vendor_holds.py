@@ -66,6 +66,20 @@ class MagicVendorHoldTests(unittest.TestCase):
                               {"products": [{**observed, **change}]})
                 self.assertEqual(holds_writer.holds([changed], reviewed), {UUID_A: ["7"]})
 
+    def test_allow_reviewed_name_convention_still_pins_name_and_numbers(self):
+        observed = {"productID": 7, "vendorName": "Emblem - Koth", "vendorNumbers": ["E2"],
+                    "differentName": True, "differentNumber": True}
+        held = row("magic", "tddi", UUID_A, "marketplaceProductDisagrees", "Hold vendor fallback.",
+                   {"products": [observed]})
+        reviewed = {(UUID_A, 7): {"vendorName": "Emblem - Koth", "vendorNumbers": ["E2"],
+                                  "allowReviewedNameConvention": True}}
+        self.assertEqual(holds_writer.holds([held], reviewed), {})
+        for change in ({"vendorNumbers": ["E3"]}, {"vendorName": "Emblem - Venser"}):
+            with self.subTest(change=change):
+                changed = row("magic", "tddi", UUID_A, "marketplaceProductDisagrees", "Hold vendor fallback.",
+                              {"products": [{**observed, **change}]})
+                self.assertEqual(holds_writer.holds([changed], reviewed), {UUID_A: ["7"]})
+
     def test_reviewed_pairs_are_validated(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "reviewed.json"

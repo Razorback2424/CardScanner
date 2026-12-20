@@ -1,0 +1,138 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "1fd19809-f675-4fc8-afb2-12e5e636d26b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37990,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c15d933-63f3-42d5-aed4-0e420ee4a7d9": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Genju of the Spires",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37994,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4afa9474-c487-4a54-a2a1-21b84f6683a7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38040,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b2449d5-937b-4049-8eb2-3dd669c3f3aa": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Okina Nightwatch",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38019,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8954272c-fac8-41ee-8fa0-0f01f5cf353a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38026,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d8cc4a9-ca3f-4151-80af-a430b835c52c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38004,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba719b3b-c328-4331-945e-a1758e9a51b2": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38017,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1e4a4bf-6fd4-46b9-8f1d-c20c52e992f6": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skyknight Legionnaire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38033,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal05",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,153 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "06e9f14c-7be0-49ba-bec2-154dbd079cbb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38027,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c7b0fa1-bfc2-4b15-80ea-47e41a17aa2c": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Coiling Oracle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37972,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "156994b5-a0f2-4d02-9bda-882e80d9905c": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Surging Flame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38035,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fa5295c-31db-44b6-ad2e-6e748473d7fa": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wee Dragonauts",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8114941e-71b8-4310-8c2a-bee7f940b724": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Castigate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37969,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cfe3a9db-7e66-4848-a4f6-15cff197ecc7": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38005,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddb1c96c-3d3b-42a7-b40d-61c50a7e27d5": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38042,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df355668-ad20-4aa9-b829-cea82aa64ffd": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38018,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3ac5391-589d-4a16-af53-345b2ac1b163": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 37992,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal06",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

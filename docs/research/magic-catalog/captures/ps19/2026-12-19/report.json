@@ -1,0 +1,103 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "2ae1bb79-a931-4d2e-9cc9-a06862dc5cde": {
+      "collectorNumber": "92",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "God-Eternal Bontu",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 193822,
+      "qualifiers": {},
+      "treatments": [
+        "glossy"
+      ]
+    },
+    "2c23b39b-a4d6-4f10-8ced-fa4b1ed2cf74": {
+      "collectorNumber": "207",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nicol Bolas, Dragon-God",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 193825,
+      "qualifiers": {},
+      "treatments": [
+        "glossy"
+      ]
+    },
+    "37bc0128-a8d0-477c-abcf-2bdc9e38b872": {
+      "collectorNumber": "163",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "God-Eternal Rhonas",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 193823,
+      "qualifiers": {},
+      "treatments": [
+        "glossy"
+      ]
+    },
+    "4889a668-0f01-4447-ad2e-91b329258f22": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "God-Eternal Kefnet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 193821,
+      "qualifiers": {},
+      "treatments": [
+        "glossy"
+      ]
+    },
+    "5b13ba5a-f4b0-420a-9e4f-a65e57721fa4": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "God-Eternal Oketra",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 193824,
+      "qualifiers": {},
+      "treatments": [
+        "glossy"
+      ]
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ps19",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

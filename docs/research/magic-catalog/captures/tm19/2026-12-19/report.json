@@ -1,0 +1,288 @@
+{
+  "browseEnabled": false,
+  "cardCount": 18,
+  "cards": {
+    "07929ced-5c81-4b05-82e1-522fec1cf5c0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170054,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c97e5b2-a024-4aa7-a9b8-45f441aad138": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ajani, Adversary of Tyrants Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170076,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1cf97003-eef0-4c01-aee1-8a8264d8ef95": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vivien Reid Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2ec9eae0-2c0b-4225-8fa5-96f04a239d47": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f736760-60d5-412d-9877-753eb7b5f926": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170069,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f3f8f97-0c27-49d6-ae9a-a0fe2a7ce38b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Avatar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170047,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68d08909-a214-433b-a3b7-4baf916cd458": {
+      "collectorNumber": "CH1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Core Set 2019 Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170120,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "808b9201-6fc5-4613-85d6-6e66c6e36a8e": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "832691a5-c638-481b-a413-3fdfc604a132": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170073,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f1d69f9-d9d7-47a9-9236-351f81ffa9ae": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ox",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170052,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b31f1580-5bba-4cef-b0c8-f2837a597b7d": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170050,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d0044cd9-2136-423e-aa2a-829e8f007535": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc31e017-81e6-43bf-bf8e-ea0faca5d9b7": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170041,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed08aac1-9e82-4049-9926-618f15222024": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1349fcb-db31-4b1d-8063-e5c28b4472cc": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170056,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f43a5ec2-8898-4645-84d7-b7218682be9b": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "faa83538-e94d-4842-ba9c-812187ecfa0b": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tezzeret, Artifice Master Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170119,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd8ca5ee-7b93-4248-8f4a-b88261ee1eed": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 170051,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2250
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm19",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

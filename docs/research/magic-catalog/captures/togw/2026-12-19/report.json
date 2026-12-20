@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "10e69ee5-ea72-4f0b-91fe-152b1459e318": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111201,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20b7443e-7eb2-4fcb-8114-23bad3b3bf51": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111204,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8501a910-e181-4f85-ad34-d2a099257148": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111209,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96f407ef-2b08-45e9-a45e-128cf0a63839": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111205,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a03edf14-3495-4f61-ad73-f16e9456472c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111199,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb2f495f-3b50-4b59-a2aa-d33c1767cf7c": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111202,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc6f27f7-0248-4c04-8022-41073966e4d8": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111207,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8e91066-63ee-40f7-aa69-0603b61ea49e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111203,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db67bc06-b6c9-49a0-beef-4d35842497cb": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111208,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0bde78b-98d1-4864-899b-fc2f945ce06b": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111206,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f88da33f-a944-4cc4-978e-3858c2e17e3a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Scion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 111200,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1693
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "togw",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

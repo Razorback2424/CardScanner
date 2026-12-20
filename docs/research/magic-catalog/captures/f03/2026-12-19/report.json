@@ -1,0 +1,213 @@
+{
+  "browseEnabled": true,
+  "cardCount": 13,
+  "cards": {
+    "1089ee82-518b-4b0e-bc53-1c5ef66beca5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smother",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "297f11b1-aa18-4dd2-87e8-cf43f9b78a4b": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Whipcorder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32316acb-9206-459b-83b3-64be3bf4d396": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Disenchant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38088,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c23b2d4-fdbc-4c62-8e5b-c9235c53c96e": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Priest of Titania",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38139,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "691135e8-1c41-41c4-9426-48bffe23bfd8": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Withered Wretch",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75522385-2f94-4c7c-b7d2-e8827ea1164f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bottle Gnomes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38072,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a1960e6-00b5-44c6-9fd1-dca49f58f433": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Bombardment",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38106,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a51c1a95-e484-41e4-9c49-ffb115a7d1cc": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Capsize",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38077,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c355e0e2-6854-437f-9fff-86f98bd16f34": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scragnoth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38151,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5ff53ec-9ae0-4a74-b0e6-9bf0dfc8c4c0": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crystalline Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38084,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df9b9093-e322-43da-95b9-13a0a1ec447e": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krosan Tusker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38120,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f337250e-3491-4ff8-b79a-1711d55c6ca8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sparksmith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38159,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe45d58c-9831-418a-a588-f530af3dc36f": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Muscle Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38119,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f03",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

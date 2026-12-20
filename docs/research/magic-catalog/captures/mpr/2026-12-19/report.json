@@ -1,0 +1,138 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "0a21bc37-6f21-4dda-a313-a0d75696f7fc": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bear",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78614,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14ef4815-3dfe-47b3-ad81-1506925280d3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78632,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b04fea2-ef5b-4311-bc52-8222f1501eac": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wasteland",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26e0e196-36e6-4d7a-a76b-1c2a18270267": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78618,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "540a3b26-ca61-46c6-9e75-981cae435b2e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78621,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61587ac5-0cfe-4e5d-baa2-c9a458e40474": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78629,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3b52233-d240-4be5-bbde-b1e67367ede4": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce45e037-5efb-4735-afee-12d7dc3127d1": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78617,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "mpr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

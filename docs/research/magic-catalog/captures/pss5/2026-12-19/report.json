@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "076af4bd-1b74-4cf3-b6a0-8ec17d5b0e26": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Squall, SeeD Mercenary",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638514,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9fabb82-d866-4d5b-809b-acd88005bcf7": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ultima",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638884,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pss5",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

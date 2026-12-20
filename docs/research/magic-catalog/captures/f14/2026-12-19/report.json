@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "15060db3-65bb-404b-9fa1-71297ef23621": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brain Maggot",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92500,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b804e46-c1a2-4934-9117-d0b0c4b01e1a": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tormented Hero",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82610,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87fed54e-9f77-4eb1-a49e-8c4aa1f1ff23": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bile Blight",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "babc2e1f-d7cf-42e0-9d1a-4391e74deee5": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fanatic of Xenagos",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92499,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7ae8386-2ceb-4483-b4d5-cacd158b5c1a": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Banishing Light",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92498,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb622402-8be8-4eb9-9ed5-9489e45a0fdf": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elvish Mystic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 79220,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d75365b9-1fb0-4ac3-a43a-cf70eb8b37a5": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Banisher Priest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 80045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dabab17a-be4b-4198-a248-99216c2a9913": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Magma Spray",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3727c95-e411-4a98-95b5-cc4064f60ed2": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Encroaching Wastes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 80044,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2068083-5d53-43c3-af22-79bf617ccf1b": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dissolve",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5a1071a-c50c-439f-8387-5b2c143e24e4": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stoke the Flames",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 94752,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcc1dd23-90fa-4aa4-b0a9-7a92991ad7ec": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Warleader's Helix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72277,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "2b70b374-94b6-48d5-a1d7-04d012049c22": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ball Lightning",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37963,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dd34ceb-2659-44fe-b11d-b6b71dcfef02": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oath of Druids",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38262,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g01",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,81 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "b268cd3b-af91-4c22-ac73-347babb69200": {
+      "collectorNumber": "205★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Steel Hellkite",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9bdfa34-f608-40d4-b634-b260ad620f18": {
+      "collectorNumber": "223★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wurmcoil Engine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38405,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9d74bae-0b96-4a78-b805-a0b764d0716c": {
+      "collectorNumber": "69★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Memoricide",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f08829de-c93e-4f2f-b008-28c7cd7bb29e": {
+      "collectorNumber": "A8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sunblast Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72053,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "psom",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

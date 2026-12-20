@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "1129b8cb-6381-4d17-9e45-a61f9558d312": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fated Intervention",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "13cfd603-5716-4992-93ab-f8c30e17d812": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Temple of Mystery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "198b8eb7-2e68-49a7-8023-76bdfb788d18": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Font of Fertility",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b33df4a-151a-43ab-a72c-e163d8cadf12": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Prophet of Kruphix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a0c9a2c4-e30a-480f-946f-bd9ec4751b99": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hydra Broodmaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5f16cb5-39f7-43d8-8831-b83d6828c888": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Prognostic Sphinx",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91341,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "cp1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

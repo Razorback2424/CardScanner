@@ -1,0 +1,79 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "01ba455b-9cd4-4ba2-9bbf-d83b84dcc891": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swiftfoot Boots",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83e3dff5-4ffc-49e3-9b40-b9c6e1c864ef": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fateful Absence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 267015,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0e9b20a-fcc7-4506-995e-be80199c1202": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Consider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 265422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3c5734c-b32f-419e-82e6-f8d45b7201b7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Atsushi, the Blazing Sky",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 267014,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    53
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw22",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

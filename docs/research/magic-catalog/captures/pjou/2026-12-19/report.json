@@ -1,0 +1,171 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "005be4aa-9800-4f68-b341-90328dc34d13": {
+      "collectorNumber": "51★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scourge of Fleets",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82206,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e60397c-5d21-4b8c-be4e-38554b8b405c": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hall of Triumph",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92418,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "402a302a-4ba5-44a8-b291-afe74f3d0e67": {
+      "collectorNumber": "112★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spawn of Thraxes",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82208,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95ca8091-5282-4c87-88a8-cc84717e9d41": {
+      "collectorNumber": "66★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Doomwake Giant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82207,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9bfeda36-26ee-41c2-935d-07d02cf3e940": {
+      "collectorNumber": "6★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dawnbringer Charioteers",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82205,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b564f16b-c212-4788-84a5-a95e4a748372": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Squelching Leeches",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 82211,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb2d43eb-a72f-4721-82b5-121a7c4d2ffa": {
+      "collectorNumber": "122★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eidolon of Blossoms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be67e7aa-25ca-409f-9382-aa6b259cfa41": {
+      "collectorNumber": "93★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dictate of the Twin Gods",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82210,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6306f45-36fd-42b1-88b1-31b915410879": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dictate of Kruphix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82212,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4fed10c-74f8-49af-8daa-b9c081f549f8": {
+      "collectorNumber": "126★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Heroes' Bane",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82209,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pjou",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

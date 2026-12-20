@@ -1,0 +1,243 @@
+{
+  "browseEnabled": false,
+  "cardCount": 15,
+  "cards": {
+    "0affd414-f774-48d1-af9e-bff74e58e1ca": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ashaya, the Awoken World",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14259948-5427-401f-b510-f5b705445e50": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100286,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1bc2969b-2176-4471-b316-9c80443866dd": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Knight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100293,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "458e37b1-a849-41ae-b63c-3e09ffd814e4": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jace, Telepath Unbound Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100290,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a8123a6-7e7b-49fb-9ebc-19d8150852e8": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Roaring Flame Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bb75376-3b3c-4957-bf87-952f8cfc1da7": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75fa5fab-1076-443b-ba27-46d10770883d": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100295,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1ce74d5-ec65-44e8-b6c2-3f70b9fc3dbb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100284,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b21498f5-9098-4e50-b1d3-bd64cba1372a": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100292,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7047838-ac9f-4ca1-9827-73d87098124f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100287,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bfa49655-6ce7-404b-ad12-33ec1cd7c0d3": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100296,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d75f984f-2e11-4f52-b3b0-dd9d94a2dd74": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Liliana, Defiant Necromancer Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e33426f5-59bf-456c-8fff-0ca27eacdef9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100294,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5ccae95-95c2-4d11-aa68-5c80ecf90fd2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100297,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3dcc7b5-c911-44c9-be5a-087298ddb492": {
+      "collectorNumber": "0",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Magic Origins Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 100022,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1512
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tori",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

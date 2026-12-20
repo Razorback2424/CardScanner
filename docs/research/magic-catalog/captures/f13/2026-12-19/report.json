@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "03240882-c797-458d-b92d-8d8f0d9952dc": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grisly Salvage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71460,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0984adcd-9a55-4f11-b665-b81ead7d2c9d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rakdos Cackler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70915,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31eba6c5-653b-4fe9-9b58-b3aa101f9ce9": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sin Collector",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71461,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "466133dc-0211-49f8-9a71-90b244499e70": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reliquary Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dacb6f8-20f7-4ed4-aa9f-8c1d55f09357": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ghor-Clan Rampager",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70920,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70b39dc4-3442-4e0c-8c39-8f0ac1de9305": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Call of the Conclave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67880,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b4708fb-864a-459c-9126-c9b9c17bd8a9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Farseek",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 67879,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f6bc1da-3969-4f19-b072-4ed79f906fef": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dimir Charm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70918,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a94cfc94-08cd-406b-8e58-0a69ea0e312f": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Judge's Familiar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70914,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d56a2703-06b8-4bdf-b346-dd38dbc06f2b": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Experiment One",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70919,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e574f1f8-ca61-43b4-8230-2636709a3855": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Searing Spear",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8e84a97-8e40-42fa-a114-df90e820ede6": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Izzet Charm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70766,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

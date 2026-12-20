@@ -1,0 +1,532 @@
+{
+  "browseEnabled": true,
+  "cardCount": 30,
+  "cards": {
+    "08bb3cc3-b335-40b7-9150-744963e8d7da": {
+      "collectorNumber": "22p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Pest Control",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 729781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a378317-92de-4117-b3b5-70773fc17a6c": {
+      "collectorNumber": "24p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lotus Ring",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649203,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1083552e-8002-486d-b23c-93f2c317a6f9": {
+      "collectorNumber": "14p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Molten Duplication",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693237,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20619a08-1d10-4e55-a174-20d6b8097538": {
+      "collectorNumber": "19p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sandstorm Salvager",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693239,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2253aa1b-0fc1-47f9-9454-81f2c9e89f33": {
+      "collectorNumber": "5p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Esoteric Duplicator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732676,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "25214514-61db-4c0c-b472-98d8860b8617": {
+      "collectorNumber": "9p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Harvester of Misery",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27083f9c-25c0-4f32-947a-08b976d0b06c": {
+      "collectorNumber": "11p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Generous Plunderer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693058,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3dc25553-048a-4c50-9806-f093288b62f7": {
+      "collectorNumber": "17p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bristlebud Farmer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732684,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f03a070-e0ea-4160-b13e-41e5ba56497f": {
+      "collectorNumber": "10p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hostile Investigator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732678,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ff26cbe-eb5d-444b-9de2-51dd85d0a492": {
+      "collectorNumber": "20p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Vaultborn Tyrant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 677585,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42dd82f0-fc54-4f4e-9278-fa3c02bd27a9": {
+      "collectorNumber": "16p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ancient Cornucopia",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 722350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52b551ad-5e9c-45b3-85d8-bf25a4eff424": {
+      "collectorNumber": "4p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rest in Peace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732674,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54a5deb8-7439-40b2-84bc-95dbde805d22": {
+      "collectorNumber": "7p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Worldwalker Helm",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649202,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5502504f-7d5d-4a2f-b0f3-7dbc7d0078b3": {
+      "collectorNumber": "13p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Memory Vessel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732680,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fb31aa3-4676-4283-a92d-22f2e4a59203": {
+      "collectorNumber": "3p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Oltec Matterweaver",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732673,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61f4a9a5-ef16-41d0-af79-fe470912ad91": {
+      "collectorNumber": "18p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Omenpath Journey",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693238,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b07fbdc-ceb1-4041-a118-079fe740cc77": {
+      "collectorNumber": "8p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Greed's Gambit",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732677,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7527e053-ce28-4979-9cec-267e4e17e28d": {
+      "collectorNumber": "2p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grand Abolisher",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 677582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7aea5c46-0416-4187-8c29-1a1287b45c86": {
+      "collectorNumber": "1p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Collector's Cage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 723259,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c801275-226e-43a0-8440-cfe8ef717b03": {
+      "collectorNumber": "26p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sword of Wealth and Power",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 675643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "922ff3b1-abd5-47e8-a930-49ade8299eae": {
+      "collectorNumber": "27p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Torpor Orb",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 677584,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6686690-e11f-4540-8b7b-b5d265d43007": {
+      "collectorNumber": "25p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nexus of Becoming",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732687,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6ef413a-467a-4f54-a2c7-06baecd5f310": {
+      "collectorNumber": "30p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tarnation Vista",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649205,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bcab5421-a7c6-4239-b85f-6057fd766b57": {
+      "collectorNumber": "15p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Territory Forge",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732682,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf5c3883-ca22-4850-9721-d1acb16acbd8": {
+      "collectorNumber": "29p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fomori Vault",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649204,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d55b6a43-8961-4bbb-bd4a-c6c7d29f7234": {
+      "collectorNumber": "6p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Simulacrum Synthesizer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 649201,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e3ad416a-6b64-4e2e-8b3d-842895ca71e1": {
+      "collectorNumber": "12p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Legion Extruder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732679,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e7b0f06a-0992-4e1b-8a36-7ae300e643a8": {
+      "collectorNumber": "21p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Loot, the Key to Everything",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730006,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea6d528b-4d2b-40ed-b15f-04f670d56ab7": {
+      "collectorNumber": "28p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Transmutation Font",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 723316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff0a04b9-87fe-4c32-8ff8-f30f32ff01eb": {
+      "collectorNumber": "23p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lost Jitte",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 732685,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23498,
+    24376,
+    24465,
+    24661,
+    24877
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pbig",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

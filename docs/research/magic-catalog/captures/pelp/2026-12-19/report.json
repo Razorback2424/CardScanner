@@ -1,0 +1,243 @@
+{
+  "browseEnabled": true,
+  "cardCount": 15,
+  "cards": {
+    "12230b2f-06f6-4c9f-93e4-ed9755d88979": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21652,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "356547d1-f97e-4ef6-ab32-43e4673393ff": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f5e8055-3ae8-4708-b430-e72cf988e702": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21648,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5e3264ab-2fe4-4708-97d6-36c51f83a414": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21653,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "62e230bc-a6df-4934-9a35-b87790daacae": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "689eb54c-f99c-4f29-b2b9-4762c7a778cc": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21654,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83995327-f921-4262-863b-f8ff49f44986": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21651,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88f58cf9-a4ca-4a91-a800-9658b2689581": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9097b246-a7a6-4dad-ad5b-5703eac4b7f0": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2f3809e-e08e-45ff-8324-4046022fc6dd": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21650,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6e62fd9-c184-4763-ad6c-8d2d7560879b": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aff6f306-4e54-4535-aa35-f7ef058fec49": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1b2f459-8878-4008-9c40-46f706d6872a": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b36c3a0c-554c-40e7-a443-951108c52487": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21647,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da9112dd-ee4d-4554-87d4-3421fc6a9101": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21642,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    38
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pelp",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

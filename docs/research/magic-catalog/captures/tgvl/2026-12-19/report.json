@@ -1,0 +1,78 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "1fafa701-b509-4050-a994-ec4258a3ea95": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 93753,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7401b0bf-0a54-4f77-b424-00c1327afc61": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 93762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8450021c-61be-4b2a-ac05-c51a4f71e701": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 115264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "befd9922-4f58-435b-8519-94807c0cdf0d": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 93752,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1490
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tgvl",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

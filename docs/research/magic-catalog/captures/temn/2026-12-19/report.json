@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "06e7f8df-826e-4ba7-9c6c-8c8eb7a61de8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120440,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11d25bde-a303-4b06-a3e1-4ad642deae58": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldrazi Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1512fe7b-5e01-424e-9747-8d4840a5d22a": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Liliana, the Last Hope Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "15f1f43a-cbdb-4d1b-a254-dadcb2469784": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120439,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8710a30-8314-49ef-b995-bd05454095be": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120441,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2c6e29e-261a-4953-bdbe-cce8790eb5a8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tamiyo, Field Researcher Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120446,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd8586f9-97e2-438d-b74f-1e53c811f314": {
+      "collectorNumber": "CH1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Eldritch Moon Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120978,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ce90c48f-74fb-4e87-9e46-7f8c3d79cbb0": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120444,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbd994fc-f3f0-4c81-86bd-14ca63ec229b": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120443,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4439a8b-ef98-428d-a274-53c660b23afe": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Wizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120438,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e44aa879-b63b-497c-9c1b-2333950161fa": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 120442,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1790
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "temn",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

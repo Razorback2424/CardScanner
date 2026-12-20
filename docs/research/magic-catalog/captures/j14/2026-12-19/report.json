@@ -1,0 +1,213 @@
+{
+  "browseEnabled": true,
+  "cardCount": 13,
+  "cards": {
+    "02fccffa-a83b-4ca9-897b-474e333c90f1": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karador, Ghost Chieftain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 79289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0d239414-fd5a-4e7a-9f53-79fb38e46435": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Feast and Famine",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82625,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53ed5673-728f-4da3-ad18-3bd72032e815": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Force of Will",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82619,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "644791df-ac34-45c7-90c1-0ebd9e519840": {
+      "collectorNumber": "2★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92163,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e03bb1f-7324-4283-8ee2-799c7b7448c3": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Riku of Two Reflections",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90bc54df-b5a0-43fd-b3e6-3ba3d295d25c": {
+      "collectorNumber": "3★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92166,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96bd83fe-ae97-4c5c-9e1e-3c48f624b24b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Greater Good",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82620,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99577b28-4bfc-4192-bb23-c1f73666295e": {
+      "collectorNumber": "1★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92165,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c4114ea-137f-4710-8ee8-69ab445b6918": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oloro, Ageless Ascetic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82623,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ee77c7b-0db9-4281-85d6-fe91f3db47ea": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nekusar, the Mindrazer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82622,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac2c51de-2ec9-4a38-a117-75e90abf0feb": {
+      "collectorNumber": "5★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92167,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af06d83f-1c5a-4eb6-92b4-216acfe20641": {
+      "collectorNumber": "4★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 92162,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e34e53fc-0c11-4594-b4ca-eaac663040ae": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hanna, Ship's Navigator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 82621,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "j14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

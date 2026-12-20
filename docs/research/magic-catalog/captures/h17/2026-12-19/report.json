@@ -1,0 +1,78 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "2eb08fc5-29a4-4911-ac94-dc5ff2fc2ace": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nerf War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 145875,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ee8b915-afd3-4fad-8aef-7e9cbbbbc2e4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 145876,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e5180da-d757-415c-b92d-090ad5c1b658": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sword of Dungeons & Dragons",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 145874,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1bb8fb5-32f2-444d-85cb-de84657b21bd": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grimlock, Dinobot Leader // Grimlock, Ferocious King",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 145877,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "h17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

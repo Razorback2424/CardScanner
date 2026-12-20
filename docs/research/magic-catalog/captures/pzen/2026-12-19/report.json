@@ -1,0 +1,83 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "61859afa-9578-4179-8c2b-9c54e880f339": {
+      "collectorNumber": "228★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Valakut, the Molten Pinnacle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38292,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ba873f7-a7a4-44aa-84a6-44501424dc7a": {
+      "collectorNumber": "9★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Day of Judgment",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aac9448c-c802-476a-87ef-e1d745fd862a": {
+      "collectorNumber": "178★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rampaging Baloths",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38395,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e093b461-49c4-4fff-bc1b-cab3f05d9615": {
+      "collectorNumber": "A5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terra Stomper",
+      "ordinaryLanes": [],
+      "ordinaryProductID": 228892,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedSingleFinishSKU": {
+        "finish": "foil",
+        "productID": 228892
+      }
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pzen",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

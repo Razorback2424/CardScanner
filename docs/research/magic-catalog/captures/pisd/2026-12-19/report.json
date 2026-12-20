@@ -1,0 +1,96 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "340b660c-9aa1-4bd2-8c6f-d9af7fee5f4a": {
+      "collectorNumber": "64★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ludevic's Test Subject // Ludevic's Abomination",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57075,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "685b0777-b4e1-4c85-ad35-524024cb3a71": {
+      "collectorNumber": "193★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mayor of Avabruck // Howlpack Alpha",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57074,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98f687bb-157c-4e98-b39b-2dce7f145fa5": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Elite Inquisitor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9cf8ad2-de95-417c-8808-83e60df9c007": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Diregraf Ghoul",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 57644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6dd2f9e-16c2-4d25-98c4-0017ccd42228": {
+      "collectorNumber": "140",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Devil's Play",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57076,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pisd",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

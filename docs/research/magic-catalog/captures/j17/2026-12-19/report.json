@@ -1,0 +1,153 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "28117e89-8803-4bac-aa44-cb11988e4b8d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Prismatic Geoscope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e14a24d-e31b-4e25-b004-5812f33a0d97": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Homeward Path",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "332adbfa-f786-4685-9c31-968454e9f947": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rules Lawyer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 154763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3ec5d646-ce1e-4723-b7ba-b83beda8e4d5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pendelhaven",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155867,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96759d4f-8965-45d4-946d-33dbb998d003": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gaddock Teeg",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 136601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4cd810d-9697-480f-bdb1-8729966a6449": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avacyn, Angel of Hope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9e032a9-40fa-45b8-be3d-f2fc8a38e0e6": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Doran, the Siege Tower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed085430-d12e-43e0-a374-53215fcdf151": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spellskite",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f639b8b9-0439-407c-9ed6-764ba96aec4e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Capture of Jingzhou",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146130,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "j17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

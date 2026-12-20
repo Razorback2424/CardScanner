@@ -1,0 +1,879 @@
+{
+  "browseEnabled": true,
+  "cardCount": 56,
+  "cards": {
+    "06c23520-34b1-44ec-a80f-81820449912b": {
+      "collectorNumber": "173s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deflecting Palm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93384,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0af8e0df-718f-4d75-ac8c-447d685bf51c": {
+      "collectorNumber": "211s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Villainous Wealth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c72495e-3c03-4dff-b671-47764af5058d": {
+      "collectorNumber": "204",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sultai Charm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 94704,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0e432884-3b38-42ae-80bf-d4d2fec4316d": {
+      "collectorNumber": "133p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hardened Scales",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 215152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0eb00508-afc5-4c54-aa93-bce93583a8be": {
+      "collectorNumber": "190s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Narset, Enlightened Master",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a386d18-69f6-4c78-87b1-b9805b73b140": {
+      "collectorNumber": "166s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avalanche Tusker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93363,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a920210-42e1-4d27-a9ea-5d91674eb8fd": {
+      "collectorNumber": "168s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Butcher of the Horde",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b29c166-7a58-4963-b846-02bf3c8988a4": {
+      "collectorNumber": "144s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rattleclaw Mystic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93376,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fe147c8-d983-44fc-8498-c14b2a1b5d72": {
+      "collectorNumber": "171s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crackling Doom",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24decff2-6fb5-4666-83b6-b1860649bc0e": {
+      "collectorNumber": "18s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Master of Pearls",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93383,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32fb5109-432c-4dc9-88c5-95cdcb7fbf60": {
+      "collectorNumber": "36s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dig Through Time",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3889b4d6-2541-484d-88dd-d67800545327": {
+      "collectorNumber": "34p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Clever Impersonator",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 207689,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "410e4550-edc1-418f-9b4a-95f6c71028f2": {
+      "collectorNumber": "164s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ankle Shanker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93362,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43ff1c10-78b2-4e12-bd98-81a5d3d61e9c": {
+      "collectorNumber": "207s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Temur Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93358,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4705beb8-2c8b-4a15-aff1-580af3698fcf": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ankle Shanker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93389,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "497c8a84-2f1f-447f-9a52-a0b97d85f5ee": {
+      "collectorNumber": "219",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon Throne of Tarkir",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93508,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52b876cb-2f75-44c1-a417-4a48f151e172": {
+      "collectorNumber": "108s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon-Style Twins",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93379,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "54b04f03-28a8-4c9b-91ac-26880679b96a": {
+      "collectorNumber": "12s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Herald of Anafenza",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93509,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "580f1461-60da-4801-80f5-d422c02c8c8d": {
+      "collectorNumber": "154s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trail of Mystery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93513,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59e9daee-46fa-4d3c-b90d-c395fccfef8d": {
+      "collectorNumber": "160s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Abzan Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61bf8fd7-a0bd-43f2-85c0-9b4ea06edcfc": {
+      "collectorNumber": "179",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ivorytusk Fortress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93387,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ebba7a8-de3e-42ce-b8be-96281c2c175d": {
+      "collectorNumber": "193s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rakshasa Vizier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "758807f0-162c-4724-8029-b93f1fd73cce": {
+      "collectorNumber": "82s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necropolis Fiend",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93510,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "75b8256e-4d47-4a1b-8356-5902eaca5e7e": {
+      "collectorNumber": "58s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thousand Winds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93382,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7df716ed-c767-426e-81d9-e660f1f9fe3d": {
+      "collectorNumber": "73s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grim Haruspex",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93511,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "80ac4542-1852-46d7-9f9d-eea8158297fa": {
+      "collectorNumber": "207p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Temur Ascendancy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 216968,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84434d6d-7649-4562-8427-e9de5af43257": {
+      "collectorNumber": "182s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kheru Lich Lord",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93366,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86fdb261-dcf8-44b8-95b1-d03ce1453ed0": {
+      "collectorNumber": "176s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flying Crane Technique",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "878f7e89-d9a0-47da-bd38-6e4f0f97600c": {
+      "collectorNumber": "203s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sultai Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93356,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e3fba5b-b4cd-4050-b9f0-d8eabe82e7d6": {
+      "collectorNumber": "174s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Duneblast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9cf8280f-463a-43a5-9c92-d9e7f54b2a32": {
+      "collectorNumber": "199s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sidisi, Brood Tyrant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fa09f29-7647-4a26-aea5-8174bd2075b8": {
+      "collectorNumber": "206s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Surrak Dragonclaw",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93353,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a29161fc-b8a2-498e-a949-5fdf9c37e90d": {
+      "collectorNumber": "180s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jeskai Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a40a0023-127e-471d-9a22-252d20a25880": {
+      "collectorNumber": "42s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Icy Blast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93380,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a891b322-74e6-4a88-aa84-2d1cbe972e07": {
+      "collectorNumber": "163s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Anafenza, the Foremost",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abd163f9-5510-47e2-a47a-a34d0bb14855": {
+      "collectorNumber": "13s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "High Sentinels of Arashin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93386,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af9bcca2-8ab6-4169-81c7-a3e7c8320028": {
+      "collectorNumber": "210",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Utter End",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93518,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b62554b0-595e-4ad0-a4e3-e281624ed9c8": {
+      "collectorNumber": "36p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dig Through Time",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 223853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b95749d7-5967-4e49-9de0-74e156650095": {
+      "collectorNumber": "185s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mardu Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93357,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bd8d74ee-a0e6-4111-bb74-9059fbc4b354": {
+      "collectorNumber": "166",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avalanche Tusker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93507,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be5ffbc1-973b-4a30-988e-f97f76f97d0f": {
+      "collectorNumber": "210s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Utter End",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c063b2b8-5243-43a8-8cb0-927116003bda": {
+      "collectorNumber": "209s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Trap Essence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c70215f0-5a45-427e-8570-fbede0ecaeb0": {
+      "collectorNumber": "210p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Utter End",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 214946,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7e9d681-dfc5-4213-b384-79932eeabcc4": {
+      "collectorNumber": "179s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ivorytusk Fortress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c92ac95d-7a5e-4e5e-960b-9d2bf39f0179": {
+      "collectorNumber": "144",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rattleclaw Mystic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93320,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d219feb0-81d2-496a-8c70-0edbf75cbf27": {
+      "collectorNumber": "193",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rakshasa Vizier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93388,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dc4dff3c-849e-4ba1-92d4-e48d3d56695a": {
+      "collectorNumber": "214s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zurgo Helmsmasher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e5f43eec-d158-4060-9235-9b8128a48dca": {
+      "collectorNumber": "211p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Villainous Wealth",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 214095,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eb11b49a-5d99-4e58-936a-be5926d69b98": {
+      "collectorNumber": "133s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hardened Scales",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93378,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f18d7e24-3ba9-458e-a8e1-05a9834e0cce": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Heir of the Wilds",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 93517,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb14f0bb-3ee7-4ff0-b9dc-1c2ab22283e0": {
+      "collectorNumber": "195",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sage of the Inward Eye",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93390,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb4a63e6-2e00-44ee-b8a2-6f2bba66b457": {
+      "collectorNumber": "66s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodsoaked Champion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93381,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc8d5e1c-f3d5-4af3-bae0-c40d54dd67dd": {
+      "collectorNumber": "106s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crater's Claws",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fca25454-6b18-4d37-a069-7d53f5ebdb14": {
+      "collectorNumber": "195s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sage of the Inward Eye",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93360,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcb88a0f-d823-4dd5-82b2-de19dd46be63": {
+      "collectorNumber": "113s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jeering Instigator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93512,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcfb4ea4-2bcc-496b-9d02-6cce1dbb8b1b": {
+      "collectorNumber": "200s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Siege Rhino",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 93364,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1163,
+    1874,
+    2084,
+    2156,
+    2599,
+    2643,
+    2665,
+    2717
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pktk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

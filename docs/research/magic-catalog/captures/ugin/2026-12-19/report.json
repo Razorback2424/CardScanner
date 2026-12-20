@@ -1,0 +1,408 @@
+{
+  "browseEnabled": true,
+  "cardCount": 26,
+  "cards": {
+    "00020b05-ecb9-4603-8cc1-8cfa7a14befc": {
+      "collectorNumber": "146",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wildcall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95585,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1177d512-3e3b-4cea-a162-1fab169aefb8": {
+      "collectorNumber": "113",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jeering Instigator",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95580,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "11a3b2a9-5879-4b42-8e67-9ed1b788c90e": {
+      "collectorNumber": "129",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Formless Nurturing",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "145bf0e9-89a1-4f17-9afb-3107acea2e2b": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jeskai Infiltrator",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95583,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1e8a2ed2-3516-4f03-bf83-939c38003e28": {
+      "collectorNumber": "97",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arc Lightning",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95588,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2969e9b5-64d3-401f-9878-32ec283680ab": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Smite the Monstrous",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95598,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b4dc6f3-2660-4d6f-b3b7-58f4673095cd": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Watcher of the Roost",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95602,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3147ff96-c085-42be-a044-4e7d96d76fc9": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Reality Shift",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95596,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "362436c0-f89b-4447-afc6-5e47be5c932b": {
+      "collectorNumber": "216",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Altar of the Brood",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95579,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ae5a2ce-997e-4c09-a0c4-639c55a23401": {
+      "collectorNumber": "98",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fierce Invocation",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95592,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52b0640c-2aaf-4744-8558-94fb7325ba3b": {
+      "collectorNumber": "131",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragonscale Boon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95591,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d8d5aae-47a6-4b6f-841d-71184f4adb97": {
+      "collectorNumber": "161",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hewed Stone Retainers",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95594,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "70fd6e2c-201d-436b-ad54-c9403295ec85": {
+      "collectorNumber": "123",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arashin War Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95587,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7241b143-82c9-4f92-b143-b71107f97c60": {
+      "collectorNumber": "217",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Briber's Purse",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95589,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73be7ed8-0221-4e87-ac65-a7eb8cb8f48d": {
+      "collectorNumber": "85",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sultai Emissary",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95600,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78a7b603-4c06-4dfc-bbf1-56c9dda30cd3": {
+      "collectorNumber": "73",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Grim Haruspex",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79a47c13-fad4-4399-ae49-cc7d190c5ec1": {
+      "collectorNumber": "68",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Debilitating Injury",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95590,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7aa17b98-8347-48ab-8ed3-d1f12e5e5309": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mystic of the Hidden Way",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84016da9-e32a-4fa6-a1d7-9198bd995822": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mastery of the Unseen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95584,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8cec48b8-58b2-4894-96e4-8477b83d4cf6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ugin, the Spirit Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95578,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c90a983-16bf-46e7-924f-f653bcef8f23": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ainok Tracker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95586,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d779ef8-f09b-4111-acee-d28c51b77d53": {
+      "collectorNumber": "220",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ghostfire Blade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95581,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e509ec4-ed77-4010-beb0-d0df0f620d6f": {
+      "collectorNumber": "164",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ugin's Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4a8a726-7570-4823-848e-1132a5b7acce": {
+      "collectorNumber": "59",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Write into Being",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95603,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca8a5c90-7581-47fa-b941-0709a9e2a756": {
+      "collectorNumber": "88",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ruthless Ripper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95597,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f5305f03-df35-4949-9628-17a6371533c5": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soul Summons",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 95599,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1507
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ugin",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

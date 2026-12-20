@@ -1,0 +1,108 @@
+{
+  "browseEnabled": false,
+  "cardCount": 6,
+  "cards": {
+    "24edd312-ef8e-48a0-8532-13e072daa00f": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78403,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a84671e-cbe8-467e-9a8a-bbecba6158fa": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78402,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "664bd13a-80fd-4ffe-bc65-f02a7a087427": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78401,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b365694-e056-48b9-aae3-599180c0c29c": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78405,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "863768b5-3cf9-415c-b4fd-371dc5afee18": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Avatar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78400,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ea26341-372c-4657-8910-08e0131fe0fc": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78404,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    69
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm11",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

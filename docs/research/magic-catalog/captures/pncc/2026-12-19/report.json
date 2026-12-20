@@ -1,0 +1,1143 @@
+{
+  "browseEnabled": true,
+  "cardCount": 75,
+  "cards": {
+    "0ce3a22c-a9e1-4518-8937-7c30b92e2273": {
+      "collectorNumber": "54p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Turf War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "129bb381-c0a3-4f17-be80-bd7a798a1c54": {
+      "collectorNumber": "51p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rose Room Treasurer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270633,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "163a5a68-66ed-4508-9c27-32d81ae913b5": {
+      "collectorNumber": "76p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Obscura Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270658,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1700a44a-f5b2-452b-89e5-89dfe961e5a7": {
+      "collectorNumber": "73p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jolene, the Plunder Queen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270655,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ed682d3-a1c2-4b29-b5df-a49df5bd4a01": {
+      "collectorNumber": "29p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shield Broker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270611,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "20f2a4c8-ba65-4b4c-8b61-6f56c124c906": {
+      "collectorNumber": "69p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cabaretti Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270651,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21b207ec-64ad-4d30-ba26-1eb9d01b6723": {
+      "collectorNumber": "49p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mezzio Mugger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270631,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22071e2a-3955-4382-9f14-6b41d551a27f": {
+      "collectorNumber": "43p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Xander's Pact",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270625,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22512ace-0699-4756-b6ba-e899eb88d7b8": {
+      "collectorNumber": "30p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sinister Concierge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270612,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "23459e7a-5d9b-4d13-af69-b13ed1c73be1": {
+      "collectorNumber": "83p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gavel of the Righteous",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270665,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2528890a-18ff-4979-b370-d83ace3d806f": {
+      "collectorNumber": "59p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Family's Favor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "262c9e86-2fdd-4f44-a90e-18155fbcb7a8": {
+      "collectorNumber": "18p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Master of Ceremonies",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270600,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "270c4881-47fa-4f1f-9e16-943747b051e3": {
+      "collectorNumber": "31p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skyway Robber",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270613,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "289f125b-80d6-4935-9263-508e2452136d": {
+      "collectorNumber": "65p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vivien's Stampede",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270647,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c68871d-1e4d-447d-931a-c2d9114e677a": {
+      "collectorNumber": "13p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boss's Chauffeur",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "359d4a70-404a-4db2-bf7b-0882223427f9": {
+      "collectorNumber": "78p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Prosperous Partnership",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270660,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36feb903-079f-409b-9e93-fa7da5657a23": {
+      "collectorNumber": "82p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "False Floor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a9af808-5739-4eec-b64d-c88aff13a193": {
+      "collectorNumber": "12p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angelic Sleuth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270594,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3cb19d38-27f1-4a5a-899e-7576fa5a3b9e": {
+      "collectorNumber": "68p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brokers Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270650,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44639d1a-a67c-4ec4-8a7d-518825b3313b": {
+      "collectorNumber": "27p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "In Too Deep",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270609,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "447f3f85-cc95-410a-a76b-4e9708c0db66": {
+      "collectorNumber": "25p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Extravagant Replication",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270607,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45f7457f-c513-4e33-8827-e440ca12078e": {
+      "collectorNumber": "20p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skyboon Evangelist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270602,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e6d7e25-d762-4f9f-8566-53636d88a3d8": {
+      "collectorNumber": "33p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bellowing Mauler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270615,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "572d0c0e-c19f-4fcc-9c2d-9215b91732f6": {
+      "collectorNumber": "60p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "First Responder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270642,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59e70558-6698-436f-a203-c5ef9f799104": {
+      "collectorNumber": "81p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Currency Converter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270663,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5bc362b9-81a8-4c7b-ab89-207d514f839a": {
+      "collectorNumber": "55p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bribe Taker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5cc932f3-de94-42f6-842c-0d7c94544a9f": {
+      "collectorNumber": "14p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Contractual Safeguard",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270596,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6639904c-6bf2-48bd-80cb-fcccdcf6ba1c": {
+      "collectorNumber": "26p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flawless Forgery",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270608,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6ad93c62-f953-4d5e-892b-06fc6e3d030e": {
+      "collectorNumber": "80p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Syrix, Carrier of the Flame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270662,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b425048-c587-40ee-842c-648ffa0d6dd5": {
+      "collectorNumber": "61p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Killer Service",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6bcf9e9d-e735-44e4-aef3-589ac7f967ee": {
+      "collectorNumber": "24p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Change of Plans",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270606,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e7ecd1a-73be-4586-aecc-69d7d4672c8a": {
+      "collectorNumber": "53p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spellbinding Soprano",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7208ef9e-aa90-4533-b37b-4ca4abbedb29": {
+      "collectorNumber": "63p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Park Heights Maverick",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "76be9a78-9c34-4932-bc2c-b0f85f691ac1": {
+      "collectorNumber": "39p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Protection Racket",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270621,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "771257d2-64be-4a61-9eae-d1a98b14a63f": {
+      "collectorNumber": "56p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Caldaia Guardian",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8197deca-1222-4ab4-a41c-e5d621cfb6d7": {
+      "collectorNumber": "44p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Audacious Swap",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270626,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87abd7e2-175b-4905-a6c7-38a2ed1f6eff": {
+      "collectorNumber": "16p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grand Crescendo",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270599,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "892aeb60-a8aa-4e28-b86f-a66594991cf0": {
+      "collectorNumber": "71p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Denry Klin, Editor in Chief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270653,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "89478efa-0440-4390-8337-e094f4cd8553": {
+      "collectorNumber": "48p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Life of the Party",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270630,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a3b1cd5-a46e-4f7f-8ea5-89295b2f1762": {
+      "collectorNumber": "62p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Next of Kin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ba3fca8-2001-4f62-8209-8dfa292395f0": {
+      "collectorNumber": "38p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Misfortune Teller",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270620,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d30838f-1bd5-4d9b-91cd-337494d08b69": {
+      "collectorNumber": "22p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aven Courier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270604,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e0482e3-7723-4854-a078-f93d08dabb8d": {
+      "collectorNumber": "21p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smuggler's Share",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270603,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "937e16a3-95b9-497e-b86f-3322458a27c1": {
+      "collectorNumber": "64p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scepter of Celebration",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270646,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9a3ea13b-2032-4a2c-92bb-6dff0358fc5a": {
+      "collectorNumber": "66p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Agent's Toolkit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270648,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c97e5ce-e134-453e-9abb-d024734a562c": {
+      "collectorNumber": "57p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crash the Party",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a17a1f7a-c66d-4fec-a51d-c55361a66f5b": {
+      "collectorNumber": "70p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cryptic Pursuit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270652,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a373c602-13e9-4184-bdc0-47469d271169": {
+      "collectorNumber": "46p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Indulge // Excess",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270628,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a6771bd5-8d11-4b0b-af41-53c9e63e296f": {
+      "collectorNumber": "23p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cephalid Facetaker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270605,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac13a687-4053-494a-9198-cee65045cf36": {
+      "collectorNumber": "77p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oskar, Rubbish Reclaimer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "adffe20a-d5df-4659-ac01-939c78c53479": {
+      "collectorNumber": "47p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Industrial Advancement",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270629,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7f9614d-8a3e-405f-b689-e74b543ffbdf": {
+      "collectorNumber": "75p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maestros Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270657,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b8a7d5c2-2ba0-4dcb-9674-30f560d8ec1a": {
+      "collectorNumber": "79p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Riveteers Confluence",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "becdd4eb-731a-4ba4-86e5-3c4e8e87d41d": {
+      "collectorNumber": "35p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dogged Detective",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270617,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bfe0c4c2-c40d-4f27-be02-b730e644d637": {
+      "collectorNumber": "50p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rain of Riches",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270632,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bff5bcae-d83c-40c1-b652-81a70b4e52fa": {
+      "collectorNumber": "85p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Weathered Sentinels",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270670,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c2f44253-ce51-4253-96c7-afb3ea128dbd": {
+      "collectorNumber": "11p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aerial Extortionist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c4748af6-c77a-48cc-8ff0-39c303119c85": {
+      "collectorNumber": "74p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Life Insurance",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270656,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c552b2e9-b5c4-4d0f-b04c-802f8e6a86ac": {
+      "collectorNumber": "17p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jailbreak",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270598,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd85ec0c-3ad5-400c-9224-3bac4fee307e": {
+      "collectorNumber": "45p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Determined Iteration",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270627,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8cf3fbb-af22-400d-bf8e-21c113f4f515": {
+      "collectorNumber": "84p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smuggler's Buggy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270669,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "db6c2c95-fce2-4066-adbd-c10cfa5b7ec6": {
+      "collectorNumber": "67p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bess, Soul Nourisher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270649,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd6f3105-50d3-4067-a823-7603b75d8c8f": {
+      "collectorNumber": "37p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Make an Example",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270619,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df9aa3dd-9666-4236-96b2-e20e6f7da1ab": {
+      "collectorNumber": "34p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Body Count",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270616,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfa1f50a-a311-4d98-8626-4a8a6abf5fdd": {
+      "collectorNumber": "28p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mask of the Schemer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270610,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ea099118-c4a1-4649-8e94-bf8ef1a9697a": {
+      "collectorNumber": "41p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wave of Rats",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270623,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ebc83809-5829-42b1-ab20-7ba250ae4956": {
+      "collectorNumber": "42p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Writ of Return",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270624,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec613a66-9594-446c-9be5-99a65044f3b7": {
+      "collectorNumber": "19p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Resourceful Defense",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270601,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec716736-9c07-4dbb-bbf3-e9be9a040dd2": {
+      "collectorNumber": "72p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grime Gorger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270654,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec8f4923-90d4-4d08-ad13-07f2d0671263": {
+      "collectorNumber": "32p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Storm of Forms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270614,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef618c8e-9635-4b99-a563-e88b5265437a": {
+      "collectorNumber": "36p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lethal Scheme",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270618,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f96927d4-f3be-43a0-afa9-fcb55f4628b3": {
+      "collectorNumber": "58p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dodgy Jalopy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb3d318b-e6c1-4493-9dd6-1700baea9f6d": {
+      "collectorNumber": "40p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Waste Management",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270622,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fc3de9a9-439b-4198-9bb1-9d3f1da8b37c": {
+      "collectorNumber": "52p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Seize the Spotlight",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270634,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff779b50-e11d-46c9-aa7f-c3c1797bfe20": {
+      "collectorNumber": "15p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Damning Verdict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 270597,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    3033
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pncc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

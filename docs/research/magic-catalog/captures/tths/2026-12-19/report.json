@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "177c37bd-c53d-43b2-88c4-0b80d17a5744": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elspeth, Sun's Champion Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78399,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26b24bbe-f5bc-44d3-b716-6612d39b07bc": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Harpy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78503,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f40613b-1bde-4939-86ad-6bd40f9db0d6": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Boar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78499,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31f320f4-baae-46cb-840e-421f010a0a20": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78505,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "509e44d4-72c1-4d68-b942-c3e8de6ed7a8": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78507,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "688c8e63-1462-4ad6-8872-216384160b58": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78506,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e4c9173-e530-4237-a03b-9aeca60ab0e4": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cleric",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78500,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "baa93038-2849-4c26-ab4f-1d50d276659f": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Satyr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78504,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca72703f-d45b-4c80-98a8-55fad1fcf431": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78498,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dcee70ef-6285-4f09-8a71-8b7960e8fa99": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78502,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f0e68ed9-d863-4822-b281-e184f3d62faa": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78501,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1144
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tths",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

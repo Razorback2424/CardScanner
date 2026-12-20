@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "6c61bd2c-1c73-42f6-aa8b-449aee7e5ddd": {
+      "collectorNumber": "139★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shriekmaw",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79d68ed0-1397-4381-afb5-c594fd40ee00": {
+      "collectorNumber": "A2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Brion Stoutarm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dacea068-102c-44d7-93dc-93fcda9b8d43": {
+      "collectorNumber": "244★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wren's Run Packmaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38404,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "plrw",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

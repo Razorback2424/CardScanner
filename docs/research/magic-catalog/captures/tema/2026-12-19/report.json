@@ -1,0 +1,258 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "082c3bad-3fea-4c3f-8263-4b16139bb32a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "207e9b8c-3e5e-4262-8d78-248780600462": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3022b41d-05c1-452e-a1cd-5ec5a7f4d79d": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "355eaeb4-582f-4b74-b573-3dd68f376317": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49d37f45-e5ad-48e2-b6d4-9f39b1643f3a": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118786,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f31debf-0b93-44c7-99b6-be441ba4e167": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8437b125-6057-4d17-9f2c-28ea56553f84": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Carnivore",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118785,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b4f81e2-916f-4af4-9e63-f4469e953122": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a32175ed-d4f8-43b0-8f31-df529167610b": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae82b600-c406-4c3b-a09b-a18e18fc57b1": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c98dbedd-b1f1-4a9c-af37-8ce2ae07a247": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Serf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9c807dc-9c4f-4e87-9263-4dc9864e78ed": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d3ad6525-af56-4512-9a6e-3441e686c367": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d92a00d8-ddac-45df-8130-87ac32815984": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dack Fayden Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de85f692-4c8b-45b5-af8b-05a4c2a6cebf": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4b36a9a-7456-4c72-a7b2-478461d886a4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 118780,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1740
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tema",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

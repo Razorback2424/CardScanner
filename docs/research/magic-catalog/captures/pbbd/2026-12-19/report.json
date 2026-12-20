@@ -1,0 +1,348 @@
+{
+  "browseEnabled": true,
+  "cardCount": 22,
+  "cards": {
+    "03d8a49d-8a6a-4160-9b64-e825f2b9081e": {
+      "collectorNumber": "13s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blaring Recruiter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168425,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a255a75-2fbd-43d5-974e-8196da0be810": {
+      "collectorNumber": "4s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Krav, the Unredeemed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168416,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "15e49a01-115c-47e5-b1e8-11171b7c6d0b": {
+      "collectorNumber": "20s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Proud Mentor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168432,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2120a046-9c8c-47e9-93d5-46841794ba5c": {
+      "collectorNumber": "256s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rowan Kenrith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2c370b8c-fa8c-4a80-82a7-f81c6a924078": {
+      "collectorNumber": "5s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zndrsplt, Eye of Wisdom",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168417,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32c9cc8f-913e-46b4-9e17-050f977e77f3": {
+      "collectorNumber": "9s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Khorvath Brightflame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168421,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34c18b74-75ae-4716-8e1c-613a0553ef98": {
+      "collectorNumber": "19s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Impetuous Protege",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168431,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3885e78d-b281-4dfa-ae71-de15817a944d": {
+      "collectorNumber": "14s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blaring Captain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168426,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47ecc3d2-38bf-400d-b3de-041c58d44936": {
+      "collectorNumber": "11s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pir, Imaginative Rascal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c6b3af5-f78c-45ac-ac16-0fdd53e7ccb6": {
+      "collectorNumber": "255s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Will Kenrith",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168435,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5493d051-4dcc-4415-a1ad-368f260257f5": {
+      "collectorNumber": "22s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lore Weaver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "564a9faa-71a6-4481-ac7e-1fc0f9b11e1a": {
+      "collectorNumber": "10s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sylvia Brightspear",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5eb19741-eaa1-4488-ad4c-e1bdcafbe5e8": {
+      "collectorNumber": "12s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Toothy, Imaginary Friend",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168424,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64fad61c-4bca-4d61-a59c-7d752bc373fa": {
+      "collectorNumber": "21s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ley Weaver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168433,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "717e9bc4-14ac-419f-95ae-e97f4dcf7499": {
+      "collectorNumber": "15s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chakram Retriever",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168427,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98c7bdf9-cda0-4498-8f6e-c7e8bc735fd8": {
+      "collectorNumber": "18s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soulblade Renewer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168430,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9bc530fa-fc57-4328-8365-55f8ad5e6d46": {
+      "collectorNumber": "7s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Virtus the Veiled",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168419,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c5f7446-836d-4df1-91b9-f3a47d1f640e": {
+      "collectorNumber": "16s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chakram Slinger",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168428,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca5741c1-99b2-450e-93d7-d5c648851de7": {
+      "collectorNumber": "3s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Regna, the Redeemer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e81b80d3-d109-4d9e-8576-15f09dc1cbb9": {
+      "collectorNumber": "17s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Soulblade Corrupter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168429,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ec874b1b-0bdc-47c8-a2a8-15ec47ea3510": {
+      "collectorNumber": "6s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Okaun, Eye of Chaos",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168418,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff53fe9d-6470-4a43-8ebb-579b602d83d7": {
+      "collectorNumber": "8s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gorm the Great",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 168420,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pbbd",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

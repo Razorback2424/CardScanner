@@ -1,0 +1,81 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "14b0011a-f0b4-40c1-85ff-a83f45601cb8": {
+      "collectorNumber": "76★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Comet Storm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fd62681-18f2-4841-a92a-d0d55e5cfe31": {
+      "collectorNumber": "A6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terastodon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71285,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac802bda-6214-4631-a378-eb67765445c0": {
+      "collectorNumber": "106★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Joraga Warcaller",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2915763-2b63-4408-b014-49d52e3d65f6": {
+      "collectorNumber": "133",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Celestial Colonnade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38351,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pwwk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}
